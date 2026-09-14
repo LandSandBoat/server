@@ -264,6 +264,42 @@ end
 function CClientEntityPairActions:guildSellList()
 end
 
+---@class RecipeDetails
+---@field itemId integer? Item it makes, 0 if there is no such recipe, nil if the server did not answer
+---@field crystal integer? Crystal it uses
+---@field keyItem integer? Key item it needs, or 0
+---@field ingredients table<integer, integer> Quantities keyed by item ID
+
+---@class RecipeList
+---@field items integer[] Item each recipe on the page makes
+---@field nextItem integer First item of the next page, or 0
+
+---Ask a guild for a random recipe near a level and return it decoded
+---@nodiscard
+---@param craftId integer 1 (Woodworking) to 8 (Cooking)
+---@param level integer Skill level
+---@return RecipeDetails recipe
+function CClientEntityPairActions:recipeRandom(craftId, level)
+end
+
+---Request a page of 16 Amateur rank recipes and return it decoded
+---@nodiscard
+---@param craftId integer 1 (Woodworking) to 8 (Cooking)
+---@param level integer Skill level
+---@param offset integer Recipes to skip, a multiple of 16
+---@return RecipeList page
+function CClientEntityPairActions:recipeList(craftId, level, offset)
+end
+
+---Request one Amateur rank recipe by its place in the list and return it decoded
+---@nodiscard
+---@param craftId integer 1 (Woodworking) to 8 (Cooking)
+---@param level integer Skill level
+---@param index integer Place in the list, from 0
+---@return RecipeDetails recipe
+function CClientEntityPairActions:recipeDetails(craftId, level, index)
+end
+
 ---Buy from the currently open shop
 ---@param shopSlot integer Index into the shop's item list
 ---@param quantity integer Amount to buy

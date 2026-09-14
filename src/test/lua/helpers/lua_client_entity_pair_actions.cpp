@@ -52,6 +52,7 @@
 #include "map/packets/c2s/0x03d_black_edit.h"
 #include "map/packets/c2s/0x051_equipset_set.h"
 #include "map/packets/c2s/0x053_lockstyle.h"
+#include "map/packets/c2s/0x058_recipe.h"
 #include "map/packets/c2s/0x06e_group_solicit_req.h"
 #include "map/packets/c2s/0x06f_group_leave.h"
 #include "map/packets/c2s/0x074_group_solicit_res.h"
@@ -421,6 +422,73 @@ auto CLuaClientEntityPairActions::guildSellList() const -> sol::table
     parent_->packets().sendBasicPacket(*packet);
 
     return parent_->packets().guildList(static_cast<uint16>(PacketS2C::GP_SERV_COMMAND_GUILD_SELLLIST));
+}
+
+/************************************************************************
+ *  Function: recipeRandom()
+ *  Purpose : Asks a guild for a random recipe near a level and returns it decoded
+ *  Example : local recipe = player.actions:recipeRandom(1, 10)
+ *  Notes   : craftId runs from 1 (Woodworking) to 8 (Cooking)
+ ************************************************************************/
+
+auto CLuaClientEntityPairActions::recipeRandom(const uint16 craftId, const uint16 level) const -> sol::table
+{
+    parent_->packets().clear();
+
+    const auto packet  = parent_->packets().createPacket<GP_CLI_COMMAND_RECIPE>();
+    auto*      request = packet->as<GP_CLI_COMMAND_RECIPE>();
+    request->skill     = craftId;
+    request->level     = level;
+    request->Mode      = std::to_underlying(GP_CLI_COMMAND_RECIPE_MODE::RequestAvailableRankList);
+
+    parent_->packets().sendBasicPacket(*packet);
+
+    return parent_->packets().recipeDetails();
+}
+
+/************************************************************************
+ *  Function: recipeList()
+ *  Purpose : Requests a page of 16 recipes for the Amateur rank and returns it decoded
+ *  Example : local page = player.actions:recipeList(1, 10, 16)
+ *  Notes   : offset must be a multiple of 16
+ ************************************************************************/
+
+auto CLuaClientEntityPairActions::recipeList(const uint16 craftId, const uint16 level, const uint16 offset) const -> sol::table
+{
+    parent_->packets().clear();
+
+    const auto packet  = parent_->packets().createPacket<GP_CLI_COMMAND_RECIPE>();
+    auto*      request = packet->as<GP_CLI_COMMAND_RECIPE>();
+    request->skill     = craftId;
+    request->level     = level;
+    request->Mode      = std::to_underlying(GP_CLI_COMMAND_RECIPE_MODE::RequestAvailableRecipeList);
+    request->Param1    = offset;
+
+    parent_->packets().sendBasicPacket(*packet);
+
+    return parent_->packets().recipeList();
+}
+
+/************************************************************************
+ *  Function: recipeDetails()
+ *  Purpose : Requests one recipe of the Amateur rank by its place in the list and returns it decoded
+ *  Example : local recipe = player.actions:recipeDetails(1, 10, 0)
+ ************************************************************************/
+
+auto CLuaClientEntityPairActions::recipeDetails(const uint16 craftId, const uint16 level, const uint16 index) const -> sol::table
+{
+    parent_->packets().clear();
+
+    const auto packet  = parent_->packets().createPacket<GP_CLI_COMMAND_RECIPE>();
+    auto*      request = packet->as<GP_CLI_COMMAND_RECIPE>();
+    request->skill     = craftId;
+    request->level     = level;
+    request->Mode      = std::to_underlying(GP_CLI_COMMAND_RECIPE_MODE::RequestRecipeMaterials);
+    request->Param3    = index;
+
+    parent_->packets().sendBasicPacket(*packet);
+
+    return parent_->packets().recipeDetails();
 }
 
 /************************************************************************
@@ -1398,6 +1466,9 @@ void CLuaClientEntityPairActions::Register()
     SOL_REGISTER("guildSell", CLuaClientEntityPairActions::guildSell);
     SOL_REGISTER("guildBuyList", CLuaClientEntityPairActions::guildBuyList);
     SOL_REGISTER("guildSellList", CLuaClientEntityPairActions::guildSellList);
+    SOL_REGISTER("recipeRandom", CLuaClientEntityPairActions::recipeRandom);
+    SOL_REGISTER("recipeList", CLuaClientEntityPairActions::recipeList);
+    SOL_REGISTER("recipeDetails", CLuaClientEntityPairActions::recipeDetails);
     SOL_REGISTER("shopBuy", CLuaClientEntityPairActions::shopBuy);
     SOL_REGISTER("inviteToParty", CLuaClientEntityPairActions::inviteToParty);
     SOL_REGISTER("formAlliance", CLuaClientEntityPairActions::formAlliance);

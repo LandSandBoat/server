@@ -76,6 +76,10 @@ public:
     auto guildBuyList() const -> sol::table;
     auto guildSellList() const -> sol::table;
 
+    auto recipeRandom(uint16 craftId, uint16 level) const -> sol::table;
+    auto recipeList(uint16 craftId, uint16 level, uint16 offset) const -> sol::table;
+    auto recipeDetails(uint16 craftId, uint16 level, uint16 index) const -> sol::table;
+
     void shopBuy(uint16 shopSlot, uint32 quantity) const;
 
     void moveItem(uint8 srcContainer, uint8 srcSlot, uint8 dstContainer, uint32 quantity, sol::optional<uint8> dstSlot) const;

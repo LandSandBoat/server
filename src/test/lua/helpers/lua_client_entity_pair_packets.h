@@ -47,6 +47,8 @@ public:
     auto getIncoming() const -> sol::table;
     auto actionPackets() const -> sol::table;
     auto guildList(uint16 packetId) const -> sol::table;
+    auto recipeList() const -> sol::table;
+    auto recipeDetails() const -> sol::table;
     void clear() const;
 
     static void Register();

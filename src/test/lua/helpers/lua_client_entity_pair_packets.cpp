@@ -31,6 +31,7 @@
 #include "map/map_networking.h"
 #include "map/packets/c2s/0x00a_login.h"
 #include "map/packets/s2c/0x028_battle2.h"
+#include "map/packets/s2c/0x031_recipe.h"
 #include "map/packets/s2c/0x083_guild_buylist.h"
 #include "packets/c2s/0x011_zone_transition.h"
 #include "test_char.h"
@@ -248,6 +249,88 @@ auto CLuaClientEntityPairPackets::guildList(uint16 packetId) const -> sol::table
             row["price"] = item.Price;
 
             table[item.ItemNo] = row;
+        }
+    }
+
+    return table;
+}
+
+/************************************************************************
+ *  Function: recipeList()
+ *  Purpose : Decode a received recipe list into { items, nextItem }
+ ************************************************************************/
+
+auto CLuaClientEntityPairPackets::recipeList() const -> sol::table
+{
+    auto items = lua.create_table();
+    auto table = lua.create_table();
+
+    table["items"]    = items;
+    table["nextItem"] = 0;
+
+    for (auto&& pkt : parent_->testChar()->entity()->getPacketList())
+    {
+        if (pkt->getType() != std::to_underlying(PacketS2C::GP_SERV_COMMAND_RECIPE))
+        {
+            continue;
+        }
+
+        const auto& list = pkt->ref<GP_SERV_COMMAND_RECIPE::PacketData>(sizeof(GP_SERV_HEADER)).List;
+        if (list.Type != GP_SERV_COMMAND_RECIPE_TYPE::RecipeList)
+        {
+            continue;
+        }
+
+        for (const auto itemId : list.itemnum)
+        {
+            if (itemId != 0)
+            {
+                items.add(itemId);
+            }
+        }
+
+        table["nextItem"] = list.itemnum_next;
+    }
+
+    return table;
+}
+
+/************************************************************************
+ *  Function: recipeDetails()
+ *  Purpose : Decode a received recipe into { itemId, crystal, keyItem, ingredients = { [itemId] = quantity } }
+ *  Notes   : itemId is 0 when the server had no recipe to send
+ ************************************************************************/
+
+auto CLuaClientEntityPairPackets::recipeDetails() const -> sol::table
+{
+    auto ingredients = lua.create_table();
+    auto table       = lua.create_table();
+
+    table["ingredients"] = ingredients;
+
+    for (auto&& pkt : parent_->testChar()->entity()->getPacketList())
+    {
+        if (pkt->getType() != std::to_underlying(PacketS2C::GP_SERV_COMMAND_RECIPE))
+        {
+            continue;
+        }
+
+        const auto& details = pkt->ref<GP_SERV_COMMAND_RECIPE::PacketData>(sizeof(GP_SERV_HEADER)).Details;
+        if (details.Type != GP_SERV_COMMAND_RECIPE_TYPE::RecipeDetail1 && details.Type != GP_SERV_COMMAND_RECIPE_TYPE::RecipeDetail2)
+        {
+            continue;
+        }
+
+        table["itemId"]  = details.productitem;
+        table["crystal"] = details.need_item;
+        table["keyItem"] = details.need_key_item;
+
+        for (size_t i = 0; i < std::size(details.itemnum); ++i)
+        {
+            if (details.itemnum[i] != 0)
+            {
+                ingredients[details.itemnum[i]] = details.itemcount[i];
+            }
         }
     }
 
