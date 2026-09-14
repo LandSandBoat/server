@@ -27,6 +27,7 @@
 #include "common/utils.h"
 #include "data/enums/automaton_frame.h"
 #include "data/enums/automaton_head.h"
+#include "data/enums/weapon_sub_skill.h"
 #include "enmity_container.h"
 #include "entities/trust_entity.h"
 #include "lua/luautils.h"
@@ -135,7 +136,7 @@ auto CAutomatonController::shouldStandBack() const -> bool
     {
         const auto* animator = dynamic_cast<CItemWeapon*>(PMaster->m_Weapons[SLOT_AMMO]);
 
-        if (animator && animator->getSubSkillType() == SUBSKILLTYPE::SUBSKILL_ANIMATOR_II)
+        if (animator && animator->getSubSkillType() == std::to_underlying(xi::WeaponSubSkill::AnimatorIi))
         {
             return true;
         }

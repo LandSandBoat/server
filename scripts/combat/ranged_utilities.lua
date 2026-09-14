@@ -47,15 +47,30 @@ xi.combat.ranged.getSweetSpotByAttacker = function(attacker)
         return sweetSpotForWeaponId
     end
 
-    if weaponSkillType == xi.skill.ARCHERY and weaponSubSkillType == 4 then
+    if
+        weaponSkillType == xi.skill.ARCHERY and
+        weaponSubSkillType == xi.weaponSubSkill.LONGBOW
+    then
         return xi.combat.ranged.sweetSpotDefaults['longbow']
-    elseif weaponSkillType == xi.skill.ARCHERY and weaponSubSkillType == 0 then
+    elseif
+        weaponSkillType == xi.skill.ARCHERY and
+        weaponSubSkillType == xi.weaponSubSkill.CROSSBOW_SHORTBOW
+    then
         return xi.combat.ranged.sweetSpotDefaults['shortbow']
-    elseif weaponSkillType == xi.skill.MARKSMANSHIP and weaponSubSkillType == 0 then
+    elseif
+        weaponSkillType == xi.skill.MARKSMANSHIP and
+        weaponSubSkillType == xi.weaponSubSkill.CROSSBOW_SHORTBOW
+    then
         return xi.combat.ranged.sweetSpotDefaults['crossbow']
-    elseif weaponSkillType == xi.skill.MARKSMANSHIP and weaponSubSkillType == 1 then
+    elseif
+        weaponSkillType == xi.skill.MARKSMANSHIP and
+        weaponSubSkillType == xi.weaponSubSkill.GUN
+    then
         return xi.combat.ranged.sweetSpotDefaults['gun']
-    elseif weaponSkillType == xi.skill.MARKSMANSHIP and weaponSubSkillType == 2 then
+    elseif
+        weaponSkillType == xi.skill.MARKSMANSHIP and
+        weaponSubSkillType == xi.weaponSubSkill.CANNON
+    then
         return xi.combat.ranged.sweetSpotDefaults['cannon']
     end
 

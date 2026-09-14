@@ -244,8 +244,8 @@ auto UnlockAttachment(CCharEntity* PChar, const CItem* PItem) -> bool
         return false;
     }
 
-    const uint8 slot = static_cast<const CItemPuppet*>(PItem)->getEquipSlot();
-    if (slot == ITEM_PUPPET_ATTACHMENT)
+    const auto slot = static_cast<const CItemPuppet*>(PItem)->getEquipSlot();
+    if (slot == xi::PuppetSlot::Attachment)
     {
         if (addBit(id & 0xFF, reinterpret_cast<uint8*>(PChar->m_unlockedAttachments.attachments), sizeof(PChar->m_unlockedAttachments.attachments)))
         {
@@ -255,7 +255,7 @@ auto UnlockAttachment(CCharEntity* PChar, const CItem* PItem) -> bool
         }
         return false;
     }
-    else if (slot == ITEM_PUPPET_FRAME)
+    else if (slot == xi::PuppetSlot::Frame)
     {
         if (addBit(id & 0x0F, &PChar->m_unlockedAttachments.frames, sizeof(PChar->m_unlockedAttachments.frames)))
         {
@@ -265,7 +265,7 @@ auto UnlockAttachment(CCharEntity* PChar, const CItem* PItem) -> bool
         }
         return false;
     }
-    else if (slot == ITEM_PUPPET_HEAD)
+    else if (slot == xi::PuppetSlot::Head)
     {
         if (addBit(id & 0x0F, &PChar->m_unlockedAttachments.heads, sizeof(PChar->m_unlockedAttachments.heads)))
         {
@@ -286,17 +286,17 @@ auto HasAttachment(const CCharEntity* PChar, const CItem* PItem) -> bool
         return false;
     }
 
-    const uint8 slot = static_cast<const CItemPuppet*>(PItem)->getEquipSlot();
+    const auto slot = static_cast<const CItemPuppet*>(PItem)->getEquipSlot();
 
-    // Note: getEquipSlot() returns ITEM_PUPPET_EQUIPSLOT values (1-based from DB),
+    // Note: getEquipSlot() returns xi::PuppetSlot values (1-based),
     // not AutomatonSlot packet indices (0-based).
     switch (slot)
     {
-        case ITEM_PUPPET_ATTACHMENT:
+        case xi::PuppetSlot::Attachment:
             return hasBit(id & 0xFF, reinterpret_cast<const uint8*>(PChar->m_unlockedAttachments.attachments), sizeof(PChar->m_unlockedAttachments.attachments));
-        case ITEM_PUPPET_FRAME:
+        case xi::PuppetSlot::Frame:
             return hasBit(id & 0x0F, &PChar->m_unlockedAttachments.frames, sizeof(PChar->m_unlockedAttachments.frames));
-        case ITEM_PUPPET_HEAD:
+        case xi::PuppetSlot::Head:
             return hasBit(id & 0x0F, &PChar->m_unlockedAttachments.heads, sizeof(PChar->m_unlockedAttachments.heads));
         default:
             return false;
@@ -330,7 +330,7 @@ void setAttachment(CCharEntity* PChar, uint8 slotId, uint8 attachment)
 
     if (attachment != 0)
     {
-        if (PAttachment && PAttachment->getEquipSlot() == ITEM_PUPPET_ATTACHMENT)
+        if (PAttachment && PAttachment->getEquipSlot() == xi::PuppetSlot::Attachment)
         {
             bool valid = true;
 
@@ -370,7 +370,7 @@ void setAttachment(CCharEntity* PChar, uint8 slotId, uint8 attachment)
         {
             PAttachment = xi::items::lookup<CItemPuppet>(0x2100 + attachment);
 
-            if (PAttachment && PAttachment->getEquipSlot() == ITEM_PUPPET_ATTACHMENT)
+            if (PAttachment && PAttachment->getEquipSlot() == xi::PuppetSlot::Attachment)
             {
                 for (int element = 0; element < 8; element++)
                 {
@@ -395,7 +395,7 @@ void setFrame(CCharEntity* PChar, xi::AutomatonFrame frame)
     if (static_cast<uint8>(PChar->getAutomatonFrame()) != 0)
     {
         const auto* POldFrame = xi::items::lookup<CItemPuppet>(0x2000 + static_cast<uint8>(PChar->getAutomatonFrame()));
-        if (POldFrame == nullptr || POldFrame->getEquipSlot() != ITEM_PUPPET_FRAME)
+        if (POldFrame == nullptr || POldFrame->getEquipSlot() != xi::PuppetSlot::Frame)
         {
             return;
         }
@@ -407,7 +407,7 @@ void setFrame(CCharEntity* PChar, xi::AutomatonFrame frame)
 
     // Check if they actually have the frame
     auto* PFrame = xi::items::lookup<CItemPuppet>(0x2000 + static_cast<uint8>(frame));
-    if (PFrame == nullptr || PFrame->getEquipSlot() != ITEM_PUPPET_FRAME || (frame != xi::AutomatonFrame::Harlequin && !HasAttachment(PChar, PFrame)))
+    if (PFrame == nullptr || PFrame->getEquipSlot() != xi::PuppetSlot::Frame || (frame != xi::AutomatonFrame::Harlequin && !HasAttachment(PChar, PFrame)))
     {
         return;
     }
@@ -438,7 +438,7 @@ void setHead(CCharEntity* PChar, xi::AutomatonHead head)
     if (static_cast<uint8>(PChar->getAutomatonHead()) != 0)
     {
         const auto* POldHead = xi::items::lookup<CItemPuppet>(0x2000 + static_cast<uint8>(PChar->getAutomatonHead()));
-        if (POldHead == nullptr || POldHead->getEquipSlot() != ITEM_PUPPET_HEAD)
+        if (POldHead == nullptr || POldHead->getEquipSlot() != xi::PuppetSlot::Head)
         {
             return;
         }
@@ -450,7 +450,7 @@ void setHead(CCharEntity* PChar, xi::AutomatonHead head)
 
     // Check if they actually have the head
     auto* PHead = xi::items::lookup<CItemPuppet>(0x2000 + static_cast<uint8>(head));
-    if (PHead == nullptr || PHead->getEquipSlot() != ITEM_PUPPET_HEAD || (head != xi::AutomatonHead::Harlequin && !HasAttachment(PChar, PHead)))
+    if (PHead == nullptr || PHead->getEquipSlot() != xi::PuppetSlot::Head || (head != xi::AutomatonHead::Harlequin && !HasAttachment(PChar, PHead)))
     {
         return;
     }

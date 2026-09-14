@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Which weapons and ammo go together within a skill.
+# Jugs store their pet id here instead, see jug_pet in data/items.yaml.
+meta:
+  cpp:
+    underlying: uint8_t
+  lua:
+    table: xi.weaponSubSkill
+
+values:
+  crossbow_shortbow:  0 # Crossbows and bolts, or shortbows
+  gun:                1
+  cannon:             2
+  shuriken:           3
+  longbow:            4
+  animator:          10
+  animator_ii:       11

@@ -1817,31 +1817,31 @@ void LoadPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone)
     PMaster->PPet = PPet;
 }
 
-auto CheckPetModType(CBattleEntity* PPet, PetModType petmod) -> bool
+auto CheckPetModType(CBattleEntity* PPet, xi::PetModType petmod) -> bool
 {
-    if (petmod == PetModType::All)
+    if (petmod == xi::PetModType::All)
     {
         return true;
     }
 
     if (auto* PPetEntity = dynamic_cast<CPetEntity*>(PPet))
     {
-        if (petmod == PetModType::Avatar && PPetEntity->getPetType() == xi::PetType::Avatar)
+        if (petmod == xi::PetModType::Avatar && PPetEntity->getPetType() == xi::PetType::Avatar)
         {
             return true;
         }
-        if (petmod == PetModType::Wyvern && PPetEntity->getPetType() == xi::PetType::Wyvern)
+        if (petmod == xi::PetModType::Wyvern && PPetEntity->getPetType() == xi::PetType::Wyvern)
         {
             return true;
         }
-        if (petmod >= PetModType::Automaton && petmod <= PetModType::Stormwaker && PPetEntity->getPetType() == xi::PetType::Automaton)
+        if (petmod >= xi::PetModType::Automaton && petmod <= xi::PetModType::Stormwaker && PPetEntity->getPetType() == xi::PetType::Automaton)
         {
-            if (petmod == PetModType::Automaton || (uint16)petmod + 28 == (uint16) static_cast<CAutomatonEntity*>(PPetEntity)->frame())
+            if (petmod == xi::PetModType::Automaton || (uint16)petmod + 28 == (uint16) static_cast<CAutomatonEntity*>(PPetEntity)->frame())
             {
                 return true;
             }
         }
-        if (petmod == PetModType::Luopan && PPetEntity->getPetType() == xi::PetType::Luopan)
+        if (petmod == xi::PetModType::Luopan && PPetEntity->getPetType() == xi::PetType::Luopan)
         {
             return true;
         }
