@@ -59,6 +59,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/database_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/ecosystems_tree_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/experience_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/items_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/job_points_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/merits_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_spell_lists_dataset_tests.cpp
