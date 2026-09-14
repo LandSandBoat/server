@@ -22,7 +22,7 @@ Retail packet captures are essential for accurate migrations. They provide the e
 ### Global Registries (Lua Enums)
 - **Quest IDs:** `scripts/globals/quests.lua`.
 - **Mission IDs:** `scripts/globals/missions.lua`.
-- **Item Constants:** `scripts/enum/item.lua`.
+- **Item Constants:** `data/items.yaml` (generates `xi.item`).
 - **Key Item Constants:** `data/enums/key_item.yaml`.
 - **Zone Constants:** `data/enums/zone.yaml`, generated into `xi.zone`.
 

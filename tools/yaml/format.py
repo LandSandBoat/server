@@ -61,6 +61,7 @@ def cmake_python():
 try:
     import yaml as pyyaml
     from ruamel.yaml import YAML
+    from ruamel.yaml.emitter import Emitter
     from ruamel.yaml.representer import RoundTripRepresenter
 except ImportError as exc:
     # Retry through the build's interpreter, which has the deps installed.
@@ -99,8 +100,19 @@ def represent_str(dumper, data):
     return RoundTripRepresenter.represent_str(dumper, data)
 
 
+class FlowQuestionMarkEmitter(Emitter):
+    """Keep quotes on a string that starts with `?` inside a flow collection; pyyaml rejects it plain."""
+
+    def choose_scalar_style(self):
+        style = super().choose_scalar_style()
+        if style == "" and self.flow_level and self.event.value.startswith("?"):
+            return "'"
+        return style
+
+
 def normalize(text):
     ruamel = YAML()
+    ruamel.Emitter = FlowQuestionMarkEmitter
     ruamel.indent(mapping=2, sequence=4, offset=2)
     ruamel.width = 4096  # never wrap
     ruamel.preserve_quotes = False  # normalize quote style

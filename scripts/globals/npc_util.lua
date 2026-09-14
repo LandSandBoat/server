@@ -246,7 +246,7 @@ end
         npcUtil.giveItem(player, { { xi.item.CHUNK_OF_COPPER_ORE, 2 } })                                   -- copper ore x2
         npcUtil.giveItem(player, { { xi.item.CHUNK_OF_COPPER_ORE, 12 }, { xi.item.CHUNK_OF_TIN_ORE, 3 } }) -- copper ore x12 tin ore x3
         npcUtil.giveItem(target, { { xi.item.CHUNK_OF_COPPER_ORE, math.randomInt(3, 15) } })                  -- random 3-15 copper ores
-        enum can be found in scripts/enum/item.lua
+        enum can be found in data/items.yaml
 
     params (table) can contain the following parameters:
 

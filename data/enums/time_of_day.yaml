@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Hours the time_of_day latent is active in.
+meta:
+  cpp:
+    underlying: uint8_t
+
+values:
+  daytime:      0 # 06:00 to 18:00
+  nighttime:    1 # 18:00 to 06:00
+  dusk_to_dawn: 2 # 17:00 to 07:00

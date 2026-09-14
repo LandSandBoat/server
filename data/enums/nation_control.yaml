@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Whose region the nation_control latent is active in.
+meta:
+  cpp:
+    underlying: uint8_t
+
+values:
+  own_nation:   0
+  other_nation: 1

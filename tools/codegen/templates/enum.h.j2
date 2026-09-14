@@ -44,7 +44,7 @@ struct EnumTraits<xi::{{ cls_name }}>
 
     static constexpr std::array<std::pair<std::string_view, xi::{{ cls_name }}>, {{ values|length }}> kEntries{ {
 {% for key in values %}
-        std::pair{ std::string_view{ {{ "%-*s"|format(quote_width, '"' + key + '"') }} }, xi::{{ cls_name }}::{{ cpp_names[key] }} },
+        std::pair{ std::string_view{ {{ "%-*s"|format(literal_width, '"%s", %d'|format(key, key|length)) }} }, xi::{{ cls_name }}::{{ cpp_names[key] }} },
 {% endfor %}
     } };
 
