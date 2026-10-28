@@ -14160,6 +14160,51 @@ mob_skills:
       affects: [hostile]
       sphere:  {origin: caster, radius: 30}
 
+  # TODO: Retail closes Light when Scythe follows Malison, which no property pair gives along with Darkness the other way.
+  salvation_scythe_1:
+    id:         2486
+    name:       salvation_scythe
+    animation:  259
+    ready_time: 1500
+    range:      7
+    skillchain: [gravitation]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  salvation_scythe_2:
+    id:         2487
+    name:       salvation_scythe
+    animation:  259
+    ready_time: 1500
+    range:      7
+    skillchain: [gravitation]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  divine_malison_1:
+    id:         2488
+    name:       divine_malison
+    animation:  258
+    ready_time: 1500
+    range:      7
+    skillchain: [distortion]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  divine_malison_2:
+    id:         2489
+    name:       divine_malison
+    animation:  258
+    ready_time: 1500
+    range:      7
+    skillchain: [distortion]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
   ice_overload:
     id:        2491
     animation: 1729
