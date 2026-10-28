@@ -60,6 +60,7 @@ templates:
     display_name: Shiva_Prime
     species:      shiva
     type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_tbi
     attributes:
       combat:
         skill: great_axe
@@ -80,7 +81,8 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4000
+        hp: 5300
+    content: asa
 
   Shiva_Prime_TBI:
     id:           4642

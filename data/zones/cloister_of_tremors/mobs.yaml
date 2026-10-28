@@ -64,6 +64,7 @@ templates:
     display_name: Titan_Prime
     species:      titan
     type:         [notorious, battlefield]
+    skill_list:   avatar_titan_tbe
     attributes:
       combat:
         skill: great_axe
@@ -85,7 +86,8 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4000
+        hp: 5300
+    content: asa
 
   Titan_Prime_HTBF:
     id:           6954
