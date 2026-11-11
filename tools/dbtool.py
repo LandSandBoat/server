@@ -231,6 +231,8 @@ player_data = [
     "chars.sql",
     "chocobo_race_quills.sql",
     "chocobo_race_results.sql",
+    "conflict_entries.sql",
+    "conflict_instances.sql",
     "conquest_system.sql",
     "delivery_box.sql",
     "fishing_contest.sql",
