@@ -28,6 +28,9 @@ xi.conflict.vanaTime =
     MINUTES_PER_DAY = 1440,
 }
 
+-- The lowest nation rank that may take part.
+xi.conflict.minimumRank = 3
+
 xi.conflict.currentVanaTimestamp = function()
     return VanadielUniqueDay() * xi.conflict.vanaTime.MINUTES_PER_DAY + VanadielHour() * 60 + VanadielMinute()
 end
