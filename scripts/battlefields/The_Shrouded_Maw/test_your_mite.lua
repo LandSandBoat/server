@@ -9,6 +9,7 @@ local ID = zones[xi.zone.THE_SHROUDED_MAW]
 local content = Battlefield:new({
     zoneId           = xi.zone.THE_SHROUDED_MAW,
     battlefieldId    = xi.battlefield.id.TEST_YOUR_MITE,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 40,
     timeLimit        = utils.minutes(30),
@@ -16,7 +17,10 @@ local content = Battlefield:new({
     entryNpc         = 'MC_Entrance',
     exitNpc          = 'Memento_Circle',
     requiredKeyItems = { xi.keyItem.ASTRAL_COVENANT, message = ID.text.ASTRAL_DISINTEGRATES },
-    grantXP          = 3000,
+
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
 })
 
 content:addEssentialMobs({ 'Pasuk' })

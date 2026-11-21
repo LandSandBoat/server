@@ -9,6 +9,7 @@ local mineShaft2716ID = zones[xi.zone.MINE_SHAFT_2716]
 local content = Battlefield:new({
     zoneId           = xi.zone.MINE_SHAFT_2716,
     battlefieldId    = xi.battlefield.id.BIONIC_BUG,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(30),
@@ -16,7 +17,10 @@ local content = Battlefield:new({
     entryNpc         = '_0d0',
     exitNpcs         = { '_0d1', '_0d2', '_0d3' },
     requiredKeyItems = { xi.keyItem.SHAFT_2716_OPERATING_LEVER, message = mineShaft2716ID.text.SNAPS_IN_TWO, },
-    grantXP          = 3000,
+
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
 })
 
 content:addEssentialMobs({ 'Bugboy' })

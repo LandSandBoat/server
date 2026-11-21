@@ -9,6 +9,7 @@ local spireOfMeaID = zones[xi.zone.SPIRE_OF_MEA]
 local content = Battlefield:new({
     zoneId           = xi.zone.SPIRE_OF_MEA,
     battlefieldId    = xi.battlefield.id.PLAYING_HOST,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 30,
     timeLimit        = utils.minutes(30),
@@ -16,7 +17,11 @@ local content = Battlefield:new({
     entryNpc         = '_0l0',
     exitNpcs         = { '_0l1', '_0l2', '_0l3' },
     requiredKeyItems = { xi.keyItem.CENSER_OF_ANIMUS, message = spireOfMeaID.text.FADES_INTO_NOTHINGNESS },
-    grantXP          = 3000,
+
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
+
     armouryCrates    =
     {
         spireOfMeaID.mob.ENVIER + 4,

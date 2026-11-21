@@ -8,6 +8,7 @@ local boneyardGullyID = zones[xi.zone.BONEYARD_GULLY]
 local content = Battlefield:new({
     zoneId           = xi.zone.BONEYARD_GULLY,
     battlefieldId    = xi.battlefield.id.SHEEP_IN_ANTLIONS_CLOTHING,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(15),
@@ -21,7 +22,10 @@ local content = Battlefield:new({
         boneyardGullyID.mob.TUCHULCHA + 10,
         boneyardGullyID.mob.TUCHULCHA + 16,
     },
-    grantXP = 2500,
+
+    grantXP            = 2500,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
 })
 
 content.groups =

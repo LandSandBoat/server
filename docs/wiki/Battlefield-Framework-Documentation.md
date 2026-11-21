@@ -16,6 +16,7 @@ A battlefield is defined by using `Battlefield:new()` or one of the subclasses s
 local content = Battlefield:new({
     zoneId           = xi.zone.BEARCLAW_PINNACLE,
     battlefieldId    = xi.battlefield.id.BROTHERS,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(30),
@@ -23,7 +24,10 @@ local content = Battlefield:new({
     entryNpc         = "Wind_Pillar_4",
     exitNpc          = "Wind_Pillar_Exit",
     requiredKeyItems = { xi.keyItem.ZEPHYR_FAN, message = ID.text.ZEPHYR_RIPS },
-    grantXP          = 3500,
+
+    grantXP            = 3500,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
 })
 ```
 
@@ -143,6 +147,8 @@ end
 - **requiredKeyItems**: Key items required to be able to enter the battlefield - these are removed upon entry (optional)
 - **title**: Title given to players upon victory (optional)
 - **grantXP**: Amount of XP to grant upon victory (optional)
+- **grantXPAtCrate**: If true, the crate pays grantXP instead of the victory cutscene. Needs recommendedPlayers. Defaults to false. (optional)
+- **recommendedPlayers**: The largest group that gets the full grantXP at the crate. Larger groups get less EXP per player. (optional)
 - **lossEventParams**: Parameters given to the loss event (32002). Defaults to none. (optional)
 
 #### BattlefieldMission Parameters

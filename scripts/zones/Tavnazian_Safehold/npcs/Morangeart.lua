@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
         if player:hasKeyItem(xi.keyItem.MONARCH_BEARD) then
             player:startEvent(520)
         else
-            if monarchBeardCD < VanadielTime() then
+            if monarchBeardCD <= VanadielTime() then
                 player:startEvent(521)
             else
                 player:startEvent(522, monarchBeardCD)
@@ -29,9 +29,13 @@ entity.onEventUpdate = function(player, csid, option)
 end
 
 entity.onEventFinish = function(player, csid, option)
-    if csid == 521 then
+    if
+        csid == 521 and
+        player:getCurrentMission(xi.mission.log_id.COP) > xi.mission.id.cop.AN_ETERNAL_MELODY and
+        not player:hasKeyItem(xi.keyItem.MONARCH_BEARD) and
+        player:getCharVar('[ENM]MonarchBeard') <= VanadielTime()
+    then
         npcUtil.giveKeyItem(player, xi.keyItem.MONARCH_BEARD)
-        player:setCharVar('[ENM]MonarchBeard', VanadielTime() + (xi.settings.main.ENM_COOLDOWN * 3600)) -- Current time + (ENM_COOLDOWN*1hr in seconds)
     end
 end
 

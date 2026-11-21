@@ -7,6 +7,7 @@
 local content = Battlefield:new({
     zoneId           = xi.zone.BONEYARD_GULLY,
     battlefieldId    = xi.battlefield.id.LIKE_THE_WIND,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(15),
@@ -15,7 +16,9 @@ local content = Battlefield:new({
     exitNpcs         = { '_082', '_084', '_086' },
     requiredKeyItems = { xi.keyItem.MIASMA_FILTER },
 
-    grantXP = 2000,
+    grantXP            = 2000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 3,
 
     experimental = true,
 })
