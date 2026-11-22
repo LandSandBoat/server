@@ -50,6 +50,8 @@
 #include "map/packets/c2s/0x037_item_use.h"
 #include "map/packets/c2s/0x03a_item_stack.h"
 #include "map/packets/c2s/0x03d_black_edit.h"
+#include "map/packets/c2s/0x04d_pbx.h"
+#include "map/packets/c2s/0x04e_auc.h"
 #include "map/packets/c2s/0x051_equipset_set.h"
 #include "map/packets/c2s/0x053_lockstyle.h"
 #include "map/packets/c2s/0x058_recipe.h"
@@ -489,6 +491,81 @@ auto CLuaClientEntityPairActions::recipeDetails(const uint16 craftId, const uint
     parent_->packets().sendBasicPacket(*packet);
 
     return parent_->packets().recipeDetails();
+}
+
+/************************************************************************
+ *  Function: auctionSell()
+ *  Purpose : Emits packet to list an inventory item on the auction house.
+ *  Example : player.actions:auctionSell(1, 1000, true)
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::auctionSell(const uint8 invSlot, const uint32 price, const bool stack) const
+{
+    const auto packet                  = parent_->packets().createPacket<GP_CLI_COMMAND_AUC>();
+    auto*      listing                 = packet->as<GP_CLI_COMMAND_AUC>();
+    listing->Command                   = GP_CLI_COMMAND_AUC_COMMAND::LotIn;
+    listing->Param.LotIn.LimitPrice    = price;
+    listing->Param.LotIn.ItemWorkIndex = invSlot;
+    listing->Param.LotIn.ItemStacks    = static_cast<uint32>(!stack);
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: auctionBuy()
+ *  Purpose : Emits packet to bid on an auction house item.
+ *  Example : player.actions:auctionBuy(xi.item.FIRE_CRYSTAL, 1000, true)
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::auctionBuy(const uint16 itemId, const uint32 price, const bool stack) const
+{
+    const auto packet         = parent_->packets().createPacket<GP_CLI_COMMAND_AUC>();
+    auto*      bid            = packet->as<GP_CLI_COMMAND_AUC>();
+    bid->Command              = GP_CLI_COMMAND_AUC_COMMAND::Bid;
+    bid->Param.Bid.BidPrice   = price;
+    bid->Param.Bid.ItemNo     = itemId;
+    bid->Param.Bid.ItemStacks = static_cast<uint32>(!stack);
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: deliveryBoxOpen()
+ *  Purpose : Emits packet to open the incoming delivery box.
+ *  Example : player.actions:deliveryBoxOpen()
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::deliveryBoxOpen() const
+{
+    const auto packet = parent_->packets().createPacket<GP_CLI_COMMAND_PBX>();
+    auto*      open   = packet->as<GP_CLI_COMMAND_PBX>();
+    open->Command     = std::to_underlying(GP_CLI_COMMAND_PBX_COMMAND::PostOpen);
+    open->BoxNo       = std::to_underlying(GP_CLI_COMMAND_PBX_BOXNO::None);
+    open->PostWorkNo  = -1;
+    open->ItemWorkNo  = -1;
+    open->ItemStacks  = -1;
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: deliveryBoxReceive()
+ *  Purpose : Emits packet to pull the next delivery into a slot of the open incoming box.
+ *  Example : player.actions:deliveryBoxReceive(0)
+ *  Notes   : The server answers on the next tick, read it with player.packets:deliveries()
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::deliveryBoxReceive(const uint8 boxSlot) const
+{
+    const auto packet   = parent_->packets().createPacket<GP_CLI_COMMAND_PBX>();
+    auto*      receive  = packet->as<GP_CLI_COMMAND_PBX>();
+    receive->Command    = std::to_underlying(GP_CLI_COMMAND_PBX_COMMAND::Recv);
+    receive->BoxNo      = std::to_underlying(GP_CLI_COMMAND_PBX_BOXNO::Incoming);
+    receive->PostWorkNo = static_cast<int8>(boxSlot);
+    receive->ItemWorkNo = 1;
+    receive->ItemStacks = -1;
+
+    parent_->packets().sendBasicPacket(*packet);
 }
 
 /************************************************************************
@@ -1469,6 +1546,10 @@ void CLuaClientEntityPairActions::Register()
     SOL_REGISTER("recipeRandom", CLuaClientEntityPairActions::recipeRandom);
     SOL_REGISTER("recipeList", CLuaClientEntityPairActions::recipeList);
     SOL_REGISTER("recipeDetails", CLuaClientEntityPairActions::recipeDetails);
+    SOL_REGISTER("auctionSell", CLuaClientEntityPairActions::auctionSell);
+    SOL_REGISTER("auctionBuy", CLuaClientEntityPairActions::auctionBuy);
+    SOL_REGISTER("deliveryBoxOpen", CLuaClientEntityPairActions::deliveryBoxOpen);
+    SOL_REGISTER("deliveryBoxReceive", CLuaClientEntityPairActions::deliveryBoxReceive);
     SOL_REGISTER("shopBuy", CLuaClientEntityPairActions::shopBuy);
     SOL_REGISTER("inviteToParty", CLuaClientEntityPairActions::inviteToParty);
     SOL_REGISTER("formAlliance", CLuaClientEntityPairActions::formAlliance);

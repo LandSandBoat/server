@@ -80,6 +80,12 @@ public:
     auto recipeList(uint16 craftId, uint16 level, uint16 offset) const -> sol::table;
     auto recipeDetails(uint16 craftId, uint16 level, uint16 index) const -> sol::table;
 
+    void auctionSell(uint8 invSlot, uint32 price, bool stack) const;
+    void auctionBuy(uint16 itemId, uint32 price, bool stack) const;
+
+    void deliveryBoxOpen() const;
+    void deliveryBoxReceive(uint8 boxSlot) const;
+
     void shopBuy(uint16 shopSlot, uint32 quantity) const;
 
     void moveItem(uint8 srcContainer, uint8 srcSlot, uint8 dstContainer, uint32 quantity, sol::optional<uint8> dstSlot) const;

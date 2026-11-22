@@ -49,6 +49,7 @@ public:
     auto guildList(uint16 packetId) const -> sol::table;
     auto recipeList() const -> sol::table;
     auto recipeDetails() const -> sol::table;
+    auto deliveries() const -> sol::table;
     void clear() const;
 
     static void Register();

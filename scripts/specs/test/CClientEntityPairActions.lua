@@ -300,6 +300,33 @@ end
 function CClientEntityPairActions:recipeDetails(craftId, level, index)
 end
 
+---List an inventory item on the auction house
+---@param invSlot integer Inventory slot of the item
+---@param price integer Asking price
+---@param stack boolean Whether to sell a whole stack
+---@return nil
+function CClientEntityPairActions:auctionSell(invSlot, price, stack)
+end
+
+---Bid on an auction house item
+---@param itemId xi.item Item ID
+---@param price integer Bid
+---@param stack boolean Whether to buy a whole stack
+---@return nil
+function CClientEntityPairActions:auctionBuy(itemId, price, stack)
+end
+
+---Open the incoming delivery box
+---@return nil
+function CClientEntityPairActions:deliveryBoxOpen()
+end
+
+---Pull the next delivery into a slot of the open incoming box. The server answers on the next tick, read it with packets:deliveries().
+---@param boxSlot integer Box slot, from 0 to 7
+---@return nil
+function CClientEntityPairActions:deliveryBoxReceive(boxSlot)
+end
+
 ---Buy from the currently open shop
 ---@param shopSlot integer Index into the shop's item list
 ---@param quantity integer Amount to buy

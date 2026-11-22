@@ -27,11 +27,14 @@
 #include "lua/lua_client_entity_pair.h"
 #include "lua/lua_simulation.h"
 #include "lua/sol_bindings.h"
+#include "map/items.h"
 #include "map/map_engine.h"
 #include "map/map_networking.h"
 #include "map/packets/c2s/0x00a_login.h"
+#include "map/packets/c2s/0x04d_pbx.h"
 #include "map/packets/s2c/0x028_battle2.h"
 #include "map/packets/s2c/0x031_recipe.h"
+#include "map/packets/s2c/0x04b_pbx_result.h"
 #include "map/packets/s2c/0x083_guild_buylist.h"
 #include "packets/c2s/0x011_zone_transition.h"
 #include "test_char.h"
@@ -338,6 +341,47 @@ auto CLuaClientEntityPairPackets::recipeDetails() const -> sol::table
 }
 
 /************************************************************************
+ *  Function: deliveries()
+ *  Purpose : Decode the items pulled into the incoming delivery box into { itemId, quantity, soldItemId, soldQuantity }
+ *  Example : local deliveries = player.packets:deliveries()
+ *  Notes   : The sold fields are only set on auction house proceeds
+ ************************************************************************/
+
+auto CLuaClientEntityPairPackets::deliveries() const -> sol::table
+{
+    auto table = lua.create_table();
+
+    for (auto&& pkt : parent_->testChar()->entity()->getPacketList())
+    {
+        if (pkt->getType() != std::to_underlying(PacketS2C::GP_SERV_COMMAND_PBX_RESULT))
+        {
+            continue;
+        }
+
+        const auto& body = pkt->ref<GP_SERV_COMMAND_PBX_RESULT::PacketData>(sizeof(GP_SERV_HEADER));
+        if (body.Command != std::to_underlying(GP_CLI_COMMAND_PBX_COMMAND::Recv) || body.State.ItemNo == 0)
+        {
+            continue;
+        }
+
+        auto row        = lua.create_table();
+        row["itemId"]   = body.State.ItemNo;
+        row["quantity"] = body.State.Stack;
+
+        if (body.State.ItemNo == GIL)
+        {
+            const auto sale     = static_cast<uint32>(body.State.box_state.pbox.Send.ItemWorkNo);
+            row["soldItemId"]   = sale & 0xFFFF;
+            row["soldQuantity"] = sale >> 16;
+        }
+
+        table.add(row);
+    }
+
+    return table;
+}
+
+/************************************************************************
  *  Function: clear()
  *  Purpose : Clear all packets from the player's packet list
  *  Example : packets:clear()
@@ -355,5 +399,6 @@ void CLuaClientEntityPairPackets::Register()
     SOL_REGISTER("send", CLuaClientEntityPairPackets::send);
     SOL_REGISTER("getIncoming", CLuaClientEntityPairPackets::getIncoming);
     SOL_REGISTER("actionPackets", CLuaClientEntityPairPackets::actionPackets);
+    SOL_REGISTER("deliveries", CLuaClientEntityPairPackets::deliveries);
     SOL_REGISTER("clear", CLuaClientEntityPairPackets::clear);
 }
