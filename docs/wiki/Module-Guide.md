@@ -239,8 +239,7 @@ SQL modules are additional SQL files that are run at the end of `dbtool.py` upda
 `dbtool` will look them up and load them for you, so they still need to be enabled with `init.txt`.
 
 ```sql
--- Removes the level requirement from pet food
-UPDATE item_equipment SET level = 0 WHERE name = "pet_food_alpha";
-UPDATE item_equipment SET level = 0 WHERE name = "pet_food_beta";
+-- Doubles the guild points each turn-in item can give per day
+UPDATE guild_item_points SET max_points = max_points * 2;
 -- ...
 ```

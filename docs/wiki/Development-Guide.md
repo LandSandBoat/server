@@ -794,19 +794,19 @@ Our SQL tables are big and confusing, and they are also modified by hand. It can
 Without a comment, this entry is not easily human-readable:
 
 ```sql
-INSERT INTO `item_mods` VALUES (10250,1,1);
+INSERT INTO `guild_item_points` VALUES (0,4360,0,24,3600,0);
 ```
 
 So we instead store it as:
 
 ```sql
-INSERT INTO `item_mods` VALUES (10250,1,1); -- DEF: 1
+INSERT INTO `guild_item_points` VALUES (0,4360,0,24,3600,0); -- Bastore Sardine (24 / 3600)
 ```
 
-Conversely, the `Fire Crystal` item doesn't need any additional comments because it has a name field:
+Conversely, the `Banquet Table` recipe doesn't need any additional comments because it has a name field:
 
 ```sql
-INSERT INTO `item_usable` VALUES (4096,'fire_crystal',1,0,0,0,0,0,0,0);
+INSERT INTO `synth_recipes` VALUES (1,0,0,1,0,0,0,0,0,0,0,4099,4241,3553,3554,3555,0,0,0,0,0,3653,3653,3653,3653,1,1,1,1,'Banquet Table','ABYSSEA');
 ```
 
 The format of the comment isn't massively important, but it is preferred not to use ';' as a seperator in the middle of your comment. This is a little confusing, as it's the statement-terminator in SQL.
@@ -821,9 +821,14 @@ In general, it is preferred to comment out the entire row rather than only leavi
 - By having the partial data but commenting it out, it remains obviously incomplete and the next editor can more easily see what needs to happen.
 - Example:
 
-```sql
--- Missing model, looks like a fish. Just kidding this doesn't exist and is only a made up example
--- INSERT INTO `item_equipment` VALUES (65534,'holy_moly_mace',43,0,1048645,???,0,0,3,0,0);
+```yaml
+# Missing model, looks like a fish. Just kidding this doesn't exist and is only a made up example
+# holy_moly_mace:
+#   id:   65534
+#   type: weapon
+#   equipment:
+#     level: 43
+#     model: ???
 ```
 
 **_And absolutely never substitute item modifiers!_**
