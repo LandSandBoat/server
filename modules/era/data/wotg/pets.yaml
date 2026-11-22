@@ -1,0 +1,17 @@
+# Jug pets used Sic, not Ready, before the November 2009 update.
+# https://www.bg-wiki.com/ffxi/Version_Update_(11/09/2009)
+# Sic picks from the pet's skills. Later updates added these moves.
+
+pets:
+  hare:
+    skills:
+      wild_carrot: null
+  snow_hare:
+    shared_skills: [foot_kick, whirl_claws]
+  tiger:
+    skills:
+      crossthrash:     null
+      predatory_glare: null
+  fly:
+    skills:
+      somersault: null

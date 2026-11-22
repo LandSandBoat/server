@@ -40,8 +40,6 @@ struct MobSkillList
 {
     uint16                                                    id{};
     std::optional<std::vector<yaml::EnumToken<xi::MobSkill>>> skills;
-    // Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-    std::optional<std::vector<uint16>> abilities;
 };
 
 struct Document
@@ -58,7 +56,6 @@ struct glz::json_schema<xi::data::datasets::mob_skill_lists::wire::MobSkillList>
 {
     glz::schema id{ .description = "Skill list ID. Mob templates, mob_pools and the SKILL_LIST mob mod use this ID.", .minimum = 1L, .maximum = 65535L };
     glz::schema skills{ .description = "Mob skills in the list.", .uniqueItems = true };
-    glz::schema abilities{ .description = "Job ability IDs of a jug pet's Ready moves. A list has skills or abilities, not both.", .uniqueItems = true };
 };
 
 template <>

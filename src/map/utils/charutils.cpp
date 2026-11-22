@@ -3371,12 +3371,15 @@ void BuildingCharPetAbilityTable(CCharEntity* PChar, CPetEntity* PPet, uint32 Pe
             }
         }
     }
-    // Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-    if (PPet->getPetType() == PET_TYPE::JUG_PET && !hasAbility(PChar, std::to_underlying(xi::JobAbility::Sic)) && PChar->GetMLevel() >= 25)
+
+    const auto* petInfo = petutils::GetPetInfo(PetID);
+    const auto* sic     = ability::GetAbility(xi::JobAbility::Sic);
+    const bool  usesSic = sic && sic->hasAddType(xi::AbilityAddType::JugPet);
+    if (petInfo && PPet->getPetType() == PET_TYPE::JUG_PET && !usesSic && PChar->GetMLevel() >= 25)
     {
-        for (const auto abilityId : battleutils::GetMobSkillListAbilities(PPet->m_MobSkillList))
+        for (const auto skill : petInfo->skills)
         {
-            addPetAbility(PChar, abilityId - std::to_underlying(xi::JobAbility::HealingRuby));
+            addPetAbility(PChar, std::to_underlying(skill) - std::to_underlying(xi::JobAbility::HealingRuby));
         }
     }
 

@@ -16452,6 +16452,18 @@ mob_skills:
     id:        3044 # Capture needed
     animation: 2788
 
+  concentric_pulse:
+    id:        3045
+    animation: 2213
+
+  mending_halation:
+    id:        3051
+    animation: 2211
+
+  radial_arcana:
+    id:        3052
+    animation: 2212
+
   root_of_the_problem:
     id:         3057
     animation:  2205

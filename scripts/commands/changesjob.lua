@@ -39,7 +39,7 @@ commandObj.onTrigger = function(player, jobId, level)
 
     if jobId == xi.job.PUP then
         if player:getAutomatonName() == '' then
-            player:setPetName(xi.petType.AUTOMATON, xi.petName.MK_IV)
+            player:setPetName(xi.petType.AUTOMATON, 288) -- Mk.IV
         end
 
         if not player:hasAttachment(xi.item.HARLEQUIN_FRAME) then

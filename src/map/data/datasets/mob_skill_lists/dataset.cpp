@@ -49,15 +49,8 @@ auto Dataset::decode(const std::string_view text) -> Records
             throw std::runtime_error(fmt::format("mob skill list ID {} is used twice", source.id));
         }
 
-        // Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-        if (source.skills && source.abilities)
-        {
-            throw std::runtime_error(fmt::format("{} has both skills and abilities", key));
-        }
-
         MobSkillListData record{
-            .Id        = static_cast<xi::MobSkillList>(source.id),
-            .Abilities = source.abilities.value_or(std::vector<uint16>{}),
+            .Id = static_cast<xi::MobSkillList>(source.id),
         };
 
         std::unordered_set<xi::MobSkill> skills;
@@ -70,12 +63,6 @@ auto Dataset::decode(const std::string_view text) -> Records
             }
 
             record.Skills.emplace_back(skill);
-        }
-
-        // Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-        if (std::unordered_set<uint16>{ record.Abilities.begin(), record.Abilities.end() }.size() != record.Abilities.size())
-        {
-            throw std::runtime_error(fmt::format("{} lists an ability twice", key));
         }
 
         records.Lists.emplace_back(std::move(record));

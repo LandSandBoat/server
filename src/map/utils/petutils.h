@@ -27,10 +27,13 @@
 #include "data/enums/damage_type.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/mob_spell_list.h"
+#include "data/enums/pet_skill.h"
 #include "data/enums/skill_type.h"
 #include "modifier.h"
 
+#include <map>
 #include <string>
+#include <vector>
 
 enum PETID
 {
@@ -168,7 +171,7 @@ enum PETID
 
 struct Pet_t
 {
-    uint16        PetID; // ID in pet_list.sql
+    uint16        PetID; // id in data/pets.yaml
     look_t        look;
     std::string   name;
     xi::Ecosystem EcoSystem;
@@ -205,10 +208,11 @@ struct Pet_t
     uint8 evaRank;
     uint8 accRank;
 
-    uint16 m_MobSkillList;
+    uint16                        m_MobSkillList;
+    std::vector<xi::PetSkill>     skills;
+    std::map<uint16, std::string> names; // names a player can give it, keyed by the client name id
 
     // magic stuff
-    bool             hasSpellScript;
     xi::MobSpellList spellList;
 
     // resists
@@ -277,7 +281,6 @@ struct Pet_t
     , evaRank(0)
     , accRank(0)
     , m_MobSkillList(0)
-    , hasSpellScript(false)
     , spellList(xi::MobSpellList::None)
     , slash_sdt(0)
     , pierce_sdt(0)
@@ -322,6 +325,7 @@ namespace petutils
 
 void LoadPetList();
 void FreePetList();
+auto GetPetName(uint32 petId, uint16 nameId) -> std::string;
 
 void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone);
 void SpawnMobPet(CBattleEntity* PMaster, uint32 PetID, bool preserveName = false);

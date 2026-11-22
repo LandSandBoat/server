@@ -50,6 +50,7 @@
 #include "data/datasets/animation_locks/dataset.h"
 #include "data/datasets/mob_skill_lists/dataset.h"
 #include "data/datasets/mob_skills/dataset.h"
+#include "data/datasets/pets/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
 #include "data/enums/claim_type.h"
@@ -306,32 +307,54 @@ void LoadMobSkillsList()
 
 void LoadPetSkillsList()
 {
-    // Load all pet skills
-    const auto rset = db::preparedStmt("SELECT pet_skill_id, pet_anim_id, pet_skill_name, "
-                                       "pet_skill_aoe, pet_skill_radius, pet_skill_distance, pet_anim_time, pet_prepare_time, "
-                                       "pet_valid_targets, pet_message, pet_skill_flag, pet_skill_param, pet_skill_finish_category, knockback, primary_sc, secondary_sc, tertiary_sc, mob_skill_id "
-                                       "FROM pet_skills");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    const auto pets = xi::data::loadDataset<xi::data::datasets::pets::Dataset>();
+    for (const auto& entry : pets.Skills)
     {
-        auto* PPetSkill = new CPetSkill(rset->get<uint16>("pet_skill_id"));
+        auto* PPetSkill = new CPetSkill(std::to_underlying(entry.Id));
 
-        PPetSkill->setAnimationID(rset->get<uint16>("pet_anim_id"));
-        PPetSkill->setName(rset->get<std::string>("pet_skill_name"));
-        PPetSkill->setAoe(rset->get<uint8>("pet_skill_aoe"));
-        PPetSkill->setRadius(rset->get<uint8>("pet_skill_radius"));
-        PPetSkill->setDistance(rset->get<float>("pet_skill_distance"));
-        PPetSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("pet_anim_time")));
-        PPetSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("pet_prepare_time")));
-        PPetSkill->setValidTargets(rset->get<xi::TargetType>("pet_valid_targets"));
-        PPetSkill->setMsg(rset->get<xi::MsgBasic>("pet_message"));
-        PPetSkill->setFlag(rset->get<uint8>("pet_skill_flag"));
-        PPetSkill->setParam(rset->get<int16>("pet_skill_param"));
-        PPetSkill->setSkillFinishCategory(rset->get<uint8>("pet_skill_finish_category"));
-        PPetSkill->setKnockback(rset->get<uint8>("knockback"));
-        PPetSkill->setPrimarySkillchain(rset->get<uint8>("primary_sc"));
-        PPetSkill->setSecondarySkillchain(rset->get<uint8>("secondary_sc"));
-        PPetSkill->setTertiarySkillchain(rset->get<uint8>("tertiary_sc"));
-        PPetSkill->setMobSkillID(rset->get<uint16>("mob_skill_id"));
+        PPetSkill->setAnimationID(entry.Animation);
+        PPetSkill->setName(entry.Name);
+        PPetSkill->setRadius(entry.MasterRange);
+        if (const auto& aoe = entry.Aoe)
+        {
+            if (const auto* sphere = std::get_if<xi::data::AoeSphereData>(&aoe->Shape))
+            {
+                auto origin = AOE_RADIUS::TARGET;
+                if (sphere->Origin == xi::SphereOrigin::Caster)
+                {
+                    origin = AOE_RADIUS::ATTACKER;
+                }
+
+                PPetSkill->setAoe(static_cast<uint8>(origin));
+                PPetSkill->setRadius(static_cast<uint8>(sphere->Radius));
+            }
+            else
+            {
+                PPetSkill->setAoe(CONE);
+                PPetSkill->setRadius(static_cast<uint8>(std::get<xi::data::AoeConeData>(aoe->Shape).Distance));
+            }
+        }
+
+        PPetSkill->setDistance(entry.Range);
+        PPetSkill->setAnimationTime(entry.AnimationTime);
+        PPetSkill->setActivationTime(entry.PrepareTime);
+        PPetSkill->setValidTargets(entry.Target);
+        PPetSkill->setMsg(entry.Message);
+        PPetSkill->setFlag(entry.Flags);
+        PPetSkill->setParam(entry.Param);
+        PPetSkill->setSkillFinishCategory(std::to_underlying(entry.Category));
+        PPetSkill->setKnockback(std::to_underlying(entry.Knockback));
+
+        std::array<uint8, 3> skillchains{};
+        for (std::size_t index = 0; index < entry.Skillchain.size(); ++index)
+        {
+            skillchains[index] = std::to_underlying(entry.Skillchain[index]);
+        }
+
+        PPetSkill->setPrimarySkillchain(skillchains[0]);
+        PPetSkill->setSecondarySkillchain(skillchains[1]);
+        PPetSkill->setTertiarySkillchain(skillchains[2]);
+        PPetSkill->setMobSkillID(std::to_underlying(entry.MobSkill));
         g_PPetSkillList[PPetSkill->getID()] = PPetSkill;
 
         auto filename = fmt::format("./scripts/actions/abilities/pets/{}.lua", PPetSkill->getName());
@@ -534,12 +557,6 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
 auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
     return findMobSkillList(listId).Skills;
-}
-
-// Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-auto GetMobSkillListAbilities(const uint16 listId) -> const std::vector<uint16>&
-{
-    return findMobSkillList(listId).Abilities;
 }
 
 // Gives a template's own skills a list ID, so the SKILL_LIST mob mod can point at them.

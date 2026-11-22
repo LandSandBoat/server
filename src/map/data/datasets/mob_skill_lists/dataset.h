@@ -35,8 +35,6 @@ struct MobSkillListData
 {
     xi::MobSkillList          Id{};
     std::vector<xi::MobSkill> Skills{};
-    // Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
-    std::vector<uint16> Abilities{}; // job ability IDs of a jug pet's Ready moves
 };
 
 struct MobSkillLists

@@ -34,7 +34,7 @@ CPetSkill::CPetSkill(uint16 id)
 , m_ActivationTime(0s)
 , m_ValidTarget(xi::TargetType::None)
 , m_Message(xi::MsgBasic::None)
-, m_Flag(0)
+, m_Flag(xi::MobSkillFlag::None)
 , m_Param(0)
 , m_SkillFinishCategory(0)
 , m_knockback(0)
@@ -77,24 +77,24 @@ auto CPetSkill::isSingle() const -> bool
 auto CPetSkill::isTpFreeSkill() const -> bool
 {
     // Do not remove users TP when using the skill
-    return m_Flag & std::to_underlying(xi::MobSkillFlag::NoTpCost);
+    return (m_Flag & xi::MobSkillFlag::NoTpCost) != xi::MobSkillFlag::None;
 }
 
 auto CPetSkill::isAstralFlow() const -> bool
 {
-    return m_Flag & std::to_underlying(xi::MobSkillFlag::AstralFlow);
+    return (m_Flag & xi::MobSkillFlag::AstralFlow) != xi::MobSkillFlag::None;
 }
 
 auto CPetSkill::isBloodPactRage() const -> bool
 {
     // means it is a BP Rage
-    return m_Flag & std::to_underlying(xi::MobSkillFlag::BloodpactRage);
+    return (m_Flag & xi::MobSkillFlag::BloodpactRage) != xi::MobSkillFlag::None;
 }
 
 auto CPetSkill::isBloodPactWard() const -> bool
 {
     // means it is a BP Ward
-    return m_Flag & std::to_underlying(xi::MobSkillFlag::BloodpactWard);
+    return (m_Flag & xi::MobSkillFlag::BloodpactWard) != xi::MobSkillFlag::None;
 }
 
 void CPetSkill::setID(uint16 id)
@@ -157,7 +157,7 @@ void CPetSkill::setDistance(float distance)
     m_Distance = distance;
 }
 
-void CPetSkill::setFlag(uint8 flag)
+void CPetSkill::setFlag(const xi::MobSkillFlag flag)
 {
     m_Flag = flag;
 }
@@ -257,11 +257,6 @@ auto CPetSkill::getSkillFinishCategory() const -> xi::ActionCategory
 auto CPetSkill::getMsgForAction() const -> uint16
 {
     return getID();
-}
-
-auto CPetSkill::getFlag() const -> uint8
-{
-    return m_Flag;
 }
 
 auto CPetSkill::getAoe() const -> uint8

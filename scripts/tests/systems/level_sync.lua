@@ -220,8 +220,8 @@ describe('Level Sync', function()
 
         target.actions:inviteToParty(member)
         member.actions:acceptPartyInvite()
-        target:spawnPet(xi.petId.AUTOMATON)
-        member:spawnPet(xi.petId.AUTOMATON)
+        target:spawnPet(xi.petId.HARLEQUIN_FRAME)
+        member:spawnPet(xi.petId.HARLEQUIN_FRAME)
         local targetPet = target:getPet()
         local memberPet = member:getPet()
         assert(targetPet and targetPet:getMainLvl() == 20)
@@ -278,7 +278,7 @@ describe('Level Sync', function()
         hurtPup.actions:acceptPartyInvite()
 
         for _, pup in ipairs({ fullPup, hurtPup }) do
-            pup:spawnPet(xi.petId.AUTOMATON)
+            pup:spawnPet(xi.petId.HARLEQUIN_FRAME)
             pup:addRecast(xi.recast.ABILITY, xi.recastID.ACTIVATE, 1200)
         end
 
@@ -307,8 +307,8 @@ describe('Level Sync', function()
 
         target.actions:setLevelSync(target)
 
-        pup:spawnPet(xi.petId.AUTOMATON)
-        readyPup:spawnPet(xi.petId.AUTOMATON)
+        pup:spawnPet(xi.petId.HARLEQUIN_FRAME)
+        readyPup:spawnPet(xi.petId.HARLEQUIN_FRAME)
         pup:addRecast(xi.recast.ABILITY, xi.recastID.ACTIVATE, 1200)
         local pet = pup:getPet()
         assert(pet and pet:getHP() == pet:getMaxHP())

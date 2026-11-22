@@ -38,6 +38,8 @@ Nested data components are opt-in and must be listed directly.
 For example, an `init.txt` entry for `era/data/abyssea/advanced_job_quest` loads patches relative to that directory.
 Listing `era` alone only loads the patches directly under `era/data`.
 
+List the `era/data/<expansion>` folders newest first. An older folder can remove records that a newer one patches.
+
 Patches use RFC 7396 semantics and are applied in `init.txt` order. Objects merge by key, lists are replaced whole, and `null` removes a key.
 
 ## Era Accuracy Modules
