@@ -404,7 +404,7 @@ xi.job_utils.beastmaster.useCallBeast = function(player, target, ability)
     -- Briefly put the recastId for READY/SIC (102) into a recast state to
     -- toggle charges accumulating. 102 is the shared recast id for all jug
     -- pet abilities and for SIC when using a charmed mob.
-    -- see sql/abilities_charges and sql_abilities
+    -- see the ready charges in data/abilities.yaml
     player:addRecast(xi.recast.ABILITY, 102, 1)
 end
 
@@ -514,11 +514,11 @@ xi.job_utils.beastmaster.useTame = function(player, target, ability)
                 end
             end
 
-            ability:setMsg(138) -- The x seems friendlier
+            ability:setMsg(xi.msg.basic.ACTOR_USES_ABILITY_TARGET_SEEMS_FRIENDLIER)
             target:disengage()
         else
             player:setLocalVar('Tamed_Mob', target:getID())
-            ability:setMsg(138) -- The x seems friendlier
+            ability:setMsg(xi.msg.basic.ACTOR_USES_ABILITY_TARGET_SEEMS_FRIENDLIER)
         end
     end
 end
@@ -735,7 +735,7 @@ xi.job_utils.beastmaster.useRunWild = function(player, target, ability, action)
     end
 
     -- seems to display nothing in console, but this it the msg id from capture
-    ability:setMsg(154)
+    ability:setMsg(xi.msg.basic.TARG_OUT_OF_RANGE_2)
 
     return ability:getID()
 end

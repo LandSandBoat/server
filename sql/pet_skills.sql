@@ -33,7 +33,7 @@ SET @SC_DARKNESS      = 14;
 SET @SC_LIGHT_II      = 15;
 SET @SC_DARKNESS_II   = 16;
 
--- pet_skill_id is intended to map 1:1 with a real player id, i.e. "Welt" on this table would have the same id as "Welt" on abilities.sql
+-- pet_skill_id is intended to map 1:1 with a real player id, i.e. "Welt" on this table would have the same id as "Welt" in data/abilities.yaml
 DROP TABLE IF EXISTS `pet_skills`;
 CREATE TABLE `pet_skills` (
   `pet_skill_id` smallint(4) unsigned NOT NULL,

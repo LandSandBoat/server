@@ -48,6 +48,7 @@ private:
     CBattleEntity* const m_PEntity;
 
     timer::duration           m_castTime{ 0s };
+    timer::duration           m_animationLock{ 0s };
     const uint16              m_abilityId;
     std::unique_ptr<CAbility> m_PAbility;
 };

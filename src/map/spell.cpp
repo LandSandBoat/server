@@ -505,8 +505,8 @@ void LoadSpellList()
         PSpell->setZoneMisc(entry.ZoneMisc);
         PSpell->setMessage(entry.Message);
         PSpell->setMagicBurstMessage(entry.MagicBurstMessage);
-        PSpell->setCE(static_cast<int32>(entry.CumulativeEnmity));
-        PSpell->setVE(static_cast<int32>(entry.VolatileEnmity));
+        PSpell->setCE(entry.CumulativeEnmity);
+        PSpell->setVE(entry.VolatileEnmity);
         PSpell->setRequirements(entry.Requirements);
         PSpell->setContent(entry.Content);
         PSpell->setRange(entry.Range);

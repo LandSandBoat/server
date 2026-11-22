@@ -11,6 +11,7 @@ set(DATA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/dataset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/dataset.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/yaml.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/enmity.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/look.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_attributes/dataset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_attributes/dataset.h
@@ -28,6 +29,7 @@ set(DATA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/yaml/schema_annotations.h
 )
 
+add_data_dataset(abilities)
 add_data_dataset(animation_locks)
 add_data_dataset(status_effects)
 add_data_dataset(ecosystems)
