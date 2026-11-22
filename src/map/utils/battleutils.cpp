@@ -47,6 +47,7 @@
 #include "attackutils.h"
 #include "charutils.h"
 #include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/mob_skills/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
 #include "data/enums/claim_type.h"
@@ -102,7 +103,8 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, std::vector<uint16>>                g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
+HashMap<uint16, std::vector<xi::MobSkill>>          g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
+xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
 
 } // namespace
 
@@ -206,53 +208,83 @@ void LoadWeaponSkillsList()
 
 void LoadMobSkillsList()
 {
-    // Load all mob skills
-    auto rset = db::preparedStmt("SELECT mob_skill_id, mob_anim_id, mob_skill_name, "
-                                 "mob_skill_aoe, mob_skill_aoe_radius, mob_skill_distance, mob_anim_time, mob_prepare_time, "
-                                 "mob_valid_targets, mob_skill_flag, mob_skill_param, knockback, primary_sc, secondary_sc, tertiary_sc "
-                                 "FROM mob_skills");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    g_AnimationLocks     = xi::data::loadDataset<xi::data::datasets::animation_locks::Dataset>();
+    const auto mobSkills = xi::data::loadDataset<xi::data::datasets::mob_skills::Dataset>();
+
+    for (const auto& entry : mobSkills.Skills)
     {
-        const auto mobSkillId = rset->get<uint16>("mob_skill_id");
+        const auto mobSkillId = std::to_underlying(entry.Id);
         if (mobSkillId >= MAX_MOBSKILL_ID)
         {
             ShowErrorFmt("mob_skill_id {} is out of range, MAX_MOBSKILL_ID is {}. Skipping.", mobSkillId, MAX_MOBSKILL_ID);
             continue;
         }
 
-        auto* PMobSkill = new CMobSkill(mobSkillId);
+        auto* PMobSkill = new CMobSkill(entry.Id);
 
-        PMobSkill->setAnimationID(rset->get<uint16>("mob_anim_id"));
-        PMobSkill->setName(rset->get<std::string>("mob_skill_name"));
-        PMobSkill->setAoe(rset->get<uint8>("mob_skill_aoe"));
-        PMobSkill->setAoeRadius(rset->get<float>("mob_skill_aoe_radius"));
-        PMobSkill->setDistance(rset->get<float>("mob_skill_distance"));
-        PMobSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("mob_anim_time")));
-        PMobSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("mob_prepare_time")));
-        auto validTargets = rset->get<xi::TargetType>("mob_valid_targets");
-        if ((validTargets & xi::TargetType::Self) != xi::TargetType::None && (validTargets & xi::TargetType::Enemy) != xi::TargetType::None)
+        PMobSkill->setAnimationID(entry.Animation);
+        PMobSkill->setName(entry.Name);
+        PMobSkill->setDistance(entry.Range);
+        if (const auto& aoe = entry.Aoe)
         {
-            ShowWarningFmt("Mob skill {} ({}) has both TARGET_SELF and TARGET_ENEMY set", PMobSkill->getName(), PMobSkill->getID());
+            if (const auto* sphere = std::get_if<xi::data::AoeSphereData>(&aoe->Shape))
+            {
+                auto origin = AOE_RADIUS::TARGET;
+                if (sphere->Origin == xi::SphereOrigin::Caster)
+                {
+                    origin = AOE_RADIUS::ATTACKER;
+                }
+
+                PMobSkill->setAoe(static_cast<uint8>(origin));
+                PMobSkill->setAoeRadius(sphere->Radius);
+            }
+            else
+            {
+                const auto& cone = std::get<xi::data::AoeConeData>(aoe->Shape);
+                if (cone.Origin == xi::ConeOrigin::Front)
+                {
+                    PMobSkill->setAoe(CONE);
+                }
+                else
+                {
+                    PMobSkill->setAoe(REAR_CONE);
+                }
+
+                PMobSkill->setAoeRadius(cone.Distance);
+            }
         }
-        PMobSkill->setValidTargets(validTargets);
-        PMobSkill->setFlag(rset->get<xi::MobSkillFlag>("mob_skill_flag"));
-        PMobSkill->setParam(rset->get<int16>("mob_skill_param"));
-        PMobSkill->setKnockback(rset->get<Knockback>("knockback"));
-        PMobSkill->setPrimarySkillchain(rset->get<uint8>("primary_sc"));
-        PMobSkill->setSecondarySkillchain(rset->get<uint8>("secondary_sc"));
-        PMobSkill->setTertiarySkillchain(rset->get<uint8>("tertiary_sc"));
+
+        PMobSkill->setActivationTime(entry.ReadyTime);
+        if ((entry.Target & xi::TargetType::Self) != xi::TargetType::None && (entry.Target & xi::TargetType::Enemy) != xi::TargetType::None)
+        {
+            ShowWarningFmt("Mob skill {} ({}) has both TARGET_SELF and TARGET_ENEMY set", PMobSkill->getName(), mobSkillId);
+        }
+        PMobSkill->setValidTargets(entry.Target);
+        PMobSkill->setFlag(entry.Flags);
+        PMobSkill->setParam(entry.Param);
+        PMobSkill->setKnockback(entry.Knockback);
+
+        std::array<uint8, 3> skillchains{};
+        for (std::size_t index = 0; index < entry.Skillchain.size(); ++index)
+        {
+            skillchains[index] = std::to_underlying(entry.Skillchain[index]);
+        }
+
+        PMobSkill->setPrimarySkillchain(skillchains[0]);
+        PMobSkill->setSecondarySkillchain(skillchains[1]);
+        PMobSkill->setTertiarySkillchain(skillchains[2]);
         PMobSkill->setMsg(xi::MsgBasic::Damage); // standard damage message. Scripters will change this.
-        g_PMobSkillList[PMobSkill->getID()] = PMobSkill;
+        g_PMobSkillList[mobSkillId] = PMobSkill;
 
         auto filename = fmt::format("./scripts/actions/mobskills/{}.lua", PMobSkill->getName());
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
+    const auto rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
         const auto skillListId = rset->get<uint16>("skill_list_id");
-        auto       skillId     = rset->get<uint16>("mob_skill_id");
+        const auto skillId     = rset->get<xi::MobSkill>("mob_skill_id");
 
         g_PMobSkillLists[skillListId].emplace_back(skillId);
     }
@@ -447,13 +479,13 @@ auto GetWeaponSkills(uint8 skill) -> const std::list<CWeaponSkill*>&
  *                                                                       *
  ************************************************************************/
 
-auto GetMobSkill(uint16 SkillID) -> CMobSkill*
+auto GetMobSkill(const xi::MobSkill skillId) -> CMobSkill*
 {
-    if (SkillID < g_PMobSkillList.size())
+    if (const auto index = std::to_underlying(skillId); index < g_PMobSkillList.size())
     {
         // False positive: this is CMobSkill*, so it's OK
         // cppcheck-suppress CastIntegerToAddressAtReturn
-        return g_PMobSkillList[SkillID];
+        return g_PMobSkillList[index];
     }
     else
     {
@@ -485,9 +517,14 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
  *                                                                       *
  ************************************************************************/
 
-auto GetMobSkillList(uint16 ListID) -> const std::vector<uint16>&
+auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
-    return g_PMobSkillLists[ListID];
+    return g_PMobSkillLists[listId];
+}
+
+auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
+{
+    return g_AnimationLocks.find(category, animation);
 }
 
 namespace

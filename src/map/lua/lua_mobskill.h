@@ -22,6 +22,7 @@
 #pragma once
 
 #include "common/cbasetypes.h"
+#include "data/enums/mob_skill.h"
 
 #include <sol/forward.hpp>
 
@@ -53,7 +54,7 @@ public:
     auto getTP() -> float;
     auto getMobHP() const -> int32;
     auto getMobHPP() -> uint8;
-    auto getID() -> uint16;
+    auto getID() -> xi::MobSkill;
     auto getParam() -> int16;
     auto isAoE() -> bool;
     auto isConal() -> bool;

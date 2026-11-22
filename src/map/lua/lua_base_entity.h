@@ -29,6 +29,7 @@
 #include "data/enums/entity_flags.h"
 #include "data/enums/fame_area.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/music_slot.h"
 #include "data/enums/quest_log.h"
@@ -965,7 +966,7 @@ public:
     void useJobAbility(uint16 skillID, const sol::object& pet);          // forces a job ability use (players/pets only)
     void useMobAbility(sol::variadic_args va);                           // forces a mob to use a mobability (parameter = skill ID)
     void usePetAbility(uint16 skillId, const sol::object& target) const; // forces a pet to use a pet ability
-    auto getAbilityDistance(uint16 skillID) -> float;                    // Returns the specified distance for mob skill
+    auto getAbilityDistance(xi::MobSkill skillID) -> float;              // Returns the specified distance for mob skill
     auto hasTPMoves() -> bool;
     void drawIn(const sol::variadic_args& va) const; // Forces a mob to draw-in the specified target, or its current target with no args
 

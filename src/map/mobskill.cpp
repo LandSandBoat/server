@@ -24,7 +24,7 @@
 #include "data/enums/msg_basic.h"
 #include "enums/action/knockback.h"
 
-CMobSkill::CMobSkill(uint16 id)
+CMobSkill::CMobSkill(const xi::MobSkill id)
 : m_ID(id)
 , m_TotalTargets(1)
 , m_primaryTargetID(0)
@@ -35,7 +35,6 @@ CMobSkill::CMobSkill(uint16 id)
 , m_Distance(0)
 , m_Flag(xi::MobSkillFlag::None)
 , m_ValidTarget(xi::TargetType::None)
-, m_AnimationTime(0s)
 , m_ActivationTime(0s)
 , m_Message(xi::MsgBasic::None)
 , m_TP(0)
@@ -101,7 +100,7 @@ auto CMobSkill::isBloodPactWard() const -> bool
     return hasFlag(xi::MobSkillFlag::BloodpactWard);
 }
 
-void CMobSkill::setID(uint16 id)
+void CMobSkill::setID(const xi::MobSkill id)
 {
     m_ID = id;
 }
@@ -193,7 +192,7 @@ void CMobSkill::setValidTargets(xi::TargetType targ)
     m_ValidTarget = targ;
 }
 
-auto CMobSkill::getID() const -> uint16
+auto CMobSkill::getID() const -> xi::MobSkill
 {
     return m_ID;
 }
@@ -252,7 +251,7 @@ auto CMobSkill::getMsg() const -> xi::MsgBasic
 
 auto CMobSkill::getMsgForAction() const -> uint16
 {
-    return getID();
+    return std::to_underlying(getID());
 }
 
 auto CMobSkill::hasFlag(const xi::MobSkillFlag flag) const -> bool
@@ -324,7 +323,7 @@ auto CMobSkill::getValidTargets() const -> xi::TargetType
     return m_ValidTarget;
 }
 
-auto CMobSkill::getAnimationTime() const -> timer::duration
+auto CMobSkill::getAnimationTime() const -> Maybe<timer::duration>
 {
     return m_AnimationTime;
 }

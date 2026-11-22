@@ -27,6 +27,7 @@
 #include "common/types/maybe.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/job.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/mod.h"
 #include "data/enums/monstrosity_species.h"
 #include "data/enums/monstrosity_variant.h"
@@ -46,7 +47,7 @@ namespace xi::data
 struct MonstrosityTpSkill
 {
     uint16                 datSkillId{};
-    uint16                 mobSkillId{};
+    xi::MobSkill           mobSkillId{};
     uint8                  unlockLevel{};
     uint16                 tpCost{};
     Maybe<timer::duration> readyTime{};

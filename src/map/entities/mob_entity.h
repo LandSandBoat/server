@@ -32,6 +32,7 @@
 
 #include "data/enums/behavior.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/spawn_type.h"
@@ -232,8 +233,8 @@ public:
     uint16 m_MobSkillList; // Mob skill list defined from mob_pools
     uint32 m_Pool;         // pool the mob came from
 
-    CMobSpellList*           m_SpellListContainer; // The spells list container for this mob
-    std::map<uint16, uint16> m_UsedSkillIds;       // mob skill ids used (key) along with mob level (value)
+    CMobSpellList*                 m_SpellListContainer; // The spells list container for this mob
+    std::map<xi::MobSkill, uint16> m_UsedSkillIds;       // mob skill ids used (key) along with mob level (value)
 
     xi::EntityFlags m_flags;       // includes the CFH flag and whether the HP bar should be shown or not (e.g. Yilgeban doesnt)
     uint8           m_name_prefix; // The ding bats VS Ding bats
