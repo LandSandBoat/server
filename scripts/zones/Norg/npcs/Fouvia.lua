@@ -21,13 +21,18 @@ end
 
 entity.onEventFinish = function(player, csid, option, npc)
     if
-        csid == 130 and
-        option ~= utils.EVENT_CANCELLED_OPTION
+        csid ~= 130 or
+        option == utils.EVENT_CANCELLED_OPTION
     then
-        player:delGil(9800)
-        player:setCharVar('ChangedWyvernName', 1)
-        player:setPetName(xi.petType.WYVERN, option + 1)
+        return
     end
+
+    if not player:delGil(9800) then
+        return
+    end
+
+    player:setCharVar('ChangedWyvernName', 1)
+    player:setPetName(xi.petType.WYVERN, option + 1)
 end
 
 return entity

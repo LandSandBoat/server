@@ -369,10 +369,13 @@ xi.events.mogBonanza.onBonanzaMoogleEventFinish = function(player, csid, option,
 
         if csid == baseCs then
             if option == 3 then
+                if not player:delGil(localSettings.PEARL_COST) then
+                    return
+                end
+
                 local selectedNumber = player:getLocalVar('selectedNumber')
                 local ID             = zones[zoneId]
 
-                player:delGil(localSettings.PEARL_COST)
                 giveBonanzaPearl(player, selectedNumber)
                 player:messageSpecial(ID.text.ITEM_OBTAINED, xi.item.BONANZA_PEARL)
             end

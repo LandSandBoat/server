@@ -17,10 +17,18 @@ entity.onTrigger = function(player, npc)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    if csid == 221 and option == 333 then
-        player:addKeyItem(xi.keyItem.FERRY_TICKET)
-        player:delGil(100)
+    if
+        csid ~= 221 or
+        option ~= 333
+    then
+        return
     end
+
+    if not player:delGil(100) then
+        return
+    end
+
+    player:addKeyItem(xi.keyItem.FERRY_TICKET)
 end
 
 return entity

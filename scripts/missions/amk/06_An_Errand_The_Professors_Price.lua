@@ -172,8 +172,12 @@ mission.sections =
                 [507] = function(player, csid, option, npc)
                     if option == 0 then -- Dont Pay
                         player:needToZone(true)
-                    elseif option == 1 then -- Pay
-                        player:delGil(5000)
+                    -- Pay
+                    elseif option == 1 then
+                        if not player:delGil(5000) then
+                            return
+                        end
+
                         player:delKeyItem(xi.keyItem.RIPE_STARFRUIT)
                         player:setMissionStatus(xi.mission.log_id.AMK, 1)
                     end

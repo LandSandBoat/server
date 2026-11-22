@@ -16,13 +16,21 @@ entity.onTrigger = function(player, npc)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    if csid == 648 and bit.band(option, 0x80000000) ~= 0 then
-        player:delGil(9800)
-        local page = bit.band(option, 0xF)
-        local val = bit.rshift(bit.band(option, 0xFFFFF0), 4)
-        player:setPetName(xi.petType.AUTOMATON, 86 + val + page * 32)
-        player:messageSpecial(ID.text.AUTOMATON_RENAME)
+    if
+        csid ~= 648 or
+        bit.band(option, 0x80000000) == 0
+    then
+        return
     end
+
+    if not player:delGil(9800) then
+        return
+    end
+
+    local page = bit.band(option, 0xF)
+    local val = bit.rshift(bit.band(option, 0xFFFFF0), 4)
+    player:setPetName(xi.petType.AUTOMATON, 86 + val + page * 32)
+    player:messageSpecial(ID.text.AUTOMATON_RENAME)
 end
 
 return entity
