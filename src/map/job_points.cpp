@@ -20,6 +20,7 @@
 #include "entities/char_entity.h"
 
 #include "packets/s2c/0x0aa_magic_data.h"
+#include "spell.h"
 #include "utils/charutils.h"
 #include "utils/dataset_loader.h"
 
@@ -301,22 +302,15 @@ void LoadGifts()
 {
     jobPointData = xi::data::loadDataset<xi::data::datasets::job_points::Dataset>();
 
-    std::unordered_map<std::string, uint16> spellIds;
-    const auto                              rset = db::preparedStmt("SELECT spellid, name FROM spell_list");
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        spellIds.emplace(rset->get<std::string>("name"), rset->get<uint16>("spellid"));
-    }
-
     giftSpellIds.clear();
     std::set<std::string> missing;
     for (const auto& [job, data] : jobPointData)
     {
         for (const auto& gift : data.GiftSpells)
         {
-            if (const auto spell = spellIds.find(gift.Spell); spell != spellIds.end())
+            if (const auto spellId = spell::lookupIdByName(gift.Spell))
             {
-                giftSpellIds.emplace(gift.Spell, spell->second);
+                giftSpellIds.emplace(gift.Spell, static_cast<uint16>(*spellId));
             }
             else
             {
@@ -327,7 +321,7 @@ void LoadGifts()
 
     if (!missing.empty())
     {
-        ShowWarningFmt("Job point gift spells missing from spell_list: {}", fmt::join(missing, ", "));
+        ShowWarningFmt("Job point gift spells missing from data/spells.yaml: {}", fmt::join(missing, ", "));
     }
 }
 

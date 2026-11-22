@@ -75,7 +75,7 @@ template <>
 struct glz::json_schema<xi::data::datasets::job_points::wire::GiftTier>
 {
     glz::schema mods{ .description = "Mods granted at level 99." };
-    glz::schema spells{ .description = "Spells learned, by spell_list name. Ones spell_list lacks are skipped." };
+    glz::schema spells{ .description = "Spells learned, by name in data/spells.yaml. Ones it lacks are skipped." };
 };
 
 template <>

@@ -1,0 +1,57 @@
+# Spells as they were before the ROV changes.
+
+spells:
+  # Enhancing Magic
+  # Source: https://forum.square-enix.com/ffxi/threads/46531
+  # Protectra: Revert cast time from 1 to 3 seconds
+  protectra: {cast_time: 3}
+
+  # Protectra II: Revert cast time from 1.25 to 3.75 seconds
+  protectra_ii: {cast_time: 3.75}
+
+  # Protectra III: Revert cast time from 1.5 to 4.5 seconds
+  protectra_iii: {cast_time: 4.5}
+
+  # Protectra IV: Revert cast time from 1.75 to 5.25 seconds
+  protectra_iv: {cast_time: 5.25}
+
+  # Protectra V: Revert cast time from 2 to 7 seconds
+  protectra_v: {cast_time: 7}
+
+  # Shellra: Revert cast time from 1 to 3 seconds
+  shellra: {cast_time: 3}
+
+  # Shellra II: Revert cast time from 1.25 to 3.75 seconds
+  shellra_ii: {cast_time: 3.75}
+
+  # Shellra III: Revert cast time from 1.5 to 4.5 seconds
+  shellra_iii: {cast_time: 4.5}
+
+  # Shellra IV: Revert cast time from 1.75 to 5.25 seconds
+  shellra_iv: {cast_time: 5.25}
+
+  # Shellra V: Revert cast time from 2 to 6 seconds
+  shellra_v: {cast_time: 6}
+
+  # Divine Magic
+  # Remove PLD from Banishga
+  # Source: https://forum.square-enix.com/ffxi/threads/56243
+  banishga: {jobs: {pld: null}}
+
+  # Elemental Magic
+  # Set casting time to 12 seconds for all Ancient Magic spells
+  # Source: https://forum.square-enix.com/ffxi/threads/55525-June.-10-2019-%28JST%29-Version-Update
+  flare:   {cast_time: 12}
+  freeze:  {cast_time: 12}
+  tornado: {cast_time: 12}
+  quake:   {cast_time: 12}
+  burst:   {cast_time: 12}
+  flood:   {cast_time: 12}
+
+  # Set casting time to 10 seconds for all Ancient Magic II spells
+  flare_ii:   {cast_time: 10}
+  freeze_ii:  {cast_time: 10}
+  tornado_ii: {cast_time: 10}
+  quake_ii:   {cast_time: 10}
+  burst_ii:   {cast_time: 10}
+  flood_ii:   {cast_time: 10}

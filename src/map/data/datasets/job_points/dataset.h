@@ -44,7 +44,7 @@ struct JobPointGiftData
 struct JobPointGiftSpellData
 {
     uint16      JobPointsSpent{};
-    std::string Spell{}; // spell_list name
+    std::string Spell{}; // name in data/spells.yaml
 };
 
 struct JobPointJobData
