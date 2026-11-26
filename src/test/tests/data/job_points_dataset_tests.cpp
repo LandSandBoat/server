@@ -90,6 +90,27 @@ TEST_CASE("job_points: decodes categories and gifts", "[data][jobpoints]")
     CHECK(jobPoints.at(xi::Job::RUN).Categories.front() == xi::JobPoint::ElementalSforzoEffect);
 }
 
+TEST_CASE("job_points: Superior gifts at 50, 100, 500, 1200 and 2100", "[data][jobpoints]")
+{
+    const auto jobPoints = JobPointsDataset::decode(slurp("data/job_points.yaml"));
+
+    for (const auto& [job, data] : jobPoints)
+    {
+        std::vector<uint16> superiorAt;
+        for (const auto& gift : data.Gifts)
+        {
+            if (gift.Mod == xi::Mod::SUPERIOR_LEVEL)
+            {
+                CHECK(gift.Value == 1);
+                superiorAt.emplace_back(gift.JobPointsSpent);
+            }
+        }
+
+        CAPTURE(xi::data::EnumTraits<xi::Job>::toName(job));
+        CHECK(superiorAt == std::vector<uint16>{ 50, 100, 500, 1200, 2100 });
+    }
+}
+
 TEST_CASE("job_points: category outside its job throws", "[data][jobpoints]")
 {
     const auto valid = std::string{ "job_points:\n  mnk:\n    categories:\n      hundred_fists_effect: {id: 0x040}\n" };
