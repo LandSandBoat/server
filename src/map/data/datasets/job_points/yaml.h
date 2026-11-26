@@ -32,6 +32,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace xi::data::datasets::job_points::wire
 {
@@ -41,7 +42,13 @@ struct Category
     uint16 id{};
 };
 
-using Gifts = std::map<uint16, yaml::EnumKeyedMap<xi::Mod, int16>>;
+struct GiftTier
+{
+    std::optional<yaml::EnumKeyedMap<xi::Mod, int16>> mods;
+    std::optional<std::vector<std::string>>           spells;
+};
+
+using Gifts = std::map<uint16, GiftTier>;
 
 struct Job
 {
@@ -65,10 +72,17 @@ struct glz::json_schema<xi::data::datasets::job_points::wire::Category>
 };
 
 template <>
+struct glz::json_schema<xi::data::datasets::job_points::wire::GiftTier>
+{
+    glz::schema mods{ .description = "Mods granted at level 99." };
+    glz::schema spells{ .description = "Spells learned, by spell_list name. Ones spell_list lacks are skipped." };
+};
+
+template <>
 struct glz::json_schema<xi::data::datasets::job_points::wire::Job>
 {
-    glz::schema categories{ .description = "The job's ten job point categories keyed by their canonical name, in ID order." };
-    glz::schema gifts{ .description = "Mods granted at level 99, keyed by job points spent." };
+    glz::schema categories{ .description = "Job point categories keyed by canonical name, in ID order." };
+    glz::schema gifts{ .description = "Gifts keyed by job points spent." };
 };
 
 template <>

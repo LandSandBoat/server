@@ -128,6 +128,27 @@ TEST_CASE("job_points: BLU magic defense gifts", "[data][jobpoints]")
     CHECK(valueOf(giftsAt(jobPoints.at(xi::Job::BLU), 45), xi::Mod::MDEF) == 5);
 }
 
+TEST_CASE("job_points: gift spells by job points spent", "[data][jobpoints]")
+{
+    const auto  jobPoints = JobPointsDataset::decode(slurp("data/job_points.yaml"));
+    const auto& scholar   = jobPoints.at(xi::Job::SCH).GiftSpells;
+
+    REQUIRE(scholar.size() == 16);
+    CHECK(scholar.front().JobPointsSpent == 100);
+    CHECK(scholar.front().Spell == "sandstorm_ii");
+    CHECK(scholar.back().JobPointsSpent == 1200);
+    CHECK(scholar.back().Spell == "luminohelix_ii");
+    CHECK(jobPoints.at(xi::Job::WAR).GiftSpells.empty());
+}
+
+TEST_CASE("job_points: duplicate gift spell throws", "[data][jobpoints]")
+{
+    const auto valid = std::string{ "job_points:\n  blm:\n    categories:\n      manafont_effect: {id: 0x080}\n    gifts:\n      100:\n        spells: [death]\n" };
+
+    CHECK_NOTHROW(JobPointsDataset::decode(valid));
+    CHECK_THROWS(JobPointsDataset::decode(valid + "      200:\n        spells: [death]\n"));
+}
+
 TEST_CASE("job_points: Hasso and Seigan Effect is the zanshin cap", "[data][jobpoints]")
 {
     const auto  jobPoints = JobPointsDataset::decode(slurp("data/job_points.yaml"));
@@ -147,4 +168,12 @@ TEST_CASE("job_points: category outside its job throws", "[data][jobpoints]")
 
     CHECK_NOTHROW(JobPointsDataset::decode(valid));
     CHECK_THROWS(JobPointsDataset::decode(valid + "      mighty_strikes_effect: {id: 0x020}\n"));
+}
+
+TEST_CASE("job_points: gift above 2100 job points throws", "[data][jobpoints]")
+{
+    const auto valid = std::string{ "job_points:\n  war:\n    categories:\n      mighty_strikes_effect: {id: 0x020}\n    gifts:\n      2100:\n        mods:\n          str: 1\n" };
+
+    CHECK_NOTHROW(JobPointsDataset::decode(valid));
+    CHECK_THROWS(JobPointsDataset::decode(valid + "      2101:\n        mods:\n          str: 1\n"));
 }

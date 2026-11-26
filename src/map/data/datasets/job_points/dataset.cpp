@@ -30,8 +30,11 @@
 
 #include <algorithm>
 #include <optional>
+#include <set>
 #include <stdexcept>
+#include <string>
 #include <string_view>
+#include <vector>
 
 namespace xi::data::datasets::job_points
 {
@@ -39,7 +42,8 @@ namespace xi::data::datasets::job_points
 namespace
 {
 
-constexpr uint16 kCategoriesPerJob = 10;
+constexpr uint16 kCategoriesPerJob  = 10;
+constexpr uint16 kMaxJobPointsSpent = 2100; // 10 categories at rank 20
 
 } // namespace
 
@@ -73,11 +77,27 @@ auto Dataset::decode(const std::string_view text) -> Records
             throw std::runtime_error(fmt::format("duplicate job point id in {}", EnumTraits<xi::Job>::toName(job)));
         }
 
-        for (const auto& [spent, mods] : entry.gifts.value_or(wire::Gifts{}))
+        std::set<std::string> spells;
+        for (const auto& [spent, tier] : entry.gifts.value_or(wire::Gifts{}))
         {
-            for (const auto& [mod, value] : yaml::resolveKeys(std::optional{ mods }))
+            if (spent == 0 || spent > kMaxJobPointsSpent)
+            {
+                throw std::runtime_error(fmt::format("{} gift at {} job points is outside 1-{}", EnumTraits<xi::Job>::toName(job), spent, kMaxJobPointsSpent));
+            }
+
+            for (const auto& [mod, value] : yaml::resolveKeys(tier.mods))
             {
                 record.Gifts.push_back({ .JobPointsSpent = spent, .Mod = mod, .Value = value });
+            }
+
+            for (const auto& name : tier.spells.value_or(std::vector<std::string>{}))
+            {
+                if (!spells.insert(name).second)
+                {
+                    throw std::runtime_error(fmt::format("duplicate gift spell {} in {}", name, EnumTraits<xi::Job>::toName(job)));
+                }
+
+                record.GiftSpells.push_back({ .JobPointsSpent = spent, .Spell = name });
             }
         }
     }
