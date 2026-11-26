@@ -27,6 +27,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <array>
 #include <fstream>
 #include <iterator>
 #include <string>
@@ -108,6 +109,19 @@ TEST_CASE("job_points: Superior gifts at 50, 100, 500, 1200 and 2100", "[data][j
 
         CAPTURE(xi::data::EnumTraits<xi::Job>::toName(job));
         CHECK(superiorAt == std::vector<uint16>{ 50, 100, 500, 1200, 2100 });
+    }
+}
+
+TEST_CASE("job_points: Hasso and Seigan Effect is the zanshin cap", "[data][jobpoints]")
+{
+    const auto  jobPoints = JobPointsDataset::decode(slurp("data/job_points.yaml"));
+    const auto& samurai   = jobPoints.at(xi::Job::SAM);
+
+    for (const auto spent : std::array<uint16, 2>{ 100, 1200 })
+    {
+        const auto gifts = giftsAt(samurai, spent);
+        CHECK(valueOf(gifts, xi::Mod::ZANSHIN_CAP) == 5);
+        CHECK(std::ranges::find(gifts, xi::Mod::ZANSHIN, &xi::data::JobPointGiftData::Mod) == gifts.end());
     }
 }
 
