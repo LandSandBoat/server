@@ -16,7 +16,7 @@ itemObject.onItemUse = function(target, user)
     -- Test EXP
     -- * No Raise       - 26740 -> 25114 = 1626 lost
     -- * Revive Feather - 27553 -> 26740 = 813 lost (50%)
-    target:addStatusEffect(xi.effect.RERAISE, { power = 1, duration = duration, origin = user })
+    target:addStatusEffect(xi.effect.RERAISE, { power = 1, duration = duration, origin = user, flag = xi.effectFlag.ON_LEVEL_SYNC })
     target:messageBasic(xi.msg.basic.GAINS_EFFECT_OF_STATUS, xi.effect.RERAISE)
 end
 

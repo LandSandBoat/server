@@ -326,6 +326,7 @@ void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone);
 void SpawnMobPet(CBattleEntity* PMaster, uint32 PetID, bool preserveName = false);
 void DetachPet(CBattleEntity* PMaster);
 void DespawnPet(CBattleEntity* PMaster);
+void DespawnPetAboveLevelSync(CBattleEntity* PMaster, uint8 syncLevel);
 void AttackTarget(CBattleEntity* PMaster, CBattleEntity* PTarget);
 void RetreatToMaster(CBattleEntity* PMaster);
 auto PerpetuationCost(uint32 id, uint8 level) -> int16;

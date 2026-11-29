@@ -11,11 +11,13 @@ itemObject.onItemCheck = function(target, item, caster)
 end
 
 itemObject.onItemUse = function(target)
-    local effect    = xi.effect.RERAISE
-    local power     = 3
-    local duration  = 600
+    local reraise = target:getStatusEffect(xi.effect.RERAISE)
+    if reraise and reraise:getPower() > 3 then
+        target:messageBasic(xi.msg.basic.NO_EFFECT)
+        return
+    end
 
-    xi.itemUtils.addItemEffect(target, effect, power, duration)
+    target:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = 600, origin = target, flag = xi.effectFlag.ON_LEVEL_SYNC })
 end
 
 return itemObject

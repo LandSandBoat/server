@@ -43,6 +43,18 @@ describe('Chocobo Rental', function()
         player.assert:hasAnimation(xi.animation.CHOCOBO)
     end)
 
+    it('synced players ride at their original level', function()
+        local designee = xi.test.world:spawnPlayer({ level = 10, zone = xi.zone.LA_THEINE_PLATEAU })
+        player.actions:inviteToParty(designee)
+        designee.actions:acceptPartyInvite()
+        player.actions:setLevelSync(designee)
+        assert(player:getMainLvl() == 10)
+
+        player:setGil(140)
+        player.entities:gotoAndTrigger('Coumaine', { eventId = 120 })
+        player.assert:hasEffect(xi.effect.MOUNTED)
+    end)
+
     it('price increases after each sale', function()
         -- Setup stubs to ensure they get called when renting a chocobo
         local increaseSalesStub = stub('xi.rentalChocobo.increaseSales')

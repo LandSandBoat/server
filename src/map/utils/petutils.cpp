@@ -41,6 +41,7 @@
 #include "data/loader.h"
 
 #include "puppetutils.h"
+#include "recast_container.h"
 #include "status_effect_container.h"
 
 #include "ai/ai_container.h"
@@ -56,6 +57,7 @@
 #include "packets/entity_update.h"
 #include "packets/pet_sync.h"
 #include "packets/s2c/0x0ac_command_data.h"
+#include "packets/s2c/0x119_abil_recast.h"
 #include "zone.h"
 
 namespace
@@ -1524,6 +1526,48 @@ void DespawnPet(CBattleEntity* PMaster)
     }
 
     petutils::DetachPet(PMaster);
+}
+
+void DespawnPetAboveLevelSync(CBattleEntity* PMaster, uint8 syncLevel)
+{
+    auto* PPet = PMaster->PPet;
+    if (PPet == nullptr)
+    {
+        return;
+    }
+
+    // Charmed mobs use their current level. Summoned pets use the level they were summoned at.
+    // https://www.playonline.com/ff11/polnews/news14231.shtml
+    if (PPet->objtype == TYPE_MOB && PPet->GetMLevel() > syncLevel)
+    {
+        DetachPet(PMaster);
+    }
+    else if (const auto* PSummonedPet = dynamic_cast<const CPetEntity*>(PPet); PSummonedPet && PSummonedPet->getSpawnLevel() > syncLevel)
+    {
+        switch (PSummonedPet->getPetType())
+        {
+            case PET_TYPE::AVATAR:
+            case PET_TYPE::JUG_PET:
+                DetachPet(PMaster);
+                break;
+            case PET_TYPE::AUTOMATON:
+                // Activate is ready again when the automaton is taken away at full or nearly full HP.
+                // TODO: The notes give no threshold for nearly full, so this only checks full HP like the other Activate resets.
+                // https://www.playonline.com/pcd/verup/ff11/detail/5833/detail.html
+                // https://www.playonline.com/pcd/verup/ff11us/detail/5835/detail.html
+                if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster);
+                    PChar && PPet->health.hp == PPet->GetMaxHP() && PChar->PRecastContainer->HasRecast(xi::RecastType::Ability, xi::Recast::Activate, 0s))
+                {
+                    PChar->PRecastContainer->Del(xi::RecastType::Ability, xi::Recast::Activate);
+                    PChar->pushPacket<GP_SERV_COMMAND_ABIL_RECAST>(PChar);
+                }
+
+                DetachPet(PMaster);
+                break;
+            default:
+                break;
+        }
+    }
 }
 
 auto PerpetuationCost(uint32 id, uint8 level) -> int16

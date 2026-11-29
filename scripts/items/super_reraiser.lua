@@ -13,7 +13,7 @@ end
 itemObject.onItemUse = function(target, user)
     local duration = 3600
     target:delStatusEffect(xi.effect.RERAISE)
-    target:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = duration, origin = user })
+    target:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = duration, origin = user, flag = xi.effectFlag.ON_LEVEL_SYNC })
 end
 
 return itemObject
