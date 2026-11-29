@@ -25,10 +25,10 @@ itemObject.onItemUse = function(target, user)
             target:messageBasic(xi.msg.basic.NO_EFFECT)
         else
             target:delStatusEffect(xi.effect.RERAISE)
-            target:addStatusEffect(xi.effect.RERAISE, { power = power, duration = duration, origin = user })
+            target:addStatusEffect(xi.effect.RERAISE, { power = power, duration = duration, origin = user, flag = xi.effectFlag.ON_LEVEL_SYNC })
         end
     else
-        target:addStatusEffect(xi.effect.RERAISE, { power = power, duration = duration, origin = user })
+        target:addStatusEffect(xi.effect.RERAISE, { power = power, duration = duration, origin = user, flag = xi.effectFlag.ON_LEVEL_SYNC })
     end
 end
 

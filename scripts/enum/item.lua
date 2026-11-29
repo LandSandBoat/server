@@ -3534,6 +3534,7 @@ xi.item =
     BRONZE_BULLET_POUCH                 = 5359,
     MUTEPPO                             = 5360,
     DATECHOCHIN                         = 5361,
+    PINCH_OF_RAINBOW_POWDER             = 5362,
     BULLET_POUCH                        = 5363,
     INCUS_CELL                          = 5365,
     CASTELLANUS_CELL                    = 5366,

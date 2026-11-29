@@ -136,8 +136,13 @@ xi.rentalChocobo.renterOnTrade = function(player, npc, trade, eventSucceed, even
         player:startEvent(eventSucceed, price, currency)
     elseif npcUtil.tradeHasExactly(trade, xi.item.CHOCOBO_TICKET) then
         if not info.past then -- Does nothing in past zones
+            -- Chocobo riding uses the original level during Level Sync.
+            -- https://www.playonline.com/pcd/verup/ff11/detail/3654/detail.html
+            -- https://www.playonline.com/pcd/verup/ff11us/detail/3661/detail.html
+            local mLvl = player:hasStatusEffect(xi.effect.LEVEL_SYNC) and player:getJobLevel(player:getMainJob()) or player:getMainLvl()
+
             if
-                player:getMainLvl() >= 20 and
+                mLvl >= 20 and
                 player:hasKeyItem(xi.keyItem.CHOCOBO_LICENSE)
             then
                 local currency = player:getGil()
@@ -160,7 +165,7 @@ end
 ---@param eventFail integer
 ---@return nil
 xi.rentalChocobo.renterOnTrigger = function(player, npc, eventSucceed, eventFail)
-    local mLvl    = player:getMainLvl()
+    local mLvl    = player:hasStatusEffect(xi.effect.LEVEL_SYNC) and player:getJobLevel(player:getMainJob()) or player:getMainLvl()
     local zoneId  = player:getZoneID()
     local info    = xi.rentalChocobo.chocoboInfo[zoneId]
     local canRace = xi.chocoboGame.raceCheck(player, npc)
@@ -206,7 +211,7 @@ xi.rentalChocobo.renterOnEventFinish = function(player, csid, option, eventSucce
     local chocoGame = player:getCharVar('[ChocoGame]DestCity')
 
     if csid == eventSucceed and option == 0 then
-        local mLvl     = player:getMainLvl()
+        local mLvl     = player:hasStatusEffect(xi.effect.LEVEL_SYNC) and player:getJobLevel(player:getMainJob()) or player:getMainLvl()
         local zoneId   = player:getZoneID()
         local info     = xi.rentalChocobo.chocoboInfo[zoneId]
         local trade    = player:getLocalVar('Chocopass')

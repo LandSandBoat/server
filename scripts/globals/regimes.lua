@@ -1204,17 +1204,17 @@ xi.regime.bookOnEventFinish = function(player, option, regimeType)
 
             ['RERAISE'] = function()
                 player:delStatusEffectSilent(xi.effect.RERAISE)
-                player:addStatusEffect(xi.effect.RERAISE, { power = 1, duration = 7200, origin = player })
+                player:addStatusEffect(xi.effect.RERAISE, { power = 1, duration = 7200, origin = player, flag = xi.effectFlag.ON_LEVEL_SYNC })
             end,
 
             ['RERAISE_II'] = function()
                 player:delStatusEffectSilent(xi.effect.RERAISE)
-                player:addStatusEffect(xi.effect.RERAISE, { power = 2, duration = 7200, origin = player })
+                player:addStatusEffect(xi.effect.RERAISE, { power = 2, duration = 7200, origin = player, flag = xi.effectFlag.ON_LEVEL_SYNC })
             end,
 
             ['RERAISE_III'] = function()
                 player:delStatusEffectSilent(xi.effect.RERAISE)
-                player:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = 7200, origin = player })
+                player:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = 7200, origin = player, flag = xi.effectFlag.ON_LEVEL_SYNC })
             end,
 
             ['REGEN'] = function()
