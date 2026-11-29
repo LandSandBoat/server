@@ -648,6 +648,7 @@ values:
   enhances_burst_affinity: 1139 # Increases WSC bonus on spells cast with Burst Affinity (percent)
   enhances_chain_affinity: 1140 # TODO: Increases WSC bonus on spells cast with Chain Affinity (base damage +)
   blue_magic_recast:       1147 # Recast time for blue magic spells (percent, usually negative)
+  azure_lore_chain_burst:  1222 # Enables skillchains and magic bursts with blue magic (Azure Lore)
   # Corsair
   exp_bonus:               382
   roll_range:              528 # Additional range for COR roll abilities.
@@ -1284,4 +1285,4 @@ values:
 
   # The spares take care of finding the next ID to use so long as we don't forget to list IDs that have been freed up by refactoring.
   # 570 through 825 used by WS DMG mods these are not spares.
-  # SPARE IDs: 1222 and onward
+  # SPARE IDs: 1223 and onward
