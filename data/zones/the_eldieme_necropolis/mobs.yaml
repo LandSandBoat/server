@@ -1376,7 +1376,7 @@ templates:
         - chance: always
           item:   zircon
         - chance: uncommon
-          item:   cytherea_pearl
+          item:   sloth_wand
 
   Skull_of_Wrath:
     id:            3660
