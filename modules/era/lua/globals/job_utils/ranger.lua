@@ -166,15 +166,25 @@ m:addOverrideByEra('xi.effects.flashy_shot.onEffectGain', {
 })
 
 -- Camouflage: Remove reduced enmity and chance to retain after ranged attack
--- TODO: find a patch note or source for this change
+-- Source: https://www.playonline.com/pcd/verup/ff11us/detail/5055/detail.html
 m:addOverrideByEra('xi.effects.camouflage.onEffectGain', {
-    [xi.expansion.WOTG] = function(target, effect)
+    [xi.expansion.ASA] = function(target, effect)
     end,
 })
 
--- Unlimited Shot: In WotG era, removed on any ranged attack, not just successful hits
--- TODO: find a patch note or source for this change
+-- Unlimited Shot: Removed on any ranged attack, not just successful hits
+-- Source: https://www.playonline.com/pcd/verup/ff11us/detail/5055/detail.html
 m:addOverrideByEra('xi.effects.unlimited_shot.onEffectGain', {
-    [xi.expansion.WOTG] = function(target, effect)
+    [xi.expansion.ASA] = function(target, effect)
+    end,
+})
+
+-- Velocity Shot: Revert duration from 2 hours to 5 minutes
+-- Source: https://www.playonline.com/pcd/verup/ff11us/detail/5055/detail.html
+m:addOverrideByEra('xi.job_utils.ranger.useVelocityShot', {
+    [xi.expansion.ASA] = function(player, target, ability, action)
+        player:addStatusEffect(xi.effect.VELOCITY_SHOT, { power = 1, duration = 300, origin = player })
+
+        return xi.effect.VELOCITY_SHOT
     end,
 })
