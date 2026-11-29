@@ -231,7 +231,7 @@ m:addOverrideByEra('xi.job_utils.corsair.handleQuickDrawEffectBoost', {
 })
 
 -- Healer's Roll: Revert from Cure potency bonus to MP heal bonus
--- TODO: find a patch note or source for this change
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
 m:addOverrideByEra('xi.effects.healers_roll.onEffectGain', {
     [xi.expansion.ABYSSEA] = function(target, effect)
         effect:addMod(xi.mod.MPHEAL, effect:getPower())
@@ -239,7 +239,7 @@ m:addOverrideByEra('xi.effects.healers_roll.onEffectGain', {
 })
 
 -- Gallant's Roll: Revert to proportional damage reflection relative to damage taken.
--- TODO: find a patch note or source for this change
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
 m:addOverrideByEra('xi.effects.gallants_roll.onEffectGain', {
     [xi.expansion.ABYSSEA] = function(target, effect)
         effect:addMod(xi.mod.SPIKES, xi.subEffect.BLAZE_SPIKES)
@@ -262,9 +262,15 @@ m:addOverrideByEra('xi.effects.gallants_roll.onEffectLose', {
     end,
 })
 
--- Drachen Roll: Revert from Pet Accuracy bonus to Pet Magic Acc/Attack bonus
--- TODO: find a patch note or source for this change
 m:addOverrideByEra('xi.effects.drachen_roll.onEffectGain', {
+    -- Drachen Roll: Remove pet ranged accuracy
+    -- Source: https://forum.square-enix.com/ffxi/threads/48564-Sep-16-2015-%28JST%29-Version-Update
+    [xi.expansion.ROV] = function(target, effect)
+        target:addPetMod(xi.mod.ACC, effect:getPower())
+    end,
+
+    -- Drachen Roll: Revert from Pet Accuracy bonus to Pet Magic Acc/Attack bonus
+    -- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
     [xi.expansion.ABYSSEA] = function(target, effect)
         target:addPetMod(xi.mod.MATT, effect:getPower())
         target:addPetMod(xi.mod.MACC, effect:getPower())
@@ -272,6 +278,11 @@ m:addOverrideByEra('xi.effects.drachen_roll.onEffectGain', {
 })
 
 m:addOverrideByEra('xi.effects.drachen_roll.onEffectLose', {
+    [xi.expansion.ROV] = function(target, effect)
+        target:delPetMod(xi.mod.ACC, effect:getPower())
+        xi.job_utils.corsair.onRollEffectLose(target, effect)
+    end,
+
     [xi.expansion.ABYSSEA] = function(target, effect)
         target:delPetMod(xi.mod.MATT, effect:getPower())
         target:delPetMod(xi.mod.MACC, effect:getPower())
@@ -280,18 +291,16 @@ m:addOverrideByEra('xi.effects.drachen_roll.onEffectLose', {
 })
 
 -- Puppet Roll: Revert from Pet Magic Acc/Attack bonus to Pet Accuracy bonus
--- TODO: find a patch note or source for this change
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
 m:addOverrideByEra('xi.effects.puppet_roll.onEffectGain', {
     [xi.expansion.ABYSSEA] = function(target, effect)
         target:addPetMod(xi.mod.ACC, effect:getPower())
-        target:addPetMod(xi.mod.RACC, effect:getPower())
     end,
 })
 
 m:addOverrideByEra('xi.effects.puppet_roll.onEffectLose', {
     [xi.expansion.ABYSSEA] = function(target, effect)
         target:delPetMod(xi.mod.ACC, effect:getPower())
-        target:delPetMod(xi.mod.RACC, effect:getPower())
         xi.job_utils.corsair.onRollEffectLose(target, effect)
     end,
 })

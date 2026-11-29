@@ -185,3 +185,11 @@ UPDATE abilities SET recastTime = 900 WHERE name = 'fold';
 
 -- Quick Draw: Revert range from 22 to 15 yalms
 UPDATE abilities SET `range` = 15 WHERE name = 'quick_draw';
+
+-- Drachen Roll: Revert learn level from 23 to 52
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
+UPDATE abilities SET level = 52 WHERE name = 'drachen_roll';
+
+-- Puppet Roll: Revert learn level from 52 to 23
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
+UPDATE abilities SET level = 23 WHERE name = 'puppet_roll';
