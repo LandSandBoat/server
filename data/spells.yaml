@@ -6952,6 +6952,22 @@ spells:
     animation:   405
     enmity:      {cumulative: 11, volatile: 44}
 
+  chocobo_hum:
+    id:          407       # Capture needed
+    group:       song
+    element:     fire
+    skill:       singing
+    jobs:        {brd: 52}
+    cast_time:   8
+    recast_time: 24
+    targets:     [self]
+    range:       20
+    aoe:
+      affects: [self, party]
+      sphere:  {origin: target, radius: 10}
+    message:   magic_gain_effect
+    animation: 406
+
   shining_fantasia:
     id:          408
     group:       song
@@ -11309,6 +11325,480 @@ spells:
     message:     magic_dmg
     animation:   854
 
+  natures_meditation:
+    id:          700               # Capture needed
+    group:       blue
+    element:     fire
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     38
+    cast_time:   1
+    recast_time: 60
+    targets:     [self]
+    aoe_ability: diffusion
+    message:     magic_gain_effect
+    animation:   907
+
+  tempestuous_upheaval:
+    id:          701        # Capture needed
+    group:       blue
+    element:     wind
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     133
+    cast_time:   0.5
+    recast_time: 12
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 908
+
+  rending_deluge:
+    id:          702        # Capture needed
+    group:       blue
+    element:     water
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     118
+    cast_time:   2
+    recast_time: 35
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 909
+
+  embalming_earth:
+    id:          703        # Capture needed
+    group:       blue
+    element:     earth
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     57
+    cast_time:   3
+    recast_time: 24
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 910
+
+  paralyzing_triad:
+    id:          704        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     33
+    cast_time:   0.5
+    recast_time: 15
+    targets:     [enemy]
+    range:       5
+    message:     magic_dmg
+    animation:   911
+
+  foul_waters:
+    id:          705        # Capture needed
+    group:       blue
+    element:     water
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     76
+    cast_time:   3.5
+    recast_time: 60
+    targets:     [enemy]
+    range:       5
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 5}
+    message:   magic_dmg
+    animation: 912
+
+  glutinous_dart:
+    id:          706        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     16
+    cast_time:   0.5
+    recast_time: 6
+    targets:     [enemy]
+    range:       20
+    message:     magic_dmg
+    animation:   913
+
+  retinal_glare:
+    id:          707        # Capture needed
+    group:       blue
+    element:     light
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     26
+    cast_time:   0.5
+    recast_time: 45
+    targets:     [enemy]
+    range:       5
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 5}
+    message:   magic_dmg
+    animation: 914
+
+  subduction:
+    id:          708        # Capture needed
+    group:       blue
+    element:     wind
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     27
+    cast_time:   1
+    recast_time: 5
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           925
+
+  thrashing_assault:
+    id:          709        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     119
+    cast_time:   0.5
+    recast_time: 60
+    targets:     [enemy]
+    range:       5
+    message:     magic_dmg
+    animation:   926
+
+  erratic_flutter:
+    id:          710               # Capture needed
+    group:       blue
+    element:     wind
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     92
+    cast_time:   2
+    recast_time: 45
+    targets:     [self]
+    aoe_ability: diffusion
+    message:     magic_gain_effect
+    animation:   937
+
+  restoral:
+    id:          711               # Capture needed
+    group:       blue
+    element:     light
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     127
+    cast_time:   2
+    recast_time: 10
+    targets:     [self]
+    message:     magic_recovers_hp
+    animation:   940
+
+  rail_cannon:
+    id:          712        # Capture needed
+    group:       blue
+    element:     light
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     200
+    cast_time:   2.5
+    recast_time: 52
+    targets:     [enemy]
+    range:       20
+    message:     magic_dmg
+    animation:   941
+
+  diffusion_ray:
+    id:          713        # Capture needed
+    group:       blue
+    element:     light
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     238
+    cast_time:   4
+    recast_time: 45
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           942
+
+  sinker_drill:
+    id:          714        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    content:     abyssea
+    mp_cost:     91
+    cast_time:   0.5
+    recast_time: 20
+    targets:     [enemy]
+    range:       5
+    message:     magic_dmg
+    animation:   943
+
+  molting_plumage:
+    id:          715        # Capture needed
+    group:       blue
+    element:     wind
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     146
+    cast_time:   1
+    recast_time: 25
+    targets:     [enemy]
+    range:       5
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 5}
+    message:   magic_dmg
+    animation: 947
+
+  nectarous_deluge:
+    id:          716        # Capture needed
+    group:       blue
+    element:     water
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     97
+    cast_time:   3
+    recast_time: 45
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 948
+
+  sweeping_gouge:
+    id:          717        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     29
+    cast_time:   0.5
+    recast_time: 56
+    targets:     [enemy]
+    range:       5
+    message:     magic_dmg
+    animation:   949
+
+  atramentous_libations:
+    id:          718        # Capture needed
+    group:       blue
+    element:     dark
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     164
+    cast_time:   4
+    recast_time: 52
+    targets:     [enemy]
+    range:       5
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 5}
+    message:   magic_drains_hp
+    animation: 950
+
+  searing_tempest:
+    id:          719        # Capture needed
+    group:       blue
+    element:     fire
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 996
+
+  spectral_floe:
+    id:          720        # Capture needed
+    group:       blue
+    element:     ice
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           997
+
+  anvil_lightning:
+    id:          721        # Capture needed
+    group:       blue
+    element:     thunder
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 998
+
+  entomb:
+    id:          722        # Capture needed
+    group:       blue
+    element:     earth
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 999
+
+  saurian_slide:
+    id:          723        # Capture needed
+    group:       blue
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     109
+    cast_time:   0.5
+    recast_time: 35
+    targets:     [enemy]
+    range:       5
+    message:     magic_dmg
+    animation:   1000
+
+  palling_salvo:
+    id:          724        # Capture needed
+    group:       blue
+    element:     dark
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     175
+    cast_time:   3
+    recast_time: 45
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    animation: 0 # Capture needed
+
+  blinding_fulgor:
+    id:          725        # Capture needed
+    group:       blue
+    element:     light
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 1006
+
+  scouring_spate:
+    id:          726        # Capture needed
+    group:       blue
+    element:     water
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 1007
+
+  silent_storm:
+    id:          727        # Capture needed
+    group:       blue
+    element:     wind
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 1008
+
+  tenebral_crush:
+    id:          728        # Capture needed
+    group:       blue
+    element:     dark
+    skill:       blue_magic
+    jobs:        {blu: 99}
+    mp_cost:     116
+    cast_time:   6
+    recast_time: 60
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           1009
+
   thunderbolt:
     id:           736
     group:        blue
@@ -11443,6 +11933,181 @@ spells:
     range:        5
     message:      magic_dmg
     animation:    860
+
+  droning_whirlwind:
+    id:           744                  # Capture needed
+    group:        blue
+    element:      wind
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    content:      soa
+    mp_cost:      224
+    cast_time:    1.5
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 915
+
+  carcharian_verve:
+    id:           745                  # Capture needed
+    group:        blue
+    element:      water
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    content:      soa
+    mp_cost:      65
+    cast_time:    1
+    recast_time:  30
+    targets:      [self]
+    aoe_ability:  diffusion
+    message:      magic_gain_effect
+    animation:    916
+
+  blistering_roar:
+    id:           746                  # Capture needed
+    group:        blue
+    element:      dark
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    content:      soa
+    mp_cost:      43
+    cast_time:    0.5
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_enfeeb
+    animation: 917
+
+  uproot:
+    id:           747                  # Capture needed
+    group:        blue
+    element:      light
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      88
+    cast_time:    1.5
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 944
+
+  crashing_thunder:
+    id:           748                  # Capture needed
+    group:        blue
+    element:      thunder
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      172
+    cast_time:    1
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 945
+
+  polar_roar:
+    id:           749                  # Capture needed
+    group:        blue
+    element:      ice
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      126
+    cast_time:    3
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 946
+
+  mighty_guard:
+    id:           750                  # Capture needed
+    group:        blue
+    element:      light
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      299
+    cast_time:    3
+    recast_time:  30
+    targets:      [self]
+    aoe_ability:  diffusion
+    message:      magic_gain_effect
+    animation:    1002
+
+  cruel_joke:
+    id:           751                  # Capture needed
+    group:        blue
+    element:      dark
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      187
+    cast_time:    3
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   no_effect
+    animation: 1003
+
+  cesspool:
+    id:           752                  # Capture needed
+    group:        blue
+    element:      water
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      166
+    cast_time:    3
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    animation: 0 # Capture needed
+
+  tearing_gust:
+    id:           753                  # Capture needed
+    group:        blue
+    element:      wind
+    skill:        blue_magic
+    jobs:         {blu: 99}
+    requirements: [unbridled_learning]
+    mp_cost:      202
+    cast_time:    3
+    recast_time:  30
+    targets:      [enemy]
+    range:        10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    animation: 0 # Capture needed
 
   indi-regen:
     id:            768
@@ -12969,6 +13634,22 @@ spells:
     magic_burst_message: magic_burst_damage
     animation:           962
 
+  enlight_ii:
+    id:            855                             # Capture needed
+    group:         white
+    family:        enlight
+    element:       light
+    skill:         divine_magic
+    content:       soa
+    mp_cost:       36
+    cast_time:     3
+    recast_time:   30
+    targets:       [self]
+    message:       magic_gain_effect
+    animation:     980
+    enmity:        {cumulative: 44, volatile: 132} # Capture needed
+    status_effect: enlight
+
   endark_ii:
     id:          856
     group:       black
@@ -12983,6 +13664,262 @@ spells:
     targets:     [self]
     animation:   981
     enmity:      {cumulative: 44, volatile: 132}
+
+  sandstorm_ii:
+    id:                 857                            # Capture needed
+    group:              white
+    family:             sandstorm
+    element:            earth
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          974
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      sandstorm_ii
+    status_effect_tier: 2
+
+  rainstorm_ii:
+    id:                 858                            # Capture needed
+    group:              white
+    family:             rainstorm
+    element:            water
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          976
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      rainstorm_ii
+    status_effect_tier: 2
+
+  windstorm_ii:
+    id:                 859                            # Capture needed
+    group:              white
+    family:             windstorm
+    element:            wind
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          973
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      windstorm_ii
+    status_effect_tier: 2
+
+  firestorm_ii:
+    id:                 860                            # Capture needed
+    group:              white
+    family:             firestorm
+    element:            fire
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          971
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      firestorm_ii
+    status_effect_tier: 2
+
+  hailstorm_ii:
+    id:                 861                            # Capture needed
+    group:              white
+    family:             hailstorm
+    element:            ice
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          972
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      hailstorm_ii
+    status_effect_tier: 2
+
+  thunderstorm_ii:
+    id:                 862                            # Capture needed
+    group:              white
+    family:             thunderstorm
+    element:            thunder
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          975
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      thunderstorm_ii
+    status_effect_tier: 2
+
+  voidstorm_ii:
+    id:                 863                            # Capture needed
+    group:              white
+    family:             voidstorm
+    element:            dark
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          978
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      voidstorm_ii
+    status_effect_tier: 2
+
+  aurorastorm_ii:
+    id:                 864                            # Capture needed
+    group:              white
+    family:             aurorastorm
+    element:            light
+    skill:              enhancing_magic
+    content:            soa
+    mp_cost:            60
+    cast_time:          2
+    recast_time:        18
+    targets:            [self, player_party]
+    range:              20
+    aoe_ability:        accession
+    message:            magic_gain_effect
+    animation:          977
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      aurorastorm_ii
+    status_effect_tier: 2
+
+  fira_iii:
+    id:          865             # Capture needed
+    group:       black
+    family:      fira
+    element:     fire
+    skill:       elemental_magic
+    mp_cost:     390
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 951
+
+  blizzara_iii:
+    id:          866             # Capture needed
+    group:       black
+    family:      blizzara
+    element:     ice
+    skill:       elemental_magic
+    mp_cost:     432
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 952
+
+  aera_iii:
+    id:          867             # Capture needed
+    group:       black
+    family:      aerora
+    element:     wind
+    skill:       elemental_magic
+    mp_cost:     350
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 953
+
+  stonera_iii:
+    id:          868             # Capture needed
+    group:       black
+    family:      stonera
+    element:     earth
+    skill:       elemental_magic
+    mp_cost:     276
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           954
+
+  thundara_iii:
+    id:          869             # Capture needed
+    group:       black
+    family:      thundara
+    element:     thunder
+    skill:       elemental_magic
+    mp_cost:     476
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:             magic_dmg
+    magic_burst_message: magic_burst_damage
+    animation:           955
+
+  watera_iii:
+    id:          870             # Capture needed
+    group:       black
+    family:      watera
+    element:     water
+    skill:       elemental_magic
+    mp_cost:     312
+    cast_time:   4.5
+    recast_time: 30
+    targets:     [enemy]
+    range:       10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+    message:   magic_dmg
+    animation: 956
 
   fire_threnody_ii:
     id:                  871
@@ -13112,6 +14049,21 @@ spells:
     animation:           970
     enmity:              {cumulative: 100, volatile: 240}
 
+  inundation:
+    id:                  879                   # Capture needed
+    group:               white
+    element:             light
+    skill:               enfeebling_magic
+    jobs:                {rdm: 64}
+    mp_cost:             48
+    cast_time:           3
+    recast_time:         20
+    targets:             [enemy]
+    range:               20
+    message:             magic_enfeeb_is
+    magic_burst_message: magic_burst_enfeeb_is
+    animation:           982
+
   drain_iii:
     id:                  880
     group:               black
@@ -13128,6 +14080,69 @@ spells:
     message:             magic_drains_hp
     magic_burst_message: magic_burst_drains_hp
     animation:           246
+
+  aspir_iii:
+    id:                  881                  # Capture needed
+    group:               black
+    family:              aspir
+    element:             dark
+    skill:               dark_magic
+    mp_cost:             2
+    cast_time:           3
+    recast_time:         26
+    targets:             [enemy]
+    range:               20
+    message:             magic_drain_mp
+    magic_burst_message: magic_burst_mp_drain
+    animation:           985
+    enmity:              {cumulative: 320}    # Capture needed
+
+  distract_iii:
+    id:                  882                            # Capture needed
+    group:               black
+    family:              distract
+    element:             ice
+    skill:               enfeebling_magic
+    mp_cost:             84
+    cast_time:           3
+    recast_time:         10
+    targets:             [enemy]
+    range:               20
+    message:             magic_enfeeb_is
+    magic_burst_message: magic_burst_enfeeb_is
+    animation:           986
+    enmity:              {cumulative: 1, volatile: 320} # Capture needed
+
+  frazzle_iii:
+    id:                  883                            # Capture needed
+    group:               black
+    family:              frazzle
+    element:             dark
+    skill:               enfeebling_magic
+    mp_cost:             90
+    cast_time:           3
+    recast_time:         10
+    targets:             [enemy]
+    range:               20
+    message:             magic_enfeeb
+    magic_burst_message: magic_burst_enfeeb
+    animation:           987
+    enmity:              {cumulative: 1, volatile: 320} # Capture needed
+
+  addle_ii:
+    id:          884                            # Capture needed
+    group:       white
+    family:      addle
+    element:     fire
+    skill:       enfeebling_magic
+    mp_cost:     63
+    cast_time:   2
+    recast_time: 20
+    targets:     [enemy]
+    range:       20
+    message:     magic_enfeeb_is
+    animation:   983
+    enmity:      {cumulative: 1, volatile: 176} # Capture needed
 
   geohelix_ii:
     id:                  885
@@ -13256,6 +14271,38 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           994
+
+  full_cure:
+    id:                  893                                                       # Capture needed
+    group:               white
+    family:              cure
+    element:             light
+    skill:               healing_magic
+    mp_cost:             1
+    cast_time:           1.5
+    recast_time:         52
+    targets:             [self, player_party, player_alliance, player, npc, enemy]
+    range:               20
+    message:             magic_recovers_hp
+    magic_burst_message: magic_recovers_hp                                         # Capture needed
+    animation:           1010
+
+  refresh_iii:
+    id:                 894                            # Capture needed
+    group:              white
+    family:             refresh
+    element:            light
+    skill:              enhancing_magic
+    mp_cost:            80
+    cast_time:          5
+    recast_time:        36
+    targets:            [self, player_party]
+    range:              20
+    message:            magic_gain_effect
+    animation:          1012
+    enmity:             {cumulative: 1, volatile: 165} # Capture needed
+    status_effect:      refresh
+    status_effect_tier: 3
 
   temper_ii:
     id:                 895
