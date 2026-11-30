@@ -1366,7 +1366,7 @@ INSERT INTO `synth_recipes` VALUES (19967,1,0,0,48,0,0,0,0,0,0,4100,4242,16412,0
 INSERT INTO `synth_recipes` VALUES (19968,1,0,0,51,0,0,0,0,0,0,4100,4242,17487,0,0,0,0,0,0,0,937,649,649,649,1,1,1,1,'Corrosive Claws (desynth)',NULL); -- 2022.03.04 Base on FFXIclopedia
 INSERT INTO `synth_recipes` VALUES (19969,1,0,0,19,0,0,0,0,0,0,4100,4242,2162,0,0,0,0,0,0,0,651,652,652,652,1,1,1,1,'Mamool Ja Helmet (desynth)','TOAU'); -- 2022.03.04 Base on FFXIclopedia
 INSERT INTO `synth_recipes` VALUES (19970,1,0,0,42,0,0,0,0,0,0,4100,4242,16589,0,0,0,0,0,0,0,715,852,651,651,1,1,4,5,'Two-Hand. Sword (desynth)',NULL);
-INSERT INTO `synth_recipes` VALUES (19971,1,0,0,95,0,0,0,0,0,0,4100,4242,16707,0,0,0,0,0,0,0,1235,719,1228,1228,6,6,6,8,'Bhuj (desynth)','ROTZ');
+INSERT INTO `synth_recipes` VALUES (19971,1,0,0,95,0,0,0,0,0,0,4100,4242,16707,0,0,0,0,0,0,0,1235,1228,1228,719,6,6,8,1,'Bhuj (desynth)','ROTZ');
 INSERT INTO `synth_recipes` VALUES (19972,1,0,0,21,0,0,0,0,0,0,4100,4242,16392,0,0,0,0,0,0,0,714,651,651,651,1,1,2,2,'Metal Knuckles (desynth)',NULL); -- use synth lvl, ffxiclopedia/FFXIAH data 10/30/21
 INSERT INTO `synth_recipes` VALUES (19973,1,0,0,27,0,0,0,0,0,0,4100,4242,16566,0,0,0,0,0,0,0,651,651,651,651,2,2,2,2,'Longsword (desynth)',NULL); -- 2022.03.04 Base on FFXIclopedia no Hq listed
 INSERT INTO `synth_recipes` VALUES (19974,1,0,0,23,0,0,0,0,0,0,4100,4242,16406,0,0,0,0,0,0,0,651,651,651,651,1,1,1,1,'Baghnakhs (desynth)',NULL);
