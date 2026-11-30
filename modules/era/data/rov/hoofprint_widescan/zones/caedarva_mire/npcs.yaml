@@ -1,0 +1,11 @@
+# Warhorse Hoofprints don't show on wide scan before the June 25, 2015 version update.
+# Source: https://forum.square-enix.com/ffxi/threads/47480
+# Source: https://forum.square-enix.com/ffxi/threads/47481-Jun-25-2015-%28JST%29-Version-Update
+
+npcs:
+  17101288:
+    widescan: false
+  17101289:
+    widescan: false
+  17101290:
+    widescan: false

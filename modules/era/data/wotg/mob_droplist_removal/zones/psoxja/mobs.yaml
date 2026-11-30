@@ -1,0 +1,20 @@
+# The Scroll of Sacrifice drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Goblin_Alchemist:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   white_mages_testimony
+        - chance: rare
+          item:   scroll_of_regen_iii
+        - chance: very_rare
+          item:   scroll_of_cure_v
+        - chance: very_rare
+          item:   scroll_of_curaga_iv
+        - chance: rare
+          item:   scroll_of_shellra_iv
+        - chance: rare
+          item:   scroll_of_reraise_iii

@@ -1,0 +1,49 @@
+# The Helmet Mole drop added in the March 23, 2010 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5334/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5338/detail.html
+
+templates:
+  Gigas_Foreman:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   gigas_socks
+        - chance: rare
+          item:   maple_shield
+        - chance: very_rare
+          item:   gigas_necklace
+        - chance: super_rare
+          item:   marble_slab
+  Gigas_Stonecarrier:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   gigas_socks
+        - chance: rare
+          item:   maple_shield
+        - chance: very_rare
+          item:   gigas_necklace
+        - chance: super_rare
+          item:   marble_slab
+  Gigas_Stonegrinder:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   gigas_socks
+        - chance: rare
+          item:   maple_shield
+        - chance: very_rare
+          item:   gigas_necklace
+        - chance: super_rare
+          item:   marble_slab
+  Gigas_Stonemason:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   gigas_socks
+        - chance: rare
+          item:   maple_shield
+        - chance: very_rare
+          item:   gigas_necklace
+        - chance: super_rare
+          item:   marble_slab

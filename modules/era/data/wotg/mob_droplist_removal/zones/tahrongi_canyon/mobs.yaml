@@ -1,0 +1,18 @@
+# The Skull Locust drop added in the March 23, 2010 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5334/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5338/detail.html
+
+templates:
+  Yagudo_Initiate:
+    loot:
+      drops:
+        - chance: common
+          item:   yagudo_feather
+        - chance: common
+          item:   yagudo_feather
+        - chance: uncommon
+          item:   yagudo_feather
+        - chance: uncommon
+          item:   yagudo_feather
+        - chance: uncommon
+          item:   yagudo_bead_necklace

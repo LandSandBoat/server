@@ -1,0 +1,8 @@
+# Pieuje's Decision ??? position before the May 10, 2011 version update.
+# The old position comes from earlier LSB data with no source.
+# Source: https://forum.square-enix.com/ffxi/threads/7257
+# Source: https://wiki.ffo.jp/html/6036.html
+
+npcs:
+  17613246:
+    at: [173.143, -24.016, -81.385, 32]

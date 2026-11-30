@@ -1,0 +1,16 @@
+# The Magicked Blood drop added in the November 10, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5053/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5055/detail.html
+# Source: https://wiki.ffo.jp/html/18222.html
+
+templates:
+  Seeker_Bats_MoS_Ord:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing
+  Stink_Bats:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing

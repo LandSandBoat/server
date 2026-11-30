@@ -1,0 +1,18 @@
+# The Inferior Cocoon drop added in the November 10, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5053/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5055/detail.html
+# Source: https://wiki.ffo.jp/html/18220.html
+
+templates:
+  Carnivorous_Crawler_MS:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   spool_of_silk_thread
+  Caterchipillar:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   spool_of_silk_thread
+        - chance: rare
+          item:   shakhrami_chest_key

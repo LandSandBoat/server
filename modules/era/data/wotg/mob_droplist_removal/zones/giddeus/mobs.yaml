@@ -1,0 +1,108 @@
+# Drops added from the July 21, 2009 to the July 24, 2012 version update are removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4741/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4742/detail.html
+# Source: https://wiki.ffo.jp/html/17678.html
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5334/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5338/detail.html
+
+templates:
+  Yagudo_Mendicant:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: common
+          item:   yagudo_bead_necklace
+        - chance: uncommon
+          item:   silver_beastcoin
+        - chance: very_rare
+          item:   mitts
+        - chance: very_rare
+          item:   slacks
+        - chance: very_rare
+          item:   solea
+  Yagudo_Persecutor:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: common
+          item:   yagudo_bead_necklace
+        - chance: uncommon
+          item:   silver_beastcoin
+        - chance: very_rare
+          item:   hachimaki
+        - chance: very_rare
+          item:   tekko
+        - chance: very_rare
+          item:   sitabaki
+        - chance: very_rare
+          item:   kyahan
+  Yagudo_Piper:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    # Scroll of Mage's Ballad was added in the July 24, 2012 version update, see era/data/abyssea/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: common
+          item:   yagudo_bead_necklace
+        - chance: uncommon
+          item:   scroll_of_foe_lullaby
+        - chance: very_rare
+          item:   circlet
+        - chance: very_rare
+          item:   slops
+        - chance: very_rare
+          item:   cuffs
+        - chance: very_rare
+          item:   ash_clogs
+  Yagudo_Priest:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   giddeus_chest_key
+        - chance: very_rare
+          item:   scroll_of_barpoisonra
+        - chance: very_rare
+          item:   scroll_of_invisible
+        - chance: very_rare
+          item:   scroll_of_deodorize
+        - chance: rare
+          item:   scroll_of_silence
+        - chance: very_rare
+          item:   poets_circlet
+        - chance: very_rare
+          item:   linen_cuffs
+        - chance: very_rare
+          item:   linen_slops
+        - chance: very_rare
+          item:   holly_clogs
+  Yagudo_Theologist:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   giddeus_chest_key
+        - chance: very_rare
+          item:   poets_circlet
+        - chance: very_rare
+          item:   linen_cuffs
+        - chance: very_rare
+          item:   linen_slops
+        - chance: very_rare
+          item:   holly_clogs
+  Yagudo_Votary:
+    # Yagudo Caulk was added in the July 21, 2009 version update.
+    # King Locust was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   giddeus_chest_key
+        - chance: rare
+          item:   seven-knot_quipu
+        - chance: super_rare
+          item:   cotton_hachimaki
+        - chance: super_rare
+          item:   cotton_tekko
+        - chance: super_rare
+          item:   cotton_sitabaki
+        - chance: super_rare
+          item:   cotton_kyahan

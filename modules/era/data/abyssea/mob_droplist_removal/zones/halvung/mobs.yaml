@@ -1,0 +1,60 @@
+# Drops added in the June 14, 2012 and June 17, 2014 version updates are removed.
+# Source: https://forum.square-enix.com/ffxi/threads/24154
+# Source: https://forum.square-enix.com/ffxi/threads/24155-June-14-2012-%28JST%29-Version-Update
+# Source: https://wiki.ffo.jp/html/14495.html
+
+templates:
+  Troll_Cameist:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    # Moblin Oil was added in the June 17, 2014 version update, see era/data/soa/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_pauldron
+  Troll_Gemologist:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    # Moblin Oil was added in the June 17, 2014 version update, see era/data/soa/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Ironworker:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   slab_of_plumbago
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Lapidarist:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   slab_of_plumbago
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Smelter:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_pauldron
+  Troll_Stoneworker:
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_pauldron

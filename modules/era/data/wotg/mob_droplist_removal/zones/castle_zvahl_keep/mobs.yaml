@@ -1,0 +1,31 @@
+# The Scroll of Auspice drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Topaz_Quadav:
+    loot:
+      drops:
+        - chance: rare
+          item:   zvahl_chest_key
+        - chance: rare
+          item:   vial_of_quadav_mage_blood
+        - chance: uncommon
+          item:   scroll_of_reraise
+        - chance: ultra_rare
+          item:   black_mitts
+        - chance: ultra_rare
+          item:   white_slacks
+        - chance: ultra_rare
+          item:   moccasins
+  Yagudo_Abbot:
+    loot:
+      drops:
+        - chance: rare
+          item:   zvahl_chest_key
+        - chance: common
+          item:   canteen_of_yagudo_holy_water
+        - chance: very_rare
+          item:   scroll_of_reraise
+        - chance: super_rare
+          item:   white_cloak

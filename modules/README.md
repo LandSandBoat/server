@@ -94,9 +94,23 @@ era/sql/rov
 
 Listing plain `era` applies every era SQL folder regardless of your content settings, so list `era/lua` and the `era/sql/<expansion>` folders separately.
 
+## Era zone data
+
+Era zone patches live under `era/data/<expansion>/<name>/`, keyed by the same content tags. Like the SQL, they have no runtime gate, and each folder is a nested data component, so list every folder you want on its own line.
+
+The drop removal folders replace whole drops lists, so list them newest first. An older folder carries the newer folders' removals on any list they share:
+
+```txt
+era/data/tvr/mob_droplist_removal
+era/data/rov/mob_droplist_removal
+era/data/soa/mob_droplist_removal
+era/data/abyssea/mob_droplist_removal
+era/data/wotg/mob_droplist_removal
+```
+
 ## Upgrading an existing init.txt
 
-`init.txt` is usually marked `assume-unchanged`, so an update will not fix your copy. Two changes need action:
+`init.txt` is usually marked `assume-unchanged`, so an update will not fix your copy. Three changes need action:
 
 **The expansion folders moved.** `modules/abyssea`, `modules/rov`, `modules/soa`, `modules/toau` and `modules/wotg` no longer exist; their SQL is now under `era/sql/<expansion>/`. Rename those entries:
 
@@ -108,3 +122,20 @@ wotg             ->  era/sql/wotg
 The map server now reports any `init.txt` entry that names nothing on disk, so a missed rename shows up at startup rather than silently applying nothing.
 
 **`era` now covers all era SQL.** It used to resolve to two SQL files; it now resolves to every file under `era/sql/`. If your `init.txt` lists plain `era`, `dbtool` will apply every expansion's reverts to your database. Change it to `era/lua` plus the `era/sql/<expansion>` folders you actually want.
+
+**The era SQL for zone data moved to era data.** The map reads open-world zone data from YAML, so those SQL files changed nothing, and the CoP level cap and Mazurka statements stopped `dbtool` partway through `era/sql/abyssea`. For each `era/sql/<expansion>` line you keep, add its data lines, with the drop removal lines newest first as in Era zone data:
+
+```txt
+era/sql/abyssea  ->  era/data/abyssea/advanced_job_quest
+                     era/data/abyssea/cop_level_restrictions
+                     era/data/abyssea/mazurka
+                     era/data/abyssea/mob_droplist_removal
+                     era/data/abyssea/pieujes_decision
+era/sql/rov      ->  era/data/rov/home_points
+era/sql/soa      ->  era/data/soa/mob_droplist_adjust
+era/sql/toau     ->  era/data/cop/pre_rmt_drops
+                     era/data/toau/pre_rmt_drops
+era/sql/wotg     ->  era/data/wotg/mob_droplist_removal
+```
+
+`era/data/rov/hoofprint_widescan`, `era/data/rov/mob_droplist_removal`, `era/data/rov/mount_areas`, `era/data/soa/mob_droplist_removal` and `era/data/tvr/mob_droplist_removal` are new and had no SQL before.

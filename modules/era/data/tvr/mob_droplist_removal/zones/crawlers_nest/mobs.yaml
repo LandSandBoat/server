@@ -1,0 +1,13 @@
+# The Rolanberry 854 drop added in the November 10, 2020 version update is removed.
+# Source: https://wiki.ffo.jp/html/38077.html
+
+templates:
+  Awd_Goggie:
+    loot:
+      drops:
+        - chance: always
+          item:   serving_of_royal_jelly
+        - chance: very_common
+          item:   spool_of_silk_thread
+        - chance: uncommon
+          item:   crawler_egg

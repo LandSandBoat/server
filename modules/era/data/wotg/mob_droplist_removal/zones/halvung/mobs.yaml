@@ -1,0 +1,55 @@
+# Drops added from the September 9, 2008 to the June 14, 2012 version update are removed.
+# Source: https://wiki.ffo.jp/html/16188.html
+# Source: https://wiki.ffo.jp/html/19538.html
+
+templates:
+  Troll_Artilleryman_H:
+    # Khroma Nugget was added in the September 9, 2008 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   halvung_bronze_key
+        - chance: very_rare
+          item:   troll_pauldron
+  Troll_Combatant:
+    # Khroma Nugget was added in the September 9, 2008 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   halvung_bronze_key
+        - chance: very_rare
+          item:   troll_pauldron
+  Troll_Cuirasser_H:
+    # Plumbago was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   halvung_bronze_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Ironworker:
+    # Plumbago was added in the March 23, 2010 version update.
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update, see era/data/abyssea/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Lapidarist:
+    # Plumbago was added in the March 23, 2010 version update.
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update, see era/data/abyssea/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Scrimer:
+    # Plumbago was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   halvung_bronze_key
+        - chance: very_rare
+          item:   troll_vambrace

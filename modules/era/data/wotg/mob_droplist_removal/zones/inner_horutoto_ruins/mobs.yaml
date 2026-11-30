@@ -1,0 +1,48 @@
+# The Yagudo Caulk drop added in the July 21, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4741/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4742/detail.html
+# Source: https://wiki.ffo.jp/html/17678.html
+
+templates:
+  Goblin_Leecher:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   horutoto_chest_key
+        - chance: rare
+          item:   scroll_of_paralyze
+        - chance: rare
+          item:   scroll_of_barsleep
+        - chance: rare
+          item:   scroll_of_silence
+        - chance: very_rare
+          item:   scroll_of_barpoison
+        - chance: rare
+          item:   scroll_of_protectra
+        - chance: rare
+          item:   scroll_of_sneak
+        - chance: very_rare
+          item:   scroll_of_invisible
+        - chance: very_rare
+          item:   scroll_of_deodorize
+        - chance: very_rare
+          item:   poets_circlet
+        - chance: very_rare
+          item:   linen_cuffs
+        - chance: very_rare
+          item:   linen_slops
+        - chance: very_rare
+          item:   holly_clogs
+  Goblin_Mugger:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   horutoto_chest_key
+        - chance: very_rare
+          item:   brass_cap
+        - chance: very_rare
+          item:   brass_mittens
+        - chance: very_rare
+          item:   brass_subligar
+        - chance: very_rare
+          item:   brass_leggings

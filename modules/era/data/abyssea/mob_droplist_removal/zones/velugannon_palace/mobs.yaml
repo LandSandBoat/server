@@ -1,0 +1,33 @@
+# Each gem drops once before the December 7, 2010 version update.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/6024/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/6035/detail.html
+# Source: https://wiki.ffo.jp/html/275.html
+
+templates:
+  Brigandish_Blade:
+    loot:
+      drops:
+        - chance: always
+          item:   gem_of_the_south
+        - chance: very_common
+          item:   libation_abjuration
+  Steam_Cleaner:
+    loot:
+      drops:
+        - chance: always
+          item:   gem_of_the_east
+        - chance: common
+          item:   libation_abjuration
+        - chance: uncommon
+          item:   indra_katars
+        - chance: rare
+          item:   freyas_tear
+  Zipacna:
+    loot:
+      drops:
+        - chance: always
+          item:   gem_of_the_north
+        - chance: common
+          item:   oblation_abjuration
+        - chance: uncommon
+          item:   ushikirimaru

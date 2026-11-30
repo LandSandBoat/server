@@ -1,0 +1,22 @@
+# King Arthro drops Speed Belt in place of Velocious Belt before the March 8, 2007 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20070308WcNCn1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20070308c2bbd1/detail.html
+
+templates:
+  King_Arthro:
+    loot:
+      drops:
+        - chance: always
+          item:   reraiser
+        - chance: always
+          item:   vile_elixir
+        - chance: always
+          item:   magic_cuisses
+        - chance: very_common
+          item:   square_of_damascene_cloth
+        - chance: very_common
+          item:   square_of_damascene_cloth
+        - chance: common
+          item:   square_of_damascene_cloth
+        - chance: rare
+          item:   speed_belt

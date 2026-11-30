@@ -1,0 +1,8 @@
+# Altedour I Tavnazia pops at the old Pieuje's Decision ??? position before the May 10, 2011 version update.
+# The old position comes from earlier LSB data with no source.
+# Source: https://forum.square-enix.com/ffxi/threads/7257
+# Source: https://wiki.ffo.jp/html/6036.html
+
+spawns:
+  17612836:
+    at: [173.643, -24.536, -81.385, 95]

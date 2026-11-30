@@ -1,0 +1,17 @@
+# Elder Goobbue drops Goobbue Humus in place of Great Boyahda Moss before the February 19, 2015 version update.
+# Source: https://forum.square-enix.com/ffxi/threads/46069
+# Source: https://forum.square-enix.com/ffxi/threads/46068-Feb-19-2015-%28JST%29-Version-Update
+# Source: https://wiki.ffo.jp/html/12380.html
+
+templates:
+  Elder_Goobbue:
+    loot:
+      drops:
+        - chance: very_common
+          item:   clump_of_boyahda_moss
+        - chance: very_common
+          item:   bag_of_tree_cuttings
+        - chance: uncommon
+          item:   piece_of_wisteria_lumber
+        - chance: rare
+          item:   clump_of_goobbue_humus

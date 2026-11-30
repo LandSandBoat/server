@@ -1,0 +1,36 @@
+# The Seedspall Luna drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+# Source: https://wiki.ffo.jp/html/17279.html
+
+templates:
+  Brass_Quadav:
+    loot:
+      drops:
+        - chance: common
+          item:   shell_bug
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Copper_Quadav:
+    loot:
+      drops: null
+  Greater_Quadav:
+    loot:
+      drops:
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Old_Quadav:
+    loot:
+      drops:
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Onyx_Quadav:
+    loot:
+      drops:
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Veteran_Quadav:
+    loot:
+      drops:
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]

@@ -1,0 +1,15 @@
+# The Bee Pollen drop added in the May 14, 2015 version update is removed.
+# Source: https://wiki.ffo.jp/html/33532.html
+
+templates:
+  Huge_Wasp:
+    loot:
+      drops:
+        - chance: common
+          item:   beehive_chip
+        - chance: uncommon
+          item:   pot_of_honey
+        - chance: rare
+          item:   insect_wing
+        - chance: very_rare
+          item:   giant_stinger

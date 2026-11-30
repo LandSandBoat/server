@@ -1,0 +1,18 @@
+# Simurgh drops Strider Boots in place of Trotter Boots before the March 8, 2007 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20070308WcNCn1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20070308c2bbd1/detail.html
+
+templates:
+  Simurgh:
+    loot:
+      drops:
+        - chance: always
+          item:   reraiser
+        - chance: always
+          item:   vile_elixir
+        - chance: always
+          item:   arcana_breaker
+        - chance: common
+          item:   strider_boots
+        - chance: rare
+          item:   damascus_ingot

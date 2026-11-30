@@ -1,0 +1,21 @@
+# Notorious monster drops before the March 8, 2007 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20070308WcNCn1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20070308c2bbd1/detail.html
+
+templates:
+  Mee_Deggi_the_Punisher:
+    # Ochiudo's Kote in place of Ochimusha Kote.
+    loot:
+      drops:
+        - chance: always
+          one_of:
+            impact_knuckles: 95
+            ochiudos_kote:    5
+  Quu_Domi_the_Gallant:
+    # Fuma Kyahan in place of Sarutobi Kyahan.
+    loot:
+      drops:
+        - chance: always
+          one_of:
+            strider_sword: 90
+            fuma_kyahan:   10

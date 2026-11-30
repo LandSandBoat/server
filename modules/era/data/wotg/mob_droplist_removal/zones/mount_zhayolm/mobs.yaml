@@ -1,0 +1,37 @@
+# Drops added from the September 9, 2008 to the March 23, 2010 version update are removed.
+# Source: https://wiki.ffo.jp/html/16188.html
+# Source: https://wiki.ffo.jp/html/16638.html
+# Source: https://wiki.ffo.jp/html/19538.html
+
+templates:
+  Hilltroll_Dark_Knight:
+    # Plumbago was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   troll_vambrace
+  Hilltroll_Monk:
+    # Khroma Nugget was added in the September 9, 2008 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   troll_pauldron
+  Hilltroll_Ranger:
+    # Khroma Nugget was added in the September 9, 2008 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   troll_pauldron
+  Hilltroll_Red_Mage:
+    # Hydrangea was added in the December 9, 2008 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   troll_pauldron
+  Hilltroll_Warrior:
+    # Hydrangea was added in the December 9, 2008 version update.
+    # Plumbago was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   troll_vambrace

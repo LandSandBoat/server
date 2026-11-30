@@ -1,0 +1,14 @@
+# The Scroll of Enfire II drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Droma_FY:
+    loot:
+      drops:
+        - chance: very_common
+          item:   magic_pot_shard
+        - chance: rare
+          item:   vial_of_mercury
+        - chance: very_rare
+          item:   painite

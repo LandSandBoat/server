@@ -1,0 +1,23 @@
+# Taisaijin drops no Scroll of Refresh II before the September 9, 2010 version update, which added the spell.
+# Vial of Fiend Blood is removed, as in earlier LSB era data with no source.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5833/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5835/detail.html
+# Source: https://wiki.ffo.jp/html/636.html
+
+templates:
+  Blade_Bat_Ranguemont_Pass:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing
+  Taisaijin:
+    loot:
+      drops:
+        - chance: common
+          item:   vial_of_mercury
+        - chance: common
+          item:   hecteyes_eye
+        - chance: rare
+          item:   spelunkers_hat
+        - chance: always
+          item:   scroll_of_refresh
