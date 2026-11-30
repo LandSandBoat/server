@@ -190,9 +190,17 @@ local function getQuarryResult(entry, levelCap)
     -- closestRookDistance is nil while no rook is out, which counts as far away.
     local rookDist = entry:closestRookDistance() or 999
 
-    -- Across 1244 retail digs, 10% found nothing and 23% a petra. Capture needed for the curves.
+    -- Across 1244 retail digs, 10% found nothing and 23% a petra.
+    -- TODO: Capture needed for the curves.
     -- Nothing turns up a little more often the closer the dig is to a rook.
     local missChance = math.min(8.5 + 1000 / (rookDist * rookDist), 18)
+
+    local conflict = entry:getConflict()
+    local hooks    = xi.conflict.getHooks(conflict)
+    if hooks.getQuarryMissChance then
+        missChance = hooks.getQuarryMissChance(conflict, missChance)
+    end
+
     if roll <= missChance * 10 then
         return {}
     end
@@ -206,7 +214,7 @@ local function getQuarryResult(entry, levelCap)
     end
 
     -- The JP wiki: fewer for the side ahead or holding a gate breach, more for the side behind.
-    -- Capture needed: the multipliers
+    -- TODO: Capture needed for the multipliers
     local ownScore, otherScore = entry:getConflict():getTeamScores()
     if entry:getTeamIndex() == 1 then
         ownScore, otherScore = otherScore, ownScore

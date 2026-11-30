@@ -440,8 +440,9 @@ constexpr auto kPartyText    = db::joinText<db::textSize(kPartyParts)>(kPartyPar
 // Capture needed: which of the 0x000F0000 bits means what
 void applyConflictOverlay(SearchEntity& player)
 {
-    // Zero is the absent row from the outer join, not a nation.
-    if (player.allegiance < static_cast<uint8>(xi::Allegiance::SanDoria))
+    // Zero is the absent row from the outer join, not a nation. Capture needed: how the Diorama's
+    // Wyverns and Griffons show, so they show as no side for now.
+    if (player.allegiance < std::to_underlying(xi::Allegiance::SanDoria) || player.allegiance > std::to_underlying(xi::Allegiance::Windurst))
     {
         return;
     }
@@ -698,8 +699,8 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
                     continue;
                 }
 
-                // /sea ballista sends every Ballista bit and wants anyone in a match, whichever side.
-                if ((sr.flags & conflictMask) != 0 && player.allegiance < std::to_underlying(xi::Allegiance::SanDoria))
+                // /sea ballista sends every Ballista bit and wants anyone in a scheduled match, whichever side.
+                if ((sr.flags & conflictMask) != 0 && (player.allegiance < std::to_underlying(xi::Allegiance::SanDoria) || player.allegiance > std::to_underlying(xi::Allegiance::Windurst)))
                 {
                     continue;
                 }

@@ -3505,6 +3505,7 @@ xi.item =
     CLUSTER_OF_MALEVOLENT_MEMORIES      = 5293,
     DISH_OF_SALSA                       = 5299,
     COPY_OF_THE_BALLISTA_REDBOOK        = 5300,
+    PAGE_OF_THE_BALLISTA_REDBOOK        = 5301,
     PAGE_OF_THE_BALLISTA_WHITEBOOK      = 5303,
     DEMORALIZER                         = 5304,
     DEMORALIZER_1                       = 5305,

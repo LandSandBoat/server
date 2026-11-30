@@ -59,9 +59,6 @@ using namespace std::chrono_literals;
 namespace
 {
 
-// A single throw scores at most five petras.
-constexpr auto kMaxPetrasPerScore = uint32{ 5 };
-
 // The JP wiki: half of the 3000 TP ceiling survives a revival in place, and 30 s of preparations follow either revival.
 constexpr auto kMaxReviveTP        = int16{ 1500 };
 constexpr auto kRevivePreparations = 30s;
@@ -460,7 +457,17 @@ auto ConflictEntry::AddPetras(const int32 amount) -> int32
 
 auto ConflictEntry::ScorePetras() -> int32
 {
-    const auto toScore = std::min(heldPetras_, kMaxPetrasPerScore);
+    const auto toScore = [&]
+    {
+        const auto limit = instance_->GetSettings().maxPetrasPerScore;
+        if (limit == 0)
+        {
+            return heldPetras_;
+        }
+
+        return std::min(heldPetras_, static_cast<uint32>(limit));
+    }();
+
     if (toScore == 0)
     {
         return 0;

@@ -135,6 +135,26 @@ local textOffsets =
     A_NEW_PARTICIPANT            = 258,
 }
 
+-- Diorama's block counts down in Earth time and adds three walkover lines, so from 117 its
+-- offsets run three past the scheduled zones'.
+local dioramaTextOffsets = {}
+for name, offset in pairs(textOffsets) do
+    dioramaTextOffsets[name] = offset < 117 and offset or offset + 3
+end
+
+dioramaTextOffsets.MATCH_ENDS_AT             = nil
+dioramaTextOffsets.MATCH_X_BEGINS_AT         = nil
+dioramaTextOffsets.MATCH_X_ENDS_AT           = nil
+dioramaTextOffsets.MATCH_ENDS_IN             = 117
+dioramaTextOffsets.MATCH_ENDS_IN_SECONDS     = 118
+dioramaTextOffsets.MATCH_X_BEGINS_IN         = 119
+dioramaTextOffsets.MATCH_X_BEGINS_IN_SECONDS = 120
+dioramaTextOffsets.MATCH_X_ENDS_IN           = 121
+dioramaTextOffsets.MATCH_X_ENDS_IN_SECONDS   = 122
+dioramaTextOffsets.NO_MEMBERS_OFFSET         = 125 -- Griffons, then Wyverns, have nobody.
+dioramaTextOffsets.NO_MEMBERS_EITHER_SIDE    = 127
+dioramaTextOffsets.IS_VICTORIOUS_DIO         = 131 -- Wyverns, then Griffons.
+
 local pursuivantNames =
 {
     'San_dOrian_Pursuivant',
@@ -289,6 +309,39 @@ local zoneInfos =
             },
         },
     },
+    [xi.zone.DIORAMA_ABDHALJS_GHELSBA] =
+    {
+        -- The MC calls on him between matches.
+        keepsHerald = true,
+        textOffsets = dioramaTextOffsets,
+        events      =
+        {
+            ROOK_THROW       = 0,
+            HERALD           = 7,
+            LINE_UP          = 3,
+            KEEP_TEMP_ITEM   = 4,
+            KEEP_FIRST_PETRA = 5,
+        },
+        text  = {},
+        -- TODO: The MC places each camp at one of eight spots, whose heights aren't known. Until then
+        -- the camps are by the north and south Pursuivants.
+        camps =
+        {
+            { -127.200, -20.530, 337.000 },
+            { -155.861, -10.000,  70.000 },
+        },
+        -- TODO: Capture needed. Only Rook B has been seen moving.
+        rookAlternates =
+        {
+            {},
+            {
+                { -127.896, -10.060, 245.216,   0 },
+                { -137.329,  -0.092, 212.577,   0 },
+            },
+            {},
+            {},
+        },
+    },
 }
 
 xi.conflict.zoneInfo = xi.conflict.zoneInfo or {}
@@ -305,7 +358,7 @@ local function setupZoneInfo(zoneId)
         zoneIDs.text and
         zoneIDs.text.BALLISTA_OFFSET
     then
-        for name, offset in pairs(textOffsets) do
+        for name, offset in pairs(zoneInfo.textOffsets or textOffsets) do
             zoneInfo.text[name] = zoneIDs.text.BALLISTA_OFFSET + offset
         end
     end

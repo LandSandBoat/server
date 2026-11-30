@@ -17,16 +17,6 @@ local function walkHerald(herald, pos)
     herald:pathTo(pos.x, pos.y, pos.z, bit.bor(xi.path.flag.SCRIPT, xi.path.flag.SLIDE))
 end
 
--- Ends the line-up cutscene for everyone it is still holding.
-local function releaseLinedUpPlayers(conflict)
-    for _, player in pairs(conflict:getPlayers()) do
-        if player:getLocalVar('[Conflict]InEvent') == 1 then
-            player:release()
-            player:setLocalVar('[Conflict]InEvent', 0)
-        end
-    end
-end
-
 -- Awards a round to the side ahead and announces the score. bonusNation, set for the final round
 -- only, is the high scorer's nation, which takes two points if it wins.
 local function awardRound(conflict, zoneInfo, round, bonusNation)
@@ -285,7 +275,7 @@ xi.conflict.setupLineupTimeline = function(conflict, timestamp)
 
     timeline:offsetSeconds(5):addEvent(function()
         herald:setLocalVar('GivingSpeech', 0)
-        releaseLinedUpPlayers(conflict)
+        xi.conflict.releaseLinedUpPlayers(conflict)
         conflict:setLevelRestrictionEnabled(true)
     end)
 end
@@ -618,7 +608,7 @@ xi.conflict.setupConclusionTimeline = function(conflict)
         xi.conflict.messageText(conflict, herald, partingGiftMessage, { showName = true })
 
         herald:setLocalVar('GivingSpeech', 0)
-        releaseLinedUpPlayers(conflict)
+        xi.conflict.releaseLinedUpPlayers(conflict)
     end)
 
     -- Remind everyone to collect a reward, until every entry is finalised.

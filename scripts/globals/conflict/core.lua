@@ -335,7 +335,10 @@ xi.conflict.cleanupConflict = function(conflict)
     local zone = conflict:getZone()
 
     local herald = xi.conflict.getHeraldEntity(zone)
-    if herald then
+    if
+        herald and
+        not zoneInfo.keepsHerald
+    then
         herald:setStatus(xi.status.DISAPPEAR)
         herald:resetLocalVars()
     end
@@ -374,6 +377,17 @@ xi.conflict.offsetPos = function(pos, distance, direction)
     }
 end
 
+-- Ends the line-up cutscene for everyone it is still holding.
+xi.conflict.releaseLinedUpPlayers = function(conflict)
+    for _, player in pairs(conflict:getPlayers()) do
+        if player:getLocalVar('[Conflict]InEvent') == 1 then
+            player:release()
+            player:setLocalVar('[Conflict]InEvent', 0)
+        end
+    end
+end
+
+-- playerIndex is zero-based. The first in line stands one step out from the Herald and one step along.
 -- results is set at the closing line-up only: { highScorer = the high scorer's entry, or nil }.
 xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, results)
     if player:isInEvent() or player:isDead() then
@@ -401,7 +415,7 @@ xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, re
     local highScorerPetra  = 0
     if highScorer then
         highScorerName   = highScorer:getName() or '???'
-        highScorerNation = highScorer:getTeamNation()
+        highScorerNation = xi.conflict.hasNationTeams(highScorer:getConflict()) and highScorer:getTeamNation() or highScorer:getTeamIndex()
         highScorerPetra  = highScorer:getTotalScoredPetras()
     end
 

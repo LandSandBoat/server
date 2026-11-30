@@ -21,20 +21,68 @@ function packetReader.readParams(data, offset)
     return params
 end
 
--- The actor and params of the last event start (0x032 or 0x034) since the last clear.
+-- A NUL-terminated string of at most length bytes.
+function packetReader.readString(data, offset, length)
+    local chars = {}
+    for i = 0, length - 1 do
+        local byte = data[offset + i]
+        if byte == 0 then
+            break
+        end
+
+        table.insert(chars, string.char(byte))
+    end
+
+    return table.concat(chars)
+end
+
+-- The actor, event id, params and first string of the last event start (0x032, 0x033 or 0x034)
+-- since the last clear.
 function packetReader.lastEventStart(player)
     local start
     for _, packet in ipairs(player.packets:getIncoming()) do
         if packet.type == 0x032 then
-            start = { actor = packetReader.readU32(packet.data, 0x04), params = {} }
+            start =
+            {
+                actor   = packetReader.readU32(packet.data, 0x04),
+                eventId = packetReader.readU16(packet.data, 0x0C),
+                params  = {},
+            }
+        elseif packet.type == 0x033 then
+            start =
+            {
+                actor   = packetReader.readU32(packet.data, 0x04),
+                eventId = packetReader.readU16(packet.data, 0x0C),
+                params  = packetReader.readParams(packet.data, 0x50),
+                string  = packetReader.readString(packet.data, 0x10, 16),
+            }
         elseif packet.type == 0x034 then
-            start = { actor = packetReader.readU32(packet.data, 0x04), params = packetReader.readParams(packet.data, 0x08) }
+            start =
+            {
+                actor   = packetReader.readU32(packet.data, 0x04),
+                eventId = packetReader.readU16(packet.data, 0x2C),
+                params  = packetReader.readParams(packet.data, 0x08),
+            }
         end
     end
 
     assert(start, 'No event start was sent')
 
     return start
+end
+
+-- The params of the last event update (0x05C) since the last clear.
+function packetReader.lastEventUpdate(player)
+    local params
+    for _, packet in ipairs(player.packets:getIncoming()) do
+        if packet.type == 0x05C then
+            params = packetReader.readParams(packet.data, 0x04)
+        end
+    end
+
+    assert(params, 'No event update was sent')
+
+    return params
 end
 
 return packetReader

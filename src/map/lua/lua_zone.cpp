@@ -205,9 +205,9 @@ auto CLuaZone::initializeConflict(const sol::table& data) -> bool
             return fallback;
         }
 
-        // Brenner's Wyverns and Griffons are not run.
+        // The three nations, or the Diorama's Wyverns and Griffons.
         const auto allegiance = magic_enum::enum_cast<xi::Allegiance>(*value);
-        if (!allegiance || *allegiance < xi::Allegiance::SanDoria || *allegiance > xi::Allegiance::Windurst)
+        if (!allegiance || *allegiance < xi::Allegiance::SanDoria || *allegiance > xi::Allegiance::Griffons)
         {
             ShowErrorFmt("{} = {} is not a Conflict team.", key, *value);
             return std::nullopt;
@@ -244,6 +244,13 @@ auto CLuaZone::initializeConflict(const sol::table& data) -> bool
         return false;
     }
 
+    // Nations fight nations and Wyverns fight Griffons. Combat between the two kinds is never allowed.
+    if ((*team1 >= xi::Allegiance::Wyverns) != (*team2 >= xi::Allegiance::Wyverns))
+    {
+        ShowErrorFmt("Conflict teams {} and {} cannot fight each other.", std::to_underlying(*team1), std::to_underlying(*team2));
+        return false;
+    }
+
     const auto type = magic_enum::enum_cast<xi::ConflictType>(data.get<sol::optional<uint8>>("type").value_or(std::to_underlying(xi::ConflictType::AllOrNothing)));
     if (!type)
     {
@@ -264,6 +271,8 @@ auto CLuaZone::initializeConflict(const sol::table& data) -> bool
                .tempItemSize        = std::min<uint8>(data.get<sol::optional<uint8>>("tempItemSize").value_or(conflictutils::GetTempItemSlots(conflictutils::RestrictNormalItems{ restrictNormalItems })), MAX_CONTAINER_SIZE),
                .initialTempItems    = data.get<sol::optional<bool>>("initialTempItems").value_or(false),
                .signupFee           = data.get<sol::optional<uint16>>("signupFee").value_or(0),
+               .maxPetrasPerScore   = data.get<sol::optional<uint8>>("maxPetrasPerScore").value_or(kDefaultMaxPetrasPerScore),
+               .paysRewards         = data.get<sol::optional<bool>>("paysRewards").value_or(true),
                .isScheduled         = data.get<sol::optional<bool>>("isScheduled").value_or(false),
                .matchStart          = data.get<sol::optional<uint32>>("startTime").value_or(conflict::GetCurrentVanaTimestamp()),
                .matchLength         = data.get<sol::optional<uint32>>("length").value_or(conflictutils::kMatchLengthVanaMinutes),

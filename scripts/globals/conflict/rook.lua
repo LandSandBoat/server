@@ -96,12 +96,44 @@ xi.conflict.rook.onEventFinish = function(player, csid, option, npc)
     npc:entityAnimationPacket('goal')
 
     local petrasScored = entry:scorePetras()
-    if petrasScored > 0 then
-        -- The string reads "you have scored $2 Petras today", so both figures cover the whole match.
-        local highScorer = conflict:getHighScorer()
-        local highScore  = highScorer and highScorer:getTotalScoredPetras() or 0
-        player:showText(npc, zoneInfo.text.SCORE_PETRA, petrasScored, entry:getTeamNation(), entry:getTotalScoredPetras(), highScore)
+    if petrasScored == 0 then
+        return
     end
+
+    -- The string reads "you have scored $2 Petras today", so both figures cover the whole match.
+    local highScorer = conflict:getHighScorer()
+    local highScore  = highScorer and highScorer:getTotalScoredPetras() or 0
+
+    if xi.conflict.hasNationTeams(conflict) then
+        player:showText(npc, zoneInfo.text.SCORE_PETRA, petrasScored, entry:getTeamNation(), entry:getTotalScoredPetras(), highScore)
+    else
+        player:showText(npc, zoneInfo.text.SCORE_PETRA_DIO, petrasScored, entry:getTeamIndex(), entry:getTotalScoredPetras(), highScore)
+    end
+
+    local hooks = xi.conflict.getHooks(conflict)
+    if hooks.onScore then
+        hooks.onScore(conflict)
+    end
+end
+
+-- The rooks in play, by spawn index. Unless a hook picks them, the first rookCount are in play. The
+-- engine passes its own count before the match has one.
+xi.conflict.getActiveRookIndices = function(conflict, rookCount)
+    local hooks    = xi.conflict.getHooks(conflict)
+    local rookMask = hooks.getRookMask and hooks.getRookMask(conflict) or 0
+    if rookMask == 0 then
+        rookMask = bit.lshift(1, rookCount or conflict:getRookCount()) - 1
+    end
+
+    local indices = {}
+    -- Eight covers every zone's rooks.
+    for index = 1, 8 do
+        if bit.band(rookMask, bit.lshift(1, index - 1)) ~= 0 then
+            table.insert(indices, index)
+        end
+    end
+
+    return indices
 end
 
 xi.conflict.forEachRook = function(conflict, rookFn)
@@ -113,24 +145,22 @@ xi.conflict.forEachRook = function(conflict, rookFn)
         return
     end
 
-    local rookCount = conflict:getRookCount()
-
     -- Both lists are in spawn order, so index i is the same rook in each.
     local rooks = xi.conflict.getRookEntities(conflict:getZone())
 
-    for i, rookInfo in ipairs(zoneInfo.rooks) do
-        if i > rookCount then
-            break
-        end
-
-        local rook = rooks[i]
-        if rook then
+    for _, index in ipairs(xi.conflict.getActiveRookIndices(conflict)) do
+        local rook     = rooks[index]
+        local rookInfo = zoneInfo.rooks[index]
+        if
+            rook and
+            rookInfo
+        then
             rookFn(rook, rookInfo)
         end
     end
 end
 
-local function emergeRook(rook, rookInfo)
+xi.conflict.rook.emerge = function(rook, rookInfo)
     rook:clearActionQueue()
 
     local currentPosIdx = rook:getLocalVar('PositionIndex')
@@ -158,7 +188,7 @@ local function emergeRook(rook, rookInfo)
     end)
 end
 
-local function submergeRook(rook)
+xi.conflict.rook.submerge = function(rook)
     rook:clearActionQueue()
     rook:setUntargetable(true)
     rook:setAnimationSub(xi.conflict.rookAnimationSub.SUBMERGING)
@@ -202,7 +232,7 @@ xi.conflict.rook.setup = function(conflict)
     end)
 
     timeline:addEvent(function()
-        xi.conflict.forEachRook(conflict, emergeRook)
+        xi.conflict.forEachRook(conflict, xi.conflict.rook.emerge)
     end)
 
     -- Rooks move every three game hours, on the hour: 3:00, 6:00, 9:00 and so on.
@@ -224,7 +254,7 @@ xi.conflict.rook.setup = function(conflict)
 
         timeline:offsetSeconds(7):addEvent(function()
             if conflict:isCombatEnabled() then
-                xi.conflict.forEachRook(conflict, submergeRook)
+                xi.conflict.forEachRook(conflict, xi.conflict.rook.submerge)
             end
         end)
 
@@ -232,7 +262,7 @@ xi.conflict.rook.setup = function(conflict)
         timeline:addEvent(function()
             if conflict:isCombatEnabled() then
                 xi.conflict.messageSpecial(conflict, zoneInfo.text.ROOKS_MOVED)
-                xi.conflict.forEachRook(conflict, emergeRook)
+                xi.conflict.forEachRook(conflict, xi.conflict.rook.emerge)
             end
         end)
 
