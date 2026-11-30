@@ -2530,7 +2530,7 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
             PSpell->setModifier(ActionModifier::None); // Reset modifier on use
 
             // BLU physical spells do set certain bits in the action packet
-            if (PSpell->getSpellGroup() == xi::SpellGroup::Blue && PSpell->getElement() == ELEMENT_NONE && msg == xi::MsgBasic::MagicDmg)
+            if (PSpell->getSpellGroup() == xi::SpellGroup::Blue && PSpell->getElement() == xi::Element::None && msg == xi::MsgBasic::MagicDmg)
             {
                 actionResult.recordDamage(attack_outcome_t{
                     .atkType    = xi::AttackType::Physical,

@@ -32,6 +32,7 @@ class CSpell;
 namespace xi
 {
 
+enum class Element : uint8_t;
 enum class Job : uint8_t;
 enum class MsgBasic : uint16_t;
 enum class SkillType : uint8_t;
@@ -73,7 +74,7 @@ public:
     auto tookEffect() -> bool;
     auto getTotalTargets() -> uint16;
     auto getMagicBurstMessage() const -> xi::MsgBasic;
-    auto getElement() -> uint16;
+    auto getElement() -> xi::Element;
     auto getID() -> xi::Spell;
     auto getMPCost() -> uint16;
     auto getSkillType() -> xi::SkillType;

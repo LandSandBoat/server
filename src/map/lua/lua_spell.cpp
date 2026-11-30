@@ -133,9 +133,9 @@ auto CLuaSpell::getMagicBurstMessage() const -> xi::MsgBasic
     return m_PLuaSpell->getMagicBurstMessage();
 }
 
-auto CLuaSpell::getElement() -> uint16
+auto CLuaSpell::getElement() -> xi::Element
 {
-    return static_cast<uint16>(m_PLuaSpell->getElement());
+    return m_PLuaSpell->getElement();
 }
 
 auto CLuaSpell::isAoE() const -> bool

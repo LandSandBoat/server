@@ -362,57 +362,58 @@ auto CMobSpellContainer::GetBestAgainstTargetWeakness(CBattleEntity* PTarget, xi
     };
     // clang-format on
 
-    std::size_t      weakestIndex     = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
-    Maybe<xi::Spell> choice           = std::nullopt;
-    auto             Weakness_Element = weakestIndex + 1;
-    if (spell::GetSpell(spellId) != nullptr)
+    const std::size_t weakestIndex    = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
+    Maybe<xi::Spell>  choice          = std::nullopt;
+    const auto        weaknessElement = static_cast<xi::Element>(weakestIndex + 1);
+    if (spell::GetSpell(spellId) != nullptr && spell::GetSpell(spellId)->getElement() == weaknessElement)
     {
-        auto Spell_Element = spell::GetSpell(spellId)->getElement();
-        if (Spell_Element == Weakness_Element)
-        {
-            return spellId;
-        }
+        return spellId;
     }
-    switch (Weakness_Element) // Adjust to ignore ELEMENT_NONE
+
+    switch (weaknessElement)
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Fire);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Blizzard);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Aero);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Stone);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Thunder);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Water);
             break;
         }
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
         {
             choice = GetBestAvailable(xi::SpellFamily::Banish);
             break;
         }
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
         {
             choice = GetBestAvailable(xi::SpellFamily::Drain);
+            break;
+        }
+        default:
+        {
             break;
         }
     }
@@ -446,36 +447,40 @@ auto CMobSpellContainer::EnSpellAgainstTargetWeakness(CBattleEntity* PTarget) ->
 
     // TODO: Figure this out properly:
     Maybe<xi::Spell> choice = std::nullopt;
-    switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
+    switch (static_cast<xi::Element>(weakestIndex + 1))
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enfire);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enblizzard);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enaero);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enstone);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enthunder);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Enwater);
+            break;
+        }
+        default:
+        {
             break;
         }
     }
@@ -503,46 +508,50 @@ auto CMobSpellContainer::StormDayAgainstTargetWeakness(CBattleEntity* PTarget) -
 
     // TODO: Figure this out properly:
     Maybe<xi::Spell> choice = std::nullopt;
-    switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
+    switch (static_cast<xi::Element>(weakestIndex + 1))
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Firestorm);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Hailstorm);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Windstorm);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Sandstorm);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Thunderstorm);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Rainstorm);
             break;
         }
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
         {
             choice = GetBestAvailable(xi::SpellFamily::Aurorastorm);
             break;
         }
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
         {
             choice = GetBestAvailable(xi::SpellFamily::Voidstorm);
+            break;
+        }
+        default:
+        {
             break;
         }
     }
@@ -570,46 +579,50 @@ auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> M
 
     // TODO: Figure this out properly:
     Maybe<xi::Spell> choice = std::nullopt;
-    switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
+    switch (static_cast<xi::Element>(weakestIndex + 1))
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Pyrohelix);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Cryohelix);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Anemohelix);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Geohelix);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Ionohelix);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Hydrohelix);
             break;
         }
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
         {
             choice = GetBestAvailable(xi::SpellFamily::Luminohelix);
             break;
         }
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
         {
             choice = GetBestAvailable(xi::SpellFamily::Noctohelix);
+            break;
+        }
+        default:
+        {
             break;
         }
     }
@@ -618,48 +631,51 @@ auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> M
 
 auto CMobSpellContainer::GetStormDay() -> Maybe<xi::Spell>
 {
-    Maybe<xi::Spell> choice    = std::nullopt;
-    std::size_t      dotwIndex = battleutils::GetDayElement();
-    switch (dotwIndex)
+    Maybe<xi::Spell> choice = std::nullopt;
+    switch (battleutils::GetDayElement())
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Firestorm);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Hailstorm);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Windstorm);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Sandstorm);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Thunderstorm);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Rainstorm);
             break;
         }
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
         {
             choice = GetBestAvailable(xi::SpellFamily::Aurorastorm);
             break;
         }
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
         {
             choice = GetBestAvailable(xi::SpellFamily::Voidstorm);
+            break;
+        }
+        default:
+        {
             break;
         }
     }
@@ -668,48 +684,51 @@ auto CMobSpellContainer::GetStormDay() -> Maybe<xi::Spell>
 
 auto CMobSpellContainer::GetHelixDay() -> Maybe<xi::Spell>
 {
-    Maybe<xi::Spell> choice    = std::nullopt;
-    std::size_t      dotwIndex = battleutils::GetDayElement();
-    switch (dotwIndex)
+    Maybe<xi::Spell> choice = std::nullopt;
+    switch (battleutils::GetDayElement())
     {
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
         {
             choice = GetBestAvailable(xi::SpellFamily::Pyrohelix);
             break;
         }
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
         {
             choice = GetBestAvailable(xi::SpellFamily::Cryohelix);
             break;
         }
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
         {
             choice = GetBestAvailable(xi::SpellFamily::Anemohelix);
             break;
         }
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
         {
             choice = GetBestAvailable(xi::SpellFamily::Geohelix);
             break;
         }
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
         {
             choice = GetBestAvailable(xi::SpellFamily::Ionohelix);
             break;
         }
-        case ELEMENT_WATER:
+        case xi::Element::Water:
         {
             choice = GetBestAvailable(xi::SpellFamily::Hydrohelix);
             break;
         }
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
         {
             choice = GetBestAvailable(xi::SpellFamily::Luminohelix);
             break;
         }
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
         {
             choice = GetBestAvailable(xi::SpellFamily::Noctohelix);
+            break;
+        }
+        default:
+        {
             break;
         }
     }

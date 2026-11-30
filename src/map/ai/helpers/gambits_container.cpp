@@ -363,24 +363,24 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
 
                 if (element != 0)
                 {
-                    switch (element)
+                    switch (static_cast<xi::Element>(element))
                     {
-                        case ELEMENT_FIRE:
+                        case xi::Element::Fire:
                             maybeSpellId = xi::Spell::Barfire;
                             break;
-                        case ELEMENT_ICE:
+                        case xi::Element::Ice:
                             maybeSpellId = xi::Spell::Barblizzard;
                             break;
-                        case ELEMENT_WIND:
+                        case xi::Element::Wind:
                             maybeSpellId = xi::Spell::Baraero;
                             break;
-                        case ELEMENT_EARTH:
+                        case xi::Element::Earth:
                             maybeSpellId = xi::Spell::Barstone;
                             break;
-                        case ELEMENT_THUNDER:
+                        case xi::Element::Thunder:
                             maybeSpellId = xi::Spell::Barthunder;
                             break;
-                        case ELEMENT_WATER:
+                        case xi::Element::Water:
                             maybeSpellId = xi::Spell::Barwater;
                             break;
                         default:
@@ -437,8 +437,8 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     {
                         for (size_t ii = POwner->SpellContainer->m_damageList.size(); ii > 0; --ii)
                         {
-                            auto spell         = POwner->SpellContainer->m_damageList[ii - 1];
-                            auto spell_element = spell::GetSpell(spell)->getElement();
+                            auto       spell         = POwner->SpellContainer->m_damageList[ii - 1];
+                            const auto spell_element = spell::GetSpell(spell)->getElement();
                             if (spell_element == chain_element)
                             {
                                 spell_id = spell;
@@ -598,24 +598,24 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
 
                         if (element != 0)
                         {
-                            switch (element)
+                            switch (static_cast<xi::Element>(element))
                             {
-                                case ELEMENT_FIRE:
+                                case xi::Element::Fire:
                                     maybeSpellId = xi::Spell::Barfire;
                                     break;
-                                case ELEMENT_ICE:
+                                case xi::Element::Ice:
                                     maybeSpellId = xi::Spell::Barblizzard;
                                     break;
-                                case ELEMENT_WIND:
+                                case xi::Element::Wind:
                                     maybeSpellId = xi::Spell::Baraero;
                                     break;
-                                case ELEMENT_EARTH:
+                                case xi::Element::Earth:
                                     maybeSpellId = xi::Spell::Barstone;
                                     break;
-                                case ELEMENT_THUNDER:
+                                case xi::Element::Thunder:
                                     maybeSpellId = xi::Spell::Barthunder;
                                     break;
-                                case ELEMENT_WATER:
+                                case xi::Element::Water:
                                     maybeSpellId = xi::Spell::Barwater;
                                     break;
                                 default:
@@ -710,8 +710,8 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                                 // NOTE: Iterating this list in reverse guarantees finding the best match
                                 for (size_t ii = POwner->SpellContainer->m_damageList.size(); ii > 0; --ii)
                                 {
-                                    auto spell         = POwner->SpellContainer->m_damageList[ii - 1];
-                                    auto spell_element = spell::GetSpell(spell)->getElement();
+                                    auto       spell         = POwner->SpellContainer->m_damageList[ii - 1];
+                                    const auto spell_element = spell::GetSpell(spell)->getElement();
                                     if (spell_element == chain_element)
                                     {
                                         spell_id = spell;
@@ -889,7 +889,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                 else if (action.select == G_SELECT::RUNE_DAY)
                 {
                     uint32 localVarElement = POwner->GetLocalVar("[Gambit]CastElement");
-                    uint32 element         = battleutils::GetDayElement();
+                    uint32 element         = std::to_underlying(battleutils::GetDayElement());
                     auto   ability         = ABILITY_IGNIS;
 
                     if (localVarElement > 0)
@@ -897,30 +897,30 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                         element = localVarElement;
                     }
 
-                    switch (element)
+                    switch (static_cast<xi::Element>(element))
                     {
-                        case ELEMENT_FIRE:
+                        case xi::Element::Fire:
                             ability = ABILITY_UNDA;
                             break;
-                        case ELEMENT_ICE:
+                        case xi::Element::Ice:
                             ability = ABILITY_IGNIS;
                             break;
-                        case ELEMENT_WIND:
+                        case xi::Element::Wind:
                             ability = ABILITY_GELUS;
                             break;
-                        case ELEMENT_EARTH:
+                        case xi::Element::Earth:
                             ability = ABILITY_FLABRA;
                             break;
-                        case ELEMENT_THUNDER:
+                        case xi::Element::Thunder:
                             ability = ABILITY_TELLUS;
                             break;
-                        case ELEMENT_WATER:
+                        case xi::Element::Water:
                             ability = ABILITY_SULPOR;
                             break;
-                        case ELEMENT_LIGHT:
+                        case xi::Element::Light:
                             ability = ABILITY_TENEBRAE;
                             break;
-                        case ELEMENT_DARK:
+                        case xi::Element::Dark:
                             ability = ABILITY_LUX;
                             break;
                         default:
@@ -1315,7 +1315,7 @@ auto CGambitsContainer::CheckTrigger(const CBattleEntity* triggerTarget, const G
                 if (triggerTarget->PAI->IsCurrentState<CMagicState>())
                 {
                     auto spellElement  = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState())->GetSpell()->getElement();
-                    auto isElementalMA = spellElement >= ELEMENT_FIRE && spellElement <= ELEMENT_WATER;
+                    auto isElementalMA = spellElement >= xi::Element::Fire && spellElement <= xi::Element::Water;
                     auto spellAOEType  = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState())->GetSpell()->getAOE();
                     if (isElementalMA && spellAOEType == xi::SpellAoe::Radial)
                     {
@@ -1331,7 +1331,7 @@ auto CGambitsContainer::CheckTrigger(const CBattleEntity* triggerTarget, const G
                 if (triggerTarget->PAI->IsCurrentState<CMagicState>())
                 {
                     auto spellElement = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState())->GetSpell()->getElement();
-                    isElementalMA     = spellElement >= ELEMENT_FIRE && spellElement <= ELEMENT_WATER;
+                    isElementalMA     = spellElement >= xi::Element::Fire && spellElement <= xi::Element::Water;
                 }
                 predicateResults.push_back(isElementalMA);
                 continue;
@@ -1343,7 +1343,7 @@ auto CGambitsContainer::CheckTrigger(const CBattleEntity* triggerTarget, const G
                 {
                     const auto* PState        = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState());
                     const auto  spellElement  = PState->GetSpell()->getElement();
-                    const auto  isElementalMA = spellElement >= ELEMENT_FIRE && spellElement <= ELEMENT_WATER;
+                    const auto  isElementalMA = spellElement >= xi::Element::Fire && spellElement <= xi::Element::Water;
                     if (PState->target() == POwner && isElementalMA)
                     {
                         isElementalMAOnSelf = true;
@@ -1361,30 +1361,30 @@ auto CGambitsContainer::CheckTrigger(const CBattleEntity* triggerTarget, const G
 
                     switch (spellElement)
                     {
-                        case ELEMENT_FIRE:
+                        case xi::Element::Fire:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barfire);
                             break;
-                        case ELEMENT_ICE:
+                        case xi::Element::Ice:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barblizzard);
                             break;
-                        case ELEMENT_WIND:
+                        case xi::Element::Wind:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Baraero);
                             break;
-                        case ELEMENT_EARTH:
+                        case xi::Element::Earth:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barstone);
                             break;
-                        case ELEMENT_THUNDER:
+                        case xi::Element::Thunder:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barthunder);
                             break;
-                        case ELEMENT_WATER:
+                        case xi::Element::Water:
                             needBarEffect = !POwner->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barwater);
                             break;
                         default:
                             needBarEffect = false;
-                            spellElement  = (uint16)battleutils::GetDayElement();
+                            spellElement  = battleutils::GetDayElement();
                             break;
                     }
-                    POwner->SetLocalVar("[Gambit]CastElement", spellElement);
+                    POwner->SetLocalVar("[Gambit]CastElement", std::to_underlying(spellElement));
                 }
                 predicateResults.push_back(needBarEffect);
                 continue;

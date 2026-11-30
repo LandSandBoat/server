@@ -24,6 +24,7 @@
 #include "common/cbasetypes.h"
 #include "common/types/maybe.h"
 #include "data/enums/content.h"
+#include "data/enums/element.h"
 #include "data/enums/job.h"
 #include "data/enums/skill_type.h"
 #include "data/enums/spell.h"
@@ -81,7 +82,7 @@ public:
     auto getSkillType() const -> xi::SkillType;
     auto getZoneMisc() const -> xi::ZoneMisc;
     auto getAOE() const -> xi::SpellAoe;
-    auto getElement() const -> uint16;
+    auto getElement() const -> xi::Element;
     auto getMessage() const -> xi::MsgBasic;
     auto getMagicBurstMessage() const -> xi::MsgBasic;
     auto getCE() const -> int32;
@@ -120,7 +121,7 @@ public:
     void setSkillType(xi::SkillType SkillType);
     void setZoneMisc(xi::ZoneMisc Misc);
     void setAOE(xi::SpellAoe AOE);
-    void setElement(uint16 element);
+    void setElement(xi::Element element);
     void setMessage(xi::MsgBasic message);
     void setMagicBurstMessage(xi::MsgBasic message);
     auto getModifier() const -> ActionModifier;
@@ -166,7 +167,7 @@ private:
     xi::SpellFamily                m_spellFamily{ xi::SpellFamily::None }; // spell family
     xi::ZoneMisc                   m_zoneMisc{};                           // spellcasting conditions
     xi::SpellAoe                   m_AOE{};                                // aoe or single target spell
-    uint16                         m_element{};                            // element of spell
+    xi::Element                    m_element{};                            // element of spell
     xi::MsgBasic                   m_message{};                            // message id
     xi::MsgBasic                   m_MagicBurstMessage{};                  // Message used for magic bursts.
     ActionModifier                 m_MessageModifier{};                    // Message modifier, "Cover!", "Resist!" or "Immunobreak!"

@@ -247,8 +247,8 @@ auto CStatusEffectContainer::CanGainStatusEffect(CStatusEffect* PStatusEffect) -
         case xi::StatusEffect::Lullaby:
         {
             uint16     subPower           = PStatusEffect->GetSubPower();
-            const bool immuneToLightSleep = subPower == ELEMENT_LIGHT && m_POwner->hasImmunity(xi::Immunity::LightSleep);
-            const bool immuneToDarkSleep  = subPower == ELEMENT_DARK && m_POwner->hasImmunity(xi::Immunity::DarkSleep);
+            const bool immuneToLightSleep = static_cast<xi::Element>(subPower) == xi::Element::Light && m_POwner->hasImmunity(xi::Immunity::LightSleep);
+            const bool immuneToDarkSleep  = static_cast<xi::Element>(subPower) == xi::Element::Dark && m_POwner->hasImmunity(xi::Immunity::DarkSleep);
             if (immuneToLightSleep || immuneToDarkSleep)
             {
                 return false;
@@ -2068,10 +2068,10 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
             if (m_POwner->PPet != nullptr && PChar != nullptr)
             {
                 CPetEntity* PPet          = static_cast<CPetEntity*>(m_POwner->PPet);
-                ELEMENT     petElement    = static_cast<ELEMENT>(PPet->m_Element);
-                bool        elementValid  = petElement >= ELEMENT_FIRE && petElement <= ELEMENT_DARK; // Check if the element is not 0 (None) or out of bounds
+                xi::Element petElement    = static_cast<xi::Element>(PPet->m_Element);
+                bool        elementValid  = petElement >= xi::Element::Fire && petElement <= xi::Element::Dark; // Check if the element is not 0 (None) or out of bounds
                 uint8       petElementIdx = 0;
-                ELEMENT     dayElement    = battleutils::GetDayElement();
+                xi::Element dayElement    = battleutils::GetDayElement();
                 auto        weather       = battleutils::GetWeather(PChar, false);
 
                 if (!elementValid)

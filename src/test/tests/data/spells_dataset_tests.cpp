@@ -20,6 +20,7 @@
 */
 
 #include "data/enums/content.h"
+#include "data/enums/element.h"
 #include "data/enums/job.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/spell.h"
@@ -87,6 +88,7 @@ TEST_CASE("spells: fields read from data/spells.yaml", "[data][spell]")
     CHECK(venomShell.Group == xi::SpellGroup::Blue);
     CHECK(venomShell.MpCost == 86);
     CHECK(venomShell.CastTime == 3000ms);
+    CHECK(venomShell.Element == xi::Element::Water);
     CHECK(venomShell.Aoe == xi::SpellAoe::Radial);
 
     const auto& shantotto = find(spells, xi::Spell::Shantotto);

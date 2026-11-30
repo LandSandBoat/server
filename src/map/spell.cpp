@@ -340,12 +340,12 @@ void CSpell::setPrimaryTargetID(uint32 targid)
     m_primaryTargetID = targid;
 }
 
-auto CSpell::getElement() const -> uint16
+auto CSpell::getElement() const -> xi::Element
 {
     return m_element;
 }
 
-void CSpell::setElement(uint16 element)
+void CSpell::setElement(const xi::Element element)
 {
     m_element = element;
 }
@@ -502,7 +502,7 @@ void LoadSpellList()
         PSpell->setAnimationTime(animationLocks.find(ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PSpell->setMPCost(entry.MpCost);
         PSpell->setAOE(entry.Aoe);
-        PSpell->setElement(static_cast<uint16>(entry.Element));
+        PSpell->setElement(entry.Element);
         PSpell->setZoneMisc(entry.ZoneMisc);
         PSpell->setMessage(entry.Message);
         PSpell->setMagicBurstMessage(entry.MagicBurstMessage);
