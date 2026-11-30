@@ -1414,7 +1414,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker))
             {
                 absorbed += (int32)floor(
-                    absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(JP_BLOOD_WEAPON_EFFECT));
+                    absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(xi::JobPoint::BloodWeaponEffect));
             }
 
             Action->addEffectParam = PAttacker->addHP(absorbed);
@@ -3009,76 +3009,13 @@ auto GetEcosystemStrongAgainst(const xi::Ecosystem ecosystem) -> xi::Ecosystem
     return strongAgainst[std::to_underlying(ecosystem)];
 }
 
-/************************************************************************
- *                                                                       *
- *  Returns the number of hits for multihit weapons if applicable        *
- *  (Keeping this for backwards compatibility with the old system)       *
- *                                                                       *
- ************************************************************************/
-
-auto CheckMultiHits(CBattleEntity* PEntity, CItemWeapon* PWeapon) -> uint8
+// hasso zanshin and seigan counters use (25 + ZANSHIN_CAP)% of the zanshin rate
+auto GetCappedZanshinRate(CBattleEntity* PEntity) -> uint16
 {
-    if (!PWeapon)
-    {
-        return 0;
-    }
+    const int32 zanshin = std::clamp(PEntity->getMod(xi::Mod::ZANSHIN) + GetMeritValue(PEntity, xi::Merit::ZanshinAttackRate), 0, 100);
+    const int32 cap     = std::max(0, 25 + PEntity->getMod(xi::Mod::ZANSHIN_CAP));
 
-    // checking players weapon hit count
-    uint8 num = PWeapon->getHitCount();
-
-    int16 tripleAttack = PEntity->getMod(xi::Mod::TRIPLE_ATTACK);
-    int16 doubleAttack = PEntity->getMod(xi::Mod::DOUBLE_ATTACK);
-    int16 quadAttack   = PEntity->getMod(xi::Mod::QUAD_ATTACK);
-
-    // check for merit upgrades
-    if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
-    {
-        // merit chance only applies if player has the job trait
-        if (charutils::hasTrait(PChar, xi::Trait::TripleAttack))
-        {
-            tripleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::TripleAttackRate, PChar);
-        }
-        if (charutils::hasTrait(PChar, xi::Trait::DoubleAttack))
-        {
-            doubleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::DoubleAttackRate, PChar);
-        }
-    }
-
-    quadAttack   = std::clamp<int16>(quadAttack, 0, 100);
-    doubleAttack = std::clamp<int16>(doubleAttack, 0, 100);
-    tripleAttack = std::clamp<int16>(tripleAttack, 0, 100);
-
-    if (xirand::GetRandomNumber(100) < quadAttack)
-    {
-        num += 3;
-    }
-    else if (xirand::GetRandomNumber(100) < tripleAttack)
-    {
-        num += 2;
-    }
-    else if (xirand::GetRandomNumber(100) < doubleAttack)
-    {
-        num += 1;
-    }
-
-    // Hasso Zanshin bonus: requires HASSO_ZANSHIN_BONUS mod (applied by Hasso effect when SAM is main job)
-    if (PEntity->getMod(xi::Mod::HASSO_ZANSHIN_BONUS) > 0)
-    {
-        if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Hasso))
-        {
-            uint16 zanshin = PEntity->getMod(xi::Mod::ZANSHIN);
-            if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
-            {
-                zanshin += PChar->PMeritPoints->GetMeritValue(xi::Merit::ZanshinAttackRate, PChar);
-            }
-
-            if (xirand::GetRandomNumber(100) < (zanshin / 4))
-            {
-                num++;
-            }
-        }
-    }
-    return std::min<uint8>(num, 8);
+    return static_cast<uint16>(zanshin * cap / 100);
 }
 
 /************************************************************************
@@ -4604,7 +4541,7 @@ void HandleIssekiganEnmityBonus(CBattleEntity* PDefender, CBattleEntity* PAttack
         // JP is known to give 10 VE per point
         // Only give jpBonus if the defender is a player, as mobs don't have job points.
         const auto* PChar   = dynamic_cast<CCharEntity*>(PDefender);
-        uint16      jpBonus = PChar ? PChar->PJobPoints->GetJobPointValue(JP_ISSEKIGAN_EFFECT) * 10 : 0;
+        uint16      jpBonus = PChar ? PChar->PJobPoints->GetJobPointValue(xi::JobPoint::IssekiganEffect) * 10 : 0;
         static_cast<CMobEntity*>(PAttacker)->PEnmityContainer->UpdateEnmity(PDefender, 300, 0 + jpBonus, false, false);
     }
 }
@@ -5517,7 +5454,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             // SCH JP: Stratagem II - 1% reduction in cast time per point
             if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
             {
-                bonus += PChar->PJobPoints->GetJobPointValue(JP_STRATEGEM_EFFECT_II);
+                bonus += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::StratagemEffectIi);
             }
 
             cast -= std::chrono::floor<std::chrono::milliseconds>(base * ((50 + bonus) / 100.0f));
@@ -5558,7 +5495,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             // SCH JP: Stratagem II - 1% reduction in cast time per point
             if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
             {
-                bonus += PChar->PJobPoints->GetJobPointValue(JP_STRATEGEM_EFFECT_II);
+                bonus += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::StratagemEffectIi);
             }
 
             cast -= std::chrono::floor<std::chrono::milliseconds>(base * ((50 + bonus) / 100.0f));
@@ -5622,7 +5559,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
     {
         if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
         {
-            uint8 jpValue = PChar->PJobPoints->GetJobPointValue(JP_NINJITSU_CAST_TIME_BONUS);
+            uint8 jpValue = PChar->PJobPoints->GetJobPointValue(xi::JobPoint::NinjutsuCastTimeBonus);
             cast          = std::chrono::floor<std::chrono::milliseconds>(cast * (1.0f - (0.03f * jpValue)));
         }
     }
@@ -5642,7 +5579,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
     }
     else if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PSpell->getSkillType() == xi::SkillType::Geomancy && PChar)
     {
-        fastCast += PChar->PJobPoints->GetJobPointValue(JP_WIDENED_COMPASS_EFFECT);
+        fastCast += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::WidenedCompassEffect);
     }
 
     fastCast                  = std::clamp<int16>(fastCast, -100, 80);

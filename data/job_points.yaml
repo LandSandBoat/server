@@ -1,0 +1,4337 @@
+# yaml-language-server: $schema=schemas/job_points.schema.json
+
+meta:
+  enum:
+    - section: job_points.*.categories
+      cpp:
+        class:      JobPoint
+        underlying: uint16_t
+      lua:
+        table: xi.jp
+
+job_points:
+  war:
+    categories:
+      mighty_strikes_effect: {id: 0x020} # Mighty Strikes Effect
+      berserk_effect:        {id: 0x021} # Berserk Effect
+      brazen_rush_effect:    {id: 0x022} # Brazen Rush Effect
+      defender_effect:       {id: 0x023} # Defender Effect
+      warcry_effect:         {id: 0x024} # Warcry Effect
+      aggressor_effect:      {id: 0x025} # Aggressor Effect
+      retaliation_effect:    {id: 0x026} # Retaliation Effect
+      restraint_effect:      {id: 0x027} # Restraint Effect
+      blood_rage_effect:     {id: 0x028} # Blood Rage Effect
+      double_attack_effect:  {id: 0x029} # Double Attack Effect
+
+    gifts:
+      5:
+        mods:
+          def:            10 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          fencer_tp_bonus: 50 # Fencer Effect
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          crithitrate:    5 # Critical Hit Bonus
+          superior_level: 1 # Superior 2
+      125:
+        mods:
+          double_attack: 2 # Double Attack Chance
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      180:
+        mods:
+          def: 15 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          fencer_tp_bonus: 50 # Fencer Effect
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          double_attack: 2 # Double Attack Chance
+      500:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+          superior_level:    1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          all_wsdmg_all_hits: 3 # Weapon Skill Damage Bonus
+      605:
+        mods:
+          def: 20 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          fencer_tp_bonus: 60 # Fencer Effect
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          double_attack: 3 # Double Attack Chance
+      1125:
+        mods:
+          crit_dmg_increase: 3 # Critical Damage Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          crithitrate:    5 # Critical Hit Bonus
+          superior_level: 1 # Superior 4
+      1280:
+        mods:
+          def: 25 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 13 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          fencer_tp_bonus: 70 # Fencer Effect
+      1900:
+        mods:
+          double_attack: 3 # Double Attack Chance
+      2000:
+        mods:
+          crit_dmg_increase: 3 # Critical Damage Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  mnk:
+    categories:
+      hundred_fists_effect:   {id: 0x040} # Hundred Fists Effect
+      dodge_effect:           {id: 0x041} # Dodge Effect
+      inner_strength_effect:  {id: 0x042} # Inner Strength Effect
+      focus_effect:           {id: 0x043} # Focus Effect
+      chakra_effect:          {id: 0x044} # Chakra Effect
+      counterstance_effect:   {id: 0x045} # Counterstance Effect
+      footwork_effect:        {id: 0x046} # Footwork Effect
+      perfect_counter_effect: {id: 0x047} # Perfect Counter Effect
+      impetus_effect:         {id: 0x048} # Impetus Effect
+      kick_attacks_effect:    {id: 0x049} # Kick Attacks Effect
+
+    gifts:
+      5:
+        mods:
+          def:            5 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  8 # Physical Attack Bonus
+          ratt: 8 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  6 # Physical Accuracy Bonus
+          racc: 6 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          guard: 5 # Guarding Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          martial_arts:   5 # Martial Arts Effect
+          superior_level: 1 # Superior 2
+      125:
+        mods:
+          subtle_blow: 2 # Subtle Blow Effect
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          counter: 2 # Counter Effect
+      180:
+        mods:
+          def: 8 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  12 # Physical Attack Bonus
+          ratt: 12 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 9 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  9 # Physical Accuracy Bonus
+          racc: 9 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          guard: 8 # Guarding Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          subtle_blow: 2 # Subtle Blow Effect
+      500:
+        mods:
+          counter:        2 # Counter Effect
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          counter_damage: 5 # Counter Damage
+      605:
+        mods:
+          def: 10 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  16 # Physical Attack Bonus
+          ratt: 16 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 12 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  12 # Physical Accuracy Bonus
+          racc: 12 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          guard: 10 # Guarding Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          subtle_blow: 3 # Subtle Blow Effect
+      1125:
+        mods:
+          counter: 3 # Counter Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          martial_arts:   5 # Martial Arts Effect
+          superior_level: 1 # Superior 4
+      1280:
+        mods:
+          def: 13 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 15 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  15 # Physical Accuracy Bonus
+          racc: 15 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          guard: 13 # Guarding Skill Bonus
+      1900:
+        mods:
+          subtle_blow: 3 # Subtle Blow Effect
+      2000:
+        mods:
+          counter: 3 # Counter Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  whm:
+    categories:
+      benediction_effect:     {id: 0x060} # Benediction Effect
+      divine_seal_effect:     {id: 0x061} # Divine Seal Effect
+      asylum_effect:          {id: 0x062} # Asylum Effect
+      whm_magic_acc_bonus:    {id: 0x063} # Magic Accuracy Bonus
+      afflatus_solace_effect: {id: 0x064} # Afflatus Solace Effect
+      afflatus_misery_effect: {id: 0x065} # Afflatus Misery Effect
+      divine_caress_duration: {id: 0x066} # Divine Caress Duration
+      sacrosanctity_effect:   {id: 0x067} # Sacrosanctity Effect
+      regen_duration:         {id: 0x068} # Regen Duration
+      bar_spell_effect:       {id: 0x069} # Bar Spell Effect
+
+    gifts:
+      5:
+        mods:
+          mdef:           7 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          matt: 3 # Magic Attack Bonus
+      20:
+        mods:
+          meva: 7 # Magic Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          macc: 7 # Magic Accuracy Bonus
+      45:
+        mods:
+          acc:  2 # Physical Accuracy Bonus
+          racc: 2 # Physical Accuracy Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          healing: 5 # Healing Magic Skill Bonus
+      80:
+        mods:
+          divine: 5 # Divine Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - reraise_iv
+      125:
+        mods:
+          cure_potency: 5 # Cure Potency Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          cure_cast_time: 2 # Healing Magic Cast Time
+      180:
+        mods:
+          mdef: 11 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          matt: 5 # Magic Attack Bonus
+      245:
+        mods:
+          meva: 11 # Magic Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          macc: 11 # Magic Accuracy Bonus
+      320:
+        mods:
+          acc:  3 # Physical Accuracy Bonus
+          racc: 3 # Physical Accuracy Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          healing: 8 # Healing Magic Skill Bonus
+      405:
+        mods:
+          divine: 8 # Divine Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          cure_potency: 5 # Cure Potency Bonus
+      500:
+        mods:
+          cure_cast_time: 2 # Healing Magic Cast Time
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          regen_bonus: 5 # Regen Bonus
+      605:
+        mods:
+          mdef: 14 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          matt: 6 # Magic Attack Bonus
+      720:
+        mods:
+          meva: 14 # Magic Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          macc: 14 # Magic Accuracy Bonus
+      845:
+        mods:
+          acc:  4 # Physical Accuracy Bonus
+          racc: 4 # Physical Accuracy Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          healing: 10 # Healing Magic Skill Bonus
+      980:
+        mods:
+          divine: 10 # Divine Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          cure_potency: 6 # Cure Potency Bonus
+      1125:
+        mods:
+          cure_cast_time: 2 # Healing Magic Cast Time
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+        spells:
+          - full_cure
+      1280:
+        mods:
+          mdef: 18 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          matt: 8 # Magic Attack Bonus
+      1445:
+        mods:
+          meva: 18 # Magic Evasion Bonus
+      1530:
+        mods:
+          macc: 18 # Magic Accuracy Bonus
+      1620:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      1710:
+        mods:
+          healing: 13 # Healing Magic Skill Bonus
+      1805:
+        mods:
+          divine: 13 # Divine Magic Skill Bonus
+      1900:
+        mods:
+          cure_potency: 7 # Cure Potency Bonus
+      2000:
+        mods:
+          cure_cast_time: 2 # Healing Magic Cast Time
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  blm:
+    categories:
+      manafont_effect:          {id: 0x080} # Manafont Effect
+      elemental_seal_effect:    {id: 0x081} # Elemental Seal Effect
+      subtle_sorcery_effect:    {id: 0x082} # Subtle Sorcery Effect
+      magic_burst_dmg_bonus:    {id: 0x083} # Magic Burst Damage Bonus
+      mana_wall_effect:         {id: 0x084} # Mana Wall Effect
+      blm_magic_acc_bonus:      {id: 0x085} # Magic Accuracy Bonus
+      enmity_douse_recast:      {id: 0x086} # Enmity Douse Recast
+      manawell_effect:          {id: 0x087} # Manawell Effect
+      magic_burst_enmity_bonus: {id: 0x088} # Magic Burst Enmity Decrease
+      magic_dmg_bonus:          {id: 0x089} # Magic Damage Bonus
+
+    gifts:
+      5:
+        mods:
+          mdef:           2 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          matt: 7 # Magic Attack Bonus
+      20:
+        mods:
+          meva: 6 # Magic Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          macc: 6 # Magic Accuracy Bonus
+      45:
+        mods:
+          elem: 5 # Elemental Magic Skill Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          dark: 5 # Dark Magic Skill Bonus
+      80:
+        mods:
+          magic_burst_bonus_uncapped: 5 # Magic Burst Damage Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - fire_vi
+          - blizzard_vi
+          - aero_vi
+          - stone_vi
+          - thunder_vi
+          - water_vi
+      125:
+        mods:
+          magic_damage: 5 # Magic Damage Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          elemental_celerity: 2 # Elemental Celerity Effect
+      180:
+        mods:
+          mdef: 3 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          matt: 11 # Magic Attack Bonus
+      245:
+        mods:
+          meva: 9 # Magic Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          macc: 9 # Magic Accuracy Bonus
+      320:
+        mods:
+          elem: 8 # Elemental Magic Skill Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          dark: 8 # Dark Magic Skill Bonus
+      405:
+        mods:
+          magic_burst_bonus_uncapped: 5 # Magic Burst Damage Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          magic_damage: 5 # Magic Damage Bonus
+      500:
+        mods:
+          elemental_celerity: 2 # Elemental Celerity Effect
+          superior_level:     1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        spells:
+          - aspir_iii
+      605:
+        mods:
+          mdef: 4 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          matt: 14 # Magic Attack Bonus
+      720:
+        mods:
+          meva: 12 # Magic Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          macc: 12 # Magic Accuracy Bonus
+      845:
+        mods:
+          elem: 10 # Elemental Magic Skill Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          dark: 10 # Dark Magic Skill Bonus
+      980:
+        mods:
+          magic_burst_bonus_uncapped: 6 # Magic Burst Damage Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          magic_damage: 6 # Magic Damage Bonus
+      1125:
+        mods:
+          elemental_celerity: 2 # Elemental Celerity Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+        spells:
+          - death
+      1280:
+        mods:
+          mdef: 5 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          matt: 18 # Magic Attack Bonus
+      1445:
+        mods:
+          meva: 15 # Magic Evasion Bonus
+      1530:
+        mods:
+          macc: 15 # Magic Accuracy Bonus
+      1620:
+        mods:
+          elem: 13 # Elemental Magic Skill Bonus
+      1710:
+        mods:
+          dark: 13 # Dark Magic Skill Bonus
+      1805:
+        mods:
+          magic_burst_bonus_uncapped: 7 # Magic Burst Damage Bonus
+      1900:
+        mods:
+          magic_damage: 7 # Magic Damage Bonus
+      2000:
+        mods:
+          elemental_celerity: 2 # Elemental Celerity Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  rdm:
+    categories:
+      chainspell_effect:   {id: 0x0A0} # Chainspell Effect
+      convert_effect:      {id: 0x0A1} # Convert Effect
+      stymie_effect:       {id: 0x0A2} # Stymie Effect
+      rdm_magic_acc_bonus: {id: 0x0A3} # Magic Accuracy Bonus
+      composure_effect:    {id: 0x0A4} # Composure Effect
+      rdm_magic_atk_bonus: {id: 0x0A5} # Magic Atk. Bonus
+      saboteur_effect:     {id: 0x0A6} # Saboteur Effect
+      enfeeble_duration:   {id: 0x0A7} # Enfeebling Magic Duration
+      quick_magic_effect:  {id: 0x0A8} # Quick Magic Effect
+      enhancing_duration:  {id: 0x0A9} # Enhancing Magic Duration
+
+    gifts:
+      5:
+        mods:
+          mdef:           4 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          matt: 4 # Magic Attack Bonus
+      20:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      45:
+        mods:
+          acc:  3 # Physical Accuracy Bonus
+          racc: 3 # Physical Accuracy Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          enfeeble: 5 # Enfeebling Magic Skill Bonus
+      80:
+        mods:
+          enhance: 5 # Enhancing Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - fire_v
+          - blizzard_v
+          - aero_v
+          - stone_v
+          - thunder_v
+          - water_v
+      125:
+        mods:
+          enspell_dmg_bonus: 5 # "En"spell Damage
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          fastcast: 2 # Fast Cast Effect
+      180:
+        mods:
+          mdef: 6 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          matt: 6 # Magic Attack Bonus
+      245:
+        mods:
+          meva: 12 # Magic Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          macc: 15 # Magic Accuracy Bonus
+      320:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          enfeeble: 8 # Enfeebling Magic Skill Bonus
+      405:
+        mods:
+          enhance: 8 # Enhancing Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          enspell_dmg_bonus: 5 # "En"spell Damage
+      500:
+        mods:
+          fastcast:       2 # Fast Cast Effect
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        spells:
+          - addle_ii
+          - distract_iii
+          - frazzle_iii
+      605:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          matt: 8 # Magic Attack Bonus
+      720:
+        mods:
+          meva: 16 # Magic Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          macc: 20 # Magic Accuracy Bonus
+      845:
+        mods:
+          acc:  6 # Physical Accuracy Bonus
+          racc: 6 # Physical Accuracy Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          enfeeble: 10 # Enfeebling Magic Skill Bonus
+      980:
+        mods:
+          enhance: 10 # Enhancing Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          enspell_dmg_bonus: 6 # "En"spell Damage
+      1125:
+        mods:
+          fastcast: 2 # Fast Cast Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+        spells:
+          - refresh_iii
+          - temper_ii
+      1280:
+        mods:
+          mdef: 10 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          matt: 10 # Magic Attack Bonus
+      1445:
+        mods:
+          meva: 20 # Magic Evasion Bonus
+      1530:
+        mods:
+          macc: 25 # Magic Accuracy Bonus
+      1620:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      1710:
+        mods:
+          enfeeble: 13 # Enfeebling Magic Skill Bonus
+      1805:
+        mods:
+          enhance: 13 # Enhancing Magic Skill Bonus
+      1900:
+        mods:
+          enspell_dmg_bonus: 7 # "En"spell Damage
+      2000:
+        mods:
+          fastcast: 2 # Fast Cast Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  thf:
+    categories:
+      perfect_dodge_effect: {id: 0x0C0} # Perfect Dodge Effect
+      sneak_attack_effect:  {id: 0x0C1} # Sneak Attack Effect
+      larceny_effect:       {id: 0x0C2} # Larceny Duration
+      trick_attack_effect:  {id: 0x0C3} # Trick Attack Effect
+      steal_recast:         {id: 0x0C4} # Steal Recast
+      mug_effect:           {id: 0x0C5} # Mug Effect
+      despoil_effect:       {id: 0x0C6} # Despoil Effect
+      conspirator_effect:   {id: 0x0C7} # Conspirator Effect
+      bully_effect:         {id: 0x0C8} # Bully Effect
+      triple_attack_effect: {id: 0x0C9} # Triple Attack Effect
+
+    gifts:
+      5:
+        mods:
+          def:            4 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  7 # Physical Attack Bonus
+          ratt: 7 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          treasure_hunter_proc: 5 # "Treasure Hunter" Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          treasure_hunter_cap: 1 # Maximum Treasure Hunter Value
+          superior_level:      1 # Superior 2
+      125:
+        mods:
+          triple_attack: 2 # Triple Attack Chance
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      180:
+        mods:
+          def: 6 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  11 # Physical Attack Bonus
+          ratt: 11 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 15 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          treasure_hunter_proc: 5 # "Treasure Hunter" Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          triple_attack: 2 # Triple Attack Chance
+      500:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+          superior_level:    1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          dual_wield: 5 # Dual Wield Effect
+      605:
+        mods:
+          def: 8 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  14 # Physical Attack Bonus
+          ratt: 14 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 20 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          treasure_hunter_proc: 6 # "Treasure Hunter" Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          triple_attack: 2 # Triple Attack Chance
+      1125:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          treasure_hunter_cap: 1 # Maximum Treasure Hunter Value
+          superior_level:      1 # Superior 4
+      1280:
+        mods:
+          def: 10 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  18 # Physical Attack Bonus
+          ratt: 18 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 25 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          treasure_hunter_proc: 7 # "Treasure Hunter" Bonus
+      1900:
+        mods:
+          triple_attack: 2 # Triple Attack Chance
+      2000:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  pld:
+    categories:
+      invincible_effect:    {id: 0x0E0} # Invincible Effect
+      holy_circle_effect:   {id: 0x0E1} # Holy Circle Effect
+      intervene_effect:     {id: 0x0E2} # Intervene Effect
+      sentinel_effect:      {id: 0x0E3} # Sentinel Effect
+      shield_bash_effect:   {id: 0x0E4} # Shield Bash Effect
+      cover_duration:       {id: 0x0E5} # Cover Duration
+      divine_emblem_effect: {id: 0x0E6} # Divine Emblem Effect
+      sepulcher_duration:   {id: 0x0E7} # Sepulcher Duration
+      palisade_effect:      {id: 0x0E8} # Palisade Effect
+      enlight_effect:       {id: 0x0E9} # Enlight Effect
+
+    gifts:
+      5:
+        mods:
+          def:            15 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  4 # Physical Attack Bonus
+          ratt: 4 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  4 # Physical Accuracy Bonus
+          racc: 4 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 6 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 6 # Magic Accuracy Bonus
+      80:
+        mods:
+          divine: 5 # Divine Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - enlight_ii
+      125:
+        mods:
+          shield_mastery_tp: 3 # Shield Mastery Effect
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          crit_def_bonus: 2 # Critical Defense Bonus
+      180:
+        mods:
+          def: 23 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  6 # Physical Attack Bonus
+          ratt: 6 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  6 # Physical Accuracy Bonus
+          racc: 6 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 9 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 9 # Magic Accuracy Bonus
+      405:
+        mods:
+          divine: 8 # Divine Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          shield_mastery_tp: 3 # Shield Mastery Effect
+      500:
+        mods:
+          crit_def_bonus: 2 # Critical Defense Bonus
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          enhances_prot_rcvd: 10 # Protect Effect
+      605:
+        mods:
+          def: 30 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  8 # Physical Attack Bonus
+          ratt: 8 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 12 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 12 # Magic Accuracy Bonus
+      980:
+        mods:
+          divine: 10 # Divine Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          shield_mastery_tp: 4 # Shield Mastery Effect
+      1125:
+        mods:
+          crit_def_bonus: 2 # Critical Defense Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          cure_potency_bonus: 50 # Cure Potency Bonus
+          superior_level:      1 # Superior 4
+      1280:
+        mods:
+          def: 38 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 15 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 15 # Magic Accuracy Bonus
+      1805:
+        mods:
+          divine: 13 # Divine Magic Skill Bonus
+      1900:
+        mods:
+          shield_mastery_tp: 5 # Shield Mastery Effect
+      2000:
+        mods:
+          crit_def_bonus: 2 # Critical Defense Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  drk:
+    categories:
+      blood_weapon_effect:       {id: 0x100} # Blood Weapon Effect
+      arcane_circle_effect:      {id: 0x101} # Arcane Circle Effect
+      soul_enslavement_effect:   {id: 0x102} # Soul Enslavement Effect
+      last_resort_effect:        {id: 0x103} # Last Resort Effect
+      souleater_duration:        {id: 0x104} # Souleater Duration
+      weapon_bash_effect:        {id: 0x105} # Weapon Bash Effect
+      nether_void_effect:        {id: 0x106} # Nether Void Effect
+      arcane_crest_duration:     {id: 0x107} # Arcane Crest Duration
+      scarlet_delirium_duration: {id: 0x108} # Scarlet Delirium Duration
+      endark_effect:             {id: 0x109} # Endark Effect
+
+    gifts:
+      5:
+        mods:
+          def:            4 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  3 # Physical Accuracy Bonus
+          racc: 3 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 6 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 6 # Magic Accuracy Bonus
+      80:
+        mods:
+          dark: 5 # Dark Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - endark_ii
+      125:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          all_wsdmg_all_hits: 2 # Weapon Skill Damage Bonus
+      180:
+        mods:
+          def: 6 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  23 # Physical Attack Bonus
+          ratt: 23 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 9 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 9 # Magic Accuracy Bonus
+      405:
+        mods:
+          dark: 8 # Dark Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      500:
+        mods:
+          all_wsdmg_all_hits: 2 # Weapon Skill Damage Bonus
+          superior_level:     1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        spells:
+          - drain_iii
+      605:
+        mods:
+          def: 8 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  30 # Physical Attack Bonus
+          ratt: 30 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  6 # Physical Accuracy Bonus
+          racc: 6 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 12 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 12 # Magic Accuracy Bonus
+      980:
+        mods:
+          dark: 10 # Dark Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      1125:
+        mods:
+          all_wsdmg_all_hits: 2 # Weapon Skill Damage Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          dread_spikes_effect: 20 # Dread Spikes Effect
+          superior_level:       1 # Superior 4
+      1280:
+        mods:
+          def: 10 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  38 # Physical Attack Bonus
+          ratt: 38 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 15 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 15 # Magic Accuracy Bonus
+      1805:
+        mods:
+          dark: 13 # Dark Magic Skill Bonus
+      1900:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      2000:
+        mods:
+          all_wsdmg_all_hits: 2 # Weapon Skill Damage Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  bst:
+    categories:
+      familiar_effect:     {id: 0x120} # Familiar Effect
+      pet_acc_bonus:       {id: 0x121} # Pet Accuracy Bonus
+      unleash_effect:      {id: 0x122} # Unleash Effect
+      charm_success_rate:  {id: 0x123} # Charm Success Rate
+      reward_effect:       {id: 0x124} # Reward Effect
+      pet_atk_spd_bonus:   {id: 0x125} # Pet Attack Speed
+      ready_effect:        {id: 0x126} # Ready Effect
+      spur_effect:         {id: 0x127} # Spur Effect
+      run_wild_duration:   {id: 0x128} # Run Wild Duration
+      pet_magic_acc_bonus: {id: 0x129} # Pet Magic Accuracy Bonus
+
+    gifts:
+      5:
+        mods:
+          def:            10 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          pet_atk_def: 15 # Familiar Phys. Atk. and Def. Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          sic_ready_recast: 5 # Sic and Ready Recast Time
+          superior_level:   1 # Superior 2
+      125:
+        mods:
+          pet_acc_eva: 10 # Familiar Phys. Acc. and Eva. Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          fencer_tp_bonus: 50 # Fencer Effect
+      180:
+        mods:
+          def: 15 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          pet_atk_def: 23 # Familiar Phys. Atk. and Def. Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          pet_acc_eva: 15 # Familiar Phys. Acc. and Eva. Bonus
+      500:
+        mods:
+          fencer_tp_bonus: 50 # Fencer Effect
+          superior_level:   1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          pet_attr_bonus: 8 # Familiar Attribute Bonus
+      605:
+        mods:
+          def: 20 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          pet_atk_def: 30 # Familiar Phys. Atk. and Def. Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          pet_acc_eva: 20 # Familiar Phys. Acc. and Eva. Bonus
+      1125:
+        mods:
+          fencer_tp_bonus: 60 # Fencer Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          pet_tp_bonus:   40 # Familiar TP Bonus
+          superior_level:  1 # Superior 4
+      1280:
+        mods:
+          def: 25 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 13 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          pet_atk_def: 38 # Familiar Phys. Atk. and Def. Bonus
+      1900:
+        mods:
+          pet_acc_eva: 25 # Familiar Phys. Acc. and Eva. Bonus
+      2000:
+        mods:
+          fencer_tp_bonus: 70 # Fencer Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  brd:
+    categories:
+      soul_voice_effect:   {id: 0x140} # Soul Voice Effect
+      minne_effect:        {id: 0x141} # Minne Effect
+      clarion_call_effect: {id: 0x142} # Clarion Call Effect
+      minuet_effect:       {id: 0x143} # Minuet Effect
+      pianissimo_effect:   {id: 0x144} # Pianissimo Effect
+      song_acc_bonus:      {id: 0x145} # Song Accuracy Bonus
+      tenuto_effect:       {id: 0x146} # Tenuto Effect
+      lullaby_duration:    {id: 0x147} # Lullaby Duration
+      marcato_effect:      {id: 0x148} # Marcato Effect
+      requiem_effect:      {id: 0x149} # Requiem Effect
+
+    gifts:
+      5:
+        mods:
+          def:            3 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      20:
+        mods:
+          acc:  2 # Physical Accuracy Bonus
+          racc: 2 # Physical Accuracy Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          mdef: 3 # Magic Defense Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          singing: 5 # Singing Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - fire_threnody_ii
+          - ice_threnody_ii
+          - wind_threnody_ii
+          - earth_threnody_ii
+          - ltng_threnody_ii
+          - water_threnody_ii
+          - light_threnody_ii
+          - dark_threnody_ii
+      125:
+        mods:
+          string: 5 # String Instrument Skill Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          wind: 5 # Wind Instrument Skill Bonus
+      180:
+        mods:
+          def: 5 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      245:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          mdef: 3 # Magic Defense Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          singing: 8 # Singing Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          string: 8 # String Instrument Skill Bonus
+      500:
+        mods:
+          wind:           8 # Wind Instrument Skill Bonus
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          song_spellcasting_time: 5 # Song Spellcasting Time
+      605:
+        mods:
+          def: 6 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      720:
+        mods:
+          acc:  6 # Physical Accuracy Bonus
+          racc: 6 # Physical Accuracy Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          mdef: 4 # Magic Defense Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          singing: 10 # Singing Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          string: 10 # String Instrument Skill Bonus
+      1125:
+        mods:
+          wind: 10 # Wind Instrument Skill Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          song_duration_bonus: 5 # Song Effect Duration
+          superior_level:      1 # Superior 4
+      1280:
+        mods:
+          def: 8 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      1445:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      1530:
+        mods:
+          mdef: 5 # Magic Defense Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          singing: 13 # Singing Skill Bonus
+      1900:
+        mods:
+          string: 13 # String Instrument Skill Bonus
+      2000:
+        mods:
+          wind: 13 # Wind Instrument Skill Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  rng:
+    categories:
+      eagle_eye_shot_effect: {id: 0x160} # Eagle Eye Shot Effect
+      sharpshot_effect:      {id: 0x161} # Sharpshot Effect
+      overkill_effect:       {id: 0x162} # Overkill Effect
+      camouflage_effect:     {id: 0x163} # Camouflage Effect
+      barrage_effect:        {id: 0x164} # Barrage Effect
+      shadowbind_duration:   {id: 0x165} # Shadowbind Duration
+      velocity_shot_effect:  {id: 0x166} # Velocity Shot Effect
+      double_shot_effect:    {id: 0x167} # Double Shot Effect
+      decoy_shot_effect:     {id: 0x168} # Decoy Shot Effect
+      unlimited_shot_effect: {id: 0x169} # Unlimited Shot Effect
+
+    gifts:
+      5:
+        mods:
+          def:            3 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 2 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          conserve_tp: 3 # "Conserve TP" Effect
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          velocity_snapshot_bonus: 5 # Velocity Shot Effect
+          superior_level:          1 # Superior 2
+      125:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          dead_aim_effect: 2 # Dead Aim Effect
+      180:
+        mods:
+          def: 5 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  15 # Physical Accuracy Bonus
+          racc: 15 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          conserve_tp: 3 # "Conserve TP" Effect Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      500:
+        mods:
+          dead_aim_effect: 2 # Dead Aim Effect
+          superior_level:  1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          barrage_count: 1 # Barrage Effect
+      605:
+        mods:
+          def: 6 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 4 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  20 # Physical Accuracy Bonus
+          racc: 20 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          conserve_tp: 4 # "Conserve TP" Effect
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      1125:
+        mods:
+          dead_aim_effect: 2 # Dead Aim Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          velocity_snapshot_bonus: 5 # Velocity Shot Effect
+          superior_level:          1 # Superior 4
+      1280:
+        mods:
+          def: 8 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  25 # Physical Accuracy Bonus
+          racc: 25 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          conserve_tp: 5 # "Conserve TP" Effect
+      1900:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      2000:
+        mods:
+          dead_aim_effect: 2 # Dead Aim Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  sam:
+    categories:
+      meikyo_shisui_effect:  {id: 0x180} # Meikyo Shisui Effect
+      warding_circle_effect: {id: 0x181} # Warding Circle Effect
+      yaegasumi_effect:      {id: 0x182} # Yaegasumi Effect
+      hasso_effect:          {id: 0x183} # Hasso Effect
+      meditate_effect:       {id: 0x184} # Meditate Effect
+      seigan_effect:         {id: 0x185} # Seigan Effect
+      konzen_ittai_effect:   {id: 0x186} # Konzen-ittai Effect
+      hamanoha_duration:     {id: 0x187} # Hamanoha Duration
+      hagakure_effect:       {id: 0x188} # Hagakure Effect
+      zanshin_effect:        {id: 0x189} # Zanshin Effect
+
+    gifts:
+      5:
+        mods:
+          def:            10 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          zanshin: 2 # "Zanshin" Chance Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          zanshin_cap:    5 # Hasso and Seigan Effect
+          superior_level: 1 # Superior 2
+      125:
+        mods:
+          storetp: 2 # Store TP Effect
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      180:
+        mods:
+          def: 15 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          zanshin: 2 # "Zanshin" Chance Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          storetp: 2 # Store TP Effect
+      500:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+          superior_level:  1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          third_eye_bonus: 1 # Third Eye Effect
+      605:
+        mods:
+          def: 20 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          zanshin: 3 # "Zanshin" Chance
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          storetp: 2 # Store TP Effect
+      1125:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          zanshin_cap:    5 # Hasso and Seigan Effect
+          superior_level: 1 # Superior 4
+      1280:
+        mods:
+          def: 25 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 13 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          zanshin: 3 # "Zanshin" Chance
+      1900:
+        mods:
+          storetp: 2 # Store TP Effect
+      2000:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  nin:
+    categories:
+      mijin_gakure_effect:      {id: 0x1A0} # Mijin Gakure Effect
+      yonin_effect:             {id: 0x1A1} # Yonin Effect
+      mikage_effect:            {id: 0x1A2} # Mikage Effect
+      innin_effect:             {id: 0x1A3} # Innin Effect
+      ninjutsu_acc_bonus:       {id: 0x1A4} # Ninjutsu Accuracy Bonus
+      ninjutsu_cast_time_bonus: {id: 0x1A5} # Ninjutsu Cast Time
+      futae_effect:             {id: 0x1A6} # Futae Effect
+      elem_ninjutsu_effect:     {id: 0x1A7} # Elemental Ninjutsu Effect
+      issekigan_effect:         {id: 0x1A8} # Issekigan Effect
+      tactical_parry_effect:    {id: 0x1A9} # Tactical Parry Effect
+
+    gifts:
+      5:
+        mods:
+          def:            8 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 9 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      45:
+        mods:
+          matt: 4 # Magic Attack Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          meva: 7 # Magic Evasion Bonus
+      80:
+        mods:
+          macc: 7 # Magic Accuracy Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - utsusemi_san
+      125:
+        mods:
+          ninjutsu: 5 # Ninjutsu Skill Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          daken: 2 # Daken Effect
+      180:
+        mods:
+          def: 12 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 14 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  12 # Physical Accuracy Bonus
+          racc: 12 # Physical Accuracy Bonus
+      320:
+        mods:
+          matt: 6 # Magic Attack Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          meva: 11 # Magic Evasion Bonus
+      405:
+        mods:
+          macc: 11 # Magic Accuracy Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          ninjutsu: 8 # Ninjutsu Skill Bonus
+      500:
+        mods:
+          daken:          3 # Daken Effect
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          ninjutsu_duration: 10 # Ninjutsu Effect Duration
+      605:
+        mods:
+          def: 16 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 18 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  16 # Physical Accuracy Bonus
+          racc: 16 # Physical Accuracy Bonus
+      845:
+        mods:
+          matt: 8 # Magic Attack Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          meva: 14 # Magic Evasion Bonus
+      980:
+        mods:
+          macc: 14 # Magic Accuracy Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          ninjutsu: 10 # Ninjutsu Skill Bonus
+      1125:
+        mods:
+          daken: 4 # Daken Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          all_wsdmg_all_hits: 5 # Weapon Skill Damage Bonus
+          superior_level:     1 # Superior 4
+      1280:
+        mods:
+          def: 20 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 23 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  20 # Physical Accuracy Bonus
+          racc: 20 # Physical Accuracy Bonus
+      1620:
+        mods:
+          matt: 10 # Magic Attack Bonus
+      1710:
+        mods:
+          meva: 18 # Magic Evasion Bonus
+      1805:
+        mods:
+          macc: 18 # Magic Accuracy Bonus
+      1900:
+        mods:
+          ninjutsu: 13 # Ninjutsu Skill Bonus
+      2000:
+        mods:
+          daken: 5 # Daken Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  drg:
+    categories:
+      spirit_surge_effect:     {id: 0x1C0} # Spirit Surge Effect
+      ancient_circle_effect:   {id: 0x1C1} # Ancient Circle Effect
+      fly_high_effect:         {id: 0x1C2} # Fly High Effect
+      jump_effect:             {id: 0x1C3} # Jump Effect
+      spirit_link_effect:      {id: 0x1C4} # Spirit Link Effect
+      wyvern_max_hp_bonus:     {id: 0x1C5} # Wyvern Max HP Bonus
+      dragon_breaker_duration: {id: 0x1C6} # Dragon Breaker Duration
+      wyvern_breath_effect:    {id: 0x1C7} # Wyvern Breath Effect
+      high_jump_effect:        {id: 0x1C8} # High Jump Effect
+      wyvern_attr_bonus:       {id: 0x1C9} # Wyvern Attr. Increase Effect
+
+    gifts:
+      5:
+        mods:
+          def:            10 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  9 # Physical Accuracy Bonus
+          racc: 9 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level:      1 # Superior 2
+          wyvern_attribute_da: 1 # Wyvern Attribute Increase Effect
+      125:
+        mods:
+          pet_acc_eva: 10 # Wyvern Phys. Acc. and Eva. Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          pet_macc_meva: 10 # Wyvern Mag. Acc. and Eva. Bonus
+      180:
+        mods:
+          def: 15 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  14 # Physical Accuracy Bonus
+          racc: 14 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          pet_acc_eva: 15 # Wyvern Phys. Acc. and Eva. Bonus
+      500:
+        mods:
+          pet_macc_meva:  10 # Wyvern Mag. Acc. and Eva. Bonus
+          superior_level:  1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          dragoon_breath_recast: 10 # Restoring/Smiting Breath Delay
+      605:
+        mods:
+          def: 20 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  18 # Physical Accuracy Bonus
+          racc: 18 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          pet_acc_eva: 20 # Wyvern Phys. Acc. and Eva. Bonus
+      1125:
+        mods:
+          pet_macc_meva: 20 # Wyvern Mag. Acc. and Eva. Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          wyvern_attribute_da: 2 # Wyvern Attribute Increase Effect
+          superior_level:      1 # Superior 4
+      1280:
+        mods:
+          def: 25 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 13 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  23 # Physical Accuracy Bonus
+          racc: 23 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      1900:
+        mods:
+          pet_acc_eva: 25 # Wyvern Phys. Acc. and Eva. Bonus
+      2000:
+        mods:
+          pet_macc_meva: 25 # Wyvern Mag. Acc. and Eva. Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  smn:
+    categories:
+      astral_flow_effect:      {id: 0x1E0} # Astral Flow Effect
+      summon_acc_bonus:        {id: 0x1E1} # Avatar/Spirit Accuracy Bonus
+      astral_conduit_effect:   {id: 0x1E2} # Astral Conduit Effect
+      summon_magic_acc_bonus:  {id: 0x1E3} # Avatar/Spirit Mag. Acc. Bonus
+      elemental_siphon_effect: {id: 0x1E4} # Elemental Siphon Effect
+      summon_phys_atk_bonus:   {id: 0x1E5} # Avatar/Spirit Physical Attack
+      mana_cede_effect:        {id: 0x1E6} # Mana Cede Effect
+      avatars_favor_effect:    {id: 0x1E7} # Avatar's Favor Effect
+      summon_magic_dmg_bonus:  {id: 0x1E8} # Avatar/Spirit Mag. Damage
+      blood_pact_dmg_bonus:    {id: 0x1E9} # Blood Pact Damage
+
+    gifts:
+      5:
+        mods:
+          mdef:           3 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          meva: 3 # Magic Evasion Bonus
+      20:
+        mods:
+          def: 3 # Physical Defense Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      45:
+        mods:
+          pet_atk_def: 15 # Avatar/Spirit Phys. Atk. & Def. Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          pet_acc_eva: 10 # Avatar/Spirit Phys. Acc. & Eva. Bonus
+      80:
+        mods:
+          pet_mab_mdb: 5 # Avatar/Spirit Mag. Atk. & Def. Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          bp_delay:       5 # Blood Pact Recast Time
+          superior_level: 1 # Superior 2
+      125:
+        mods:
+          pet_macc_meva: 10 # Avatar/Spirit Mag. Acc. & Eva. Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          summoning: 5 # Summoning Magic Skill Bonus
+      180:
+        mods:
+          mdef: 5 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      245:
+        mods:
+          def: 5 # Physical Defense Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      320:
+        mods:
+          pet_atk_def: 23 # Avatar/Spirit Phys. Atk. & Def. Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          pet_acc_eva: 15 # Avatar/Spirit Phys. Acc. & Eva. Bonus
+      405:
+        mods:
+          pet_mab_mdb: 8 # Avatar/Spirit Mag. Atk. & Def. Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          pet_macc_meva: 15 # Avatar/Spirit Mag. Acc. & Eva. Bonus
+      500:
+        mods:
+          summoning:      8 # Summoning Magic Skill Bonus
+          superior_level: 1 # Superior 3
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          avatars_favor_enhance: 1 # Avatar's Favor Effect
+      605:
+        mods:
+          mdef: 6 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          meva: 6 # Magic Evasion Bonus
+      720:
+        mods:
+          def: 6 # Physical Defense Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      845:
+        mods:
+          pet_atk_def: 30 # Avatar/Spirit Phys. Atk. & Def. Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          pet_acc_eva: 20 # Avatar/Spirit Phys. Acc. & Eva. Bonus
+      980:
+        mods:
+          pet_mab_mdb: 10 # Avatar/Spirit Mag. Atk. & Def. Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          pet_macc_meva: 20 # Avatar/Spirit Mag. Acc. & Eva. Bonus
+      1125:
+        mods:
+          summoning: 10 # Summoning Magic Skill Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          bp_delay:       5 # Blood Pact Recast Time
+          superior_level: 1 # Superior 4
+      1280:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      1445:
+        mods:
+          def: 8 # Physical Defense Bonus
+      1530:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      1620:
+        mods:
+          pet_atk_def: 38 # Avatar/Spirit Phys. Atk. & Def. Bonus
+      1710:
+        mods:
+          pet_acc_eva: 25 # Avatar/Spirit Phys. Acc. & Eva. Bonus
+      1805:
+        mods:
+          pet_mab_mdb: 13 # Avatar/Spirit Mag. Atk. & Def. Bonus
+      1900:
+        mods:
+          pet_macc_meva: 25 # Avatar/Spirit Mag. Acc. & Eva. Bonus
+      2000:
+        mods:
+          summoning: 13 # Summoning Magic Skill Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  blu:
+    categories:
+      azure_lore_effect:       {id: 0x200} # Azure Lore Effect
+      blue_magic_point_bonus:  {id: 0x201} # Blue Magic Point Bonus
+      unbridled_wisdom_effect: {id: 0x202} # Unbridled Wisdom Effect
+      burst_affinity_bonus:    {id: 0x203} # Burst Affinity Bonus
+      chain_affinity_effect:   {id: 0x204} # Chain Affinity Effect
+      blue_phys_ae_acc_bonus:  {id: 0x205} # Phys. Blue Magic Effect Acc.
+      unbridled_lrn_effect:    {id: 0x206} # Unbridled Learning Effect
+      unbridled_lrn_effect_ii: {id: 0x207} # Unbridled Learning Effect II
+      efflux_effect:           {id: 0x208} # Efflux Effect
+      blu_magic_acc_bonus:     {id: 0x209} # Magic Accuracy Bonus
+
+    gifts:
+      5:
+        mods:
+          def:            10 # Physical Defense Bonus
+          capacity_bonus:  5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          mdef: 5 # Magic Defense Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          matt: 5 # Magic Attack Bonus
+      80:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level:       1 # Superior 2
+          blue_job_trait_bonus: 1 # Job Trait Bonus
+      125:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          blue: 5 # Blue Magic Skill Bonus
+      180:
+        mods:
+          def: 15 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          matt: 8 # Magic Attack Bonus
+      405:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      500:
+        mods:
+          superior_level: 1 # Superior 3
+          blue:           8 # Blue Magic Skill Bonus
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          blue_magic_effect: 5 # Blue Magic Effect
+      605:
+        mods:
+          def: 20 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  20 # Physical Attack Bonus
+          ratt: 20 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 10 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          mdef: 10 # Magic Defense Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          matt: 10 # Magic Attack Bonus
+      980:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      1125:
+        mods:
+          blue: 10 # Blue Magic Skill Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level:       1 # Superior 4
+          blue_job_trait_bonus: 1 # Job Trait Bonus
+      1280:
+        mods:
+          def: 25 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  25 # Physical Attack Bonus
+          ratt: 25 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 13 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          mdef: 13 # Magic Defense Bonus
+      1710:
+        mods:
+          matt: 13 # Magic Attack Bonus
+      1805:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1900:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      2000:
+        mods:
+          blue: 13 # Blue Magic Skill Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  cor:
+    categories:
+      wild_card_effect:      {id: 0x220} # Wild Card Effect
+      phantom_roll_duration: {id: 0x221} # Phantom Roll Duration
+      cutting_cards_effect:  {id: 0x222} # Cut Card Effect
+      bust_evasion:          {id: 0x223} # Bust Evasion
+      quick_draw_effect:     {id: 0x224} # Quick Draw Effect
+      ammo_consumption:      {id: 0x225} # Ammo Consumption
+      random_deal_effect:    {id: 0x226} # Random Deal Effect
+      cor_ranged_acc_bonus:  {id: 0x227} # Ranged Accuracy Bonus
+      triple_shot_effect:    {id: 0x228} # Triple Shot Effect
+      optimal_range_bonus:   {id: 0x229} # Optimal Range Effect
+
+    gifts:
+      5:
+        mods:
+          def:            3 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  5 # Physical Attack Bonus
+          ratt: 5 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 3 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  5 # Physical Accuracy Bonus
+          racc: 5 # Physical Accuracy Bonus
+      45:
+        mods:
+          matt: 2 # Magic Attack Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      80:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          snapshot:       5 # Snapshot Effect
+          superior_level: 1 # Superior 2
+      125:
+        mods:
+          recycle: 2 # Reduced Ammunition Consumption
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      180:
+        mods:
+          def: 5 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  8 # Physical Attack Bonus
+          ratt: 8 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 5 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      320:
+        mods:
+          matt: 3 # Magic Attack Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      405:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          recycle: 2 # Reduced Ammunition Consumption
+      500:
+        mods:
+          superior_level:   1 # Superior 3
+          true_shot_effect: 2 # True Shot Effect
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          quick_draw_recast: 10 # Quick Draw Delay
+      605:
+        mods:
+          def: 6 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  10 # Physical Attack Bonus
+          ratt: 10 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 6 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  10 # Physical Accuracy Bonus
+          racc: 10 # Physical Accuracy Bonus
+      845:
+        mods:
+          matt: 4 # Magic Attack Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      980:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          recycle: 2 # Reduced Ammunition Consumption
+      1125:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+          snapshot:       5 # Snapshot Effect
+      1280:
+        mods:
+          def: 8 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  13 # Physical Attack Bonus
+          ratt: 13 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  13 # Physical Accuracy Bonus
+          racc: 13 # Physical Accuracy Bonus
+      1620:
+        mods:
+          matt: 5 # Magic Attack Bonus
+      1710:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1805:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1900:
+        mods:
+          recycle: 2 # Reduced Ammunition Consumption
+      2000:
+        mods:
+          true_shot_effect: 2 # True Shot Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  pup:
+    categories:
+      overdrive_effect:        {id: 0x240} # Overdrive Effect
+      automaton_hp_mp_bonus:   {id: 0x241} # Automaton HP and MP Bonus
+      heady_artifice_effect:   {id: 0x242} # Heady Artifice Effect
+      activate_effect:         {id: 0x243} # Activate Effect
+      repair_effect:           {id: 0x244} # Repair Effect
+      deus_ex_automata_recast: {id: 0x245} # Deus Ex Automata Recast
+      tactical_switch_bonus:   {id: 0x246} # Tactical Switch
+      cooldown_effect:         {id: 0x247} # Cooldown Effect
+      deactivate_effect:       {id: 0x248} # Deactivate Effect
+      pup_martial_arts_effect: {id: 0x249} # Martial Arts Effect
+
+    gifts:
+      5:
+        mods:
+          att:            6 # Physical Attack Bonus
+          ratt:           6 # Physical Attack Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      20:
+        mods:
+          acc:  7 # Physical Accuracy Bonus
+          racc: 7 # Physical Accuracy Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      45:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          pet_atk_def: 15 # Automaton Phys. Atk. and Def. Bonus
+      80:
+        mods:
+          pet_acc_eva: 10 # Automaton Phys. Acc. and Eva. Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          auto_elem_capacity: 2 # Automaton Elemental Capacity Bonus
+          superior_level:     1 # Superior 2
+      125:
+        mods:
+          pet_mab_mdb: 5 # Automaton Mag. Atk. and Def. Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          pet_macc_meva: 10 # Automaton Mag. Acc. and Eva. Bonus
+      180:
+        mods:
+          att:  9 # Physical Attack Bonus
+          ratt: 9 # Physical Attack Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          eva: 12 # Physical Evasion Bonus
+      245:
+        mods:
+          acc:  11 # Physical Accuracy Bonus
+          racc: 11 # Physical Accuracy Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      320:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          pet_atk_def: 23 # Automaton Phys. Atk. and Def. Bonus
+      405:
+        mods:
+          pet_acc_eva: 15 # Automaton Phys. Acc. and Eva. Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          pet_mab_mdb: 8 # Automaton Mag. Atk. and Def. Bonus
+      500:
+        mods:
+          superior_level:  1 # Superior 3
+          pet_macc_meva:  15 # Automaton Mag. Acc. and Eva. Bonus
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          martial_arts: 5 # Martial Arts Effect
+      605:
+        mods:
+          att:  12 # Physical Attack Bonus
+          ratt: 12 # Physical Attack Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          eva: 16 # Physical Evasion Bonus
+      720:
+        mods:
+          acc:  14 # Physical Accuracy Bonus
+          racc: 14 # Physical Accuracy Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      845:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          pet_atk_def: 30 # Automaton Phys. Atk. and Def. Bonus
+      980:
+        mods:
+          pet_acc_eva: 20 # Automaton Phys. Acc. and Eva. Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          pet_mab_mdb: 10 # Automaton Mag. Atk. and Def. Bonus
+      1125:
+        mods:
+          pet_macc_meva: 20 # Automaton Mag. Acc. and Eva. Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level:     1 # Superior 4
+          auto_elem_capacity: 2 # Automaton Elemental Capacity Bonus
+      1280:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          eva: 20 # Physical Evasion Bonus
+      1445:
+        mods:
+          acc:  18 # Physical Accuracy Bonus
+          racc: 18 # Physical Accuracy Bonus
+      1530:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1620:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1710:
+        mods:
+          pet_atk_def: 38 # Automaton Phys. Atk. and Def. Bonus
+      1805:
+        mods:
+          pet_acc_eva: 25 # Automaton Phys. Acc. and Eva. Bonus
+      1900:
+        mods:
+          pet_mab_mdb: 13 # Automaton Mag. Atk. and Def. Bonus
+      2000:
+        mods:
+          pet_macc_meva: 25 # Automaton Mag. Acc. and Eva. Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  dnc:
+    categories:
+      trance_effect:       {id: 0x260} # Trance Effect
+      step_duration:       {id: 0x261} # Step Duration
+      grand_pas_effect:    {id: 0x262} # Grand Pas Effect
+      samba_duration:      {id: 0x263} # Samba Duration
+      waltz_potency_bonus: {id: 0x264} # Waltz Potency
+      flourish_i_effect:   {id: 0x265} # Flourish I Effect
+      jig_duration:        {id: 0x266} # Jig Duration
+      flourish_ii_effect:  {id: 0x267} # Flourish II Effect
+      flourish_iii_effect: {id: 0x268} # Flourish III Effect
+      contradance_effect:  {id: 0x269} # Contradance Effect
+
+    gifts:
+      5:
+        mods:
+          def:            6 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  6 # Physical Attack Bonus
+          ratt: 6 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 9 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  9 # Physical Accuracy Bonus
+          racc: 9 # Physical Accuracy Bonus
+      45:
+        mods:
+          meva: 5 # Magic Evasion Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      80:
+        mods:
+          subtle_blow: 3 # Subtle Blow Effect
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level:           1 # Superior 2
+          max_finishing_move_bonus: 2 # Maximum Finishing Moves Bonus
+      125:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      180:
+        mods:
+          def: 9 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  9 # Physical Attack Bonus
+          ratt: 9 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 14 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  14 # Physical Accuracy Bonus
+          racc: 14 # Physical Accuracy Bonus
+      320:
+        mods:
+          meva: 8 # Magic Evasion Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      405:
+        mods:
+          subtle_blow: 3 # Subtle Blow Effect
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      500:
+        mods:
+          superior_level:  1 # Superior 3
+          skillchainbonus: 2 # Skillchain Bonus
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          dual_wield: 5 # Dual Wield Effect
+      605:
+        mods:
+          def: 12 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  12 # Physical Attack Bonus
+          ratt: 12 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 18 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  18 # Physical Accuracy Bonus
+          racc: 18 # Physical Accuracy Bonus
+      845:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      980:
+        mods:
+          subtle_blow: 3 # Subtle Blow Effect
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      1125:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level:           1 # Superior 4
+          max_finishing_move_bonus: 2 # Maximum Finishing Moves Bonus
+      1280:
+        mods:
+          def: 15 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  15 # Physical Attack Bonus
+          ratt: 15 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 23 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  23 # Physical Accuracy Bonus
+          racc: 23 # Physical Accuracy Bonus
+      1620:
+        mods:
+          meva: 13 # Magic Evasion Bonus
+      1710:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1805:
+        mods:
+          subtle_blow: 4 # Subtle Blow Effect
+      1900:
+        mods:
+          crit_dmg_increase: 2 # Critical Damage Bonus
+      2000:
+        mods:
+          skillchainbonus: 2 # Skillchain Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  sch:
+    categories:
+      tabula_rasa_effect:      {id: 0x280} # Tabula Rasa Effect
+      light_arts_effect:       {id: 0x281} # Light Arts Effect
+      caper_emissarius_effect: {id: 0x282} # Caper Emissarius Effect
+      dark_arts_effect:        {id: 0x283} # Dark Arts Effect
+      stratagem_effect_i:      {id: 0x284} # Stratagem Effect
+      stratagem_effect_ii:     {id: 0x285} # Stratagem Effect II
+      stratagem_effect_iii:    {id: 0x286} # Stratagem Effect III
+      stratagem_effect_iv:     {id: 0x287} # Stratagem Effect IV
+      modus_veritas_effect:    {id: 0x288} # Modus Veritas Effect
+      sublimation_effect:      {id: 0x289} # Sublimation Effect
+
+    gifts:
+      5:
+        mods:
+          mdef:           3 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          matt: 5 # Magic Attack Bonus
+      20:
+        mods:
+          meva: 6 # Magic Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          macc: 6 # Magic Accuracy Bonus
+      45:
+        mods:
+          dark: 5 # Dark Magic Skill Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          enhance: 5 # Enhancing Magic Skill Bonus
+      80:
+        mods:
+          elem: 5 # Elemental Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - sandstorm_ii
+          - rainstorm_ii
+          - windstorm_ii
+          - firestorm_ii
+          - hailstorm_ii
+          - thunderstorm_ii
+          - voidstorm_ii
+          - aurorastorm_ii
+      125:
+        mods:
+          healing: 5 # Healing Magic Skill Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          magic_burst_bonus_uncapped: 3 # Magic Burst Damage Bonus
+      180:
+        mods:
+          mdef: 5 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          matt: 8 # Magic Attack Bonus
+      245:
+        mods:
+          meva: 9 # Magic Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          macc: 9 # Magic Accuracy Bonus
+      320:
+        mods:
+          dark: 8 # Dark Magic Skill Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          enhance: 8 # Enhancing Magic Skill Bonus
+      405:
+        mods:
+          elem: 8 # Elemental Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          healing: 8 # Healing Magic Skill Bonus
+      500:
+        mods:
+          superior_level:             1 # Superior 3
+          magic_burst_bonus_uncapped: 3 # Magic Burst Damage Bonus
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        mods:
+          stratagem_recast: 15 # Stratagem Recast Time
+      605:
+        mods:
+          mdef: 6 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          matt: 10 # Magic Attack Bonus
+      720:
+        mods:
+          meva: 12 # Magic Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          macc: 12 # Magic Accuracy Bonus
+      845:
+        mods:
+          dark: 10 # Dark Magic Skill Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          enhance: 10 # Enhancing Magic Skill Bonus
+      980:
+        mods:
+          elem: 10 # Elemental Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          healing: 10 # Healing Magic Skill Bonus
+      1125:
+        mods:
+          magic_burst_bonus_uncapped: 3 # Magic Burst Damage Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+        spells:
+          - geohelix_ii
+          - hydrohelix_ii
+          - anemohelix_ii
+          - pyrohelix_ii
+          - cryohelix_ii
+          - ionohelix_ii
+          - noctohelix_ii
+          - luminohelix_ii
+      1280:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          matt: 13 # Magic Attack Bonus
+      1445:
+        mods:
+          meva: 15 # Magic Evasion Bonus
+      1530:
+        mods:
+          macc: 15 # Magic Accuracy Bonus
+      1620:
+        mods:
+          dark: 13 # Dark Magic Skill Bonus
+      1710:
+        mods:
+          enhance: 13 # Enhancing Magic Skill Bonus
+      1805:
+        mods:
+          elem: 13 # Elemental Magic Skill Bonus
+      1900:
+        mods:
+          healing: 13 # Healing Magic Skill Bonus
+      2000:
+        mods:
+          magic_burst_bonus_uncapped: 4 # Magic Burst Damage Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  geo:
+    categories:
+      bolster_effect:          {id: 0x2A0} # Bolster Effect
+      life_cycle_effect:       {id: 0x2A1} # Life Cycle Effect
+      widened_compass_effect:  {id: 0x2A2} # Widened Compass Effect
+      blaze_of_glory_effect:   {id: 0x2A3} # Blaze of Glory Effect
+      geo_magic_atk_bonus:     {id: 0x2A4} # Magic Atk. Bonus
+      geo_magic_acc_bonus:     {id: 0x2A5} # Magic Accuracy Bonus
+      dematerialize_duration:  {id: 0x2A6} # Dematerialize Duration
+      theurgic_focus_effect:   {id: 0x2A7} # Theurgic Focus Effect
+      concentric_pulse_effect: {id: 0x2A8} # Concentric Pulse Effect
+      indi_spell_duration:     {id: 0x2A9} # Indicolure Spell Effect Dur.
+
+    gifts:
+      5:
+        mods:
+          mdef:           4 # Magic Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          matt: 6 # Magic Attack Bonus
+      20:
+        mods:
+          meva: 7 # Magic Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          macc: 7 # Magic Accuracy Bonus
+      45:
+        mods:
+          max_finishing_move_bonus: 5 # Geomancy Skill Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          pet_atk_def: 5 # Handbell Skill Bonus
+      80:
+        mods:
+          elem: 5 # Elemental Magic Skill Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          superior_level: 1 # Superior 2
+        spells:
+          - fire_v
+          - blizzard_v
+          - aero_v
+          - stone_v
+          - thunder_v
+          - water_v
+      125:
+        mods:
+          dark: 5 # Dark Magic Skill Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          magic_damage: 3 # Magic Damage Bonus
+      180:
+        mods:
+          mdef: 6 # Magic Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          matt: 9 # Magic Attack Bonus
+      245:
+        mods:
+          meva: 11 # Magic Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          macc: 11 # Magic Accuracy Bonus
+      320:
+        mods:
+          max_finishing_move_bonus: 8 # Geomancy Skill Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          pet_atk_def: 8 # Handbell Skill Bonus
+      405:
+        mods:
+          elem: 8 # Elemental Magic Skill Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          dark: 8 # Dark Magic Skill Bonus
+      500:
+        mods:
+          superior_level: 1 # Superior 3
+          magic_damage:   3 # Magic Damage Bonus
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        spells:
+          - aspir_iii
+      605:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          matt: 12 # Magic Attack Bonus
+      720:
+        mods:
+          meva: 14 # Magic Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          macc: 14 # Magic Accuracy Bonus
+      845:
+        mods:
+          max_finishing_move_bonus: 10 # Geomancy Skill Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          pet_atk_def: 10 # Handbell Skill Bonus
+      980:
+        mods:
+          elem: 10 # Elemental Magic Skill Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          dark: 10 # Dark Magic Skill Bonus
+      1125:
+        mods:
+          magic_damage: 3 # Magic Damage Bonus
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level: 1 # Superior 4
+        spells:
+          - fira_iii
+          - blizzara_iii
+          - aera_iii
+          - stonera_iii
+          - thundara_iii
+          - watera_iii
+      1280:
+        mods:
+          mdef: 10 # Magic Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          matt: 15 # Magic Attack Bonus
+      1445:
+        mods:
+          meva: 18 # Magic Evasion Bonus
+      1530:
+        mods:
+          macc: 18 # Magic Accuracy Bonus
+      1620:
+        mods:
+          max_finishing_move_bonus: 13 # Geomancy Skill Bonus
+      1710:
+        mods:
+          pet_atk_def: 13 # Handbell Skill Bonus
+      1805:
+        mods:
+          elem: 13 # Elemental Magic Skill Bonus
+      1900:
+        mods:
+          dark: 13 # Dark Magic Skill Bonus
+      2000:
+        mods:
+          magic_damage: 4 # Magic Damage Bonus
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!
+
+  run:
+    categories:
+      elemental_sforzo_effect: {id: 0x2C0} # Elemental Sforzo Effect
+      rune_enchantment_effect: {id: 0x2C1} # Rune Enchantment Effect
+      odyllic_subter_effect:   {id: 0x2C2} # Odyllic Subterfuge Effect
+      vallation_duration:      {id: 0x2C3} # Vallation Duration
+      swordplay_effect:        {id: 0x2C4} # Swordplay Effect
+      swipe_effect:            {id: 0x2C5} # Swipe Effect
+      embolden_effect:         {id: 0x2C6} # Embolden Effect
+      vivacious_pulse_effect:  {id: 0x2C7} # Vivacious Pulse
+      one_for_all_duration:    {id: 0x2C8} # One for All Effect Duration
+      gambit_duration:         {id: 0x2C9} # Gambit Effect Duration
+
+    gifts:
+      5:
+        mods:
+          def:            5 # Physical Defense Bonus
+          capacity_bonus: 5 # Capacity Point Bonus
+      10:
+        mods:
+          att:  7 # Physical Attack Bonus
+          ratt: 7 # Physical Attack Bonus
+      20:
+        mods:
+          eva: 8 # Physical Evasion Bonus
+      25:
+        mods:
+          capacity_bonus: 7 # Capacity Point Bonus
+      30:
+        mods:
+          acc:  8 # Physical Accuracy Bonus
+          racc: 8 # Physical Accuracy Bonus
+      45:
+        mods:
+          mdef: 8 # Magic Defense Bonus
+      50:
+        mods:
+          superior_level: 1 # Superior 1
+      55:
+        mods:
+          capacity_bonus: 9 # Capacity Point Bonus
+      60:
+        mods:
+          meva: 10 # Magic Evasion Bonus
+      80:
+        mods:
+          macc: 5 # Magic Accuracy Bonus
+      95:
+        mods:
+          capacity_bonus: 11 # Capacity Point Bonus
+      100:
+        mods:
+          enh_magic_duration_rcvd: 10 # Enh. Magic Received Duration
+          superior_level:           1 # Superior 2
+      125:
+        mods:
+          enhance: 5 # Enhancing Magic Skill Bonus
+      145:
+        mods:
+          capacity_bonus: 13 # Capacity Point Bonus
+      150:
+        mods:
+          inquartata: 2 # Inquartata Effect
+      180:
+        mods:
+          def: 8 # Physical Defense Bonus
+      205:
+        mods:
+          capacity_bonus: 15 # Capacity Point Bonus
+      210:
+        mods:
+          att:  11 # Physical Attack Bonus
+          ratt: 11 # Physical Attack Bonus
+      245:
+        mods:
+          eva: 12 # Physical Evasion Bonus
+      275:
+        mods:
+          capacity_bonus: 17 # Capacity Point Bonus
+      280:
+        mods:
+          acc:  12 # Physical Accuracy Bonus
+          racc: 12 # Physical Accuracy Bonus
+      320:
+        mods:
+          mdef: 12 # Magic Defense Bonus
+      355:
+        mods:
+          capacity_bonus: 19 # Capacity Point Bonus
+      360:
+        mods:
+          meva: 15 # Magic Evasion Bonus
+      405:
+        mods:
+          macc: 8 # Magic Accuracy Bonus
+      445:
+        mods:
+          capacity_bonus: 21 # Capacity Point Bonus
+      450:
+        mods:
+          enhance: 8 # Enhancing Magic Skill Bonus
+      500:
+        mods:
+          superior_level: 1 # Superior 3
+          inquartata:     2 # Inquartata Effect
+      545:
+        mods:
+          capacity_bonus: 23 # Capacity Point Bonus
+      550:
+        spells:
+          - temper
+      605:
+        mods:
+          def: 10 # Physical Defense Bonus
+      655:
+        mods:
+          capacity_bonus: 25 # Capacity Point Bonus
+      660:
+        mods:
+          att:  14 # Physical Attack Bonus
+          ratt: 14 # Physical Attack Bonus
+      720:
+        mods:
+          eva: 16 # Physical Evasion Bonus
+      775:
+        mods:
+          capacity_bonus: 27 # Capacity Point Bonus
+      780:
+        mods:
+          acc:  16 # Physical Accuracy Bonus
+          racc: 16 # Physical Accuracy Bonus
+      845:
+        mods:
+          mdef: 16 # Magic Defense Bonus
+      905:
+        mods:
+          capacity_bonus: 29 # Capacity Point Bonus
+      910:
+        mods:
+          meva: 20 # Magic Evasion Bonus
+      980:
+        mods:
+          macc: 10 # Magic Accuracy Bonus
+      1045:
+        mods:
+          capacity_bonus: 31 # Capacity Point Bonus
+      1050:
+        mods:
+          enhance: 10 # Enhancing Magic Skill Bonus
+      1125:
+        mods:
+          inquartata: 2 # Inquartata Effect
+      1195:
+        mods:
+          capacity_bonus: 33 # Capacity Point Bonus
+      1200:
+        mods:
+          superior_level:           1 # Superior 4
+          enh_magic_duration_rcvd: 10 # Enh. Magic Received Duration
+      1280:
+        mods:
+          def: 13 # Physical Defense Bonus
+      1355:
+        mods:
+          capacity_bonus: 35 # Capacity Point Bonus
+      1360:
+        mods:
+          att:  18 # Physical Attack Bonus
+          ratt: 18 # Physical Attack Bonus
+      1445:
+        mods:
+          eva: 20 # Physical Evasion Bonus
+      1530:
+        mods:
+          acc:  20 # Physical Accuracy Bonus
+          racc: 20 # Physical Accuracy Bonus
+      1620:
+        mods:
+          mdef: 20 # Magic Defense Bonus
+      1710:
+        mods:
+          meva: 25 # Magic Evasion Bonus
+      1805:
+        mods:
+          macc: 13 # Magic Accuracy Bonus
+      1900:
+        mods:
+          enhance: 13 # Enhancing Magic Skill Bonus
+      2000:
+        mods:
+          inquartata: 2 # Inquartata Effect
+      2100:
+        mods:
+          superior_level:   1 # Superior 5
+          one_hour_recast: 15 # ★Master!

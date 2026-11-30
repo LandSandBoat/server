@@ -15,12 +15,27 @@
 */
 
 #include "job_points.h"
+#include "data/datasets/job_points/dataset.h"
 #include "entities/battle_entity.h"
 #include "entities/char_entity.h"
 
 #include "packets/s2c/0x0aa_magic_data.h"
-#include "spell.h"
 #include "utils/charutils.h"
+#include "utils/dataset_loader.h"
+
+#include <fmt/ranges.h>
+
+#include <set>
+#include <string>
+#include <unordered_map>
+
+namespace
+{
+
+xi::data::JobPoints                     jobPointData{};
+std::unordered_map<std::string, uint16> giftSpellIds;
+
+} // namespace
 
 CJobPoints::CJobPoints(CCharEntity* PChar)
 : m_PChar(PChar)
@@ -62,7 +77,7 @@ void CJobPoints::LoadJobPoints()
     }
 }
 
-auto CJobPoints::IsJobPointExist(JOBPOINT_TYPE jpType) -> bool
+auto CJobPoints::IsJobPointExist(const xi::JobPoint jpType) -> bool
 {
     if ((static_cast<uint16>(jpType) < JOBPOINTS_CATEGORY_START) ||
         (JobPointsCategoryIndexByJpType(jpType) - 1 >= JOBPOINTS_CATEGORY_COUNT) ||
@@ -74,7 +89,7 @@ auto CJobPoints::IsJobPointExist(JOBPOINT_TYPE jpType) -> bool
     return true;
 }
 
-auto CJobPoints::GetJobPointsByType(JOBPOINT_TYPE jpType) -> JobPoints_t*
+auto CJobPoints::GetJobPointsByType(const xi::JobPoint jpType) -> JobPoints_t*
 {
     if (IsJobPointExist(jpType))
     {
@@ -84,7 +99,7 @@ auto CJobPoints::GetJobPointsByType(JOBPOINT_TYPE jpType) -> JobPoints_t*
     return nullptr;
 }
 
-auto CJobPoints::GetJobPointType(JOBPOINT_TYPE jpType) -> JobPointType_t*
+auto CJobPoints::GetJobPointType(const xi::JobPoint jpType) -> JobPointType_t*
 {
     if (IsJobPointExist(jpType))
     {
@@ -94,7 +109,7 @@ auto CJobPoints::GetJobPointType(JOBPOINT_TYPE jpType) -> JobPointType_t*
     return nullptr;
 }
 
-void CJobPoints::RaiseJobPoint(JOBPOINT_TYPE jpType)
+void CJobPoints::RaiseJobPoint(const xi::JobPoint jpType)
 {
     JobPoints_t*    job      = GetJobPointsByType(jpType);
     JobPointType_t* jobPoint = GetJobPointType(jpType);
@@ -269,7 +284,7 @@ void CJobPoints::SetCapacityPoints(uint16 amount)
                      amount);
 }
 
-auto CJobPoints::GetJobPointValue(JOBPOINT_TYPE jpType) -> uint8
+auto CJobPoints::GetJobPointValue(const xi::JobPoint jpType) -> uint8
 {
     if (IsJobPointExist(jpType) && m_PChar->GetMLevel() >= 99 && static_cast<uint8>(m_PChar->GetMJob()) == JobPointsCategoryIndexByJpType(jpType))
     {
@@ -282,30 +297,43 @@ auto CJobPoints::GetJobPointValue(JOBPOINT_TYPE jpType) -> uint8
 namespace jobpointutils
 {
 
-std::vector<JobPointGifts_t> jpGifts[MAX_JOBTYPE] = {};
-
 void LoadGifts()
 {
-    const auto rset = db::preparedStmt("SELECT jobid, jp_needed, modid, value "
-                                       "FROM job_point_gifts "
-                                       "ORDER BY jp_needed ASC");
+    jobPointData = xi::data::loadDataset<xi::data::datasets::job_points::Dataset>();
+
+    std::unordered_map<std::string, uint16> spellIds;
+    const auto                              rset = db::preparedStmt("SELECT spellid, name FROM spell_list");
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
-        JobPointGifts_t gift = {};
+        spellIds.emplace(rset->get<std::string>("name"), rset->get<uint16>("spellid"));
+    }
 
-        const auto jobId = rset->get<uint8>("jobid");
-        gift.jpRequired  = rset->get<uint16>("jp_needed");
-        gift.modId       = rset->get<uint16>("modid");
-        gift.value       = rset->get<int16>("value");
+    giftSpellIds.clear();
+    std::set<std::string> missing;
+    for (const auto& [job, data] : jobPointData)
+    {
+        for (const auto& gift : data.GiftSpells)
+        {
+            if (const auto spell = spellIds.find(gift.Spell); spell != spellIds.end())
+            {
+                giftSpellIds.emplace(gift.Spell, spell->second);
+            }
+            else
+            {
+                missing.emplace(gift.Spell);
+            }
+        }
+    }
 
-        jpGifts[jobId].emplace_back(gift);
+    if (!missing.empty())
+    {
+        ShowWarningFmt("Job point gift spells missing from spell_list: {}", fmt::join(missing, ", "));
     }
 }
 
 void RefreshGiftMods(CCharEntity* PChar)
 {
-    uint16 totalJpSpent = PChar->PJobPoints->GetJobPointsSpent();
-    uint8  jobId        = static_cast<uint8>(PChar->GetMJob());
+    const uint16 totalJpSpent = PChar->PJobPoints->GetJobPointsSpent();
 
     auto* currentGifts = &PChar->PJobPoints->current_gifts;
     if (!currentGifts->empty())
@@ -314,241 +342,41 @@ void RefreshGiftMods(CCharEntity* PChar)
         currentGifts->clear();
     }
 
-    for (auto&& gift : jpGifts[jobId])
+    const auto job = jobPointData.find(PChar->GetMJob());
+    if (job == jobPointData.end())
     {
-        if (gift.jpRequired > totalJpSpent || PChar->GetMLevel() < 99)
+        return;
+    }
+
+    for (const auto& gift : job->second.Gifts)
+    {
+        if (gift.JobPointsSpent > totalJpSpent || PChar->GetMLevel() < 99)
         {
             break;
         }
 
-        currentGifts->emplace_back(static_cast<xi::Mod>(gift.modId), gift.value);
+        currentGifts->emplace_back(gift.Mod, gift.Value);
     }
 
     PChar->addModifiers(currentGifts);
 
-    // Add JP Spells
-    bool sendUpdate = false;
-    switch (static_cast<xi::Job>(jobId))
+    bool learnedSpell = false;
+    for (const auto& gift : job->second.GiftSpells)
     {
-        case xi::Job::BLM:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Fire_VI))
-            {
-                for (const SpellID elementalSpell : { SpellID::Fire_VI,
-                                                      SpellID::Blizzard_VI,
-                                                      SpellID::Aero_VI,
-                                                      SpellID::Stone_VI,
-                                                      SpellID::Thunder_VI,
-                                                      SpellID::Water_VI })
-                {
-                    charutils::addSpell(PChar, (uint16)elementalSpell);
-                    charutils::SaveSpell(PChar, (uint16)elementalSpell);
-                }
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 550 && !charutils::hasSpell(PChar, (uint16)SpellID::Aspir_III))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Aspir_III);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Aspir_III);
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 1200 && !charutils::hasSpell(PChar, (uint16)SpellID::Death))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Death);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Death);
-
-                sendUpdate = true;
-            }
+        if (gift.JobPointsSpent > totalJpSpent)
+        {
             break;
+        }
 
-        case xi::Job::BRD:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Fire_Threnody_II))
-            {
-                for (const SpellID threnodySpell : { SpellID::Fire_Threnody_II,
-                                                     SpellID::Ice_Threnody_II,
-                                                     SpellID::Wind_Threnody_II,
-                                                     SpellID::Earth_Threnody_II,
-                                                     SpellID::Lightning_Threnody_II,
-                                                     SpellID::Water_Threnody_II,
-                                                     SpellID::Light_Threnody_II,
-                                                     SpellID::Dark_Threnody_II })
-                {
-                    charutils::addSpell(PChar, (uint16)threnodySpell);
-                    charutils::SaveSpell(PChar, (uint16)threnodySpell);
-                }
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::DRK:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Endark_II))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Endark_II);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Endark_II);
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 550 && !charutils::hasSpell(PChar, (uint16)SpellID::Drain_III))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Drain_III);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Drain_III);
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::GEO:
-            if (totalJpSpent >= 100)
-            {
-                for (const SpellID elementalSpell : { SpellID::Fire_V,
-                                                      SpellID::Blizzard_V,
-                                                      SpellID::Aero_V,
-                                                      SpellID::Stone_V,
-                                                      SpellID::Thunder_V,
-                                                      SpellID::Water_V })
-                {
-                    uint16 spellIdNum = static_cast<uint16>(elementalSpell);
-
-                    if (!charutils::hasSpell(PChar, spellIdNum))
-                    {
-                        charutils::addSpell(PChar, spellIdNum);
-                        charutils::SaveSpell(PChar, spellIdNum);
-                    }
-                }
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 550 && !charutils::hasSpell(PChar, (uint16)SpellID::Aspir_III))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Aspir_III);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Aspir_III);
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 1200 && !charutils::hasSpell(PChar, (uint16)SpellID::Fira_III))
-            {
-                for (const SpellID elementalSpell : { SpellID::Fira_III,
-                                                      SpellID::Blizzara_III,
-                                                      SpellID::Aera_III,
-                                                      SpellID::Stonera_III,
-                                                      SpellID::Thundara_III,
-                                                      SpellID::Watera_III })
-                {
-                    charutils::addSpell(PChar, (uint16)elementalSpell);
-                    charutils::SaveSpell(PChar, (uint16)elementalSpell);
-                }
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::NIN:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Utsusemi_San))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Utsusemi_San);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Utsusemi_San);
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::PLD:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Enlight_II))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Enlight_II);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Enlight_II);
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::RDM:
-            if (totalJpSpent >= 100)
-            {
-                for (const SpellID elementalSpell : { SpellID::Fire_V,
-                                                      SpellID::Blizzard_V,
-                                                      SpellID::Aero_V,
-                                                      SpellID::Stone_V,
-                                                      SpellID::Thunder_V,
-                                                      SpellID::Water_V })
-                {
-                    uint16 spellIdNum = static_cast<uint16>(elementalSpell);
-
-                    if (!charutils::hasSpell(PChar, spellIdNum))
-                    {
-                        charutils::addSpell(PChar, spellIdNum);
-                        charutils::SaveSpell(PChar, spellIdNum);
-                    }
-                }
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 550 && !charutils::hasSpell(PChar, (uint16)SpellID::Addle_II))
-            {
-                for (const SpellID enfeeblingSpell : { SpellID::Addle_II,
-                                                       SpellID::Distract_III,
-                                                       SpellID::Frazzle_III })
-                {
-                    charutils::addSpell(PChar, (uint16)enfeeblingSpell);
-                    charutils::SaveSpell(PChar, (uint16)enfeeblingSpell);
-                }
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 1200 && !charutils::hasSpell(PChar, (uint16)SpellID::Refresh_III))
-            {
-                for (const SpellID enfeeblingSpell : { SpellID::Refresh_III,
-                                                       SpellID::Temper_II })
-                {
-                    charutils::addSpell(PChar, (uint16)enfeeblingSpell);
-                    charutils::SaveSpell(PChar, (uint16)enfeeblingSpell);
-                }
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::RUN:
-            if (totalJpSpent >= 550 && !charutils::hasSpell(PChar, (uint16)SpellID::Temper))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Temper);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Temper);
-
-                sendUpdate = true;
-            }
-            break;
-
-        case xi::Job::WHM:
-            if (totalJpSpent >= 100 && !charutils::hasSpell(PChar, (uint16)SpellID::Reraise_IV))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Reraise_IV);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Reraise_IV);
-
-                sendUpdate = true;
-            }
-
-            if (totalJpSpent >= 1200 && !charutils::hasSpell(PChar, (uint16)SpellID::Full_Cure))
-            {
-                charutils::addSpell(PChar, (uint16)SpellID::Full_Cure);
-                charutils::SaveSpell(PChar, (uint16)SpellID::Full_Cure);
-
-                sendUpdate = true;
-            }
-            break;
-        default:
-            break;
+        const auto spell = giftSpellIds.find(gift.Spell);
+        if (spell != giftSpellIds.end() && charutils::addSpell(PChar, spell->second))
+        {
+            charutils::SaveSpell(PChar, spell->second);
+            learnedSpell = true;
+        }
     }
 
-    if (sendUpdate)
+    if (learnedSpell)
     {
         PChar->pushPacket<GP_SERV_COMMAND_MAGIC_DATA>(PChar);
     }

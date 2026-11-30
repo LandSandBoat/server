@@ -467,9 +467,7 @@ auto CAttack::CheckCounter() -> bool
 
         if (hasValidSeigan)
         {
-            seiganChance = PChar->getMod(xi::Mod::ZANSHIN) + PChar->PMeritPoints->GetMeritValue(xi::Merit::ZanshinAttackRate, PChar);
-            seiganChance = std::clamp<uint16>(seiganChance, 0, 100);
-            seiganChance /= 4;
+            seiganChance = battleutils::GetCappedZanshinRate(PChar);
         }
     }
 
@@ -796,7 +794,7 @@ void CAttack::ProcessDamage()
 
             if (auto* PChar = dynamic_cast<CCharEntity*>(m_attacker))
             {
-                jpBonus = PChar->PJobPoints->GetJobPointValue(JP_RESTRAINT_EFFECT) * 2;
+                jpBonus = PChar->PJobPoints->GetJobPointValue(xi::JobPoint::RestraintEffect) * 2;
             }
 
             // Convert weapon delay and divide

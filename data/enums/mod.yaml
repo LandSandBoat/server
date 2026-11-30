@@ -583,6 +583,7 @@ values:
   sengikori_bonus:          1090 # additive % increase to Sengikori
   hasso_zanshin_bonus:      1187 # Enables Hasso to occasionally trigger Zanshin after landing normal attacks
   seigan_counter_bonus:     1188 # Enables Seigan counter bonus based on Zanshin rate
+  zanshin_cap:               378 # Hasso Zanshin and Seigan counters use (25 + this)% of the Zanshin rate
   # Ninja
   utsusemi:               307 # Everyone's favorite --tracks shadows.
   utsusemi_bonus:         900 # Extra shadows from gear
@@ -930,6 +931,7 @@ values:
   ebullience_amount:             569 # Bonus amount added to Ebullience effect
   aquaveil_count:                832 # Modifies the amount of hits that Aquaveil absorbs before being removed
   enh_magic_duration:            890 # Enhancing Magic Duration increase %
+  enh_magic_duration_rcvd:      1221 # Received Enhancing Magic Duration increase %
   enhances_coursers_roll:        891 # Courser's Roll Bonus % chance
   enhances_casters_roll:         892 # Caster's Roll Bonus % chance
   enhances_blitzers_roll:        893 # Blitzer's Roll Bonus % chance
@@ -1282,4 +1284,4 @@ values:
 
   # The spares take care of finding the next ID to use so long as we don't forget to list IDs that have been freed up by refactoring.
   # 570 through 825 used by WS DMG mods these are not spares.
-  # SPARE IDs: 1221 and onward, 378
+  # SPARE IDs: 1222 and onward
