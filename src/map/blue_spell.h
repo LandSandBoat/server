@@ -27,7 +27,7 @@
 class CBlueSpell : public CSpell
 {
 public:
-    CBlueSpell(SpellID id);
+    CBlueSpell(xi::Spell id);
     auto clone() -> std::unique_ptr<CSpell> override;
 
     auto getMonsterSkillId() const -> uint16;

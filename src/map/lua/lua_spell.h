@@ -35,6 +35,7 @@ namespace xi
 enum class Job : uint8_t;
 enum class MsgBasic : uint16_t;
 enum class SkillType : uint8_t;
+enum class Spell : uint16_t;
 enum class SpellAoe : uint8_t;
 enum class SpellFamily : uint8_t;
 enum class SpellGroup : uint8_t;
@@ -73,7 +74,7 @@ public:
     auto getTotalTargets() -> uint16;
     auto getMagicBurstMessage() const -> xi::MsgBasic;
     auto getElement() -> uint16;
-    auto getID() -> uint16;
+    auto getID() -> xi::Spell;
     auto getMPCost() -> uint16;
     auto getSkillType() -> xi::SkillType;
     auto getSpellGroup() -> xi::SpellGroup;

@@ -27,6 +27,7 @@
 #include "data/enums/job.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/skill_type.h"
+#include "data/enums/spell.h"
 #include "data/enums/spell_aoe_ability.h"
 #include "data/enums/spell_family.h"
 #include "data/enums/spell_group.h"
@@ -127,5 +128,5 @@ struct glz::json_schema<xi::data::datasets::spells::wire::Spell>
 template <>
 struct glz::json_schema<xi::data::datasets::spells::wire::Document>
 {
-    glz::schema spells{ .description = "Spells keyed by their script name, in ID order." };
+    glz::schema spells{ .description = "Spells keyed by name, in ID order. The name is the xi.magic.spell and xi::Spell member and the script file name." };
 };

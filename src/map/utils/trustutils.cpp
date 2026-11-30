@@ -56,14 +56,14 @@ auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*;
 void LoadTrustStatsAndSkills(CTrustEntity* PTrust);
 
 // List of trusts that are essentially walking GEO bubbles that should not be targetable
-std::unordered_set<SpellID> passiveTrustIDs = {
-    SpellID::Sakura,
-    SpellID::Moogle,
-    SpellID::Star_Sibyl,
-    SpellID::Kuyin_Hathdenna,
-    SpellID::Brygid,
-    SpellID::Kupofried,
-    SpellID::Cornelia,
+std::unordered_set<xi::Spell> passiveTrustIDs = {
+    xi::Spell::Sakura,
+    xi::Spell::Moogle,
+    xi::Spell::StarSibyl,
+    xi::Spell::KuyinHathdenna,
+    xi::Spell::Brygid,
+    xi::Spell::Kupofried,
+    xi::Spell::Cornelia,
 };
 
 struct TrustData
@@ -156,7 +156,7 @@ void trustutils::LoadTrustList()
 {
     for (uint16 spellId = 0; spellId < MAX_SPELL_ID; ++spellId)
     {
-        const auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellId));
+        const auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellId));
         if (PSpell != nullptr && PSpell->getSpellGroup() == xi::SpellGroup::Trust)
         {
             BuildTrustData(spellId);
@@ -250,7 +250,7 @@ void BuildTrustData(uint32 TrustID)
 
             data->trustID = TrustID;
 
-            if (passiveTrustIDs.contains(static_cast<SpellID>(data->trustID)))
+            if (passiveTrustIDs.contains(static_cast<xi::Spell>(data->trustID)))
             {
                 data->isPassiveTrust = true;
             }

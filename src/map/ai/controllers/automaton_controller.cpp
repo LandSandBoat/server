@@ -532,32 +532,32 @@ auto CAutomatonController::TryHeal(const CurrentManeuvers& maneuvers) -> bool
     if (PCastTarget)
     {
         const auto missinghp = PCastTarget->GetMaxHP() - PCastTarget->health.hp;
-        if (missinghp > 850 && Cast(PCastTarget->entityId(), SpellID::Cure_VI))
+        if (missinghp > 850 && Cast(PCastTarget->entityId(), xi::Spell::CureVi))
         {
             return true;
         }
 
-        if (missinghp > 600 && Cast(PCastTarget->entityId(), SpellID::Cure_V))
+        if (missinghp > 600 && Cast(PCastTarget->entityId(), xi::Spell::CureV))
         {
             return true;
         }
 
-        if (missinghp > 350 && Cast(PCastTarget->entityId(), SpellID::Cure_IV))
+        if (missinghp > 350 && Cast(PCastTarget->entityId(), xi::Spell::CureIv))
         {
             return true;
         }
 
-        if (missinghp > 190 && Cast(PCastTarget->entityId(), SpellID::Cure_III))
+        if (missinghp > 190 && Cast(PCastTarget->entityId(), xi::Spell::CureIii))
         {
             return true;
         }
 
-        if (missinghp > 120 && Cast(PCastTarget->entityId(), SpellID::Cure_II))
+        if (missinghp > 120 && Cast(PCastTarget->entityId(), xi::Spell::CureIi))
         {
             return true;
         }
 
-        return Cast(PCastTarget->entityId(), SpellID::Cure);
+        return Cast(PCastTarget->entityId(), xi::Spell::Cure);
     }
 
     return false;
@@ -566,7 +566,7 @@ auto CAutomatonController::TryHeal(const CurrentManeuvers& maneuvers) -> bool
 namespace
 {
 
-inline auto resistanceComparator(const std::pair<SpellID, int16>& firstElem, const std::pair<SpellID, int16>& secondElem) -> bool
+inline auto resistanceComparator(const std::pair<xi::Spell, int16>& firstElem, const std::pair<xi::Spell, int16>& secondElem) -> bool
 {
     return firstElem.second < secondElem.second;
 }
@@ -600,7 +600,7 @@ auto CAutomatonController::CanCastSpells(const IgnoreRecastsAndCosts ignoreRecas
     return PAutomaton->PAI->CanChangeState();
 }
 
-auto CAutomatonController::Cast(const EntityId target, SpellID spellid) -> bool
+auto CAutomatonController::Cast(const EntityId target, xi::Spell spellid) -> bool
 {
     if (!automaton::CanUseSpell(PAutomaton, spellid) || PAutomaton->PRecastContainer->HasRecast(xi::RecastType::Magic, static_cast<xi::Recast>(spellid), 0s))
     {
@@ -628,8 +628,8 @@ auto CAutomatonController::TryElemental(const CurrentManeuvers& maneuvers) -> bo
         return false;
     }
 
-    std::vector<SpellID> castPriority;
-    std::vector<SpellID> defaultPriority;
+    std::vector<xi::Spell> castPriority;
+    std::vector<xi::Spell> defaultPriority;
 
     int8        tier   = 4;
     const int32 hp     = PTarget->health.hp;
@@ -657,16 +657,16 @@ auto CAutomatonController::TryElemental(const CurrentManeuvers& maneuvers) -> bo
 
     if (PAutomaton->getMod(xi::Mod::AUTO_SCAN_RESISTS))
     {
-        std::vector<std::pair<SpellID, int16>> reslist{
-            std::make_pair(SpellID::Fire, PTarget->getMod(xi::Mod::FIRE_RES_RANK)),
-            std::make_pair(SpellID::Blizzard, PTarget->getMod(xi::Mod::ICE_RES_RANK)),
-            std::make_pair(SpellID::Aero, PTarget->getMod(xi::Mod::WIND_RES_RANK)),
-            std::make_pair(SpellID::Stone, PTarget->getMod(xi::Mod::EARTH_RES_RANK)),
-            std::make_pair(SpellID::Thunder, PTarget->getMod(xi::Mod::THUNDER_RES_RANK)),
-            std::make_pair(SpellID::Water, PTarget->getMod(xi::Mod::WATER_RES_RANK)),
+        std::vector<std::pair<xi::Spell, int16>> reslist{
+            std::make_pair(xi::Spell::Fire, PTarget->getMod(xi::Mod::FIRE_RES_RANK)),
+            std::make_pair(xi::Spell::Blizzard, PTarget->getMod(xi::Mod::ICE_RES_RANK)),
+            std::make_pair(xi::Spell::Aero, PTarget->getMod(xi::Mod::WIND_RES_RANK)),
+            std::make_pair(xi::Spell::Stone, PTarget->getMod(xi::Mod::EARTH_RES_RANK)),
+            std::make_pair(xi::Spell::Thunder, PTarget->getMod(xi::Mod::THUNDER_RES_RANK)),
+            std::make_pair(xi::Spell::Water, PTarget->getMod(xi::Mod::WATER_RES_RANK)),
         };
         std::ranges::stable_sort(reslist, resistanceComparator);
-        for (std::pair<SpellID, int16>& res : reslist)
+        for (std::pair<xi::Spell, int16>& res : reslist)
         {
             castPriority.emplace_back(res.first);
         }
@@ -675,76 +675,76 @@ auto CAutomatonController::TryElemental(const CurrentManeuvers& maneuvers) -> bo
     {
         if (maneuvers.thunder)
         { // Thunder -> Thunder spells
-            castPriority.emplace_back(SpellID::Thunder);
+            castPriority.emplace_back(xi::Spell::Thunder);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Thunder);
+            defaultPriority.emplace_back(xi::Spell::Thunder);
         }
 
         if (maneuvers.ice)
         { // Ice -> Blizzard spells
-            castPriority.emplace_back(SpellID::Blizzard);
+            castPriority.emplace_back(xi::Spell::Blizzard);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Blizzard);
+            defaultPriority.emplace_back(xi::Spell::Blizzard);
         }
 
         if (maneuvers.fire)
         { // Fire -> Fire spells
-            castPriority.emplace_back(SpellID::Fire);
+            castPriority.emplace_back(xi::Spell::Fire);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Fire);
+            defaultPriority.emplace_back(xi::Spell::Fire);
         }
 
         if (maneuvers.wind)
         { // Wind -> Aero spells
-            castPriority.emplace_back(SpellID::Aero);
+            castPriority.emplace_back(xi::Spell::Aero);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Aero);
+            defaultPriority.emplace_back(xi::Spell::Aero);
         }
 
         if (maneuvers.water)
         { // Water -> Water spells
-            castPriority.emplace_back(SpellID::Water);
+            castPriority.emplace_back(xi::Spell::Water);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Water);
+            defaultPriority.emplace_back(xi::Spell::Water);
         }
 
         if (maneuvers.earth)
         { // Earth -> Stone spells
-            castPriority.emplace_back(SpellID::Stone);
+            castPriority.emplace_back(xi::Spell::Stone);
         }
         else
         {
-            defaultPriority.emplace_back(SpellID::Stone);
+            defaultPriority.emplace_back(xi::Spell::Stone);
         }
     }
     else
     {
-        defaultPriority = { SpellID::Thunder, SpellID::Blizzard, SpellID::Fire, SpellID::Aero, SpellID::Water, SpellID::Stone };
+        defaultPriority = { xi::Spell::Thunder, xi::Spell::Blizzard, xi::Spell::Fire, xi::Spell::Aero, xi::Spell::Water, xi::Spell::Stone };
     }
 
     for (int8 i = tier; i >= 0; --i)
     {
-        for (SpellID& id : castPriority)
+        for (xi::Spell& id : castPriority)
         {
-            if (Cast(PTarget->entityId(), static_cast<SpellID>(static_cast<uint16>(id) + i)))
+            if (Cast(PTarget->entityId(), static_cast<xi::Spell>(static_cast<uint16>(id) + i)))
             {
                 return true;
             }
         }
 
-        for (SpellID& id : defaultPriority)
+        for (xi::Spell& id : defaultPriority)
         {
-            if (Cast(PTarget->entityId(), static_cast<SpellID>(static_cast<uint16>(id) + i)))
+            if (Cast(PTarget->entityId(), static_cast<xi::Spell>(static_cast<uint16>(id) + i)))
             {
                 return true;
             }
@@ -763,8 +763,8 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
         return false;
     }
 
-    std::vector<SpellID> castPriority;
-    std::vector<SpellID> defaultPriority;
+    std::vector<xi::Spell> castPriority;
+    std::vector<xi::Spell> defaultPriority;
 
     switch (PAutomaton->head())
     {
@@ -785,7 +785,7 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
                 });
             if (dispel)
             {
-                castPriority.emplace_back(SpellID::Dispel);
+                castPriority.emplace_back(xi::Spell::Dispel);
             }
             [[fallthrough]];
         }
@@ -795,11 +795,11 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.dark) // Dark -> Bio
                 {
-                    castPriority.emplace_back(SpellID::Bio_II);
+                    castPriority.emplace_back(xi::Spell::BioIi);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Bio_II);
+                    defaultPriority.emplace_back(xi::Spell::BioIi);
                 }
             }
 
@@ -807,11 +807,11 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.light)
                 {
-                    castPriority.emplace_back(SpellID::Dia_II);
+                    castPriority.emplace_back(xi::Spell::DiaIi);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Dia_II);
+                    defaultPriority.emplace_back(xi::Spell::DiaIi);
                 }
             }
 
@@ -819,11 +819,11 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.dark) // Dark -> Bio
                 {
-                    castPriority.emplace_back(SpellID::Bio);
+                    castPriority.emplace_back(xi::Spell::Bio);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Bio);
+                    defaultPriority.emplace_back(xi::Spell::Bio);
                 }
             }
 
@@ -831,68 +831,68 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.light)
                 {
-                    castPriority.emplace_back(SpellID::Dia);
+                    castPriority.emplace_back(xi::Spell::Dia);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Dia);
+                    defaultPriority.emplace_back(xi::Spell::Dia);
                 }
             }
 
             if (maneuvers.water) // Water -> Poison
             {
-                castPriority.emplace_back(SpellID::Poison_II);
-                castPriority.emplace_back(SpellID::Poison);
+                castPriority.emplace_back(xi::Spell::PoisonIi);
+                castPriority.emplace_back(xi::Spell::Poison);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Poison_II);
-                defaultPriority.emplace_back(SpellID::Poison);
+                defaultPriority.emplace_back(xi::Spell::PoisonIi);
+                defaultPriority.emplace_back(xi::Spell::Poison);
             }
 
             if (maneuvers.wind)
             { // Wind -> Silence
-                castPriority.emplace_back(SpellID::Silence);
+                castPriority.emplace_back(xi::Spell::Silence);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Silence);
+                defaultPriority.emplace_back(xi::Spell::Silence);
             }
 
             if (maneuvers.earth)
             { // Earth -> Slow
-                castPriority.emplace_back(SpellID::Slow);
+                castPriority.emplace_back(xi::Spell::Slow);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Slow);
+                defaultPriority.emplace_back(xi::Spell::Slow);
             }
 
             if (maneuvers.dark)
             { // Dark -> Blind
-                castPriority.emplace_back(SpellID::Blind);
+                castPriority.emplace_back(xi::Spell::Blind);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Blind);
+                defaultPriority.emplace_back(xi::Spell::Blind);
             }
 
             if (maneuvers.ice)
             { // Ice -> Paralyze
-                castPriority.emplace_back(SpellID::Paralyze);
+                castPriority.emplace_back(xi::Spell::Paralyze);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Paralyze);
+                defaultPriority.emplace_back(xi::Spell::Paralyze);
             }
 
             if (maneuvers.fire)
             { // Fire -> Addle
-                castPriority.emplace_back(SpellID::Addle);
+                castPriority.emplace_back(xi::Spell::Addle);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Addle);
+                defaultPriority.emplace_back(xi::Spell::Addle);
             }
             break;
         }
@@ -900,102 +900,102 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
         {
             if (PAutomaton->GetMPP() < 75 && PTarget->health.mp > 0) // MPP < 75 -> Aspir
             {
-                castPriority.emplace_back(SpellID::Aspir_II);
-                castPriority.emplace_back(SpellID::Aspir);
+                castPriority.emplace_back(xi::Spell::AspirIi);
+                castPriority.emplace_back(xi::Spell::Aspir);
             }
 
             if (PAutomaton->GetHPP() < 75 && PTarget->m_EcoSystem != xi::Ecosystem::Undead)
             { // HPP <= 75 -> Drain
-                castPriority.emplace_back(SpellID::Drain);
+                castPriority.emplace_back(xi::Spell::Drain);
             }
 
             if (maneuvers.dark) // Dark -> Access to Enfeebles
             {
                 if (!PAutomaton->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::IntBoost))
                 { // Use it ASAP
-                    defaultPriority.emplace_back(SpellID::Absorb_INT);
+                    defaultPriority.emplace_back(xi::Spell::AbsorbInt);
                 }
 
                 // Not prioritizable since it requires 1 Dark to access Enfeebles and requires 2 of another element to prioritize another
-                defaultPriority.emplace_back(SpellID::Blind);
+                defaultPriority.emplace_back(xi::Spell::Blind);
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Dia))
                 {
-                    defaultPriority.emplace_back(SpellID::Bio_II);
+                    defaultPriority.emplace_back(xi::Spell::BioIi);
                 }
 
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bio))
                 {
                     if (maneuvers.light >= 2) // 2 Light -> Dia
                     {
-                        castPriority.emplace_back(SpellID::Dia_II);
+                        castPriority.emplace_back(xi::Spell::DiaIi);
                     }
                     else
                     {
-                        defaultPriority.emplace_back(SpellID::Dia_II);
+                        defaultPriority.emplace_back(xi::Spell::DiaIi);
                     }
                 }
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Dia))
                 {
-                    defaultPriority.emplace_back(SpellID::Bio);
+                    defaultPriority.emplace_back(xi::Spell::Bio);
                 }
 
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bio))
                 {
                     if (maneuvers.light >= 2) // 2 Light -> Dia
                     {
-                        castPriority.emplace_back(SpellID::Dia);
+                        castPriority.emplace_back(xi::Spell::Dia);
                     }
                     else
                     {
-                        defaultPriority.emplace_back(SpellID::Dia);
+                        defaultPriority.emplace_back(xi::Spell::Dia);
                     }
                 }
 
                 if (maneuvers.water >= 2) // 2 Water -> Poison
                 {
-                    castPriority.emplace_back(SpellID::Poison_II);
-                    castPriority.emplace_back(SpellID::Poison);
+                    castPriority.emplace_back(xi::Spell::PoisonIi);
+                    castPriority.emplace_back(xi::Spell::Poison);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Poison_II);
-                    defaultPriority.emplace_back(SpellID::Poison);
+                    defaultPriority.emplace_back(xi::Spell::PoisonIi);
+                    defaultPriority.emplace_back(xi::Spell::Poison);
                 }
 
                 if (maneuvers.wind >= 2)
                 { // 2 Wind -> Silence
-                    castPriority.emplace_back(SpellID::Silence);
+                    castPriority.emplace_back(xi::Spell::Silence);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Silence);
+                    defaultPriority.emplace_back(xi::Spell::Silence);
                 }
 
                 if (maneuvers.earth >= 2)
                 { // 2 Earth -> Slow
-                    castPriority.emplace_back(SpellID::Slow);
+                    castPriority.emplace_back(xi::Spell::Slow);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Slow);
+                    defaultPriority.emplace_back(xi::Spell::Slow);
                 }
 
                 if (maneuvers.ice >= 2)
                 { // 2 Ice -> Paralyze
-                    castPriority.emplace_back(SpellID::Paralyze);
+                    castPriority.emplace_back(xi::Spell::Paralyze);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Paralyze);
+                    defaultPriority.emplace_back(xi::Spell::Paralyze);
                 }
 
                 if (maneuvers.fire >= 2)
                 { // 2 Fire -> Addle
-                    castPriority.emplace_back(SpellID::Addle);
+                    castPriority.emplace_back(xi::Spell::Addle);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Addle);
+                    defaultPriority.emplace_back(xi::Spell::Addle);
                 }
             }
             break;
@@ -1004,38 +1004,38 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
         {
             if (maneuvers.earth)
             { // Earth -> Slow
-                castPriority.emplace_back(SpellID::Slow);
+                castPriority.emplace_back(xi::Spell::Slow);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Slow);
+                defaultPriority.emplace_back(xi::Spell::Slow);
             }
 
             if (maneuvers.water) // 2 Water -> Poison
             {
-                castPriority.emplace_back(SpellID::Poison_II);
-                castPriority.emplace_back(SpellID::Poison);
+                castPriority.emplace_back(xi::Spell::PoisonIi);
+                castPriority.emplace_back(xi::Spell::Poison);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Poison_II);
-                defaultPriority.emplace_back(SpellID::Poison);
+                defaultPriority.emplace_back(xi::Spell::PoisonIi);
+                defaultPriority.emplace_back(xi::Spell::Poison);
             }
 
             if (maneuvers.dark) // Dark -> Blind > Bio
             {
-                castPriority.emplace_back(SpellID::Blind);
+                castPriority.emplace_back(xi::Spell::Blind);
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Dia))
                 {
-                    castPriority.emplace_back(SpellID::Bio_II);
+                    castPriority.emplace_back(xi::Spell::BioIi);
                 }
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Blind);
+                defaultPriority.emplace_back(xi::Spell::Blind);
                 if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Dia))
                 {
-                    defaultPriority.emplace_back(SpellID::Bio_II);
+                    defaultPriority.emplace_back(xi::Spell::BioIi);
                 }
             }
 
@@ -1043,11 +1043,11 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.light) // Light -> Dia
                 {
-                    castPriority.emplace_back(SpellID::Dia_II);
+                    castPriority.emplace_back(xi::Spell::DiaIi);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Dia_II);
+                    defaultPriority.emplace_back(xi::Spell::DiaIi);
                 }
             }
 
@@ -1055,11 +1055,11 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.dark) // Dark -> Blind > Bio
                 {
-                    castPriority.emplace_back(SpellID::Bio);
+                    castPriority.emplace_back(xi::Spell::Bio);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Bio);
+                    defaultPriority.emplace_back(xi::Spell::Bio);
                 }
             }
 
@@ -1067,45 +1067,45 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
             {
                 if (maneuvers.light) // Light -> Dia
                 {
-                    castPriority.emplace_back(SpellID::Dia);
+                    castPriority.emplace_back(xi::Spell::Dia);
                 }
                 else
                 {
-                    defaultPriority.emplace_back(SpellID::Dia);
+                    defaultPriority.emplace_back(xi::Spell::Dia);
                 }
             }
 
             if (maneuvers.wind)
             { // Wind -> Silence
-                castPriority.emplace_back(SpellID::Silence);
+                castPriority.emplace_back(xi::Spell::Silence);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Silence);
+                defaultPriority.emplace_back(xi::Spell::Silence);
             }
 
             if (maneuvers.ice)
             { // Ice -> Paralyze
-                castPriority.emplace_back(SpellID::Paralyze);
+                castPriority.emplace_back(xi::Spell::Paralyze);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Paralyze);
+                defaultPriority.emplace_back(xi::Spell::Paralyze);
             }
 
             if (maneuvers.fire)
             { // Fire -> Addle
-                castPriority.emplace_back(SpellID::Addle);
+                castPriority.emplace_back(xi::Spell::Addle);
             }
             else
             {
-                defaultPriority.emplace_back(SpellID::Addle);
+                defaultPriority.emplace_back(xi::Spell::Addle);
             }
             break;
         }
     }
 
-    for (SpellID& id : castPriority)
+    for (xi::Spell& id : castPriority)
     {
         if (automaton::CanUseEnfeeble(PTarget, id) && Cast(PTarget->entityId(), id))
         {
@@ -1113,7 +1113,7 @@ auto CAutomatonController::TryEnfeeble(const CurrentManeuvers& maneuvers) -> boo
         }
     }
 
-    for (SpellID& id : defaultPriority)
+    for (xi::Spell& id : defaultPriority)
     {
         if (automaton::CanUseEnfeeble(PTarget, id) && Cast(PTarget->entityId(), id))
         {
@@ -1131,7 +1131,7 @@ auto CAutomatonController::TryStatusRemoval(const CurrentManeuvers& maneuvers) -
         return false;
     }
 
-    std::vector<SpellID> castPriority;
+    std::vector<xi::Spell> castPriority;
 
     PAutomaton->PMaster->StatusEffectContainer->ForEachEffect(
         [&castPriority](const CStatusEffect& PStatus)
@@ -1146,7 +1146,7 @@ auto CAutomatonController::TryStatusRemoval(const CurrentManeuvers& maneuvers) -
             }
         });
 
-    for (SpellID& id : castPriority)
+    for (xi::Spell& id : castPriority)
     {
         if (Cast(PAutomaton->PMaster->entityId(), id))
         {
@@ -1169,7 +1169,7 @@ auto CAutomatonController::TryStatusRemoval(const CurrentManeuvers& maneuvers) -
             }
         });
 
-    for (SpellID& id : castPriority)
+    for (xi::Spell& id : castPriority)
     {
         if (Cast(PAutomaton->entityId(), id))
         {
@@ -1223,7 +1223,7 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PAutomaton->head() == xi::AutomatonHead::Spiritreaver)
     {
-        return Cast(PAutomaton->entityId(), SpellID::Dread_Spikes);
+        return Cast(PAutomaton->entityId(), xi::Spell::DreadSpikes);
     }
 
     uint16 highestEnmity = 0;
@@ -1467,19 +1467,19 @@ auto CAutomatonController::TryEnhance() -> bool
     // No info on how this spell worked
     if ((members - protectcount) >= 4)
     {
-        Cast(PAutomaton->entityId(), SpellID::Protectra_V);
+        Cast(PAutomaton->entityId(), xi::Spell::ProtectraV);
     }
 
     // No info on how this spell worked
     if ((members - shellcount) >= 4)
     {
-        Cast(PAutomaton->entityId(), SpellID::Shellra_V);
+        Cast(PAutomaton->entityId(), xi::Spell::ShellraV);
     }
 
     if (PRegenTarget &&
         !(PRegenTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Regen) || PRegenTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::GeoRegen)))
     {
-        if (Cast(PRegenTarget->entityId(), SpellID::Regen_III) || Cast(PRegenTarget->entityId(), SpellID::Regen_II) || Cast(PRegenTarget->entityId(), SpellID::Regen))
+        if (Cast(PRegenTarget->entityId(), xi::Spell::RegenIii) || Cast(PRegenTarget->entityId(), xi::Spell::RegenIi) || Cast(PRegenTarget->entityId(), xi::Spell::Regen))
         {
             return true;
         }
@@ -1487,9 +1487,9 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PProtectTarget)
     {
-        if (Cast(PProtectTarget->entityId(), SpellID::Protect_V) || Cast(PProtectTarget->entityId(), SpellID::Protect_IV) ||
-            Cast(PProtectTarget->entityId(), SpellID::Protect_III) || Cast(PProtectTarget->entityId(), SpellID::Protect_II) ||
-            Cast(PProtectTarget->entityId(), SpellID::Protect))
+        if (Cast(PProtectTarget->entityId(), xi::Spell::ProtectV) || Cast(PProtectTarget->entityId(), xi::Spell::ProtectIv) ||
+            Cast(PProtectTarget->entityId(), xi::Spell::ProtectIii) || Cast(PProtectTarget->entityId(), xi::Spell::ProtectIi) ||
+            Cast(PProtectTarget->entityId(), xi::Spell::Protect))
         {
             return true;
         }
@@ -1497,8 +1497,8 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PShellTarget)
     {
-        if (Cast(PShellTarget->entityId(), SpellID::Shell_V) || Cast(PShellTarget->entityId(), SpellID::Shell_IV) || Cast(PShellTarget->entityId(), SpellID::Shell_III) ||
-            Cast(PShellTarget->entityId(), SpellID::Shell_II) || Cast(PShellTarget->entityId(), SpellID::Shell))
+        if (Cast(PShellTarget->entityId(), xi::Spell::ShellV) || Cast(PShellTarget->entityId(), xi::Spell::ShellIv) || Cast(PShellTarget->entityId(), xi::Spell::ShellIii) ||
+            Cast(PShellTarget->entityId(), xi::Spell::ShellIi) || Cast(PShellTarget->entityId(), xi::Spell::Shell))
         {
             return true;
         }
@@ -1506,7 +1506,7 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PHasteTarget)
     {
-        if (Cast(PHasteTarget->entityId(), SpellID::Haste_II) || Cast(PHasteTarget->entityId(), SpellID::Haste))
+        if (Cast(PHasteTarget->entityId(), xi::Spell::HasteIi) || Cast(PHasteTarget->entityId(), xi::Spell::Haste))
         {
             return true;
         }
@@ -1514,7 +1514,7 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PStoneSkinTarget)
     {
-        if (Cast(PStoneSkinTarget->entityId(), SpellID::Stoneskin))
+        if (Cast(PStoneSkinTarget->entityId(), xi::Spell::Stoneskin))
         {
             return true;
         }
@@ -1522,7 +1522,7 @@ auto CAutomatonController::TryEnhance() -> bool
 
     if (PPhalanxTarget)
     {
-        if (Cast(PPhalanxTarget->entityId(), SpellID::Phalanx))
+        if (Cast(PPhalanxTarget->entityId(), xi::Spell::Phalanx))
         {
             return true;
         }
@@ -1694,9 +1694,9 @@ namespace automaton
 namespace
 {
 
-FlatHashMap<SpellID, AutomatonSpell, EnumClassHash> autoSpellList;
-std::vector<SpellID>                                naSpells;
-HashMap<uint16, AutomatonAbility>                   autoAbilityList;
+FlatHashMap<xi::Spell, AutomatonSpell, EnumClassHash> autoSpellList;
+std::vector<xi::Spell>                                naSpells;
+HashMap<uint16, AutomatonAbility>                     autoAbilityList;
 
 } // namespace
 
@@ -1706,7 +1706,7 @@ void LoadAutomatonSpellList()
 
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
-        SpellID id = rset->get<SpellID>("spellid");
+        xi::Spell id = rset->get<xi::Spell>("spellid");
 
         AutomatonSpell PSpell{
             .skilllevel = rset->get<uint16>("skilllevel"),
@@ -1732,20 +1732,20 @@ void LoadAutomatonSpellList()
     }
 }
 
-auto CanUseSpell(CAutomatonEntity* PCaster, const SpellID spellid) -> bool
+auto CanUseSpell(CAutomatonEntity* PCaster, const xi::Spell spellid) -> bool
 {
     const AutomatonSpell& PSpell = autoSpellList[spellid];
     return (PCaster->GetSkill(xi::SkillType::AutomatonMagic) >= PSpell.skilllevel) && (PSpell.heads & (1 << (static_cast<uint8>(PCaster->head()) - 1)));
 }
 
-auto CanUseEnfeeble(CBattleEntity* PTarget, const SpellID spell) -> bool
+auto CanUseEnfeeble(CBattleEntity* PTarget, const xi::Spell spell) -> bool
 {
     const AutomatonSpell& PSpell   = autoSpellList[spell];
     const auto&           statuses = PTarget->StatusEffectContainer;
     return (!statuses->HasStatusEffect(PSpell.enfeeble) && !PTarget->hasImmunity(PSpell.immunity));
 }
 
-auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<SpellID>
+auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<xi::Spell>
 {
     for (auto spell : naSpells)
     {
@@ -1758,7 +1758,7 @@ auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<SpellID>
 
     if (PStatus->HasEffectFlag(xi::StatusEffectFlag::Erasable))
     {
-        return SpellID::Erase;
+        return xi::Spell::Erase;
     }
     else
     {

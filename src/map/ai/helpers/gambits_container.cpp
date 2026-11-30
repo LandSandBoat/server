@@ -62,7 +62,7 @@ auto CGambitsContainer::AddGambit(const Gambit_t& gambit) -> std::string
     {
         if (action.reaction == G_REACTION::MA && action.select == G_SELECT::SPECIFIC)
         {
-            if (!spell::CanUseSpell(static_cast<CBattleEntity*>(POwner), static_cast<SpellID>(action.select_arg)))
+            if (!spell::CanUseSpell(static_cast<CBattleEntity*>(POwner), static_cast<xi::Spell>(action.select_arg)))
             {
                 available = false;
                 break;
@@ -321,15 +321,15 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
         // Pre resolve actions and perform simple recast/availability checks.
         // This prevents attempting to cast multiple spells in the same tick (which doesn't work)
         // and ensures all actions are available before starting.
-        std::vector<bool>           canExecute(gambit.actions.size(), true);
-        std::vector<Maybe<SpellID>> resolvedSpells(gambit.actions.size(), std::nullopt);
+        std::vector<bool>             canExecute(gambit.actions.size(), true);
+        std::vector<Maybe<xi::Spell>> resolvedSpells(gambit.actions.size(), std::nullopt);
 
-        // Helper to resolve a spell action to a valid SpellID if possible.
-        auto ResolveMA = [&](const Action_t& action, CBattleEntity* resolvedTarget) -> Maybe<SpellID>
+        // Helper to resolve a spell action to a valid xi::Spell if possible.
+        auto ResolveMA = [&](const Action_t& action, CBattleEntity* resolvedTarget) -> Maybe<xi::Spell>
         {
             if (action.select == G_SELECT::SPECIFIC)
             {
-                return POwner->SpellContainer->GetAvailable(static_cast<SpellID>(action.select_arg));
+                return POwner->SpellContainer->GetAvailable(static_cast<xi::Spell>(action.select_arg));
             }
             else if (action.select == G_SELECT::HIGHEST)
             {
@@ -353,12 +353,12 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
             }
             else if (action.select == G_SELECT::BEST_AGAINST_TARGET)
             {
-                auto spell_to_cast = static_cast<SpellID>(action.select_arg);
+                auto spell_to_cast = static_cast<xi::Spell>(action.select_arg);
                 return POwner->SpellContainer->GetBestAgainstTargetWeakness(resolvedTarget, spell_to_cast);
             }
             else if (action.select == G_SELECT::DEF_BAR_ELEMENT)
             {
-                auto maybeSpellId = POwner->SpellContainer->GetAvailable(SpellID::Barfire);
+                auto maybeSpellId = POwner->SpellContainer->GetAvailable(xi::Spell::Barfire);
                 auto element      = POwner->GetLocalVar("[Gambit]CastElement");
 
                 if (element != 0)
@@ -366,22 +366,22 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     switch (element)
                     {
                         case ELEMENT_FIRE:
-                            maybeSpellId = SpellID::Barfire;
+                            maybeSpellId = xi::Spell::Barfire;
                             break;
                         case ELEMENT_ICE:
-                            maybeSpellId = SpellID::Barblizzard;
+                            maybeSpellId = xi::Spell::Barblizzard;
                             break;
                         case ELEMENT_WIND:
-                            maybeSpellId = SpellID::Baraero;
+                            maybeSpellId = xi::Spell::Baraero;
                             break;
                         case ELEMENT_EARTH:
-                            maybeSpellId = SpellID::Barstone;
+                            maybeSpellId = xi::Spell::Barstone;
                             break;
                         case ELEMENT_THUNDER:
-                            maybeSpellId = SpellID::Barthunder;
+                            maybeSpellId = xi::Spell::Barthunder;
                             break;
                         case ELEMENT_WATER:
-                            maybeSpellId = SpellID::Barwater;
+                            maybeSpellId = xi::Spell::Barwater;
                             break;
                         default:
                             break;
@@ -430,7 +430,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     resonanceProperties.emplace_back((xi::SkillchainType)(power >> 8));
                 }
 
-                Maybe<SpellID> spell_id;
+                Maybe<xi::Spell> spell_id;
                 for (auto& resonance_element : resonanceProperties)
                 {
                     for (auto& chain_element : battleutils::GetSkillchainMagicElement(resonance_element))
@@ -544,7 +544,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     // Fallback to original, keeps existing behavior for selection
                     if (action.select == G_SELECT::SPECIFIC)
                     {
-                        auto spell_id = POwner->SpellContainer->GetAvailable(static_cast<SpellID>(action.select_arg));
+                        auto spell_id = POwner->SpellContainer->GetAvailable(static_cast<xi::Spell>(action.select_arg));
                         if (spell_id.has_value())
                         {
                             controller->Cast(target->entityId(), spell_id.value());
@@ -583,7 +583,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     }
                     else if (action.select == G_SELECT::BEST_AGAINST_TARGET)
                     {
-                        auto spell_to_cast = static_cast<SpellID>(action.select_arg);
+                        auto spell_to_cast = static_cast<xi::Spell>(action.select_arg);
                         auto spell_id      = POwner->SpellContainer->GetBestAgainstTargetWeakness(target, spell_to_cast);
                         if (spell_id.has_value())
                         {
@@ -593,7 +593,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     }
                     else if (action.select == G_SELECT::DEF_BAR_ELEMENT)
                     {
-                        auto maybeSpellId = POwner->SpellContainer->GetAvailable(SpellID::Barfire);
+                        auto maybeSpellId = POwner->SpellContainer->GetAvailable(xi::Spell::Barfire);
                         auto element      = POwner->GetLocalVar("[Gambit]CastElement");
 
                         if (element != 0)
@@ -601,22 +601,22 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                             switch (element)
                             {
                                 case ELEMENT_FIRE:
-                                    maybeSpellId = SpellID::Barfire;
+                                    maybeSpellId = xi::Spell::Barfire;
                                     break;
                                 case ELEMENT_ICE:
-                                    maybeSpellId = SpellID::Barblizzard;
+                                    maybeSpellId = xi::Spell::Barblizzard;
                                     break;
                                 case ELEMENT_WIND:
-                                    maybeSpellId = SpellID::Baraero;
+                                    maybeSpellId = xi::Spell::Baraero;
                                     break;
                                 case ELEMENT_EARTH:
-                                    maybeSpellId = SpellID::Barstone;
+                                    maybeSpellId = xi::Spell::Barstone;
                                     break;
                                 case ELEMENT_THUNDER:
-                                    maybeSpellId = SpellID::Barthunder;
+                                    maybeSpellId = xi::Spell::Barthunder;
                                     break;
                                 case ELEMENT_WATER:
-                                    maybeSpellId = SpellID::Barwater;
+                                    maybeSpellId = xi::Spell::Barwater;
                                     break;
                                 default:
                                     break;
@@ -702,7 +702,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                             resonanceProperties.emplace_back((xi::SkillchainType)(power >> 8));
                         }
 
-                        Maybe<SpellID> spell_id;
+                        Maybe<xi::Spell> spell_id;
                         for (auto& resonance_element : resonanceProperties)
                         {
                             for (auto& chain_element : battleutils::GetSkillchainMagicElement(resonance_element))

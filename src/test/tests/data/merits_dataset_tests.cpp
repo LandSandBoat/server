@@ -132,12 +132,12 @@ TEST_CASE("merits: a merit only grants what it names", "[data][merit]")
     // Thunderstorm is a blood pact whose name collides with the scholar spell.
     const auto thunderstorm = find(xi::Merit::Thunderstorm);
     REQUIRE(thunderstorm != records.Entries.end());
-    CHECK(thunderstorm->Spell.empty());
+    CHECK(thunderstorm->Spell == xi::Spell::None);
 
     const auto exenterator = find(xi::Merit::Exenterator);
     REQUIRE(exenterator != records.Entries.end());
     CHECK(exenterator->WeaponSkill == "exenterator");
-    CHECK(exenterator->Spell.empty());
+    CHECK(exenterator->Spell == xi::Spell::None);
 
     // Weapon skill unlocks belong to the weapon skill category and nowhere else.
     for (const auto& entry : records.Entries)

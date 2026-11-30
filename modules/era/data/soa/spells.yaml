@@ -73,13 +73,13 @@ spells:
   # Dark Magic Adjustments
   # Reverts cast time of absorb spells back to a 2 second cast time
   # Source: https://forum.square-enix.com/ffxi/threads/43706-Aug-12-2014-%28JST%29-Version-Update
-  absorb-acc:   {cast_time: 2}
-  absorb-attri: {cast_time: 2}
-  absorb-str:   {cast_time: 2}
-  absorb-dex:   {cast_time: 2}
-  absorb-vit:   {cast_time: 2}
-  absorb-agi:   {cast_time: 2}
-  absorb-int:   {cast_time: 2}
-  absorb-mnd:   {cast_time: 2}
-  absorb-chr:   {cast_time: 2}
-  absorb-tp:    {cast_time: 2}
+  absorb_acc:   {cast_time: 2}
+  absorb_attri: {cast_time: 2}
+  absorb_str:   {cast_time: 2}
+  absorb_dex:   {cast_time: 2}
+  absorb_vit:   {cast_time: 2}
+  absorb_agi:   {cast_time: 2}
+  absorb_int:   {cast_time: 2}
+  absorb_mnd:   {cast_time: 2}
+  absorb_chr:   {cast_time: 2}
+  absorb_tp:    {cast_time: 2}

@@ -951,7 +951,7 @@ void LoadFromCharSpellsSQL(CCharEntity* PChar)
         while (rset->next())
         {
             const auto spellId = rset->get<uint16>("spellid");
-            auto*      PSpell  = spell::GetSpell(static_cast<SpellID>(spellId));
+            auto*      PSpell  = spell::GetSpell(static_cast<xi::Spell>(spellId));
             if (PSpell != nullptr && luautils::IsContentEnabled(PSpell->getContent()))
             {
                 PChar->m_SpellList.set(spellId);
@@ -4091,14 +4091,14 @@ void delKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId)
  *                                                                       *
  ************************************************************************/
 
-auto hasSpell(CCharEntity* PChar, uint16 SpellID) -> int32
+auto hasSpell(CCharEntity* PChar, uint16 spellId) -> int32
 {
-    return PChar->m_SpellList[SpellID];
+    return PChar->m_SpellList[spellId];
 }
 
 auto addSpell(CCharEntity* PChar, uint16 spellID) -> int32
 {
-    auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellID));
+    auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellID));
     if (PSpell && !hasSpell(PChar, spellID))
     {
         PChar->m_SpellList[spellID] = true;
@@ -4109,7 +4109,7 @@ auto addSpell(CCharEntity* PChar, uint16 spellID) -> int32
 
 auto delSpell(CCharEntity* PChar, uint16 spellID) -> int32
 {
-    auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellID));
+    auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellID));
     if (PSpell && hasSpell(PChar, spellID))
     {
         PChar->m_SpellList[spellID] = false;

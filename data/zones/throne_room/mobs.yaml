@@ -604,10 +604,10 @@ templates:
     species: galks
     type:    [notorious, battlefield]
     spells:
-      - absorb-str
-      - absorb-dex
-      - absorb-vit
-      - absorb-agi
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
     skill_list_id: 480
     attributes:
       combat:

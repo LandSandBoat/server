@@ -219,7 +219,7 @@ auto Dataset::decode(const std::string_view text) -> Records
                 .Jobs         = resolveJobs(merit.jobs, category.jobs, meritName),
                 .Skills       = resolveSkills(merit.skills, meritName),
                 .UpgradeCosts = costs->second,
-                .Spell        = merit.spell.value_or(std::string{}),
+                .Spell        = yaml::resolveEnum(merit.spell),
                 .WeaponSkill  = merit.weapon_skill.value_or(std::string{}),
             });
         }

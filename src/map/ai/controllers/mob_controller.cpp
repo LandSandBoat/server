@@ -385,7 +385,7 @@ auto CMobController::TryCastSpell() -> bool
     }
 
     // Initial spell candidate; OnMobSpellChoose may override it below.
-    Maybe<SpellID> chosenSpellId = [&]() -> Maybe<SpellID>
+    Maybe<xi::Spell> chosenSpellId = [&]() -> Maybe<xi::Spell>
     {
         if (!PMob->PAI->IsEngaged())
         {
@@ -631,7 +631,7 @@ void CMobController::TapDeclaimTime()
     m_DeclaimTime = m_Tick;
 }
 
-auto CMobController::Cast(const EntityId target, const SpellID spellid) -> bool
+auto CMobController::Cast(const EntityId target, const xi::Spell spellid) -> bool
 {
     TracyZoneScoped;
 
@@ -1122,7 +1122,7 @@ auto CMobController::CanCastSpells(IgnoreRecastsAndCosts ignoreRecastsAndCosts) 
     return true;
 }
 
-void CMobController::CastSpell(SpellID spellid)
+void CMobController::CastSpell(xi::Spell spellid)
 {
     TracyZoneScoped;
 

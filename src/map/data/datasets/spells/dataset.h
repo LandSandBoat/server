@@ -27,6 +27,7 @@
 #include "data/enums/job.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/skill_type.h"
+#include "data/enums/spell.h"
 #include "data/enums/spell_aoe.h"
 #include "data/enums/spell_family.h"
 #include "data/enums/spell_group.h"
@@ -47,7 +48,7 @@ namespace xi::data
 
 struct SpellData
 {
-    uint16                          Id{};
+    xi::Spell                       Id{};
     std::string                     Name{};
     xi::SpellGroup                  Group{};
     xi::SpellFamily                 Family{};

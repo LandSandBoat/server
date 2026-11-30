@@ -51,7 +51,7 @@ constexpr float movementThreshold = 0.3f;
 
 } // namespace
 
-CMagicState::CMagicState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, SpellID spellid, uint8 flags)
+CMagicState::CMagicState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, xi::Spell spellid, uint8 flags)
 : CState(PEntity, target)
 , m_PEntity(PEntity)
 , m_spellId(spellid)

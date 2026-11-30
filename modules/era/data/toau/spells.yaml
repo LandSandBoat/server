@@ -5,11 +5,11 @@ spells:
   # The update on December 19th 2006 changed the absorb spell casting times from four seconds to two seconds
   # Note: The current game client will say the spells have a two second cast time
   # Source: http://www.playonline.com/pcd/update/ff11us/20061219WH3cX1/detail.html
-  absorb-str: {cast_time: 4}
-  absorb-dex: {cast_time: 4}
-  absorb-vit: {cast_time: 4}
-  absorb-agi: {cast_time: 4}
-  absorb-int: {cast_time: 4}
-  absorb-mnd: {cast_time: 4}
-  absorb-chr: {cast_time: 4}
-  absorb-tp:  {cast_time: 4}
+  absorb_str: {cast_time: 4}
+  absorb_dex: {cast_time: 4}
+  absorb_vit: {cast_time: 4}
+  absorb_agi: {cast_time: 4}
+  absorb_int: {cast_time: 4}
+  absorb_mnd: {cast_time: 4}
+  absorb_chr: {cast_time: 4}
+  absorb_tp:  {cast_time: 4}

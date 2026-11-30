@@ -98,11 +98,12 @@ auto Dataset::decode(const std::string_view text) -> Records
     Records                    records;
     std::unordered_set<uint16> ids;
 
-    for (const auto& [name, source] : document.spells)
+    for (const auto& [key, source] : document.spells)
     {
+        yaml::verifyNamedMapEntry<xi::Spell>(key, source.id);
         if (source.id == 0 || source.id >= 1024)
         {
-            throw std::runtime_error(fmt::format("{} has spell id {} outside 1-1023", name, source.id));
+            throw std::runtime_error(fmt::format("{} has spell id {} outside 1-1023", key, source.id));
         }
 
         if (!ids.insert(source.id).second)
@@ -111,8 +112,8 @@ auto Dataset::decode(const std::string_view text) -> Records
         }
 
         SpellData record{
-            .Id                = source.id,
-            .Name              = name,
+            .Id                = static_cast<xi::Spell>(source.id),
+            .Name              = key,
             .Group             = yaml::resolveEnum(source.group),
             .Family            = yaml::resolveEnum(source.family),
             .Element           = yaml::resolveEnum(source.element),
@@ -133,25 +134,25 @@ auto Dataset::decode(const std::string_view text) -> Records
 
         if (record.Group == xi::SpellGroup::None)
         {
-            throw std::runtime_error(fmt::format("{} needs a group", name));
+            throw std::runtime_error(fmt::format("{} needs a group", key));
         }
 
         for (const auto& [job, level] : yaml::resolveKeys(source.jobs))
         {
             if (job == xi::Job::NONE)
             {
-                throw std::runtime_error(fmt::format("{} lists job none", name));
+                throw std::runtime_error(fmt::format("{} lists job none", key));
             }
 
             if (level == 0)
             {
-                throw std::runtime_error(fmt::format("{} lists a job at level 0", name));
+                throw std::runtime_error(fmt::format("{} lists a job at level 0", key));
             }
 
             record.JobLevels.emplace(job, level);
         }
 
-        const auto [aoe, radius] = toSpellAoe(source, name);
+        const auto [aoe, radius] = toSpellAoe(source, key);
         record.Aoe               = aoe;
         record.Radius            = radius;
 

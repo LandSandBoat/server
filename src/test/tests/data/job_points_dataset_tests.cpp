@@ -22,6 +22,7 @@
 #include "data/enums/job.h"
 #include "data/enums/job_point.h"
 #include "data/enums/mod.h"
+#include "data/enums/spell.h"
 #include "map/data/datasets/job_points/dataset.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -137,9 +138,9 @@ TEST_CASE("job_points: gift spells by job points spent", "[data][jobpoints]")
 
     REQUIRE(scholar.size() == 16);
     CHECK(scholar.front().JobPointsSpent == 100);
-    CHECK(scholar.front().Spell == "sandstorm_ii");
+    CHECK(scholar.front().Spell == xi::Spell::SandstormIi);
     CHECK(scholar.back().JobPointsSpent == 1200);
-    CHECK(scholar.back().Spell == "luminohelix_ii");
+    CHECK(scholar.back().Spell == xi::Spell::LuminohelixIi);
     CHECK(jobPoints.at(xi::Job::WAR).GiftSpells.empty());
 }
 

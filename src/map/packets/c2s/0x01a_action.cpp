@@ -299,11 +299,11 @@ void GP_CLI_COMMAND_ACTION::process(MapSession* PSession, CCharEntity* PChar) co
             };
             // clang-format on
 
-            const auto spellId = static_cast<SpellID>(this->CastMagic.SpellId);
+            const auto spellId = static_cast<xi::Spell>(this->CastMagic.SpellId);
             PChar->PAI->Cast(EntityId(PChar->GetEntity(this->ActIndex)), spellId);
 
             // target offset used only for luopan placement as of now
-            if (spellId >= SpellID::Geo_Regen && spellId <= SpellID::Geo_Gravity)
+            if (spellId >= xi::Spell::GeoRegen && spellId <= xi::Spell::GeoGravity)
             {
                 // reset the action offset position to prevent other spells from using previous position data
                 PChar->m_ActionOffsetPos = {};

@@ -163,9 +163,9 @@ auto CLuaSpell::tookEffect() -> bool
     return m_PLuaSpell->tookEffect();
 }
 
-auto CLuaSpell::getID() -> uint16
+auto CLuaSpell::getID() -> xi::Spell
 {
-    return static_cast<uint16>(m_PLuaSpell->getID());
+    return m_PLuaSpell->getID();
 }
 
 auto CLuaSpell::getMPCost() -> uint16

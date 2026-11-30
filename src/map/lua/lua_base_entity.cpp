@@ -11603,7 +11603,7 @@ auto CLuaBaseEntity::canLearnSpell(uint16 spellID) -> uint32
     {
         Message = 96;
     }
-    else if (!spell::CanUseSpell(PChar, static_cast<SpellID>(spellID)))
+    else if (!spell::CanUseSpell(PChar, static_cast<xi::Spell>(spellID)))
     {
         Message = 95;
     }
@@ -19337,8 +19337,8 @@ void CLuaBaseEntity::castSpell(const sol::object& spell, const sol::object& enti
 {
     if (spell != sol::lua_nil)
     {
-        SpellID spellid = spell.as<SpellID>();
-        uint16  targid  = 0;
+        xi::Spell spellid = spell.as<xi::Spell>();
+        uint16    targid  = 0;
 
         if (entity != sol::lua_nil)
         {

@@ -39,14 +39,14 @@ auto CMobSpellList::getId() const -> Maybe<uint16>
     return m_listId;
 }
 
-void CMobSpellList::AddSpell(const SpellID spellId, const uint16 minLvl, const uint16 maxLvl)
+void CMobSpellList::AddSpell(const xi::Spell spellId, const uint16 minLvl, const uint16 maxLvl)
 {
     MobSpell_t Mob_Spell = { spellId, minLvl, maxLvl };
 
     m_spellList.emplace_back(Mob_Spell);
 }
 
-auto CMobSpellList::GetSpellMinLevel(const SpellID spellId) const -> uint16
+auto CMobSpellList::GetSpellMinLevel(const xi::Spell spellId) const -> uint16
 {
     if (const auto it = std::ranges::find(m_spellList, spellId, &MobSpell_t::spellId); it != m_spellList.end())
     {
@@ -85,11 +85,11 @@ void LoadMobSpellList()
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
         const auto spellListId = rset->get<uint16>("spell_list_id");
-        const auto spellId     = rset->get<uint16>("spell_id");
+        const auto spellId     = rset->get<xi::Spell>("spell_id");
         const auto minLvl      = rset->get<uint16>("min_level");
         const auto maxLvl      = rset->get<uint16>("max_level");
 
-        if (spell::GetSpell(static_cast<SpellID>(spellId)) == nullptr)
+        if (spell::GetSpell(spellId) == nullptr)
         {
             continue;
         }
@@ -99,7 +99,7 @@ void LoadMobSpellList()
             PMobSpellList.emplace(spellListId, std::make_unique<CMobSpellList>(spellListId));
         }
 
-        PMobSpellList[spellListId]->AddSpell(static_cast<SpellID>(spellId), minLvl, maxLvl);
+        PMobSpellList[spellListId]->AddSpell(spellId, minLvl, maxLvl);
     }
 }
 

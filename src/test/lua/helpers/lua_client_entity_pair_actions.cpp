@@ -126,7 +126,7 @@ void CLuaClientEntityPairActions::move(const float x, const float y, const float
  *  Notes   : This only starts the cast, you must skip time forward and tick to complete it.
  ************************************************************************/
 
-void CLuaClientEntityPairActions::useSpell(CLuaBaseEntity* target, const SpellID spellId) const
+void CLuaClientEntityPairActions::useSpell(CLuaBaseEntity* target, const xi::Spell spellId) const
 {
     if (!target)
     {

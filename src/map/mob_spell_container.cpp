@@ -47,7 +47,7 @@ void CMobSpellContainer::ClearSpells()
     m_hasSpells = false;
 }
 
-void CMobSpellContainer::AddSpell(SpellID spellId)
+void CMobSpellContainer::AddSpell(xi::Spell spellId)
 {
     // get spell
     CSpell* spell = spell::GetSpell(spellId);
@@ -106,9 +106,9 @@ void CMobSpellContainer::AddSpell(SpellID spellId)
     }
 }
 
-void CMobSpellContainer::RemoveSpell(SpellID spellId)
+void CMobSpellContainer::RemoveSpell(xi::Spell spellId)
 {
-    auto findAndRemove = [](std::vector<SpellID>& list, SpellID id)
+    auto findAndRemove = [](std::vector<xi::Spell>& list, xi::Spell id)
     {
         std::erase(list, id);
     };
@@ -126,7 +126,7 @@ void CMobSpellContainer::RemoveSpell(SpellID spellId)
 
 // Used in Gambits to see if the Trust can cast the spell
 // Used in mob/automaton AI to see if the spell is castable
-auto CMobSpellContainer::GetAvailable(SpellID spellId) -> Maybe<SpellID>
+auto CMobSpellContainer::GetAvailable(xi::Spell spellId) -> Maybe<xi::Spell>
 {
     auto* spell    = spell::GetSpell(spellId);
     bool  enoughMP = spell->getMPCost() <= m_PMob->health.mp ||
@@ -139,14 +139,19 @@ auto CMobSpellContainer::GetAvailable(SpellID spellId) -> Maybe<SpellID>
 
     bool isNotInRecast = !m_PMob->PRecastContainer->Has(xi::RecastType::Magic, static_cast<xi::Recast>(spellId));
 
-    return (isNotInRecast && enoughMP) ? Maybe<SpellID>(spellId) : std::nullopt;
+    if (!isNotInRecast || !enoughMP)
+    {
+        return std::nullopt;
+    }
+
+    return spellId;
 }
 
 // Used in Gambits to see if the Trust can cast the spell
-auto CMobSpellContainer::GetBestAvailable(xi::SpellFamily family) -> Maybe<SpellID>
+auto CMobSpellContainer::GetBestAvailable(xi::SpellFamily family) -> Maybe<xi::Spell>
 {
-    std::vector<SpellID> matches;
-    auto                 searchInList = [&](std::vector<SpellID>& list)
+    std::vector<xi::Spell> matches;
+    auto                   searchInList = [&](std::vector<xi::Spell>& list)
     {
         for (auto id : list)
         {
@@ -184,10 +189,15 @@ auto CMobSpellContainer::GetBestAvailable(xi::SpellFamily family) -> Maybe<Spell
 
     // Assume the highest ID is the best (back of the vector)
     // TODO: These will need to be organised by family, then merged
-    return (!matches.empty()) ? Maybe<SpellID>{ matches.back() } : std::nullopt;
+    if (matches.empty())
+    {
+        return std::nullopt;
+    }
+
+    return matches.back();
 }
 
-auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<SpellID>
+auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<xi::Spell>
 {
     auto mJob          = PTarget->GetMJob();
     auto mTarget       = PTarget->GetBattleTarget();
@@ -210,8 +220,8 @@ auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<Spell
     auto magicHitRate   = float(totalMacc - tMaeva) / 10;
     bool mAccBuffNeeded = magicHitRate < 10 ? true : false;
 
-    Maybe<SpellID> choice    = std::nullopt;
-    Maybe<SpellID> subChoice = SpellID::Indi_Regen;
+    Maybe<xi::Spell> choice    = std::nullopt;
+    Maybe<xi::Spell> subChoice = xi::Spell::IndiRegen;
 
     switch (mJob)
     {
@@ -230,13 +240,13 @@ auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<Spell
         {
             if (accBuffNeeded)
             {
-                choice = SpellID::Indi_Precision;
+                choice = xi::Spell::IndiPrecision;
             }
             else
             {
-                choice = SpellID::Indi_Fury;
+                choice = xi::Spell::IndiFury;
             }
-            subChoice = SpellID::Indi_Regen;
+            subChoice = xi::Spell::IndiRegen;
             break;
         }
         case xi::Job::WHM:
@@ -244,8 +254,8 @@ auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<Spell
         case xi::Job::SMN:
         case xi::Job::GEO:
         {
-            choice    = SpellID::Indi_Refresh;
-            subChoice = SpellID::Indi_Refresh;
+            choice    = xi::Spell::IndiRefresh;
+            subChoice = xi::Spell::IndiRefresh;
             break;
         }
         case xi::Job::BLM:
@@ -254,21 +264,21 @@ auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<Spell
         {
             if (mAccBuffNeeded)
             {
-                choice = SpellID::Indi_Focus;
+                choice = xi::Spell::IndiFocus;
             }
             else
             {
-                choice = SpellID::Indi_Acumen;
+                choice = xi::Spell::IndiAcumen;
             }
-            subChoice = SpellID::Indi_Refresh;
+            subChoice = xi::Spell::IndiRefresh;
             break;
         }
         case xi::Job::PLD:
         case xi::Job::RUN:
         case xi::Job::NIN:
         {
-            choice    = SpellID::Indi_Haste;
-            subChoice = SpellID::Indi_Regen;
+            choice    = xi::Spell::IndiHaste;
+            subChoice = xi::Spell::IndiRegen;
             break;
         }
         default:
@@ -282,19 +292,19 @@ auto CMobSpellContainer::GetBestIndiSpell(CBattleEntity* PTarget) -> Maybe<Spell
     else if (PTarget->GetMLevel() < 93)
     {
         choice = subChoice;
-        if (subChoice == SpellID::Indi_Refresh && PTarget->GetMLevel() < 30)
+        if (subChoice == xi::Spell::IndiRefresh && PTarget->GetMLevel() < 30)
         {
-            choice = SpellID::Indi_Regen;
+            choice = xi::Spell::IndiRegen;
         }
     }
 
     return choice;
 }
 
-auto CMobSpellContainer::GetBestEntrustedSpell(CBattleEntity* PTarget) -> Maybe<SpellID>
+auto CMobSpellContainer::GetBestEntrustedSpell(CBattleEntity* PTarget) -> Maybe<xi::Spell>
 {
-    auto           mastersJob = PTarget->GetMJob();
-    Maybe<SpellID> choice     = std::nullopt;
+    auto             mastersJob = PTarget->GetMJob();
+    Maybe<xi::Spell> choice     = std::nullopt;
 
     switch (mastersJob)
     {
@@ -310,22 +320,22 @@ auto CMobSpellContainer::GetBestEntrustedSpell(CBattleEntity* PTarget) -> Maybe<
         case xi::Job::COR:
         case xi::Job::PUP:
         case xi::Job::DNC:
-            choice = SpellID::Indi_Frailty;
+            choice = xi::Spell::IndiFrailty;
             break;
         case xi::Job::WHM:
         case xi::Job::BRD:
         case xi::Job::SMN:
-            choice = SpellID::Indi_Acumen;
+            choice = xi::Spell::IndiAcumen;
             break;
         case xi::Job::BLM:
         case xi::Job::RDM:
         case xi::Job::SCH:
         case xi::Job::PLD:
         case xi::Job::RUN:
-            choice = SpellID::Indi_Refresh;
+            choice = xi::Spell::IndiRefresh;
             break;
         case xi::Job::NIN:
-            choice = SpellID::Indi_Regen;
+            choice = xi::Spell::IndiRegen;
             break;
         case xi::Job::GEO:
         default:
@@ -335,7 +345,7 @@ auto CMobSpellContainer::GetBestEntrustedSpell(CBattleEntity* PTarget) -> Maybe<
     return choice;
 }
 
-auto CMobSpellContainer::GetBestAgainstTargetWeakness(CBattleEntity* PTarget, SpellID spellId) -> Maybe<SpellID>
+auto CMobSpellContainer::GetBestAgainstTargetWeakness(CBattleEntity* PTarget, xi::Spell spellId) -> Maybe<xi::Spell>
 {
     // Look up what the target has the _least resistance to_:
     // clang-format off
@@ -352,9 +362,9 @@ auto CMobSpellContainer::GetBestAgainstTargetWeakness(CBattleEntity* PTarget, Sp
     };
     // clang-format on
 
-    std::size_t    weakestIndex     = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
-    Maybe<SpellID> choice           = std::nullopt;
-    auto           Weakness_Element = weakestIndex + 1;
+    std::size_t      weakestIndex     = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
+    Maybe<xi::Spell> choice           = std::nullopt;
+    auto             Weakness_Element = weakestIndex + 1;
     if (spell::GetSpell(spellId) != nullptr)
     {
         auto Spell_Element = spell::GetSpell(spellId)->getElement();
@@ -415,7 +425,7 @@ auto CMobSpellContainer::GetBestAgainstTargetWeakness(CBattleEntity* PTarget, Sp
     return choice;
 }
 
-auto CMobSpellContainer::EnSpellAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<SpellID>
+auto CMobSpellContainer::EnSpellAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<xi::Spell>
 {
     // Look up what the target has the _least resistance to_:
     // clang-format off
@@ -435,7 +445,7 @@ auto CMobSpellContainer::EnSpellAgainstTargetWeakness(CBattleEntity* PTarget) ->
     std::size_t weakestIndex = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
 
     // TODO: Figure this out properly:
-    Maybe<SpellID> choice = std::nullopt;
+    Maybe<xi::Spell> choice = std::nullopt;
     switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
     {
         case ELEMENT_FIRE:
@@ -472,7 +482,7 @@ auto CMobSpellContainer::EnSpellAgainstTargetWeakness(CBattleEntity* PTarget) ->
     return choice;
 }
 
-auto CMobSpellContainer::StormDayAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<SpellID>
+auto CMobSpellContainer::StormDayAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<xi::Spell>
 {
     // Look up what the target has the _least resistance to_:
     // clang-format off
@@ -492,7 +502,7 @@ auto CMobSpellContainer::StormDayAgainstTargetWeakness(CBattleEntity* PTarget) -
     std::size_t weakestIndex = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
 
     // TODO: Figure this out properly:
-    Maybe<SpellID> choice = std::nullopt;
+    Maybe<xi::Spell> choice = std::nullopt;
     switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
     {
         case ELEMENT_FIRE:
@@ -539,7 +549,7 @@ auto CMobSpellContainer::StormDayAgainstTargetWeakness(CBattleEntity* PTarget) -
     return choice;
 }
 
-auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<SpellID>
+auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> Maybe<xi::Spell>
 {
     // Look up what the target has the _least resistance to_:
     // clang-format off
@@ -559,7 +569,7 @@ auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> M
     std::size_t weakestIndex = std::ranges::distance(resistances.begin(), std::ranges::min_element(resistances));
 
     // TODO: Figure this out properly:
-    Maybe<SpellID> choice = std::nullopt;
+    Maybe<xi::Spell> choice = std::nullopt;
     switch (weakestIndex + 1) // Adjust to ignore ELEMENT_NONE
     {
         case ELEMENT_FIRE:
@@ -606,10 +616,10 @@ auto CMobSpellContainer::HelixAgainstTargetWeakness(CBattleEntity* PTarget) -> M
     return choice;
 }
 
-auto CMobSpellContainer::GetStormDay() -> Maybe<SpellID>
+auto CMobSpellContainer::GetStormDay() -> Maybe<xi::Spell>
 {
-    Maybe<SpellID> choice    = std::nullopt;
-    std::size_t    dotwIndex = battleutils::GetDayElement();
+    Maybe<xi::Spell> choice    = std::nullopt;
+    std::size_t      dotwIndex = battleutils::GetDayElement();
     switch (dotwIndex)
     {
         case ELEMENT_FIRE:
@@ -656,10 +666,10 @@ auto CMobSpellContainer::GetStormDay() -> Maybe<SpellID>
     return choice;
 }
 
-auto CMobSpellContainer::GetHelixDay() -> Maybe<SpellID>
+auto CMobSpellContainer::GetHelixDay() -> Maybe<xi::Spell>
 {
-    Maybe<SpellID> choice    = std::nullopt;
-    std::size_t    dotwIndex = battleutils::GetDayElement();
+    Maybe<xi::Spell> choice    = std::nullopt;
+    std::size_t      dotwIndex = battleutils::GetDayElement();
     switch (dotwIndex)
     {
         case ELEMENT_FIRE:
@@ -713,7 +723,7 @@ auto CMobSpellContainer::HasSpells() const -> bool
 
 auto CMobSpellContainer::HasMPSpells() const -> bool
 {
-    const auto hasMPCost = [](SpellID spell)
+    const auto hasMPCost = [](xi::Spell spell)
     {
         return spell::GetSpell(spell)->hasMPCost();
     };
@@ -721,7 +731,7 @@ auto CMobSpellContainer::HasMPSpells() const -> bool
     return std::ranges::any_of(m_damageList, hasMPCost) || std::ranges::any_of(m_buffList, hasMPCost);
 }
 
-auto CMobSpellContainer::GetAggroSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetAggroSpell() -> Maybe<xi::Spell>
 {
     // high chance to return ga spell
     if (HasGaSpells() && xirand::GetRandomNumber(100) < m_PMob->getMobMod(xi::MobMod::GaChance))
@@ -733,7 +743,7 @@ auto CMobSpellContainer::GetAggroSpell() -> Maybe<SpellID>
     return GetDamageSpell();
 }
 
-auto CMobSpellContainer::GetSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetSpell() -> Maybe<xi::Spell>
 {
     // prioritize curing if health low enough
     if (HasHealSpells() && m_PMob->GetHPP() <= m_PMob->getMobMod(xi::MobMod::HpHealChance) &&
@@ -815,7 +825,7 @@ auto CMobSpellContainer::IsAnySpellAvailable() -> bool
         return GetAvailable(spell).has_value();
     };
 
-    const auto hasAvailableSpell = [&](const std::vector<SpellID>& list) -> bool
+    const auto hasAvailableSpell = [&](const std::vector<xi::Spell>& list) -> bool
     {
         return std::ranges::any_of(list, isSpellAvailable);
     };
@@ -834,7 +844,7 @@ auto CMobSpellContainer::IsAnySpellAvailable() -> bool
     return std::ranges::any_of(allLists, hasAvailableSpell);
 }
 
-auto CMobSpellContainer::GetGaSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetGaSpell() -> Maybe<xi::Spell>
 {
     if (m_gaList.empty())
     {
@@ -844,7 +854,7 @@ auto CMobSpellContainer::GetGaSpell() -> Maybe<SpellID>
     return m_gaList[xirand::GetRandomNumber(m_gaList.size())];
 }
 
-auto CMobSpellContainer::GetDamageSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetDamageSpell() -> Maybe<xi::Spell>
 {
     if (m_damageList.empty())
     {
@@ -878,9 +888,9 @@ auto targetLacksBuff(CBattleEntity* PTarget, const CSpell& spell) -> bool
 } // namespace
 
 // What buffs does the target have on them?
-auto CMobSpellContainer::GetBuffSpellsFor(CBattleEntity* PTarget) -> std::vector<SpellID>
+auto CMobSpellContainer::GetBuffSpellsFor(CBattleEntity* PTarget) -> std::vector<xi::Spell>
 {
-    std::vector<SpellID> missingBuffs;
+    std::vector<xi::Spell> missingBuffs;
     missingBuffs.reserve(m_buffList.size());
     for (const auto spellId : m_buffList)
     {
@@ -904,10 +914,10 @@ auto CMobSpellContainer::GetBuffSpellsFor(CBattleEntity* PTarget) -> std::vector
     return missingBuffs;
 }
 
-auto CMobSpellContainer::GetBuffSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetBuffSpell() -> Maybe<xi::Spell>
 {
     // Buffs still active on the mob are skipped
-    std::vector<SpellID> missingBuffs;
+    std::vector<xi::Spell> missingBuffs;
     missingBuffs.reserve(m_buffList.size());
     for (const auto spellId : m_buffList)
     {
@@ -926,7 +936,7 @@ auto CMobSpellContainer::GetBuffSpell() -> Maybe<SpellID>
     return missingBuffs[xirand::GetRandomNumber(missingBuffs.size())];
 }
 
-auto CMobSpellContainer::GetDebuffSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetDebuffSpell() -> Maybe<xi::Spell>
 {
     if (m_debuffList.empty())
     {
@@ -936,7 +946,7 @@ auto CMobSpellContainer::GetDebuffSpell() -> Maybe<SpellID>
     return m_debuffList[xirand::GetRandomNumber(m_debuffList.size())];
 }
 
-auto CMobSpellContainer::GetHealSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetHealSpell() -> Maybe<xi::Spell>
 {
     if (m_healList.empty())
     {
@@ -946,7 +956,7 @@ auto CMobSpellContainer::GetHealSpell() -> Maybe<SpellID>
     return m_healList[xirand::GetRandomNumber(m_healList.size())];
 }
 
-auto CMobSpellContainer::GetNaSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetNaSpell() -> Maybe<xi::Spell>
 {
     if (m_naList.empty())
     {
@@ -954,33 +964,33 @@ auto CMobSpellContainer::GetNaSpell() -> Maybe<SpellID>
     }
 
     // paralyna
-    if (HasNaSpell(SpellID::Paralyna) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Paralysis))
+    if (HasNaSpell(xi::Spell::Paralyna) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Paralysis))
     {
-        return SpellID::Paralyna;
+        return xi::Spell::Paralyna;
     }
 
     // cursna
-    if (HasNaSpell(SpellID::Cursna) && m_PMob->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::CurseI, xi::StatusEffect::CurseIi }))
+    if (HasNaSpell(xi::Spell::Cursna) && m_PMob->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::CurseI, xi::StatusEffect::CurseIi }))
     {
-        return SpellID::Cursna;
+        return xi::Spell::Cursna;
     }
 
     // erase
-    if (HasNaSpell(SpellID::Erase) && m_PMob->StatusEffectContainer->HasStatusEffectByFlag(xi::StatusEffectFlag::Erasable))
+    if (HasNaSpell(xi::Spell::Erase) && m_PMob->StatusEffectContainer->HasStatusEffectByFlag(xi::StatusEffectFlag::Erasable))
     {
-        return SpellID::Erase;
+        return xi::Spell::Erase;
     }
 
     // blindna
-    if (HasNaSpell(SpellID::Blindna) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Blindness))
+    if (HasNaSpell(xi::Spell::Blindna) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Blindness))
     {
-        return SpellID::Blindna;
+        return xi::Spell::Blindna;
     }
 
     // poisona
-    if (HasNaSpell(SpellID::Poisona) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Poison))
+    if (HasNaSpell(xi::Spell::Poisona) && m_PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Poison))
     {
-        return SpellID::Poisona;
+        return xi::Spell::Poisona;
     }
 
     // viruna? whatever ignore
@@ -990,7 +1000,7 @@ auto CMobSpellContainer::GetNaSpell() -> Maybe<SpellID>
     return {};
 }
 
-auto CMobSpellContainer::GetSevereSpell() -> Maybe<SpellID>
+auto CMobSpellContainer::GetSevereSpell() -> Maybe<xi::Spell>
 {
     if (m_severeList.empty())
     {
@@ -1040,7 +1050,7 @@ auto CMobSpellContainer::HasSevereSpells() const -> bool
     return !m_severeList.empty();
 }
 
-auto CMobSpellContainer::HasNaSpell(SpellID spellId) const -> bool
+auto CMobSpellContainer::HasNaSpell(xi::Spell spellId) const -> bool
 {
     return std::ranges::contains(m_naList, spellId);
 }

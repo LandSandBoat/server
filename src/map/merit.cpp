@@ -23,7 +23,6 @@
 #include "entities/char_entity.h"
 
 #include "data/datasets/merits/dataset.h"
-#include "data/datasets/spells/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
 #include "packets/s2c/0x0aa_magic_data.h"
 #include "packets/s2c/0x0ac_command_data.h"
@@ -393,12 +392,6 @@ void LoadMeritsList()
         return;
     }
 
-    std::unordered_map<std::string, uint16> spells;
-    for (const auto& spellData : xi::data::loadDataset<xi::data::datasets::spells::Dataset>())
-    {
-        spells.emplace(spellData.Name, spellData.Id);
-    }
-
     std::unordered_map<std::string, uint16> wsUnlocks;
     for (const auto& weaponSkill : xi::data::loadDataset<xi::data::datasets::weapon_skills::Dataset>())
     {
@@ -430,7 +423,7 @@ void LoadMeritsList()
             .upgrade    = entry.MaxUpgrades,
             .jobs       = jobs,
             .category   = entry.Category,
-            .spellid    = resolveGrant(spells, entry.Spell, name, "spells"),
+            .spellid    = std::to_underlying(entry.Spell),
             .wsunlockid = resolveGrant(wsUnlocks, entry.WeaponSkill, name, "weapon_skills"),
             .costs      = entry.UpgradeCosts.data(),
         };

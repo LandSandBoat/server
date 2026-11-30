@@ -1,5 +1,14 @@
 # yaml-language-server: $schema=schemas/spells.schema.json
 
+meta:
+  enum:
+    - cpp:
+        underlying: uint16_t
+        class:      Spell
+        none:       true
+      lua:
+        table: xi.magic.spell
+
 # Times are in seconds, range and radius in yalms.
 
 spells:
@@ -1406,7 +1415,7 @@ spells:
     animation:   282
     enmity:      {cumulative: 1, volatile: 176}
 
-  recall-jugner:
+  recall_jugner:
     id:          81
     group:       white
     family:      recall
@@ -1423,7 +1432,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  recall-pashh:
+  recall_pashh:
     id:          82
     group:       white
     family:      recall
@@ -1440,7 +1449,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  recall-meriph:
+  recall_meriph:
     id:          83
     group:       white
     family:      recall
@@ -2139,7 +2148,7 @@ spells:
     status_effect:      aurorastorm
     status_effect_tier: 1
 
-  teleport-yhoat:
+  teleport_yhoat:
     id:          120
     group:       white
     family:      teleport
@@ -2156,7 +2165,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  teleport-altep:
+  teleport_altep:
     id:          121
     group:       white
     family:      teleport
@@ -2173,7 +2182,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  teleport-holla:
+  teleport_holla:
     id:          122
     group:       white
     family:      teleport
@@ -2189,7 +2198,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  teleport-dem:
+  teleport_dem:
     id:          123
     group:       white
     family:      teleport
@@ -2205,7 +2214,7 @@ spells:
       sphere:  {origin: target, radius: 10}
     animation: 122
 
-  teleport-mea:
+  teleport_mea:
     id:          124
     group:       white
     family:      teleport
@@ -2482,7 +2491,7 @@ spells:
     status_effect:      deodorize
     status_effect_tier: 1
 
-  teleport-vahzl:
+  teleport_vahzl:
     id:          139
     group:       white
     family:      teleport
@@ -4246,7 +4255,7 @@ spells:
     animation:   284
     enmity:      {cumulative: 1, volatile: 165}
 
-  absorb-acc:
+  absorb_acc:
     id:          242
     group:       black
     family:      absorb
@@ -4263,7 +4272,7 @@ spells:
     animation:   285
     enmity:      {cumulative: 1, volatile: 640}
 
-  absorb-attri:
+  absorb_attri:
     id:          243
     group:       black
     family:      absorb
@@ -4632,7 +4641,7 @@ spells:
     zone_misc:   [tractor]
     animation:   262
 
-  absorb-str:
+  absorb_str:
     id:          266
     group:       black
     family:      absorb
@@ -4649,7 +4658,7 @@ spells:
     animation:   278
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-dex:
+  absorb_dex:
     id:          267
     group:       black
     family:      absorb
@@ -4666,7 +4675,7 @@ spells:
     animation:   275
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-vit:
+  absorb_vit:
     id:          268
     group:       black
     family:      absorb
@@ -4683,7 +4692,7 @@ spells:
     animation:   279
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-agi:
+  absorb_agi:
     id:          269
     group:       black
     family:      absorb
@@ -4700,7 +4709,7 @@ spells:
     animation:   273
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-int:
+  absorb_int:
     id:          270
     group:       black
     family:      absorb
@@ -4717,7 +4726,7 @@ spells:
     animation:   276
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-mnd:
+  absorb_mnd:
     id:          271
     group:       black
     family:      absorb
@@ -4734,7 +4743,7 @@ spells:
     animation:   277
     enmity:      {cumulative: 1, volatile: 352}
 
-  absorb-chr:
+  absorb_chr:
     id:          272
     group:       black
     family:      absorb
@@ -4789,7 +4798,7 @@ spells:
     animation: 270
     enmity:    {cumulative: 180}
 
-  absorb-tp:
+  absorb_tp:
     id:          275
     group:       black
     family:      absorb
@@ -8253,7 +8262,7 @@ spells:
     status_effect:      embrava
     status_effect_tier: 1
 
-  boost-str:
+  boost_str:
     id:          479
     group:       white
     family:      boost
@@ -8274,7 +8283,7 @@ spells:
     status_effect:      str_boost
     status_effect_tier: 1
 
-  boost-dex:
+  boost_dex:
     id:          480
     group:       white
     family:      boost
@@ -8295,7 +8304,7 @@ spells:
     status_effect:      dex_boost
     status_effect_tier: 1
 
-  boost-vit:
+  boost_vit:
     id:          481
     group:       white
     family:      boost
@@ -8316,7 +8325,7 @@ spells:
     status_effect:      vit_boost
     status_effect_tier: 1
 
-  boost-agi:
+  boost_agi:
     id:          482
     group:       white
     family:      boost
@@ -8337,7 +8346,7 @@ spells:
     status_effect:      agi_boost
     status_effect_tier: 1
 
-  boost-int:
+  boost_int:
     id:          483
     group:       white
     family:      boost
@@ -8358,7 +8367,7 @@ spells:
     status_effect:      int_boost
     status_effect_tier: 1
 
-  boost-mnd:
+  boost_mnd:
     id:          484
     group:       white
     family:      boost
@@ -8379,7 +8388,7 @@ spells:
     status_effect:      mnd_boost
     status_effect_tier: 1
 
-  boost-chr:
+  boost_chr:
     id:          485
     group:       white
     family:      boost
@@ -8400,7 +8409,7 @@ spells:
     status_effect:      chr_boost
     status_effect_tier: 1
 
-  gain-str:
+  gain_str:
     id:                 486
     group:              white
     family:             gain
@@ -8417,7 +8426,7 @@ spells:
     status_effect:      str_boost
     status_effect_tier: 1
 
-  gain-dex:
+  gain_dex:
     id:                 487
     group:              white
     family:             gain
@@ -8434,7 +8443,7 @@ spells:
     status_effect:      dex_boost
     status_effect_tier: 1
 
-  gain-vit:
+  gain_vit:
     id:                 488
     group:              white
     family:             gain
@@ -8451,7 +8460,7 @@ spells:
     status_effect:      vit_boost
     status_effect_tier: 1
 
-  gain-agi:
+  gain_agi:
     id:                 489
     group:              white
     family:             gain
@@ -8468,7 +8477,7 @@ spells:
     status_effect:      agi_boost
     status_effect_tier: 1
 
-  gain-int:
+  gain_int:
     id:                 490
     group:              white
     family:             gain
@@ -8485,7 +8494,7 @@ spells:
     status_effect:      int_boost
     status_effect_tier: 1
 
-  gain-mnd:
+  gain_mnd:
     id:                 491
     group:              white
     family:             gain
@@ -8502,7 +8511,7 @@ spells:
     status_effect:      mnd_boost
     status_effect_tier: 1
 
-  gain-chr:
+  gain_chr:
     id:                 492
     group:              white
     family:             gain
@@ -9066,7 +9075,7 @@ spells:
     magic_burst_message: magic_burst_damage
     animation:           697
 
-  self-destruct:
+  self_destruct:
     id:          533
     group:       blue
     element:     fire
@@ -9849,7 +9858,7 @@ spells:
     message:     magic_dmg
     animation:   692
 
-  1000_needles:
+  thousand_needles:
     id:          595
     group:       blue
     element:     light
@@ -10363,7 +10372,7 @@ spells:
     animation:   727
     enmity:      {cumulative: 1, volatile: 640}
 
-  warm-up:
+  warm_up:
     id:            636
     group:         blue
     skill:         blue_magic
@@ -10613,7 +10622,7 @@ spells:
     message:     magic_dmg
     animation:   769
 
-  sub-zero_smash:
+  sub_zero_smash:
     id:          654
     group:       blue
     skill:       blue_magic
@@ -10927,7 +10936,7 @@ spells:
     message:     magic_drains_hp
     animation:   800
 
-  quad_continuum:
+  quadratic_continuum:
     id:          673
     group:       blue
     skill:       blue_magic
@@ -11044,7 +11053,7 @@ spells:
     message:   magic_dmg
     animation: 830
 
-  winds_of_promy:
+  winds_of_promyvion:
     id:          681
     group:       blue
     element:     light
@@ -11075,7 +11084,7 @@ spells:
     message:     magic_dmg
     animation:   832
 
-  evryone_grudge:
+  evryones_grudge:
     id:          683
     group:       blue
     element:     dark
@@ -12109,7 +12118,7 @@ spells:
       sphere:  {origin: caster, radius: 10}
     animation: 0 # Capture needed
 
-  indi-regen:
+  indi_regen:
     id:            768
     group:         geomancy
     family:        indi_buff
@@ -12126,7 +12135,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: colure_active
 
-  indi-poison:
+  indi_poison:
     id:            769
     group:         geomancy
     family:        indi_debuff
@@ -12143,7 +12152,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 320}
     status_effect: colure_active
 
-  indi-refresh:
+  indi_refresh:
     id:            770
     group:         geomancy
     family:        indi_buff
@@ -12160,7 +12169,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: colure_active
 
-  indi-haste:
+  indi_haste:
     id:            771
     group:         geomancy
     family:        indi_buff
@@ -12177,7 +12186,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: colure_active
 
-  indi-str:
+  indi_str:
     id:            772
     group:         geomancy
     family:        indi_buff
@@ -12194,7 +12203,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-dex:
+  indi_dex:
     id:            773
     group:         geomancy
     family:        indi_buff
@@ -12211,7 +12220,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-vit:
+  indi_vit:
     id:            774
     group:         geomancy
     family:        indi_buff
@@ -12228,7 +12237,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-agi:
+  indi_agi:
     id:            775
     group:         geomancy
     family:        indi_buff
@@ -12245,7 +12254,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-int:
+  indi_int:
     id:            776
     group:         geomancy
     family:        indi_buff
@@ -12262,7 +12271,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-mnd:
+  indi_mnd:
     id:            777
     group:         geomancy
     family:        indi_buff
@@ -12279,7 +12288,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-chr:
+  indi_chr:
     id:            778
     group:         geomancy
     family:        indi_buff
@@ -12296,7 +12305,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: colure_active
 
-  indi-fury:
+  indi_fury:
     id:            779
     group:         geomancy
     family:        indi_buff
@@ -12313,7 +12322,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-barrier:
+  indi_barrier:
     id:            780
     group:         geomancy
     family:        indi_buff
@@ -12330,7 +12339,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-acumen:
+  indi_acumen:
     id:            781
     group:         geomancy
     family:        indi_buff
@@ -12347,7 +12356,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-fend:
+  indi_fend:
     id:            782
     group:         geomancy
     family:        indi_buff
@@ -12364,7 +12373,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-precision:
+  indi_precision:
     id:            783
     group:         geomancy
     family:        indi_buff
@@ -12381,7 +12390,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-voidance:
+  indi_voidance:
     id:            784
     group:         geomancy
     family:        indi_buff
@@ -12398,7 +12407,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-focus:
+  indi_focus:
     id:            785
     group:         geomancy
     family:        indi_buff
@@ -12415,7 +12424,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-attunement:
+  indi_attunement:
     id:            786
     group:         geomancy
     family:        indi_buff
@@ -12432,7 +12441,7 @@ spells:
     enmity:        {cumulative: 20, volatile: 80}
     status_effect: colure_active
 
-  indi-wilt:
+  indi_wilt:
     id:            787
     group:         geomancy
     family:        indi_debuff
@@ -12449,7 +12458,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-frailty:
+  indi_frailty:
     id:            788
     group:         geomancy
     family:        indi_debuff
@@ -12466,7 +12475,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-fade:
+  indi_fade:
     id:            789
     group:         geomancy
     family:        indi_debuff
@@ -12483,7 +12492,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-malaise:
+  indi_malaise:
     id:            790
     group:         geomancy
     family:        indi_debuff
@@ -12500,7 +12509,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-slip:
+  indi_slip:
     id:            791
     group:         geomancy
     family:        indi_debuff
@@ -12517,7 +12526,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-torpor:
+  indi_torpor:
     id:            792
     group:         geomancy
     family:        indi_debuff
@@ -12534,7 +12543,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-vex:
+  indi_vex:
     id:            793
     group:         geomancy
     family:        indi_debuff
@@ -12551,7 +12560,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-languor:
+  indi_languor:
     id:            794
     group:         geomancy
     family:        indi_debuff
@@ -12568,7 +12577,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-slow:
+  indi_slow:
     id:            795
     group:         geomancy
     family:        indi_debuff
@@ -12585,7 +12594,7 @@ spells:
     enmity:        {cumulative: 240, volatile: 100}
     status_effect: colure_active
 
-  indi-paralysis:
+  indi_paralysis:
     id:            796
     group:         geomancy
     family:        indi_debuff
@@ -12602,7 +12611,7 @@ spells:
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: colure_active
 
-  indi-gravity:
+  indi_gravity:
     id:            797
     group:         geomancy
     family:        indi_debuff
@@ -12618,7 +12627,7 @@ spells:
     animation:     890
     status_effect: colure_active
 
-  geo-regen:
+  geo_regen:
     id:           798
     group:        geomancy
     family:       geo_buff
@@ -12636,7 +12645,7 @@ spells:
     animation:    861
     enmity:       {cumulative: 1, volatile: 300}
 
-  geo-poison:
+  geo_poison:
     id:           799
     group:        geomancy
     family:       geo_debuff
@@ -12654,7 +12663,7 @@ spells:
     animation:    862
     enmity:       {cumulative: 1, volatile: 320}
 
-  geo-refresh:
+  geo_refresh:
     id:           800
     group:        geomancy
     family:       geo_buff
@@ -12672,7 +12681,7 @@ spells:
     animation:    863
     enmity:       {cumulative: 1, volatile: 300}
 
-  geo-haste:
+  geo_haste:
     id:           801
     group:        geomancy
     family:       geo_buff
@@ -12690,7 +12699,7 @@ spells:
     animation:    864
     enmity:       {cumulative: 1, volatile: 300}
 
-  geo-str:
+  geo_str:
     id:           802
     group:        geomancy
     family:       geo_buff
@@ -12708,7 +12717,7 @@ spells:
     animation:    865
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-dex:
+  geo_dex:
     id:           803
     group:        geomancy
     family:       geo_buff
@@ -12726,7 +12735,7 @@ spells:
     animation:    866
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-vit:
+  geo_vit:
     id:           804
     group:        geomancy
     family:       geo_buff
@@ -12744,7 +12753,7 @@ spells:
     animation:    867
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-agi:
+  geo_agi:
     id:           805
     group:        geomancy
     family:       geo_buff
@@ -12762,7 +12771,7 @@ spells:
     animation:    868
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-int:
+  geo_int:
     id:           806
     group:        geomancy
     family:       geo_buff
@@ -12780,7 +12789,7 @@ spells:
     animation:    869
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-mnd:
+  geo_mnd:
     id:           807
     group:        geomancy
     family:       geo_buff
@@ -12798,7 +12807,7 @@ spells:
     animation:    870
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-chr:
+  geo_chr:
     id:           808
     group:        geomancy
     family:       geo_buff
@@ -12816,7 +12825,7 @@ spells:
     animation:    871
     enmity:       {cumulative: 1, volatile: 80}
 
-  geo-fury:
+  geo_fury:
     id:           809
     group:        geomancy
     family:       geo_buff
@@ -12834,7 +12843,7 @@ spells:
     animation:    872
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-barrier:
+  geo_barrier:
     id:           810
     group:        geomancy
     family:       geo_buff
@@ -12852,7 +12861,7 @@ spells:
     animation:    873
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-acumen:
+  geo_acumen:
     id:           811
     group:        geomancy
     family:       geo_buff
@@ -12870,7 +12879,7 @@ spells:
     animation:    874
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-fend:
+  geo_fend:
     id:           812
     group:        geomancy
     family:       geo_buff
@@ -12888,7 +12897,7 @@ spells:
     animation:    875
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-precision:
+  geo_precision:
     id:           813
     group:        geomancy
     family:       geo_buff
@@ -12906,7 +12915,7 @@ spells:
     animation:    876
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-voidance:
+  geo_voidance:
     id:           814
     group:        geomancy
     family:       geo_buff
@@ -12924,7 +12933,7 @@ spells:
     animation:    877
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-focus:
+  geo_focus:
     id:           815
     group:        geomancy
     family:       geo_buff
@@ -12942,7 +12951,7 @@ spells:
     animation:    878
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-attunement:
+  geo_attunement:
     id:           816
     group:        geomancy
     family:       geo_buff
@@ -12960,7 +12969,7 @@ spells:
     animation:    879
     enmity:       {cumulative: 20, volatile: 80}
 
-  geo-wilt:
+  geo_wilt:
     id:           817
     group:        geomancy
     family:       geo_debuff
@@ -12978,7 +12987,7 @@ spells:
     animation:    880
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-frailty:
+  geo_frailty:
     id:           818
     group:        geomancy
     family:       geo_debuff
@@ -12996,7 +13005,7 @@ spells:
     animation:    881
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-fade:
+  geo_fade:
     id:           819
     group:        geomancy
     family:       geo_debuff
@@ -13014,7 +13023,7 @@ spells:
     animation:    882
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-malaise:
+  geo_malaise:
     id:           820
     group:        geomancy
     family:       geo_debuff
@@ -13032,7 +13041,7 @@ spells:
     animation:    883
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-slip:
+  geo_slip:
     id:           821
     group:        geomancy
     family:       geo_debuff
@@ -13050,7 +13059,7 @@ spells:
     animation:    884
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-torpor:
+  geo_torpor:
     id:           822
     group:        geomancy
     family:       geo_debuff
@@ -13068,7 +13077,7 @@ spells:
     animation:    885
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-vex:
+  geo_vex:
     id:           823
     group:        geomancy
     family:       geo_debuff
@@ -13086,7 +13095,7 @@ spells:
     animation:    886
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-languor:
+  geo_languor:
     id:           824
     group:        geomancy
     family:       geo_debuff
@@ -13104,7 +13113,7 @@ spells:
     animation:    887
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-slow:
+  geo_slow:
     id:           825
     group:        geomancy
     family:       geo_debuff
@@ -13122,7 +13131,7 @@ spells:
     animation:    888
     enmity:       {cumulative: 240, volatile: 100}
 
-  geo-paralysis:
+  geo_paralysis:
     id:           826
     group:        geomancy
     family:       geo_debuff
@@ -13140,7 +13149,7 @@ spells:
     animation:    889
     enmity:       {cumulative: 1, volatile: 300}
 
-  geo-gravity:
+  geo_gravity:
     id:           827
     group:        geomancy
     family:       geo_debuff
@@ -13985,7 +13994,7 @@ spells:
     animation:           966
     enmity:              {cumulative: 100, volatile: 240}
 
-  ltng_threnody_ii:
+  lightning_threnody_ii:
     id:                  875
     group:               song
     family:              lightning_threnody
@@ -14401,7 +14410,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  ajido-marujido:
+  ajido_marujido:
     id:          904
     group:       trust
     element:     light
@@ -14701,7 +14710,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  d_shantotto:
+  domina_shantotto:
     id:          934
     group:       trust
     element:     light
@@ -14721,7 +14730,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  karaha-baruha:
+  karaha_baruha:
     id:          936
     group:       trust
     element:     light
@@ -14881,7 +14890,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  koru-moru:
+  koru_moru:
     id:          952
     group:       trust
     element:     light
@@ -14901,7 +14910,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  i_shield_uc:
+  invincible_shield_uc:
     id:          954
     group:       trust
     element:     light
@@ -14971,7 +14980,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  kukki-chebukki:
+  kukki_chebukki:
     id:          961
     group:       trust
     element:     light
@@ -15121,7 +15130,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  kayeel-payeel:
+  kayeel_payeel:
     id:          976
     group:       trust
     element:     light
@@ -15131,7 +15140,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  robel-akbel:
+  robel_akbel:
     id:          977
     group:       trust
     element:     light
@@ -15151,7 +15160,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  selh_teus:
+  selhteus:
     id:          979
     group:       trust
     element:     light
@@ -15161,7 +15170,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  yoran-oran_uc:
+  yoran_oran_uc:
     id:          980
     group:       trust
     element:     light
@@ -15241,7 +15250,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  makki-chebukki:
+  makki_chebukki:
     id:          988
     group:       trust
     element:     light
@@ -15371,7 +15380,7 @@ spells:
     targets:     [self]
     animation:   939
 
-  matsui-p:
+  matsui_p:
     id:          1003
     group:       trust
     element:     light

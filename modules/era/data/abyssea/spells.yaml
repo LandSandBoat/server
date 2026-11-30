@@ -138,13 +138,13 @@ spells:
   sleep_ii:     {enmity: {cumulative: 480, volatile: 480}}
   gravity:      {enmity: {cumulative: 1, volatile: 80}}
   dispel:       {enmity: {cumulative: 320, volatile: 320}}
-  absorb-str:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-dex:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-vit:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-int:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-mnd:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-chr:   {enmity: {cumulative: 1, volatile: 640}}
-  absorb-agi:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_str:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_dex:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_vit:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_int:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_mnd:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_chr:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_agi:   {enmity: {cumulative: 1, volatile: 640}}
 
   # Songs
   foe_requiem:        {enmity: {cumulative: 100, volatile: 240}}

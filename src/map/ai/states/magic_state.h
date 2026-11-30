@@ -36,7 +36,7 @@ enum MAGICFLAGS
 class CMagicState : public CState
 {
 public:
-    CMagicState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, SpellID spellid, uint8 flags = 0);
+    CMagicState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, xi::Spell spellid, uint8 flags = 0);
 
     auto init() -> StateErrorOr<void> override;
 
@@ -62,7 +62,7 @@ protected:
     // Shadows CState::m_PEntity
     CBattleEntity* const m_PEntity;
 
-    const SpellID           m_spellId;
+    const xi::Spell         m_spellId;
     std::unique_ptr<CSpell> m_PSpell;
     timer::duration         m_castTime{};
     position_t              m_startPos;

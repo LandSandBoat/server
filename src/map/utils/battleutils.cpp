@@ -5613,7 +5613,7 @@ auto CalculateSpellCost(CBattleEntity* PEntity, CSpell* PSpell) -> uint16
 
     bool   applyArts = true;
     uint16 base      = PSpell->getMPCost();
-    if (PSpell->getID() == SpellID::Embrava || PSpell->getID() == SpellID::Kaustra) // Embrava/Kaustra
+    if (PSpell->getID() == xi::Spell::Embrava || PSpell->getID() == xi::Spell::Kaustra) // Embrava/Kaustra
     {
         base = (uint16)(PEntity->health.maxmp * 0.2);
     }
@@ -5743,13 +5743,13 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
         // The following modifiers are not multiplicative - as such they must be applied last.
         if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
         {
-            if (PSpell->getID() == SpellID::Magic_Finale) // apply Finale recast merits
+            if (PSpell->getID() == xi::Spell::MagicFinale) // apply Finale recast merits
             {
                 recast -= std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(xi::Merit::FinaleRecast, PChar));
             }
 
-            if (PSpell->getID() == SpellID::Foe_Lullaby || PSpell->getID() == SpellID::Foe_Lullaby_II || PSpell->getID() == SpellID::Horde_Lullaby ||
-                PSpell->getID() == SpellID::Horde_Lullaby_II) // apply Lullaby recast merits
+            if (PSpell->getID() == xi::Spell::FoeLullaby || PSpell->getID() == xi::Spell::FoeLullabyIi || PSpell->getID() == xi::Spell::HordeLullaby ||
+                PSpell->getID() == xi::Spell::HordeLullabyIi) // apply Lullaby recast merits
             {
                 recast -= std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(xi::Merit::LullabyRecast, PChar));
             }

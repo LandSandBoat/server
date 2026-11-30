@@ -52,7 +52,7 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CAIContainer);
 
-    auto Cast(const EntityId& target, SpellID spellid) const -> bool;
+    auto Cast(const EntityId& target, xi::Spell spellid) const -> bool;
     auto Engage(const EntityId& target) const -> bool;
     auto ChangeTarget(const EntityId& target) const -> bool;
     auto Disengage() const -> bool;
@@ -71,7 +71,7 @@ public:
     //
 
     auto Internal_Engage(EntityId target) -> bool;
-    auto Internal_Cast(EntityId target, SpellID spellid) -> bool;
+    auto Internal_Cast(EntityId target, xi::Spell spellid) -> bool;
     auto Internal_ChangeTarget(const EntityId& target) const -> bool;
     auto Internal_Disengage() const -> bool;
     auto Internal_WeaponSkill(const EntityId& target, uint16 wsid) -> bool;

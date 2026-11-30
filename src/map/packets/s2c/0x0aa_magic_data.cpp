@@ -36,9 +36,9 @@ GP_SERV_COMMAND_MAGIC_DATA::GP_SERV_COMMAND_MAGIC_DATA(const CCharEntity* PChar)
     // A Monipulator lists its Trusts, and only the spells its species can cast.
     if (PChar->m_PMonstrosity)
     {
-        for (uint16 spellId = 0; spellId < static_cast<uint16>(SpellID::Shantotto); ++spellId)
+        for (uint16 spellId = 0; spellId < static_cast<uint16>(xi::Spell::Shantotto); ++spellId)
         {
-            auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellId));
+            auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellId));
             if (PSpell == nullptr || !monstrosity::ListsSpell(PChar, PSpell))
             {
                 packet.MagicDataTbl[spellId / 8] &= static_cast<uint8_t>(~(1 << (spellId % 8)));

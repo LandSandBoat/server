@@ -116,7 +116,7 @@ void GP_CLI_COMMAND_EXTENDED_JOB::process(MapSession* PSession, CCharEntity* PCh
                     spellInQuestion = bluData.Spells[i];
                     spellIndex      = static_cast<int8>(i);
                     auto* spell     = static_cast<CBlueSpell*>(spell::GetSpell(
-                        static_cast<SpellID>(spellInQuestion + 0x200))); // the spells in this packet are offsetted by 0x200 from their spell IDs.
+                        static_cast<xi::Spell>(spellInQuestion + 0x200))); // the spells in this packet are offsetted by 0x200 from their spell IDs.
 
                     if (spell != nullptr)
                     {
@@ -160,7 +160,7 @@ void GP_CLI_COMMAND_EXTENDED_JOB::process(MapSession* PSession, CCharEntity* PCh
             if (spellIndex != -1 && spellInQuestion != 0)
             {
                 CBlueSpell* spell = static_cast<CBlueSpell*>(spell::GetSpell(
-                    static_cast<SpellID>(spellInQuestion + 0x200))); // the spells in this packet are offsetted by 0x200 from their spell IDs.
+                    static_cast<xi::Spell>(spellInQuestion + 0x200))); // the spells in this packet are offsetted by 0x200 from their spell IDs.
 
                 if (spell != nullptr)
                 {
@@ -196,7 +196,7 @@ void GP_CLI_COMMAND_EXTENDED_JOB::process(MapSession* PSession, CCharEntity* PCh
         {
             if (PChar->m_SetBlueSpells[i] != 0)
             {
-                const auto spellId = static_cast<SpellID>(PChar->m_SetBlueSpells[i] + 0x200);
+                const auto spellId = static_cast<xi::Spell>(PChar->m_SetBlueSpells[i] + 0x200);
                 auto*      PSpell  = spell::GetSpell(spellId);
                 if (auto* PBlueSpell = dynamic_cast<CBlueSpell*>(PSpell))
                 {

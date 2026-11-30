@@ -41,7 +41,7 @@
 #include "utils/blueutils.h"
 #include "utils/dataset_loader.h"
 
-CSpell::CSpell(SpellID id)
+CSpell::CSpell(xi::Spell id)
 : m_ID(id)
 {
 }
@@ -62,12 +62,12 @@ auto CSpell::getTotalTargets() const -> uint16
     return m_totalTargets;
 }
 
-void CSpell::setID(SpellID id)
+void CSpell::setID(xi::Spell id)
 {
     m_ID = id;
 }
 
-auto CSpell::getID() -> SpellID
+auto CSpell::getID() -> xi::Spell
 {
     return m_ID;
 }
@@ -183,40 +183,40 @@ auto CSpell::hasMPCost() -> bool
 
 auto CSpell::isHeal() -> bool
 {
-    return ((getValidTarget() & xi::TargetType::Self) != xi::TargetType::None && getSkillType() == xi::SkillType::HealingMagic) || m_ID == SpellID::Pollen || m_ID == SpellID::Wild_Carrot ||
-           m_ID == SpellID::Healing_Breeze || m_ID == SpellID::Magic_Fruit;
+    return ((getValidTarget() & xi::TargetType::Self) != xi::TargetType::None && getSkillType() == xi::SkillType::HealingMagic) || m_ID == xi::Spell::Pollen || m_ID == xi::Spell::WildCarrot ||
+           m_ID == xi::Spell::HealingBreeze || m_ID == xi::Spell::MagicFruit;
 }
 
 auto CSpell::isCure() -> bool
 {
-    return ((static_cast<uint16>(m_ID) >= 1 && static_cast<uint16>(m_ID) <= 11) || m_ID == SpellID::Cura || m_ID == SpellID::Cura_II ||
-            m_ID == SpellID::Cura_III);
+    return ((static_cast<uint16>(m_ID) >= 1 && static_cast<uint16>(m_ID) <= 11) || m_ID == xi::Spell::Cura || m_ID == xi::Spell::CuraIi ||
+            m_ID == xi::Spell::CuraIii);
 }
 
 auto CSpell::isDebuff() -> bool
 {
     return ((getValidTarget() & xi::TargetType::Enemy) != xi::TargetType::None && getSkillType() == xi::SkillType::EnfeeblingMagic) || m_spellFamily == xi::SpellFamily::EleDot ||
-           m_spellFamily == xi::SpellFamily::Bio || m_ID == SpellID::Stun || m_ID == SpellID::Curse;
+           m_spellFamily == xi::SpellFamily::Bio || m_ID == xi::Spell::Stun || m_ID == xi::Spell::Curse;
 }
 
 auto CSpell::isNa() -> bool
 {
-    return (static_cast<uint16>(m_ID) >= 14 && static_cast<uint16>(m_ID) <= 20) || m_ID == SpellID::Erase;
+    return (static_cast<uint16>(m_ID) >= 14 && static_cast<uint16>(m_ID) <= 20) || m_ID == xi::Spell::Erase;
 }
 
 auto CSpell::isRaise() -> bool
 {
-    return (static_cast<uint16>(m_ID) >= 12 && static_cast<uint16>(m_ID) <= 13) || m_ID == SpellID::Raise_III || m_ID == SpellID::Arise;
+    return (static_cast<uint16>(m_ID) >= 12 && static_cast<uint16>(m_ID) <= 13) || m_ID == xi::Spell::RaiseIii || m_ID == xi::Spell::Arise;
 }
 
 auto CSpell::isSevere() -> bool
 {
-    return m_ID == SpellID::Death || m_ID == SpellID::Impact || m_ID == SpellID::Meteor || m_ID == SpellID::Meteor_II || m_ID == SpellID::Comet;
+    return m_ID == xi::Spell::Death || m_ID == xi::Spell::Impact || m_ID == xi::Spell::Meteor || m_ID == xi::Spell::MeteorIi || m_ID == xi::Spell::Comet;
 }
 
 auto CSpell::canHitShadow() -> bool
 {
-    return m_ID != SpellID::Meteor_II && canTargetEnemy();
+    return m_ID != xi::Spell::MeteorIi && canTargetEnemy();
 }
 
 auto CSpell::dealsDamage() const -> bool
@@ -478,7 +478,7 @@ void LoadSpellList()
     {
         CSpell* PSpell = nullptr;
 
-        const auto id = static_cast<SpellID>(entry.Id);
+        const auto id = entry.Id;
         if (entry.Group == xi::SpellGroup::Blue)
         {
             PSpell = new CBlueSpell(id);
@@ -516,7 +516,7 @@ void LoadSpellList()
         PSpell->setStatusEffect(entry.StatusEffect);
         PSpell->setStatusEffectTier(entry.StatusEffectTier);
 
-        PSpellList[entry.Id] = PSpell;
+        PSpellList[std::to_underlying(entry.Id)] = PSpell;
 
         std::string switchKey = "";
         switch (PSpell->getSpellGroup())
@@ -633,12 +633,12 @@ auto GetSpellByMonsterSkillId(uint16 SkillID) -> CSpell*
 }
 
 // Get Spell By ID
-auto GetSpell(SpellID SpellID) -> CSpell*
+auto GetSpell(xi::Spell spellId) -> CSpell*
 {
-    auto id = static_cast<uint16>(SpellID);
+    const auto id = std::to_underlying(spellId);
     if (id >= MAX_SPELL_ID)
     {
-        ShowWarning("Spell ID (%d) exceeds MAX_SPELL_ID.", static_cast<uint16>(SpellID));
+        ShowWarning("Spell ID (%d) exceeds MAX_SPELL_ID.", static_cast<uint16>(spellId));
         return nullptr;
     }
     // False positive: this is CSpell*, so it's OK
@@ -646,11 +646,11 @@ auto GetSpell(SpellID SpellID) -> CSpell*
     return PSpellList[id];
 }
 
-auto lookupIdByName(const std::string_view name) -> Maybe<SpellID>
+auto lookupIdByName(const std::string_view name) -> Maybe<xi::Spell>
 {
     static const auto byName = []
     {
-        HashMap<std::string, SpellID> names;
+        HashMap<std::string, xi::Spell> names;
         for (auto* PSpell : PSpellList)
         {
             if (PSpell)
@@ -671,9 +671,9 @@ auto lookupIdByName(const std::string_view name) -> Maybe<SpellID>
     return entry->second;
 }
 
-auto CanUseSpell(CBattleEntity* PCaster, SpellID SpellID) -> bool
+auto CanUseSpell(CBattleEntity* PCaster, xi::Spell spellId) -> bool
 {
-    CSpell* spell = GetSpell(SpellID);
+    CSpell* spell = GetSpell(spellId);
     return CanUseSpell(PCaster, spell);
 }
 
@@ -848,7 +848,7 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
 
 // This is a utility method for mobutils, when we want to work out if we can give monsters a spell
 // but they are on an odd job (e.g. PLDs getting -ga3)
-auto CanUseSpellWith(SpellID spellId, xi::Job job, uint8 level) -> bool
+auto CanUseSpellWith(xi::Spell spellId, xi::Job job, uint8 level) -> bool
 {
     if (GetSpell(spellId) != nullptr)
     {
