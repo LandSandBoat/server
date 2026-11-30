@@ -83,4 +83,18 @@ function packetReader.saidMessage(player, messageId)
     return false
 end
 
+-- The params of the last event update (0x05C) since the last clear.
+function packetReader.lastEventUpdate(player)
+    local params
+    for _, packet in ipairs(player.packets:getIncoming()) do
+        if packet.type == 0x05C then
+            params = packetReader.readParams(packet.data, 0x04)
+        end
+    end
+
+    assert(params, 'No event update was sent')
+
+    return params
+end
+
 return packetReader

@@ -345,8 +345,15 @@ xi.conflict.cleanupConflict = function(conflict)
 
     local herald = xi.conflict.getHeraldEntity(zone)
     if herald then
-        herald:setStatus(xi.status.DISAPPEAR)
-        herald:resetLocalVars()
+        -- A speech cut short, or skipped by a recovery replay, leaves him off his post.
+        local heraldPos = zoneInfo.herald.pos
+        herald:clearPath()
+        herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
+
+        if not zoneInfo.keepsHerald then
+            herald:setStatus(xi.status.DISAPPEAR)
+            herald:resetLocalVars()
+        end
     end
 
     for _, rook in ipairs(xi.conflict.getRookEntities(zone)) do
@@ -383,6 +390,16 @@ xi.conflict.offsetPos = function(pos, distance, direction)
     }
 end
 
+-- Ends the line-up cutscene for everyone it is still holding.
+xi.conflict.releaseLinedUpPlayers = function(conflict)
+    for _, player in pairs(conflict:getPlayers()) do
+        if player:getLocalVar(xi.conflict.localVar.IN_EVENT) == 1 then
+            player:release()
+            player:setLocalVar(xi.conflict.localVar.IN_EVENT, 0)
+        end
+    end
+end
+
 -- Awards a best of three round to the side ahead and announces the score. messages holds the
 -- DRAW, ONE_POINT and TWO_POINTS lines. bonusSide, set for the final round only, is the high
 -- scorer's side as the lines name it, which takes two points if it wins.
@@ -409,6 +426,7 @@ xi.conflict.awardRound = function(conflict, round, messages, bonusSide)
     end
 end
 
+-- playerIndex is zero-based. The first in line stands one step out from the Herald and one step along.
 -- results is set at the closing line-up only: { highScorer = the high scorer's entry, or nil }.
 xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, results)
     if player:isInEvent() or player:isDead() then
@@ -437,7 +455,7 @@ xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, re
     local highScorerPetra  = 0
     if highScorer then
         highScorerName   = highScorer:getName()
-        highScorerNation = highScorer:getTeamNation()
+        highScorerNation = xi.conflict.hasNationTeams(highScorer:getConflict()) and highScorer:getTeamNation() or highScorer:getTeamIndex()
         highScorerPetra  = highScorer:getTotalScoredPetras()
     end
 

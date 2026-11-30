@@ -577,6 +577,17 @@ void ConflictInstance::FinishMatch()
         }
     }
 
+    // A match that never fought, such as one cancelled at sign-up, pays nothing.
+    if (!settings_.paysRewards || !combatEverEnabled_)
+    {
+        if (!db::preparedStmt("UPDATE conflict_instances SET state = ? WHERE instanceid = ?", std::to_underlying(xi::ConflictState::PostGame), id_))
+        {
+            ShowErrorFmt("Failed to save the state of match {}.", id_);
+        }
+
+        return;
+    }
+
     // Bars everyone who fought, gone or not, from the next match's priority entry.
     MarkLastMatch();
 

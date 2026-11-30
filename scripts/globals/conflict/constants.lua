@@ -4,6 +4,16 @@
 xi = xi or {}
 xi.conflict = xi.conflict or {}
 
+-- Rules a zone's match adds to Ballista, keyed by zone id. Any of:
+--   onScore(conflict)                       after a team scores
+--   getQuarryMissChance(conflict, chance)   returns the chance a dig finds nothing
+--   getRookMask(conflict)                   returns the rooks in play as a bit mask, 0 for the default
+xi.conflict.hooks = xi.conflict.hooks or {}
+
+xi.conflict.getHooks = function(conflict)
+    return xi.conflict.hooks[conflict:getZoneID()] or {}
+end
+
 -- Wyverns and Griffons sides have lines of their own, which name a side by team index.
 xi.conflict.hasNationTeams = function(conflict)
     return conflict:getTeamAllegiances() < xi.allegiance.WYVERNS
@@ -12,6 +22,7 @@ end
 -- Local var keys. The engine clears PETRA_OFFER itself, so its string must not change.
 xi.conflict.localVar =
 {
+    DIORAMA_GREETED = '[Diorama]Greeted',
     GIVING_SPEECH   = 'GivingSpeech',
     HERALD_CHAT     = '[Conflict]HeraldChat',
     IN_EVENT        = '[Conflict]InEvent',

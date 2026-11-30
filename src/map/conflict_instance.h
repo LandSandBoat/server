@@ -48,6 +48,9 @@ class CCharEntity;
 
 constexpr auto kConflictTeamCount = uint8{ 2 };
 
+// A throw scores at most this many petras. The Diorama MC can pick another limit, or none.
+constexpr auto kDefaultMaxPetrasPerScore = uint8{ 5 };
+
 constexpr auto toOtherTeamIndex(const uint8 teamIdx) -> uint8
 {
     return static_cast<uint8>(kConflictTeamCount - 1 - teamIdx);
@@ -68,6 +71,8 @@ struct ConflictSettings
     uint8  tempItemSize        = 0;
     bool   initialTempItems    = false;
     uint16 signupFee           = 0;
+    uint8  maxPetrasPerScore   = kDefaultMaxPetrasPerScore; // 0 is no limit.
+    bool   paysRewards         = true;                      // The Diorama pays nothing.
 
     // A scheduled match runs the Herald sign-up flow. An ad-hoc match skips straight to play.
     bool   isScheduled = true;

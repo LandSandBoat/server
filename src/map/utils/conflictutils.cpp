@@ -259,17 +259,15 @@ void Initialize()
         return;
     }
 
-    if (!isConflictZoneLoaded())
-    {
-        return;
-    }
-
-    isConflictProcess = true;
-
-    // Only scheduled matches are recovered. Each process clears only its own zones.
+    // Only scheduled matches are recovered. Each process clears only its own zones, the Diorama's included.
+    auto adHocZones = std::vector<xi::ZoneId>{ xi::ZoneId::DioramaAbdhaljsGhelsba };
     for (const auto& slot : ballistaData().rotation)
     {
-        const auto zoneId = slot.zoneId;
+        adHocZones.emplace_back(slot.zoneId);
+    }
+
+    for (const auto zoneId : adHocZones)
+    {
         if (zoneutils::GetZone(zoneId) == nullptr)
         {
             continue;
@@ -280,6 +278,13 @@ void Initialize()
             ShowErrorFmt("Failed to clean up ad hoc Conflict matches in zone {}.", std::to_underlying(zoneId));
         }
     }
+
+    if (!isConflictZoneLoaded())
+    {
+        return;
+    }
+
+    isConflictProcess = true;
 
     const auto date = currentVanaDate();
 

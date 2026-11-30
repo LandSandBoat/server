@@ -32,16 +32,6 @@ local function walkHerald(herald, pos)
     herald:pathTo(pos.x, pos.y, pos.z, bit.bor(xi.path.flag.SCRIPT, xi.path.flag.SLIDE))
 end
 
--- Ends the line-up cutscene for everyone it is still holding.
-local function releaseLinedUpPlayers(conflict)
-    for _, player in pairs(conflict:getPlayers()) do
-        if player:getLocalVar('[Conflict]InEvent') == 1 then
-            player:release()
-            player:setLocalVar('[Conflict]InEvent', 0)
-        end
-    end
-end
-
 -- The Herald steps three yalms out from his post to address the line-up.
 local function beginSpeech(herald, heraldPos)
     herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 1)
@@ -286,7 +276,7 @@ xi.conflict.setupLineupTimeline = function(conflict, timestamp)
     -- Important, so a recovery replay still frees the Herald and the line-up.
     timeline:offsetSeconds(5):addImportantEvent(function()
         herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 0)
-        releaseLinedUpPlayers(conflict)
+        xi.conflict.releaseLinedUpPlayers(conflict)
         conflict:setLevelRestrictionEnabled(true)
     end)
 end
@@ -622,7 +612,7 @@ xi.conflict.setupConclusionTimeline = function(conflict)
     timeline:addImportantEvent(function()
         herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
         herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 0)
-        releaseLinedUpPlayers(conflict)
+        xi.conflict.releaseLinedUpPlayers(conflict)
     end)
 
     -- Remind everyone to collect a reward, until every entry is finalised.
