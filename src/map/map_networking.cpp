@@ -264,6 +264,9 @@ auto MapNetworking::recv_parse(uint8* buff, size_t* buffsize, MapSession*& PSess
 
     if (checksumResult == 0)
     {
+        // parse() reads sub-packets to *buffsize, so drop the checked MD5, as the encrypted path does
+        *buffsize = size - 16;
+
         uint16 packetID = ref<uint16>(buff, FFXI_HEADER_SIZE) & 0x1FF;
 
         if (packetID != 0x00A)
@@ -272,7 +275,7 @@ auto MapNetworking::recv_parse(uint8* buff, size_t* buffsize, MapSession*& PSess
         }
 
         // Not big enough to be 0x00A
-        if (size < (FFXI_HEADER_SIZE + sizeof(GP_CLI_LOGIN)))
+        if (*buffsize < (FFXI_HEADER_SIZE + sizeof(GP_CLI_LOGIN)))
         {
             return -1;
         }
@@ -533,6 +536,9 @@ auto MapNetworking::parse(uint8* buff, size_t* buffsize, MapSession* PSession) -
     uint16 SmallPD_Type = 0;
     uint16 SmallPD_Code = ref<uint16>(buff, 0);
 
+    // The client can put more packets after a 0x00A, so check the first one, as recv_parse does
+    const bool isLoginDatagram = (ref<uint16>(buff, FFXI_HEADER_SIZE) & 0x1FF) == static_cast<uint16>(PacketC2S::GP_CLI_COMMAND_LOGIN);
+
     // TODO: figure out what exactly the client sends when you're not in a CS. there's no C2S packets being sent via the client,
     // and yet we receive something here. It doesnt look like a valid packet, as it has no size and the type is 0x001 which is not valid.
     // TODO: Should unencrypted 0x00As not tap the timer?
@@ -623,7 +629,7 @@ auto MapNetworking::parse(uint8* buff, size_t* buffsize, MapSession* PSession) -
     {
         // If the client and server have become out of sync, then caching takes place. However, caching
         // zone packets will result in the client never properly connecting. Ignore those specifically.
-        if (SmallPD_Type == static_cast<uint16>(PacketC2S::GP_CLI_COMMAND_LOGIN))
+        if (isLoginDatagram)
         {
             return 0;
         }
