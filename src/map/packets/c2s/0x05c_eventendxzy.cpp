@@ -44,16 +44,14 @@ void GP_CLI_COMMAND_EVENTENDXZY::process(MapSession* PSession, CCharEntity* PCha
     const auto result  = this->EndPara;
     const auto eventId = this->EventPara;
 
-    bool updatePosition = false;
-
     // TODO: Currently the return value for onEventUpdate in Interaction Framework is not received.  Remove
     // the localVar check when this is resolved.
 
-    const int32  updateResult     = luautils::OnEventUpdate(PChar, eventId, result);
-    const uint32 noPositionUpdate = PChar->GetLocalVar("noPosUpdate");
-    updatePosition                = noPositionUpdate == 0 ? updateResult == 1 : false;
-
+    // A 0x05B menu update sets it too, and only this handler reads it, so clear what that left behind.
     PChar->SetLocalVar("noPosUpdate", 0);
+
+    const auto updateResult   = luautils::OnEventUpdate(PChar, eventId, result);
+    const auto updatePosition = PChar->GetLocalVar("noPosUpdate") == 0 && updateResult == 1;
 
     position_t newPos = PChar->loc.p;
 
