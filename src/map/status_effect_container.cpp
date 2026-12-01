@@ -1038,7 +1038,7 @@ auto CStatusEffectContainer::DispelAllStatusEffect(xi::StatusEffectFlag flag) ->
  *                                                                       *
  ************************************************************************/
 
-auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID) -> bool
+auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID) const -> bool
 {
     return std::ranges::any_of(m_StatusEffectSet,
                                [&](const auto& PStatusEffect)
@@ -1047,7 +1047,7 @@ auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID) -> bool
                                });
 }
 
-auto CStatusEffectContainer::HasStatusEffectByFlag(xi::StatusEffectFlag flag) -> bool
+auto CStatusEffectContainer::HasStatusEffectByFlag(xi::StatusEffectFlag flag) const -> bool
 {
     return std::ranges::any_of(m_StatusEffectSet,
                                [&](const auto& PStatusEffect)
@@ -1203,7 +1203,7 @@ void CStatusEffectContainer::RemoveAllRunes()
  *                                                                       *
  ************************************************************************/
 
-auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID, uint16 SubID) -> bool
+auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID, uint16 SubID) const -> bool
 {
     return std::ranges::any_of(m_StatusEffectSet,
                                [&](const auto& PStatusEffect)
@@ -1212,7 +1212,7 @@ auto CStatusEffectContainer::HasStatusEffect(xi::StatusEffect StatusID, uint16 S
                                });
 }
 
-auto CStatusEffectContainer::HasStatusEffect(std::initializer_list<xi::StatusEffect> effects) -> bool
+auto CStatusEffectContainer::HasStatusEffect(std::initializer_list<xi::StatusEffect> effects) const -> bool
 {
     for (auto&& effect_from_set : m_StatusEffectSet)
     {
@@ -2215,7 +2215,7 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
     }
 }
 
-auto CStatusEffectContainer::HasPreventActionEffect(bool ignoreCharm) -> bool
+auto CStatusEffectContainer::HasPreventActionEffect(bool ignoreCharm) const -> bool
 {
     if (ignoreCharm)
     {
@@ -2284,7 +2284,7 @@ auto CStatusEffectContainer::CheckForElevenRoll() -> bool
     return false;
 }
 
-auto CStatusEffectContainer::IsAsleep() -> bool
+auto CStatusEffectContainer::IsAsleep() const -> bool
 {
     return HasStatusEffect({ xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Lullaby });
 }
@@ -2296,7 +2296,7 @@ void CStatusEffectContainer::WakeUp()
     DelStatusEffect(xi::StatusEffect::Lullaby);
 }
 
-auto CStatusEffectContainer::HasBustEffect(uint16 id) -> bool
+auto CStatusEffectContainer::HasBustEffect(uint16 id) const -> bool
 {
     return std::ranges::any_of(m_StatusEffectSet,
                                [&](const auto& PStatusEffect)

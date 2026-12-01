@@ -77,11 +77,11 @@ public:
     void KillAllStatusEffect();
     void HandleEffectGainSideEffects(CStatusEffect* StatusEffect);
 
-    auto HasStatusEffect(xi::StatusEffect StatusID) -> bool;               // We check the presence of the effect
-    auto HasStatusEffect(xi::StatusEffect StatusID, uint16 SubID) -> bool; // Check the presence of an effect with a unique Subid
-    auto HasStatusEffect(std::initializer_list<xi::StatusEffect>) -> bool;
+    auto HasStatusEffect(xi::StatusEffect StatusID) const -> bool;               // We check the presence of the effect
+    auto HasStatusEffect(xi::StatusEffect StatusID, uint16 SubID) const -> bool; // Check the presence of an effect with a unique Subid
+    auto HasStatusEffect(std::initializer_list<xi::StatusEffect>) const -> bool;
     auto HasLevelSyncRestriction() -> bool;
-    auto HasStatusEffectByFlag(xi::StatusEffectFlag flag) -> bool;
+    auto HasStatusEffectByFlag(xi::StatusEffectFlag flag) const -> bool;
 
     auto EraseStatusEffect() -> xi::StatusEffect;                                                             // We delete the first negative effect
     auto HealingWaltz() -> xi::StatusEffect;                                                                  // dancers healing waltz
@@ -116,7 +116,7 @@ public:
     auto GetLowestFreeSlot() -> uint8;                                // returns the lowest free slot for songs/rolls
 
     auto CheckForElevenRoll() -> bool;
-    auto HasBustEffect(uint16 id) -> bool;
+    auto HasBustEffect(uint16 id) const -> bool;
 
     auto GetActiveManeuverCount() -> uint8;
     void RemoveOldestManeuver();
@@ -132,8 +132,8 @@ public:
     void RemoveAllRunes();
 
     void WakeUp(); // remove sleep effects
-    auto IsAsleep() -> bool;
-    auto HasPreventActionEffect(bool ignoreCharm = false) -> bool; // checks if owner has an effect that prevents actions, like stun, petrify, sleep etc
+    auto IsAsleep() const -> bool;
+    auto HasPreventActionEffect(bool ignoreCharm = false) const -> bool; // checks if owner has an effect that prevents actions, like stun, petrify, sleep etc
 
     auto GetConfrontationEffect() -> uint16;              // gets confrontation number (bcnm, confrontation, campaign, reive mark)
     auto GetConfrontationSubPower() const -> uint16;      // Fenced content GateId
