@@ -33,6 +33,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.ftp3000       = 2.359375
     params.ftpAzure      = 2.609375
     params.baseDamageCap = 73
+    params.attackMult    = 1.4
 
     params.str_wsc = 0.2
     params.dex_wsc = 0.2
