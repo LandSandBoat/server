@@ -1,0 +1,5 @@
+## LandSandBoat Changelog (2026-12-02)
+- [module] move era zone sql to yaml and add era zone data [[#12028](https://github.com/LandSandBoat/server/pull/12028), [patch](https://github.com/LandSandBoat/server/pull/12028.patch)] (KiplingFFXI, Kipling)
+- [lua] add missing attack multiplier to frenetic rip [[#12027](https://github.com/LandSandBoat/server/pull/12027), [patch](https://github.com/LandSandBoat/server/pull/12027.patch)] (WinterSolstice8)
+- Fix 0x00a retry resending a stale reply forever [[#12026](https://github.com/LandSandBoat/server/pull/12026), [patch](https://github.com/LandSandBoat/server/pull/12026.patch)] (sruon, JD Smith)
+- [quests] fix embers of his past content tags [[#12025](https://github.com/LandSandBoat/server/pull/12025), [patch](https://github.com/LandSandBoat/server/pull/12025.patch)] (KiplingFFXI, Kipling)
