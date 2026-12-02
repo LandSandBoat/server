@@ -796,12 +796,27 @@ auto CalculateAutomatonSkills(CCharEntity* PMaster, uint8 mlvl) -> skills_t&
         }
     }
 
-    const auto meritbonus  = PMaster->PMeritPoints->GetMeritValue(xi::Merit::AutomatonSkills, PMaster);
-    const auto magicBonus  = PMaster->getMod(xi::Mod::AUTO_MAGIC_SKILL);
-    const auto meleeBonus  = PMaster->getMod(xi::Mod::AUTO_MELEE_SKILL);
-    const auto rangedBonus = PMaster->getMod(xi::Mod::AUTO_RANGED_SKILL);
+    auto magicBonus  = PMaster->getMod(xi::Mod::AUTO_MAGIC_SKILL);
+    auto meleeBonus  = PMaster->getMod(xi::Mod::AUTO_MELEE_SKILL);
+    auto rangedBonus = PMaster->getMod(xi::Mod::AUTO_RANGED_SKILL);
 
-    tempSkills.automaton_magic = tempSkills.automaton_magic + magicBonus + meritbonus;
+    // Look up the merits that grants bonuses, apply bonus if applicable
+    if (const auto magicBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonMagic)))
+    {
+        magicBonus += PMaster->PMeritPoints->GetMeritValue(*magicBonusMerit, PMaster);
+    }
+
+    if (const auto meleeBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonMelee)))
+    {
+        meleeBonus += PMaster->PMeritPoints->GetMeritValue(*meleeBonusMerit, PMaster);
+    }
+
+    if (const auto rangedBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonRanged)))
+    {
+        rangedBonus += PMaster->PMeritPoints->GetMeritValue(*rangedBonusMerit, PMaster);
+    }
+
+    tempSkills.automaton_magic = tempSkills.automaton_magic + magicBonus;
 
     // copy magic skills into generic skills
     tempSkills.healing    = tempSkills.automaton_magic;
@@ -810,8 +825,8 @@ auto CalculateAutomatonSkills(CCharEntity* PMaster, uint8 mlvl) -> skills_t&
     tempSkills.elemental  = tempSkills.automaton_magic;
     tempSkills.dark       = tempSkills.automaton_magic;
 
-    tempSkills.automaton_ranged = tempSkills.automaton_ranged + meritbonus + rangedBonus;
-    tempSkills.automaton_melee  = tempSkills.automaton_melee + meritbonus + meleeBonus;
+    tempSkills.automaton_ranged = tempSkills.automaton_ranged + rangedBonus;
+    tempSkills.automaton_melee  = tempSkills.automaton_melee + meleeBonus;
 
     return tempSkills;
 }
