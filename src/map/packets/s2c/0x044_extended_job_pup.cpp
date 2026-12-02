@@ -66,13 +66,28 @@ GP_SERV_COMMAND_EXTENDED_JOB::PUP::PUP(CCharEntity* PChar, const bool mjob)
         packet.MaxMP = PChar->automatonInfo_.automatonHealth.maxmp;
     }
 
-    const int32  meritbonus = PChar->PMeritPoints->GetMeritValue(xi::Merit::AutomatonSkills, PChar);
-    const uint16 ameCap     = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonMelee, jobLevel);
-    const uint16 ameBonus   = PChar->getMod(xi::Mod::AUTO_MELEE_SKILL) + meritbonus;
-    const uint16 araCap     = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonRanged, jobLevel);
-    const uint16 araBonus   = PChar->getMod(xi::Mod::AUTO_RANGED_SKILL) + meritbonus;
-    const uint16 amaCap     = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonMagic, jobLevel);
-    const uint16 amaBonus   = PChar->getMod(xi::Mod::AUTO_MAGIC_SKILL) + meritbonus;
+    const uint16 ameCap   = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonMelee, jobLevel);
+    uint16       ameBonus = PChar->getMod(xi::Mod::AUTO_MELEE_SKILL);
+    const uint16 araCap   = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonRanged, jobLevel);
+    uint16       araBonus = PChar->getMod(xi::Mod::AUTO_RANGED_SKILL);
+    const uint16 amaCap   = puppetutils::getSkillCap(PChar, xi::SkillType::AutomatonMagic, jobLevel);
+    uint16       amaBonus = PChar->getMod(xi::Mod::AUTO_MAGIC_SKILL);
+
+    // Look up the merits that grants bonuses, apply bonus if applicable
+    if (const auto magicBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonMagic)))
+    {
+        amaBonus += PChar->PMeritPoints->GetMeritValue(*magicBonusMerit, PChar);
+    }
+
+    if (const auto meleeBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonMelee)))
+    {
+        ameBonus += PChar->PMeritPoints->GetMeritValue(*meleeBonusMerit, PChar);
+    }
+
+    if (const auto rangedBonusMerit = meritNameSpace::GetSkillMerit(static_cast<xi::SkillType>(xi::SkillType::AutomatonRanged)))
+    {
+        araBonus += PChar->PMeritPoints->GetMeritValue(*rangedBonusMerit, PChar);
+    }
 
     packet.MeleeSkill     = std::min<uint16>(ameCap, PChar->RealSkills.skill[static_cast<uint8>(xi::SkillType::AutomatonMelee)] / 10) + ameBonus;
     packet.MeleeSkillCap  = ameCap + ameBonus;
