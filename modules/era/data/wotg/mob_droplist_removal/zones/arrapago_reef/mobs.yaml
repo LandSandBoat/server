@@ -1,0 +1,16 @@
+# The Timeworn Talisman drop added in the March 23, 2010 version update is removed.
+# Source: https://wiki.ffo.jp/html/19584.html
+
+templates:
+  Ephramadian_Shade_cor:
+    loot:
+      drops: null
+  Ephramadian_Shade_mnk:
+    loot:
+      drops: null
+  Ephramadian_Shade_rdm:
+    loot:
+      drops: null
+  Ephramadian_Shade_rng:
+    loot:
+      drops: null

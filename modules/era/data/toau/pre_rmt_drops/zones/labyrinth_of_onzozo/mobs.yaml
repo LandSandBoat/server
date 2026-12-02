@@ -1,0 +1,19 @@
+# Lord of Onzozo drops Kraken Club before the December 19, 2006 version update.
+# Octave Club took its place in the March 8, 2007 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20061219j0YTK1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20061219WH3cX1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11/20070308WcNCn1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20070308c2bbd1/detail.html
+
+templates:
+  Lord_of_Onzozo:
+    loot:
+      drops:
+        - chance: always
+          item:   shall_shell
+        - chance: common
+          item:   shall_shell
+        - chance: common
+          item:   shall_shell
+        - chance: rare
+          item:   kraken_club

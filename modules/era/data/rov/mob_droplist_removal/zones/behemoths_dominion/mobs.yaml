@@ -1,0 +1,35 @@
+# The Behemoth Meat drop added in the September 16, 2015 version update is removed.
+# Source: https://wiki.ffo.jp/html/34744.html
+
+templates:
+  King_Behemoth:
+    loot:
+      drops:
+        - chance: always
+          item:   behemoth_hide
+        - chance: common
+          item:   behemoth_hide
+        - chance: always
+          item:   behemoth_horn
+        - chance: very_common
+          item:   square_of_shining_cloth
+        - chance: common
+          item:   behemoth_horn
+        - chance: very_common
+          item:   behemoth_tongue
+        - chance: always
+          one_of:
+            wyrmal_abjuration_head:   31
+            aquarian_abjuration_feet: 23
+            earthen_abjuration_legs:  23
+            martial_abjuration_legs:  23
+        - chance: uncommon
+          one_of:
+            wyrmal_abjuration_head:   31
+            aquarian_abjuration_feet: 23
+            earthen_abjuration_legs:  23
+            martial_abjuration_legs:  23
+        - chance: always
+          one_of:
+            pixie_earring:  95
+            defending_ring:  5

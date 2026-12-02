@@ -1,0 +1,31 @@
+# The Moblin Oil drop added in the June 17, 2014 version update is removed.
+# Source: https://wiki.ffo.jp/html/31505.html
+
+templates:
+  Troll_Sabreur:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   puppetmasters_testimony
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_pauldron
+  Troll_Shieldbearer:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   puppetmasters_testimony
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Troll_Surveillant:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   puppetmasters_testimony
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_pauldron

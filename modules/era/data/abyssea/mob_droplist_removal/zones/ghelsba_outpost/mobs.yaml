@@ -1,0 +1,8 @@
+# Vial of Fiend Blood is removed, as in earlier LSB era data with no source.
+
+templates:
+  Cheiroptera_GO:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing

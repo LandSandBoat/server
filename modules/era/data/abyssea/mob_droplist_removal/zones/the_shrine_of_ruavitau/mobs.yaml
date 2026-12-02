@@ -1,0 +1,44 @@
+# Each stone drops once before the December 7, 2010 version update.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/6024/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/6035/detail.html
+# Source: https://wiki.ffo.jp/html/275.html
+
+templates:
+  Faust:
+    loot:
+      drops:
+        - chance: always
+          item:   summerstone
+        - chance: common
+          item:   oblation_abjuration
+        - chance: uncommon
+          item:   tonbo-giri
+  Mother_Globe:
+    loot:
+      drops:
+        - chance: always
+          item:   springstone
+        - chance: common
+          item:   libation_abjuration
+        - chance: uncommon
+          item:   shiranui
+  Olla_Grande:
+    loot:
+      drops:
+        - chance: always
+          item:   winterstone
+        - chance: common
+          item:   libation_abjuration
+        - chance: uncommon
+          item:   skofnung
+        - chance: rare
+          item:   freyas_tear
+  Ullikummi:
+    loot:
+      drops:
+        - chance: always
+          item:   autumnstone
+        - chance: common
+          item:   oblation_abjuration
+        - chance: uncommon
+          item:   ulfhedinn_axe

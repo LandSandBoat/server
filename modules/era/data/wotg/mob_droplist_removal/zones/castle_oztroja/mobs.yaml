@@ -1,0 +1,14 @@
+# The Scroll of Auspice drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Yagudo_Abbot:
+    loot:
+      drops:
+        - chance: common
+          item:   canteen_of_yagudo_holy_water
+        - chance: very_rare
+          item:   scroll_of_reraise
+        - chance: super_rare
+          item:   white_cloak

@@ -1,0 +1,22 @@
+# Drops added in the March 23, 2010 and June 14, 2012 version updates are removed.
+# Source: https://wiki.ffo.jp/html/19538.html
+
+templates:
+  Woodtroll_Dark_Knight:
+    # Plumbago was added in the March 23, 2010 version update.
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update, see era/data/abyssea/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace
+  Woodtroll_Warrior:
+    # Plumbago was added in the March 23, 2010 version update.
+    # Puppetmaster's Testimony was added in the June 14, 2012 version update, see era/data/abyssea/mob_droplist_removal.
+    loot:
+      drops:
+        - chance: rare
+          item:   halvung_brass_key
+        - chance: very_rare
+          item:   troll_vambrace

@@ -1,0 +1,34 @@
+# The Blue Mage's Testimony drop added in the June 14, 2012 version update is removed.
+# Source: https://forum.square-enix.com/ffxi/threads/24154
+# Source: https://forum.square-enix.com/ffxi/threads/24155-June-14-2012-%28JST%29-Version-Update
+# Source: https://wiki.ffo.jp/html/14493.html
+
+templates:
+  Mamool_Ja_Savant:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   mamook_tanscale_key
+        - chance: very_rare
+          item:   mamool_ja_collar
+  Mamool_Ja_Sophist:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   mamook_tanscale_key
+        - chance: very_rare
+          item:   mamool_ja_collar
+  Mamool_Ja_Spearman:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   mamook_tanscale_key
+        - chance: very_rare
+          item:   mamool_ja_helmet
+  Mamool_Ja_Zenist:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   mamook_tanscale_key
+        - chance: very_rare
+          item:   mamool_ja_collar

@@ -1,0 +1,16 @@
+# Argus drops Peacock Charm in place of Peacock Amulet before the July 19, 2005 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20050714ukUuR2/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20050715Pm01B1/detail.html
+
+templates:
+  Argus:
+    loot:
+      drops:
+        - chance: always
+          item:   vial_of_mercury
+        - chance: very_common
+          item:   hecteyes_eye
+        - chance: very_common
+          item:   hecteyes_eye
+        - chance: very_common
+          item:   peacock_charm

@@ -1,0 +1,18 @@
+# Roc drops Healing Staff in place of Dryad Staff before the March 8, 2007 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20070308WcNCn1/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20070308c2bbd1/detail.html
+
+templates:
+  Roc:
+    loot:
+      drops:
+        - chance: always
+          item:   reraiser
+        - chance: always
+          item:   vile_elixir
+        - chance: always
+          item:   crimson_blade
+        - chance: common
+          item:   healing_staff
+        - chance: rare
+          item:   damascus_ingot

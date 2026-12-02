@@ -1,0 +1,13 @@
+# Vial of Fiend Blood is removed, as in earlier LSB era data with no source.
+
+templates:
+  Ancient_Bat_Qufim:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing
+  Glow_Bat:
+    loot:
+      drops:
+        - chance: common
+          item:   bat_wing

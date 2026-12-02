@@ -1,0 +1,96 @@
+# Drops added in the July 21, 2009 and March 23, 2010 version updates are removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4741/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4742/detail.html
+# Source: https://wiki.ffo.jp/html/17677.html
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5334/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5338/detail.html
+
+templates:
+  Brass_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: common
+          item:   shell_bug
+        - chance: rare
+          item:   palborough_chest_key
+        - chance: very_rare
+          item:   brass_subligar
+        - chance: very_rare
+          item:   brass_cap
+        - chance: very_rare
+          item:   brass_leggings
+        - chance: very_rare
+          item:   brass_mittens
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Copper_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    # Snapping Mole was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   palborough_chest_key
+        - chance: rare
+          item:   darksteel_engraving
+        - chance: very_rare
+          item:   brass_subligar
+        - chance: very_rare
+          item:   brass_cap
+        - chance: very_rare
+          item:   brass_leggings
+        - chance: very_rare
+          item:   brass_mittens
+  Greater_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: common
+          item:   silver_name_tag
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Old_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    # Snapping Mole was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   palborough_chest_key
+        - chance: very_rare
+          item:   brass_subligar
+        - chance: very_rare
+          item:   brass_cap
+        - chance: very_rare
+          item:   brass_leggings
+        - chance: very_rare
+          item:   brass_mittens
+        - chance: uncommon
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Onyx_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   poets_circlet
+        - chance: very_rare
+          item:   linen_cuffs
+        - chance: very_rare
+          item:   linen_slops
+        - chance: very_rare
+          item:   holly_clogs
+        - chance: common
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
+  Veteran_Quadav:
+    # Quadav Backscale was added in the July 21, 2009 version update.
+    loot:
+      drops:
+        - chance: very_rare
+          item:   faceguard
+        - chance: very_rare
+          item:   scale_finger_gauntlets
+        - chance: very_rare
+          item:   scale_cuisses
+        - chance: very_rare
+          item:   scale_greaves
+        - chance: common
+          one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]

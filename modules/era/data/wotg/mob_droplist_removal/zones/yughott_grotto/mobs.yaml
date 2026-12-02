@@ -1,0 +1,63 @@
+# The Orcish Armor Plate drop added in the July 21, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4741/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4742/detail.html
+# Source: https://wiki.ffo.jp/html/17676.html
+
+templates:
+  Orcish_Fighter:
+    loot:
+      drops:
+        - chance: common
+          item:   cathedral_tapestry
+        - chance: rare
+          item:   ghelsba_chest_key
+        - chance: rare
+          item:   red_cryptex
+        - chance: very_rare
+          item:   lizard_helm
+        - chance: very_rare
+          item:   lizard_gloves
+        - chance: very_rare
+          item:   lizard_trousers
+        - chance: very_rare
+          item:   lizard_ledelsens
+  Orcish_Grunt:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   scale_greaves
+        - chance: very_rare
+          item:   faceguard
+        - chance: very_rare
+          item:   scale_finger_gauntlets
+        - chance: very_rare
+          item:   scale_cuisses
+  Orcish_Neckchopper:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   scale_greaves
+        - chance: very_rare
+          item:   faceguard
+        - chance: very_rare
+          item:   scale_finger_gauntlets
+        - chance: very_rare
+          item:   scale_cuisses
+  Orcish_Serjeant:
+    loot:
+      drops:
+        - chance: rare
+          item:   ghelsba_chest_key
+        - chance: rare
+          item:   copy_of_the_castle_floor_plans
+  Orcish_Stonechucker:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   leather_bandana
+        - chance: very_rare
+          item:   leather_gloves
+        - chance: very_rare
+          item:   leather_trousers
+        - chance: very_rare
+          item:   leather_highboots

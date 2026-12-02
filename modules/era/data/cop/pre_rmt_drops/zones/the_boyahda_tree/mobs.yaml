@@ -1,0 +1,18 @@
+# Aquarius drops Damascene Cloth before the July 19, 2005 version update.
+# Source: https://www.playonline.com/pcd/update/ff11/20050714ukUuR2/detail.html
+# Source: https://www.playonline.com/pcd/update/ff11us/20050715Pm01B1/detail.html
+
+templates:
+  Aquarius:
+    loot:
+      drops:
+        - chance: always
+          item:   crab_shell
+        - chance: always
+          item:   slice_of_land_crab_meat
+        - chance: always
+          one_of:
+            fransisca: 90
+            nothing:   10
+        - chance: very_rare
+          item:   square_of_damascene_cloth

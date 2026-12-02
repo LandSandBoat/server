@@ -1,0 +1,45 @@
+# Drops added in the April 9, 2009 version update are removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Lagoon_Sahagin:
+    # Scroll of Esuna was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   white_mages_testimony
+        - chance: very_rare
+          item:   scroll_of_banish_iii
+        - chance: very_rare
+          item:   scroll_of_curaga_iv
+        - chance: rare
+          item:   scroll_of_regen_iii
+        - chance: rare
+          item:   scroll_of_shellra_iv
+        - chance: rare
+          item:   scroll_of_cure_v
+        - chance: super_rare
+          item:   coral_fragment
+  Rivulet_Sahagin:
+    # Scroll of Auspice was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   seashell
+        - chance: uncommon
+          item:   elshimo_newt
+        - chance: rare
+          item:   grotto_chest_key
+        - chance: rare
+          item:   scroll_of_regen_ii
+  Spring_Sahagin:
+    # Scroll of Cura was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   elshimo_frog
+        - chance: uncommon
+          item:   shall_shell
+        - chance: very_rare
+          item:   mermaid_body

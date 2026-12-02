@@ -1,0 +1,27 @@
+# Drops added in the April 9, 2009 and March 23, 2010 version updates are removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/5334/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/5338/detail.html
+
+templates:
+  Overgrown_Rose:
+    # Mushroom Locust was added in the March 23, 2010 version update.
+    loot:
+      drops:
+        - chance: very_common
+          item:   malboro_vine
+        - chance: rare
+          item:   wild_pineapple
+        - chance: very_rare
+          item:   lacquer_tree_log
+  River_Sahagin:
+    # Scroll of Cura was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   seashell
+        - chance: uncommon
+          item:   eastern_gem
+        - chance: rare
+          item:   shall_shell

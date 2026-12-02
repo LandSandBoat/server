@@ -1,0 +1,30 @@
+# The Seedspall Lux drop added in the April 9, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+# Source: https://wiki.ffo.jp/html/17257.html
+
+templates:
+  Orcish_Cursemaker:
+    loot:
+      drops: null
+  Orcish_Cursemaker_3:
+    loot:
+      drops: null
+  Orcish_Fighter:
+    loot:
+      drops: null
+  Orcish_Grunt:
+    loot:
+      drops: null
+  Orcish_Neckchopper:
+    loot:
+      drops: null
+  Orcish_Serjeant:
+    loot:
+      drops: null
+  Orcish_Serjeant_3:
+    loot:
+      drops: null
+  Orcish_Stonechucker:
+    loot:
+      drops: null

@@ -1,0 +1,34 @@
+# The Quadav Backscale drop added in the July 21, 2009 version update is removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4741/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4742/detail.html
+# Source: https://wiki.ffo.jp/html/17677.html
+
+templates:
+  Goblin_Ambusher:
+    loot:
+      drops:
+        - chance: common
+          item:   block_of_animal_glue
+        - chance: very_rare
+          item:   dangruf_chest_key
+        - chance: very_rare
+          item:   leather_bandana
+        - chance: very_rare
+          item:   leather_gloves
+        - chance: very_rare
+          item:   leather_trousers
+        - chance: very_rare
+          item:   leather_highboots
+  Goblin_Butcher:
+    loot:
+      drops:
+        - chance: very_rare
+          item:   dangruf_chest_key
+        - chance: very_rare
+          item:   faceguard
+        - chance: very_rare
+          item:   scale_finger_gauntlets
+        - chance: very_rare
+          item:   scale_cuisses
+        - chance: very_rare
+          item:   scale_greaves

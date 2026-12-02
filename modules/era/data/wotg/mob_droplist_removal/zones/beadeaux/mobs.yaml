@@ -1,0 +1,35 @@
+# Drops added in the April 9, 2009 version update are removed.
+# Source: https://www.playonline.com/pcd/verup/ff11/detail/4376/detail.html
+# Source: https://www.playonline.com/pcd/verup/ff11us/detail/4377/detail.html
+
+templates:
+  Garnet_Quadav:
+    # Scroll of Cura was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: uncommon
+          item:   maul
+        - chance: rare
+          item:   scroll_of_reraise
+        - chance: ultra_rare
+          item:   wool_hat
+        - chance: ultra_rare
+          item:   wool_cuffs
+        - chance: ultra_rare
+          item:   wool_slops
+        - chance: ultra_rare
+          item:   chestnut_sabots
+  Topaz_Quadav:
+    # Scroll of Auspice was added in the April 9, 2009 version update.
+    loot:
+      drops:
+        - chance: rare
+          item:   vial_of_quadav_mage_blood
+        - chance: uncommon
+          item:   scroll_of_reraise
+        - chance: ultra_rare
+          item:   black_mitts
+        - chance: ultra_rare
+          item:   white_slacks
+        - chance: ultra_rare
+          item:   moccasins
