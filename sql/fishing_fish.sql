@@ -93,7 +93,7 @@ INSERT INTO `fishing_fish` VALUES (4580,'Coral Butterfly',40,26,10,8,1,1,19,0,0,
 INSERT INTO `fishing_fish` VALUES (887,'Coral Fragment',74,47,13,2,1,1,5,0,0,255,255,0,1,7,1,0,0,0,1,1,200,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4472,'Crayfish',7,24,13,6,1,1,8,0,0,255,255,0,0,2,2,0,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4473,'Crescent Fish',69,28,7,8,1,1,13,0,0,255,255,0,0,0,4,3,0,0,0,1,450,0,'',0,0,0,0);
-INSERT INTO `fishing_fish` VALUES (4528,'Crystal Bass',35,24,7,12,1,1,17,0,0,255,255,0,0,3,2,7,0,0,0,1,1000,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (4528,'Crystal Bass',35,24,7,12,1,1,13,0,0,255,255,0,0,3,2,7,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (1210,'Damp Scroll',20,35,13,2,1,1,1,0,0,255,255,0,0,1,2,0,0,0,1,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4428,'Dark Bass',33,23,7,8,1,1,13,0,0,255,255,0,0,3,1,9,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5447,'Denizanasi',5,28,13,0,1,1,14,0,0,255,255,0,0,1,1,0,0,0,1,1,700,0,'',0,0,0,0);
