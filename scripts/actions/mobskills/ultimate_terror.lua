@@ -30,13 +30,13 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
 
     for i = 1, numToDrain do
         local effect = xi.mobskills.mobDrainAttribute(mob, target, shuffled[i], 15, 0, 60)
-        if effect > 0 then
+        if effect == xi.msg.basic.ATTR_DRAINED then
             drained = drained + 1
         end
     end
 
     if drained > 0 then
-        skill:setMsg(xi.msg.basic.EFFECT_DRAINED)
+        skill:setMsg(xi.msg.basic.ATTR_DRAINED)
     else
         skill:setMsg(xi.msg.basic.SKILL_MISS)
     end
