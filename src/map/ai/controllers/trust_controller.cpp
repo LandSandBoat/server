@@ -571,7 +571,7 @@ auto CTrustController::RangedAttack(const EntityId target) -> bool
     return false;
 }
 
-auto CTrustController::Cast(const EntityId target, SpellID spellid) -> bool
+auto CTrustController::Cast(const EntityId target, xi::Spell spellid) -> bool
 {
     TracyZoneScoped;
 

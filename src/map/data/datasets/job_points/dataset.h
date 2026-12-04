@@ -25,6 +25,7 @@
 #include "data/enums/job.h"
 #include "data/enums/job_point.h"
 #include "data/enums/mod.h"
+#include "data/enums/spell.h"
 
 #include <map>
 #include <string>
@@ -43,8 +44,8 @@ struct JobPointGiftData
 
 struct JobPointGiftSpellData
 {
-    uint16      JobPointsSpent{};
-    std::string Spell{}; // spell_list name
+    uint16    JobPointsSpent{};
+    xi::Spell Spell{};
 };
 
 struct JobPointJobData

@@ -27,6 +27,7 @@
 #include "data/enums/merit.h"
 #include "data/enums/merit_category.h"
 #include "data/enums/skill_type.h"
+#include "data/enums/spell.h"
 
 #include <array>
 #include <cstddef>
@@ -49,7 +50,7 @@ struct MeritData
     std::vector<xi::Job>       Jobs{};
     std::vector<xi::SkillType> Skills{};
     MeritUpgradeCosts          UpgradeCosts{};
-    std::string                Spell{};       // name in spell_list
+    xi::Spell                  Spell{};
     std::string                WeaponSkill{}; // name in weapon_skills
 };
 

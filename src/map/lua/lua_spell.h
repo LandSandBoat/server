@@ -32,8 +32,14 @@ class CSpell;
 namespace xi
 {
 
+enum class Element : uint8_t;
 enum class Job : uint8_t;
 enum class MsgBasic : uint16_t;
+enum class SkillType : uint8_t;
+enum class Spell : uint16_t;
+enum class SpellAoe : uint8_t;
+enum class SpellFamily : uint8_t;
+enum class SpellGroup : uint8_t;
 
 } // namespace xi
 
@@ -54,26 +60,26 @@ public:
     void setMsg(xi::MsgBasic messageID);
     void setModifier(ActionModifier modifier) const;
     void setCritical(bool isCritical) const;
-    void setAoE(uint8 aoe);
+    void setAoE(xi::SpellAoe aoe);
     void setFlag(uint8 flags);
     void setRadius(float radius);
     void setAnimation(uint16 animationID);
     void setCastTime(uint32 casttime);
     void setMPCost(uint16 mpcost);
     auto canTargetEnemy() -> bool;
-    auto getAoE() const -> uint8;
+    auto getAoE() const -> xi::SpellAoe;
     auto isAoE() const -> bool;
     auto isConal() const -> bool;
     auto getRadius() -> float;
     auto tookEffect() -> bool;
     auto getTotalTargets() -> uint16;
     auto getMagicBurstMessage() const -> xi::MsgBasic;
-    auto getElement() -> uint16;
-    auto getID() -> uint16;
+    auto getElement() -> xi::Element;
+    auto getID() -> xi::Spell;
     auto getMPCost() -> uint16;
-    auto getSkillType() -> uint8;
-    auto getSpellGroup() -> uint8;
-    auto getSpellFamily() -> uint8;
+    auto getSkillType() -> xi::SkillType;
+    auto getSpellGroup() -> xi::SpellGroup;
+    auto getSpellFamily() -> xi::SpellFamily;
     auto getFlag() -> uint8;
     auto getLevel(xi::Job jobId) -> uint8;
     auto getCastTime() -> uint32;

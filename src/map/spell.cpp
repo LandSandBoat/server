@@ -23,6 +23,8 @@
 #include <cstring>
 
 #include "common/types/hash_map.h"
+#include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/spells/dataset.h"
 
 #include "lua/luautils.h"
 
@@ -37,8 +39,9 @@
 #include "enums/four_cc.h"
 #include "status_effect_container.h"
 #include "utils/blueutils.h"
+#include "utils/dataset_loader.h"
 
-CSpell::CSpell(SpellID id)
+CSpell::CSpell(xi::Spell id)
 : m_ID(id)
 {
 }
@@ -59,24 +62,28 @@ auto CSpell::getTotalTargets() const -> uint16
     return m_totalTargets;
 }
 
-void CSpell::setID(SpellID id)
+void CSpell::setID(xi::Spell id)
 {
     m_ID = id;
 }
 
-auto CSpell::getID() -> SpellID
+auto CSpell::getID() -> xi::Spell
 {
     return m_ID;
 }
 
 auto CSpell::getJob(xi::Job JobID) -> uint8
 {
-    return (m_job[static_cast<uint8>(JobID)] == CANNOT_USE_SPELL ? 255 : m_job[static_cast<uint8>(JobID)]);
+    return m_job[std::to_underlying(JobID)];
 }
 
-void CSpell::setJob(const std::array<uint8, MAX_JOBTYPE>& jobs)
+void CSpell::setJob(const std::map<xi::Job, uint8>& jobs)
 {
-    m_job = jobs;
+    m_job.fill(255);
+    for (const auto& [job, level] : jobs)
+    {
+        m_job[std::to_underlying(job)] = level;
+    }
 }
 
 auto CSpell::getCastTime() const -> timer::duration
@@ -109,22 +116,22 @@ void CSpell::setName(const std::string& name)
     m_name = name;
 }
 
-auto CSpell::getSpellGroup() const -> SPELLGROUP
+auto CSpell::getSpellGroup() const -> xi::SpellGroup
 {
     return m_spellGroup;
 }
 
-auto CSpell::getSpellFamily() -> SPELLFAMILY
+auto CSpell::getSpellFamily() -> xi::SpellFamily
 {
     return m_spellFamily;
 }
 
-void CSpell::setSpellGroup(SPELLGROUP SpellGroup)
+void CSpell::setSpellGroup(xi::SpellGroup SpellGroup)
 {
     m_spellGroup = SpellGroup;
 }
 
-void CSpell::setSpellFamily(SPELLFAMILY SpellFamily)
+void CSpell::setSpellFamily(xi::SpellFamily SpellFamily)
 {
     m_spellFamily = SpellFamily;
 }
@@ -171,45 +178,45 @@ auto CSpell::tookEffect() const -> bool
 
 auto CSpell::hasMPCost() -> bool
 {
-    return m_spellGroup != SPELLGROUP_SONG && m_spellGroup != SPELLGROUP_NINJUTSU && m_spellGroup != SPELLGROUP_TRUST;
+    return m_spellGroup != xi::SpellGroup::Song && m_spellGroup != xi::SpellGroup::Ninjutsu && m_spellGroup != xi::SpellGroup::Trust;
 }
 
 auto CSpell::isHeal() -> bool
 {
-    return ((getValidTarget() & xi::TargetType::Self) != xi::TargetType::None && getSkillType() == xi::SkillType::HealingMagic) || m_ID == SpellID::Pollen || m_ID == SpellID::Wild_Carrot ||
-           m_ID == SpellID::Healing_Breeze || m_ID == SpellID::Magic_Fruit;
+    return ((getValidTarget() & xi::TargetType::Self) != xi::TargetType::None && getSkillType() == xi::SkillType::HealingMagic) || m_ID == xi::Spell::Pollen || m_ID == xi::Spell::WildCarrot ||
+           m_ID == xi::Spell::HealingBreeze || m_ID == xi::Spell::MagicFruit;
 }
 
 auto CSpell::isCure() -> bool
 {
-    return ((static_cast<uint16>(m_ID) >= 1 && static_cast<uint16>(m_ID) <= 11) || m_ID == SpellID::Cura || m_ID == SpellID::Cura_II ||
-            m_ID == SpellID::Cura_III);
+    return ((static_cast<uint16>(m_ID) >= 1 && static_cast<uint16>(m_ID) <= 11) || m_ID == xi::Spell::Cura || m_ID == xi::Spell::CuraIi ||
+            m_ID == xi::Spell::CuraIii);
 }
 
 auto CSpell::isDebuff() -> bool
 {
-    return ((getValidTarget() & xi::TargetType::Enemy) != xi::TargetType::None && getSkillType() == xi::SkillType::EnfeeblingMagic) || m_spellFamily == SPELLFAMILY_ELE_DOT ||
-           m_spellFamily == SPELLFAMILY_BIO || m_ID == SpellID::Stun || m_ID == SpellID::Curse;
+    return ((getValidTarget() & xi::TargetType::Enemy) != xi::TargetType::None && getSkillType() == xi::SkillType::EnfeeblingMagic) || m_spellFamily == xi::SpellFamily::EleDot ||
+           m_spellFamily == xi::SpellFamily::Bio || m_ID == xi::Spell::Stun || m_ID == xi::Spell::Curse;
 }
 
 auto CSpell::isNa() -> bool
 {
-    return (static_cast<uint16>(m_ID) >= 14 && static_cast<uint16>(m_ID) <= 20) || m_ID == SpellID::Erase;
+    return (static_cast<uint16>(m_ID) >= 14 && static_cast<uint16>(m_ID) <= 20) || m_ID == xi::Spell::Erase;
 }
 
 auto CSpell::isRaise() -> bool
 {
-    return (static_cast<uint16>(m_ID) >= 12 && static_cast<uint16>(m_ID) <= 13) || m_ID == SpellID::Raise_III || m_ID == SpellID::Arise;
+    return (static_cast<uint16>(m_ID) >= 12 && static_cast<uint16>(m_ID) <= 13) || m_ID == xi::Spell::RaiseIii || m_ID == xi::Spell::Arise;
 }
 
 auto CSpell::isSevere() -> bool
 {
-    return m_ID == SpellID::Death || m_ID == SpellID::Impact || m_ID == SpellID::Meteor || m_ID == SpellID::Meteor_II || m_ID == SpellID::Comet;
+    return m_ID == xi::Spell::Death || m_ID == xi::Spell::Impact || m_ID == xi::Spell::Meteor || m_ID == xi::Spell::MeteorIi || m_ID == xi::Spell::Comet;
 }
 
 auto CSpell::canHitShadow() -> bool
 {
-    return m_ID != SpellID::Meteor_II && canTargetEnemy();
+    return m_ID != xi::Spell::MeteorIi && canTargetEnemy();
 }
 
 auto CSpell::dealsDamage() const -> bool
@@ -268,24 +275,14 @@ auto CSpell::canTargetEnemy() const -> bool
     return (getValidTarget() & xi::TargetType::Enemy) != xi::TargetType::None && (getValidTarget() & xi::TargetType::Self) == xi::TargetType::None;
 }
 
-auto CSpell::getAOE() const -> uint8
+auto CSpell::getAOE() const -> xi::SpellAoe
 {
     return m_AOE;
 }
 
-void CSpell::setAOE(uint8 AOE)
+void CSpell::setAOE(const xi::SpellAoe AOE)
 {
     m_AOE = AOE;
-}
-
-auto CSpell::getBase() const -> uint16
-{
-    return m_base;
-}
-
-void CSpell::setBase(uint16 base)
-{
-    m_base = base;
 }
 
 auto CSpell::getValidTarget() const -> xi::TargetType
@@ -296,16 +293,6 @@ auto CSpell::getValidTarget() const -> xi::TargetType
 void CSpell::setValidTarget(xi::TargetType ValidTarget)
 {
     m_ValidTarget = ValidTarget;
-}
-
-auto CSpell::getMultiplier() const -> float
-{
-    return m_multiplier;
-}
-
-void CSpell::setMultiplier(float multiplier)
-{
-    m_multiplier = multiplier;
 }
 
 auto CSpell::getMessage() const -> xi::MsgBasic
@@ -353,12 +340,12 @@ void CSpell::setPrimaryTargetID(uint32 targid)
     m_primaryTargetID = targid;
 }
 
-auto CSpell::getElement() const -> uint16
+auto CSpell::getElement() const -> xi::Element
 {
     return m_element;
 }
 
-void CSpell::setElement(uint16 element)
+void CSpell::setElement(const xi::Element element)
 {
     m_element = element;
 }
@@ -398,12 +385,12 @@ auto CSpell::getModifiedRecast() const -> timer::duration
     return m_modifiedRecastTime;
 }
 
-auto CSpell::getRequirements() const -> uint8
+auto CSpell::getRequirements() const -> xi::SpellRequirement
 {
     return m_requirements;
 }
 
-void CSpell::setRequirements(uint8 requirements)
+void CSpell::setRequirements(const xi::SpellRequirement requirements)
 {
     m_requirements = requirements;
 }
@@ -418,9 +405,9 @@ void CSpell::setFlag(uint8 flag)
     m_flag = flag;
 }
 
-auto CSpell::getContentTag() -> const std::string&
+auto CSpell::getContent() const -> xi::Content
 {
-    return m_contentTag;
+    return m_content;
 }
 
 auto CSpell::getRange() const -> float
@@ -437,32 +424,32 @@ auto CSpell::getFourCC(const bool interrupt) const -> FourCC
 {
     switch (this->getSpellGroup())
     {
-        case SPELLGROUP_WHITE:
+        case xi::SpellGroup::White:
             return interrupt ? FourCC::WhiteMagicInterrupt : FourCC::WhiteMagicCast;
-        case SPELLGROUP_BLACK:
+        case xi::SpellGroup::Black:
             return interrupt ? FourCC::BlackMagicInterrupt : FourCC::BlackMagicCast;
-        case SPELLGROUP_BLUE:
+        case xi::SpellGroup::Blue:
             return interrupt ? FourCC::BlueMagicInterrupt : FourCC::BlueMagicCast;
-        case SPELLGROUP_SONG:
+        case xi::SpellGroup::Song:
             return interrupt ? FourCC::SongMagicInterrupt : FourCC::SongMagicCast;
-        case SPELLGROUP_NINJUTSU:
+        case xi::SpellGroup::Ninjutsu:
             return interrupt ? FourCC::NinjutsuMagicInterrupt : FourCC::NinjutsuMagicCast;
-        case SPELLGROUP_SUMMONING:
+        case xi::SpellGroup::Summoning:
             return interrupt ? FourCC::SummonMagicInterrupt : FourCC::SummonMagicCast;
-        case SPELLGROUP_GEOMANCY:
+        case xi::SpellGroup::Geomancy:
             return interrupt ? FourCC::GeomancyMagicInterrupt : FourCC::GeomancyMagicCast;
-        case SPELLGROUP_TRUST:
+        case xi::SpellGroup::Trust:
             return interrupt ? FourCC::TrustMagicInterrupt : FourCC::TrustMagicCast;
-        case SPELLGROUP_NONE:
+        case xi::SpellGroup::None:
         default:
             // Uh...
             return FourCC::WhiteMagicInterrupt;
     }
 }
 
-void CSpell::setContentTag(const std::string& contentTag)
+void CSpell::setContent(const xi::Content content)
 {
-    m_contentTag = contentTag;
+    m_content = content;
 }
 
 void CSpell::setRange(float range)
@@ -485,15 +472,14 @@ std::map<uint16, uint16>          PMobSkillToBlueSpell; // maps the skill id (ke
 // Load a list of spells
 void LoadSpellList()
 {
-    auto rset = db::preparedStmt("SELECT spellid, name, jobs, `group`, family, validTargets, skill, castTime, recastTime, animation, animationTime, mpCost, "
-                                 "AOE, base, element, zonemisc, multiplier, message, magicBurstMessage, CE, VE, requirements, content_tag, spell_range, radius, status_effect, status_effect_tier "
-                                 "FROM spell_list");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    const auto animationLocks = xi::data::loadDataset<xi::data::datasets::animation_locks::Dataset>();
+
+    for (const auto& entry : xi::data::loadDataset<xi::data::datasets::spells::Dataset>())
     {
         CSpell* PSpell = nullptr;
 
-        const auto id = rset->get<SpellID>("spellid");
-        if (rset->get<SPELLGROUP>("group") == SPELLGROUP_BLUE)
+        const auto id = entry.Id;
+        if (entry.Group == xi::SpellGroup::Blue)
         {
             PSpell = new CBlueSpell(id);
         }
@@ -502,90 +488,75 @@ void LoadSpellList()
             PSpell = new CSpell(id);
         }
 
-        PSpell->setName(rset->get<std::string>("name"));
+        PSpell->setName(entry.Name);
 
-        // Jobs are stored in DB as 22 entries.
-        // Index 0 is reserved for NON, index 23 for MON (both left as 0).
-        std::array<uint8, MAX_JOBTYPE> jobs{};
-        std::array<uint8, 22>          tempJobs{};
-        db::extractFromBlob(rset, "jobs", tempJobs);
-        std::memcpy(&jobs[1], tempJobs.data(), 22);
-        PSpell->setJob(jobs);
+        PSpell->setJob(entry.JobLevels);
 
-        PSpell->setSpellGroup(rset->get<SPELLGROUP>("group"));
-        PSpell->setSpellFamily(rset->get<SPELLFAMILY>("family"));
-        PSpell->setValidTarget(rset->get<xi::TargetType>("validTargets"));
-        PSpell->setSkillType(rset->get<xi::SkillType>("skill"));
-        PSpell->setCastTime(std::chrono::milliseconds(rset->get<uint32>("castTime")));
-        PSpell->setRecastTime(std::chrono::milliseconds(rset->get<uint32>("recastTime")));
-        PSpell->setAnimationID(rset->get<uint16>("animation"));
-        PSpell->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("animationTime")));
-        PSpell->setMPCost(rset->get<uint16>("mpCost"));
-        PSpell->setAOE(rset->get<uint8>("AOE"));
-        PSpell->setBase(rset->get<uint16>("base"));
-        PSpell->setElement(rset->get<uint16>("element"));
-        PSpell->setZoneMisc(rset->get<xi::ZoneMisc>("zonemisc"));
-        PSpell->setMultiplier(rset->get<float>("multiplier"));
-        PSpell->setMessage(rset->get<xi::MsgBasic>("message"));
-        PSpell->setMagicBurstMessage(rset->get<xi::MsgBasic>("magicBurstMessage"));
-        PSpell->setCE(rset->get<int32>("CE"));
-        PSpell->setVE(rset->get<int32>("VE"));
-        PSpell->setRequirements(rset->get<uint8>("requirements"));
-        PSpell->setContentTag(rset->getOrDefault<std::string>("content_tag", ""));
+        PSpell->setSpellGroup(entry.Group);
+        PSpell->setSpellFamily(entry.Family);
+        PSpell->setValidTarget(entry.Targets);
+        PSpell->setSkillType(entry.Skill);
+        PSpell->setCastTime(entry.CastTime);
+        PSpell->setRecastTime(entry.RecastTime);
+        PSpell->setAnimationID(entry.Animation);
+        PSpell->setAnimationTime(animationLocks.find(ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PSpell->setMPCost(entry.MpCost);
+        PSpell->setAOE(entry.Aoe);
+        PSpell->setElement(entry.Element);
+        PSpell->setZoneMisc(entry.ZoneMisc);
+        PSpell->setMessage(entry.Message);
+        PSpell->setMagicBurstMessage(entry.MagicBurstMessage);
+        PSpell->setCE(static_cast<int32>(entry.CumulativeEnmity));
+        PSpell->setVE(static_cast<int32>(entry.VolatileEnmity));
+        PSpell->setRequirements(entry.Requirements);
+        PSpell->setContent(entry.Content);
+        PSpell->setRange(entry.Range);
+        PSpell->setRadius(entry.Radius);
 
-        PSpell->setRange(rset->get<float>("spell_range") / 10);
-        PSpell->setRadius(rset->get<float>("radius") / 10);
+        PSpell->setStatusEffect(entry.StatusEffect);
+        PSpell->setStatusEffectTier(entry.StatusEffectTier);
 
-        if (!rset->isNull("status_effect"))
-        {
-            PSpell->setStatusEffect(rset->get<xi::StatusEffect>("status_effect"));
-        }
-
-        PSpell->setStatusEffectTier(rset->get<uint8>("status_effect_tier"));
-
-        PSpellList[static_cast<uint16>(PSpell->getID())] = PSpell;
-
-        auto filename = fmt::format("./scripts/actions/spells/{}.lua", PSpell->getName());
+        PSpellList[std::to_underlying(entry.Id)] = PSpell;
 
         std::string switchKey = "";
         switch (PSpell->getSpellGroup())
         {
-            case SPELLGROUP_WHITE:
+            case xi::SpellGroup::White:
             {
                 switchKey = "white";
             }
             break;
-            case SPELLGROUP_BLACK:
+            case xi::SpellGroup::Black:
             {
                 switchKey = "black";
             }
             break;
-            case SPELLGROUP_SONG:
+            case xi::SpellGroup::Song:
             {
                 switchKey = "songs";
             }
             break;
-            case SPELLGROUP_NINJUTSU:
+            case xi::SpellGroup::Ninjutsu:
             {
                 switchKey = "ninjutsu";
             }
             break;
-            case SPELLGROUP_SUMMONING:
+            case xi::SpellGroup::Summoning:
             {
                 switchKey = "summoning";
             }
             break;
-            case SPELLGROUP_BLUE:
+            case xi::SpellGroup::Blue:
             {
                 switchKey = "blue";
             }
             break;
-            case SPELLGROUP_GEOMANCY:
+            case xi::SpellGroup::Geomancy:
             {
                 switchKey = "geomancy";
             }
             break;
-            case SPELLGROUP_TRUST:
+            case xi::SpellGroup::Trust:
             {
                 switchKey = "trust";
             }
@@ -597,26 +568,23 @@ void LoadSpellList()
             break;
         }
 
-        filename = fmt::format("./scripts/actions/spells/{}/{}.lua", switchKey, PSpell->getName());
+        const auto filename = fmt::format("./scripts/actions/spells/{}/{}.lua", switchKey, PSpell->getName());
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    rset = db::preparedStmt("SELECT blue_spell_list.spellid, blue_spell_list.mob_skill_id, blue_spell_list.set_points, "
-                            "blue_spell_list.trait_category, blue_spell_list.trait_category_weight, blue_spell_list.primary_sc, "
-                            "blue_spell_list.secondary_sc, blue_spell_list.tertiary_sc, blue_spell_list.knockback, spell_list.content_tag "
-                            "FROM blue_spell_list JOIN spell_list on blue_spell_list.spellid = spell_list.spellid");
+    auto rset = db::preparedStmt("SELECT spellid, mob_skill_id, set_points, trait_category, trait_category_weight, "
+                                 "primary_sc, secondary_sc, tertiary_sc, knockback "
+                                 "FROM blue_spell_list");
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
-        if (!luautils::IsContentEnabled(rset->getOrDefault<std::string>("content_tag", "")))
+        const auto spellId = rset->get<uint16>("spellid");
+        if (spellId >= MAX_SPELL_ID || PSpellList[spellId] == nullptr || PSpellList[spellId]->getSpellGroup() != xi::SpellGroup::Blue)
         {
             continue;
         }
 
-        // Sanity check the spell ID
-        auto spellId = rset->get<uint16>("spellid");
-        if (PSpellList[spellId] == nullptr)
+        if (!luautils::IsContentEnabled(PSpellList[spellId]->getContent()))
         {
-            ShowWarning("spell::LoadSpellList Tried to load nullptr blue spell (%u)", spellId);
             continue;
         }
 
@@ -633,17 +601,14 @@ void LoadSpellList()
         PMobSkillToBlueSpell.insert(std::make_pair(rset->get<uint16>("mob_skill_id"), spellId));
     }
 
-    rset = db::preparedStmt("SELECT spellId, modId, value "
-                            "FROM blue_spell_mods "
-                            "WHERE spellId IN "
-                            "(SELECT spellId FROM spell_list LEFT JOIN blue_spell_list USING (spellId))");
+    rset = db::preparedStmt("SELECT spellId, modId, value FROM blue_spell_mods");
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
         const auto spellId = rset->get<uint16>("spellId");
         const auto modID   = rset->get<xi::Mod>("modId");
         const auto value   = rset->get<int16>("value");
 
-        if (PSpellList[spellId])
+        if (spellId < MAX_SPELL_ID && PSpellList[spellId] && PSpellList[spellId]->getSpellGroup() == xi::SpellGroup::Blue)
         {
             static_cast<CBlueSpell*>(PSpellList[spellId])->addModifier(CModifier(modID, value));
         }
@@ -668,12 +633,12 @@ auto GetSpellByMonsterSkillId(uint16 SkillID) -> CSpell*
 }
 
 // Get Spell By ID
-auto GetSpell(SpellID SpellID) -> CSpell*
+auto GetSpell(xi::Spell spellId) -> CSpell*
 {
-    auto id = static_cast<uint16>(SpellID);
+    const auto id = std::to_underlying(spellId);
     if (id >= MAX_SPELL_ID)
     {
-        ShowWarning("Spell ID (%d) exceeds MAX_SPELL_ID.", static_cast<uint16>(SpellID));
+        ShowWarning("Spell ID (%d) exceeds MAX_SPELL_ID.", static_cast<uint16>(spellId));
         return nullptr;
     }
     // False positive: this is CSpell*, so it's OK
@@ -681,11 +646,11 @@ auto GetSpell(SpellID SpellID) -> CSpell*
     return PSpellList[id];
 }
 
-auto lookupIdByName(const std::string_view name) -> Maybe<SpellID>
+auto lookupIdByName(const std::string_view name) -> Maybe<xi::Spell>
 {
     static const auto byName = []
     {
-        HashMap<std::string, SpellID> names;
+        HashMap<std::string, xi::Spell> names;
         for (auto* PSpell : PSpellList)
         {
             if (PSpell)
@@ -706,9 +671,9 @@ auto lookupIdByName(const std::string_view name) -> Maybe<SpellID>
     return entry->second;
 }
 
-auto CanUseSpell(CBattleEntity* PCaster, SpellID SpellID) -> bool
+auto CanUseSpell(CBattleEntity* PCaster, xi::Spell spellId) -> bool
 {
-    CSpell* spell = GetSpell(SpellID);
+    CSpell* spell = GetSpell(spellId);
     return CanUseSpell(PCaster, spell);
 }
 
@@ -720,8 +685,8 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
         return false;
     }
 
-    bool  usable       = false;
-    uint8 requirements = 0;
+    bool                 usable       = false;
+    xi::SpellRequirement requirements = xi::SpellRequirement::None;
 
     // A Monipulator casts with its species' jobs.
     const auto [mainJob, subJob] = [&]() -> std::pair<xi::Job, xi::Job>
@@ -748,7 +713,7 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
 
         case TYPE_PC:
             // every PC can use trusts
-            if (spell->getSpellGroup() == SPELLGROUP_TRUST || luautils::OnCanUseSpell(PCaster, spell))
+            if (spell->getSpellGroup() == xi::SpellGroup::Trust || luautils::OnCanUseSpell(PCaster, spell))
             {
                 return true;
             }
@@ -761,7 +726,7 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
             if (PCaster->GetMLevel() >= spell->getJob(mainJob))
             {
                 usable = true;
-                if (requirements & SPELLREQ_TABULA_RASA)
+                if ((requirements & xi::SpellRequirement::TabulaRasa) != xi::SpellRequirement::None)
                 {
                     if (!PCaster->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::TabulaRasa))
                     {
@@ -770,14 +735,14 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
                 }
                 if (mainJob == xi::Job::SCH)
                 {
-                    if (requirements & SPELLREQ_ADDENDUM_BLACK)
+                    if ((requirements & xi::SpellRequirement::AddendumBlack) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::AddendumBlack, xi::StatusEffect::Enlightenment }))
                         {
                             usable = false;
                         }
                     }
-                    else if (requirements & SPELLREQ_ADDENDUM_WHITE)
+                    else if ((requirements & xi::SpellRequirement::AddendumWhite) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::AddendumWhite, xi::StatusEffect::Enlightenment }))
                         {
@@ -785,9 +750,9 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
                         }
                     }
                 }
-                if (auto* PChar = dynamic_cast<CCharEntity*>(PCaster); spell->getSpellGroup() == SPELLGROUP_BLUE && PChar)
+                if (auto* PChar = dynamic_cast<CCharEntity*>(PCaster); spell->getSpellGroup() == xi::SpellGroup::Blue && PChar)
                 {
-                    if (requirements & SPELLREQ_UNBRIDLED_LEARNING)
+                    if ((requirements & xi::SpellRequirement::UnbridledLearning) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::UnbridledLearning, xi::StatusEffect::UnbridledWisdom }))
                         {
@@ -806,10 +771,10 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
             }
 
             // Make sure caster has the right sub job and level
-            if (PCaster->GetSLevel() >= spell->getJob(subJob) && !(requirements & SPELLREQ_MAIN_JOB_ONLY))
+            if (PCaster->GetSLevel() >= spell->getJob(subJob) && (requirements & xi::SpellRequirement::MainJobOnly) == xi::SpellRequirement::None)
             {
                 usable = true;
-                if (requirements & SPELLREQ_TABULA_RASA)
+                if ((requirements & xi::SpellRequirement::TabulaRasa) != xi::SpellRequirement::None)
                 {
                     if (!PCaster->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::TabulaRasa))
                     {
@@ -818,14 +783,14 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
                 }
                 if (subJob == xi::Job::SCH)
                 {
-                    if (requirements & SPELLREQ_ADDENDUM_BLACK)
+                    if ((requirements & xi::SpellRequirement::AddendumBlack) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::AddendumBlack, xi::StatusEffect::Enlightenment }))
                         {
                             usable = false;
                         }
                     }
-                    else if (requirements & SPELLREQ_ADDENDUM_WHITE)
+                    else if ((requirements & xi::SpellRequirement::AddendumWhite) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::AddendumWhite, xi::StatusEffect::Enlightenment }))
                         {
@@ -833,9 +798,9 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
                         }
                     }
                 }
-                if (auto* PChar = dynamic_cast<CCharEntity*>(PCaster); spell->getSpellGroup() == SPELLGROUP_BLUE && PChar)
+                if (auto* PChar = dynamic_cast<CCharEntity*>(PCaster); spell->getSpellGroup() == xi::SpellGroup::Blue && PChar)
                 {
-                    if (requirements & SPELLREQ_UNBRIDLED_LEARNING)
+                    if ((requirements & xi::SpellRequirement::UnbridledLearning) != xi::SpellRequirement::None)
                     {
                         if (!PCaster->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::UnbridledLearning, xi::StatusEffect::UnbridledWisdom }))
                         {
@@ -883,7 +848,7 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
 
 // This is a utility method for mobutils, when we want to work out if we can give monsters a spell
 // but they are on an odd job (e.g. PLDs getting -ga3)
-auto CanUseSpellWith(SpellID spellId, xi::Job job, uint8 level) -> bool
+auto CanUseSpellWith(xi::Spell spellId, xi::Job job, uint8 level) -> bool
 {
     if (GetSpell(spellId) != nullptr)
     {

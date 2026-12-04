@@ -31,6 +31,7 @@
 
 enum class ActionReactKind : uint8_t;
 enum class ActionProcSkillChain : uint8_t;
+#include "data/enums/element.h"
 #include "data/enums/weather.h"
 class CMobEntity;
 class CAbility;
@@ -87,19 +88,6 @@ enum SPIKES
     RETALIATION    = 63
 };
 
-enum ELEMENT
-{
-    ELEMENT_NONE    = 0,
-    ELEMENT_FIRE    = 1,
-    ELEMENT_ICE     = 2,
-    ELEMENT_WIND    = 3,
-    ELEMENT_EARTH   = 4,
-    ELEMENT_THUNDER = 5,
-    ELEMENT_WATER   = 6,
-    ELEMENT_LIGHT   = 7,
-    ELEMENT_DARK    = 8
-};
-
 namespace battleutils
 {
 
@@ -137,8 +125,7 @@ auto GetSkillChainEffect(const CBattleEntity* PDefender, uint8 primary, uint8 se
 auto FormSkillchain(const std::list<xi::SkillchainType>& resonance, const std::list<xi::SkillchainType>& skill) -> xi::SkillchainType;
 auto GetSkillchainTier(xi::SkillchainType skillchain) -> uint8;
 auto GetSkillchainSubeffect(xi::SkillchainType skillchain) -> ActionProcSkillChain;
-auto GetSkillchainMinimumResistance(xi::SkillchainType element, CBattleEntity* PDefender, ELEMENT& appliedEle) -> int16;
-auto GetSkillchainMagicElement(xi::SkillchainType skillchain) -> std::vector<ELEMENT>;
+auto GetSkillchainMagicElement(xi::SkillchainType skillchain) -> std::vector<xi::Element>;
 
 auto IsParalyzed(CBattleEntity* PAttacker) -> bool;
 auto IsAbsorbByShadow(CBattleEntity* PDefender, CBattleEntity* PAttacker) -> bool;
@@ -211,7 +198,7 @@ void DirtyExp(CBattleEntity* PDefender, CBattleEntity* PAttacker);
 void RelinquishClaim(CCharEntity* PDefender);
 void ForceDeaggro(CMobEntity* PAttacker, CBattleEntity* PDefender);
 
-auto MagicDmgTaken(CBattleEntity* PDefender, int32 damage, ELEMENT element) -> int32;
+auto MagicDmgTaken(CBattleEntity* PDefender, int32 damage, xi::Element element) -> int32;
 auto PhysicalDmgTaken(CBattleEntity* PDefender, int32 damage, xi::DamageType damageType, bool IsCovered = false) -> int32;
 auto RangedDmgTaken(CBattleEntity* PDefender, int32 damage, xi::DamageType damageType, bool IsCovered = false) -> int32;
 auto CheckAndApplyDamageCap(int32 damage, CBattleEntity* PDefender) -> int32;
@@ -241,10 +228,10 @@ auto HandleTranquilHeart(CBattleEntity* PEntity) -> float;
 
 void assistTarget(CCharEntity* PChar, uint16 TargID);
 
-auto GetDayElement() -> ELEMENT;
+auto GetDayElement() -> xi::Element;
 auto GetWeather(CBattleEntity* PEntity, bool ignoreScholar) -> xi::Weather;
 auto GetWeather(CBattleEntity* PEntity, bool ignoreScholar, xi::Weather zoneWeather) -> xi::Weather;
-auto WeatherMatchesElement(xi::Weather weather, uint8 element) -> bool;
+auto WeatherMatchesElement(xi::Weather weather, xi::Element element) -> bool;
 void DrawIn(CBattleEntity* PTarget, position_t pos, float offset, float degrees);
 void DoWildCardToEntity(CCharEntity* PCaster, CCharEntity* PTarget, uint8 roll);
 auto DoRandomDealToEntity(CCharEntity* PChar, CBattleEntity* PTarget) -> bool;
@@ -266,7 +253,7 @@ auto GetScaledItemModifier(CBattleEntity*, CItemEquipment*, xi::Mod, bool isDele
 auto GetSpikesDamageType(ActionReactKind spikesType) -> xi::DamageType;
 auto GetEnspellDamageType(ENSPELL enspellType) -> xi::DamageType;
 auto GetRuneEnhancementDamageType(xi::StatusEffect runeEffect) -> xi::DamageType;
-auto GetRuneEnhancementElement(xi::StatusEffect runeEffect) -> ELEMENT;
+auto GetRuneEnhancementElement(xi::StatusEffect runeEffect) -> xi::Element;
 
 auto GetCoverAbilityUser(CBattleEntity* PCoverAbilityTarget, CBattleEntity* PMob) -> CBattleEntity*;
 auto IsMagicCovered(CCharEntity* PCoverAbilityUser) -> bool;

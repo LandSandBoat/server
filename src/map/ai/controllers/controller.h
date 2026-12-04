@@ -44,7 +44,7 @@ public:
     virtual auto Tick(timer::time_point tick) -> Task<void> = 0;
     virtual void Despawn();
     virtual void Reset();
-    virtual auto Cast(EntityId target, SpellID spellid) -> bool;
+    virtual auto Cast(EntityId target, xi::Spell spellid) -> bool;
     virtual auto Engage(const EntityId& target) -> bool;
     virtual auto ChangeTarget(const EntityId& target) -> bool;
     virtual auto Disengage() -> bool;

@@ -67,26 +67,26 @@ namespace
 {
 
 // clang-format off
-    std::map<uint8, uint16> geodeMap = {
-        { ELEMENT_FIRE,    FLAME_GEODE   },
-        { ELEMENT_ICE,     SNOW_GEODE    },
-        { ELEMENT_WIND,    BREEZE_GEODE  },
-        { ELEMENT_EARTH,   SOIL_GEODE    },
-        { ELEMENT_THUNDER, THUNDER_GEODE },
-        { ELEMENT_WATER,   AQUA_GEODE    },
-        { ELEMENT_LIGHT,   LIGHT_GEODE   },
-        { ELEMENT_DARK,    SHADOW_GEODE  }
+    std::map<xi::Element, uint16> geodeMap = {
+        { xi::Element::Fire,    FLAME_GEODE   },
+        { xi::Element::Ice,     SNOW_GEODE    },
+        { xi::Element::Wind,    BREEZE_GEODE  },
+        { xi::Element::Earth,   SOIL_GEODE    },
+        { xi::Element::Thunder, THUNDER_GEODE },
+        { xi::Element::Water,   AQUA_GEODE    },
+        { xi::Element::Light,   LIGHT_GEODE   },
+        { xi::Element::Dark,    SHADOW_GEODE  }
     };
 
-    std::map<uint8, uint16> avatariteMap = {
-        { ELEMENT_FIRE,    IFRITITE  },
-        { ELEMENT_ICE,     SHIVITE   },
-        { ELEMENT_WIND,    GARUDITE  },
-        { ELEMENT_EARTH,   TITANITE  },
-        { ELEMENT_THUNDER, RAMUITE   },
-        { ELEMENT_WATER,   LEVIATITE },
-        { ELEMENT_LIGHT,   CARBITE   },
-        { ELEMENT_DARK,    FENRITE   }
+    std::map<xi::Element, uint16> avatariteMap = {
+        { xi::Element::Fire,    IFRITITE  },
+        { xi::Element::Ice,     SHIVITE   },
+        { xi::Element::Wind,    GARUDITE  },
+        { xi::Element::Earth,   TITANITE  },
+        { xi::Element::Thunder, RAMUITE   },
+        { xi::Element::Water,   LEVIATITE },
+        { xi::Element::Light,   CARBITE   },
+        { xi::Element::Dark,    FENRITE   }
     };
 // clang-format on
 
@@ -983,7 +983,7 @@ auto CMobEntity::GetEligibleGeodes() const -> std::vector<uint16>
         return {};
     }
 
-    uint8 element = 0;
+    xi::Element element = xi::Element::None;
 
     // Set element by weather
     if (const xi::Weather weather = loc.zone->weather().current(); weather >= xi::Weather::HotSpell && weather <= xi::Weather::Darkness)
@@ -997,35 +997,35 @@ auto CMobEntity::GetEligibleGeodes() const -> std::vector<uint16>
         {
             case xi::Weather::HotSpell:
             case xi::Weather::HeatWave:
-                element = ELEMENT_FIRE;
+                element = xi::Element::Fire;
                 break;
             case xi::Weather::Rain:
             case xi::Weather::Squall:
-                element = ELEMENT_WATER;
+                element = xi::Element::Water;
                 break;
             case xi::Weather::DustStorm:
             case xi::Weather::SandStorm:
-                element = ELEMENT_EARTH;
+                element = xi::Element::Earth;
                 break;
             case xi::Weather::Wind:
             case xi::Weather::Gales:
-                element = ELEMENT_WIND;
+                element = xi::Element::Wind;
                 break;
             case xi::Weather::Snow:
             case xi::Weather::Blizzards:
-                element = ELEMENT_ICE;
+                element = xi::Element::Ice;
                 break;
             case xi::Weather::Thunder:
             case xi::Weather::Thunderstorms:
-                element = ELEMENT_THUNDER;
+                element = xi::Element::Thunder;
                 break;
             case xi::Weather::Auroras:
             case xi::Weather::StellarGlare:
-                element = ELEMENT_LIGHT;
+                element = xi::Element::Light;
                 break;
             case xi::Weather::Gloom:
             case xi::Weather::Darkness:
-                element = ELEMENT_DARK;
+                element = xi::Element::Dark;
                 break;
             default:
                 break;

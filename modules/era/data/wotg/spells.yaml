@@ -1,0 +1,27 @@
+# Spells as they were before the WOTG changes.
+
+spells:
+  # Divine Magic
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(04/08/2009)
+  # Banish II: Revert cast time from 2.5 to 3.75 seconds
+  banish_ii: {cast_time: 3.75}
+
+  # Banish III: Revert cast time from 3 to 5.5 seconds
+  banish_iii: {cast_time: 5.5}
+
+  # Healing Magic
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(04/08/2009)
+  # Raise II: Revert MP from 150 to 200, cast time from 14 to 20 seconds
+  raise_ii: {mp_cost: 200, cast_time: 20}
+
+  # Raise III: Revert MP from 150 to 250, cast time from 13 to 20 seconds
+  raise_iii: {mp_cost: 250, cast_time: 20}
+
+  # Reraise: Revert WHM level from 25 to 33
+  reraise: {jobs: {whm: 33}}
+
+  # Reraise II: Revert WHM level from 56 to 60, MP from 150 to 175, cast time from 7.5 to 8 seconds
+  reraise_ii: {jobs: {whm: 60}, mp_cost: 175, cast_time: 8}
+
+  # Reraise III: Revert WHM level from 70 to 75, MP from 150 to 200, cast time from 7 to 8 seconds
+  reraise_iii: {jobs: {whm: 75}, mp_cost: 200, cast_time: 8}

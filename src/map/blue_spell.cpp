@@ -23,7 +23,7 @@
 
 #include <memory>
 
-CBlueSpell::CBlueSpell(SpellID id)
+CBlueSpell::CBlueSpell(xi::Spell id)
 : CSpell(id)
 {
 }

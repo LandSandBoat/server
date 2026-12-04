@@ -44,7 +44,7 @@ void CController::Reset()
 {
 }
 
-auto CController::Cast(const EntityId target, const SpellID spellid) -> bool
+auto CController::Cast(const EntityId target, const xi::Spell spellid) -> bool
 {
     if (POwner)
     {

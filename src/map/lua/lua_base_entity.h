@@ -23,6 +23,7 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/behavior.h"
+#include "data/enums/element.h"
 #include "data/enums/emote.h"
 #include "data/enums/emote_mode.h"
 #include "data/enums/entity_flags.h"
@@ -943,8 +944,8 @@ public:
     void setfTPModifierOverride(uint16 skillId, float ftp1, float ftp2, float ftp3);
 
     auto getBattleTime() -> uint32;
-    auto getCrystalElement() const -> ELEMENT;
-    void setCrystalElement(ELEMENT crystalElement);
+    auto getCrystalElement() const -> xi::Element;
+    void setCrystalElement(xi::Element crystalElement);
 
     auto getBehavior() -> xi::Behavior;
     void setBehavior(xi::Behavior behavior);

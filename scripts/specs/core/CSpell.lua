@@ -19,7 +19,7 @@ end
 function CSpell:setCritical(isCritical)
 end
 
----@param aoe integer
+---@param aoe xi.magic.aoe
 ---@return nil
 function CSpell:setAoE(aoe)
 end
@@ -90,12 +90,12 @@ function CSpell:getMagicBurstMessage()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.element
 function CSpell:getElement()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.magic.spell
 function CSpell:getID()
 end
 
@@ -105,17 +105,17 @@ function CSpell:getMPCost()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.skill
 function CSpell:getSkillType()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.magic.spellGroup
 function CSpell:getSpellGroup()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.magic.spellFamily
 function CSpell:getSpellFamily()
 end
 

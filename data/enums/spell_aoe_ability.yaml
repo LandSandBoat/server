@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Job ability that changes whether a spell reaches an area.
+
+meta:
+  cpp:
+    underlying: uint8_t
+
+values:
+  none:          0
+  pianissimo:    1 # the spell's area becomes a single target
+  accession:     2 # a single-target spell reaches an area
+  manifestation: 3 # a single-target spell reaches an area
+  diffusion:     4 # a single-target spell reaches an area

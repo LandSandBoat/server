@@ -167,9 +167,9 @@ void unseenKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId);            // att
 void addKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId);               // add a key item
 void delKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId);               // delete a key item
 
-auto hasSpell(CCharEntity* PChar, uint16 SpellID) -> int32; // checking for the presence of a spell
-auto addSpell(CCharEntity* PChar, uint16 SpellID) -> int32; // add a spell
-auto delSpell(CCharEntity* PChar, uint16 SpellID) -> int32; // delete a spell
+auto hasSpell(CCharEntity* PChar, uint16 spellId) -> int32; // checking for the presence of a spell
+auto addSpell(CCharEntity* PChar, uint16 spellId) -> int32; // add a spell
+auto delSpell(CCharEntity* PChar, uint16 spellId) -> int32; // delete a spell
 
 auto hasLearnedAbility(CCharEntity* PChar, uint16 AbilityID) -> int32; // checking for the presence of a learned ability
 auto addLearnedAbility(CCharEntity* PChar, uint16 AbilityID) -> int32; // add a learned ability

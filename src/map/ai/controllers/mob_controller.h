@@ -57,7 +57,7 @@ public:
     auto         CanAggroTarget(CBattleEntity*) const -> bool;
     void         TapDeaggroTime();
     void         TapDeclaimTime();
-    auto         Cast(EntityId target, SpellID spellid) -> bool override;
+    auto         Cast(EntityId target, xi::Spell spellid) -> bool override;
     void         SetFollowTarget(CBaseEntity* PTarget, FollowType followType);
     auto         HasFollowTarget() const -> bool;
     void         ClearFollowTarget();
@@ -72,7 +72,7 @@ protected:
     auto         CheckLock(CBattleEntity* PTarget) const -> bool;
     auto         CheckDetection(CBattleEntity* PTarget) -> bool;
     virtual auto CanCastSpells(IgnoreRecastsAndCosts ignoreRecastsAndCosts) -> bool;
-    void         CastSpell(SpellID spellid);
+    void         CastSpell(xi::Spell spellid);
     virtual void Move();
     virtual auto DoCombatTick(timer::time_point tick) -> Task<void>;
     virtual auto DoBuffTick() -> bool;
@@ -110,7 +110,7 @@ private:
     struct IdleBuff
     {
         CBattleEntity* PTarget;
-        SpellID        spellId;
+        xi::Spell      spellId;
     };
 
     struct BuffAllies

@@ -77,7 +77,7 @@ auto Dataset::decode(const std::string_view text) -> Records
             throw std::runtime_error(fmt::format("duplicate job point id in {}", EnumTraits<xi::Job>::toName(job)));
         }
 
-        std::set<std::string> spells;
+        std::set<xi::Spell> spells;
         for (const auto& [spent, tier] : entry.gifts.value_or(wire::Gifts{}))
         {
             if (spent == 0 || spent > kMaxJobPointsSpent)
@@ -90,14 +90,15 @@ auto Dataset::decode(const std::string_view text) -> Records
                 record.Gifts.push_back({ .JobPointsSpent = spent, .Mod = mod, .Value = value });
             }
 
-            for (const auto& name : tier.spells.value_or(std::vector<std::string>{}))
+            for (const auto& token : tier.spells.value_or(std::vector<yaml::EnumToken<xi::Spell>>{}))
             {
-                if (!spells.insert(name).second)
+                const auto spell = yaml::resolveEnum(token);
+                if (!spells.insert(spell).second)
                 {
-                    throw std::runtime_error(fmt::format("duplicate gift spell {} in {}", name, EnumTraits<xi::Job>::toName(job)));
+                    throw std::runtime_error(fmt::format("duplicate gift spell {} in {}", EnumTraits<xi::Spell>::toName(spell), EnumTraits<xi::Job>::toName(job)));
                 }
 
-                record.GiftSpells.push_back({ .JobPointsSpent = spent, .Spell = name });
+                record.GiftSpells.push_back({ .JobPointsSpent = spent, .Spell = spell });
             }
         }
     }

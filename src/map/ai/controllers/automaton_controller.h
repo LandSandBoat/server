@@ -64,7 +64,7 @@ public:
     CAutomatonController(CAutomatonEntity* PPet);
 
     auto Disengage() -> bool override;
-    auto Cast(EntityId target, SpellID spellid) -> bool override;
+    auto Cast(EntityId target, xi::Spell spellid) -> bool override;
     auto MobSkill(EntityId target, uint16 wsid, Maybe<timer::duration> castTimeOverride) -> bool override;
 
 protected:
@@ -119,9 +119,9 @@ namespace automaton
 {
 
 void LoadAutomatonSpellList();
-auto CanUseSpell(CAutomatonEntity* PCaster, SpellID spellid) -> bool;
-auto CanUseEnfeeble(CBattleEntity* PTarget, SpellID spell) -> bool;
-auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<SpellID>;
+auto CanUseSpell(CAutomatonEntity* PCaster, xi::Spell spellid) -> bool;
+auto CanUseEnfeeble(CBattleEntity* PTarget, xi::Spell spell) -> bool;
+auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<xi::Spell>;
 void LoadAutomatonAbilities();
 
 }; // namespace automaton

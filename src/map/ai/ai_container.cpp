@@ -63,7 +63,7 @@ CAIContainer::CAIContainer(CBaseEntity*                   entity,
 {
 }
 
-auto CAIContainer::Cast(const EntityId& target, SpellID spellid) const -> bool
+auto CAIContainer::Cast(const EntityId& target, xi::Spell spellid) const -> bool
 {
     if (Controller)
     {
@@ -224,7 +224,7 @@ auto CAIContainer::Internal_Engage(EntityId target) -> bool
     return false;
 }
 
-auto CAIContainer::Internal_Cast(EntityId target, SpellID spellid) -> bool
+auto CAIContainer::Internal_Cast(EntityId target, xi::Spell spellid) -> bool
 {
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)

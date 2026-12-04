@@ -24,7 +24,9 @@
 #include "common/cbasetypes.h"
 #include "data/enums/job.h"
 #include "data/enums/mod.h"
+#include "data/enums/spell.h"
 #include "data/yaml/enum_keyed_map.h"
+#include "data/yaml/enum_token.h"
 #include "data/yaml/schema_annotations.h"
 
 #include <glaze/glaze.hpp>
@@ -44,8 +46,8 @@ struct Category
 
 struct GiftTier
 {
-    std::optional<yaml::EnumKeyedMap<xi::Mod, int16>> mods;
-    std::optional<std::vector<std::string>>           spells;
+    std::optional<yaml::EnumKeyedMap<xi::Mod, int16>>      mods;
+    std::optional<std::vector<yaml::EnumToken<xi::Spell>>> spells;
 };
 
 using Gifts = std::map<uint16, GiftTier>;
@@ -75,7 +77,7 @@ template <>
 struct glz::json_schema<xi::data::datasets::job_points::wire::GiftTier>
 {
     glz::schema mods{ .description = "Mods granted at level 99." };
-    glz::schema spells{ .description = "Spells learned, by spell_list name. Ones spell_list lacks are skipped." };
+    glz::schema spells{ .description = "Spells learned." };
 };
 
 template <>

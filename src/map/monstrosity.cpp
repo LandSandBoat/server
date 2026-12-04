@@ -247,27 +247,27 @@ constexpr auto kPassageZones = std::array{
 
 // Spells a Monipulator cannot cast even when its job knows them.
 constexpr auto kBlockedSpells = std::array{
-    SpellID::Raise,
-    SpellID::Raise_II,
-    SpellID::Raise_III,
-    SpellID::Reraise,
-    SpellID::Reraise_II,
-    SpellID::Reraise_III,
-    SpellID::Arise,
-    SpellID::Teleport_Yhoat,
-    SpellID::Teleport_Altep,
-    SpellID::Teleport_Holla,
-    SpellID::Teleport_Dem,
-    SpellID::Teleport_Mea,
-    SpellID::Teleport_Vahzl,
-    SpellID::Recall_Jugner,
-    SpellID::Recall_Pashh,
-    SpellID::Recall_Meriph,
-    SpellID::Warp,
-    SpellID::Warp_II,
-    SpellID::Retrace,
-    SpellID::Escape,
-    SpellID::Tractor,
+    xi::Spell::Raise,
+    xi::Spell::RaiseIi,
+    xi::Spell::RaiseIii,
+    xi::Spell::Reraise,
+    xi::Spell::ReraiseIi,
+    xi::Spell::ReraiseIii,
+    xi::Spell::Arise,
+    xi::Spell::TeleportYhoat,
+    xi::Spell::TeleportAltep,
+    xi::Spell::TeleportHolla,
+    xi::Spell::TeleportDem,
+    xi::Spell::TeleportMea,
+    xi::Spell::TeleportVahzl,
+    xi::Spell::RecallJugner,
+    xi::Spell::RecallPashh,
+    xi::Spell::RecallMeriph,
+    xi::Spell::Warp,
+    xi::Spell::WarpIi,
+    xi::Spell::Retrace,
+    xi::Spell::Escape,
+    xi::Spell::Tractor,
 };
 
 // A new Monipulator has these families at level 1, and owns these instincts.
@@ -1719,7 +1719,7 @@ auto monstrosity::GetExpNEXTLevel(const uint8 level) -> uint32
 auto monstrosity::CanCastSpell(CSpell* PSpell) -> bool
 {
     // Monipulators cannot call Trusts.
-    if (PSpell->getSpellGroup() == SPELLGROUP_TRUST)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::Trust)
     {
         return false;
     }
@@ -1737,7 +1737,7 @@ auto monstrosity::ListsSpell(const CCharEntity* PChar, CSpell* PSpell) -> bool
         return true;
     }
 
-    return level >= PSpell->getJob(data.SubJob) && !(PSpell->getRequirements() & SPELLREQ_MAIN_JOB_ONLY);
+    return level >= PSpell->getJob(data.SubJob) && (PSpell->getRequirements() & xi::SpellRequirement::MainJobOnly) == xi::SpellRequirement::None;
 }
 
 // JP wiki: a Monipulator cannot party.

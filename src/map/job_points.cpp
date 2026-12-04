@@ -23,17 +23,12 @@
 #include "utils/charutils.h"
 #include "utils/dataset_loader.h"
 
-#include <fmt/ranges.h>
-
-#include <set>
-#include <string>
-#include <unordered_map>
+#include <utility>
 
 namespace
 {
 
-xi::data::JobPoints                     jobPointData{};
-std::unordered_map<std::string, uint16> giftSpellIds;
+xi::data::JobPoints jobPointData{};
 
 } // namespace
 
@@ -300,35 +295,6 @@ namespace jobpointutils
 void LoadGifts()
 {
     jobPointData = xi::data::loadDataset<xi::data::datasets::job_points::Dataset>();
-
-    std::unordered_map<std::string, uint16> spellIds;
-    const auto                              rset = db::preparedStmt("SELECT spellid, name FROM spell_list");
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        spellIds.emplace(rset->get<std::string>("name"), rset->get<uint16>("spellid"));
-    }
-
-    giftSpellIds.clear();
-    std::set<std::string> missing;
-    for (const auto& [job, data] : jobPointData)
-    {
-        for (const auto& gift : data.GiftSpells)
-        {
-            if (const auto spell = spellIds.find(gift.Spell); spell != spellIds.end())
-            {
-                giftSpellIds.emplace(gift.Spell, spell->second);
-            }
-            else
-            {
-                missing.emplace(gift.Spell);
-            }
-        }
-    }
-
-    if (!missing.empty())
-    {
-        ShowWarningFmt("Job point gift spells missing from spell_list: {}", fmt::join(missing, ", "));
-    }
 }
 
 void RefreshGiftMods(CCharEntity* PChar)
@@ -368,10 +334,9 @@ void RefreshGiftMods(CCharEntity* PChar)
             break;
         }
 
-        const auto spell = giftSpellIds.find(gift.Spell);
-        if (spell != giftSpellIds.end() && charutils::addSpell(PChar, spell->second))
+        if (charutils::addSpell(PChar, std::to_underlying(gift.Spell)))
         {
-            charutils::SaveSpell(PChar, spell->second);
+            charutils::SaveSpell(PChar, std::to_underlying(gift.Spell));
             learnedSpell = true;
         }
     }

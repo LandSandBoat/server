@@ -945,28 +945,14 @@ void LoadFromCharSpellsSQL(CCharEntity* PChar)
     // disable all spells
     PChar->m_SpellList.reset();
 
-    std::vector<std::string_view> enabledExpansions;
-    for (const auto& expansion : { "ROTZ", "COP", "TOAU", "WOTG", "ACP", "AMK", "ASA", "ABYSSEA", "SOA", "ROV", "TVR", "VOIDWATCH" })
-    {
-        if (luautils::IsContentEnabled(expansion))
-        {
-            enabledExpansions.emplace_back(expansion);
-        }
-    }
-
-    const auto rset = db::preparedStmt("SELECT char_spells.spellid "
-                                       "FROM char_spells "
-                                       "JOIN spell_list "
-                                       "ON spell_list.spellid = char_spells.spellid "
-                                       "WHERE charid = ? AND (spell_list.content_tag IS NULL OR FIND_IN_SET(spell_list.content_tag, ?))",
-                                       PChar->id,
-                                       fmt::format("{}", fmt::join(enabledExpansions, ",")));
+    const auto rset = db::preparedStmt("SELECT spellid FROM char_spells WHERE charid = ?", PChar->id);
     if (rset && rset->rowsCount())
     {
         while (rset->next())
         {
-            uint16 spellId = rset->get<uint16>("spellid");
-            if (spell::GetSpell(static_cast<SpellID>(spellId)) != nullptr)
+            const auto spellId = rset->get<uint16>("spellid");
+            auto*      PSpell  = spell::GetSpell(static_cast<xi::Spell>(spellId));
+            if (PSpell != nullptr && luautils::IsContentEnabled(PSpell->getContent()))
             {
                 PChar->m_SpellList.set(spellId);
             }
@@ -4105,14 +4091,14 @@ void delKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId)
  *                                                                       *
  ************************************************************************/
 
-auto hasSpell(CCharEntity* PChar, uint16 SpellID) -> int32
+auto hasSpell(CCharEntity* PChar, uint16 spellId) -> int32
 {
-    return PChar->m_SpellList[SpellID];
+    return PChar->m_SpellList[spellId];
 }
 
 auto addSpell(CCharEntity* PChar, uint16 spellID) -> int32
 {
-    auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellID));
+    auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellID));
     if (PSpell && !hasSpell(PChar, spellID))
     {
         PChar->m_SpellList[spellID] = true;
@@ -4123,7 +4109,7 @@ auto addSpell(CCharEntity* PChar, uint16 spellID) -> int32
 
 auto delSpell(CCharEntity* PChar, uint16 spellID) -> int32
 {
-    auto* PSpell = spell::GetSpell(static_cast<SpellID>(spellID));
+    auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellID));
     if (PSpell && hasSpell(PChar, spellID))
     {
         PChar->m_SpellList[spellID] = false;
@@ -6446,7 +6432,7 @@ void RemoveInvisible(const CCharEntity* PChar)
 
 void RemoveStratagems(CCharEntity* PChar, CSpell* PSpell)
 {
-    if (PSpell->getSpellGroup() == SPELLGROUP_WHITE)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::White)
     {
         // rapture to be deleted in applicable scripts
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Penury);
@@ -6454,7 +6440,7 @@ void RemoveStratagems(CCharEntity* PChar, CSpell* PSpell)
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Enlightenment);
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Altruism);
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Tranquility);
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_ACCE)
+        if (PSpell->getAOE() == xi::SpellAoe::RadialAcce)
         {
             PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Accession);
         }
@@ -6463,7 +6449,7 @@ void RemoveStratagems(CCharEntity* PChar, CSpell* PSpell)
             PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Perpetuance);
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_BLACK)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::Black)
     {
         // ebullience to be deleted in applicable scripts
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Parsimony);
@@ -6471,7 +6457,7 @@ void RemoveStratagems(CCharEntity* PChar, CSpell* PSpell)
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Enlightenment);
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Focalization);
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Equanimity);
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_MANI)
+        if (PSpell->getAOE() == xi::SpellAoe::RadialMani)
         {
             PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Manifestation);
         }

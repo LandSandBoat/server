@@ -123,7 +123,7 @@ void CPlayerCharmController::DoRoamTick(timer::time_point tick) const
     }
 }
 
-auto CPlayerCharmController::Cast(const EntityId target, SpellID spellid) -> bool
+auto CPlayerCharmController::Cast(const EntityId target, xi::Spell spellid) -> bool
 {
     return false;
 }

@@ -1,0 +1,242 @@
+# Spells as they were before the ABYSSEA changes.
+
+spells:
+  # Healing Magic
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(02/13/2012)
+  # Esuna: Revert cast time from 1 to 3 seconds
+  esuna: {cast_time: 3, enmity: {cumulative: 1, volatile: 300}}
+
+  # Sacrifice: Revert cast time from 1 to 1.5 seconds
+  sacrifice: {cast_time: 1.5, enmity: {cumulative: 1, volatile: 300}}
+
+  # Blindna: Revert cast time from 1 to 3 seconds
+  blindna: {cast_time: 3, enmity: {cumulative: 1, volatile: 300}}
+
+  # Cursna: Revert cast time from 1 to 3 seconds
+  cursna: {cast_time: 3, enmity: {cumulative: 1, volatile: 300}}
+
+  # Enhancing Magic
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(12/14/2011)
+  # Regen: Revert cast time from 1.5 to 4 seconds
+  regen: {cast_time: 4, enmity: {cumulative: 1, volatile: 300}}
+
+  # Regen II: Revert cast time from 1.75 to 4.5 seconds
+  regen_ii: {cast_time: 4.5, enmity: {cumulative: 1, volatile: 300}}
+
+  # Regen III: Revert cast time from 2 to 5 seconds
+  regen_iii: {cast_time: 5, enmity: {cumulative: 1, volatile: 300}}
+
+  # Singing
+  # Source: https://forum.square-enix.com/ffxi/threads/29150-December-13-2012-%28JST%29-Version-Update
+  # Source: https://forum.square-enix.com/ffxi/threads/27883-dev1138-Bard-Job-Adjustments
+  # Etudes / Prelude / Sirvente / Dirge: Revert from AoE to single target and cast time to 4 seconds
+  foe_sirvente:      {cast_time: 4, targets: [self, player_party], enmity: {cumulative: 20, volatile: 80}, aoe: null, aoe_ability: null}
+  adventurers_dirge: {cast_time: 4, targets: [self, player_party], enmity: {cumulative: 20, volatile: 80}, aoe: null, aoe_ability: null}
+  hunters_prelude:   {cast_time: 4, targets: [self, player_party], enmity: {cumulative: 20, volatile: 80}, aoe: null, aoe_ability: null}
+  archers_prelude:   {cast_time: 4, targets: [self, player_party], enmity: {cumulative: 20, volatile: 80}, aoe: null, aoe_ability: null}
+  sinewy_etude:      {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  dextrous_etude:    {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  vivacious_etude:   {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  quick_etude:       {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  learned_etude:     {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  spirited_etude:    {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  enchanting_etude:  {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  herculean_etude:   {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  uncanny_etude:     {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  vital_etude:       {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  swift_etude:       {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  sage_etude:        {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  logical_etude:     {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+  bewitching_etude:  {cast_time: 4, enmity: {cumulative: 160, volatile: 160}, aoe: null, aoe_ability: null}
+
+  # Ninjutsu
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(02/13/2012)
+  # Tonko: Ichi: Revert cast time from 1.5 to 4 seconds
+  tonko_ichi: {cast_time: 4}
+
+  # Monomi: Ichi: Revert cast time from 1.5 to 4 seconds
+  monomi_ichi: {cast_time: 4, enmity: {cumulative: 80, volatile: 240}}
+
+  # Era Spell Enmity Overrides
+  # CE = minimal (1), VE = era-accurate spike
+  # Source: https://kanican.livejournal.com/tag/enmity%20table%21/
+  # White Magic
+  poisona:       {enmity: {cumulative: 1, volatile: 300}}
+  paralyna:      {enmity: {cumulative: 1, volatile: 300}}
+  silena:        {enmity: {cumulative: 1, volatile: 300}}
+  viruna:        {enmity: {cumulative: 1, volatile: 300}}
+  stona:         {enmity: {cumulative: 1, volatile: 300}}
+  erase:         {enmity: {cumulative: 1, volatile: 480}}
+  aquaveil:      {enmity: {cumulative: 1, volatile: 300}}
+  blink:         {enmity: {cumulative: 1, volatile: 300}}
+  stoneskin:     {enmity: {cumulative: 1, volatile: 300}}
+  phalanx:       {enmity: {cumulative: 1, volatile: 300}}
+  phalanx_ii:    {enmity: {cumulative: 1, volatile: 300}}
+  haste:         {enmity: {cumulative: 1, volatile: 300}}
+  refresh:       {enmity: {cumulative: 1, volatile: 300}}
+  paralyze:      {enmity: {cumulative: 1, volatile: 320}}
+  paralyze_ii:   {enmity: {cumulative: 1, volatile: 320}}
+  silence:       {enmity: {cumulative: 1, volatile: 320}}
+  slow:          {enmity: {cumulative: 1, volatile: 320}}
+  slow_ii:       {enmity: {cumulative: 1, volatile: 320}}
+  auspice:       {enmity: {cumulative: 1, volatile: 300}}
+  repose:        {enmity: {cumulative: 1, volatile: 300}}
+  enthunder:     {enmity: {cumulative: 1, volatile: 300}}
+  enstone:       {enmity: {cumulative: 1, volatile: 300}}
+  enaero:        {enmity: {cumulative: 1, volatile: 300}}
+  enfire:        {enmity: {cumulative: 1, volatile: 300}}
+  enblizzard:    {enmity: {cumulative: 1, volatile: 300}}
+  enwater:       {enmity: {cumulative: 1, volatile: 300}}
+  enthunder_ii:  {enmity: {cumulative: 1, volatile: 240}}
+  enstone_ii:    {enmity: {cumulative: 1, volatile: 240}}
+  enaero_ii:     {enmity: {cumulative: 1, volatile: 240}}
+  enfire_ii:     {enmity: {cumulative: 1, volatile: 240}}
+  enblizzard_ii: {enmity: {cumulative: 1, volatile: 240}}
+  enwater_ii:    {enmity: {cumulative: 1, volatile: 240}}
+  barvirus:      {enmity: {cumulative: 1, volatile: 300}}
+  barparalyze:   {enmity: {cumulative: 1, volatile: 300}}
+  barsilence:    {enmity: {cumulative: 1, volatile: 300}}
+  barpetrify:    {enmity: {cumulative: 1, volatile: 300}}
+  barpoison:     {enmity: {cumulative: 1, volatile: 300}}
+  barblind:      {enmity: {cumulative: 1, volatile: 300}}
+  barsleep:      {enmity: {cumulative: 1, volatile: 300}}
+  barfire:       {enmity: {cumulative: 1, volatile: 300}}
+  barblizzard:   {enmity: {cumulative: 1, volatile: 300}}
+  baraero:       {enmity: {cumulative: 1, volatile: 300}}
+  barstone:      {enmity: {cumulative: 1, volatile: 300}}
+  barthunder:    {enmity: {cumulative: 1, volatile: 300}}
+  barwater:      {enmity: {cumulative: 1, volatile: 300}}
+  sandstorm:     {enmity: {cumulative: 1, volatile: 300}}
+  rainstorm:     {enmity: {cumulative: 1, volatile: 300}}
+  windstorm:     {enmity: {cumulative: 1, volatile: 300}}
+  firestorm:     {enmity: {cumulative: 1, volatile: 300}}
+  hailstorm:     {enmity: {cumulative: 1, volatile: 300}}
+  thunderstorm:  {enmity: {cumulative: 1, volatile: 300}}
+  voidstorm:     {enmity: {cumulative: 1, volatile: 300}}
+  aurorastorm:   {enmity: {cumulative: 1, volatile: 300}}
+
+  # Black Magic
+  poison:       {enmity: {cumulative: 1, volatile: 320}}
+  poison_ii:    {enmity: {cumulative: 1, volatile: 320}}
+  poisonga:     {enmity: {cumulative: 1, volatile: 320}}
+  blind:        {enmity: {cumulative: 1, volatile: 640}}
+  blind_ii:     {enmity: {cumulative: 1, volatile: 640}}
+  bind:         {enmity: {cumulative: 1, volatile: 640}}
+  bio:          {enmity: {cumulative: 1, volatile: 320}}
+  bio_ii:       {enmity: {cumulative: 1, volatile: 320}}
+  bio_iii:      {enmity: {cumulative: 1, volatile: 320}}
+  blaze_spikes: {enmity: {cumulative: 1, volatile: 480}}
+  ice_spikes:   {enmity: {cumulative: 1, volatile: 480}}
+  shock_spikes: {enmity: {cumulative: 1, volatile: 480}}
+  burn:         {enmity: {cumulative: 1, volatile: 300}}
+  choke:        {enmity: {cumulative: 1, volatile: 300}}
+  shock:        {enmity: {cumulative: 1, volatile: 300}}
+  frost:        {enmity: {cumulative: 1, volatile: 300}}
+  rasp:         {enmity: {cumulative: 1, volatile: 300}}
+  drown:        {enmity: {cumulative: 1, volatile: 300}}
+  sleep:        {enmity: {cumulative: 320, volatile: 240}}
+  sleep_ii:     {enmity: {cumulative: 480, volatile: 480}}
+  gravity:      {enmity: {cumulative: 1, volatile: 80}}
+  dispel:       {enmity: {cumulative: 320, volatile: 320}}
+  absorb_str:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_dex:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_vit:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_int:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_mnd:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_chr:   {enmity: {cumulative: 1, volatile: 640}}
+  absorb_agi:   {enmity: {cumulative: 1, volatile: 640}}
+
+  # Songs
+  foe_requiem:        {enmity: {cumulative: 100, volatile: 240}}
+  foe_requiem_ii:     {enmity: {cumulative: 100, volatile: 240}}
+  foe_requiem_iii:    {enmity: {cumulative: 100, volatile: 240}}
+  foe_requiem_iv:     {enmity: {cumulative: 100, volatile: 240}}
+  foe_requiem_v:      {enmity: {cumulative: 100, volatile: 240}}
+  foe_requiem_vi:     {enmity: {cumulative: 100, volatile: 240}}
+  horde_lullaby:      {enmity: {cumulative: 240}}
+  armys_paeon:        {enmity: {cumulative: 20, volatile: 80}}
+  armys_paeon_ii:     {enmity: {cumulative: 20, volatile: 80}}
+  armys_paeon_iii:    {enmity: {cumulative: 20, volatile: 80}}
+  armys_paeon_iv:     {enmity: {cumulative: 20, volatile: 80}}
+  armys_paeon_v:      {enmity: {cumulative: 20, volatile: 80}}
+  mages_ballad:       {enmity: {cumulative: 20, volatile: 80}}
+  mages_ballad_ii:    {enmity: {cumulative: 20, volatile: 80}}
+  knights_minne:      {enmity: {cumulative: 20, volatile: 80}}
+  knights_minne_ii:   {enmity: {cumulative: 20, volatile: 80}}
+  knights_minne_iii:  {enmity: {cumulative: 20, volatile: 80}}
+  knights_minne_iv:   {enmity: {cumulative: 20, volatile: 80}}
+  valor_minuet:       {enmity: {cumulative: 20, volatile: 80}}
+  valor_minuet_ii:    {enmity: {cumulative: 20, volatile: 80}}
+  valor_minuet_iii:   {enmity: {cumulative: 20, volatile: 80}}
+  valor_minuet_iv:    {enmity: {cumulative: 20, volatile: 80}}
+  sword_madrigal:     {enmity: {cumulative: 20, volatile: 80}}
+  blade_madrigal:     {enmity: {cumulative: 20, volatile: 80}}
+  sheepfoe_mambo:     {enmity: {cumulative: 20, volatile: 80}}
+  dragonfoe_mambo:    {enmity: {cumulative: 20, volatile: 80}}
+  fowl_aubade:        {enmity: {cumulative: 20, volatile: 80}}
+  herb_pastoral:      {enmity: {cumulative: 20, volatile: 80}}
+  shining_fantasia:   {enmity: {cumulative: 20, volatile: 80}}
+  scops_operetta:     {enmity: {cumulative: 20, volatile: 80}}
+  puppets_operetta:   {enmity: {cumulative: 20, volatile: 80}}
+  gold_capriccio:     {enmity: {cumulative: 20, volatile: 80}}
+  warding_round:      {enmity: {cumulative: 20, volatile: 80}}
+  goblin_gavotte:     {enmity: {cumulative: 20, volatile: 80}}
+  advancing_march:    {enmity: {cumulative: 20, volatile: 80}}
+  victory_march:      {enmity: {cumulative: 20, volatile: 80}}
+  battlefield_elegy:  {enmity: {cumulative: 100, volatile: 240}}
+  carnage_elegy:      {enmity: {cumulative: 100, volatile: 240}}
+  fire_carol:         {enmity: {cumulative: 20, volatile: 80}}
+  ice_carol:          {enmity: {cumulative: 20, volatile: 80}}
+  wind_carol:         {enmity: {cumulative: 20, volatile: 80}}
+  earth_carol:        {enmity: {cumulative: 20, volatile: 80}}
+  lightning_carol:    {enmity: {cumulative: 20, volatile: 80}}
+  water_carol:        {enmity: {cumulative: 20, volatile: 80}}
+  light_carol:        {enmity: {cumulative: 20, volatile: 80}}
+  dark_carol:         {enmity: {cumulative: 20, volatile: 80}}
+  fire_threnody:      {enmity: {cumulative: 100, volatile: 240}}
+  ice_threnody:       {enmity: {cumulative: 100, volatile: 240}}
+  wind_threnody:      {enmity: {cumulative: 100, volatile: 240}}
+  earth_threnody:     {enmity: {cumulative: 100, volatile: 240}}
+  lightning_threnody: {enmity: {cumulative: 100, volatile: 240}}
+  water_threnody:     {enmity: {cumulative: 100, volatile: 240}}
+  light_threnody:     {enmity: {cumulative: 100, volatile: 240}}
+  dark_threnody:      {enmity: {cumulative: 100, volatile: 240}}
+  magic_finale:       {enmity: {cumulative: 100, volatile: 240}}
+  foe_lullaby:        {enmity: {cumulative: 240}}
+  goddesss_hymnus:    {enmity: {cumulative: 20, volatile: 80}}
+  chocobo_mazurka:    {enmity: {cumulative: 20, volatile: 80}}
+  maidens_virelai:    {enmity: {cumulative: 240, volatile: 240}}
+  raptor_mazurka:     {enmity: {cumulative: 20, volatile: 80}}
+
+  # Ninjutsu
+  aisha_ichi:    {enmity: {cumulative: 80, volatile: 240}}
+  utsusemi_ichi: {enmity: {cumulative: 1, volatile: 300}}
+  utsusemi_ni:   {enmity: {cumulative: 1, volatile: 300}}
+  jubaku_ichi:   {enmity: {cumulative: 80, volatile: 240}}
+  hojo_ichi:     {enmity: {cumulative: 80, volatile: 240}}
+  hojo_ni:       {enmity: {cumulative: 80, volatile: 240}}
+  kurayami_ichi: {enmity: {cumulative: 80, volatile: 240}}
+  kurayami_ni:   {enmity: {cumulative: 80, volatile: 240}}
+  dokumori_ichi: {enmity: {cumulative: 80, volatile: 240}}
+
+  # Summoning Magic
+  fire_spirit:    {enmity: {cumulative: 90, volatile: 300}}
+  ice_spirit:     {enmity: {cumulative: 90, volatile: 300}}
+  air_spirit:     {enmity: {cumulative: 90, volatile: 300}}
+  earth_spirit:   {enmity: {cumulative: 90, volatile: 300}}
+  thunder_spirit: {enmity: {cumulative: 90, volatile: 300}}
+  water_spirit:   {enmity: {cumulative: 90, volatile: 300}}
+  light_spirit:   {enmity: {cumulative: 90, volatile: 300}}
+  dark_spirit:    {enmity: {cumulative: 90, volatile: 300}}
+  carbuncle:      {enmity: {cumulative: 90, volatile: 300}}
+  fenrir:         {enmity: {cumulative: 90, volatile: 300}}
+  ifrit:          {enmity: {cumulative: 90, volatile: 300}}
+  titan:          {enmity: {cumulative: 90, volatile: 300}}
+  leviathan:      {enmity: {cumulative: 90, volatile: 300}}
+  garuda:         {enmity: {cumulative: 90, volatile: 300}}
+  shiva:          {enmity: {cumulative: 90, volatile: 300}}
+  ramuh:          {enmity: {cumulative: 90, volatile: 300}}
+  diabolos:       {enmity: {cumulative: 90, volatile: 300}}
+  odin:           {enmity: {cumulative: 90, volatile: 300}}
+  alexander:      {enmity: {cumulative: 90, volatile: 300}}
+  cait_sith:      {enmity: {cumulative: 90, volatile: 300}}

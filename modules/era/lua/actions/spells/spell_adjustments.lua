@@ -114,14 +114,14 @@ end)
 -- Source: http://forum.square-enix.com/ffxi/threads/46531-Mar-26-2015-%28JST%29-Version-Update
 local absorbStatOverrides =
 {
-    { path = 'xi.actions.spells.black.absorb-str.onSpellCast', boostEffect = xi.effect.STR_BOOST,      downEffect = xi.effect.STR_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-dex.onSpellCast', boostEffect = xi.effect.DEX_BOOST,      downEffect = xi.effect.DEX_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-vit.onSpellCast', boostEffect = xi.effect.VIT_BOOST,      downEffect = xi.effect.VIT_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-agi.onSpellCast', boostEffect = xi.effect.AGI_BOOST,      downEffect = xi.effect.AGI_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-int.onSpellCast', boostEffect = xi.effect.INT_BOOST,      downEffect = xi.effect.INT_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-mnd.onSpellCast', boostEffect = xi.effect.MND_BOOST,      downEffect = xi.effect.MND_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-chr.onSpellCast', boostEffect = xi.effect.CHR_BOOST,      downEffect = xi.effect.CHR_DOWN      },
-    { path = 'xi.actions.spells.black.absorb-acc.onSpellCast', boostEffect = xi.effect.ACCURACY_BOOST, downEffect = xi.effect.ACCURACY_DOWN },
+    { path = 'xi.actions.spells.black.absorb_str.onSpellCast', boostEffect = xi.effect.STR_BOOST,      downEffect = xi.effect.STR_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_dex.onSpellCast', boostEffect = xi.effect.DEX_BOOST,      downEffect = xi.effect.DEX_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_vit.onSpellCast', boostEffect = xi.effect.VIT_BOOST,      downEffect = xi.effect.VIT_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_agi.onSpellCast', boostEffect = xi.effect.AGI_BOOST,      downEffect = xi.effect.AGI_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_int.onSpellCast', boostEffect = xi.effect.INT_BOOST,      downEffect = xi.effect.INT_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_mnd.onSpellCast', boostEffect = xi.effect.MND_BOOST,      downEffect = xi.effect.MND_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_chr.onSpellCast', boostEffect = xi.effect.CHR_BOOST,      downEffect = xi.effect.CHR_DOWN      },
+    { path = 'xi.actions.spells.black.absorb_acc.onSpellCast', boostEffect = xi.effect.ACCURACY_BOOST, downEffect = xi.effect.ACCURACY_DOWN },
 }
 
 for _, entry in ipairs(absorbStatOverrides) do

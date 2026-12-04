@@ -63,7 +63,7 @@ void CLuaSpell::setCritical(const bool isCritical) const
     m_PLuaSpell->setCritical(isCritical);
 }
 
-void CLuaSpell::setAoE(uint8 aoe)
+void CLuaSpell::setAoE(const xi::SpellAoe aoe)
 {
     m_PLuaSpell->setAOE(aoe);
 }
@@ -133,22 +133,22 @@ auto CLuaSpell::getMagicBurstMessage() const -> xi::MsgBasic
     return m_PLuaSpell->getMagicBurstMessage();
 }
 
-auto CLuaSpell::getElement() -> uint16
+auto CLuaSpell::getElement() -> xi::Element
 {
     return m_PLuaSpell->getElement();
 }
 
 auto CLuaSpell::isAoE() const -> bool
 {
-    return m_PLuaSpell->getAOE() == SPELLAOE_RADIAL;
+    return m_PLuaSpell->getAOE() == xi::SpellAoe::Radial;
 }
 
 auto CLuaSpell::isConal() const -> bool
 {
-    return m_PLuaSpell->getAOE() == SPELLAOE_CONAL;
+    return m_PLuaSpell->getAOE() == xi::SpellAoe::Conal;
 }
 
-auto CLuaSpell::getAoE() const -> uint8
+auto CLuaSpell::getAoE() const -> xi::SpellAoe
 {
     return m_PLuaSpell->getAOE();
 }
@@ -163,9 +163,9 @@ auto CLuaSpell::tookEffect() -> bool
     return m_PLuaSpell->tookEffect();
 }
 
-auto CLuaSpell::getID() -> uint16
+auto CLuaSpell::getID() -> xi::Spell
 {
-    return static_cast<uint16>(m_PLuaSpell->getID());
+    return m_PLuaSpell->getID();
 }
 
 auto CLuaSpell::getMPCost() -> uint16
@@ -173,19 +173,19 @@ auto CLuaSpell::getMPCost() -> uint16
     return m_PLuaSpell->getMPCost();
 }
 
-auto CLuaSpell::getSkillType() -> uint8
+auto CLuaSpell::getSkillType() -> xi::SkillType
 {
-    return static_cast<uint8>(m_PLuaSpell->getSkillType());
+    return m_PLuaSpell->getSkillType();
 }
 
-auto CLuaSpell::getSpellGroup() -> uint8
+auto CLuaSpell::getSpellGroup() -> xi::SpellGroup
 {
-    return static_cast<uint8>(m_PLuaSpell->getSpellGroup());
+    return m_PLuaSpell->getSpellGroup();
 }
 
-auto CLuaSpell::getSpellFamily() -> uint8
+auto CLuaSpell::getSpellFamily() -> xi::SpellFamily
 {
-    return static_cast<uint8>(m_PLuaSpell->getSpellFamily());
+    return m_PLuaSpell->getSpellFamily();
 }
 
 auto CLuaSpell::getFlag() -> uint8

@@ -46,22 +46,6 @@ std::unordered_map<uint16, xi::data::MeritCategoryData> categoryById;
 std::unordered_map<uint16, uint16>                      meritIndexById;
 Merit_t                                                 meritDefaults[kMeritPacketSlots]{};
 
-auto loadNameLookup(const std::unique_ptr<db::ResultSet>& rset, const std::string& column) -> std::unordered_map<std::string, uint16>
-{
-    std::unordered_map<std::string, uint16> lookup;
-
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        const auto value = rset->getOrDefault<uint16>(column, 0);
-        if (value != 0)
-        {
-            lookup.emplace(rset->get<std::string>("name"), value);
-        }
-    }
-
-    return lookup;
-}
-
 // a merit grants only what it names, so sharing a name with a spell grants nothing
 auto resolveGrant(const std::unordered_map<std::string, uint16>& lookup,
                   const std::string&                             declared,
@@ -408,8 +392,6 @@ void LoadMeritsList()
         return;
     }
 
-    const auto spells = loadNameLookup(db::preparedStmt("SELECT name, spellid FROM spell_list"), "spellid");
-
     std::unordered_map<std::string, uint16> wsUnlocks;
     for (const auto& weaponSkill : xi::data::loadDataset<xi::data::datasets::weapon_skills::Dataset>())
     {
@@ -441,7 +423,7 @@ void LoadMeritsList()
             .upgrade    = entry.MaxUpgrades,
             .jobs       = jobs,
             .category   = entry.Category,
-            .spellid    = resolveGrant(spells, entry.Spell, name, "spell_list"),
+            .spellid    = std::to_underlying(entry.Spell),
             .wsunlockid = resolveGrant(wsUnlocks, entry.WeaponSkill, name, "weapon_skills"),
             .costs      = entry.UpgradeCosts.data(),
         };

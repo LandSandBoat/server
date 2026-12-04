@@ -36,7 +36,7 @@ public:
     DISALLOW_COPY_AND_MOVE(CPlayerController);
 
     auto Tick(timer::time_point tick) -> Task<void> override;
-    auto Cast(EntityId target, SpellID spellid) -> bool override;
+    auto Cast(EntityId target, xi::Spell spellid) -> bool override;
     auto Engage(const EntityId& target) -> bool override;
     auto ChangeTarget(const EntityId& target) -> bool override;
     auto Disengage() -> bool override;

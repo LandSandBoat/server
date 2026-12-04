@@ -11603,7 +11603,7 @@ auto CLuaBaseEntity::canLearnSpell(uint16 spellID) -> uint32
     {
         Message = 96;
     }
-    else if (!spell::CanUseSpell(PChar, static_cast<SpellID>(spellID)))
+    else if (!spell::CanUseSpell(PChar, static_cast<xi::Spell>(spellID)))
     {
         Message = 95;
     }
@@ -19064,17 +19064,17 @@ auto CLuaBaseEntity::getBattleTime() -> uint32
  *  Example : mob:getCrystalElement()
  *  Notes   :
  ************************************************************************/
-auto CLuaBaseEntity::getCrystalElement() const -> ELEMENT
+auto CLuaBaseEntity::getCrystalElement() const -> xi::Element
 {
     const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
 
     if (!PMob)
     {
         ShowWarning("Invalid Entity (NPC: %s) calling function.", m_PBaseEntity->getName());
-        return ELEMENT_NONE;
+        return xi::Element::None;
     }
 
-    return static_cast<ELEMENT>(PMob->m_Element);
+    return static_cast<xi::Element>(PMob->m_Element);
 }
 
 /************************************************************************
@@ -19083,7 +19083,7 @@ auto CLuaBaseEntity::getCrystalElement() const -> ELEMENT
  *  Example : mob:getCrystalElement(xi.element.FIRE)
  *  Notes   :
  ************************************************************************/
-void CLuaBaseEntity::setCrystalElement(ELEMENT crystalElement)
+void CLuaBaseEntity::setCrystalElement(xi::Element crystalElement)
 {
     auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
 
@@ -19093,7 +19093,7 @@ void CLuaBaseEntity::setCrystalElement(ELEMENT crystalElement)
         return;
     }
 
-    PMob->m_Element = crystalElement;
+    PMob->m_Element = std::to_underlying(crystalElement);
 }
 
 /************************************************************************
@@ -19337,8 +19337,8 @@ void CLuaBaseEntity::castSpell(const sol::object& spell, const sol::object& enti
 {
     if (spell != sol::lua_nil)
     {
-        SpellID spellid = spell.as<SpellID>();
-        uint16  targid  = 0;
+        xi::Spell spellid = spell.as<xi::Spell>();
+        uint16    targid  = 0;
 
         if (entity != sol::lua_nil)
         {
