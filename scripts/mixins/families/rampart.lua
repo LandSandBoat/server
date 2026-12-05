@@ -75,7 +75,7 @@ g_mixins.families.rampart = function(rampartMob)
                                 mob:setLocalVar('nextPet', (math.randomInt(0, 3) * 5) + 45 + nextPet)
                             end
 
-                            mob:useMobAbility(2034)
+                            mob:useMobAbility(xi.mobSkill.REINFORCEMENTS)
                             -- Setup add with var with masters ID to allow respawning on death of it.
                             add:addListener('SPAWN', 'RAMPART_ADD', function(addArg)
                                 addArg:setLocalVar('masterID', mobID)

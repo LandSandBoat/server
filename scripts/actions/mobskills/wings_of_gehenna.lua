@@ -19,7 +19,6 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     params.attackType     = xi.attackType.MAGICAL
     params.damageType     = xi.damageType.WIND
     params.shadowBehavior = xi.mobskills.shadowBehavior.WIPE_SHADOWS
-    -- TODO: Capture knockback range
 
     local info = xi.mobskills.mobMagicalMove(mob, target, skill, action, params)
 

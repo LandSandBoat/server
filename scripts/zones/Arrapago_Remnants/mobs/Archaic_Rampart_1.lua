@@ -20,7 +20,7 @@ entity.onMobFight = function(mob, target)
     if GetSystemTime() - popTime > 15 then
         if mobPet and not mobPet:isSpawned() then
             mobPet:setSpawn(mobPos.x, mobPos.y, mobPos.z, mobPos.rot)
-            mob:useMobAbility(2034)
+            mob:useMobAbility(xi.mobSkill.REINFORCEMENTS)
             mob:setLocalVar('lastPetPop', GetSystemTime())
             mob:timer(2500, function(m)
                 SpawnMob((m:getID() + 1), instance)

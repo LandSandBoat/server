@@ -29,7 +29,7 @@ entity.onMobFight = function(mob, target)
         mob:getHPP() <= mob:getLocalVar('everyonesRancorHPP')
     then
         mob:setLocalVar('everyonesRancorUsed', 1)
-        mob:useMobAbility(921)
+        mob:useMobAbility(xi.mobSkill.EVERYONES_RANCOR)
     end
 end
 

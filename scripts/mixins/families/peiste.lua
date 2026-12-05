@@ -11,7 +11,7 @@ g_mixins.families = g_mixins.families or {}
 local gazeAnimationSubs =
 {
     [xi.mobSkill.GRIM_GLOWER] = 1,
-    [xi.mobSkill.OPPRESSIVE_GLARE] = 5,
+    -- [xi.mobSkill.OPPRESSIVE_GLARE] = 5,
 }
 
 -- Maps animation sub to gaze-aura effects

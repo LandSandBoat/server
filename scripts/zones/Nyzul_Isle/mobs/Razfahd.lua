@@ -15,7 +15,7 @@ end
 entity.onMobFight = function(mob, target)
     -- local warp = mob:getLocalVar('warp')
     if mob:getHPP() <= 50 and mob:getLocalVar('perfectdef') == 0 then
-        mob:useMobAbility(1183)
+        mob:useMobAbility(xi.mobSkill.PERFECT_DEFENSE)
 
         local instance = mob:getInstance()
         if not instance then

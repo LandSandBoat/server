@@ -211,7 +211,7 @@ void CAutomatonEntity::OnMobSkillFinished(CMobSkillState& state, action_t& actio
     }
 
     // Ranged attack skill up
-    if (PSkill->getID() == 1949 && !PSkill->hasMissMsg())
+    if (PSkill->getID() == xi::MobSkill::RangedAttackAutomaton && !PSkill->hasMissMsg())
     {
         puppetutils::TrySkillUP(this, xi::SkillType::AutomatonRanged, PTarget->GetMLevel());
     }

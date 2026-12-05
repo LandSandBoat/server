@@ -935,7 +935,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
             {
                 if (action.select == G_SELECT::SPECIFIC)
                 {
-                    controller->MobSkill(target->entityId(), action.select_arg, std::nullopt);
+                    controller->MobSkill(target->entityId(), static_cast<xi::MobSkill>(action.select_arg), std::nullopt);
                     executedAnyAction = true;
                 }
             }
@@ -1818,7 +1818,7 @@ auto CGambitsContainer::TryTrustSkill() -> bool
             {
                 target = POwner->GetBattleTarget();
             }
-            controller->MobSkill(target->entityId(), chosen_skill->skill_id, std::nullopt);
+            controller->MobSkill(target->entityId(), static_cast<xi::MobSkill>(chosen_skill->skill_id), std::nullopt);
         }
         return true;
     }

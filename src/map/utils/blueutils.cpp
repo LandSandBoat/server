@@ -92,7 +92,7 @@ void TryLearningSpells(CCharEntity* PChar, CMobEntity* PMob)
     std::vector<CSpell*> PLearnableSpells;
     for (auto& m_UsedSkillId : PMob->m_UsedSkillIds)
     {
-        CSpell* PSpell = spell::GetSpellByMonsterSkillId(m_UsedSkillId.first);
+        CSpell* PSpell = spell::GetSpellByMonsterSkillId(std::to_underlying(m_UsedSkillId.first));
         if (PSpell != nullptr)
         {
             PLearnableSpells.emplace_back(PSpell);

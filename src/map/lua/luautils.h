@@ -39,6 +39,7 @@
 #include "data/enums/content.h"
 #include "data/enums/emote.h"
 #include "data/enums/item_flag.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/nation.h"
 #include "data/enums/region.h"
 
@@ -483,7 +484,7 @@ void OnBattlefieldKick(CCharEntity* PChar);
 void OnBattlefieldRegister(CCharEntity* PChar, CBattlefield* PBattlefield);
 void OnBattlefieldDestroy(CBattlefield* PBattlefield);
 
-auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, uint16 chosenSkillId) -> uint16;
+auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, xi::MobSkill chosenSkill) -> xi::MobSkill;
 auto OnMobWeaponSkill(CBaseEntity* PMob, CBaseEntity* PTarget, CMobSkill* PMobSkill, action_t* action) -> int32;
 auto OnMobSkillCheck(CBaseEntity* PChar, CBaseEntity* PMob, CMobSkill* PMobSkill) -> int32; // triggers before mob weapon skill is used, returns 0 if the move is valid
 auto OnMobSkillTarget(CBattleEntity* PTarget, CBaseEntity* PMob, CMobSkill* PMobSkill) -> CBattleEntity*;

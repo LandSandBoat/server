@@ -31,7 +31,9 @@
 
 enum class ActionReactKind : uint8_t;
 enum class ActionProcSkillChain : uint8_t;
+enum class ActionCategory : uint8_t;
 #include "data/enums/element.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/weather.h"
 class CMobEntity;
 class CAbility;
@@ -111,11 +113,12 @@ auto GetMaxSkill(xi::SkillType SkillID, xi::Job JobID, uint8 level) -> uint16;
 auto GetMaxSkill(uint8 rank, uint8 level) -> uint16;
 
 auto GetWeaponSkill(uint16 WSkillID) -> CWeaponSkill*;
-auto GetMobSkill(uint16 SkillID) -> CMobSkill*;
+auto GetMobSkill(xi::MobSkill skillId) -> CMobSkill*;
 auto GetPetSkill(uint16 SkillID) -> CPetSkill*;
 
 auto GetWeaponSkills(uint8 skill) -> const std::list<CWeaponSkill*>&;
-auto GetMobSkillList(uint16 ListID) -> const std::vector<uint16>&;
+auto GetMobSkillList(uint16 listId) -> const std::vector<xi::MobSkill>&;
+auto GetAnimationLock(ActionCategory category, uint16 animation) -> Maybe<timer::duration>;
 
 void FreeWeaponSkillsList();
 void FreeMobSkillList();
