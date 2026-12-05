@@ -31,6 +31,7 @@
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/species.h"
+#include "data/enums/spell.h"
 #include "data/enums/title.h"
 #include "data/shared_types/mob_attributes/yaml.h"
 #include "data/yaml/enum_token.h"
@@ -88,7 +89,7 @@ struct Template
     yaml::EnumToken<xi::Species>                              species;
     std::optional<std::vector<yaml::EnumToken<xi::MobType>>>  type;
     std::optional<std::vector<yaml::EnumToken<xi::RoamFlag>>> roam;
-    std::optional<std::vector<std::string>>                   spells;
+    std::optional<std::vector<yaml::EnumToken<xi::Spell>>>    spells;
     std::optional<yaml::EnumToken<xi::MobSpellList>>          spell_list;
     std::optional<std::vector<yaml::EnumToken<xi::MobSkill>>> skills;
     std::optional<yaml::EnumToken<xi::MobSkillList>>          skill_list; // a list several mobs share
@@ -182,7 +183,7 @@ struct glz::json_schema<xi::data::datasets::zones::mobs::wire::Template>
     glz::schema species{ .description = "Species in data/ecosystems.yaml. Its attributes, and its family's and ecosystem's, are the base this template overrides." };
     glz::schema type{ .description = "Mob classification flags, such as notorious. Defaults to an empty list.", .uniqueItems = true };
     glz::schema roam{ .description = "Roaming behaviour flags. Defaults to an empty list.", .uniqueItems = true };
-    glz::schema spells{ .description = "Spells this mob casts. Not used with spell_list.", .uniqueItems = true };
+    glz::schema spells{ .description = "Spells this mob casts at any level. Not used with spell_list.", .uniqueItems = true };
     glz::schema spell_list{ .description = "Spell list from data/mob_spell_lists.yaml. Not used with spells." };
     glz::schema skills{ .description = "Mob skills this mob uses as TP moves, in order. Mutually exclusive with skill_list.", .uniqueItems = true };
     glz::schema skill_list{ .description = "A list in data/mob_skill_lists.yaml, by name. Omitted means none. Mutually exclusive with skills." };

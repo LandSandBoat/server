@@ -174,6 +174,17 @@ auto convertLoot(const std::optional<wire::Loot>& source, const std::string_view
     return loot;
 }
 
+auto convertSpells(const std::optional<std::vector<yaml::EnumToken<xi::Spell>>>& source) -> std::vector<xi::Spell>
+{
+    std::vector<xi::Spell> spells;
+    for (const auto& token : source.value_or(std::vector<yaml::EnumToken<xi::Spell>>{}))
+    {
+        spells.emplace_back(yaml::resolveEnum(token));
+    }
+
+    return spells;
+}
+
 auto convertTemplate(const std::string& key, const wire::Template& source) -> MobTemplateData
 {
     if (source.id == 0)
@@ -222,7 +233,7 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .RoamFlags   = yaml::resolveFlags(source.roam),
         .SpellList   = yaml::resolveEnum(source.spell_list),
         .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
-        .Spells      = source.spells.value_or(std::vector<std::string>{}),
+        .Spells      = convertSpells(source.spells),
         .Skills      = std::move(skills),
         .Attributes  = convertAttributes(source.attributes, key),
         .Loot        = convertLoot(source.loot, key),

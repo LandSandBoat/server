@@ -22,7 +22,6 @@
 #include <array>
 #include <cstring>
 
-#include "common/types/hash_map.h"
 #include "data/datasets/animation_locks/dataset.h"
 #include "data/datasets/spells/dataset.h"
 
@@ -644,31 +643,6 @@ auto GetSpell(xi::Spell spellId) -> CSpell*
     // False positive: this is CSpell*, so it's OK
     // cppcheck-suppress CastIntegerToAddressAtReturn
     return PSpellList[id];
-}
-
-auto lookupIdByName(const std::string_view name) -> Maybe<xi::Spell>
-{
-    static const auto byName = []
-    {
-        HashMap<std::string, xi::Spell> names;
-        for (auto* PSpell : PSpellList)
-        {
-            if (PSpell)
-            {
-                names.try_emplace(PSpell->getName(), PSpell->getID());
-            }
-        }
-
-        return names;
-    }();
-
-    const auto entry = byName.find(std::string{ name });
-    if (entry == byName.end())
-    {
-        return std::nullopt;
-    }
-
-    return entry->second;
 }
 
 auto CanUseSpell(CBattleEntity* PCaster, xi::Spell spellId) -> bool

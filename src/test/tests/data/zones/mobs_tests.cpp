@@ -24,6 +24,7 @@
 #include "data/enums/mob_skill.h"
 #include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_spell_list.h"
+#include "data/enums/spell.h"
 #include "map/data/datasets/zones/mobs/dataset.h"
 #include "map/data/loader.h"
 
@@ -227,7 +228,7 @@ spawns:
     const auto  records = MobsDataset::decode(named);
     const auto& hare    = records.Templates.at("Forest_Hare");
 
-    REQUIRE(hare.Spells == std::vector<std::string>{ "stone", "stone_ii", "dia" });
+    REQUIRE(hare.Spells == std::vector{ xi::Spell::Stone, xi::Spell::StoneIi, xi::Spell::Dia });
     REQUIRE(hare.SpellList == xi::MobSpellList::None);
 }
 
