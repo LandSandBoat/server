@@ -24,6 +24,9 @@
 #include "common/logging.h"
 #include "common/mmo.h"
 #include "common/settings.h"
+#include "data/enums/allegiance.h"
+#include "data/enums/conflict_entry_type.h"
+#include "data/enums/conflict_state.h"
 #include "data/enums/job.h"
 
 #include <algorithm>
@@ -350,6 +353,111 @@ auto CDataLoader::GetPlayersCount(const SearchRequest& sr) const -> uint32
     return 0;
 }
 
+namespace
+{
+
+// The search queries spell these match states and entry types out as numbers.
+static_assert(std::to_underlying(xi::ConflictState::SignUp) == 2);
+static_assert(std::to_underlying(xi::ConflictState::Preparing) == 3);
+static_assert(std::to_underlying(xi::ConflictState::Active) == 4);
+static_assert(std::to_underlying(xi::ConflictEntryType::Locked) == 1);
+static_assert(std::to_underlying(xi::ConflictEntryType::Temporary) == 2);
+
+constexpr auto conflictMask        = uint32{ 0x000F0000 };
+constexpr auto conflictTeamShift   = 17;
+constexpr auto conflictFormingFlag = uint32{ 1 } << 16;
+
+// A Ballista participant is shown under their match allegiance, so the search needs their match.
+constexpr auto kConflictJoin = std::string_view{
+    "LEFT JOIN ("
+    "    SELECT ce.charid AS conflict_charid, ci.zoneid, MIN(ce.allegiance) AS allegiance, "
+    "           MIN(ci.combat_enabled) AS combat_enabled "
+    "    FROM conflict_entries ce "
+    "    JOIN conflict_instances ci USING(instanceid) "
+    "    WHERE ci.scheduled = 1 AND ci.state IN (2, 3, 4) AND ce.type IN (1, 2) "
+    "    GROUP BY ce.charid, ci.zoneid "
+    ") AS conflict ON chars.charid = conflict.conflict_charid AND chars.pos_zone = conflict.zoneid "
+};
+
+constexpr auto kEveryoneParts = std::array<std::string_view, 3>{
+    "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
+    "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
+    "linkshellid1, linkshellid2, conflict.allegiance, conflict.combat_enabled "
+    "FROM accounts_sessions "
+    "LEFT JOIN accounts_parties USING (charid) "
+    "LEFT JOIN chars USING (charid) "
+    "LEFT JOIN char_look USING (charid) "
+    "LEFT JOIN char_stats USING (charid) "
+    "LEFT JOIN char_profile USING(charid) "
+    "LEFT JOIN char_flags USING(charid) ",
+    kConflictJoin,
+    "WHERE charname IS NOT NULL "
+    "AND (? = 0 OR mjob = ?) "
+    "AND (? = 0 OR (seacom_type & 0xF0) = ?) "
+    "ORDER BY charname ASC",
+};
+
+constexpr auto kByIdsParts = std::array<std::string_view, 3>{
+    "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
+    "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
+    "linkshellid1, linkshellid2, conflict.allegiance, conflict.combat_enabled "
+    "FROM JSON_TABLE(?, '$[*]' COLUMNS (charid INT UNSIGNED PATH '$')) AS ids "
+    "JOIN accounts_sessions USING (charid) "
+    "LEFT JOIN accounts_parties USING (charid) "
+    "LEFT JOIN chars USING (charid) "
+    "LEFT JOIN char_look USING (charid) "
+    "LEFT JOIN char_stats USING (charid) "
+    "LEFT JOIN char_profile USING(charid) "
+    "LEFT JOIN char_flags USING(charid) ",
+    kConflictJoin,
+    "WHERE charname IS NOT NULL "
+    "AND (? = 0 OR mjob = ?) "
+    "AND (? = 0 OR (seacom_type & 0xF0) = ?) "
+    "ORDER BY charname ASC",
+};
+
+constexpr auto kPartyParts = std::array<std::string_view, 3>{
+    "SELECT charid, partyid, charname, pos_zone, nation, rank_sandoria, rank_bastok, rank_windurst, race, settings, mjob, sjob, mlvl, slvl, languages, seacom_type, disconnecting, "
+    "conflict.allegiance, conflict.combat_enabled "
+    "FROM accounts_sessions "
+    "LEFT JOIN accounts_parties USING(charid) "
+    "LEFT JOIN chars USING(charid) "
+    "LEFT JOIN char_look USING(charid) "
+    "LEFT JOIN char_stats USING(charid) "
+    "LEFT JOIN char_profile USING(charid) "
+    "LEFT JOIN char_flags USING(charid) ",
+    kConflictJoin,
+    "WHERE IF (allianceid <> 0, allianceid IN (SELECT allianceid FROM accounts_parties WHERE charid = ?) , partyid = ?) "
+    "ORDER BY charname ASC "
+    "LIMIT 64",
+};
+
+constexpr auto kEveryoneText = db::joinText<db::textSize(kEveryoneParts)>(kEveryoneParts);
+constexpr auto kByIdsText    = db::joinText<db::textSize(kByIdsParts)>(kByIdsParts);
+constexpr auto kPartyText    = db::joinText<db::textSize(kPartyParts)>(kPartyParts);
+
+// Applied after filtering, since these bits sit inside the range a search can filter on.
+// Capture needed: which of the 0x000F0000 bits means what
+void applyConflictOverlay(SearchEntity& player)
+{
+    // Zero is the absent row from the outer join, not a nation.
+    if (player.allegiance < static_cast<uint8>(xi::Allegiance::SanDoria))
+    {
+        return;
+    }
+
+    // Every side is non-zero, so a fighting San d'Oria player still shows once the forming bit clears.
+    player.flags2 |= static_cast<uint32>(player.allegiance - std::to_underlying(xi::Allegiance::SanDoria) + 1) << conflictTeamShift;
+
+    // Still preparing rather than fighting.
+    if (!player.combatEnabled)
+    {
+        player.flags2 |= conflictFormingFlag;
+    }
+}
+
+} // namespace
+
 /************************************************************************
  *                                                                       *
  *  Returns the list of characters found in the world that match the     *
@@ -376,37 +484,8 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
     std::ranges::sort(ids);
     ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
 
-    constexpr auto everyone = db::Query(
-        "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
-        "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
-        "linkshellid1, linkshellid2 "
-        "FROM accounts_sessions "
-        "LEFT JOIN accounts_parties USING (charid) "
-        "LEFT JOIN chars USING (charid) "
-        "LEFT JOIN char_look USING (charid) "
-        "LEFT JOIN char_stats USING (charid) "
-        "LEFT JOIN char_profile USING(charid) "
-        "LEFT JOIN char_flags USING(charid) "
-        "WHERE charname IS NOT NULL "
-        "AND (? = 0 OR mjob = ?) "
-        "AND (? = 0 OR (seacom_type & 0xF0) = ?) "
-        "ORDER BY charname ASC");
-    constexpr auto byIds = db::Query(
-        "SELECT charid, partyid, charname, pos_zone, pos_prevzone, nation, rank_sandoria, rank_bastok, unity_leader, "
-        "rank_windurst, race, mjob, sjob, mlvl, slvl, languages, settings, seacom_type, disconnecting, gmHiddenEnabled, muted, "
-        "linkshellid1, linkshellid2 "
-        "FROM JSON_TABLE(?, '$[*]' COLUMNS (charid INT UNSIGNED PATH '$')) AS ids "
-        "JOIN accounts_sessions USING (charid) "
-        "LEFT JOIN accounts_parties USING (charid) "
-        "LEFT JOIN chars USING (charid) "
-        "LEFT JOIN char_look USING (charid) "
-        "LEFT JOIN char_stats USING (charid) "
-        "LEFT JOIN char_profile USING(charid) "
-        "LEFT JOIN char_flags USING(charid) "
-        "WHERE charname IS NOT NULL "
-        "AND (? = 0 OR mjob = ?) "
-        "AND (? = 0 OR (seacom_type & 0xF0) = ?) "
-        "ORDER BY charname ASC");
+    constexpr auto everyone = db::Query(kEveryoneText.text);
+    constexpr auto byIds    = db::Query(kByIdsText.text);
 
     // The second statement's ids are still bound as a JSON array for JSON_TABLE.
     const auto rset = ids.empty()
@@ -527,7 +606,8 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
             player.flags2 = player.flags1;
             player.flags2 |= (static_cast<uint32>(player.unityLeader) << 22) & unityMask;
 
-            // TODO: Set the Ballista bits (0x000F0000) here, which bit means what is not known yet.
+            player.allegiance    = rset->getOrDefault<uint8>("allegiance", 0);
+            player.combatEnabled = rset->getOrDefault<bool>("combat_enabled", false);
 
             // A character in Monstrosity is listed as MON/MON at its monster level.
             if (player.mjob == static_cast<uint8>(xi::Job::MON))
@@ -618,9 +698,14 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
                     continue;
                 }
 
+                // /sea ballista sends every Ballista bit and wants anyone in a match, whichever side.
+                if ((sr.flags & conflictMask) != 0 && player.allegiance < std::to_underlying(xi::Allegiance::SanDoria))
+                {
+                    continue;
+                }
+
                 // Keywords such as INV carry several bits and match on any of them
-                // TODO: /sea ballista sends 0x000F0000 and is matched here once the Ballista bits are set.
-                const uint32 otherFlags = sr.flags & ~(unityMask | requiredFlags | monstrosityMask);
+                const uint32 otherFlags = sr.flags & ~(unityMask | requiredFlags | monstrosityMask | conflictMask);
                 if (otherFlags != 0 && !(player.flags2 & otherFlags))
                 {
                     continue;
@@ -677,6 +762,9 @@ auto CDataLoader::GetPlayersList(SearchRequest sr, int* count) const -> std::vec
                 continue;
             }
 
+            // Past every filter, so the team colour cannot widen what a search matches.
+            applyConflictOverlay(player);
+
             PlayersList.emplace_back(std::move(player));
         }
 
@@ -731,17 +819,9 @@ auto CDataLoader::GetPartyList(uint32 PartyID, uint32 AllianceID) const -> std::
 {
     std::vector<SearchEntity> PartyList;
 
-    auto rset = db::preparedStmt("SELECT charid, partyid, charname, pos_zone, nation, rank_sandoria, rank_bastok, rank_windurst, race, settings, mjob, sjob, mlvl, slvl, languages, seacom_type, disconnecting "
-                                 "FROM accounts_sessions "
-                                 "LEFT JOIN accounts_parties USING(charid) "
-                                 "LEFT JOIN chars USING(charid) "
-                                 "LEFT JOIN char_look USING(charid) "
-                                 "LEFT JOIN char_stats USING(charid) "
-                                 "LEFT JOIN char_profile USING(charid) "
-                                 "LEFT JOIN char_flags USING(charid) "
-                                 "WHERE IF (allianceid <> 0, allianceid IN (SELECT allianceid FROM accounts_parties WHERE charid = ?) , partyid = ?) "
-                                 "ORDER BY charname ASC "
-                                 "LIMIT 64",
+    constexpr auto query = db::Query(kPartyText.text);
+
+    auto rset = db::preparedStmt(query,
                                  (!AllianceID ? PartyID : AllianceID),
                                  (!PartyID ? AllianceID : PartyID));
     FOR_DB_MULTIPLE_RESULTS(rset)
@@ -818,7 +898,11 @@ auto CDataLoader::GetPartyList(uint32 PartyID, uint32 AllianceID) const -> std::
             player.flags1 |= 0x8000;
         }
 
+        player.allegiance    = rset->getOrDefault<uint8>("allegiance", 0);
+        player.combatEnabled = rset->getOrDefault<bool>("combat_enabled", false);
+
         player.flags2 = player.flags1;
+        applyConflictOverlay(player);
 
         PartyList.emplace_back(std::move(player));
     }
