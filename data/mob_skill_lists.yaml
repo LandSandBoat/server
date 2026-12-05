@@ -1,0 +1,8452 @@
+# yaml-language-server: $schema=schemas/mob_skill_lists.schema.json
+
+meta:
+  enum:
+    - cpp:
+        underlying: uint16_t
+        class:      MobSkillList
+        none:       true
+      lua:
+        table: xi.mobSkillList
+
+# The server reads the skills in the order shown here.
+# A mob with ATTACK_SKILL_LIST takes its attack range from the first skill.
+# Trusts set up their TP moves in this order.
+# A jug pet list has abilities instead of skills: the job ability IDs of the pet's Ready moves.
+# Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
+mob_skill_lists:
+  # 1: Acrolith
+  adamantoise:
+    id: 2
+    skills:
+      - tortoise_song_1
+      - head_butt_turtle_1
+      - tortoise_stomp_1
+      - harden_shell_1
+      - earth_breath_1
+      - aqua_breath_1
+
+  aern:
+    id: 3
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - sideswipe
+
+  ahriman:
+    id: 4
+    skills:
+      - blindeye_1
+      - eyes_on_me_1
+      - hypnosis_1
+      - mind_break_1
+      - binding_wave_1
+      - airy_shield_1
+      - magic_barrier_1
+      - level_5_petrify_1
+
+  amoeban:
+    id: 5
+    skills:
+      - osmosis
+      - vacuole_discharge
+      # - 2633 # mob skill 2633 is not defined
+
+  amphiptere:
+    id: 6
+    skills:
+      - tail_lash
+      - bloody_beak
+      - feral_peck
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind
+
+  animated_weapon_archery:
+    id: 7
+    skills:
+      - namas_arrow_1200
+
+  animated_weapon_axe:
+    id: 8
+    skills:
+      - onslaught_1192
+
+  animated_weapon_club:
+    id: 9
+    skills:
+      - randgrith
+
+  prankster_maverix:
+    id: 10
+    skills:
+      - smite_of_rage
+
+  animated_weapon_dagger:
+    id: 11
+    skills:
+      - mercy_stroke_1189
+
+  animated_weapon_greataxe:
+    id: 12
+    skills:
+      - metatron_torment_1193
+
+  animated_weapon_greatkatana:
+    id: 13
+    skills:
+      - tachi_kaiten_1197
+
+  animated_weapon_greatsword:
+    id: 14
+    skills:
+      - scourge_1191
+
+  animated_weapon_handtohand:
+    id: 15
+    skills:
+      - final_heaven_1188
+
+  # 16: Animated Horn
+  animated_weapon_katana:
+    id: 17
+    skills:
+      - blade_metsu_1196
+
+  animated_weapon_marksmanship:
+    id: 18
+    skills:
+      - coronach_1201
+
+  animated_weapon_polearm:
+    id: 19
+    skills:
+      - geirskogul_1195
+
+  animated_weapon_scythe:
+    id: 20
+    skills:
+      - catastrophe_1194
+
+  demoiselle_desolee:
+    id: 21
+    skills:
+      - cursed_sphere_1
+
+  gwyllgi:
+    id: 22
+    skills:
+      - poison_breath_hound
+      - methane_breath
+
+  animated_weapon_staff:
+    id: 23
+    skills:
+      - gate_of_tartarus_1199
+
+  animated_weapon_sword:
+    id: 24
+    skills:
+      - knights_of_round_1190
+
+  antica:
+    id: 25
+    skills:
+      - spikeball
+      - shoulder_slam
+      - magnetite_cloud
+      - sandstorm
+      - sand_veil
+      - sand_shield
+      - sand_trap
+      - jamming_wave
+
+  antlion:
+    id: 26
+    skills:
+      - sandblast_1
+      - sandpit_1
+      - venom_spray_1
+      - mandibular_bite_1
+
+  apkallu:
+    id: 27
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      - frigid_shuffle
+      - wing_whirl
+
+  # 28 - 31: Automaton
+  acolnahuacatl:
+    id: 32
+    skills:
+      - chaotic_eye_1
+
+  splacknuck:
+    id: 33
+    skills:
+      - nimble_snap
+
+  avatar_carbuncle:
+    id: 34
+    skills:
+      - healing_ruby
+      - poison_nails
+      # - shining_ruby
+      # - glittering_ruby
+      - meteorite
+      - healing_ruby_ii
+      - searing_light_1
+
+  # avatar_diabolos:
+  #   id: 35
+  #   skills:
+  #     - camisado
+  #     - noctoshield
+  #     - ultimate_terror
+  #     - nightmare
+
+  avatar_fenrir_1:
+    id: 36
+    skills:
+      - moonlit_charge
+      - crescent_fang
+      - lunar_cry
+      - ecliptic_growl
+      - lunar_roar
+      - eclipse_bite
+      - ecliptic_howl
+      - howling_moon_1
+
+  avatar_garuda_misc:
+    id: 37
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
+
+  avatar_ifrit_misc:
+    id: 38
+    skills:
+      - punch
+      - fire_ii
+      - burning_strike
+      - double_punch
+      - crimson_howl
+      - fire_iv
+      - flaming_crush
+      - meteor_strike
+
+  ixion_melee:
+    id: 39
+    skills:
+      - di_horn_attack
+      - di_bite_attack
+      - di_kick_attack
+
+  avatar_leviathan_misc:
+    id: 40
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
+
+  # avatar_odin:
+  #   id: 41
+  #   skills:
+  #     - zantetsuken
+  #     - 2556 # mob skill 2556 is not defined
+  #     - 2557 # mob skill 2557 is not defined
+  #     - 2558 # mob skill 2558 is not defined
+  #     - 2559 # mob skill 2559 is not defined
+  #     - 2560 # mob skill 2560 is not defined
+  #     - 2561 # mob skill 2561 is not defined
+
+  # 42: Dark Rider
+  avatar_ramuh_misc:
+    id: 43
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
+
+  avatar_shiva_misc:
+    id: 44
+    skills:
+      - axe_kick
+      - blizzard_ii
+      - frost_armor
+      - sleepga
+      - double_slap
+      - blizzard_iv
+      - rush
+      - heavenly_strike
+
+  avatar_titan_misc:
+    id: 45
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
+
+  bat:
+    id: 46
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+
+  bats:
+    id: 47
+    skills:
+      - sonic_boom_1
+      - jet_stream_1
+
+  bee:
+    id: 48
+    skills:
+      - sharp_sting
+      - pollen
+      - final_sting
+
+  beetle:
+    id: 49
+    skills:
+      - power_attack_1
+      - hi_freq_field_1
+      - rhino_attack_1
+      - rhino_guard_1
+      - spoil_1
+
+  gloom_eye:
+    id: 50
+    skills:
+      - blindeye_1
+      - eyes_on_me_1
+
+  behemoth:
+    id: 51
+    skills:
+      - wild_horn
+      - thunderbolt_behemoth
+      - kick_out
+      - shock_wave_behemoth
+      - flame_armor
+      - howl_behemoth
+      # - final_meteor
+
+  bhoot:
+    id: 52
+    skills:
+      - grave_reel
+      - ectosmash
+      - fear_touch
+      - terror_touch
+      - curse
+      - dark_sphere
+      - perdition
+
+  likho:
+    id: 53
+    skills:
+      - mind_break_1
+      - magic_barrier_1
+
+  omega:
+    id: 54
+    skills:
+      - pile_pitch # hyper pulse
+      - hyper_pulse # guided missle
+      - target_analysis
+      - ion_efflux
+      - rear_lasers
+
+  bird:
+    id: 55
+    skills:
+      - helldive_1
+      - wing_cutter_1
+
+  bomb:
+    id: 56
+    skills:
+      - self_destruct_bomb
+      - berserk_bomb
+
+  buffalo:
+    id: 57
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - snort_1
+      - rabid_dance
+      - lowing
+
+  bugard:
+    id: 58
+    skills:
+      - tail_roll
+      - tusk
+      - scutum
+      - bone_crunch
+      - awful_eye
+      - heavy_bellow
+
+  bugbear:
+    id: 59
+    skills:
+      - heavy_blow
+      - heavy_whisk
+      # - bionic_boost
+      - flying_hip_press
+      - earth_shock
+
+  cait_sith:
+    id: 60
+    skills:
+      - regal_scratch
+      - mewing_lullaby
+      - eerie_eye
+      - divine_favor
+      - levelm1_holy
+      - levelm2_holy
+      - levelm3_holy
+      - levelm4_holy
+      - levelm5_holy
+      - levelm6_holy
+
+  cardian:
+    id: 61
+    skills:
+      - shuffle
+      - double_down
+      - bludgeon
+      - deal_out
+
+  cerberus:
+    id: 62
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      - gates_of_hades
+
+  chariot:
+    id: 63
+    skills:
+      - diffusion_ray
+      - inertia_stream
+      - discharge
+
+  # 64: Chigoe
+  clionid:
+    id: 65
+    skills:
+      - acrid_stream
+      - rime_spray
+
+  clot:
+    id: 66
+    skills:
+      - fluid_spread
+      - fluid_toss
+      - digest
+
+  # 67: Clot
+  cluster_1:
+    id: 68
+    skills:
+      - sling_bomb_1
+      - formation_attack_1
+      - refueling_1
+      - circle_of_flames_1
+      # - self_destruct_cluster_3
+      # - self_destruct_cluster_3_death
+      # - self_destruct_cluster_2
+      # - self_destruct_cluster_2_death
+      # - self_destruct_cluster_1_death
+
+  cluster_2:
+    id: 69
+    skills:
+      - sling_bomb_1
+      - formation_attack_1
+      - refueling_1
+      - circle_of_flames_1
+      # - self_destruct_cluster_3
+      # - self_destruct_cluster_3_death
+      # - self_destruct_cluster_2
+      # - self_destruct_cluster_2_death
+      # - self_destruct_cluster_1_death
+
+  cockatrice:
+    id: 70
+    skills:
+      - hammer_beak
+      - poison_pick
+      - sound_vacuum_cockatrice
+      - sound_blast
+      - baleful_gaze_cockatrice
+
+  coeurl:
+    id: 71
+    skills:
+      - blaster
+      - chaotic_eye_1
+
+  colibri:
+    id: 72
+    skills:
+      - pecking_flurry
+      - snatch_morsel
+      - feather_tickle
+
+  myradrosh:
+    id: 73
+    skills:
+      - pecking_flurry
+      - feather_tickle
+
+  corse:
+    id: 74
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+
+  crab_1:
+    id: 75
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
+
+  crab_2:
+    id: 76
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
+
+  crab_3:
+    id: 77
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
+
+  craver:
+    id: 78
+    skills:
+      - brain_spike
+      - empty_thrash_1230
+      - promyvion_brume
+      - murk
+      - material_fend
+
+  crawler:
+    id: 79
+    skills:
+      - sticky_thread
+      - poison_breath_crawler
+      - cocoon
+
+  dhalmel:
+    id: 80
+    skills:
+      - sonic_wave
+      - stomping
+      - cold_stare
+      - whistle
+      - berserk_dhalmel
+      - healing_breeze
+
+  diremite:
+    id: 81
+    skills:
+      - double_claw_1
+      - grapple
+      - filamented_hold
+      - spinning_top_1
+
+  djinn:
+    id: 82
+    skills:
+      - nocturnal_combustion
+      - berserk_2217
+      - penumbral_impact
+      - dark_wave
+
+  doll_1:
+    id: 83
+    skills:
+      - kartstrahl
+      - blitzstrahl
+      - panzerfaust
+      - berserk_doll
+      - panzerschreck
+      - typhoon
+      - gravity_field
+      - meltdown
+
+  doll_2:
+    id: 84
+    skills:
+      - kartstrahl
+      - blitzstrahl
+      - panzerfaust
+      - berserk_doll
+      - panzerschreck
+      - typhoon
+      - gravity_field
+      - meltdown
+
+  doll_3:
+    id: 85
+    skills:
+      - kartstrahl
+      - blitzstrahl
+      - panzerfaust
+      - berserk_doll
+      - panzerschreck
+      - typhoon
+      - gravity_field
+      - meltdown
+
+  doomed:
+    id: 86
+    skills:
+      - whip_tongue
+      - acid_breath
+      - stinking_gas
+      - undead_mold
+      - call_of_the_grave
+      - abyss_blast
+
+  dragon:
+    id: 87
+    skills:
+      - flame_breath
+      - poison_breath_dragon_1 # Poison Breath
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  bloody_bones_1:
+    id: 88
+    skills:
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
+
+  bloody_bones_2:
+    id: 89
+    skills:
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
+
+  dvergr:
+    id: 90
+    skills:
+      - hellsnap
+      - hellclap
+      - cackle
+      - necrobane
+      - necropurge
+      - bilgestorm
+      - thundris_shriek
+
+  pandemonium_lamp:
+    id: 91
+    skills:
+      - hellsnap
+      - hellclap
+      - cackle
+      - necrobane
+      - necropurge
+      - thundris_shriek
+
+  dynamis_statue_goblin:
+    id: 92
+    skills:
+      - seismostomp_1114
+      - torpid_glare
+
+  dynamis_statue_orc:
+    id: 93
+    skills:
+      - seismostomp
+      - numbing_glare
+
+  dynamis_statue_quadav:
+    id: 94
+    skills:
+      - seismostomp_1116
+      - lead_breath
+
+  dynamis_statue_yagudo:
+    id: 95
+    skills:
+      - seismostomp_1112
+      - tormentful_glare
+
+  nandi:
+    id: 96
+    skills:
+      - healing_breeze
+
+  ice_lizard:
+    id: 97
+    skills:
+      - tail_blow_1
+      - blockhead_1
+      - brain_crush_1
+      - baleful_gaze_lizard
+      - plague_breath_1
+      - infrasonics_1
+      - secretion_1
+      - snowball
+
+  eft:
+    id: 98
+    skills:
+      - toxic_spit
+      - geist_wall
+      - numbing_noise
+      - nimble_snap
+      - cyclotail
+
+  # 99 to 106: Elementals
+  eruca_1:
+    id: 107
+    skills:
+      - sticky_thread
+      - cocoon
+      - incinerate
+
+  eruca_2:
+    id: 108
+    skills:
+      - sticky_thread
+      - cocoon
+      - incinerate
+
+  euvhi:
+    id: 109
+    skills:
+      - vertical_cleave
+      - efflorescent_foetor
+      - stupor_spores
+      - viscid_nectar
+      - morning_glory
+      - axial_bloom
+      - nutrient_absorption
+
+  evil_weapon:
+    id: 110
+    skills:
+      - smite_of_rage
+      - whirl_of_rage
+
+  konjac:
+    id: 111
+    skills:
+      - digest
+
+  flan:
+    id: 112
+    skills:
+      - amplification
+      - boiling_point
+      - amorphic_spikes
+      - synergism
+
+  fly_1:
+    id: 113
+    skills:
+      - cursed_sphere_1
+      - venom_1
+
+  flytrap:
+    id: 114
+    skills:
+      - soporific
+      - palsy_pollen
+      - gloeosuccus
+
+  fomor_1:
+    id: 115
+    skills:
+      - shackled_fists
+      - foxfire
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+
+  funguar:
+    id: 116
+    skills:
+      - frogkick_1
+      - spore_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - silence_gas_1
+      - dark_spore_1
+
+  # 117: Gruesome Gargouille
+  gargoyle_1:
+    id: 117
+    skills:
+      - dark_orb
+      - dark_mist
+
+  gargoyle_2:
+    id: 118
+    skills:
+      - triumphant_roar
+      - terror_eye
+      - bloody_claw
+
+  magnotaur:
+    id: 119
+    skills:
+      - triclip_1
+      - back_swish_1
+
+  gear:
+    id: 120
+    skills:
+      - artificial_gravity
+      - antigravity
+      - rail_cannon
+      - restoral
+
+  ghost:
+    id: 121
+    skills:
+      - grave_reel
+      - ectosmash
+      - fear_touch
+      - terror_touch
+      - curse
+      - dark_sphere
+
+  ghrah_1:
+    id: 122
+    skills:
+      - actinic_burst
+      - core_meltdown
+      - hexidiscs
+      - vorpal_blade_ghrah
+      - damnation_dive_ghrah
+      - sickle_slash
+
+  ghrah_2:
+    id: 123
+    skills:
+      - actinic_burst
+      - hexidiscs
+      - damnation_dive_ghrah
+      - sickle_slash
+
+  ghrah_3:
+    id: 124
+    skills:
+      - actinic_burst
+      - vorpal_blade_ghrah
+
+  giant_bird:
+    id: 125
+    skills:
+      - blind_vortex
+      - giga_scream # Triple Attack
+      - dread_dive # Gliding Spike
+      - feather_barrier
+      - stormwind_403
+
+  gigas_armed_lightning:
+    id: 126
+    skills:
+      - lightning_roar
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_armed_1
+
+  gigas_unarmed_lightning:
+    id: 127
+    skills:
+      - lightning_roar
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed
+
+  gigas_armed_ice:
+    id: 128
+    skills:
+      - ice_roar_1
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_armed_1
+
+  gigas_unarmed_ice:
+    id: 129
+    skills:
+      - ice_roar_1
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed
+
+  gigas:
+    id: 130
+    skills:
+      - lightning_roar
+      - ice_roar_1
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed
+      - power_attack_armed_1
+
+  gnat:
+    id: 131
+    skills:
+      - insipid_nip
+      - pandemic_nip
+      - bombilation
+      - cimicine_discharge
+
+  gnole:
+    id: 132
+    skills:
+      - fevered_pitch
+      - call_of_the_moon_up
+      - call_of_the_moon_down
+      - plenilune_embrace_up
+      - plenilune_embrace_down
+      - nox_blast
+      - asuran_claws
+
+  goblin_1:
+    id: 133
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - bomb_toss_suicide
+
+  god_1:
+    id: 134
+    skills:
+      - chains_of_apathy
+      - chains_of_arrogance
+      - chains_of_cowardice
+      - chains_of_rage
+      - chains_of_envy
+      - malevolent_blessing_1
+      - pestilent_penance_1
+      - empty_salvation_1
+      - infernal_deliverance_1
+
+  golem:
+    id: 135
+    skills:
+      - crystal_shield
+      - heavy_strike
+      - ice_break_1
+      - thunder_break_1
+      - crystal_rain_1
+      - crystal_weapon_fire_1
+      - crystal_weapon_stone_1
+      - crystal_weapon_water_1
+      - crystal_weapon_wind_1
+
+  goobbue:
+    id: 136
+    skills:
+      - blow
+      - beatdown
+      - uppercut
+      - blank_gaze
+      - antiphase
+
+  gorger:
+    id: 137
+    skills:
+      - quadratic_continuum
+      - spirit_absorption_gorger
+      - vanity_drive
+      - stygian_flatus_1
+      - promyvion_barrier
+
+  gorger_nm:
+    id: 138
+    skills:
+      - quadratic_continuum_2
+      - spirit_absorption_gorger_2
+      - vanity_drive_2
+      - stygian_flatus_1
+      - promyvion_barrier_2
+      - fission
+
+  hecteyes:
+    id: 139
+    skills:
+      - death_ray
+      - hex_eye
+      - catharsis
+
+  hippogryph:
+    id: 140
+    skills:
+      - back_heel_1
+      - jettatura_1
+      - nihility_song_1
+      - choke_breath_1
+      - fantod_1
+
+  hippogryph_nm:
+    id: 141
+    skills:
+      - back_heel_1
+      - jettatura_1
+      - nihility_song_1
+      - choke_breath_1
+      - fantod_1
+      - hoof_volley
+
+  hound_1:
+    id: 142
+    skills:
+      - howling
+      - poison_breath_hound
+      - rot_gas
+      - dirty_claw
+      - shadow_claw
+      - methane_breath
+
+  hound_2:
+    id: 143
+    skills:
+      - howling
+      - poison_breath_hound
+      - rot_gas
+      - dirty_claw
+      - shadow_claw
+      - methane_breath
+
+  hpemde:
+    id: 144
+    skills:
+      - tail_thrust
+      - temporal_shift
+      - sinuate_rush
+      - rapid_molt
+      - ichor_stream
+
+  # 145: Humanoid
+  gowam:
+    id: 146
+    skills:
+      - burning_blade_1
+      - flat_blade_1 # flat balde
+      - shining_blade_1 # shinning blade
+      - seraph_blade_1 # sereph blade
+      - circle_blade_1
+      - vorpal_blade_1
+
+  # 147: Humanoid-Galka
+  warabouc:
+    id: 148
+    skills:
+      - tusk
+      - bone_crunch
+
+  humanoid_hume:
+    id: 149
+    skills:
+      - amatsu_torimai
+      - amatsu_kazakiri
+      - amatsu_yukiarashi
+      - amatsu_tsukioboro
+      - amatsu_hanaikusa
+      - amatsu_tsukikage
+      - oisoya
+
+  gears3:
+    id: 150
+    skills:
+      - artificial_gravity_3
+      - antigravity_3
+      - rail_cannon_3
+      - restoral_2052
+      - heavy_armature
+
+  gears2:
+    id: 151
+    skills:
+      - artificial_gravity_2
+      - antigravity_2
+      - rail_cannon_2
+      - heavy_armature
+      - restoral_2061
+
+  gears1:
+    id: 152
+    skills:
+      - artificial_gravity_1
+      - antigravity_1
+      - rail_cannon_1
+      - heavy_armature
+      - restoral_2062
+
+  # 153 to 154: taken by random mobs?
+  asterion_50:
+    id: 155
+    skills:
+      - back_swish_1
+      - frightful_roar_1
+
+  asterion_0:
+    id: 156
+    skills:
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - mortal_ray_1
+
+  toadcushion:
+    id: 157
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - dark_spore_1
+
+  toadsquab:
+    id: 158
+    skills:
+      - spore_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+
+  toadpillow:
+    id: 159
+    skills:
+      - frogkick_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+
+  toadbolster:
+    id: 160
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - silence_gas_1
+
+  coeurl_cop:
+    id: 161
+    skills:
+      - petrifactive_breath
+      - pounce
+      - charged_whisker
+      - blaster
+      - chaotic_eye_1
+      - frenzied_rage_1
+
+  coeurl_wotg:
+    id: 162
+    skills:
+      - charged_whisker
+      - blaster
+      - chaotic_eye_1
+
+  ravenous_crawler:
+    id: 163
+    skills:
+      - sticky_thread
+
+  hydra:
+    id: 164
+    skills:
+      - pyric_blast
+      - pyric_bulwark
+      - polar_blast
+      - polar_bulwark
+      - barofield
+      - trembling
+      - serpentine_tail
+      - nerve_gas
+
+  imp:
+    id: 165
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+
+  zikko:
+    id: 166
+    skills:
+      - frenetic_rip
+      - grating_tantara
+      - stifling_tantara
+
+  karakul:
+    id: 167
+    skills:
+      - lamb_chop_1
+      - rage_1
+      - sheep_charge_1
+      - sheep_song_1
+      - feeble_bleat
+
+  khimaira:
+    id: 168
+    skills:
+      - tenebrous_mist
+      - thunderstrike
+      - tourbillion
+      - dreadstorm
+      - fossilizing_breath
+      - plague_swipe
+      - fulmination
+      # - 2698 # mob skill 2698 is not defined
+
+  kindred_1:
+    id: 169
+    skills:
+      - soul_drain
+      - hecatomb_wave
+      - demonic_howl
+
+  ladybug_day:
+    id: 170
+    skills:
+      - sudden_lunge
+      - noisome_powder
+      - nepenthean_hum
+      - spiral_spin
+
+  lamiae:
+    id: 171
+    skills:
+      - gusting_gouge
+      - hysteric_barrage
+      - dukkeripen_heal
+      - dukkeripen_shadow
+      - dukkeripen_para
+      - dukkeripen_heal_1757
+      - tail_slap
+      - hypnotic_sway
+      - arrow_deluge
+      # - shadow_thrust # pw_shadow_thrust
+      # - 1811 # ? (mob skill 1811 is not defined)
+      # - pinning_shot # pw_pinning_shot
+      # - calcifying_deluge # pw_calcifying_deluge
+      # - gorgon_dance # pw_gorgon_dance
+      - pole_swing
+      # - tidal_slash
+
+  leech_1:
+    id: 172
+    skills:
+      - suction
+      - acid_mist
+      - sand_breath
+      - drainkiss
+      - regeneration
+      - tp_drainkiss
+      - mp_drainkiss
+      - brain_drain
+
+  limule:
+    id: 173
+    skills:
+      - blazing_bound
+      - molting_burst
+
+  lizard:
+    id: 174
+    skills:
+      - tail_blow_1
+      - fireball_1
+      - blockhead_1
+      - brain_crush_1
+      - baleful_gaze_lizard
+      - plague_breath_1
+      - infrasonics_1
+      - secretion_1
+
+  magic_pot:
+    id: 175
+    skills:
+      - double_ray
+      - spinning_attack_pot
+      - spectral_barrier
+      - mysterious_light
+      - mind_drain
+      - battery_charge
+
+  mamool_ja:
+    id: 176
+    skills:
+      - forceful_blow
+      - somersault_kick_1
+      - firespit
+      - warm_up_1
+      - javelin_throw
+      - axe_throw
+      - vorpal_blade_1737
+      - rushing_slash_2
+      - rushing_stab
+
+  mamool_ja_mage:
+    id: 177
+    skills:
+      - rushing_drub
+      - forceful_blow_2
+      - somersault_kick_2
+      - firespit_blue_mamoolja
+      - warm_up_2
+      - stave_toss_1
+
+  mandragora:
+    id: 178
+    skills:
+      - head_butt_1
+      - dream_flower_1
+      - wild_oats_1
+      - photosynthesis_1
+      - leaf_dagger_1
+      - scream_1
+
+  manticore:
+    id: 179
+    skills:
+      - deadly_hold_1
+      - tail_swing_1
+      - tail_smash_1
+      - heat_breath_1
+      - riddle_1
+      - great_sandstorm_1
+      - great_whirlwind_1
+
+  marid_1:
+    id: 180
+    skills:
+      - barrier_tusk
+      - onrush
+      - stampede
+      - flailing_trunk
+      - voracious_trunk
+      # - proboscis_shower
+
+  memory_receptacle:
+    id: 181
+    skills:
+      - empty_seed
+
+  merrow:
+    id: 182
+    skills:
+      - gusting_gouge_1765
+      - hysteric_barrage_1766
+      - dukkeripen_heal_1767
+      - dukkeripen_shadow_1768 # Dukkeripen Shadows
+      - dukkeripen_para_1769 # Dukkeripen Paralyze
+      - dukkeripen_heal_1770
+      - tail_slap_1771
+      - torrent
+      - tidal_slash
+
+  mimic:
+    id: 183
+    skills:
+      - death_trap_588
+
+  moblin:
+    id: 184
+    skills:
+      - frypan_1
+      - smokebomb_1
+      - smokebomb_2
+      - crispy_candle_1
+      - crispy_candle_2
+      - paralysis_shower_1
+      - paralysis_shower_2
+      - goblin_rush_2
+
+  # 185: Moogle
+  morbol:
+    id: 186
+    skills:
+      - impale_bind # Impale
+      - vampiric_lash
+      - bad_breath_1
+      - sweet_breath
+
+  murex:
+    id: 187
+    skills:
+      - benthic_typhoon
+      # - 2630 # mob skill 2630 is not defined
+
+  opo_opo:
+    id: 188
+    skills:
+      - vicious_claw
+      - stone_throw
+      - spinning_claw
+      - claw_storm
+      - blank_gaze_dispel
+      - eye_scratch
+      - magic_fruit
+
+  orc:
+    id: 189
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - howl_766
+
+  orcish_warmachine:
+    id: 190
+    skills:
+      - burst
+      - flame_arrow
+      - firebomb
+      - blastbomb
+      - fountain
+
+  orobon:
+    id: 191
+    skills:
+      - gnash
+      - vile_belch
+      - hypnic_lamp
+      - seismic_tail
+      - seaspray
+
+  peiste:
+    id: 192
+    skills:
+      - aqua_fortis
+      - regurgitation
+      - delta_thrust
+      - torpefying_charge
+      - grim_glower
+
+  pet_wyvern:
+    id: 193
+    skills:
+      - healing_breath_i
+      - healing_breath_ii
+      - healing_breath_iii
+      - remove_poison
+      - remove_blindness
+      - remove_paralysis
+      - pet_flame_breath
+      - pet_frost_breath
+      - pet_gust_breath
+      - pet_sand_breath
+      - pet_lightning_breath
+      - pet_hydro_breath
+
+  phuabo:
+    id: 194
+    skills:
+      - aerial_collision
+      - vapor_spray
+      - spine_lash
+      - voiceless_storm
+      - tidal_dive
+      - plasma_charge
+
+  pixie:
+    id: 195
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+      - spring_breeze
+      - summer_breeze
+      - autumn_breeze
+      - winter_breeze
+      - cyclonic_turmoil
+      - cyclonic_torrent
+
+  poroggo:
+    id: 196
+    skills:
+      - frog_song
+      - magic_hammer
+      - water_bomb
+      - frog_cheer
+      - providence
+
+  pugil:
+    id: 197
+    skills:
+      - intimidate
+      - aqua_ball
+      - splash_breath
+      - screwdriver
+      - water_wall
+      - water_shield
+
+  puk:
+    id: 198
+    skills:
+      - crosswind
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+
+  qiqirn:
+    id: 199
+    skills:
+      - kibosh
+      - cutpurse
+      - sandspray
+      - faze
+
+  quadav_1:
+    id: 200
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+
+  quadav_2:
+    id: 201
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+
+  quadav_3:
+    id: 202
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+
+  qutrub_1:
+    id: 203
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+
+  qutrub_2:
+    id: 204
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+
+  qutrub_3:
+    id: 205
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+
+  rabbit:
+    id: 206
+    skills:
+      - foot_kick_1
+      - dust_cloud_1
+      - whirl_claws_1
+
+  rafflesia:
+    id: 207
+    skills:
+      - seedspray
+      - viscid_emission
+      - rotten_stench
+      - floral_bouquet
+      - bloody_caress
+
+  ram:
+    id: 208
+    skills:
+      - rage_2
+      - ram_charge
+      - rumble
+      - great_bleat
+      - petribreath
+
+  rampart:
+    id: 209
+    skills:
+      - roller_chain
+      - choke_chain
+      - reinforcements
+      - biomagnet
+      - astral_gate
+
+  raptor_1:
+    id: 210
+    skills:
+      - ripper_fang
+      - foul_breath_1
+      - chomp_rush
+      - scythe_tail_1
+
+  ruszor:
+    id: 211
+    skills:
+      - severing_fang
+      - sub_zero_smash
+      - aqua_blast
+      - frozen_mist
+      - hydro_wave
+
+  sabotender:
+    id: 212
+    skills:
+      - needleshot_1
+      - thousand_needles_1
+      - photosynthesis_sabotender
+
+  sahagin:
+    id: 213
+    skills:
+      - hydro_ball
+      - bubble_armor
+      - hydro_shot
+      - spinning_fin
+
+  sandworm_1:
+    id: 214
+    skills:
+      - extreme_purgation
+      - desiccation
+      - doomvoid
+
+  sandworm_2:
+    id: 215
+    skills:
+      - dustvoid
+      - slaverous_gale
+      - aeolian_void
+
+  sapling:
+    id: 216
+    skills:
+      - sprout_spin
+      - slumber_powder
+      - sprout_smack
+
+  scorpion:
+    id: 217
+    skills:
+      - numbing_breath
+      - cold_breath
+      - mandible_bite
+      - poison_sting
+      - death_scissors
+      - wild_rage
+      - earth_pounder
+      - sharp_strike
+
+  sea_monk_1:
+    id: 218
+    skills:
+      - tentacle
+      - ink_jet_1
+      - hard_membrane_1
+      - cross_attack_1
+      - regeneration_1
+      - maelstrom_1
+      - whirlwind
+
+  sea_monk_2:
+    id: 219
+    skills:
+      - tentacle
+      - ink_jet_1
+      - hard_membrane_1
+      - cross_attack_1
+      - regeneration_1
+      - maelstrom_1
+      - whirlwind
+
+  seether:
+    id: 220
+    skills:
+      - vanity_strike
+      - wanion
+      - occultation
+      - empty_crush
+      - lamentation
+
+  shadow_1:
+    id: 221
+    skills:
+      - dimensional_death
+
+  shadow_2:
+    id: 222
+    skills:
+      - dimensional_death
+
+  shadow_3:
+    id: 223
+    skills:
+      - dimensional_death
+
+  bat_cop:
+    id: 224
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1
+      - marrow_drain_1
+
+  geush_urvan_1:
+    id: 225
+    skills:
+      - auto_attack_geush
+
+  sheep:
+    id: 226
+    skills:
+      - lamb_chop_1
+      - rage_1
+      - sheep_charge_1
+      - sheep_song_1
+
+  skeleton:
+    id: 227
+    skills:
+      - hell_slash
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+
+  slime_1:
+    id: 228
+    skills:
+      - fluid_spread
+      - fluid_toss
+      - digest
+
+  slime_2:
+    id: 229
+    skills:
+      - fluid_spread
+      - fluid_toss
+      - digest
+
+  slime_3:
+    id: 230
+    skills:
+      - fluid_spread
+      - fluid_toss
+      - digest
+
+  slug:
+    id: 231
+    skills:
+      - fuscous_ooze
+      - purulent_ooze
+      - corrosive_ooze
+
+  snoll:
+    id: 232
+    skills:
+      - berserk_snoll
+      - freeze_rush_1
+      - cold_wave_1
+      - hypothermal_combustion_1
+
+  soulflayer:
+    id: 233
+    skills:
+      - mind_blast
+      - immortal_mind
+      - immortal_shield
+      - mind_purge
+      - tribulation
+      - immortal_anathema
+
+  soulflayer_nm:
+    id: 234
+    skills:
+      - mind_blast
+      - immortal_mind
+      - immortal_shield
+      - mind_purge
+      - tribulation
+      - immortal_anathema
+      - reprobation
+
+  spheroid:
+    id: 235
+    skills:
+      - electromagnetic_field
+      - electrocharge
+
+  spider:
+    id: 236
+    skills:
+      - sickle_slash_810
+      - acid_spray
+      - spider_web
+
+  # Spare ID: 237
+  eldritch_edge:
+    id: 238
+    skills:
+      - flurry_of_rage
+
+  thunderclaw_thuban:
+    id: 239
+    skills:
+      - thunderbolt_raptor # thunderbolt
+
+  tauri:
+    id: 240
+    skills:
+      - triclip_1
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - mortal_ray_1
+      - unblessed_armor
+
+  thinker:
+    id: 241
+    skills:
+      - empty_cutter_thinker
+      - negative_whirl_1
+      - stygian_vapor
+      - winds_of_promyvion_1
+      - spirit_absorption
+      - binary_absorption
+      - trinary_absorption
+      - spirit_tap
+      - binary_tap
+
+  tiger:
+    id: 242
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      # - disorienting_waul
+
+  tonberry:
+    id: 243
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
+
+  tonberry_no_rancor:
+    id: 244
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+
+  treant:
+    id: 245
+    skills:
+      - drill_branch
+      - pinecone_bomb
+      - leafstorm
+      - entangle
+
+  troll:
+    id: 246
+    skills:
+      - potent_lunge
+      - overthrow
+      - rock_smash
+      - diamondhide
+      - enervation
+      - quake_stomp
+      - zarbzan
+
+  armored_troll:
+    id: 247
+    skills:
+      - potent_lunge_1894
+      - overthrow_1895
+      - rock_smash_1896
+      - diamondhide_1897
+      - enervation_1898
+      - quake_stomp_1899
+
+  pyuu_the_spatemaker:
+    id: 248
+    skills:
+      - jumping_thrust
+
+  bayawak:
+    id: 249
+    skills:
+      - fireball_1
+
+  uragnite_shell:
+    id: 250
+    skills:
+      - venom_shell_1
+
+  uragnite:
+    id: 251
+    skills:
+      - gas_shell_1
+      - palsynyxis_1
+      - painful_whip_1
+      - suctorial_tentacle_1
+
+  vampyr:
+    id: 252
+    skills:
+      - bloodrake
+      - decollation
+      - nosferatus_kiss
+      - heliovoid
+      - wings_of_gehenna
+      - eternal_damnation
+      # - nocturnal_servitude
+      # - dirty_breath
+      # - minax_glare
+
+  wamoura:
+    id: 253
+    skills:
+      - magma_fan
+      - erratic_flutter
+      - proboscis
+      - erosion_dust
+      - exuviation
+
+  wamouracampa_strech:
+    id: 254
+    skills:
+      - amber_scutum
+      - vitriolic_spray
+      - thermal_pulse
+      - heat_barrier
+      - vitriolic_shower
+
+  wamouracampa_curl:
+    id: 1162
+    skills:
+      - cannonball
+      - heat_barrier
+
+  wanderer:
+    id: 255
+    skills:
+      - vanity_dive
+      - empty_beleaguer
+      - mirage
+      - aura_of_persistence
+
+  weeper:
+    id: 256
+    skills:
+      - empty_cutter_1217
+      - vacuous_osculation
+      - hexagon_belt
+      - auroral_drape
+      # - memory_of_fire
+      # - memory_of_ice
+      # - memory_of_wind
+      # - memory_of_light
+      # - memory_of_earth
+      # - memory_of_lightning
+      # - memory_of_water
+      - memory_of_dark
+
+  wivre:
+    id: 257
+    skills:
+      - batterhorn_2099
+      - clobber_2100
+      - demoralizing_roar
+      - boiling_blood
+      - granite_skin_2103
+
+  worm:
+    id: 258
+    skills:
+      - full_force_blow
+      - gastric_bomb
+      - sandspin
+      - tremors
+      - mp_absorption
+      - sound_vacuum_worm
+      # - 1889 # mob skill 1889 is not defined
+
+  ouryu_wyrm:
+    id: 259
+    skills:
+      # - 1297 # mob skill 1297 is not defined
+      - typhoon_wing
+      - spike_flail_1300
+      - geotic_breath
+      - touchdown
+      - ocher_blast
+      - bai_wing
+      - absolute_terror_1305
+      - horrid_roar_3_1306
+
+  fafnir_wyrm:
+    id: 260
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1 # Alliance only targeting version of Spike Flail
+      - dragon_breath_1
+      - absolute_terror_1
+      - horrid_roar_1
+
+  cynoprosopi_wyrm:
+    id: 261
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1
+      - dragon_breath_1
+      - horrid_roar_1
+
+  ks99_wyrm:
+    id: 262
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1
+      - dragon_breath_1
+      - absolute_terror_1
+      - horrid_roar_1
+
+  nidhogg_wyrm:
+    id: 263
+    skills:
+      - absolute_terror_1
+      - hurricane_wing # Outside alliance targeting version of Hurricane Wing
+      - spike_flail # Outside alliance targeting version of Spike Flail
+      - dragon_breath_2 # Outside alliance targeting version of Dragon Breath
+      - horrid_roar_2
+
+  shankha:
+    id: 264
+    skills:
+      - painful_whip_2
+
+  simorg_wyvern:
+    id: 265
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - blizzard_breath
+      - thunder_breath
+      - radiant_breath
+      - chaos_breath
+      # - 2222 # Hurricane Breath (unimplemented) (mob skill 2222 is not defined)
+
+  wyvern:
+    id: 266
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
+
+  guivre_wyvern:
+    id: 267
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
+
+  # 268: Ajattara type Wyvern?
+  xzomit:
+    id: 269
+    skills:
+      - dual_strike
+      - siphon_discharge
+      - mantle_pierce
+      - ink_cloud
+      - molluscous_mutation
+      - saline_coat
+
+  yagudo:
+    id: 270
+    skills:
+      - feather_storm
+      - double_kick
+      - parry
+      - sweep
+      - howl_764
+
+  yovra:
+    id: 271
+    skills:
+      - vitriolic_barrage
+      - primal_drill
+      - concussive_oscillation
+      - ion_shower
+      - torrential_torment
+      - asthenic_fog
+      - luminous_drape
+      - fluorescence
+
+  zdei:
+    id: 272
+    skills:
+      - reactor_cool
+      - optic_induration_charge
+      - optic_induration
+      - static_filament
+      - decayed_filament
+      - reactor_overheat
+      - reactor_overload
+
+  serket:
+    id: 273
+    skills:
+      - venom_breath_1
+      - critical_bite
+      - venom_sting_1
+      - stasis
+      - venom_storm_1
+      - earthbreaker_1
+      - evasion
+
+  king_v:
+    id: 274
+    skills:
+      - wild_rage
+      - venom_storm_1
+      - earthbreaker_1
+
+  # 275: Matamata
+  # 276: Crepuscular Worm
+  genbu:
+    id: 277
+    skills:
+      - head_butt_turtle_1
+      - tortoise_stomp_1
+      - harden_shell_1
+      - earth_breath_1
+      - aqua_breath_1
+
+  seiryu:
+    id: 278
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
+
+  byakko:
+    id: 279
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+
+  suzaku:
+    id: 280
+    skills:
+      - blind_vortex
+      - giga_scream
+      - dread_dive
+      - feather_barrier
+      - stormwind_403
+
+  kirin:
+    id: 281
+    skills:
+      - deadly_hold_1
+      - tail_swing_1
+      - tail_smash_1
+      - heat_breath_1
+      - great_sandstorm_1
+      - great_whirlwind_1
+
+  grav_iton:
+    id: 282
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
+
+  melusine:
+    id: 283
+    skills:
+      - winter_breeze
+
+  # 284: Oupire
+  gulool:
+    id: 285
+    skills:
+      - rushing_slash
+      - decussate
+      - tyrannic_blare
+      - miasma
+      - vorpal_wheel
+
+  vulpangue:
+    id: 286
+    skills:
+      - crosswind
+      - obfuscate
+      - zephyr_mantle
+      - white_wind
+      - wind_shear_znm
+
+  chamrosh:
+    id: 287
+    skills:
+      - pecking_flurry
+      - snatch_morsel
+      - feather_tickle
+
+  cheese_hoarder:
+    id: 288
+    skills:
+      - kibosh
+      - sandspray
+      - faze
+      - deadeye
+      - strap_cutter
+
+  brass_borer:
+    id: 289
+    skills:
+      - amber_scutum
+      - vitriolic_spray
+      - thermal_pulse
+      - cannonball
+      - heat_barrier
+      - vitriolic_shower
+
+  claret:
+    id: 290
+    skills:
+      - fluid_spread
+      - digest
+      - mucus_spread # Mucous_Spread
+      - epoxy_spread
+      - fluid_toss_claret
+
+  # 291: Ob
+  velionis:
+    id: 292
+    skills:
+      - hell_slash
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
+
+  # 293: Chigre
+  lil_apkallu:
+    id: 294
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      # - frigid_shuffle
+
+  iriz_ima:
+    id: 295
+    skills:
+      - barrier_tusk
+      - onrush
+      - stampede
+      - flailing_trunk
+      - voracious_trunk
+      - proboscis_shower
+
+  lividroot_amoo:
+    id: 296
+    skills:
+      - impale_bind
+      - vampiric_lash
+      # - somersault_1
+      - bad_breath_1
+      - sweet_breath
+      # - extremely_bad_breath_1
+
+  iriri_samariri:
+    id: 297
+    skills:
+      - magic_hammer
+      - water_bomb
+      - frog_cheer
+      - frog_chorus
+
+  anantaboga:
+    id: 298
+    skills:
+      # - 256 # mob skill 256 is not defined
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+
+  dextrose:
+    id: 299
+    skills:
+      - amplification
+      - boiling_point
+      - xenoglossia
+      - amorphic_spikes
+      - synergism
+
+  reacton:
+    id: 300
+    skills:
+      - self_destruct_bomb
+      - berserk_bomb
+
+  verdelet:
+    id: 301
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+
+  wulgaru:
+    id: 302
+    skills:
+      - dismemberment
+      - dire_straight
+      - earth_shatter
+      - sinker_drill
+      - detonating_grip
+
+  zareehkl_the_ju:
+    id: 303
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+      - unblest_jambiya
+
+  big_bang:
+    id: 304
+    skills:
+      - penumbral_impact
+
+  gotoh_zha_the_redolent:
+    id: 305
+    skills:
+      - rushing_drub
+      - forceful_blow_2
+      - somersault_kick_2
+      - firespit_blue_mamoolja
+      - warm_up_2
+      # - stave_toss_1
+      # - 1926 # mob skill 1926 is not defined
+      - stave_toss
+
+  # 306: Dea
+  # 307: Kalos_Eunomia
+  khromasoul:
+    id: 308
+    skills:
+      - rock_smash
+      - diamondhide
+      - enervation
+      - quake_stomp
+
+  nosferatu:
+    id: 309
+    skills:
+      - bloodrake
+      # - decollation
+      # - nosferatus_kiss
+      # - heliovoid
+      - wings_of_gehenna
+      - eternal_damnation
+      # - nocturnal_servitude
+
+  experimental_la:
+    id: 310
+    skills:
+      - hysteric_barrage
+      - tail_slap
+
+  powderer_penny:
+    id: 311
+    skills:
+      - pollen
+
+  # nuhn:
+  #   id: 312
+  #   skills:
+  #     - gnash
+  #     - vile_belch
+  #     - hypnic_lamp
+  #     - seismic_tail
+  #     - seaspray
+  #     - leeching_current
+  #     - deathgnash
+  #     - abominable_belch
+
+  tinnin:
+    id: 313
+    skills:
+      - pyric_blast
+      - pyric_bulwark
+      - polar_blast
+      - polar_bulwark
+      - barofield
+      - trembling
+      - serpentine_tail
+      - nerve_gas
+
+  sarameya:
+    id: 314
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      - gates_of_hades
+
+  tyger:
+    id: 315
+    skills:
+      # - mighty_strikes_1
+      - tenebrous_mist
+      - thunderstrike
+      - tourbillion
+      - dreadstorm
+      - fossilizing_breath
+      - plague_swipe
+      - fulmination
+
+  pandemonium:
+    id: 316
+    skills:
+      - hellsnap
+      - hellclap
+      - cackle
+      - necrobane
+      - necropurge
+      - bilgestorm
+      - thundris_shriek
+
+  eldertaur:
+    id: 317
+    skills:
+      - triclip_1
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - unblessed_armor
+      - apocalyptic_ray
+
+  mindertaur:
+    id: 318
+    skills:
+      - triclip_1
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - mortal_ray_1 # (TODO: change to Chthonian Ray when it is coded)
+      - unblessed_armor
+
+  avatar_shiva_tbi:
+    id: 319
+    skills:
+      - sleepga # Trial By Ice, sleepga
+      - double_slap # Trial By Ice, double_slap
+      - blizzard_iv # Trial By Ice, blizzard_iv
+      - rush # Trial By Ice, rush
+      - heavenly_strike # Trial By Ice, heavenly_strike
+
+  avatar_ramuh_tbl:
+    id: 320
+    skills:
+      - thunderspark # Trial By Lightning, thunderspark
+      - lightning_armor # Trial By Lightning, lightning_armor
+      - thunder_iv # Trial By Lightning, thunder_iv
+      - chaotic_strike # Trial By Lightning, chaotic_strike
+      - thunderstorm # Trial By Lightning, thunderstorm
+
+  avatar_titan_tbe:
+    id: 321
+    skills:
+      - megalith_throw # Trial By Earth, megalith_throw
+      - earthen_ward # Trial By Earth, earthern_ward
+      - stone_iv # Trial By Earth, stone_iv
+      - mountain_buster # Trial By Earth, mountain_buster
+      - geocrush # Trial By Earth, geocrush
+
+  avatar_ifrit_tbf:
+    id: 322
+    skills:
+      - burning_strike # Trial By Fire, burning_strike
+      - crimson_howl # Trial By Fire, crimson_howl
+      - fire_iv # Trial By Fire, fire_iv
+      - flaming_crush # Trial By Fire, flaming_crush
+      - meteor_strike # Trial By Fire, meteor_strike
+
+  avatar_leviathan_tbw:
+    id: 323
+    skills:
+      - spring_water # Trial By Water, spring_water
+      - slowga # Trial By Water, slowga
+      - water_iv # Trial By Water, water_iv
+      - spinning_dive # Trial By Water, spinning_dive
+      - grand_fall # Trial By Water, grand_fall
+
+  avatar_garuda_tbw:
+    id: 324
+    skills:
+      - whispering_wind # Trial By Wind, whispering_wind
+      - aerial_armor # Trial By Wind, aerial_armor
+      - aero_iv # Trial By Wind, aero_iv
+      - predator_claws # Trial By Wind, predator_claws
+      - wind_blade # Trial By Wind, wind_blade
+
+  avatar_fenrir_2:
+    id: 325
+    skills:
+      - lunar_cry
+      - lunar_roar
+      - eclipse_bite
+      - howling_moon_1
+
+  troll_gurfurlur:
+    id: 326
+    skills:
+      - sledgehammer
+      - head_snatch
+      - haymaker
+      - incessant_fists
+      - arcane_stomp
+      - pleiades_ray
+
+  goblin_2:
+    id: 327
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
+
+  # 328: Cottus
+  absolute_virtue:
+    id: 329
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - glacier_splitter
+      - disseverment
+      - medusa_javelin
+
+  pet_genbu:
+    id: 330
+    skills:
+      - head_butt_turtle_1
+      - tortoise_stomp_1
+      - harden_shell_1
+      - earth_breath_1
+      - aqua_breath_1
+
+  pet_seiryu:
+    id: 331
+    skills:
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
+
+  pet_byakko:
+    id: 332
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+
+  pet_suzaku:
+    id: 333
+    skills:
+      - blind_vortex
+      - giga_scream
+      - dread_dive
+      - feather_barrier
+      - stormwind_403
+
+  fly_nm:
+    id: 334
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
+
+  maat:
+    id: 335
+    skills:
+      - tackle_maat
+      - dragon_kick_maat
+      - asuran_fists_maat
+
+  zm4_tonberry:
+    id: 336
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+
+  quadav_nm:
+    id: 337
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+
+  twitherym:
+    id: 338
+    skills:
+      - tempestuous_upheaval
+      - slice_n_dice
+      - blackout
+
+  chapuli:
+    id: 339
+    skills:
+      - natures_meditation
+      - sensilla_blades
+      - tegmina_buffet
+      - sanguinary_slash
+      - orthopterror
+
+  mantis:
+    id: 340
+    skills:
+      - slicing_sickle
+      - raptorial_claw
+      - phlegm_expulsion
+      - macerating_bile
+      - preying_posture
+      - dead_prophet
+
+  # 341: Numbing_Blossom
+  velkk:
+    id: 342
+    skills:
+      - glutinous_dart
+      - death_spin
+      - velkkan_pygmachia
+      - saurian_slide
+      - jungle_wallop
+
+  heartwing:
+    id: 343
+    skills:
+      - ancestral_banishment
+      - heartfelt_aura
+      - impairing_glister
+      - crippling_gleam
+
+  cracklaw:
+    id: 344
+    skills:
+      - impenetrable_carapace
+      - rending_deluge
+      - sundering_snip
+      - viscid_spindrift
+      - riptide_eupnea
+
+  bloated_acuex:
+    id: 345
+    skills:
+      - foul_waters
+      - pestilent_plume
+      - deadening_haze
+
+  goaftrap:
+    id: 346
+    skills:
+      - gloeosuccus
+
+  marolith:
+    id: 347
+    skills:
+      - metamorphic_blast
+      - enervating_grasp
+      - orogenic_storm
+      - subduction
+
+  matamata:
+    id: 348
+    skills:
+      - cranial_thrust
+      - tail_thwack
+      - embalming_earth
+      - scalding_breath
+      - debilitating_spout
+
+  geyser:
+    id: 349
+    skills:
+      - hane_fubuki_3256
+
+  iron_giant:
+    id: 350
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - incinerator
+      - arm_cannon
+      - ballistic_kick
+      - scapula_beam
+      - eradicator
+      - auger_smash
+      - area_bombardment
+
+  kamlanaut_return_to_delkfutt_tower:
+    id: 351
+    skills:
+      - great_wheel_1
+      - light_blade_1
+
+  ark_angel_ev:
+    id: 352
+    skills:
+      - dominion_slash_1
+      - spirits_within
+      - vorpal_blade
+
+  ark_angel_gk:
+    id: 353
+    skills:
+      - dragonfall
+      - tachi_yukikaze
+      - tachi_gekko
+      - tachi_kasha
+
+  ark_angel_hm:
+    id: 354
+    skills:
+      - cross_reaver_1
+      - circle_blade
+      - swift_blade_939
+
+  ark_angel_mr:
+    id: 355
+    skills:
+      - havoc_spiral
+      - rampage
+      - calamity_941
+
+  ark_angel_tt:
+    id: 356
+    skills:
+      - amon_drive
+      - spinning_scythe
+      - guillotine
+
+  ambush_antlion:
+    id: 357
+    skills:
+      - sandblast_1
+      - sandpit_1
+      - venom_spray_1
+      - mandibular_bite_1
+      # - radiant_sacrament
+      # - mega_holy
+      # - perfect_defense
+      # - divine_spear
+      # - gospel_of_the_lost
+      # - void_of_repentance
+      # - divine_judgment
+      # - 2348 # mob skill 2348 is not defined
+      # - 2349 # mob skill 2349 is not defined
+
+  kindred_2:
+    id: 358
+    skills:
+      - soul_drain
+      - hecatomb_wave
+      - demonic_howl
+      - condemnation
+      - quadrastrike
+
+  fomor_2:
+    id: 359
+    skills:
+      - shackled_fists
+      - foxfire
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+
+  yagudo_nm:
+    id: 360
+    skills:
+      - feather_storm
+      - double_kick
+      - parry
+      - sweep
+      - howl_764
+
+  dynamis_lord:
+    id: 361
+    skills:
+      - dynamic_implosion
+      - transfusion
+      - mana_storm
+      - dynamic_assault
+      - violent_rupture
+      - oblivion_smash_1
+      - oblivion_smash_2
+      - tera_slash_1
+      - tera_slash_2
+
+  killer_jonny:
+    id: 362
+    skills:
+      - sound_vacuum_cockatrice # sound_vacuum
+
+  automaton_harlequin:
+    id: 363
+    skills:
+      - slapstick_automaton
+      # - provoke_automaton
+      # - flashbulb_automaton
+      # - mana_converter_automaton
+      # - eraser_automaton
+      - knockout_automaton
+      # - economizer_automaton
+      - magic_mortar_automaton
+      # - heat_capacitor_automaton
+      # - disruptor_automaton
+      # - 2778 # mob skill 2778 is not defined
+      # - 2779 # mob skill 2779 is not defined
+      # - 2780 # mob skill 2780 is not defined
+      # - mighty_strikes_automaton
+      # - invincible_automaton
+      # - ees_automaton
+      # - chainspell_automaton
+      # - benediction_automaton
+      # - manafont_automaton
+
+  automaton_valoredge:
+    id: 364
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      # - shield_bash_automaton
+      # - provoke_automaton
+      # - flashbulb_automaton
+      # - mana_converter_automaton
+      # - eraser_automaton
+      - cannibal_blade_automaton
+      # - economizer_automaton
+      - bone_crusher_automaton
+      - string_shredder_automaton
+      # - heat_capacitor_automaton
+      # - disruptor_automaton
+      # - 2778 # mob skill 2778 is not defined
+      # - 2779 # mob skill 2779 is not defined
+      # - 2780 # mob skill 2780 is not defined
+      # - mighty_strikes_automaton
+      # - invincible_automaton
+      # - ees_automaton
+      # - chainspell_automaton
+      # - benediction_automaton
+      # - manafont_automaton
+
+  automaton_sharpshot:
+    id: 365
+    skills:
+      - arcuballista_automaton
+      # - provoke_automaton
+      # - flashbulb_automaton
+      # - mana_converter_automaton
+      # - eraser_automaton
+      - daze_automaton
+      # - economizer_automaton
+      - armor_piercer_automaton
+      - armor_shatterer_automaton
+      # - heat_capacitor_automaton
+      # - barrage_turbine_automaton
+      # - disruptor_automaton
+      # - 2778 # mob skill 2778 is not defined
+      # - 2779 # mob skill 2779 is not defined
+      # - 2780 # mob skill 2780 is not defined
+      # - mighty_strikes_automaton
+      # - invincible_automaton
+      # - ees_automaton
+      # - chainspell_automaton
+      # - benediction_automaton
+      # - manafont_automaton
+
+  automaton_stormwaker:
+    id: 366
+    skills:
+      - slapstick_automaton
+      # - provoke_automaton
+      # - flashbulb_automaton
+      # - mana_converter_automaton
+      # - eraser_automaton
+      - knockout_automaton
+      # - economizer_automaton
+      - magic_mortar_automaton
+      # - heat_capacitor_automaton
+      # - disruptor_automaton
+      # - 2778 # mob skill 2778 is not defined
+      # - 2779 # mob skill 2779 is not defined
+      # - 2780 # mob skill 2780 is not defined
+      # - mighty_strikes_automaton
+      # - invincible_automaton
+      # - ees_automaton
+      # - chainspell_automaton
+      # - benediction_automaton
+      # - manafont_automaton
+
+  faust:
+    id: 367
+    skills:
+      - typhoon
+
+  despot:
+    id: 368
+    skills:
+      - panzerfaust
+
+  leech_2:
+    id: 369
+    skills:
+      - suction
+      - acid_mist
+      - sand_breath
+      - drainkiss
+      - regeneration
+      - tp_drainkiss
+      - mp_drainkiss
+      - brain_drain
+
+  lesath:
+    id: 370
+    skills:
+      - wild_rage
+
+  marid_2:
+    id: 371
+    skills:
+      - stampede
+
+  crab_4:
+    id: 372
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
+
+  dynamis_goblin_nm:
+    id: 373
+    skills:
+      - goblin_dice_heal
+      - dice_gravity
+      - dice_damage
+      - dice_stun
+      - dice_poison
+      - dice_disease
+      - dice_sleep
+      - dice_slow
+      - dice_tp_loss
+      - dice_dispel
+      - goblin_dice_reset
+
+  fly_2:
+    id: 374
+    skills:
+      - venom_1
+
+  fly_dark:
+    id: 375
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+
+  raptor_2:
+    id: 376
+    skills:
+      - ripper_fang
+      - thunderbolt_raptor
+      - chomp_rush
+      - scythe_tail_1
+
+  raptor_3:
+    id: 377
+    skills:
+      - ripper_fang
+      - frost_breath_1
+      - chomp_rush
+      - scythe_tail_1
+
+  diabolos:
+    id: 378
+    skills:
+      - noctoshield_1
+
+  pet_carbuncle:
+    id: 379
+    skills:
+      - healing_ruby
+      - poison_nails
+      - shining_ruby
+      - glittering_ruby
+      - meteorite
+      - healing_ruby_ii
+      - searing_light_1
+
+  pet_diabolos:
+    id: 380
+    skills:
+      - camisado
+      - somnolence
+      - noctoshield
+      - ultimate_terror
+      - dream_shroud
+      - nightmare
+      - nether_blast
+      - ruinous_omen
+
+  pet_fenrir:
+    id: 381
+    skills:
+      - moonlit_charge
+      - crescent_fang
+      - lunar_cry
+      - ecliptic_growl
+      - lunar_roar
+      - eclipse_bite
+      - ecliptic_howl
+      - howling_moon_1
+
+  pet_garuda:
+    id: 382
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
+      - aerial_blast_1
+
+  pet_ifrit:
+    id: 383
+    skills:
+      - punch
+      - fire_ii
+      - burning_strike
+      - double_punch
+      - crimson_howl
+      - fire_iv
+      - flaming_crush
+      - meteor_strike
+      - inferno_1
+
+  pet_leviathan:
+    id: 384
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
+      - tidal_wave_1
+
+  pet_odin:
+    id: 385
+    skills:
+      - zantetsuken
+
+  pet_ramuh:
+    id: 386
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
+      - judgment_bolt_1
+
+  pet_shiva:
+    id: 387
+    skills:
+      - axe_kick
+      - blizzard_ii
+      - frost_armor
+      - sleepga
+      - double_slap
+      - blizzard_iv
+      - rush
+      - heavenly_strike
+      - diamond_dust_1
+
+  pet_titan:
+    id: 388
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
+      - earthen_fury_1
+
+  pet_alexander:
+    id: 389
+    skills:
+      - perfect_defense
+
+  ladybug:
+    id: 390
+    skills:
+      - sudden_lunge
+      - noisome_powder
+      - nepenthean_hum
+      - spiral_spin
+      - spiral_burst
+
+  vrtra_wyrm:
+    id: 391
+    skills:
+      - cyclone_wing_1
+      - spike_flail_6
+      - sable_breath_1
+      - absolute_terror_6
+      - horrid_roar_6
+
+  jormungand_wyrm:
+    id: 392
+    skills:
+      - gregale_wing_1
+      - spike_flail_4
+      - glacial_breath_1
+      - sleet_blast
+      - gregale_wing_2
+      - absolute_terror_4
+      - horrid_roar_4
+
+  tiamat_wyrm:
+    id: 393
+    skills:
+      - tebbad_wing_1
+      - spike_flail_3
+      - fiery_breath_1
+      - inferno_blast
+      - tebbad_wing_2
+      - absolute_terror_3
+      - horrid_roar_3
+
+  ealdnarche_celestial_nexus_phase_2:
+    id: 394
+    skills:
+      - stellar_burst
+      - stellar_burst_1
+      - omega_javelin_1
+
+  calcabrina:
+    id: 395
+    skills:
+      - berserk_doll
+
+  # 396: Bedrock_Barry
+  qu_vho_deathhurler:
+    id: 397
+    skills:
+      - ore_toss
+
+  slumbering_samwell:
+    id: 398
+    skills:
+      - sheep_song_1
+
+  duke_focalor:
+    id: 399
+    skills:
+      - soul_drain
+
+  tegmine:
+    id: 400
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+
+  martinet:
+    id: 401
+    skills:
+      - blitzstrahl
+
+  aqrabuamelu:
+    id: 402
+    skills:
+      - cold_breath
+
+  # 403: Autarch
+  cure_rabbit:
+    id: 404
+    skills:
+      - foot_kick_1
+      - dust_cloud_1
+      - whirl_claws_1
+      - wild_carrot_1
+
+  snow_rabbit:
+    id: 405
+    skills:
+      - foot_kick_1
+      - whirl_claws_1
+      - wild_carrot_1
+      - snow_cloud_1
+
+  seed_mandragora:
+    id: 406
+    skills:
+      - demonic_flower
+
+  seed_orc:
+    id: 407
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - howl_766
+      - phantasmal_dance
+
+  seed_quadav:
+    id: 408
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+      - thunderous_yowl
+
+  seed_yagudo:
+    id: 409
+    skills:
+      - feather_storm
+      - double_kick
+      - parry
+      - sweep
+      - howl_764
+      - feather_maelstrom
+
+  seed_goblin:
+    id: 410
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - saucepan
+
+  capricious_cassie:
+    id: 411
+    skills:
+      - impale
+      - drain_whip
+      - bad_breath
+      - sweet_breath_728
+
+  mocking_colibri:
+    id: 412
+    skills:
+      - pecking_flurry
+      - snatch_morsel
+      - feather_tickle
+      - wisecrack
+
+  phantom_puk:
+    id: 413
+    skills:
+      - wind_shear
+      - obfuscate
+      - ill_wind
+      - white_wind
+
+  imp_bandsman:
+    id: 414
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+      - bugle_call
+
+  angler_orobon:
+    id: 415
+    skills:
+      - hypnic_lamp
+      - seismic_tail
+      - seaspray
+      - leeching_current
+      - abominable_belch
+
+  two_faced_flan:
+    id: 416
+    skills:
+      - amplification
+      - boiling_point
+      - xenoglossia
+      - amorphic_spikes
+      - amorphic_scythe
+
+  barbaric_weapon:
+    id: 417
+    skills:
+      - whirl_of_rage
+
+  picolaton:
+    id: 418
+    skills:
+      - stormwind_403
+
+  dahu:
+    id: 419
+    skills:
+      - great_sandstorm_1
+
+  huwasi:
+    id: 420
+    skills:
+      - crystal_rain_1
+
+  rogue_receptacle:
+    id: 421
+    skills:
+      - double_ray
+
+  ullikummi:
+    id: 422
+    skills:
+      - heavy_strike_ulli # Heavy Strike
+
+  imp_bandsman_add:
+    id: 423
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+
+  geush_urvan_2:
+    id: 424
+    skills:
+      - snort_1
+      - rabid_dance
+      - lowing
+
+  ouryu_cometh:
+    id: 425
+    skills:
+      - ocher_blast_attack_2 # Ouryu Flying Attack
+
+  valkeng_af:
+    id: 426
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      - arcuballista_automaton
+      - slapstick_automaton
+      - shield_bash_automaton
+
+  bloodlapper:
+    id: 436
+    skills:
+      - emetic_discharge
+
+  ghillie_dhu:
+    id: 437
+    skills:
+      - sprout_spin
+
+  highlander_lizard:
+    id: 438
+    skills:
+      - plague_breath_1
+
+  aern_staff:
+    id: 439
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+
+  aern_polearm:
+    id: 440
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - medusa_javelin
+
+  aern_sword:
+    id: 441
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - glacier_splitter
+
+  aern_dagger:
+    id: 442
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - disseverment
+
+  aern_axe:
+    id: 443
+    skills:
+      - wing_thrust
+      - auroral_wind
+      - impact_stream
+      - depuration
+      - crystaline_cocoon
+      - biotic_boomerang
+
+  # 444: Larzos
+  # 445: Portia
+  # 446: Ragelise
+  dullahan:
+    id: 447
+    skills:
+      - villainous_rebuke
+      - stygian_release
+      - infernal_bulwark
+      - atramentous_libations
+
+  fluturini:
+    id: 448
+    skills:
+      - shining_salvo
+      - palling_salvo
+      - cathartic_caper
+      - bewailing_wake
+      - flight_of_the_fluttyries
+
+  bahamut_1:
+    id: 449
+    skills:
+      - trample_bahamut
+      - tempest_wing
+      - touchdown_bahamut
+      - sweeping_flail
+      - prodigious_spike
+      - impulsion
+      - absolute_terror_bahamut
+      - horrible_roar_bahamut
+      - megaflare
+      - gigaflare
+      - teraflare
+
+  caturae:
+    id: 450
+    skills:
+      - diabolic_claw
+      - stygian_cyclone
+      - deathly_diminuendo
+      - hellish_crescendo
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - shadow_wreck
+      - interference
+      - dark_arrivisme
+      # - 2636 # mob skill 2636 is not defined
+      - besiegers_bane
+      - royal_decree
+      # - 2700 # mob skill 2700 is not defined
+
+  pteraketos:
+    id: 451
+    skills:
+      - echolocation
+      - deep_sea_dirge
+      - caudal_capacitor
+      - baleen_gurge
+      - depth_charge
+      - blowhole_blast
+      - waterspout
+      - angry_seas
+      - thar_she_blows
+
+  rockfin:
+    id: 452
+    skills:
+      - protolithic_puncture
+      - aquatic_lance
+      - pelagic_cleaver
+      - carcharian_verve
+      - tidal_guillotine
+      - marine_mayhem
+
+  belladona:
+    id: 453
+    skills:
+      - night_stalker
+      - atropine_spore
+      - frond_fatale
+      - full_bloom
+      - deracinator
+      - beautiful_death
+
+  tulfaire:
+    id: 454
+    skills:
+      - molting_plumage
+      - pentapeck
+      - swooping_frenzy
+      - from_the_skies
+
+  leafkin:
+    id: 455
+    skills:
+      - consecration
+      - sacred_caper
+      - phototrophic_blessing
+      - phototrophic_wrath
+      - deific_gambol
+
+  colkhab:
+    id: 456
+    skills:
+      - mandibular_lashing
+      - vespine_hurricane
+      - stinger_volley
+      - droning_whirlwind
+      - incisive_denouement
+      - incisive_apotheosis
+
+  kumhau:
+    id: 457
+    skills:
+      - polar_roar
+      - brain_freeze
+      - biting_abrogation
+      - permafrost_requiem
+      - glacial_tomb
+      - glassy_nova
+
+  raaz:
+    id: 458
+    skills:
+      - noname
+      - dazing_discord
+      - steaming_rage
+      - noname_3151
+
+  yztarg:
+    id: 459
+    skills:
+      - soulshattering_roar
+      - calcifying_claw
+      - divesting_stampede
+      - bonebreaking_barrage
+      - beastruction
+
+  hurkan:
+    id: 460
+    skills:
+      - reverberating_cry
+      - brownout
+      - reverse_current
+      - sparkstorm
+      - static_prison
+
+  achuka:
+    id: 461
+    skills:
+      - blistering_roar
+      - searing_serration
+      - volcanic_stasis
+      - tyrannical_blow
+      - batholithic_shell
+      - pyroclastic_surge
+      - incinerating_lahar
+
+  provenance_watcher:
+    id: 462
+    skills:
+      - phason_beam
+      - prismatic_breath
+      - acicular_brand
+      - orogenesis
+      - phason_beam_2842
+      - diffractive_break
+      - euhedral_swat
+      - prismatic_breath_2852
+      - acicular_brand_2853
+      - orogenesis_2854
+      - diffractive_break_2856
+      - euhedral_swat_2857
+      - crystallite_shower
+      - graviton_crux
+      - crystal_bolide
+      - fragor_maximus
+
+  panopt:
+    id: 463
+    skills:
+      - retinal_glare
+      - sylvan_slumber
+      - crushing_gaze
+      - vaskania
+
+  snapweed:
+    id: 464
+    skills:
+      - tickling_tendrils
+      - stink_bomb
+      - nectarous_deluge
+      - infaunal_flop
+
+  yumcax:
+    id: 465
+    skills:
+      - root_of_the_problem
+      - potted_plant
+      - uproot
+      - canopierce
+      - firefly_fandango
+      - tiiimbeeer
+
+  muq_shabeel:
+    id: 466
+    skills:
+      - petrifactive_breath
+
+  gallu:
+    id: 467
+    skills:
+      - diluvial_wakes
+      - kurugi_collapse
+      - searing_halitus
+      - divesting_gale
+      - bolt_of_perdition
+      - crippling_rime
+      - oblivions_mantle
+
+  umbril:
+    id: 468
+    skills:
+      - paralyzing_triad
+      - crepuscular_grasp
+      - necrotic_brume
+
+  macan_gadangan:
+    id: 469
+    skills:
+      - petrifactive_breath
+      - charged_whisker
+
+  yilbegan:
+    id: 470
+    skills:
+      - dexter_wing
+      - sinister_wing
+      - chaos_blast
+      - abyssic_buster
+      - dancing_tail
+      - dancing_tailv2
+      - chilling_roar
+      - chilling_roarv2
+      - soul_douse
+      - soul_dousev2
+      - dark_star
+      - dark_starv2
+
+  harpeia:
+    id: 471
+    skills:
+      - rending_talons
+      - shrieking_gale
+      - wings_of_woe
+      - wings_of_agony
+      - typhoean_rage
+      - ravenous_wail
+      # - 2758 # mob skill 2758 is not defined
+
+  naraka:
+    id: 472
+    skills:
+      # - 2501 # mob skill 2501 is not defined
+      # - 2555 # mob skill 2555 is not defined
+      - dark_flare
+      - dark_freeze
+      - dark_tornado
+      - dark_quake
+      - dark_burst
+      - dark_flood
+      - dark_moon
+      - dark_sun
+      - yaksha_stance
+      - yaksha_damnation
+      - yaksha_bliss
+      - yaksha_oblivion
+      - raksha_stance
+      - raksha_judgement
+      - raksha_illusion
+      - raksha_vengeance
+
+  lady_lilith:
+    id: 473
+    skills:
+      - dark_thorn
+      - petaline_tempest
+      - durance_whip
+      - subjugating_slash
+      - fatal_allure
+      - moonlight_veil
+
+  # 474: Lilith_Ascendant
+  shinryu:
+    id: 475
+    skills:
+      - shinryu_attack_right
+      - shinryu_attack_left
+      - shinryu_attack_right_2
+      - shinryu_attack_left_2
+      - shinryu_attack_tail_1
+      - shinryu_attack_tail_2
+      - shinryu_attack_tail_stun
+      - shinryu_attack_right_2657
+      - shinryu_attack_left_2658
+      - shinryu_attack_right_2_2659
+      - shinryu_attack_left_2_2660
+      - shinryu_attack_tail_1_2661
+      - shinryu_attack_tail_2_2662
+      - shinryu_attack_tail_stun_2663
+      - cosmic_breath
+      - cataclysmic_vortex
+      - gyre_charge
+      - mighty_guard
+      - atomic_ray
+      - darkmatter
+      - protostar
+      - supernova
+      - cosmic_breath_2708
+      - cataclysmic_vortex_2709
+
+  prishe:
+    id: 476
+    skills:
+      - item_1_prishe
+      - item_2_prishe
+      - nullifying_dropkick_1
+      - auroral_uppercut_1
+
+  selhteus:
+    id: 477
+    skills:
+      - luminous_lance_1
+      - rejuvenation_1
+      - revelation_1
+
+  god_2:
+    id: 478
+    skills:
+      - malevolent_blessing_2
+      - pestilent_penance_2
+      - empty_salvation_2
+      - infernal_deliverance_2
+      - wheel_of_impregnability
+      - bastion_of_twilight
+      - winds_of_oblivion
+      - seal_of_quiescence
+
+  king_behemoth:
+    id: 479
+    skills:
+      - wild_horn
+      - thunderbolt_behemoth
+      - kick_out
+      - shock_wave_behemoth
+      - flame_armor
+      - howl_behemoth
+
+  zeid:
+    id: 480
+    skills:
+      - power_slash
+      - freeze_bite
+      - ground_strike_981
+      - abyssal_drain
+      - abyssal_strike
+      - vortex_1
+
+  ajido_marujido:
+    id: 481
+    skills:
+      - warp_in_ealdnarche # Warp In (Works the same as Ealdnarche's)
+      - warp_out_ealdnarche # Warp Out (Works the same as Ealdnarche's)
+
+  volker:
+    id: 482
+    skills:
+      - volker_red_lotus_blade
+      - volker_spirits_within
+      - volker_vorpal_blade
+      - berserk_volker # Berserk-Ruf
+
+  trion:
+    id: 483
+    skills:
+      - trion_red_lotus_blade
+      - trion_flat_blade
+      - trion_savage_blade
+      - royal_bash
+      - royal_savior
+
+  lilisette:
+    id: 484
+    skills:
+      - thorned_stance
+      - sensual_dance
+      - dancers_fury
+      - whirling_edge
+      - rousing_samba
+      - vivifying_waltz
+
+  hadesv1:
+    id: 485
+    skills:
+      - fulminous_smash
+      - flaming_kick
+      - icy_grasp
+      - flash_flood
+      - eroding_flesh
+      - vivisection
+
+  # arciela:
+  #   id: 486
+  #   skills:
+  #     - 3081 # mob skill 3081 is not defined
+
+  hadesv2:
+    id: 487
+    skills:
+      - impudence
+      - incessant_void
+      - tenbrous_grip
+      - demon_fire
+      - frozen_blood
+      - blast_of_reticence
+      - ensepulcher
+      - ceaseless_surge
+      - torrential_pain
+      - eternal_misery
+      - crippling_agony
+      - bane_of_tartarus
+
+  theodor:
+    id: 488
+    skills:
+      - start_from_scratch
+      - frenzied_thrust
+      - sinners_cross
+      - open_coffin
+      - ravenous_assault
+      - hemocladis
+
+  darrcuiln:
+    id: 489
+    skills:
+      - aurous_charge
+      - howling_gust
+      - righteous_rasp
+      - starward_yowl
+      - stalking_prey
+
+  dhokmak:
+    id: 490
+    skills:
+      - feast_of_arrows
+      - cruel_joke
+      - regurgitated_swarm
+      - setting_the_stage
+      - last_laugh
+      - cesspool
+      - fetid_eddies
+      - nullifying_rain
+      - noyade
+      - clobering_wave
+
+  morimar:
+    id: 491
+    skills:
+      - vehement_resolution
+      - camaraderie_of_the_crevasse
+      - into_the_light
+      - arduous_decision
+      - i_12_blades_of_remorse
+
+  sobbing_eyes:
+    id: 492
+    skills:
+      - death_ray
+      - hex_eye
+      - petro_gaze
+      - catharsis
+
+  ashrakk:
+    id: 493
+    skills:
+      - tearing_gust
+      - concussive_shock
+      - chokehold
+      - zap
+      - shrieking_gale_3367
+      - undulating_shockwave
+
+  sekhmet:
+    id: 494
+    skills:
+      - charged_whisker
+
+  astral_flow_pet:
+    id: 495
+    skills:
+      - howling_moon_2
+      - searing_light_1
+      - inferno_2
+      - earthen_fury_2
+      - tidal_wave_2
+      - aerial_blast_2
+      - diamond_dust_2
+      - judgment_bolt_2
+
+  chaneque_mandragora:
+    id: 496
+    skills:
+      - pedal_pirouette
+
+  gerjis:
+    id: 497
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      - gerjis_grip
+      # - crossthrash_2
+
+  cyranuce_m_cutauleon:
+    id: 498
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
+
+  bomb_cop:
+    id: 499
+    skills:
+      - vulcanian_impact_1
+      - self_destruct_bomb # Self-destruct
+      - berserk_bomb
+      - heat_wave_1
+
+  cryptonberry_cop:
+    id: 500
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+
+  son_of_anansi:
+    id: 501
+    skills:
+      - sickle_slash_959
+      - acid_spray_960
+      - spider_web_961
+
+  # 502 free
+  mammet:
+    id: 503
+    skills:
+      - velocious_blade
+      - scission_thrust
+      - sonic_blade
+      - microquake
+      - percussive_foin
+      - gravity_wheel
+      - psychomancy
+      - mind_wall
+      - transmogrification
+      - tremorous_tread
+
+  # 504 - 699 free
+  demonic_tiphia:
+    id: 700
+    skills:
+      - sharp_sting
+      - pollen
+      - final_sting
+
+  fighting_sheep_auto_attack:
+    id: 701
+    skills:
+      - sheep_charge_2 # sheep_charge_hostile_herbivore
+
+  fighting_sheep:
+    id: 702
+    skills:
+      - lamb_chop_1
+      - rage_1
+      - sheep_song_1
+
+  cactrot_rapido:
+    id: 703
+    skills:
+      - needleshot_1
+      - thousand_needles_1
+      - photosynthesis_sabotender
+      - i_10000_needles
+
+  fee_special_attack:
+    id: 704
+    skills:
+      - ink_jet_attack # Fee Ink Jet Attack
+
+  dynamis_quadav_nm:
+    id: 705
+    skills:
+      - ore_toss_1075
+      - head_butt_quadav_1076
+      - shell_bash_1077
+      - shell_guard_dynamis
+      - howl_dynamis_1079
+      - the_wrath_of_gudha_1080
+
+  thinker_nm:
+    id: 706
+    skills:
+      - negative_whirl_1
+      - stygian_vapor
+      - winds_of_promyvion_1
+      - trinary_absorption
+      - trinary_tap
+      - shadow_spread
+      - empty_cutter
+
+  craver_nm:
+    id: 707
+    skills:
+      - murk
+      - material_fend
+      - carousel_1
+      - impalement
+      - empty_thrash
+      - promyvion_brume_2
+
+  # 708: free
+  jagil:
+    id: 709
+    skills:
+      - intimidate
+      - aqua_ball
+      - splash_breath
+      - water_wall
+      - water_shield
+      - recoil_dive_1
+
+  dynamis_yagudo_nm:
+    id: 710
+    skills:
+      - doom
+      - feather_storm_1068
+      - double_kick_1069
+      - parry_dynamis
+      - sweep_1071
+      - howl_dynamis
+
+  # 711: free
+  sahagin_drg:
+    id: 712
+    skills:
+      - jumping_thrust
+      - hydro_ball
+      - bubble_armor
+      - hydro_shot
+      - spinning_fin
+
+  orc_drg:
+    id: 713
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - jump
+      - howl_766
+
+  mob_wyvern:
+    id: 714
+    skills:
+      - pet_flame_breath
+      - pet_frost_breath
+      - pet_gust_breath
+      - pet_sand_breath
+      - pet_lightning_breath
+      - pet_hydro_breath
+
+  mob_avatar_ifrit:
+    id: 715
+    skills:
+      - double_punch
+      - crimson_howl
+      - flaming_crush
+
+  mob_avatar_titan:
+    id: 716
+    skills:
+      - megalith_throw
+      - earthen_ward
+      - mountain_buster
+
+  mob_avatar_levi:
+    id: 717
+    skills:
+      - tail_whip
+      - spring_water
+      - spinning_dive
+
+  mob_avatar_garuda:
+    id: 718
+    skills:
+      - whispering_wind
+      - aerial_armor
+      - predator_claws
+
+  mob_avatar_shiva:
+    id: 719
+    skills:
+      - frost_armor
+      - double_slap
+      - rush
+
+  mob_avatar_ramuh:
+    id: 720
+    skills:
+      - thunderspark
+      - lightning_armor
+      - chaotic_strike
+
+  mob_avatar_carbuncle:
+    id: 721
+    skills:
+      - glittering_ruby
+      - meteorite
+      - healing_ruby_ii
+
+  prune:
+    id: 722
+    skills:
+      - random_kiss
+
+  phoedme:
+    id: 723
+    skills:
+      - deep_kiss # absorbing_kiss
+
+  pepper:
+    id: 724
+    skills:
+      - absorbing_kiss # deep_kiss
+
+  medusa:
+    id: 725
+    skills:
+      - petrifaction
+      - shadow_thrust
+      - tail_slap_1810
+      - pinning_shot
+      - calcifying_deluge
+      - gorgon_dance
+
+  bahamut_2:
+    id: 726
+    skills:
+      - trample_bahamut
+      - tempest_wing
+      - touchdown_bahamut
+      - sweeping_flail
+      - prodigious_spike
+      - impulsion
+      - absolute_terror_bahamut
+      - horrible_roar_bahamut
+      - megaflare
+      - gigaflare
+      - teraflare
+
+  proto_omega:
+    id: 727
+    skills:
+      - pile_pitch_2
+      - guided_missile_2
+      - hyper_pulse_3
+      - target_analysis_2
+      - ion_efflux_2
+      - rear_lasers_2
+
+  ultima_phase1:
+    id: 728
+    skills:
+      - wire_cutter
+      - chemical_bomb
+      - particle_shield
+
+  proto_ultima_phase1:
+    id: 729
+    skills:
+      - wire_cutter
+      - antimatter
+      - chemical_bomb
+
+  tiamat_flying_attack:
+    id: 730
+    skills:
+      - inferno_blast_attack
+
+  ouryu_flying_attack:
+    id: 731
+    skills:
+      - ocher_blast_alt
+
+  jormungand_flying_attack:
+    id: 732
+    skills:
+      - sleet_blast_attack
+
+  # Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
+  # These skillIDs correspond to the entries in petskills.sql, NOT mobskills.sql.
+  # The proper mobskill is routed through the petskill ability luas.
+  jug_hare:
+    id: 733
+    abilities:
+      - 672 # foot_kick
+      - 673 # dust_cloud
+      - 674 # whirl_claws
+      - 735 # wild_carrot
+
+  jug_mandragora:
+    id: 734
+    abilities:
+      - 675 # head_butt
+      - 676 # dream_flower
+      - 677 # wild_oats
+      - 678 # leaf_dagger
+      - 679 # scream
+
+  jug_tiger:
+    id: 735
+    abilities:
+      - 680 # roar
+      - 681 # razor_fang
+      - 682 # claw_cyclone
+      - 795
+      - 796
+
+  jug_lizard:
+    id: 736
+    abilities:
+      - 683 # tail_blow
+      - 684 # fireball
+      - 685 # blockhead
+      - 686 # braincrush
+      - 687 # infrasonics
+      - 688 # secretion
+
+  jug_sheep:
+    id: 737
+    abilities:
+      - 689 # lamb_chop
+      - 690 # rage
+      - 691 # sheep_charge
+      - 692 # sheep_song
+
+  jug_crab:
+    id: 738
+    abilities:
+      - 693 # bubble_shower
+      - 694 # bubble_curtain
+      - 695 # big_scissors
+      - 696 # scissor_gaurd
+      - 697 # metallic_body
+
+  jug_cactuar:
+    id: 739
+    abilities:
+      - 698 # needleshot
+      - 699 # random_needles
+
+  jug_funguar:
+    id: 740
+    abilities:
+      - 700 # frogkick
+      - 701 # spore
+      - 702 # queasyshroom
+      - 703 # numbshroom
+      - 704 # shakeshroom
+      - 705 # silence_gas
+      - 706 # dark_spore
+
+  jug_beetle:
+    id: 741
+    abilities:
+      - 707 # power_attack
+      - 708 # hi_freq_field
+      - 709 # rhino_attack
+      - 710 # rhino_gaurd
+      - 711 # spoil
+
+  jug_fly:
+    id: 742
+    abilities:
+      - 712 # cursed_sphere
+      - 713 # venom
+      - 772 # somersault
+
+  jug_antlion:
+    id: 743
+    abilities:
+      - 714 # sandblast
+      - 715 # sandpit
+      - 716 # venom_spray
+      - 717 # mandibular_bite
+
+  jug_flytrap:
+    id: 744
+    abilities:
+      - 718 # soporific
+      - 719 # gloeosuccus
+      - 720 # palsy_pollen
+
+  jug_eft:
+    id: 745
+    abilities:
+      - 721 # geist_wall
+      - 722 # numbing_noise
+      - 723 # nimble_snap
+      - 724 # cyclotail
+      - 725 # toxic_spit
+
+  jug_diremite:
+    id: 746
+    abilities:
+      - 726 # double_claw
+      - 727 # grapple
+      - 728 # spinning_top
+      - 729 # filamented_hold
+
+  jug_coeurl:
+    id: 747
+    abilities:
+      - 730 # chaotic_eye
+      - 731 # blaster
+
+  jug_leech:
+    id: 748
+    abilities:
+      - 732 # suction
+      - 733 # drainkiss
+      - 740 # acid_mist
+      - 741 # tp_drainkiss
+
+  jug_snow_hare:
+    id: 749
+    abilities:
+      - 672 # foot_kick
+      - 674 # whirl_claws
+      - 734 # snow_cloud
+      - 735 # wild_carrot
+
+  jug_ladybug:
+    id: 750
+    abilities:
+      - 736 # sudden_lunge
+      - 737 # spiral_spin
+      - 738 # noisome_powder
+
+  jug_raptor:
+    id: 751
+    abilities:
+      - 743 # scythe_tail
+      - 744 # ripper_fang
+      - 745 # chomp_rush
+
+  jug_slug:
+    id: 752
+    abilities:
+      - 747 # purulent_ooze
+      - 748 # corrosive_ooze
+
+  jug_hippogryph:
+    id: 753
+    abilities:
+      - 749 # back_heel
+      - 750 # jettatura
+      - 751 # choke_breath
+      - 752 # fantod
+      - 797
+      - 798
+
+  jug_adamantoise:
+    id: 754
+    abilities:
+      - 753 # tortoise_stomp
+      - 754 # harden_shell
+      - 755 # aqua_breath
+
+  jug_apkallu:
+    id: 755
+    abilities:
+      - 756 # wing_slap
+      - 757 # beak_lunge
+
+  jug_pugil:
+    id: 756
+    abilities:
+      - 758 # intimidate
+      - 759 # recoil_dive
+      - 760 # water_wall
+
+  jug_chapuli:
+    id: 757
+    abilities:
+      - 761 # sensilla_blades
+      - 762 # tegmina_buffet
+
+  jug_tulfaire:
+    id: 758
+    abilities:
+      - 763 # molting_plumage
+      - 764 # swooping_frenzy
+      - 767 # pentapeck
+
+  jug_raaz:
+    id: 759
+    abilities:
+      - 765 # sweeping_gouge
+      - 766 # zealous_snort
+
+  jug_snapweed:
+    id: 760
+    abilities:
+      - 768 # tickling_tendrils
+      - 769 # stink_bomb
+      - 770 # nectarous_deluge
+      - 771 # nepenthic_plunge
+
+  jug_fly_hi:
+    id: 761
+    abilities:
+      - 713 # venom
+      - 772 # somersault
+
+  jug_acuex:
+    id: 762
+    abilities:
+      - 774 # foul_waters
+      - 775 # pestilent_plume
+
+  jug_colibri:
+    id: 763
+    abilities:
+      - 776 # pecking_flurry
+
+  jug_spider:
+    id: 764
+    abilities:
+      - 777 # sickle_slash
+      - 778 # acid_spray
+      - 779 # spider_web
+
+  jug_lynx:
+    id: 765
+    abilities:
+      - 730 # chaotic_eye
+      - 731 # blaster
+      - 746 # charged_whisker
+      - 790
+
+  jug_citrullus:
+    id: 766
+    abilities:
+      - 675 # head_butt
+      - 677 # wild_oats
+      - 678 # leaf_dagger
+      - 679 # scream
+
+  lamina_hyakinthos:
+    id: 767
+    skills:
+      - pedal_pirouette
+
+  corse_nm_staff:
+    id: 768
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+      - final_retribution
+      - gala_macabre
+
+  platoon_scorpion:
+    id: 769
+    skills:
+      - wild_rage
+      - earth_pounder
+
+  hippomaritimus:
+    id: 770
+    skills:
+      - intimidate
+      - screwdriver
+
+  rambukk:
+    id: 771
+    skills:
+      - rumble
+
+  koropkkur:
+    id: 772
+    skills:
+      - wild_oats_1
+
+  metal_shears:
+    id: 773
+    skills:
+      - metallic_body_1
+
+  skirling_liger:
+    id: 774
+    skills:
+      - roar_1
+      - claw_cyclone_1
+
+  wake_warder_wanda:
+    id: 775
+    skills:
+      - bubble_shower_1
+      - scissor_guard_1
+
+  ashu_talif_captain:
+    id: 776
+    skills:
+      - fast_blade_1 # (assumed)
+      - burning_blade_1 # (assumed)
+      - red_lotus_blade_1 # (seen in video: https://youtu.be/kw_lhwEGSYs?t=4m45s)
+      - flat_blade_1 # (seen in video: https://youtu.be/kw_lhwEGSYs?t=4m20s)
+      - shining_blade_1 # (assumed)
+      - seraph_blade_1 # (seen in video: https://youtu.be/kw_lhwEGSYs?t=5m35s)
+      - circle_blade_1 # (assumed)
+      - swift_blade # (seen in video: https://youtu.be/kw_lhwEGSYs?t=5m11s)
+      - vulcan_shot
+
+  # Ashu Talif Crew use standard Fomor skills tied to their job.
+  # Gessho v1 (Aht Urhgan Mission 15: The Black Coffin)
+  gessho_i:
+    id: 777
+    skills:
+      - shibaraku # 500-2000 AoE damage and knockback, blockable by shadows
+      - hane_fubuki # Feather Storm; ranged attack and Poison
+      - hiden_sokyaku # Double Kick; knockback and Stun
+      - shiko_no_mitate # Parry; Defense Boost on self
+      - happobarai # Sweep; 300-1200 AoE damage and Stun, blockable by shadows
+      - rinpyotosha # Warcry effect
+
+  # Gessho v2 (Aht Urhgan Mission 35: Legacy of the Lost)
+  gessho_ii:
+    id: 778
+    skills:
+      - shibaraku # 500-2000 AoE damage and knockback, blockable by shadows
+      - hane_fubuki # Feather Storm; ranged attack and Poison
+      - hiden_sokyaku # Double Kick; knockback and Stun
+      - shiko_no_mitate # Parry; Defense Boost on self
+      - happobarai # Sweep; 300-1200 AoE damage and Stun, blockable by shadows
+      - rinpyotosha # Warcry effect
+      # - kamaitachi # (Below 50%): AoE physical damage + major knockback and dispel all. Dispel effect can be avoided by shield blocks and utsusemi.
+      # - kagedourou # (Above 50%): Summons multiple clones.
+      # Clones will depop once sufficient damage is done to Gessho. Clones themselves can be defeated as well.
+      # - karakuridourou # (Above 50%): Summons multiple clones.
+      # - tsujikaze # (Below 50%): AoE magical damage + silence, defense down, and magic defense down. ~14.9' range.
+
+  khimaira_13:
+    id: 779
+    skills:
+      - tenebrous_mist # TP is reset to 0.
+      - thunderstrike # AoE DMG + Stun. Removes Utsusemi.
+      - tourbillion # AoE DMG + Knockback. Removes Utsusemi.
+      - dreadstorm # AoE DMG + terrorize. Removes Utsusemi.
+
+  lancelord_gaheel_ja:
+    id: 780
+    skills:
+      - fire_angon # Flame Angon - AoE fire damage (50-100)
+      - batterhorn # 2-hit frontal AOE, absorbed by Utsusemi.
+      - clobber # Targeted AoE physical damage
+      - granite_skin # Parry/Guard skill increase, cannot be dispelled
+      - blazing_angon # AoE fire damage (150-300)
+
+  naja_salaheem:
+    id: 781
+    skills:
+      - skullbreaker_1 # (Mission version uses skull
+      - hexa_strike
+      - black_halo
+
+  # INSERT INTO `mob_skill_lists` VALUES ('Trust_NajaSalaheem',?,2140); -- Peacebreaker
+  # INSERT INTO `mob_skill_lists` VALUES ('Trust_NajaSalaheem',?,168); -- Hexa Strike
+  # INSERT INTO `mob_skill_lists` VALUES ('Trust_NajaSalaheem',?,169); -- Black Halo
+  # Confirmed on retail, each version of her uses a different "breaker" ws.
+  # INSERT INTO `mob_skill_lists` VALUES ('UnityLeader_NajaSalaheem',?,3503); -- Justicebreaker
+  # INSERT INTO `mob_skill_lists` VALUES ('UnityLeader_NajaSalaheem',?,168); -- Hexa Strike
+  # INSERT INTO `mob_skill_lists` VALUES ('UnityLeader_NajaSalaheem',?,169); -- Black Halo
+  amnaf_blu:
+    id: 782
+    skills:
+      - circle_blade_1
+
+  # Flayer version of Amnaf uses standard soulflayer skills.
+  # While I never once saw any other WS from Raubahn, he may have others.
+  raubahn:
+    id: 783
+    skills:
+      - seraph_blade_1
+      - circle_blade_1
+
+  # Razfahd uses only Perfect Defense, which is forced by mobscript at 50% HP so he needs no list.
+  alexander:
+    id: 784
+    skills:
+      - radiant_sacrament # Radiant Sacrament  "Offer thy worship..."
+      - mega_holy # Mega Holy          "My radiance...shall guide thee..."
+      - divine_spear # Divine Spear       "My divine flames...shall melt thy flesh...sear thy bones...unshackle thy soul..."
+      - gospel_of_the_lost # Gospel of the Lost "Bask in my Glory"
+      - void_of_repentance # Void of Repentance "Repent thy irreverence..."
+
+  # Divine Judgment (2147) is forced once by mobscript at 50% HP.
+  # Per wiki, Alexander may use Perfect Defense (2143) as a regular skill at 10%
+  # From info on both wiki's, I am assuming this is also the case for Divine Judgment.
+  alexander_low_hp:
+    id: 785
+    skills:
+      - radiant_sacrament # Radiant Sacrament  "Offer thy worship..."
+      - mega_holy # Mega Holy          "My radiance...shall guide thee..."
+      - perfect_defense # Perfect Defense    "Cease thy struggles..."
+      - divine_spear # Divine Spear       "My divine flames...shall melt thy flesh...sear thy bones...unshackle thy soul..."
+      - gospel_of_the_lost # Gospel of the Lost "Bask in my Glory"
+      - void_of_repentance # Void of Repentance "Repent thy irreverence..."
+      - divine_judgment # Divine Judgment    "Accept thy destruction..."
+
+  alkonost:
+    id: 786
+    skills:
+      - back_heel_1
+      - nihility_song_1 # nihlity song
+      - choke_breath_1
+      - fantod_1
+      - hoof_volley
+      - jettatura
+
+  # 787: free
+  bakka_low_hp:
+    id: 788
+    skills:
+      - frenetic_rip # frentic rip
+
+  bakka:
+    id: 789
+    skills:
+      - frenetic_rip # frentic rip
+      - grating_tantara # grating tantra
+      - stifling_tantara # stifling tantra
+
+  balaur_pre_50:
+    id: 790
+    skills:
+      - blizzard_breath
+      - thunder_breath
+
+  balaur_post_50:
+    id: 791
+    skills:
+      - blizzard_breath # blizzard breath -- chance of ice spikes effect
+      - thunder_breath # thunder breath -- chance of shock spikes effect
+      - radiant_breath
+      - chaos_breath # chaos breath -- chance of dread spikes effect
+      # - 2222 # hurricane breath (mob skill 2222 is not defined)
+
+  bloodeye_vileberry:
+    id: 792
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
+      # - 2393 # ritual bind (mob skill 2393 is not defined)
+
+  bloodguzzler:
+    id: 793
+    skills:
+      - acid_mist
+
+  bombadeel:
+    id: 794
+    skills:
+      - blow
+      - beatdown
+      - uppercut
+
+  clingy_clare:
+    id: 795
+    skills:
+      - vampiric_lash
+      - bad_breath_1
+      - sweet_breath
+
+  eccentric_eve:
+    id: 796
+    skills:
+      - bad_breath_1
+      - drain_whip
+      - extremely_bad_breath_1
+      - thousand_spears # tainting breath
+      # - 2575 # thousand spears (mob skill 2575 is not defined)
+
+  fear_gorta:
+    id: 797
+    skills:
+      - wildfire # curse
+      - bane
+      - perdition
+
+  fistule:
+    id: 798
+    skills:
+      - cytokinesis # cytokinesis -- spawns 2 pulsules unless previous Pustules have been left alive at 1/6th of fistules HP (83%, 66%, 49%, 33%, 16%), regardless of TP.
+      - dissolve # dissolve -- When Guimauve or Bloodguzzler is brought into range, Fistule uses Dissolve and the lesser NM will be defeated making fistule targetable.
+      - mucus_spread_2551
+      - epoxy_spread_2552
+
+  gangly_gean:
+    id: 799
+    skills:
+      - drill_branch
+      - entangle # entangle -- adds endrain effect when used
+
+  hexenpilz:
+    id: 800
+    skills:
+      - silence_gas_1
+      - dark_spore_1
+
+  keratyrannos:
+    id: 801
+    skills:
+      - batterhorn_2099
+      - clobber_2100
+      - boiling_blood
+      - crippling_slam
+
+  khalamari:
+    id: 802
+    skills:
+      - dual_strike
+      - siphon_discharge # mantle pierce
+      - mantle_pierce # siphon discharge
+      - ink_cloud
+
+  kukulkan:
+    id: 803
+    skills:
+      - aqua_fortis
+      - regurgitation
+      - delta_thrust
+      - torpefying_charge
+      - grim_glower
+      - calcifying_mist
+      # - 2392 # oppressive gaze -- augments additional effect poison 100 hp/tic while under effect (mob skill 2392 is not defined)
+
+  lentor:
+    id: 804
+    skills:
+      - corrosive_ooze
+      - mucilaginous_ooze # (60 seconds of encumbrance)
+
+  raskovnik:
+    id: 805
+    skills:
+      - viscid_emission
+      # - bloody_caress
+      # - 2169 # Soothing Aroma (only after down to 50% hp) (mob skill 2169 is not defined)
+
+  kirtimukha:
+    id: 806
+    skills:
+      - seedspray
+      - viscid_emission
+      - rotten_stench
+      - floral_bouquet
+      # - bloody_caress
+      # - 2169 # Soothing Aroma (mob skill 2169 is not defined)
+
+  turul:
+    id: 807
+    skills:
+      - tail_lash
+      - bloody_beak
+      - feral_peck
+      - warped_wail
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind
+
+  akash:
+    id: 808
+    skills:
+      - poison_nails
+      - shining_ruby
+      - glittering_ruby
+      - meteorite
+
+  adamastor:
+    id: 809
+    skills:
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed # power attack
+
+  baba_yaga:
+    id: 810
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+
+  briareus:
+    id: 811
+    skills:
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_armed_1 # power attack weapon
+      - trebuchet_2
+      # - 2253 # Meikyo Shisui (mob skill 2253 is not defined)
+      - mercurial_strike
+      - mercurial_strike_2577
+      - colossal_slam
+
+  carabosse:
+    id: 812
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+
+  carabosse_post_benediction:
+    id: 813
+    skills:
+      - zephyr_arrow # zephyr arrow  -- group 813 used only after benediction
+      - lethe_arrows
+      - spring_breeze
+      - summer_breeze
+      - autumn_breeze
+      - winter_breeze
+
+  chasmic_hornet:
+    id: 814
+    skills:
+      - pollen
+      # - frenzy_pollen
+      # - 2608 # terminal sting (mob skill 2608 is not defined)
+
+  dozing_dorian:
+    id: 815
+    skills:
+      - sheep_charge_1
+      - rage_2
+      - feeble_bleat
+
+  grandgousier:
+    id: 816
+    skills:
+      - catapult
+      - lightning_roar
+      - trebuchet_2
+
+  hadhayosh:
+    id: 817
+    skills:
+      - wild_horn
+      - thunderbolt_behemoth # thunderbolt
+      - flame_armor
+      - howl_behemoth
+      # - 2390 # accursed armor (mob skill 2390 is not defined)
+      - amnesic_blast
+      - ecliptic_meteor
+
+  # NOTE: "Meteor" is spell not skill (verified via youtube video) and is cast at 20% and 5% (via script, not spell-List)
+  keesha_poppo:
+    id: 818
+    skills:
+      - spinning_claw
+      - claw_storm
+      - magic_fruit
+      # - vacant_gaze
+
+  lugarhoo:
+    id: 819
+    skills:
+      - fevered_pitch
+      - call_of_the_moon_up # call of the moon
+
+  mangy_tailed_marvin:
+    id: 820
+    skills:
+      - foot_kick_1
+      - whirl_claws_1
+      - wild_carrot_1
+
+  megamaw_mikey:
+    id: 821
+    skills:
+      - full_force_blow
+
+  megantereon:
+    id: 822
+    skills:
+      - roar_1
+      # - disorienting_waul
+
+  nguruvilu:
+    id: 823
+    skills:
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - ill_wind
+
+  ovni:
+    id: 824
+    skills:
+      - vitriolic_barrage
+      - primal_drill
+      - concussive_oscillation
+      - ion_shower
+      # - torrential_torment
+      - asthenic_fog
+      # - fluorescence # flourescence
+
+  pantagruel:
+    id: 825
+    skills:
+      - ice_roar_1
+      # - 2367 # moribund hack (mob skill 2367 is not defined)
+
+  piasa:
+    id: 826
+    skills:
+      - damnation_dive_ghrah
+
+  poroggo_dom_juan:
+    id: 827
+    skills:
+      - frog_song
+      - water_bomb
+
+  toppling_tuber:
+    id: 828
+    skills:
+      - frogkick_1
+      - queasyshroom_1 # queazyshroom
+      - numbshroom_1
+      # - agaricus
+
+  trudging_thomas:
+    id: 829
+    skills:
+      # - 0 # Doom Bleat missing from mob_skills.sql in Topaz -- Doom Bleat which is roughly 50% HP down. HP down effect can be erased (mob skill 0 is not defined)
+      - ram_charge
+
+  abas:
+    id: 830
+    skills:
+      - toxic_spit
+
+  adze:
+    id: 831
+    skills:
+      - insipid_nip
+      - pandemic_nip
+      - bombilation
+      - cimicine_discharge
+      - emetic_discharge
+
+  alectryon:
+    id: 832
+    skills:
+      - hammer_beak
+      - poison_pick
+      - sound_vacuum_cockatrice # Sound_Vacuum
+      - sound_blast
+      - baleful_gaze_cockatrice # baleful gaze
+      # - contamination
+
+  bhumi:
+    id: 833
+    skills:
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+
+  nm_corpselights:
+    id: 834
+    # - 2511 # corpse breath (mob skill 2511 is not defined)
+    skills: []
+
+  chloris:
+    id: 835
+    skills:
+      - scream_1
+      - pedal_pirouette
+      # - 2387 # fatal scream (mob skill 2387 is not defined)
+      # - phaeosynthesis
+
+  chukwa:
+    id: 836
+    skills:
+      - tortoise_stomp_1
+
+  cuelebre:
+    id: 837
+    skills:
+      - ocher_blast
+      - bai_wing
+
+  gancanagh:
+    id: 838
+    skills:
+      - pedal_pirouette
+      # - 2599 # tepal twist (mob skill 2599 is not defined)
+      # - 2600 # bloom fouette (mob skill 2600 is not defined)
+      # - petalback_spin
+
+  glavoid:
+    id: 839
+    skills:
+      - dustvoid
+      - slaverous_gale
+      - aeolian_void
+      - extreme_purgation
+      - desiccation
+      # - 2605 # disgorge (mob skill 2605 is not defined)
+
+  hedetet:
+    id: 840
+    skills:
+      - death_scissors
+      - hell_scissors
+
+  iratham:
+    id: 841
+    skills:
+      - diabolic_claw
+      - deathly_diminuendo
+      - hellish_crescendo
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - shadow_wreck
+
+  lachrymater:
+    id: 842
+    skills:
+      - empty_cutter_1217
+      - vacuous_osculation
+      - hexagon_belt # hexegon belt
+      - auroral_drape
+      - memory_of_dark # memory of the dark
+
+  lacovie:
+    id: 843
+    skills:
+      # - 1047 # tortise song **modified removes 3 buffs** (mob skill 1047 is not defined)
+      - testudo_tremor # tetsudo tremor
+
+  mictlantecuhtli:
+    id: 844
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+      - final_retribution # final retrobution
+
+  minhocao:
+    id: 845
+    skills:
+      - slaverous_gale
+      - aeolian_void
+      - extreme_purgation
+      - desiccation
+      # - 2604 # gorge (mob skill 2604 is not defined)
+      # - 2605 # disgorge (mob skill 2605 is not defined)
+
+  muscaliet:
+    id: 846
+    skills:
+      - heat_breath_1
+
+  myrmecoleon:
+    id: 847
+    skills:
+      - gravitic_horn
+
+  ophanim:
+    id: 848
+    skills:
+      - death_ray
+      - hex_eye
+      # - petro_gaze
+      - catharsis # cartharsis
+
+  tefenet:
+    id: 849
+    skills:
+      - blaster
+      - chaotic_eye_1
+      # - 2209 # blink of peril (mob skill 2209 is not defined)
+      # - 2602 # mortal blast (mob skill 2602 is not defined)
+
+  treble_noctules:
+    id: 850
+    skills:
+      - jet_stream_1
+      # - slipstream_1
+      # - knife_edge_circle
+      # - train_fall
+
+  vetehinen:
+    id: 851
+    skills:
+      - blazing_bound
+      - molting_burst
+
+  halimede:
+    id: 852
+    skills:
+      - acrid_stream
+      - rime_spray
+
+  # siranpa_kamuy:
+  #   id: 853
+  #   skills:
+  #     - arbor_storm
+
+  manananggal:
+    id: 854
+    skills:
+      - spinal_cleave
+      - mangle
+      - animating_wail
+      - fortifying_wail
+
+  aggressor_antlion:
+    id: 855
+    skills:
+      - sandblast_1
+      - venom_spray_1
+      - mandibular_bite_1
+      # - quake_blast
+
+  amun:
+    id: 856
+    skills:
+      # - petro_gaze
+      - catharsis
+
+  berstuk:
+    id: 857
+    skills:
+      - corrosive_ooze
+
+  # The incinerate script needs adjustment.. Max HP of NM (30k) and regular mob (way less), and is breath dmg..
+  # blazing_eruca:
+  #   id: 858
+  #   skills:
+  #     - incinerate
+
+  drekavac:
+    id: 859
+    skills:
+      - grave_reel
+
+  gaizkin:
+    id: 860
+    skills:
+      - undead_mold
+      - abyss_blast
+
+  chahnameeds_stomach:
+    id: 861
+    skills:
+      - whip_tongue
+      - acid_breath
+      - stinking_gas
+      - call_of_the_grave
+      - abyss_blast
+      - infernal_pestilence
+
+  granite_borer:
+    id: 862
+    skills:
+      - vitriolic_spray # vitrolic spray
+      - thermal_pulse
+      - cannonball
+      - heat_barrier
+
+  ironclad_cleaver:
+    id: 863
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+
+  itzpapalotl:
+    id: 864
+    skills:
+      - magma_fan
+      - erratic_flutter
+      - proboscis
+      - exuviation
+      - fire_break
+
+  kampe_base_mode3:
+    id: 865
+    skills:
+      - death_scissors
+
+  kampe_mode1:
+    id: 866
+    skills:
+      - numbing_breath
+      - cold_breath
+
+  kampe_mode2:
+    id: 867
+    skills:
+      - wild_rage
+      - earth_pounder
+
+  kharon:
+    id: 868
+    skills:
+      - black_cloud
+      - blood_saber
+      # - 2766 # malediction (mob skill 2766 is not defined)
+
+  maahes:
+    id: 869
+    skills:
+      - petrifactive_breath
+      - charged_whisker
+      - blaster
+      - chaotic_eye_1
+      # - 2209 # blink of peril (mob skill 2209 is not defined)
+      # - 2602 # mortal blast (mob skill 2602 is not defined)
+
+  mielikki:
+    id: 870
+    skills:
+      - leafstorm
+      - entangle
+      # - arbor_storm
+
+  nightshade:
+    id: 871
+    skills:
+      - pedal_pirouette
+      # - petalback_spin
+
+  pallid_percy:
+    id: 872
+    skills:
+      - sandspin
+      - tremors
+      # - 2645 # mud stream (mob skill 2645 is not defined)
+
+  svarbhanu:
+    id: 873
+    skills:
+      - heavy_stomp
+      - petro_eyes # petrosong
+      - voidsong_1
+
+  smok:
+    id: 874
+    skills:
+      - tebbad_wing_1
+      - spike_flail_3
+      - fiery_breath_1 # firey breath
+      - absolute_terror_3
+      - horrid_roar_3
+
+  tejas_pre50:
+    id: 875
+    skills:
+      # - 0 # crimson _howl not in xi database at all (mob skill 0 is not defined)
+      - burning_strike
+      - fire_iv # (bloodpact)
+      - flaming_crush
+      - meteor_strike
+
+  tejas_post50:
+    id: 876
+    skills:
+      # - 0 # crimson _howl not in xi database at all (mob skill 0 is not defined)
+      - burning_strike
+      - fire_iv # (bloodpact)
+      - flaming_crush
+      - meteor_strike
+      - inferno_2
+
+  titlacauan:
+    id: 877
+    skills:
+      - memento_mori
+      - silence_seal
+      - danse_macabre # danse macambre
+      - final_retribution # final retrobution
+      - gala_macabre # gala mancabre
+      # - 2638 # hadal summons (mob skill 2638 is not defined)
+
+  ulhuadshi:
+    id: 878
+    skills:
+      - dustvoid
+      - slaverous_gale # slavernous_gale
+      - aeolian_void
+      - desiccation
+      # - psyche_suction
+
+  warbler:
+    id: 879
+    skills:
+      - insipid_nip # Insepid_nip
+      - bombilation
+      - cimicine_discharge
+
+  wherwetrice:
+    id: 880
+    skills:
+      - hammer_beak
+      - sound_blast # sound_vaccume
+      - baleful_gaze_cockatrice # baleful_gaze
+
+  whiro:
+    id: 881
+    skills:
+      - geist_wall
+      - numbing_noise
+      - cyclotail
+
+  yaanei:
+    id: 882
+    skills:
+      - stygian_cyclone
+      - deathly_diminuendo
+      - hellish_crescendo
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      - dark_arrivisme
+      - besiegers_bane
+
+  abyssic_cluster:
+    id: 883
+    skills:
+      - formation_attack_1
+      - refueling_1 # refuling
+      - circle_of_flames_1
+      # - self_destruct_cluster_3 # self destruct
+
+  amhuluk:
+    id: 884
+    skills:
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind # calamitouis_wind
+      - vermilion_wind # vermillion_wind
+
+  asanbosam:
+    id: 885
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1 # suibsonics
+      - marrow_drain_1
+
+  # 886 to 887: free
+  cep_kamuy:
+    id: 888
+    skills:
+      - hypnic_lamp # seismec_tail
+      - seismic_tail # hypnic_lamp
+      - leeching_current
+
+  cirein_croin_pre50:
+    id: 889
+    skills:
+      - gnash
+      - vile_belch
+      - hypnic_lamp # sesmec_tail
+      - seismic_tail # hypnic_lamp
+      - seaspray
+      # - abominable_belch
+      # - 2639 # mayhem_lantern (mob skill 2639 is not defined)
+
+  cirein_croin_post50:
+    id: 890
+    skills:
+      - vile_belch
+      - hypnic_lamp # sesmec_tail
+      - seismic_tail # hypnic_lamp
+      - seaspray
+      # - deathgnash
+      # - abominable_belch
+      # - 2639 # mayhem_lantern (mob skill 2639 is not defined)
+
+  funereal_apkallu:
+    id: 891
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      - wing_whirl
+
+  gukumatz:
+    id: 892
+    skills:
+      - aqua_fortis
+      - regurgitation
+      - delta_thrust
+      - grim_glower
+
+  heqet:
+    id: 893
+    skills:
+      - water_bomb
+      - frog_cheer
+      - providence
+
+  ironclad_observer:
+    id: 894
+    skills:
+      - auger_smash
+      - area_bombardment
+
+  ironclad_pulverizer:
+    id: 895
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - incinerator
+      - arm_cannon
+      - ballistic_kick
+      - scapula_beam
+      - eradicator
+      - auger_smash
+      - area_bombardment
+
+  ironclad_severer:
+    id: 896
+    skills:
+      - ballistic_kick
+      - scapula_beam
+
+  jala:
+    id: 897
+    skills:
+      - water_iv
+      - spinning_dive
+      - grand_fall
+      - tidal_wave_1
+
+  brothers_daurphe:
+    id: 898
+    skills:
+      - shackled_fists
+      - foxfire
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+      - dimensional_death
+
+  kutharei:
+    id: 899
+    skills:
+      - diabolic_claw
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      # - 2636 # Banneret_Charge (mob skill 2636 is not defined)
+
+  manohra:
+    id: 900
+    skills:
+      - helldive_1
+      - damnation_dive_2
+
+  minax_bugard:
+    id: 901
+    skills:
+      - tusk
+      - heavy_bellow
+      # - 2643 # tyrant_tusk (mob skill 2643 is not defined)
+
+  nehebkau:
+    id: 902
+    skills:
+      - foul_breath_1
+      - frost_breath_1
+      - thunderbolt_raptor # thunderbolt_breath
+
+  nonno:
+    id: 903
+    skills:
+      - head_butt_1
+      - dream_flower_1
+      - scream_1
+
+  npfundlwa:
+    id: 904
+    skills:
+      - dust_cloud_1
+
+  sirrush:
+    id: 905
+    skills:
+      - fireball_1
+      - snowball
+
+  sobek:
+    id: 906
+    skills:
+      - awful_eye
+      - heavy_bellow
+      # - 2643 # tyrant_tusk (mob skill 2643 is not defined)
+
+  # 907: free
+  armillaria:
+    id: 908
+    skills:
+      - silence_gas_1
+      - dark_spore_1
+
+  ayravata:
+    id: 909
+    skills:
+      - barrier_tusk
+      - onrush # silence gas
+      - voracious_trunk
+
+  bukhis:
+    id: 910
+    skills:
+      - apocalyptic_ray
+      # - 2389 # Lethal Triclip (mob skill 2389 is not defined)
+      # - 2533 # Lithic Ray (mob skill 2533 is not defined)
+      # - 2640 # Ruinous Scythe (mob skill 2640 is not defined)
+
+  chhir_batti:
+    id: 911
+    skills:
+      - dark_wave
+      # - 2220 # Tartarean_Storm (mob skill 2220 is not defined)
+
+  div_e_sepid:
+    id: 912
+    skills:
+      # - bugle_call
+      - grating_tantara
+      - stifling_tantara
+
+  dvalinn:
+    id: 913
+    skills:
+      - hellclap
+      - cackle
+      - bilgestorm
+
+  fulmotondro:
+    id: 914
+    skills:
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
+      - judgment_bolt_1
+
+  # 915: free
+  hanuman:
+    id: 916
+    skills:
+      - spinning_claw
+      - claw_storm
+      - magic_fruit
+      # - vacant_gaze
+
+  hrosshvalur:
+    id: 917
+    skills:
+      - aqua_ball
+      - recoil_dive_1
+
+  # 918: free
+  iku_turso:
+    id: 919
+    skills:
+      - maelstrom_1
+
+  kadraeth_the_hatespawn:
+    id: 920
+    skills:
+      - mind_blast
+      # - immortal_mind # Immortal Shield
+      # - immortal_shield # Immortal_Mind
+      # - reprobation
+
+  karkadann:
+    id: 921
+    skills:
+      - lightning_spear
+      - damsel_memento
+      - rampant_stance
+
+  khalkotaur:
+    id: 922
+    skills:
+      - mow_1
+      - apocalyptic_ray
+
+  lord_varney:
+    id: 923
+    skills:
+      - decollation
+      - heliovoid
+      - wings_of_gehenna
+
+  # 924: free
+  quasimodo:
+    id: 925
+    skills:
+      - terror_eye
+      - bloody_claw
+      # - shadow_burst
+
+  rakshas:
+    id: 926
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      # - crossthrash_1
+      # - predatory_glare_2
+      # - disorienting_waul
+
+  sedna:
+    id: 927
+    skills:
+      - aqua_blast
+      - hydro_wave
+      # - hydro_wave # Hydro Blast not in Topaz/Custom skill list http://ffxi.gamerescape.com/wiki/Hydro_Blast
+
+  seps:
+    id: 928
+    skills:
+      - wind_shear
+      - obfuscate
+      - ill_wind
+      # - 2644 # Somnial Durance (mob skill 2644 is not defined)
+
+  durinn:
+    id: 929
+    skills:
+      - hellsnap
+      - hellclap
+      - cackle
+      - necrobane
+      - necropurge
+      - bilgestorm
+
+  amarok:
+    id: 930
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+
+  # 931: free
+  battlerigged_chariot:
+    id: 932
+    skills:
+      - diffusion_ray
+      - inertia_stream
+
+  bennu:
+    id: 933
+    skills:
+      - blind_vortex
+      - giga_scream # Triple_Attack
+      - dread_dive # Gliding_Spike
+      - feather_barrier
+      - blind_vortex_922
+      - giga_scream_1
+      # - dread_wind
+
+  calchas:
+    id: 934
+    skills:
+      - venom_storm_1
+
+  # 935: free
+  chickcharney:
+    id: 936
+    skills:
+      - hammer_beak
+      - poison_pick
+      - sound_vacuum_cockatrice # Sound_Vacuum
+      - baleful_gaze_cockatrice # Baleful_Gaze
+      # - contagion_transfer
+
+  cuijatender:
+    id: 937
+    skills:
+      - photosynthesis_1
+      # - 2704 # ???_Needles (mob skill 2704 is not defined)
+
+  dragua:
+    id: 938
+    skills:
+      - typhoon_wing
+      - geotic_breath
+      - absolute_terror_1305
+      - horrid_roar_3_1306
+      # - 2702 # Terra_Wing (mob skill 2702 is not defined)
+
+  emperador_de_altepa:
+    id: 939
+    skills:
+      - thousand_needles_1
+      - two_thousand_needles_1
+      - four_thousand_needles_1
+
+  hazhdiha:
+    id: 940
+    skills:
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - voidsong_1
+      - thornsong_1
+
+  hedjedjet:
+    id: 941
+    skills:
+      - death_scissors
+      - wild_rage
+      - sharp_strike
+      - venom_breath_1
+      # - hell_scissors
+
+  ironclad_smiter:
+    id: 942
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - arm_cannon
+      - ballistic_kick
+      - scapula_beam
+
+  long_barreled_chariot:
+    id: 943
+    skills:
+      - inertia_stream
+      - discharge
+      - homing_missile # PW_Homing_missile
+
+  orthrus:
+    id: 944
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      - gates_of_hades
+
+  orthrus_post_50:
+    id: 945
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      # - acheron_flame
+
+  # 946: free
+  rani:
+    id: 947
+    skills:
+      - diabolic_claw
+      - stygian_cyclone
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      # - 2700 # Enthrall (mob skill 2700 is not defined)
+
+  sharabha:
+    id: 948
+    skills:
+      - deadly_hold_1
+      - tail_swing_1
+      - tail_smash_1
+      - great_sandstorm_1
+      - great_whirlwind_1
+
+  # 949: free
+  tablilla:
+    id: 950
+    skills:
+      - typhoon
+      - gravity_field
+
+  vadleany:
+    id: 951
+    skills:
+      - spiral_burst # Spiral_Spin
+
+  waugyl:
+    id: 952
+    skills:
+      - wind_shear
+      - ill_wind
+      - white_wind
+
+  anemic_aloysius:
+    id: 953
+    skills:
+      - full_force_blow
+      - gastric_bomb
+      - sandspin
+      - tremors
+      - mp_absorption
+      - sound_vacuum_worm # Sound_Vacuum
+      # - 1889 # Spirit_Vacuum (mob skill 1889 is not defined)
+
+  apademak:
+    id: 954
+    skills:
+      - tenebrous_mist
+      - thunderstrike
+      - dreadstorm
+      - fossilizing_breath
+      - plague_swipe
+      # - 2698 # Lithic_Breath (mob skill 2698 is not defined)
+
+  audumbla:
+    id: 955
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - rabid_dance
+      - lowing
+      # - mighty_snort
+
+  awahondo:
+    id: 956
+    skills:
+      - double_claw_1
+      - grapple
+      - filamented_hold
+      - spinning_top_1
+
+  blanga:
+    id: 957
+    skills:
+      - triumphant_roar
+      - terror_eye
+      - bloody_claw
+
+  chillwing_hwitti_pre_50:
+    id: 958
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+
+  chillwing_hwitti_post_50:
+    id: 959
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      # - grating_tantara
+      # - stifling_tantara
+
+  # 960: free
+  empousa_flying:
+    id: 962
+    skills:
+      - dark_orb
+      - dark_mist
+
+  empousa_ground:
+    id: 961
+    skills:
+      - triumphant_roar
+      - terror_eye
+      - bloody_claw
+
+  impervious_chariot:
+    id: 963
+    skills:
+      - diffusion_ray
+      - inertia_stream
+      - discharge
+
+  indrik:
+    id: 964
+    skills:
+      - damsel_memento
+      - rampant_stance
+      - scintillant_lance
+      # - 2370 # Grace_of_Hera (mob skill 2370 is not defined)
+
+  isgebind:
+    id: 965
+    skills:
+      - gregale_wing_1
+      - spike_flail_4
+      - glacial_breath_1
+      - absolute_terror_4
+      - horrid_roar_4
+
+  koghatu:
+    id: 966
+    skills:
+      - dire_straight
+      - sinker_drill
+
+  kur:
+    id: 967
+    skills:
+      - flame_breath
+      - poison_breath_dragon_1 # Poison_Breath
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  pantokrator:
+    id: 968
+    skills:
+      - guided_missile_ii
+      - laser_shower
+      - hyper_pulse_2
+      - stun_cannon
+      - pile_pitch_2
+      - guided_missile_2
+      # - rear_lasers_2
+
+  refitted_chariot:
+    id: 969
+    skills:
+      - diffusion_ray
+      - inertia_stream
+      - discharge
+
+  resheph:
+    id: 970
+    skills:
+      - double_claw_1
+      - spinning_top_1
+      # - 2699 # Tarsal_Slam (mob skill 2699 is not defined)
+
+  # 971: free
+  upas_kamuy:
+    id: 972
+    skills:
+      - freeze_rush_2
+      - cold_wave_3
+
+  veri_selen:
+    id: 973
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      # - 2222 # Hurricane_Breath (mob skill 2222 is not defined)
+
+  yaguarogui_group_1:
+    id: 974
+    skills:
+      - roar_1
+      # - disorienting_waul
+
+  yaguarogui_group_2:
+    id: 975
+    skills:
+      - claw_cyclone_1
+      # - crossthrash_1
+
+  alfard:
+    id: 976
+    skills:
+      - pyric_blast
+      - polar_blast
+      - serpentine_tail
+      - nerve_gas
+
+  # amphitrite:
+  #   id: 977
+  #   skills:
+  #     - palsynyxis_1
+  #     - painful_whip_1
+  #     - virulent_haze
+
+  assailer_chariot:
+    id: 978
+    skills:
+      - inertia_stream
+      - discharge
+      - discoid # PW_Discoid
+
+  azdaja:
+    id: 979
+    skills:
+      - cyclone_wing_1
+      - spike_flail_6
+      - sable_breath_1
+      # - 2696 # Baleful_Roar (mob skill 2696 is not defined)
+      # - 2697 # Infinite_Terror (mob skill 2697 is not defined)
+
+  # bomblix_flamefinger:
+  #   id: 980
+  #   skills:
+  #     - 1119 # Frag_Bomb (mob skill 1119 is not defined)
+
+  burstrox_powderpate:
+    id: 981
+    skills:
+      - bomb_toss_1
+
+  deelgeed:
+    id: 982
+    skills:
+      - tail_roll
+      - scutum
+      - awful_eye
+      # - 2643 # Tyrant_Tusk (mob skill 2643 is not defined)
+      # - 2695 # Torment_Tusk (mob skill 2695 is not defined)
+
+  fleshflayer_killakriq:
+    id: 983
+    skills:
+      - frypan_1
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
+      - goblin_rush_2
+
+  fuath:
+    id: 984
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+      # - 2694 # Cyclonic_Blight (mob skill 2694 is not defined)
+
+  # 985: free
+  ironclad_sunderer:
+    id: 986
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - incinerator
+      - arm_cannon
+      - scapula_beam
+
+  jaculus:
+    id: 987
+    skills:
+      - crosswind
+      - wind_shear
+      - zephyr_mantle
+      - ill_wind
+
+  lorelei:
+    id: 988
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+      - cyclonic_torrent
+
+  melo_melo:
+    id: 989
+    skills:
+      - venom_shell_2
+
+  minaruja:
+    id: 990
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      # - blizzard_breath
+      # - thunder_breath
+      - chaos_breath
+      # - 2222 # Hurricane_Breath (mob skill 2222 is not defined)
+
+  ningishzida:
+    id: 991
+    skills:
+      - pyric_bulwark
+      - polar_bulwark
+      - barofield
+      - trembling
+      - serpentine_tail
+
+  raja:
+    id: 992
+    skills:
+      - stygian_cyclone
+      - stygian_sphere
+      - malign_invocation
+      - royal_decree
+
+  # 993 to 994: free
+  teugghia:
+    id: 995
+    skills:
+      - autumn_breeze
+
+  # 996: free
+  flame_skimmer:
+    id: 997
+    skills:
+      - somersault_1
+      - cursed_sphere_1 # cuirsed_sphere
+      - venom_1
+      # - debilitating_drone_2
+
+  hovering_hotpot:
+    id: 998
+    skills:
+      - spinning_attack_pot # spinning attack
+
+  # 999: free
+  chariot_armed:
+    id: 1000
+    skills:
+      - brainjack
+
+  chariot_battle:
+    id: 1001
+    skills:
+      - discoid
+
+  chariot_armored:
+    id: 1002
+    skills:
+      - diffusion_ray
+      - inertia_stream
+      - discharge
+      - mortal_revolution
+
+  chariot_bowed:
+    id: 1003
+    skills:
+      - homing_missile # homing missle
+
+  nm_rocs:
+    id: 1004
+    skills:
+      - feather_barrier
+      - blind_vortex_922
+      - giga_scream_1
+      - dread_dive_1
+      # - 925 # Feather Barrier (For now using 402. Retail data needed. Diff is likely animation time.) (mob skill 925 is not defined)
+      - stormwind
+
+  nargun:
+    id: 1005
+    skills:
+      - thunder_break_1
+
+  ignamoth:
+    id: 1006
+    skills:
+      - erratic_flutter
+      - fire_break
+
+  ankabut:
+    id: 1007
+    # - 704 # mob skill 704 is not defined
+    skills: []
+
+  white_coney:
+    id: 1008
+    skills:
+      - wild_carrot_1 # only Wild Carrot
+
+  ophiotaurus:
+    id: 1009
+    skills:
+      - soulshattering_roar
+      - calcifying_claw
+      - divesting_stampede
+      - bonebreaking_barrage
+      - hellfire_arrow
+      - incensed_pummel
+
+  siren:
+    id: 1010
+    skills:
+      - lunatic_voice
+      - sonic_buffet
+      - entice
+      - hysteric_assault
+      - clarsach_call
+
+  # Trusts
+  # trust_shantotto:
+  #   id: 1011
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_naji:
+    id: 1012
+    skills:
+      - burning_blade_1
+      - red_lotus_blade_1
+      - vorpal_blade_1
+
+  trust_kupipi:
+    id: 1013
+    skills:
+      - starlight
+      - moonlight
+
+  trust_excenmille:
+    id: 1014
+    skills:
+      - double_thrust
+      - leg_sweep
+      - penta_thrust
+
+  trust_ayame:
+    id: 1015
+    skills:
+      - tachi_enpi
+      - tachi_hobaku
+      - tachi_goten_1
+      - tachi_kagero
+      - tachi_jinpu
+      - tachi_yukikaze_1
+      - tachi_gekko_151
+      - tachi_kasha_152
+
+  trust_nanaa_mihgo:
+    id: 1016
+    skills:
+      - wasp_sting_1
+      - dancing_edge
+      - king_cobra_clamp
+
+  trust_curilla:
+    id: 1017
+    skills:
+      - red_lotus_blade_1
+      - seraph_blade_1
+      - vorpal_blade_1
+      - swift_blade
+
+  trust_volker:
+    id: 1018
+    skills:
+      - red_lotus_blade_1
+      - spirits_within_1
+      - vorpal_blade_1
+      - savage_blade_1
+
+  # trust_ajido_marujido:
+  #   id: 1019
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_trion:
+    id: 1020
+    skills:
+      - trion_red_lotus_blade
+      - trion_savage_blade
+      - royal_bash_trust
+      - royal_savior_trust
+
+  # trust_zeid:
+  #   id: 1021
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_lion:
+    id: 1022
+    skills:
+      - grapeshot_3198
+      - pirate_pummel_3199
+      - powder_keg_3200
+      - walk_the_plank_3201
+
+  trust_tenzen:
+    id: 1023
+    skills:
+      - amatsu_torimai
+      - amatsu_kazakiri
+      - amatsu_yukiarashi
+      - amatsu_tsukioboro
+      - amatsu_hanaikusa
+      - amatsu_tsukikage
+
+  trust_mihli_aliapoh:
+    id: 1024
+    skills:
+      - brainshaker_1
+      - true_strike_1
+      - hexa_strike
+      - scouring_bubbles_3203
+
+  trust_valaineral:
+    id: 1025
+    skills:
+      - circle_blade_1
+      - savage_blade_1
+      - sanguine_blade
+      - uriel_blade_1
+
+  # trust_joachim:
+  #   id: 1026
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_naja_salaheem:
+    id: 1027
+    skills:
+      # - 0 # TODO: Justice Breaker (mob skill 0 is not defined)
+      - true_strike_1
+      - hexa_strike
+      - black_halo
+      - peacebreaker
+
+  trust_prishe:
+    id: 1028
+    skills:
+      - nullifying_dropkick
+      - auroral_uppercut
+      - knuckle_sandwich_3236
+
+  # trust_ulmia:
+  #   id: 1029
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_shikaree_z:
+    id: 1030
+    skills:
+      - raiden_thrust_1
+      - skewer
+      - wheeling_thrust
+      - impulse_drive
+
+  # trust_cherukiki:
+  #   id: 1031
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_iron_eater:
+    id: 1032
+    skills:
+      - shield_break
+      - armor_break
+      - steel_cyclone
+
+  trust_gessho:
+    id: 1033
+    skills:
+      - hane_fubuki_3256
+      - shibaraku_trust
+      - shiko_no_mitate_trust
+      - happobarai_3259
+      - rinpyotosha_trust
+
+  # trust_gadalar:
+  #   id: 1034
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_rainemard:
+    id: 1035
+    skills:
+      - burning_blade_1
+      - red_lotus_blade_1
+      - vorpal_blade_1
+      - savage_blade_1
+
+  # trust_ingrid:
+  #   id: 1036
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_lehko_habhoka:
+    id: 1037
+    skills:
+      - inspirit
+      - debonair_rush
+      - iridal_pierce
+      - lunar_revolution
+
+  trust_nashmeira:
+    id: 1038
+    skills:
+      - imperial_authority
+
+  # trust_zazarg:
+  #   id: 1039
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_ovjang:
+  #   id: 1040
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_mnejing:
+    id: 1041
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      - shield_subverter
+
+  # trust_sakura:
+  #   id: 1042
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_luzaf:
+  #   id: 1043
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_najelith:
+  #   id: 1044
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_aldo:
+  #   id: 1045
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_moogle:
+  #   id: 1046
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_fablinix:
+    id: 1047
+    skills:
+      - bomb_toss_3261
+      - goblin_rush_3262
+
+  trust_maat:
+    id: 1048
+    skills:
+      - bear_killer
+      - combo # (Maat)
+      - one_ilm_punch # One Inch Punch (Maat)
+      - howling_fist # (Maat)
+      - dragon_kick # (Maat)
+      - asuran_fists_3417 # (Maat)
+
+  # trust_d_shantotto:
+  #   id: 1049
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_star_sibyl:
+  #   id: 1050
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_karaha_baruha:
+    id: 1051
+    skills:
+      - starburst
+      - sunburst
+      - spirit_taker
+      - howling_moon_4
+      # - lunar_bay # Lunar Bay,disable wrong animation
+
+  # trust_cid:
+  #   id: 1052
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_gilgamesh:
+  #   id: 1053
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_areuhat:
+    id: 1054
+    skills:
+      - seraph_blade_1
+      - vorpal_blade_1
+      - savage_blade_1
+      - dragon_breath_3 # (Areuhat)
+      - hurricane_wing_3439 # (Areuhat)
+
+  trust_semih_lafihna:
+    id: 1055
+    skills:
+      - sidewinder # (Semih Lafihna)
+      - arching_arrow_3488 # (Semih Lafihna)
+      - stellar_arrow # Lux Arrow
+      - lux_arrow # Stellar Arrow
+
+  # trust_elivira:
+  #   id: 1056
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_noillurie:
+  #   id: 1057
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_lhu_mhakaracca:
+  #   id: 1058
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_ferreous_coffin:
+    id: 1059
+    skills:
+      - randgrith_1
+
+  # trust_lilisette:
+  #   id: 1060
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_mumor:
+    id: 1061
+    skills:
+      - skullbreaker_1
+
+  trust_uka_totlihn:
+    id: 1062
+    skills:
+      - judgment # Judgement
+
+  # trust_klara:
+  #   id: 1063
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_romaa_mihgo:
+  #   id: 1064
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_kuyin_hathdenna:
+  #   id: 1065
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_rahal:
+    id: 1066
+    skills:
+      - fast_blade_1
+      - seraph_blade_1
+      - swift_blade
+      - savage_blade_1
+
+  # trust_koru_moru:
+  #   id: 1067
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_pieuje_uc:
+  #   id: 1068
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_invincible_shield_uc:
+  #   id: 1069
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_apururu_uc:
+  #   id: 1070
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_jakoh_wahcondalo_uc:
+  #   id: 1071
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_flaviria_uc:
+  #   id: 1072
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_babban:
+  #   id: 1073
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_abenzio:
+  #   id: 1074
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_rughadjeen:
+    id: 1075
+    skills:
+      - power_slash_1
+      - sickle_moon_1
+      - ground_strike
+      - victory_beacon_trust
+
+  # trust_kukki_chebukki:
+  #   id: 1076
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_margret:
+  #   id: 1077
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_chacharoon:
+  #   id: 1078
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_lhe_lhangavo:
+  #   id: 1079
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_arciela:
+  #   id: 1080
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_mayakov:
+  #   id: 1081
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_qultada:
+    id: 1082
+    skills:
+      - burning_blade_1
+      - savage_blade_1
+      - sniper_shot_1
+      - detonator_1
+
+  trust_adelheid:
+    id: 1083
+    skills:
+      - paralyzing_microtube
+      - silencing_microtube
+      - binding_microtube
+      - twirling_dervish
+
+  trust_amchuchu:
+    id: 1084
+    skills:
+      - power_slash_1
+      - sickle_moon_1
+      - dimidiation_1
+
+  # trust_brygid:
+  #   id: 1085
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_mildaurion:
+    id: 1086
+    skills:
+      - great_wheel
+      - light_blade_3
+      - vortex
+      - stellar_burst_3473
+
+  # trust_halver:
+  #   id: 1087
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_rongelouts:
+  #   id: 1088
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_leonoyne:
+  #   id: 1089
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_maximilian:
+  #   id: 1090
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_kayeel_payeel:
+  #   id: 1091
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_robel_akbel:
+  #   id: 1092
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_kupofried:
+  #   id: 1093
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_selh_teus:
+  #   id: 1094
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_yoran_oran_uc:
+  #   id: 1095
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_sylvie_uc:
+  #   id: 1096
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_abquhbah:
+    id: 1097
+    skills:
+      - combo_1
+      - backhand_blow_1
+      - salaheem_spirit
+
+  # trust_balamor:
+  #   id: 1098
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_august:
+    id: 1099
+    skills:
+      - tartaric_sigil_trust
+      - null_field_trust
+      - alabaster_burst_trust
+      - noble_frenzy_trust
+      - fulminous_fury_trust
+      - no_quarter_trust
+
+  # trust_rosulatia:
+  #   id: 1100
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_teodor:
+  #   id: 1101
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_ullegore:
+  #   id: 1102
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_makki_chebukki:
+  #   id: 1103
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_king_of_hearts:
+  #   id: 1104
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_morimar:
+  #   id: 1105
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_darrcuiln:
+  #   id: 1106
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # TODO: Verify these
+  trust_aahm:
+    id: 1107
+    skills:
+      - cross_reaver_3
+      - swift_blade_3708
+      - chant_du_cygne_3709
+
+  trust_aaev:
+    id: 1108
+    skills:
+      - arrogance_incarnate_trust
+      - vorpal_blade_3711
+      - dominion_slash_trust
+      - chant_du_cygne_3713
+
+  trust_aamr:
+    id: 1109
+    skills:
+      - rampage_3715
+      - calamity_3716
+      - havoc_spiral_3717
+      - cloudsplitter_3718
+
+  trust_aatt:
+    id: 1110
+    skills:
+      - amon_drive_3720
+      - guillotine_3721
+
+  trust_aagk:
+    id: 1111
+    skills:
+      - tachi_yukikaze_3722
+      - tachi_gekko_3723
+      - dragonfall_3724
+      - tachi_kasha_3725
+      - tachi_fudo_3726
+
+  # trust_iroha:
+  #   id: 1112
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_ygnas:
+  #   id: 1113
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_monberaux:
+  #   id: 1114
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # Reserved for future Trust 6000 (ID: 1115)
+  # Reserved for future Trust 6001 (ID: 1116)
+  # Reserved for future Trust 6002 (ID: 1117)
+  # Reserved for future Trust 6003 (ID: 1118) (Formerly Cornelia)
+  # trust_excenmille_s:
+  #   id: 1119
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_ayame_uc:
+  #   id: 1120
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_maat_uc:
+    id: 1121
+    skills:
+      - hollow_smite
+
+  # trust_aldo_uc:
+  #   id: 1122
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_naja_salaheem_uc:
+  #   id: 1123
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_lion_ii:
+    id: 1124
+    skills:
+      - grapeshot_3491
+      - pirate_pummel_3492
+      - powder_keg_3493
+      - walk_the_plank_3494
+
+  trust_zeid_ii:
+    id: 1125
+    skills:
+      - ground_strike
+
+  trust_prishe_ii:
+    id: 1126
+    skills:
+      - nullifying_dropkick
+      - auroral_uppercut
+      - knuckle_sandwich_3236
+
+  trust_nashmeira_ii:
+    id: 1127
+    skills:
+      - imperial_authority
+
+  # trust_lilisette_ii:
+  #   id: 1128
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_tenzen_ii:
+    id: 1129
+    skills:
+      - oisoya_3542
+
+  # trust_mumor_ii:
+  #   id: 1130
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_ingrid_ii:
+  #   id: 1131
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_arciela_ii:
+  #   id: 1132
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  # trust_iroha_ii:
+  #   id: 1133
+  #   skills:
+  #     - 0 # mob skill 0 is not defined
+
+  trust_shantotto_ii:
+    id: 1134
+    skills:
+      - final_exam
+      - doctors_orders
+      - empirical_research
+      - lesson_in_pain
+
+  # Reserved for future Trust 6020 (ID: 1135)
+  # Reserved for future Trust 6021 (ID: 1136)
+  # Reserved for future Trust 6022 (ID: 1137)
+  lightning_wyvern:
+    id: 1138
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - thunder_breath
+
+  chaos_wyvern:
+    id: 1139
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
+
+  blizzard_wyvern:
+    id: 1140
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - blizzard_breath
+
+  bashe:
+    id: 1142
+    skills:
+      - baleful_gaze_lizard # Baleful Gaze
+
+  kamlanaut_apoc_nigh:
+    id: 1143
+    skills:
+      - great_wheel_1
+      - light_blade_1
+
+  ealdnarche_apoc_nigh:
+    id: 1144
+    skills:
+      - stellar_burst
+      - stellar_burst_1
+      - omega_javelin_1
+
+  atori_tutori_qm:
+    id: 1145
+    skills:
+      - howling_fist_1
+      - asuran_fists
+      - final_heaven
+      - ascetics_fury
+      - victory_smite
+
+  ks99_wyrm_flying_attack:
+    id: 1146
+    skills:
+      - flame_blast_attack
+
+  ks99_wyrm_flying:
+    id: 1147
+    skills:
+      - flame_blast_1
+      - hurricane_wing_flying
+
+  trust_mastui_p:
+    id: 1148
+    skills:
+      - blade_rin
+      - blade_retsu
+      - blade_ei
+      - blade_jin
+      - blade_kamu
+      - blade_shun
+
+  # Voidwalker
+  capricornus:
+    id: 1149
+    skills:
+      - intimidate
+      - aqua_ball
+      - splash_breath
+      - water_wall
+      - water_shield
+      - recoil_dive_1
+
+  krabkatoa:
+    id: 1150
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - scissor_guard_1
+      - metallic_body_1
+      - venom_shower
+      - mega_scissors # Mega Scissor
+
+  lamprey_lord:
+    id: 1151
+    skills:
+      - acid_mist
+
+  blobdingnag:
+    id: 1152
+    skills:
+      - fluid_spread
+      - digest
+      - mucus_spread
+      - epoxy_spread
+      - cytokinesis
+
+  fly_cop:
+    id: 1153
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+
+  orcus:
+    id: 1154
+    skills:
+      - mandibular_bite_1
+      - gravitic_horn
+      - quake_blast
+
+  lord_ruthen:
+    id: 1155
+    skills:
+      - bloodrake
+      - decollation
+      - nosferatus_kiss
+      - heliovoid
+      - wings_of_gehenna
+      - eternal_damnation
+      - dirty_breath
+      - minax_glare
+
+  galarhigg:
+    id: 1156
+    skills:
+      - vulture_1
+      - vulture_2
+      - vulture_3
+      - vulture_4
+
+  evil_oscar:
+    id: 1157
+    skills:
+      - impale_bind # Impale (Bind effect)
+      - vampiric_lash
+      - sweet_breath
+
+  the_keeper:
+    id: 1158
+    skills:
+      - gust_slash
+      - aeolian_edge
+
+  mistdagger:
+    id: 1159
+    skills:
+      - blade_to
+      - blade_jin
+      - blade_ku
+
+  the_briars_elv:
+    id: 1160
+    skills:
+      - red_lotus_blade_1
+      - vorpal_blade_1
+      - savage_blade_1
+
+  the_briars_gal:
+    id: 1161
+    skills:
+      - raging_rush
+      - fell_cleave
+
+  # 1162 -> Wamouracampa_curl
+  trust_shantotto_ii_melee:
+    id: 1163
+    skills:
+      - auto_attack_shantotto_ii # shantotto_ii_melee (no name)
+
+  snoll_tzar:
+    id: 1164
+    skills:
+      - berserk
+      - arctic_impact
+      - cold_wave_2
+      - hiemal_storm
+
+  shikaree_x:
+    id: 1165
+    skills:
+      - shadowstitch
+      - dancing_edge
+      - shark_bite
+      - evisceration
+
+  shikaree_y:
+    id: 1166
+    skills:
+      - vorpal_scythe
+      - guillotine_1
+      - spiral_hell
+
+  shikaree_z:
+    id: 1167
+    skills:
+      - penta_thrust
+      - skewer
+      - wheeling_thrust
+      - impulse_drive
+
+  teporingo:
+    id: 1168
+    skills:
+      - dust_cloud_1
+
+  bugbear_muscleman:
+    id: 1169
+    skills:
+      - earth_shock
+
+  cop_wardens:
+    id: 1170
+    skills:
+      - electromagnetic_field
+      - reactive_armor
+
+  # SPARE ID: 1171
+  goblin_nm:
+    id: 1172
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - frypan_1
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
+
+  ladybug_night:
+    id: 1173
+    skills:
+      - sudden_lunge
+
+  apis:
+    id: 1174
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - snort_1
+      - rabid_dance
+      - lowing
+      - mighty_snort
+
+  puk_m:
+    id: 1175
+    skills:
+      - crosswind
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - ill_wind
+
+  supplespine_mujwuj:
+    id: 1176
+    skills:
+      - battle_dance
+      - jump
+
+  # Trial Sized Avatars
+  avatar_garuda_tstbw:
+    id: 1177
+    skills:
+      - claw
+      - aero_ii
+
+  avatar_ramuh_tstbl:
+    id: 1178
+    skills:
+      - shock_strike
+      - thunder_ii
+      - thunderspark
+
+  avatar_shiva_tstbi:
+    id: 1179
+    skills:
+      - axe_kick
+      - blizzard_ii
+
+  avatar_ifrit_tstbf:
+    id: 1180
+    skills:
+      - punch
+      - fire_ii
+
+  avatar_titan_tstbe:
+    id: 1181
+    skills:
+      - rock_throw
+      - stone_ii
+
+  avatar_leviathan_tstbw:
+    id: 1182
+    skills:
+      - barracuda_dive
+      - water_ii
+
+  swamfisk:
+    id: 1185
+    skills:
+      - screwdriver
+      - water_wall
+
+  barbastelle:
+    id: 1186
+    skills:
+      - ultrasonics_1
+
+  omega_critical:
+    id: 1187
+    skills:
+      - guided_missile # pile pitch
+      - discharger
+
+  proto_omega_standing:
+    id: 1188
+    skills:
+      - guided_missile_ii
+      - floodlight
+      - hyper_pulse_2
+      - stun_cannon
+
+  proto_omega_final:
+    id: 1189
+    skills:
+      - colossal_blow
+      - laser_shower
+
+  ultima_phase2:
+    id: 1190
+    skills:
+      - nuclear_waste
+
+  ultima_phase3:
+    id: 1191
+    skills:
+      - equalizer
+      - chemical_bomb
+      - particle_shield
+
+  ultima_phase4:
+    id: 1192
+    skills:
+      - antimatter
+      - particle_shield
+
+  proto_ultima_phase2:
+    id: 1193
+    skills:
+      - wire_cutter
+      - antimatter
+      - nuclear_waste
+      - chemical_bomb
+
+  proto_ultima_phase3:
+    id: 1194
+    skills:
+      - antimatter
+      - equalizer
+      - nuclear_waste
+
+  proto_ultima_phase4:
+    id: 1195
+    skills:
+      - antimatter
+      - equalizer
+      - armor_buster
+      - energy_screen
+      - mana_screen
+
+  proto_ultima_phase5:
+    id: 1196
+    skills:
+      - armor_buster
+      - energy_screen
+      - mana_screen
+
+  trust_august_melee:
+    id: 1197
+    skills:
+      - august_melee_sword
+      - august_melee_axe
+      - august_melee_h2h
+      - august_melee_bow
+
+  fahrafahr_the_bloodied:
+    id: 1198
+    skills:
+      - drop_hammer
+
+  emela_ntouka:
+    id: 1199
+    skills:
+      - blockhead_1
+
+  flockbock:
+    id: 2000
+    skills:
+      - petribreath
+
+  zmey_gorynych:
+    id: 2001
+    skills:
+      - scythe_tail_1
+
+  copper_borer:
+    id: 2002
+    skills:
+      - thermal_pulse
+
+  atkorkamuy:
+    id: 2003
+    skills:
+      - whirlwind
+
+  gharial:
+    id: 2004
+    skills:
+      - demoralizing_roar
+
+  draketrader_zlodgodd:
+    id: 2005
+    skills:
+      - jump
+
+  snaggletooth_peapuk:
+    id: 2006
+    skills:
+      - crosswind
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - white_wind
+
+  dahak:
+    id: 2007
+    skills:
+      - flame_breath
+      - body_slam
+      - petro_eyes
+      - thornsong_1
+      - nullsong
+
+  fairy_ring_attack:
+    id: 2008
+    skills:
+      - mephitic_spore
+
+  fairy_ring_tp:
+    id: 2009
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - silence_gas_1
+      - dark_spore_1
+      - frogkick_2
+
+  cirrate_christelle:
+    id: 2010
+    skills:
+      - miasmic_breath_2
+      - fragrant_breath_1607
+      - putrid_breath_2
+      - vampiric_lash_1611
+
+  nantina:
+    id: 2011
+    skills:
+      - blow_1617
+
+  stcemqestcint:
+    id: 2012
+    skills:
+      - gouging_branch
+
+  avatar_ifrit_wtb:
+    id: 2013
+    skills:
+      - double_punch # Waking the Beast, double_punch
+      - crimson_howl # Waking the Beast, crimson_howl
+      - fire_iv # Waking the Beast, fire_iv
+      - flaming_crush # Waking the Beast, flaming_crush
+      - meteor_strike # Waking the Beast, meteor_strike
+
+  colo_colo:
+    id: 2014
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1
+      - marrow_drain_1
+
+  bats_cop:
+    id: 2015
+    skills:
+      - sonic_boom_1
+      - jet_stream_1
+      - slipstream_1
+      - turbulence_1
+
+  mind_hoarder:
+    id: 2016
+    skills:
+      - mind_drain
+
+  unfettered_twitherym:
+    id: 2017
+    skills:
+      - tempestuous_upheaval
+      - blackout
+
+  unfettered_twitherym_low_50:
+    id: 2018
+    skills:
+      - smouldering_swarm
+
+  # supernal_chapuli:
+  #   id: 2019
+  #   skills:
+  #     - natures_meditation
+  #     - sensilla_blades
+  #     - tegmina_buffet
+  #     - sanguinary_slash
+
+  transcendent_scorpion:
+    id: 2020
+    skills:
+      - death_scissors
+      - wild_rage
+      - sharp_strike
+
+  transcendent_scorpion_low_50:
+    id: 2021
+    skills:
+      - death_scissors # (Below 50%)
+      - wild_rage # (Below 50%)
+      - sharp_strike # (Below 50%)
+      - stasis # (Below 50%)
+      - earthbreaker_1 # (Below 50%)
+      - hell_scissors # (Below 50%)
+
+  mastop:
+    id: 2022
+    skills:
+      - insipid_nip
+      - bombilation
+      - cimicine_discharge
+      - emetic_discharge
+      - booming_bombination
+
+  # taxet:
+  #   id: 2023
+  #   skills:
+  #     - magma_fan
+  #     - erratic_flutter
+  #     - proboscis
+  #     - erosion_dust
+  #     - exuviation
+  #     - fire_break
+
+  # taxet_low_50:
+  #   id: 2024
+  #   skills:
+  #     - magma_fan # (Below 50%)
+  #     - erratic_flutter # (Below 50%)
+  #     - proboscis # (Below 50%)
+  #     - erosion_dust # (Below 50%)
+  #     - exuviation # (Below 50%)
+  #     - fire_break # (Below 50%)
+  #     - benumbing_blaze # (Below 50%)
+
+  avatar_shiva_wtb:
+    id: 2025
+    skills:
+      - frost_armor # Waking the Beast, frost_armor
+      - sleepga # Waking the Beast, sleepga
+      - blizzard_iv # Waking the Beast, blizzard iv
+      - rush # Waking the Beast, rush
+      - heavenly_strike # Waking the Beast, heavenly_strike
+
+  # Note garuda prime did not use predator_claws in over 100+ mobskills in retail captures
+  avatar_garuda_wtb:
+    id: 2026
+    skills:
+      - whispering_wind # Waking the Beast, whispering_wind
+      - hastega # Waking the Beast, hastega
+      - aerial_armor # Waking the Beast, aerial_armor
+      - aero_iv # Waking the Beast, aero_iv
+      - wind_blade # Waking the Beast, wind_blade
+
+  avatar_ramuh_wtb:
+    id: 2027
+    skills:
+      - thunderspark # Waking the Beast, thunderspark
+      - lightning_armor # Waking the Beast, lightning_armor
+      - thunder_iv # Waking the Beast, thunder_iv
+      - chaotic_strike # Waking the Beast, chaotic_strike
+      - thunderstorm # Waking the Beast, thunderstorm
+
+  avatar_leviathan_wtb:
+    id: 2028
+    skills:
+      - spring_water # Waking the Beast, spring_water
+      - slowga # Waking the Beast, slowga
+      - water_iv # Waking the Beast, water_iv
+      - spinning_dive # Waking the Beast, spinning_dive
+      - grand_fall # Waking the Beast, grand_fall
+
+  avatar_titan_wtb:
+    id: 2029
+    skills:
+      - megalith_throw # Waking the Beast, megalith_throw
+      - earthen_ward # Waking the Beast, earthen_ward
+      - stone_iv # Waking the Beast, stone_iv
+      - mountain_buster # Waking the Beast, mountain_buster
+      - geocrush # Waking the Beast, geocrush
+
+  mamool_ja_nm:
+    id: 2030
+    skills:
+      - axe_throw
+      - rushing_slash_2 # Rajing Rush
+
+  avatar_carbuncle_wtb:
+    id: 2031
+    skills:
+      - poison_nails # Waking the Beast, poison_nails
+      - shining_ruby # Waking the Beast, shining_ruby
+      - glittering_ruby # Waking the Beast, glittering_ruby
+      - meteorite # Waking the Beast, meteorite
+      - healing_ruby_ii # Waking the Beast, healing_ruby_ii
+
+  hazhalm_bat:
+    id: 2032
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+
+  rotting_huskarl:
+    id: 2033
+    skills:
+      - hell_slash
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
+
+  ormr:
+    id: 2034
+    skills:
+      - flame_breath
+      - body_slam
+      - chaos_blade
+      - voidsong_1
+
+  wivre_x:
+    id: 2035
+    skills:
+      - batterhorn_2099
+      - demoralizing_roar
+      - boiling_blood
+      - granite_skin_2103
+
+  utgarth_bats:
+    id: 2036
+    skills:
+      - sonic_boom_1
+      - jet_stream_1
+      - slipstream_1
+      - turbulence_1
+
+  waldgeist:
+    id: 2037
+    skills:
+      - death_ray
+      - hex_eye # Hex Ray
+
+  manticore_x:
+    id: 2038
+    skills:
+      - tail_swing_1
+      - tail_smash_1
+      - heat_breath_1
+      - great_sandstorm_1
+      - great_whirlwind_1
+
+  logi:
+    id: 2039
+    skills:
+      - berserk_bomb
+      - vulcanian_impact_2
+      - heat_wave_2
+      - hellstorm
+
+  hildesvini:
+    id: 2041
+    skills:
+      - barrier_tusk
+      - onrush
+      - stampede
+      - flailing_trunk
+      - voracious_trunk
+      - proboscis_shower
+
+  himinrjot:
+    id: 2042
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - rabid_dance
+      - lowing
+
+  # Himinrjot auto-attacks
+  himinrjot_aa:
+    id: 2043
+    skills:
+      - snort_2127
+
+  morbol_toau:
+    id: 2044
+    skills:
+      - impale_bind # Impale
+      - vampiric_lash
+      - bad_breath_1
+      - sweet_breath
+      - vampiric_root
+
+  nihhus:
+    id: 2045
+    skills:
+      - batterhorn_2099
+      - clobber_2100
+      - demoralizing_roar
+      - boiling_blood
+      - granite_skin_2103
+      - crippling_slam
+
+  andhrimnir:
+    id: 2046
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - final_retribution
+
+  hrungnir:
+    id: 2047
+    skills:
+      - crystal_shield_2
+      - heavy_strike_2
+      - crystal_rain_2
+      - crystal_weapon_fire_2
+      - crystal_weapon_stone_2
+      - crystal_weapon_water_2
+      - crystal_weapon_wind_2
+      - ice_break_2128
+
+  hrungnir_clone:
+    id: 2048
+    skills:
+      - crystal_shield_2
+      - heavy_strike_2
+      - crystal_rain_2
+      - crystal_weapon_fire_2
+      - crystal_weapon_stone_2
+      - crystal_weapon_water_2
+      - crystal_weapon_wind_2
+      - thunder_break_2129
+
+  tanngrisnir:
+    id: 2049
+    skills:
+      - flame_breath
+      - body_slam
+      - chaos_blade
+      - petro_eyes
+      - thornsong_1
+      - lodesong_1
+      - nullsong
+
+  gorgimera:
+    id: 2050
+    skills:
+      - tenebrous_mist
+      - thunderstrike
+      - tourbillion
+      - dreadstorm
+      - fossilizing_breath
+      - plague_swipe
+      - fulmination
+
+  freke:
+    id: 2051
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+
+  mokkuralfi:
+    id: 2052
+    skills:
+      - amplification
+      - boiling_point
+      - amorphic_spikes
+      - amorphic_scythe
+
+  ariri_samariri:
+    id: 2053
+    skills:
+      - frog_song
+      - magic_hammer
+      - water_bomb
+      - frog_cheer
+      - providence
+      - frog_chorus
+
+  vampyr_jarl:
+    id: 2054
+    skills:
+      - bloodrake
+      - decollation
+      - nosferatus_kiss
+      - heliovoid
+      - wings_of_gehenna
+      - eternal_damnation
+      - nocturnal_servitude
+
+  tenzen_ranged_high:
+    id: 2055
+    skills:
+      - ranged_attack_tenzen_1 # Tenzen Ranged Attack
+
+  tenzen_ranged_low:
+    id: 2056
+    skills:
+      - ranged_attack_tenzen_2 # Tenzen Ranged Attack
+
+  exoplate_phase_1:
+    id: 2057
+    skills:
+      - gaea_stream_eta
+      - uranos_cascade_eta
+      - cronos_sling_eta
+
+  exoplate_phase_2:
+    id: 2058
+    skills:
+      - gaea_stream_theta
+      - uranos_cascade_theta
+      - cronos_sling_theta
+
+  exoplate_phase_3:
+    id: 2059
+    skills:
+      - gaea_stream_lambda
+      - uranos_cascade_lambda
+      - cronos_sling_lambda
+
+  infernal_swarm:
+    id: 2060
+    skills:
+      - sharp_sting
+      - pollen
+
+  dark_ixion:
+    id: 2061
+    skills:
+      - di_glow # di_glow, to telegraph next mobskill
+      - damsel_memento
+
+  gladiatorial_weapon:
+    id: 2062
+    skills:
+      - smite_of_fury
+      - flurry_of_rage
+      - whispers_of_ire
+      - smite_of_rage
+      - whirl_of_rage
+
+  the_waughoon_kid:
+    id: 2063
+    skills:
+      - blow
+      - beatdown
+      - uppercut
+      - blank_gaze
+
+  prehistoric_pigeons:
+    id: 2064
+    skills:
+      - feather_barrier
+      - stormwind_403
+      - blind_vortex_922
+      - giga_scream_1
+      - dread_dive_1
+
+  celery:
+    id: 2065
+    skills:
+      - grave_reel
+      - ectosmash
+      - fear_touch
+      - terror_touch
+      - dark_sphere
+      - bane
+
+  spell_spitter_spilospok:
+    id: 2066
+    skills:
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
+
+  book_browser_bokabraq:
+    id: 2067
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
+
+  chemical_cook_chemachiq:
+    id: 2068
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
+
+  flame_dragon:
+    id: 2069
+    skills:
+      - flame_breath
+      - body_slam
+      - chaos_blade
+      - voidsong_1
+
+  poison_dragon:
+    id: 2070
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - chaos_blade
+      - lodesong_1
+
+  wind_dragon:
+    id: 2071
+    skills:
+      - wind_breath
+      - heavy_stomp
+      - petro_eyes
+      - thornsong_1
+
+  dragonian_berzerker:
+    id: 2072
+    skills:
+      - body_slam
+      - heavy_stomp
+
+  dragonian_minstrel:
+    id: 2073
+    skills:
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  fire_pukis:
+    id: 2074
+    skills:
+      - flame_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+
+  poison_pukis:
+    id: 2075
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+
+  wind_pukis:
+    id: 2076
+    skills:
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+
+  petro_pukis:
+    id: 2077
+    skills:
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  vanguard_dragon:
+    id: 2078
+    skills:
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - petro_eyes
+
+  yang:
+    id: 2079
+    skills:
+      - flame_breath
+      - poison_breath_dragon_1 # Poison Breath
+      - wind_breath
+      - body_slam
+      - chaos_blade
+
+  ying:
+    id: 2080
+    skills:
+      - heavy_stomp
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  alklha:
+    id: 2081
+    skills:
+      - chaos_blade
+      - petro_eyes
+
+  aitvaras:
+    id: 2082
+    skills:
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
+
+  barong:
+    id: 2083
+    skills:
+      - body_slam
+      - heavy_stomp
+
+  stihi:
+    id: 2084
+    skills:
+      - flame_breath
+      - poison_breath_dragon_1 # Poison Breath
+      - wind_breath
+
+  graoully:
+    id: 2085
+    skills:
+      - flame_breath
+      - voidsong_1
+      - nullsong
+
+  shadowsoul_devourer:
+    id: 2086
+    skills:
+      - flame_breath
+      - body_slam
+      - thornsong_1
+      - nullsong
+
+  hraun_dragon:
+    id: 2087
+    skills:
+      - flame_breath
+      - body_slam
+      - petro_eyes
+      - voidsong_1
+
+  shooting_fish:
+    id: 2088
+    skills:
+      - counterspore_1
+
+  bird_expansion:
+    id: 2089
+    skills:
+      - helldive_1
+      - wing_cutter_1
+      - broadside_barrage_1
+      - blind_side_barrage_1
+      - damnation_dive_1
+
+  bomb_grow:
+    id: 2090
+    skills:
+      - berserk_bomb_big # Berserk
+      - vulcanian_impact_2
+      - heat_wave_2
+      - hellstorm
+      - self_destruct_bomb_big # Self-destruct
+
+  hecteyes_expansion:
+    id: 2091
+    skills:
+      - death_ray
+      - hex_eye
+      - petro_gaze # Catharsis
+      - catharsis # Petro Gaze
+
+  pet_atomos:
+    id: 2092
+    skills:
+      - kick_back # Deconstruction
+      - implosion # Chronoshift
+
+  # Jugs continued.
+  jug_slime:
+    id: 2093
+    abilities:
+      - 792 # Fluid Toss
+      - 793 # Fluid Spread
+      - 794 # Digest
+
+  jug_crab_hi:
+    id: 2094
+    abilities:
+      - 694 # Bubble Curtain
+      - 696 # Scissor Guard
+      - 697 # Metallic Body
+      - 788 # Venom Shower
+      - 789 # Mega Scissor
+
+  jug_lucani:
+    id: 2095
+    abilities:
+      - 786 # Disembowel
+      - 787 # Extirpating Salvo
+
+  jug_mosquito:
+    id: 2096
+    abilities:
+      - 781 # Infected Leech
+      - 782 # Gloom Spray
+
+  jug_beetle_hi:
+    id: 2097
+    abilities:
+      - 707 # Power Attack
+      - 708 # High-Frequency Field
+      - 709 # Rhino Attack
+      - 710 # Rhino Guard
+      - 711 # Spoil
+      - 791 # Rhinowrecker
+
+  fomor_one_handed:
+    id: 2098
+    skills:
+      - foxfire
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+
+  fomor_two_handed:
+    id: 2099
+    skills:
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+
+  fomor_hand_to_hand:
+    id: 2100
+    skills:
+      - shackled_fists
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
+
+  shadow_lord:
+    id: 2101
+    skills:
+      - kick_back
+      - umbra_smash
+      - giga_slash
+      - dark_nova
+
+  dynamis_orc:
+    id: 2102
+    skills:
+      - aerial_wheel_1057
+      - shoulder_attack
+      - slam_dunk
+      - arm_block_dynamis
+      - battle_dance_1061
+      - howl
+
+  dynamis_orc_drg:
+    id: 2103
+    skills:
+      - aerial_wheel_1057
+      - shoulder_attack
+      - slam_dunk
+      - arm_block_dynamis
+      - battle_dance_1061
+      - howl
+      - jump_1064
+
+  dynamis_orc_nm:
+    id: 2104
+    skills:
+      - aerial_wheel_1057
+      - shoulder_attack
+      - slam_dunk
+      - arm_block_dynamis
+      - battle_dance_1061
+      - howl
+      - fanatic_dance
+
+  dynamis_orc_drg_nm:
+    id: 2105
+    skills:
+      - aerial_wheel_1057
+      - shoulder_attack
+      - slam_dunk
+      - arm_block_dynamis
+      - battle_dance_1061
+      - howl
+      - jump_1064
+      - fanatic_dance
+
+  dynamis_yagudo:
+    id: 2106
+    skills:
+      - feather_storm_1068
+      - double_kick_1069
+      - parry_dynamis
+      - sweep_1071
+      - howl_dynamis
+
+  dynamis_quadav:
+    id: 2107
+    skills:
+      - ore_toss_1075
+      - head_butt_quadav_1076
+      - shell_bash_1077
+      - shell_guard_dynamis
+      - howl_dynamis_1079
+
+  dynamis_goblin:
+    id: 2108
+    skills:
+      - goblin_rush_2
+      - bomb_toss
+      - frypan
+      - smokebomb
+      - crispy_candle
+      - paralysis_shower
+
+  jack_cardian:
+    id: 2109
+    skills:
+      - bludgeon
+      - deal_out
+
+  dynamis_eye:
+    id: 2110
+    skills:
+      - blindeye
+      - eyes_on_me
+      - hypnosis
+      - mind_break
+      - binding_wave
+      - airy_shield
+      - magic_barrier # Magic Shield
+      - level_5_petrify
+
+  dynamis_demon:
+    id: 2111
+    skills:
+      - soul_drain_1145
+      - hecatomb_wave_1146
+      - demonic_howl_1147
+      - condemnation # Condemation
+      - quadrastrike_1150
+
+  dynamis_uragnite_shell:
+    id: 2112
+    skills:
+      - venom_shell_2
+
+  dynamis_uragnite:
+    id: 2113
+    skills:
+      - gas_shell_2
+      - palsynyxis_2
+      - painful_whip_2
+      - suctorial_tentacle_2
+
+  chest_o_plenty:
+    id: 2114
+    skills:
+      - death_trap_588 # (Capture needed)
+      - double_whammy
+      - gilded_torpor
+
+  # Next ID : 2115
+  #
+  # Start of Ambuscade section
+  # NOTE: The mobs are changed every update in the DATs, so using out-of-date
+  # mob entries will result in the current update's names being shown.
+  # April 2021 V1: Meebles
+  bozzetto_breadwinner:
+    id: 30000
+    skills:
+      - thrashing_assault
+      - drill_claw
+
+  # End of Ambuscade section
+  #

@@ -47,6 +47,7 @@
 #include "attackutils.h"
 #include "charutils.h"
 #include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/mob_skill_lists/dataset.h"
 #include "data/datasets/mob_skills/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
@@ -103,8 +104,21 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, std::vector<xi::MobSkill>>          g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
+HashMap<uint16, xi::data::MobSkillListData>         g_MobSkillLists;  // Mob skill lists from data/mob_skill_lists.yaml
 xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
+
+auto findMobSkillList(const uint16 listId) -> const xi::data::MobSkillListData&
+{
+    static const xi::data::MobSkillListData empty{};
+
+    const auto it = g_MobSkillLists.find(listId);
+    if (it == g_MobSkillLists.end())
+    {
+        return empty;
+    }
+
+    return it->second;
+}
 
 } // namespace
 
@@ -280,13 +294,10 @@ void LoadMobSkillsList()
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    const auto rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    for (auto& list : xi::data::loadDataset<xi::data::datasets::mob_skill_lists::Dataset>().Lists)
     {
-        const auto skillListId = rset->get<uint16>("skill_list_id");
-        const auto skillId     = rset->get<xi::MobSkill>("mob_skill_id");
-
-        g_PMobSkillLists[skillListId].emplace_back(skillId);
+        const auto listId = std::to_underlying(list.Id);
+        g_MobSkillLists.emplace(listId, std::move(list));
     }
 }
 
@@ -519,7 +530,13 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
 
 auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
-    return g_PMobSkillLists[listId];
+    return findMobSkillList(listId).Skills;
+}
+
+// Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
+auto GetMobSkillListAbilities(const uint16 listId) -> const std::vector<uint16>&
+{
+    return findMobSkillList(listId).Abilities;
 }
 
 auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
