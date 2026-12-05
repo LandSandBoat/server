@@ -812,10 +812,6 @@ mob_spell_lists:
     id:     34
     spells: [fire_spirit, ice_spirit, air_spirit, earth_spirit, thunder_spirit]
 
-  aern_smn:
-    id:     35
-    spells: [fire_spirit, air_spirit, thunder_spirit, water_spirit, light_spirit, dark_spirit]
-
   magicpot:
     id: 36
     spells:
@@ -1129,23 +1125,6 @@ mob_spell_lists:
     id:     79
     spells: [enwater, waterga_iv, poisonga_ii, drown]
 
-  citipati:
-    id: 80
-    spells:
-      - thunder_iii
-      - water_iv
-      - blizzaga_ii
-      - poisonga_ii
-      - bio_iii
-      - frost
-      - choke
-      - drown
-      - drain
-      - aspir
-      - ice_spikes
-      - sleepga
-      - silencega
-
   taisaijin:
     id: 81
     spells:
@@ -1166,12 +1145,6 @@ mob_spell_lists:
       stun:         {min_level: 45}
       blind:        {min_level: 4}
       bind:         {min_level: 7}
-
-  pyuu_the_spatemaker_82:
-    id: 82
-    spells:
-      water_iv:    {min_level: 10}
-      waterga_iii: {min_level: 10}
 
   tros:
     id: 83
@@ -1308,15 +1281,6 @@ mob_spell_lists:
     id:     101
     spells: [firaga_ii, flare, blaze_spikes]
 
-  boreal_coerul:
-    id:     102
-    spells: [thundaga_ii, burst, shock_spikes]
-
-  ultima:
-    id: 103
-    spells:
-      holy_ii: {min_level: 75}
-
   cwn_cyrff:
     id:     104
     spells: [drain, aspir, curse, sleepga_ii, paralyga, blindga]
@@ -1362,111 +1326,13 @@ mob_spell_lists:
       sleepga_ii: {min_level: 75}
       bindga:     {min_level: 75}
 
-  deviator:
-    id: 113
-    spells:
-      - banishga_ii
-      - firaga_ii
-      - blizzaga_ii
-      - aeroga_ii
-      - stonega_ii
-      - thundaga_ii
-      - waterga_ii
-      - poisonga_ii
-      - sleepga_ii
-
   diabolos_darkness_named:
     id:     115
     spells: [bio_ii, drain, aspir, blind, sleep_ii, sleepga]
 
-  golden_tongued_culberry:
-    id: 116
-    spells:
-      - cure_iv
-      - fire_iv
-      - blizzard_iv
-      - aero_iv
-      - stone_iv
-      - thunder_iv
-      - water_iv
-      - firaga_iii
-      - blizzaga_iii
-      - aeroga_iii
-      - stonega_iii
-      - thundaga_iii
-      - waterga_iii
-      - drain
-      - sleepga_ii
-      - paralyga
-      - silencega
-      - death
-
   dark_spark:
     id:     117
     spells: [bio_iii, drain, aspir]
-
-  disaster_idol_firesday:
-    id:     118
-    spells: [enfire, fire_iv, fire_v, firaga_iii, flare, burn, blaze_spikes]
-
-  disaster_idol_earthsday:
-    id:     119
-    spells: [stoneskin, enstone, stone_iv, stone_v, stonega_iii, quake, rasp]
-
-  disaster_idol_watersday:
-    id:     120
-    spells: [aquaveil, enwater, water_iv, water_v, waterga_iii, flood, poisonga_ii, drown]
-
-  disaster_idol_windsday:
-    id:     121
-    spells: [blink, silence, enaero, aero_iv, aero_v, aeroga_iii, tornado, choke]
-
-  disaster_idol_iceday:
-    id:     122
-    spells: [paralyze, blizzard_iv, blizzard_v, blizzaga_iii, freeze, frost, ice_spikes, bind]
-
-  disaster_idol_lightningsday:
-    id:     123
-    spells: [enthunder, thunder_iv, thunder_v, thundaga_iii, burst, shock, shock_spikes, stun]
-
-  disaster_idol_lightsday:
-    id: 124
-    spells:
-      - holy
-      - holy_ii
-      - dia_ii
-      - banish_iii
-      - banish_iv
-      - diaga_ii
-      - banishga_iii
-      - protect_iv
-      - shell_iv
-      - blink
-      - stoneskin
-      - haste
-      - regen
-      - flash
-      - dispelga
-
-  disaster_idol_darksday:
-    id: 125
-    spells:
-      - bio_iii
-      - absorb_acc
-      - drain
-      - aspir
-      - blind
-      - dispel
-      - absorb_str
-      - absorb_dex
-      - absorb_vit
-      - absorb_agi
-      - absorb_int
-      - absorb_mnd
-      - absorb_chr
-      - sleepga
-      - sleepga_ii
-      - absorb_tp
 
   casting_behemoth:
     id:     126
@@ -1491,10 +1357,6 @@ mob_spell_lists:
   tyrant:
     id:     131
     spells: [flash]
-
-  alastor_antlion:
-    id:     132
-    spells: [stoneskin, stone_iv, stonega_iii, quake, breakga]
 
   race_runner:
     id:     133
@@ -1556,29 +1418,9 @@ mob_spell_lists:
     id:     143
     spells: [fire_spirit]
 
-  bahamut:
-    id: 144
-    spells:
-      - cure_v
-      - protect_v
-      - shell_v
-      - stoneskin
-      - phalanx
-      - fire_v
-      - firaga_iv
-      - flare_ii
-      - silencega
-      - dispelga
-      - graviga
-
   dobsonfly:
     id:     145
     spells: [haste, aero_ii, slowga]
-
-  duke_decapod:
-    id: 146
-    spells:
-      water: {max_level: 10}
 
   ankou:
     id:     147
@@ -2122,10 +1964,6 @@ mob_spell_lists:
     id:     212
     spells: [tail_slap, hysteric_barrage]
 
-  raubahn:
-    id:     213
-    spells: [eyes_on_me]
-
   alexander_np:
     id:     214
     spells: [holy_ii, dia_iii, banish_iv, diaga_iii, banishga_iii]
@@ -2181,10 +2019,6 @@ mob_spell_lists:
   tunga_mode1:
     id:     227
     spells: [stonega_iii, break, slowga, dispelga, breakga]
-
-  tunga_mode2:
-    id:     228
-    spells: [stone_v, stonega_iv, break, breakga]
 
   ulhuadshi:
     id:     229
@@ -2351,10 +2185,6 @@ mob_spell_lists:
     id:     263
     spells: [bindga]
 
-  hedjedjet_post_50:
-    id:     264
-    spells: [bindga, breakga]
-
   orthrus:
     id:     265
     spells: [fire_iii, fire_iv, fire_v, firaga_iii, firaga_iv, flare, blaze_spikes]
@@ -2366,14 +2196,6 @@ mob_spell_lists:
   sharabha_100_to_50:
     id:     267
     spells: [stone_iv, stonega_iii]
-
-  sharabha_50_to_25:
-    id:     268
-    spells: [stone_v, stoneja]
-
-  sharabha_below_25:
-    id:     269
-    spells: [stone_v, stonega_iv, stoneja]
 
   vadleany:
     id:     270
@@ -2422,25 +2244,6 @@ mob_spell_lists:
       - stonega_iii
       - thundaga_iii
       - waterga_iii
-      - slowga
-      - silencega
-      - graviga
-
-  pantokrator_below_25:
-    id: 277
-    spells:
-      - fire_v
-      - blizzard_v
-      - aero_v
-      - stone_v
-      - thunder_v
-      - water_v
-      - firaga_iv
-      - blizzaga_iv
-      - aeroga_iv
-      - stonega_iv
-      - thundaga_iv
-      - waterga_iv
       - slowga
       - silencega
       - graviga
@@ -2543,10 +2346,6 @@ mob_spell_lists:
     id:     293
     spells: [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
 
-  honor:
-    id:     294
-    spells: [paralyga, silencega]
-
   # Bomb_Queen / Big Bomb / Friars Lantern
   bomb_queen:
     id: 295
@@ -2602,108 +2401,6 @@ mob_spell_lists:
   drumskull_zogdregg:
     id:     298
     spells: [stonega_iii]
-
-  humanoid_blu:
-    id: 299
-    spells:
-      venom_shell:       {min_level: 42}
-      metallic_body:     {min_level: 61}
-      screwdriver:       {min_level: 26}
-      mp_drainkiss:      {min_level: 42}
-      death_ray:         {min_level: 34}
-      sandspin:          {}
-      smite_of_rage:     {min_level: 34}
-      bludgeon:          {min_level: 18}
-      refueling:         {min_level: 48}
-      ice_break:         {min_level: 50}
-      blitzstrahl:       {min_level: 44}
-      self_destruct:     {min_level: 50}
-      mysterious_light:  {min_level: 40}
-      cold_wave:         {min_level: 52}
-      poison_breath:     {min_level: 22}
-      stinking_gas:      {min_level: 44}
-      memento_mori:      {min_level: 62}
-      terror_touch:      {min_level: 40}
-      spinal_cleave:     {min_level: 63}
-      blood_saber:       {min_level: 48}
-      digest:            {min_level: 36}
-      mandibular_bite:   {min_level: 44}
-      cursed_sphere:     {min_level: 18}
-      sickle_slash:      {min_level: 48}
-      cocoon:            {min_level: 8}
-      filamented_hold:   {min_level: 52}
-      pollen:            {max_level: 29}
-      power_attack:      {min_level: 4}
-      death_scissors:    {min_level: 60}
-      magnetite_cloud:   {min_level: 46}
-      eyes_on_me:        {min_level: 61}
-      frenetic_rip:      {min_level: 63}
-      frightful_roar:    {min_level: 50}
-      hecatomb_wave:     {min_level: 54}
-      body_slam:         {min_level: 62}
-      radiant_breath:    {min_level: 54}
-      helldive:          {min_level: 16}
-      jet_stream:        {min_level: 38}
-      blood_drain:       {min_level: 20}
-      sound_blast:       {min_level: 32}
-      feather_tickle:    {min_level: 64}
-      feather_barrier:   {min_level: 56}
-      jettatura:         {min_level: 48}
-      yawn:              {min_level: 64}
-      foot_kick:         {}
-      wild_carrot:       {min_level: 30, max_level: 57}
-      voracious_trunk:   {min_level: 64}
-      healing_breeze:    {min_level: 16}
-      chaotic_eye:       {min_level: 32}
-      sheep_song:        {min_level: 16}
-      ram_charge:        {min_level: 73}
-      claw_cyclone:      {min_level: 20}
-      lowing:            {min_level: 71}
-      dimensional_death: {min_level: 60}
-      heat_breath:       {min_level: 71}
-      blank_gaze:        {min_level: 38}
-      magic_fruit:       {min_level: 58}
-      uppercut:          {min_level: 38}
-      thousand_needles:  {min_level: 62}
-      pinecone_bomb:     {min_level: 36}
-      sprout_smack:      {min_level: 4}
-      soporific:         {min_level: 24}
-      queasyshroom:      {min_level: 8}
-      wild_oats:         {min_level: 4}
-      bad_breath:        {min_level: 61}
-      geist_wall:        {min_level: 46}
-      awful_eye:         {min_level: 46}
-      infrasonics:       {min_level: 65}
-      disseverment:      {min_level: 72}
-      actinic_burst:     {min_level: 74}
-      reactor_cool:      {min_level: 74}
-      saline_coat:       {min_level: 72}
-      plasma_charge:     {min_level: 75}
-      temporal_shift:    {min_level: 73}
-      vertical_cleave:   {min_level: 75}
-      blastbomb:         {min_level: 18}
-      battle_dance:      {min_level: 12}
-      sandspray:         {min_level: 66}
-      grand_slam:        {min_level: 30}
-      head_butt:         {min_level: 12}
-      bomb_toss:         {min_level: 28}
-      frypan:            {min_level: 63}
-      flying_hip_press:  {min_level: 58}
-      hydro_shot:        {min_level: 63}
-      diamondhide:       {min_level: 67}
-      enervation:        {min_level: 67}
-      light_of_penance:  {min_level: 58}
-      warm_up:           {min_level: 68}
-      firespit:          {min_level: 68}
-      feather_storm:     {min_level: 12}
-      tail_slap:         {min_level: 69}
-      hysteric_barrage:  {min_level: 69}
-      amplification:     {min_level: 70}
-      cannonball:        {min_level: 70}
-      mind_blast:        {min_level: 73}
-      exuviation:        {min_level: 75}
-      magic_hammer:      {min_level: 74}
-      zephyr_mantle:     {min_level: 65}
 
   velionis:
     id: 300
@@ -4233,10 +3930,6 @@ mob_spell_lists:
       thunder:  {min_level: 21}
       water:    {min_level: 5}
 
-  siren:
-    id:     429
-    spells: [massacre_elegy, magic_finale, wind_threnody_ii]
-
   ebony_pudding:
     id: 430
     spells:
@@ -4311,11 +4004,6 @@ mob_spell_lists:
       cure_iv:    {min_level: 41}
       protect_iv: {min_level: 63}
       shell_iv:   {min_level: 68}
-
-  trust_matsui_p:
-    id: 435
-    spells:
-      blizzard: {min_level: 24}
 
   ground_guzzler:
     id: 436
@@ -4640,38 +4328,6 @@ mob_spell_lists:
     id:     468
     spells: [stonega_iii, blind, dispel]
 
-  ixghrah_manafont_sleepga_ii:
-    id:     469
-    spells: [sleepga_ii]
-
-  ixghrah_manafont_banishga_iii:
-    id:     470
-    spells: [banishga_iii]
-
-  ixghrah_manafont_blizzaga_iii:
-    id:     471
-    spells: [blizzaga_iii]
-
-  ixghrah_manafont_aeroga_iii:
-    id:     472
-    spells: [aeroga_iii]
-
-  ixghrah_manafont_stonega_iii:
-    id:     473
-    spells: [stonega_iii]
-
-  ixghrah_manafont_thundaga_iii:
-    id:     474
-    spells: [thundaga_iii]
-
-  ixghrah_manafont_waterga_iii:
-    id:     475
-    spells: [waterga_iii]
-
-  ixghrah_manafont_firaga_iii:
-    id:     476
-    spells: [firaga_iii]
-
   ghrah_dark:
     id: 477
     spells:
@@ -4721,34 +4377,6 @@ mob_spell_lists:
       holy:     {min_level: 45}
       diaga_ii: {min_level: 45}
 
-  hakutaku:
-    id:     486
-    spells: [enfire, fire_iv, fire_v, firaga_iii, flare, burn, blaze_spikes]
-
-  shen:
-    id:     487
-    spells: [water_iv, waterga_iii, drown]
-
-  shens_filtrate:
-    id:     488
-    spells: [water_iv, waterga_iii, flood]
-
-  cherukiki_cop:
-    id: 489
-    spells:
-      - cure_iv
-      - holy
-      - diaga_ii
-      - banishga_ii
-      - protect_iv
-      - shell_iii
-      - slow
-      - haste
-      - paralyze
-      - silence
-      - regen_iii
-      - flash
-
   kukki_chebukki_cop:
     id: 490
     spells:
@@ -4773,24 +4401,6 @@ mob_spell_lists:
       - bind
       - sleepga_ii
 
-  blackbeard:
-    id:     491
-    spells: [thunder_iii, thundaga_ii, waterga_iii, freeze, burst, flood, ice_spikes, stun, sleepga_ii]
-
-  silverhook:
-    id: 492
-    spells:
-      - blizzard_iii
-      - blizzaga_ii
-      - waterga_iii
-      - freeze
-      - burst
-      - flood
-      - ice_spikes
-      - stun
-      - sleep
-      - sleepga_ii
-
   bastet:
     id:     493
     spells: [thunder_ii, thundaga_ii, burst, shock, shock_spikes, stun]
@@ -4798,23 +4408,6 @@ mob_spell_lists:
   ullikummi:
     id:     494
     spells: [diaga_ii, banishga_iii, flash]
-
-  olla_grande:
-    id: 495
-    spells:
-      holy:         {min_level: 50, max_level: 94}
-      dia_ii:       {min_level: 36}
-      banish_iv:    {min_level: 73}
-      diaga_iii:    {min_level: 74}
-      banishga_iii: {min_level: 69}
-      blink:        {min_level: 19}
-      stoneskin:    {min_level: 28}
-      slow:         {min_level: 13}
-      haste:        {min_level: 40}
-      paralyze:     {min_level: 4}
-      silence:      {min_level: 15}
-      regen_iii:    {min_level: 66}
-      flash:        {min_level: 45}
 
   cemetery_cherry:
     id:     497
@@ -5236,29 +4829,6 @@ mob_spell_lists:
     id:     538
     spells: [firaga_iii, blizzaga_iii, thundaga_iii]
 
-  mokkuralfi:
-    id: 539
-    spells:
-      - firaga_ii
-      - firaga_iii
-      - blizzaga_ii
-      - blizzaga_iii
-      - aeroga_ii
-      - stonega_ii
-      - thundaga_ii
-      - thundaga_iii
-      - waterga_ii
-      - poisonga_ii
-      - bio_iii
-      - burn
-      - choke
-      - shock
-      - drain
-      - blaze_spikes
-      - ice_spikes
-      - shock_spikes
-      - sleepga_ii
-
   ariri_samariri:
     id: 540
     spells:
@@ -5325,11 +4895,6 @@ mob_spell_lists:
     id:     547
     spells: [holy, banish_iii, diaga_ii, banishga_iii, flash]
 
-  # Ouryu (Ouryu from Ouryu Cometh)
-  ouryu_ouryu_cometh:
-    id:     548
-    spells: [stoneskin, stonega_iii, breakga, break]
-
   # T3 Elemental Ga Spells - Mammet-800
   t3_ga_spells:
     id:     549
@@ -5339,57 +4904,6 @@ mob_spell_lists:
     id: 550
     spells:
       flash: {min_level: 37}
-
-  # Marquis Andrealphus (DRK)
-  marquis_andrealphus:
-    id: 551
-    spells:
-      - fire
-      - thunder
-      - blizzard
-      - aero
-      - stone_ii
-      - water_ii
-      - poison
-      - bio_ii
-      - drain
-      - aspir
-      - absorb_str
-      - absorb_dex
-      - absorb_vit
-      - absorb_agi
-      - absorb_int
-      - absorb_mnd
-      - absorb_chr
-      - absorb_tp
-
-  # Demon Secretary (BLM)
-  demon_secretary:
-    id: 552
-    spells:
-      - fire_ii
-      - blizzard_ii
-      - thunder_ii
-      - water_ii
-      - firaga
-      - aeroga_ii
-      - stonega_ii
-      - thundaga
-      - poison_ii
-      - bio_ii
-      - burn
-      - frost
-      - choke
-      - drown
-      - drain
-      - aspir
-      - blaze_spikes
-      - stun
-      - sleep
-      - blind
-      - bind
-      - sleep_ii
-      - sleepga
 
   # Xarcabard NM Ereshkigal
   ereshkigal:
