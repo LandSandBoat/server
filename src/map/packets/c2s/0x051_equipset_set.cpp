@@ -21,6 +21,7 @@
 
 #include "0x051_equipset_set.h"
 
+#include "conflict_entry.h"
 #include "entities/char_entity.h"
 #include "lua/luautils.h"
 #include "monstrosity.h"
@@ -102,6 +103,8 @@ auto GP_CLI_COMMAND_EQUIPSET_SET::validate(MapSession* PSession, const CCharEnti
 
 void GP_CLI_COMMAND_EQUIPSET_SET::process(MapSession* PSession, CCharEntity* PChar) const
 {
+    const auto gearBefore = conflict::SnapshotEquipment(PChar);
+
     auto changed = false;
     for (uint8 i = 0; i < this->Count; i++)
     {
@@ -120,6 +123,12 @@ void GP_CLI_COMMAND_EQUIPSET_SET::process(MapSession* PSession, CCharEntity* PCh
     if (changed)
     {
         monstrosity::HandleGladiatorGearChange(PChar);
+    }
+
+    // Equipping runs scripts, which can end the entry.
+    if (gearBefore && PChar->conflictEntry != nullptr)
+    {
+        PChar->conflictEntry->PenalizeEquipmentChanges(*gearBefore);
     }
 
     luautils::CheckForGearSet(PChar); // check for gear set on gear change

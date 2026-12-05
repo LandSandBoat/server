@@ -259,7 +259,7 @@ void RemoveStratagems(CCharEntity* PChar, CSpell* PSpell);
 void RemoveAllEquipMods(CCharEntity* PChar);
 void ApplyAllEquipMods(CCharEntity* PChar);
 
-void ClearTempItems(CCharEntity* PChar);
+void ClearTempItems(CCharEntity* PChar, SendUpdate sendUpdate);
 void LeaveParty(CCharEntity* PChar);
 void ReloadParty(CCharEntity* PChar);
 void RemoveSeekFlag(CCharEntity* PChar);

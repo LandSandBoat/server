@@ -25,6 +25,7 @@
 
 #include <cstring>
 
+#include "conflict_entry.h"
 #include "data/enums/zone_misc.h"
 #include "entities/char_entity.h"
 #include "items/item_linkshell.h"
@@ -73,7 +74,7 @@ struct flags1_t
     uint32_t FreezeFlag : 1;
     uint32_t unknown_1_14 : 1;
     uint32_t InvisFlag : 1;
-    uint32_t unknown_2_16 : 1;
+    uint32_t GateBreachFlg : 1;
     uint32_t SpeedBase : 8;
     uint32_t unknown_3_25 : 4;
     uint32_t BazaarFlag : 1;
@@ -286,17 +287,17 @@ CCharStatusPacket::CCharStatusPacket(CCharEntity* PChar)
     // flags 1 starts at 0x2C
     charStatusFlags::flags1_t flags1 = {};
 
-    flags1.Speed        = PChar->UpdateSpeed();
-    flags1.Hackmove     = PChar->wallhackEnabled; // GM wallhack, walk through walls
-    flags1.FreezeFlag   = PChar->isFrozenFlagged; // Freezes player in place, making them unable to move. Used when opening treasure chests, for instance.
-    flags1.unknown_1_14 = 0;                      // Unknown.
-    flags1.InvisFlag    = PChar->m_isGMHidden || PChar->StatusEffectContainer->HasStatusEffectByFlag(xi::StatusEffectFlag::Invisible);
-    flags1.unknown_2_16 = 0; // Unknown.
-    flags1.SpeedBase    = PChar->animationSpeed;
-    flags1.unknown_3_25 = 0; // Unknown
-    flags1.BazaarFlag   = PChar->hasBazaar();
-    flags1.CharmFlag    = PChar->isCharmed;
-    flags1.GmIconFlag   = false; // If set, allows other icon flags to be shown in addition to the GM red/pink text for the name.
+    flags1.Speed         = PChar->UpdateSpeed();
+    flags1.Hackmove      = PChar->wallhackEnabled; // GM wallhack, walk through walls
+    flags1.FreezeFlag    = PChar->isFrozenFlagged; // Freezes player in place, making them unable to move. Used when opening treasure chests, for instance.
+    flags1.unknown_1_14  = 0;                      // Unknown.
+    flags1.InvisFlag     = PChar->m_isGMHidden || PChar->StatusEffectContainer->HasStatusEffectByFlag(xi::StatusEffectFlag::Invisible);
+    flags1.GateBreachFlg = PChar->conflictEntry != nullptr && PChar->conflictEntry->HasGateBreach();
+    flags1.SpeedBase     = PChar->animationSpeed;
+    flags1.unknown_3_25  = 0; // Unknown
+    flags1.BazaarFlag    = PChar->hasBazaar();
+    flags1.CharmFlag     = PChar->isCharmed;
+    flags1.GmIconFlag    = false; // If set, allows other icon flags to be shown in addition to the GM red/pink text for the name.
 
     charStatusFlags::flags2_t flags2 = {};
 

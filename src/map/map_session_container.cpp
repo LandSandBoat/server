@@ -21,6 +21,7 @@
 
 #include "map_session_container.h"
 
+#include "conflict_entry.h"
 #include "map_session.h"
 #include "persist_batch.h"
 #include "status_effect_container.h"
@@ -243,6 +244,12 @@ void MapSessionContainer::cleanupSessions(IPP mapIPP)
                     // Player session is attached to this map process and has stopped responding.
                     if (!otherMap)
                     {
+                        // Otherwise this flush saves the match's level cap and allegiance.
+                        if (PChar->conflictEntry != nullptr)
+                        {
+                            PChar->conflictEntry->ZoneOut();
+                        }
+
                         persist::flush(PChar, IsLogout::Yes);
 
                         db::preparedStmt("DELETE FROM accounts_sessions WHERE charid = ?", map_session_data->charID);

@@ -21,6 +21,7 @@
 
 #include "0x050_equip_set.h"
 
+#include "conflict_entry.h"
 #include "entities/char_entity.h"
 #include "lua/luautils.h"
 #include "monstrosity.h"
@@ -93,11 +94,19 @@ void GP_CLI_COMMAND_EQUIP_SET::process(MapSession* PSession, CCharEntity* PChar)
         return;
     }
 
-    const auto* PBefore = PChar->getEquip(static_cast<SLOTTYPE>(this->EquipKind));
+    const auto* PBefore    = PChar->getEquip(static_cast<SLOTTYPE>(this->EquipKind));
+    const auto  gearBefore = conflict::SnapshotEquipment(PChar);
+
     charutils::EquipItem(PChar, this->PropertyItemIndex, this->EquipKind, static_cast<xi::Container>(this->Category));
     if (PChar->getEquip(static_cast<SLOTTYPE>(this->EquipKind)) != PBefore)
     {
         monstrosity::HandleGladiatorGearChange(PChar);
+    }
+
+    // Equipping runs scripts, which can end the entry.
+    if (gearBefore && PChar->conflictEntry != nullptr)
+    {
+        PChar->conflictEntry->PenalizeEquipmentChanges(*gearBefore);
     }
 
     luautils::CheckForGearSet(PChar); // check for gear set on gear change

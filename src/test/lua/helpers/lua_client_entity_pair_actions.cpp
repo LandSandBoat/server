@@ -988,6 +988,55 @@ void CLuaClientEntityPairActions::acceptRaise() const
 }
 
 /************************************************************************
+ *  Function: acceptHomepoint()
+ *  Purpose : Emits packet to accept the death menu's home point.
+ *  Example : player.actions:acceptHomepoint()
+ *  Notes   :
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::acceptHomepoint() const
+{
+    const auto packet                      = parent_->packets().createPacket<GP_CLI_COMMAND_ACTION>();
+    auto*      responsePacket              = packet->as<GP_CLI_COMMAND_ACTION>();
+    responsePacket->ActionID               = GP_CLI_COMMAND_ACTION_ACTIONID::HomepointMenu;
+    responsePacket->HomepointMenu.StatusId = GP_CLI_COMMAND_ACTION_HOMEPOINTMENU::Accept;
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: quarry()
+ *  Purpose : Emits the 0x1A packet to quarry in a Ballista match.
+ *  Example : player.actions:quarry()
+ *  Notes   :
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::quarry() const
+{
+    const auto packet       = parent_->packets().createPacket<GP_CLI_COMMAND_ACTION>();
+    auto*      actionPacket = packet->as<GP_CLI_COMMAND_ACTION>();
+    actionPacket->ActionID  = GP_CLI_COMMAND_ACTION_ACTIONID::Quarry;
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: sprint()
+ *  Purpose : Emits the 0x1A packet to sprint in a Ballista match.
+ *  Example : player.actions:sprint()
+ *  Notes   :
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::sprint() const
+{
+    const auto packet       = parent_->packets().createPacket<GP_CLI_COMMAND_ACTION>();
+    auto*      actionPacket = packet->as<GP_CLI_COMMAND_ACTION>();
+    actionPacket->ActionID  = GP_CLI_COMMAND_ACTION_ACTIONID::Sprint;
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
  *  Function: engage()
  *  Purpose : Moves char in range of mob and engages it.
  *  Example : player.actions:engage(mob)
@@ -1422,6 +1471,9 @@ void CLuaClientEntityPairActions::Register()
     SOL_REGISTER("linkshellActive", CLuaClientEntityPairActions::linkshellActive);
     SOL_REGISTER("bazaarBuy", CLuaClientEntityPairActions::bazaarBuy);
     SOL_REGISTER("acceptRaise", CLuaClientEntityPairActions::acceptRaise);
+    SOL_REGISTER("acceptHomepoint", CLuaClientEntityPairActions::acceptHomepoint);
+    SOL_REGISTER("quarry", CLuaClientEntityPairActions::quarry);
+    SOL_REGISTER("sprint", CLuaClientEntityPairActions::sprint);
     SOL_REGISTER("engage", CLuaClientEntityPairActions::engage);
     SOL_REGISTER("skillchain", CLuaClientEntityPairActions::skillchain);
     SOL_REGISTER("moveItem", CLuaClientEntityPairActions::moveItem);

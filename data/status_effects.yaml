@@ -1637,6 +1637,8 @@ status_effects:
     flags:
       - death
       - no_cancel
+      - on_zone
+      - logout
     wear_off_message_id: 204
 
   sprint:

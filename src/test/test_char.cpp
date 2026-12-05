@@ -51,6 +51,17 @@ void cleanCharacters(const std::pair<uint32, uint32> accountIds, const std::pair
         ShowErrorFmt("Failed to execute cleanup query: {}", accountQuery);
     }
 
+    // The matches these characters signed up to, read before their entries go. The database is shared,
+    // so a match a real character also joined stays.
+    if (!db::preparedStmt("DELETE FROM conflict_instances WHERE instanceid IN (SELECT instanceid FROM conflict_entries WHERE charid BETWEEN ? AND ?) "
+                          "AND instanceid NOT IN (SELECT instanceid FROM conflict_entries WHERE charid < ?)",
+                          ids.first,
+                          ids.second,
+                          MinTestCharId))
+    {
+        ShowErrorFmt("Failed to clean up the test characters' Ballista matches");
+    }
+
     constexpr auto oneIdColumn = std::to_array<db::Query>({
         "DELETE FROM auction_house WHERE seller BETWEEN ? AND ?",
         "DELETE FROM audit_vendor WHERE seller BETWEEN ? AND ?",
@@ -93,6 +104,8 @@ void cleanCharacters(const std::pair<uint32, uint32> accountIds, const std::pair
         "DELETE FROM accounts_sessions WHERE charid BETWEEN ? AND ?",
 
         "DELETE FROM audit_craft WHERE charid BETWEEN ? AND ?",
+
+        "DELETE FROM conflict_entries WHERE charid BETWEEN ? AND ?",
     });
 
     constexpr auto placeholdersAre = [](const std::size_t count)
