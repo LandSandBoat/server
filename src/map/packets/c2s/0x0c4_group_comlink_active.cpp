@@ -167,23 +167,6 @@ const auto equipLinkshell = [](CCharEntity* PChar, CItemLinkshell* PItemLinkshel
     PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PItemLinkshell, static_cast<xi::Container>(data.Category), data.ItemIndex);
 };
 
-const auto unequipLinkshell = [](CCharEntity* PChar, CItemLinkshell* PItemLinkshell, const GP_CLI_COMMAND_GROUP_COMLINK_ACTIVE& data)
-{
-    linkshell::DelOnlineMember(PChar, PItemLinkshell);
-    PChar->clearEquip(SLOT_BACK + data.LinkshellId);
-    if (data.LinkshellId == 1)
-    {
-        PChar->updatemask |= UPDATE_HP;
-    }
-
-    PChar->pushPacket<GP_SERV_COMMAND_ITEM_LIST>(PItemLinkshell, ItemLockFlg::Linkshell);
-    charutils::SaveCharStats(PChar);
-    charutils::SaveCharEquip(PChar);
-
-    PChar->pushPacket<GP_SERV_COMMAND_GROUP_COMLINK>(PChar, data.LinkshellId);
-    PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PItemLinkshell, static_cast<xi::Container>(data.Category), data.ItemIndex);
-};
-
 } // namespace
 
 auto GP_CLI_COMMAND_GROUP_COMLINK_ACTIVE::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
@@ -236,7 +219,7 @@ void GP_CLI_COMMAND_GROUP_COMLINK_ACTIVE::process(MapSession* PSession, CCharEnt
                 return;
             }
 
-            unequipLinkshell(PChar, PItemLinkshell, *this);
+            linkshell::Unequip(PChar, PItemLinkshell, this->LinkshellId);
         }
         break;
     }
