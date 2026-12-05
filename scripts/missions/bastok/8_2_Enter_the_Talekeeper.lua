@@ -146,7 +146,7 @@ mission.sections =
                     elseif missionStatus >= 1 and missionStatus < 4 then
                         return mission:event(203)
                     elseif missionStatus == 4 then
-                        return mission:progressEvent(204)
+                        return mission:progressEvent(204, 0, 9250, -129887, 1000, -144780, 1553, 656299, 0)
                     end
                 end,
             },
@@ -159,7 +159,7 @@ mission.sections =
 
                 [204] = function(player, csid, option, npc)
                     player:setMissionStatus(mission.areaId, 5)
-                    player:setPos(23, 0, 4)
+                    player:setPos(-178.352, -8.430, -23.347, 6, xi.zone.BASTOK_MINES)
                 end,
             },
         },
