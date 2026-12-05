@@ -72,6 +72,7 @@
 #include "action/action.h"
 #include "action/interrupts.h"
 #include "blue_spell.h"
+#include "conflict_entry.h"
 #include "conquest_system.h"
 #include "data/enums/claim_type.h"
 #include "data/enums/mob_mod.h"
@@ -270,6 +271,13 @@ CCharEntity::~CCharEntity()
     TracyZoneScoped;
 
     clearPacketList();
+
+    // A Conflict match outlives its players, and would otherwise tick on a freed entity.
+    if (conflictEntry != nullptr)
+    {
+        conflictEntry->ZoneOut();
+        conflictEntry = nullptr;
+    }
 
     if (PTreasurePool != nullptr)
     {
@@ -2514,8 +2522,10 @@ void CCharEntity::Die()
     nextDeath_.reset();
 
     // Retail stopped charging EXP for a KO while charmed in June 2007
+    // A Conflict match never costs EXP.
+    const auto        inConflictMatch = conflictEntry != nullptr && conflictEntry->IsInActiveConflict();
     const DeathParams params{
-        .losesExp = staged.losesExp && !isCharmed,
+        .losesExp = staged.losesExp && !isCharmed && !inConflictMatch,
         .mijin    = staged.mijin,
     };
 

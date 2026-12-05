@@ -54,7 +54,6 @@ return {
     ['Pikiki']            = { event = 553 },
     ['Pontaudarme']       = { event = 717 },
     ['Prerivon']          = { text = ID.text.PRERIVON_DIALOG },
-    ['Pursuivant']        = { event = 760 },
     ['Rodaillece']        = { text = ID.text.RODAILLECE_DIALOG },
     ['Rondipur']          = { event = 721 },
     ['Ronpaurege']        = { event = 669 },

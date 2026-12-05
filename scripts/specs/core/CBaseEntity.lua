@@ -229,6 +229,12 @@ end
 function CBaseEntity:sendDebugPacket(packetData)
 end
 
+-- Points the next event's handlers at the zone script. An event started without an NPC otherwise
+-- inherits whichever script the player last spoke to.
+---@return nil
+function CBaseEntity:prepareEventForZone()
+end
+
 ---@param EventID integer
 ---@param paramTable table
 ---@return nil
@@ -2644,6 +2650,22 @@ end
 ---@param targetID integer
 ---@return integer
 function CBaseEntity:copyConfrontationEffect(targetID)
+end
+
+-- Uses an item from temporary storage only.
+---@param itemId integer
+---@return boolean
+function CBaseEntity:useTempItem(itemId)
+end
+
+---@nodiscard
+---@return boolean
+function CBaseEntity:isInConflict()
+end
+
+---@nodiscard
+---@return CConflictEntry?
+function CBaseEntity:getConflictEntry()
 end
 
 ---@nodiscard

@@ -675,6 +675,14 @@ xi.garrison.validateEntry = function(zoneData, player, npc, guardNation)
         return false
     end
 
+    -- TODO: Capture needed. Refusing for the whole sign-up window, not only the match itself, is a guess.
+    if xi.conflict.isMatchUnderway(player:getZone()) then
+        -- This area is currently conducting a Ballista match. I have no time to trouble myself with your beastman trinkets.
+        player:messageText(npc, ID.text.GARRISON_BASE + 41)
+
+        return false
+    end
+
     local sameZone = function(_, v)
         return (
             v ~= nil and
@@ -798,9 +806,19 @@ end
 xi.garrison.onEventFinish = function(player, csid, option, guardNation, guardType, guardRegion)
     if xi.settings.main.ENABLE_GARRISON then
         if csid == 32753 + player:getNation() and option == 0 then
-            player:confirmTrade()
-
             local npc = GetNPCByID(player:getLocalVar('GARRISON_NPC'))
+            if not npc then
+                return true
+            end
+
+            -- The client holds the cutscene open as long as it likes, so a match may have begun.
+            if xi.conflict.isMatchUnderway(player:getZone()) then
+                player:messageText(npc, zones[player:getZoneID()].text.GARRISON_BASE + 41)
+
+                return true
+            end
+
+            player:confirmTrade()
             xi.garrison.start(player, npc)
 
             return true

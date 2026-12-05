@@ -46,8 +46,10 @@
 #include "attack.h"
 #include "attackround.h"
 #include "data/enums/mob_mod.h"
+#include "enmity_container.h"
 #include "entities/automaton_entity.h"
 #include "entities/char_entity.h"
+#include "entities/mob_entity.h"
 #include "entities/pet_entity.h"
 #include "items/item_weapon.h"
 #include "job_points.h"
@@ -1755,6 +1757,39 @@ auto CBattleEntity::EVA() -> uint16
 auto CBattleEntity::GetMJob() const -> xi::Job
 {
     return m_mjob;
+}
+
+void CBattleEntity::changeAllegiance(const xi::Allegiance newAllegiance)
+{
+    if (allegiance == newAllegiance)
+    {
+        return;
+    }
+
+    allegiance = newAllegiance;
+
+    // Allegiance drives the name colour other players see, so the name has to be resent.
+    updatemask |= UPDATE_HP | UPDATE_NAME;
+
+    // Mobs holding enmity can no longer target this entity. Copied, since Clear edits the list.
+    if (PNotorietyContainer != nullptr)
+    {
+        const auto enmityHolders = std::vector<CBattleEntity*>(PNotorietyContainer->begin(), PNotorietyContainer->end());
+
+        for (auto* PEnmityHolder : enmityHolders)
+        {
+            // Notoriety can hold anything that took enmity, but only mobs carry a container.
+            if (auto* PMob = dynamic_cast<CMobEntity*>(PEnmityHolder); PMob != nullptr && PMob->PEnmityContainer != nullptr)
+            {
+                PMob->PEnmityContainer->Clear(id);
+            }
+        }
+    }
+
+    if (PPet != nullptr)
+    {
+        PPet->changeAllegiance(newAllegiance);
+    }
 }
 
 auto CBattleEntity::GetMLevel() const -> uint8

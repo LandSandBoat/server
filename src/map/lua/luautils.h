@@ -123,6 +123,16 @@ class CLuaStatusEffect;
 class CLuaTradeContainer;
 class CLuaZone;
 
+class ConflictInstance;
+class ConflictEntry;
+
+namespace conflict
+{
+
+class Timeline;
+
+}
+
 struct action_t;
 struct action_target_t;
 struct action_result_t;
@@ -211,6 +221,8 @@ auto GetContainerFilenamesList() -> std::vector<std::string>;
 // Lua script loading: read a file from disk into the Lua state, and look up the object it
 // returned. Loading happens once per (re)load; the lookup walks the live Lua state.
 //
+
+auto GetZoneScriptPath(std::string_view zoneName) -> std::string;
 
 void LoadLuaObjectFromFile(const std::string& filename, bool overwriteCurrentEntry = false);
 auto GetLuaObjectFromFilename(const std::string& filename) -> sol::table;
@@ -399,6 +411,20 @@ void AfterZoneIn(CBaseEntity* PChar);
 void OnZoneInitialize(xi::ZoneId ZoneID);
 void OnZoneTick(CZone* PZone);
 
+// Conflict (Ballista) calls into the xi.conflict script table.
+using ShortGateBreach = xi::Flag<struct ShortGateBreachTag>;
+using HadGateBreach   = xi::Flag<struct HadGateBreachTag>;
+
+void ConflictSetup(ConflictInstance* instance);
+void ConflictCleanup(ConflictInstance* instance);
+void ConflictUpdateRookState(ConflictInstance* instance);
+auto ConflictGetRookIds(ConflictInstance* instance) -> std::vector<uint32>;
+auto ConflictDistributeInitialItems(CCharEntity* PChar) -> bool;
+void ConflictGameHint(CCharEntity* PChar);
+void ConflictReturnToCamp(CCharEntity* PChar);
+void OnConflictGateBreach(ConflictEntry* entry, conflict::Timeline* timeline, ShortGateBreach shortGateBreach, HadGateBreach alreadyHad);
+void OnConflictQuarry(CCharEntity* PChar);
+
 void OnTriggerAreaEnter(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>& PTriggerArea); // when player enters a trigger area in a zone
 void OnTriggerAreaLeave(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>& PTriggerArea); // when player leaves a trigger area in a zone
 
@@ -571,6 +597,8 @@ auto GetItemIDByName(const std::string& name) -> uint16;
 auto SendItemToDeliveryBox(const std::string& playerName, uint16 itemId, uint32 quantity, const std::string& senderText) -> SendToDBoxReturnCode;
 
 auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table) -> CBaseEntity*;
+
+auto GetNextBallistaInfo() -> sol::table;
 
 // Fishing Contest
 auto GetFishingContest() -> sol::table;

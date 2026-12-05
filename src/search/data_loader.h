@@ -92,6 +92,10 @@ struct SearchEntity
     bool        disconnecting  = false;
     bool        muted          = false;
     uint8       unityLeader    = 0;
+
+    // Conflict (Ballista). The allegiance is zero for anyone not in a match.
+    uint8 allegiance    = 0;
+    bool  combatEnabled = false;
 };
 
 /************************************************************************

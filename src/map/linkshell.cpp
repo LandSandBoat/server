@@ -467,6 +467,23 @@ auto AddOnlineMember(CCharEntity* PChar, CItemLinkshell* PItemLinkshell, uint8 l
     return false;
 }
 
+void Unequip(CCharEntity* PChar, CItemLinkshell* PItemLinkshell, const uint8 linkshellId)
+{
+    DelOnlineMember(PChar, PItemLinkshell);
+    PChar->clearEquip(SLOT_BACK + linkshellId);
+    if (linkshellId == 1)
+    {
+        PChar->updatemask |= UPDATE_HP;
+    }
+
+    PChar->pushPacket<GP_SERV_COMMAND_ITEM_LIST>(PItemLinkshell, ItemLockFlg::Linkshell);
+    charutils::SaveCharStats(PChar);
+    charutils::SaveCharEquip(PChar);
+
+    PChar->pushPacket<GP_SERV_COMMAND_GROUP_COMLINK>(PChar, linkshellId);
+    PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PItemLinkshell, static_cast<xi::Container>(PItemLinkshell->getLocationID()), PItemLinkshell->getSlotID());
+}
+
 // remove online member so we don't try to send messages to them
 auto DelOnlineMember(CCharEntity* PChar, CItemLinkshell* PItemLinkshell) -> bool
 {

@@ -79,6 +79,9 @@ void UnloadLinkshell(uint32 id);
 auto AddOnlineMember(CCharEntity* PChar, CItemLinkshell* PItemLinkshell, uint8 lsNum) -> bool;
 auto DelOnlineMember(CCharEntity* PChar, CItemLinkshell* PItemLinkshell) -> bool;
 
+// linkshellId is 1 or 2.
+void Unequip(CCharEntity* PChar, CItemLinkshell* PItemLinkshell, uint8 linkshellId);
+
 auto RegisterNewLinkshell(const std::string& name, uint16 color) -> uint32;
 auto GetLinkshell(uint32 id) -> CLinkshell*;
 

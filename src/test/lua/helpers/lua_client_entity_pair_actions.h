@@ -68,6 +68,9 @@ public:
     void linkshellActive(uint8 invSlot, uint8 lsNum, bool active, sol::optional<std::string> name) const;
     void bazaarBuy(uint8 sellerInvSlot, uint32 quantity) const;
     void acceptRaise() const;
+    void acceptHomepoint() const;
+    void quarry() const;
+    void sprint() const;
     void engage(CLuaBaseEntity* mob) const;
     void skillchain(CLuaBaseEntity* target, sol::variadic_args weaponskillIds) const;
 

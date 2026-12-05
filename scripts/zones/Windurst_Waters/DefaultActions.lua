@@ -72,7 +72,6 @@ return {
     ['Pojimo-Rojimo']    = { event = 560 },
     ['Porupen-Kyurupen'] = { event = 572 },
     ['Pulykiki']         = { event = 511 },
-    ['Pursuivant']       = { event = 870 },
     ['Queo-Paeo']        = { event = 583 },
     ['Rabiri-Tabiri']    = { event = 568 },
     ['Ramasese']         = { event = 584 },
