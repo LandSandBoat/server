@@ -1,0 +1,252 @@
+-----------------------------------
+-- Conflict (Ballista) Rook: throwing petras to score, and the rooks moving every three hours.
+-----------------------------------
+require('scripts/globals/conflict/constants')
+require('scripts/globals/conflict/utils')
+require('scripts/globals/conflict/zoneinfo')
+-----------------------------------
+xi = xi or {}
+xi.conflict = xi.conflict or {}
+xi.conflict.rook = xi.conflict.rook or {}
+
+xi.conflict.rook.onTrigger = function(player, npc)
+    local zoneInfo = xi.conflict.getZoneInfo(player:getZoneID())
+    if not zoneInfo then
+        return
+    end
+
+    local entry = player:getConflictEntry()
+    if not entry then
+        player:messageText(npc, zoneInfo.text.ROOK_DESCRIPTION, { showName = false })
+        return
+    end
+
+    if entry:getHeldPetras() < 1 then
+        player:messageText(npc, zoneInfo.text.POSSESS_NO_PETRA, { showName = false })
+        return
+    end
+
+    if not entry:canScore() then
+        player:messageText(npc, zoneInfo.text.NEED_GATE_BREACH, { showName = false })
+        return
+    end
+
+    if player:checkDistance(npc) > xi.conflict.rookThrowRange then
+        player:messageBasic(xi.msg.basic.TOO_FAR_AWAY, 0, 0, npc)
+        return
+    end
+
+    -- The JP wiki: no shooting while invisible.
+    -- TODO: Capture needed for the refusal text.
+    if player:hasStatusEffect(xi.effect.INVISIBLE) then
+        player:messageText(npc, zoneInfo.text.UNABLE_TO_COMPLETE_THROW, { showName = false })
+        return
+    end
+
+    local currentTime = GetSystemTime()
+    if player:getLocalVar('[Conflict]NextScore') > currentTime then
+        player:messageText(npc, zoneInfo.text.MUST_WAIT_SCORE, { showName = false })
+        return
+    end
+
+    player:setLocalVar('[Conflict]NextScore', currentTime + 5)
+
+    -- The event plays only for the rook whose index it is given. Retail sends 2 in param 1.
+    local rookIndex = 0
+    for index, rook in ipairs(xi.conflict.getRookEntities(player:getZone())) do
+        if rook:getID() == npc:getID() then
+            rookIndex = index - 1
+            break
+        end
+    end
+
+    player:startEvent(zoneInfo.events.ROOK_THROW,
+    {
+        [0]            = rookIndex,
+        [1]            = 2,
+        interrupt_text = zoneInfo.text.UNABLE_TO_COMPLETE_THROW,
+    })
+end
+
+xi.conflict.rook.onEventFinish = function(player, csid, option, npc)
+    local zoneInfo = xi.conflict.getZoneInfo(player:getZoneID())
+    local entry    = player:getConflictEntry()
+    if
+        not zoneInfo or
+        csid ~= zoneInfo.events.ROOK_THROW or
+        not entry
+    then
+        return
+    end
+
+    -- The client decides when the event closes, so a throw opened while legal is checked again.
+    local conflict = entry:getConflict()
+    if
+        not conflict:isCombatEnabled() or
+        entry:getHeldPetras() < 1 or
+        not entry:canScore() or
+        player:isDead() or
+        npc:getStatus() ~= xi.status.NORMAL or
+        player:checkDistance(npc) > xi.conflict.rookThrowRange
+    then
+        return
+    end
+
+    npc:entityAnimationPacket('clos')
+    npc:entityAnimationPacket('goal')
+
+    local petrasScored = entry:scorePetras()
+    if petrasScored > 0 then
+        -- The string reads "you have scored $2 Petras today", so both figures cover the whole match.
+        local highScorer = conflict:getHighScorer()
+        local highScore  = highScorer and highScorer:getTotalScoredPetras() or 0
+        player:showText(npc, zoneInfo.text.SCORE_PETRA, petrasScored, entry:getTeamNation(), entry:getTotalScoredPetras(), highScore)
+    end
+end
+
+xi.conflict.forEachRook = function(conflict, rookFn)
+    local zoneInfo = xi.conflict.getZoneInfo(conflict:getZoneID())
+    if
+        not zoneInfo or
+        not zoneInfo.rooks
+    then
+        return
+    end
+
+    local rookCount = conflict:getRookCount()
+
+    -- Both lists are in spawn order, so index i is the same rook in each.
+    local rooks = xi.conflict.getRookEntities(conflict:getZone())
+
+    for i, rookInfo in ipairs(zoneInfo.rooks) do
+        if i > rookCount then
+            break
+        end
+
+        local rook = rooks[i]
+        if rook then
+            rookFn(rook, rookInfo)
+        end
+    end
+end
+
+local function emergeRook(rook, rookInfo)
+    rook:clearActionQueue()
+
+    local currentPosIdx = rook:getLocalVar('PositionIndex')
+    local newPosIdx     = currentPosIdx
+
+    if currentPosIdx == 0 then
+        newPosIdx = math.randomInt(1, #rookInfo.pos)
+    elseif #rookInfo.pos > 1 then
+        -- Draw from the other spots, then step over the one in use.
+        newPosIdx = math.randomInt(1, #rookInfo.pos - 1)
+        if newPosIdx >= currentPosIdx then
+            newPosIdx = newPosIdx + 1
+        end
+    end
+
+    rook:setLocalVar('PositionIndex', newPosIdx)
+
+    local newPos = rookInfo.pos[newPosIdx]
+    rook:setPos(newPos[1], newPos[2], newPos[3], newPos[4])
+    rook:setUntargetable(true)
+    rook:setAnimationSub(xi.conflict.rookAnimationSub.EMERGING)
+    rook:queue(8000, function(queuedRook)
+        queuedRook:setUntargetable(false)
+        queuedRook:setAnimationSub(xi.conflict.rookAnimationSub.RAISED)
+    end)
+end
+
+local function submergeRook(rook)
+    rook:clearActionQueue()
+    rook:setUntargetable(true)
+    rook:setAnimationSub(xi.conflict.rookAnimationSub.SUBMERGING)
+    rook:queue(8000, function(queuedRook)
+        queuedRook:setAnimationSub(xi.conflict.rookAnimationSub.LOWERED)
+    end)
+end
+
+-- Keyed by the sum of the two sides' allegiances.
+local rookModelMap =
+{
+    [5] = xi.conflict.rookModel.SAN_DORIA_BASTOK,
+    [6] = xi.conflict.rookModel.SAN_DORIA_WINDURST,
+    [7] = xi.conflict.rookModel.BASTOK_WINDURST,
+}
+
+xi.conflict.rook.setup = function(conflict)
+    -- The move warnings are zone text, so an ad-hoc match outside a Ballista zone has none.
+    local zoneInfo = xi.conflict.getZoneInfo(conflict:getZoneID())
+    if not zoneInfo then
+        return
+    end
+
+    local allegiance1, allegiance2 = conflict:getTeamAllegiances()
+    local modelId = rookModelMap[allegiance1 + allegiance2] or xi.conflict.rookModel.BLANK
+
+    local startTime = conflict:getStartTime()
+    local endTime   = conflict:getEndTime()
+    local timeline  = conflict:getTimelineAt(startTime)
+
+    timeline:addImportantEvent(function()
+        local animation = conflict:areRooksOpen() and xi.conflict.rookAnimation.OPEN or xi.conflict.rookAnimation.CLOSED
+
+        xi.conflict.forEachRook(conflict, function(rook)
+            rook:resetLocalVars()
+            rook:setModelId(modelId)
+            rook:setAnimation(animation)
+            rook:setStatus(xi.status.NORMAL)
+            rook:setUntargetable(false)
+        end)
+    end)
+
+    timeline:addEvent(function()
+        xi.conflict.forEachRook(conflict, emergeRook)
+    end)
+
+    -- Rooks move every three game hours, on the hour: 3:00, 6:00, 9:00 and so on.
+    local rookMoveInterval = 180
+    timeline:setTimestamp(startTime + rookMoveInterval - startTime % rookMoveInterval)
+
+    while timeline:getTimestamp() < endTime do
+        timeline:offsetSeconds(-30):addSkippableEvent(function()
+            if conflict:isCombatEnabled() then
+                xi.conflict.messageSpecial(conflict, zoneInfo.text.ROOKS_MOVE_IN, 30)
+            end
+        end)
+
+        timeline:offsetSeconds(15):addSkippableEvent(function()
+            if conflict:isCombatEnabled() then
+                xi.conflict.messageSpecial(conflict, zoneInfo.text.ROOKS_MOVE_IN, 15)
+            end
+        end)
+
+        timeline:offsetSeconds(7):addEvent(function()
+            if conflict:isCombatEnabled() then
+                xi.conflict.forEachRook(conflict, submergeRook)
+            end
+        end)
+
+        timeline:resetOffset()
+        timeline:addEvent(function()
+            if conflict:isCombatEnabled() then
+                xi.conflict.messageSpecial(conflict, zoneInfo.text.ROOKS_MOVED)
+                xi.conflict.forEachRook(conflict, emergeRook)
+            end
+        end)
+
+        timeline:addVanaMinutes(rookMoveInterval)
+    end
+end
+
+xi.conflict.setRookVisibility = function(conflict, visible)
+    local statusToSet  = visible and xi.status.NORMAL or xi.status.DISAPPEAR
+    local animationSub = visible and xi.conflict.rookAnimationSub.RAISED or xi.conflict.rookAnimationSub.LOWERED
+
+    xi.conflict.forEachRook(conflict, function(rook)
+        rook:setStatus(statusToSet)
+        rook:setUntargetable(not visible)
+        rook:setAnimationSub(animationSub)
+    end)
+end

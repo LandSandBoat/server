@@ -291,10 +291,12 @@ xi.trust.canCast = function(caster, spell, notAllowedTrustIds)
         return 0
     end
 
-    -- Trusts not allowed in an alliance, or for a gladiator holding the writ
+    -- Trusts not allowed in an alliance, for a gladiator holding the writ, or in a Ballista match
+    -- TODO: Capture needed. No source says Trust is refused in Ballista.
     if
         caster:checkSoloPartyAlliance() == 2 or
-        caster:hasKeyItem(xi.keyItem.GLADIATORIAL_WRIT_OF_SUMMONS)
+        caster:hasKeyItem(xi.keyItem.GLADIATORIAL_WRIT_OF_SUMMONS) or
+        caster:isInConflict()
     then
         return xi.msg.basic.TRUST_NO_CAST_TRUST
     end
