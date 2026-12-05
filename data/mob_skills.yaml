@@ -3841,8 +3841,8 @@ mob_skills:
       sphere:  {origin: caster, radius: 20}
 
   berserk:
-    id:         598
-    animation: 1598
+    id:        598
+    animation: 884
 
   arctic_impact:
     id:        599
@@ -4011,13 +4011,13 @@ mob_skills:
 
   vulture_1:
     id:         624
-    animation:  432
+    animation:  434
     ready_time: 0
     target:     [self]
 
   vulture_2:
     id:         625
-    animation:  433
+    animation:  436
     ready_time: 0
     target:     [self]
 
@@ -5541,7 +5541,7 @@ mob_skills:
 
   whispering_wind:
     id:         869
-    animation:  569
+    animation:  567
     ready_time: 3000
     target:     [self]
     range:      10
@@ -5563,7 +5563,7 @@ mob_skills:
 
   aerial_armor:
     id:         871
-    animation:  567
+    animation:  569
     ready_time: 3000
     target:     [self]
     range:      10
@@ -6528,7 +6528,7 @@ mob_skills:
   zeid_summon_shadows_1:
     id:         1002
     name:       summonshadows
-    animation:  708
+    animation:  703
     ready_time: 0
     target:     [self]
     range:      10
@@ -7482,7 +7482,7 @@ mob_skills:
 
   quadrastrike:
     id:        1149
-    animation:  313
+    animation:  312
 
   quadrastrike_1150:
     id:         1150         # Dynamis Kindred
@@ -7597,7 +7597,7 @@ mob_skills:
   thornsong_2:
     id:        1176
     name:      thornsong_powerful
-    animation: 920
+    animation: 394
     target:    [self]
     range:     15
 
@@ -9017,7 +9017,7 @@ mob_skills:
 
   marionette_dice_2:
     id:        1415
-    animation: 1046
+    animation: 1047
     range:     30
     flags:     [no_tp_cost]
 
@@ -9089,7 +9089,7 @@ mob_skills:
 
   marionette_dice_13:
     id:        1426
-    animation: 1054
+    animation: 1055
     target:    [self, npc]
     range:     30
     flags:     [no_tp_cost]
@@ -9735,7 +9735,7 @@ mob_skills:
 
   sweeping_flail:
     id:        1545
-    animation: 1135
+    animation: 1140
     range:       20
     knockback:    6
     aoe:
@@ -9744,7 +9744,7 @@ mob_skills:
 
   prodigious_spike:
     id:        1546
-    animation: 1140
+    animation: 1135
     range:       15
 
   impulsion:
@@ -9759,7 +9759,7 @@ mob_skills:
   absolute_terror_bahamut:
     id:         1548
     name:       absolute_terror
-    animation:  1143
+    animation:  1142
     ready_time: 1200
     range:      14
     aoe:
@@ -9769,7 +9769,7 @@ mob_skills:
   horrible_roar_bahamut:
     id:         1549
     name:       horrible_roar
-    animation:  1142
+    animation:  1143
     ready_time: 1200
     range:      25
     aoe:
@@ -9784,7 +9784,7 @@ mob_skills:
 
   megaflare:
     id:         1551
-    animation:  1136
+    animation:  1145
     ready_time: 2000
     range:        20
     aoe:
@@ -9793,7 +9793,7 @@ mob_skills:
 
   gigaflare:
     id:         1552
-    animation:  1137
+    animation:  1136
     ready_time: 2500
     range:        20
     aoe:
@@ -9802,7 +9802,7 @@ mob_skills:
 
   teraflare:
     id:         1553
-    animation:  1138
+    animation:  1137
     ready_time: 3000
     range:        20
     aoe:
@@ -11333,7 +11333,7 @@ mob_skills:
   hysteric_barrage_1776:
     id:        1776
     name:      hysteric_barrage
-    animation: 1253
+    animation: 1262
 
   spinal_cleave:
     id:        1778
@@ -11798,7 +11798,7 @@ mob_skills:
 
   activate:
     id:         1901
-    animation:  505
+    animation:  1248
     ready_time: 0
     target:     [self]
     flags:      [no_tp_cost]
@@ -11812,7 +11812,7 @@ mob_skills:
 
   somnolence:
     id:         1904
-    animation:  142
+    animation:  1126
     ready_time: 3000
     range:      10
     flags:      [bloodpact_ward]
@@ -11829,7 +11829,7 @@ mob_skills:
 
   ultimate_terror:
     id:         1906
-    animation:  144
+    animation:  917
     ready_time: 3000
     range:      10
     flags:      [bloodpact_ward]
@@ -11839,7 +11839,7 @@ mob_skills:
 
   dream_shroud:
     id:         1907
-    animation:  145
+    animation:  1127
     ready_time: 3000
     target:     [self]
     range:      10
@@ -11850,7 +11850,7 @@ mob_skills:
 
   nightmare:
     id:         1908
-    animation:  146
+    animation:  918
     ready_time: 3000
     range:      10
     flags:      [bloodpact_ward]
@@ -12613,7 +12613,7 @@ mob_skills:
 
   heavy_armature:
     id:        2053
-    animation: 1797
+    animation: 1402
     target:    [self]
 
   diffusion_ray:
@@ -12671,7 +12671,7 @@ mob_skills:
 
   brainjack:
     id:         2060 # for long armed chariot charm brainjack right one is 1410 (probably 1407-1409 for his other moves)
-    animation:  1403
+    animation:  1410
     ready_time: 1000
     range:        10
 
@@ -12831,7 +12831,7 @@ mob_skills:
   clobber_2100:
     id:         2100
     name:       clobber
-    animation:  1436
+    animation:  1438
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -13529,7 +13529,7 @@ mob_skills:
 
   kamaitachi:
     id:        2269 # need id verification & correct animation
-    animation: 1300
+    animation: 1622
 
   immortal_shield_2289:
     id:        2289
@@ -13624,7 +13624,7 @@ mob_skills:
 
   damsel_memento:
     id:         2337
-    animation:  1653
+    animation:  1644
     ready_time: 1000
     target:     [self]
 
@@ -13684,7 +13684,7 @@ mob_skills:
 
   scintillant_lance:
     id:         2369
-    animation:  1652
+    animation:  1651
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -13692,7 +13692,7 @@ mob_skills:
 
   dirty_breath:
     id:        2388
-    animation: 2132
+    animation: 1661
 
   amnesic_blast:
     id:         2391
@@ -13705,7 +13705,7 @@ mob_skills:
 
   demonic_flower:
     id:        2410
-    animation: 2410
+    animation: 1489
     range:       15
     aoe:
       affects: [hostile]
@@ -13713,7 +13713,7 @@ mob_skills:
 
   phantasmal_dance:
     id:        2411
-    animation: 2411
+    animation: 1490
     range:       15
     knockback:    7
     aoe:
@@ -13722,7 +13722,7 @@ mob_skills:
 
   thunderous_yowl:
     id:        2412
-    animation: 2412
+    animation: 1491
     range:       20
     aoe:
       affects: [hostile]
@@ -13730,11 +13730,11 @@ mob_skills:
 
   feather_maelstrom:
     id:        2413
-    animation: 2413
+    animation: 1492
 
   saucepan:
     id:        2414
-    animation: 2414
+    animation: 1493
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 7}
@@ -14113,14 +14113,14 @@ mob_skills:
 
   gravitic_horn:
     id:        2516
-    animation: 2260
+    animation: 1780
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
 
   quake_blast:
     id:        2517
-    animation: 2261
+    animation: 1779
 
   dexter_wing:
     id:         2519
@@ -14339,7 +14339,7 @@ mob_skills:
 
   fluid_toss_claret:
     id:        2549
-    animation:  176
+    animation: 1769
     range:       15
 
   dissolve:
@@ -15150,7 +15150,7 @@ mob_skills:
   heat_capacitor_automaton:
     id:         2745
     name:       heat_capacitor
-    animation:  433
+    animation:  432
     ready_time: 0
     target:     [player]
     flags:      [no_tp_cost]
@@ -15580,7 +15580,7 @@ mob_skills:
 
   waterspout:
     id:         2874
-    animation:  2011
+    animation:  2010
     ready_time: 1000
     range:        18
     aoe:
@@ -15589,7 +15589,7 @@ mob_skills:
 
   angry_seas:
     id:         2875
-    animation:  2010
+    animation:  2011
     ready_time: 1000
     range:        18
     aoe:
@@ -15695,7 +15695,7 @@ mob_skills:
 
   knuckle_sandwich:
     id:        2895
-    animation: 2639
+    animation: 2033
 
   yztarg_skillattack_01:
     id:         2919
@@ -15759,7 +15759,7 @@ mob_skills:
 
   metamorphic_blast:
     id:         2927
-    animation:    38
+    animation:  2086
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -15767,7 +15767,7 @@ mob_skills:
 
   enervating_grasp:
     id:         2928
-    animation:    39
+    animation:  2087
     ready_time: 1000
     range:        15
     aoe:
@@ -15776,7 +15776,7 @@ mob_skills:
 
   orogenic_storm:
     id:         2929
-    animation:    40
+    animation:  2088
     ready_time: 1000
     range:        14
     aoe:
@@ -15785,7 +15785,7 @@ mob_skills:
 
   subduction:
     id:         2930
-    animation:    41
+    animation:  2089
     ready_time: 1000
     range:        15
     aoe:
@@ -15863,7 +15863,7 @@ mob_skills:
 
   natures_meditation:
     id:         2945
-    animation:  119
+    animation:  2167
     ready_time: 1000
     target:     [self]
     range:      18
@@ -15873,7 +15873,7 @@ mob_skills:
 
   sensilla_blades:
     id:         2946
-    animation:   120
+    animation:  2168
     ready_time: 1000
     range:        18
     aoe:
@@ -15882,7 +15882,7 @@ mob_skills:
 
   tegmina_buffet:
     id:         2947
-    animation:   121
+    animation:  2169
     ready_time: 1000
     range:        18
     aoe:
@@ -15891,7 +15891,7 @@ mob_skills:
 
   sanguinary_slash:
     id:         2948
-    animation:   122
+    animation:  2170
     ready_time: 1000
     range:        18
     aoe:
@@ -15900,7 +15900,7 @@ mob_skills:
 
   orthopterror:
     id:         2949
-    animation:   123
+    animation:  2171
     ready_time: 1000
     range:        18
     aoe:
@@ -15919,7 +15919,7 @@ mob_skills:
 
   slice_n_dice:
     id:         2951
-    animation:    82
+    animation:  2130
     ready_time: 1000
     range:        25
 
@@ -15942,7 +15942,7 @@ mob_skills:
 
   impenetrable_carapace:
     id:         2957
-    animation:  132
+    animation:  2180
     ready_time: 1000
     target:     [self]
     range:      18
@@ -15952,7 +15952,7 @@ mob_skills:
 
   rending_deluge:
     id:         2958
-    animation:   133
+    animation:  2181
     ready_time: 1000
     range:        18
     aoe:
@@ -15961,7 +15961,7 @@ mob_skills:
 
   sundering_snip:
     id:         2959
-    animation:   134
+    animation:  2182
     ready_time: 1000
     range:        18
     aoe:
@@ -15970,7 +15970,7 @@ mob_skills:
 
   viscid_spindrift:
     id:         2960
-    animation:   135
+    animation:  2183
     ready_time: 1000
     range:        18
     aoe:
@@ -15988,7 +15988,7 @@ mob_skills:
 
   cranial_thrust:
     id:         2965
-    animation:    76
+    animation:  2124
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -16033,12 +16033,12 @@ mob_skills:
 
   paralyzing_triad:
     id:         2970
-    animation:   137
+    animation:  2185
     ready_time: 1000
 
   crepuscular_grasp:
     id:         2971
-    animation:   138
+    animation:  2186
     ready_time: 1000
     range:        18
     aoe:
@@ -16047,7 +16047,7 @@ mob_skills:
 
   necrotic_brume:
     id:         2972
-    animation:   139
+    animation:  2187
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -16055,7 +16055,7 @@ mob_skills:
 
   foul_waters:
     id:         2974
-    animation:   141
+    animation:  2189
     ready_time: 1000
     range:        18
     aoe:
@@ -16064,7 +16064,7 @@ mob_skills:
 
   pestilent_plume:
     id:         2975
-    animation:   142
+    animation:  2190
     ready_time: 1000
     range:        18
     aoe:
@@ -16073,7 +16073,7 @@ mob_skills:
 
   deadening_haze:
     id:         2976
-    animation:   143
+    animation:  2191
     ready_time: 1000
     range:        18
     aoe:
@@ -16154,7 +16154,7 @@ mob_skills:
 
   glutinous_dart:
     id:         2988
-    animation:   107
+    animation:  2155
     ready_time: 1000
     range:        18
     aoe:
@@ -16163,7 +16163,7 @@ mob_skills:
 
   death_spin:
     id:         2989
-    animation:   108
+    animation:  2156
     ready_time: 1000
     range:        18
     aoe:
@@ -16172,7 +16172,7 @@ mob_skills:
 
   velkkan_pygmachia:
     id:         2990
-    animation:   109
+    animation:  2157
     ready_time: 1000
     range:        18
     aoe:
@@ -16181,7 +16181,7 @@ mob_skills:
 
   saurian_slide:
     id:         2991
-    animation:   110
+    animation:  2158
     ready_time: 1000
     range:        18
     aoe:
@@ -16199,7 +16199,7 @@ mob_skills:
 
   mandibular_lashing:
     id:         3002
-    animation:    88
+    animation:  2136
     ready_time: 1000
     range:        18
     aoe:
@@ -16208,7 +16208,7 @@ mob_skills:
 
   vespine_hurricane:
     id:         3003
-    animation:    89
+    animation:  2137
     ready_time: 1000
     range:        18
     knockback:     7
@@ -16218,7 +16218,7 @@ mob_skills:
 
   stinger_volley:
     id:         3004
-    animation:    90
+    animation:  2138
     ready_time: 1000
     range:        18
     aoe:
@@ -16227,7 +16227,7 @@ mob_skills:
 
   droning_whirlwind:
     id:         3005
-    animation:    91
+    animation:  2139
     ready_time: 1000
     range:        18
     knockback:     4
@@ -16237,7 +16237,7 @@ mob_skills:
 
   incisive_denouement:
     id:         3006
-    animation:    92
+    animation:  2140
     ready_time: 1000
     range:        18
     aoe:
@@ -16246,7 +16246,7 @@ mob_skills:
 
   incisive_apotheosis:
     id:         3007
-    animation:    93
+    animation:  2141
     ready_time: 1000
     range:        18
     aoe:
@@ -16373,7 +16373,7 @@ mob_skills:
 
   retinal_glare:
     id:         3030
-    animation:    51
+    animation:  2099
     ready_time: 1000
     aoe:
       affects: [hostile]
@@ -16381,7 +16381,7 @@ mob_skills:
 
   sylvan_slumber:
     id:         3031
-    animation:    52
+    animation:  2100
     ready_time: 1000
     range:        15
     aoe:
@@ -16390,7 +16390,7 @@ mob_skills:
 
   crushing_gaze:
     id:         3032
-    animation:    53
+    animation:  2101
     ready_time: 1000
     range:        15
     aoe:
@@ -16420,7 +16420,7 @@ mob_skills:
 
   root_of_the_problem:
     id:         3057
-    animation:   157
+    animation:  2205
     ready_time: 1000
     range:        18
     aoe:
@@ -16429,7 +16429,7 @@ mob_skills:
 
   potted_plant:
     id:         3058
-    animation:   158
+    animation:  2206
     ready_time: 1000
     range:        18
     aoe:
@@ -16438,7 +16438,7 @@ mob_skills:
 
   uproot:
     id:         3059
-    animation:   159
+    animation:  2207
     ready_time: 1000
     range:        18
     aoe:
@@ -16456,7 +16456,7 @@ mob_skills:
 
   firefly_fandango:
     id:         3061
-    animation:   161
+    animation:  2209
     ready_time: 1000
     range:        18
     aoe:
@@ -16510,7 +16510,7 @@ mob_skills:
 
   reverberating_cry:
     id:         3073
-    animation:   170
+    animation:  2218
     ready_time: 1000
     range:        18
     aoe:
@@ -16519,7 +16519,7 @@ mob_skills:
 
   brownout:
     id:         3074
-    animation:   171
+    animation:  2219
     ready_time: 1000
     range:        18
     aoe:
@@ -16528,7 +16528,7 @@ mob_skills:
 
   reverse_current:
     id:         3075
-    animation:   172
+    animation:  2220
     ready_time: 1000
     range:        18
     aoe:
@@ -16537,7 +16537,7 @@ mob_skills:
 
   sparkstorm:
     id:         3076
-    animation:   173
+    animation:  2221
     ready_time: 1000
     range:        18
     aoe:
@@ -16546,7 +16546,7 @@ mob_skills:
 
   static_prison:
     id:         3077
-    animation:   174
+    animation:  2222
     ready_time: 1000
     range:        18
     aoe:
@@ -16556,7 +16556,7 @@ mob_skills:
   static_prison_3078:
     id:         3078
     name:       static_prison
-    animation:  2222
+    animation:  2223
     ready_time: 1000
     range:      18
     aoe:
@@ -16565,7 +16565,7 @@ mob_skills:
 
   tickling_tendrils:
     id:         3097
-    animation:   124
+    animation:  2172
     ready_time: 1000
     range:        18
     aoe:
@@ -16574,7 +16574,7 @@ mob_skills:
 
   stink_bomb:
     id:         3098
-    animation:   125
+    animation:  2173
     ready_time: 1000
     range:        18
     aoe:
@@ -16583,7 +16583,7 @@ mob_skills:
 
   nectarous_deluge:
     id:         3099
-    animation:   126
+    animation:  2174
     ready_time: 1000
     range:        18
     aoe:
@@ -16592,11 +16592,11 @@ mob_skills:
 
   nepenthic_plunge:
     id:        3100
-    animation:  127
+    animation: 2175
 
   infaunal_flop:
     id:         3101
-    animation:   128
+    animation:  2176
     ready_time: 1000
     range:        18
     aoe:
@@ -16606,7 +16606,7 @@ mob_skills:
   unnamed_3102:
     id:         3102
     name:       ''
-    animation:  189
+    animation:  2237
     ready_time: 1000
     range:      18
     aoe:
@@ -16615,11 +16615,11 @@ mob_skills:
 
   bellatrix_of_light:
     id:        3115 # Arciela
-    animation:  205
+    animation: 2253
 
   bellatrix_of_shadows:
     id:        3116
-    animation:  206
+    animation: 2254
 
   fighting_stance_a:
     id:        3123
@@ -16734,7 +16734,7 @@ mob_skills:
   noname_3151:
     id:         3151
     name:       noname
-    animation:  2277
+    animation:  2278
     ready_time: 1000
     range:      18
     aoe:
@@ -16788,7 +16788,7 @@ mob_skills:
 
   vehement_resolution:
     id:         3160
-    animation:   287
+    animation:  2335
     ready_time: 1000
     range:        18
     aoe:
@@ -16797,7 +16797,7 @@ mob_skills:
 
   camaraderie_of_the_crevasse:
     id:         3161
-    animation:   288
+    animation:  2336
     ready_time: 1000
     range:        18
     aoe:
@@ -16806,7 +16806,7 @@ mob_skills:
 
   into_the_light:
     id:         3162
-    animation:   289
+    animation:  2337
     ready_time: 1000
     range:        18
     aoe:
@@ -16815,7 +16815,7 @@ mob_skills:
 
   arduous_decision:
     id:         3163
-    animation:   290
+    animation:  2338
     ready_time: 1000
     range:        18
     aoe:
@@ -16825,7 +16825,7 @@ mob_skills:
   i_12_blades_of_remorse:
     id:         3164
     name:       12_blades_of_remorse
-    animation:  291
+    animation:  2339
     ready_time: 1000
     range:      18
     aoe:
@@ -16834,7 +16834,7 @@ mob_skills:
 
   aurous_charge:
     id:         3168
-    animation:   275
+    animation:  2323
     ready_time: 1000
     range:        18
     aoe:
@@ -16843,7 +16843,7 @@ mob_skills:
 
   howling_gust:
     id:         3169
-    animation:   276
+    animation:  2324
     ready_time: 1000
     range:        18
     aoe:
@@ -16852,7 +16852,7 @@ mob_skills:
 
   righteous_rasp:
     id:         3170
-    animation:   277
+    animation:  2325
     ready_time: 1000
     range:        18
     aoe:
@@ -16870,7 +16870,7 @@ mob_skills:
 
   stalking_prey:
     id:         3172
-    animation:   279
+    animation:  2327
     ready_time: 1000
     range:        18
     aoe:
@@ -16991,7 +16991,7 @@ mob_skills:
 
   villainous_rebuke:
     id:         3218
-    animation:   251
+    animation:  2299
     ready_time: 1000
     range:        18
     aoe:
@@ -17000,7 +17000,7 @@ mob_skills:
 
   stygian_release:
     id:         3219
-    animation:   252
+    animation:  2300
     ready_time: 1000
     range:        18
     aoe:
@@ -17018,7 +17018,7 @@ mob_skills:
 
   atramentous_libations:
     id:         3221
-    animation:   254
+    animation:  2302
     ready_time: 1000
     range:        18
     aoe:
@@ -17109,7 +17109,7 @@ mob_skills:
   leaden_salute_3253:
     id:        3253
     name:      leaden_salute
-    animation: 263
+    animation: 2311
     range:     15
 
   akimbo_shot:
@@ -17196,15 +17196,15 @@ mob_skills:
 
   kagedourou:
     id:        3276 # need verification of animation
-    animation: 1301
+    animation: 1300
 
   karakuridourou:
     id:        3277 # need verification of animation
-    animation: 1301
+    animation: 1300
 
   tsujikaze:
     id:        3278 # need verification of animation
-    animation: 1302
+    animation: 1654
 
   iniquitous_stab:
     id:        3283
@@ -17216,7 +17216,7 @@ mob_skills:
 
   choreographed_carnage:
     id:        3285
-    animation:  282
+    animation: 2330
 
   lock_and_load:
     id:        3286
@@ -17252,7 +17252,7 @@ mob_skills:
 
   feast_of_arrows:
     id:         3303
-    animation:   299
+    animation:  2347
     ready_time: 1000
     range:        18
     aoe:
@@ -17279,7 +17279,7 @@ mob_skills:
 
   setting_the_stage:
     id:         3306
-    animation:   302
+    animation:  2350
     ready_time: 1000
     range:        18
     aoe:
@@ -17288,7 +17288,7 @@ mob_skills:
 
   last_laugh:
     id:         3307
-    animation:   303
+    animation:  2351
     ready_time: 1000
     range:        18
     aoe:
@@ -17368,11 +17368,11 @@ mob_skills:
   howling_moon_4:
     id:        3336
     name:      howling_moon
-    animation: 314
+    animation: 2362
 
   lunar_bay:
     id:        3337
-    animation:  313
+    animation: 2361
     range:       10
 
   wild_oats:
@@ -17409,7 +17409,7 @@ mob_skills:
 
   tearing_gust:
     id:         3363
-    animation:   325
+    animation:  2373
     ready_time: 1000
     range:        18
     aoe:
@@ -17418,7 +17418,7 @@ mob_skills:
 
   concussive_shock:
     id:         3364
-    animation:   326
+    animation:  2374
     ready_time: 1000
     range:        18
     aoe:
@@ -17427,7 +17427,7 @@ mob_skills:
 
   chokehold:
     id:         3365
-    animation:   327
+    animation:  2375
     ready_time: 1000
     range:        18
     aoe:
@@ -17436,7 +17436,7 @@ mob_skills:
 
   zap:
     id:         3366
-    animation:   328
+    animation:  2376
     ready_time: 1000
     range:        18
     aoe:
@@ -17446,7 +17446,7 @@ mob_skills:
   shrieking_gale_3367:
     id:         3367
     name:       shrieking_gale
-    animation:  329
+    animation:  2377
     ready_time: 1000
     range:      18
     aoe:
@@ -17455,7 +17455,7 @@ mob_skills:
 
   undulating_shockwave:
     id:         3368
-    animation:   330
+    animation:  2378
     ready_time: 1000
     range:        18
     aoe:
@@ -17464,7 +17464,7 @@ mob_skills:
 
   cesspool:
     id:         3372
-    animation:   334
+    animation:  2382
     ready_time: 1000
     range:        18
     aoe:
@@ -17473,7 +17473,7 @@ mob_skills:
 
   fetid_eddies:
     id:         3373
-    animation:   335
+    animation:  2383
     ready_time: 1000
     range:        18
     aoe:
@@ -17482,7 +17482,7 @@ mob_skills:
 
   nullifying_rain:
     id:         3374
-    animation:   336
+    animation:  2384
     ready_time: 1000
     range:        18
     aoe:
@@ -17491,7 +17491,7 @@ mob_skills:
 
   noyade:
     id:         3375
-    animation:   337
+    animation:  2385
     ready_time: 1000
     range:        18
     aoe:
@@ -17509,7 +17509,7 @@ mob_skills:
 
   start_from_scratch:
     id:         3380
-    animation:   342
+    animation:  2390
     ready_time: 1000
     range:        18
     aoe:
@@ -17518,7 +17518,7 @@ mob_skills:
 
   frenzied_thrust:
     id:         3381
-    animation:   343
+    animation:  2391
     ready_time: 1000
     range:        18
     aoe:
@@ -17527,7 +17527,7 @@ mob_skills:
 
   sinners_cross:
     id:         3382
-    animation:   344
+    animation:  2392
     ready_time: 1000
     range:        18
     aoe:
@@ -17536,7 +17536,7 @@ mob_skills:
 
   open_coffin:
     id:         3383
-    animation:   345
+    animation:  2393
     ready_time: 1000
     range:        18
     aoe:
@@ -17545,7 +17545,7 @@ mob_skills:
 
   ravenous_assault:
     id:         3384
-    animation:   346
+    animation:  2394
     ready_time: 1000
     range:        18
     aoe:
@@ -17554,7 +17554,7 @@ mob_skills:
 
   hemocladis:
     id:         3385
-    animation:   347
+    animation:  2395
     ready_time: 1000
     range:        18
     aoe:
@@ -17793,30 +17793,30 @@ mob_skills:
 
   fast_blade:
     id:        3431
-    animation:  379
+    animation: 2427
 
   savage_blade_3432:
     id:         3432
     name:       savage_blade
-    animation:  380
+    animation:  2428
     skillchain: [fragmentation, scission]
 
   tachi_kamai:
     id:        3434
-    animation:  385
+    animation: 2433
 
   iainuki:
     id:        3435
-    animation:  386
+    animation: 2434
 
   tachi_goten:
     id:        3436
-    animation:  383
+    animation: 2431
 
   tachi_kasha_3437:
     id:         3437
     name:       tachi_kasha
-    animation:  384
+    animation:  2432
     skillchain: [fusion, compression]
 
   dragon_breath_3:
@@ -17851,49 +17851,49 @@ mob_skills:
 
   dynastic_gravitas:
     id:        3451 # Arciela
-    animation:  184
+    animation: 2232
 
   illustrious_aid:
     id:        3452
-    animation:  304
+    animation: 2352
 
   guiding_light:
     id:        3453
-    animation:  304
+    animation: 2352
 
   coming_up_roses:
     id:        3454
-    animation:  420
+    animation: 2468
 
   unnamed_3455:
     id:        3455
     name:      ''
-    animation: 199
+    animation: 2247
 
   unnamed_3456:
     id:        3456
     name:      ''
-    animation: 200
+    animation: 2248
 
   unnamed_3457:
     id:        3457
     name:      ''
-    animation: 201
+    animation: 2249
 
   unnamed_3458:
     id:        3458
     name:      ''
-    animation: 202
+    animation: 2250
 
   unnamed_3459:
     id:        3459
     name:      ''
-    animation: 203
+    animation: 2251
 
   unnamed_3460:
     id:        3460
     name:      ''
-    animation: 204
+    animation: 2252
 
   paralyzing_microtube:
     id:         3466                        # Adelheid
@@ -18042,48 +18042,48 @@ mob_skills:
 
   lunatic_voice:
     id:        3511
-    animation:  451
+    animation: 2499
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 7}
 
   sonic_buffet:
     id:        3512
-    animation:  452
+    animation: 2500
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
 
   entice:
     id:        3513
-    animation:  453
+    animation: 2501
 
   hysteric_assault:
     id:        3514
-    animation:  455
+    animation: 2503
 
   clarsach_call:
     id:        3515
-    animation:  454
+    animation: 2502
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
 
   infected_leech:
     id:        3516
-    animation:  461
+    animation: 2509
 
   gloom_spray:
     id:        3517
-    animation:  462
+    animation: 2510
 
   null_blast:
     id:        3538
-    animation:  474
+    animation: 2522
 
   hysteroanima:
     id:         3539
-    animation:  1093
+    animation:  1094
     ready_time: 0
     target:     [self]
     flags:      [no_tp_cost]
@@ -18132,43 +18132,43 @@ mob_skills:
 
   amatsu_fuga:
     id:        3556
-    animation:  488
+    animation: 2536
 
   amatsu_hanadoki:
     id:        3558
-    animation:  489
+    animation: 2537
 
   amatsu_choun:
     id:        3559
-    animation:  490
+    animation: 2538
 
   amatsu_gachirin:
     id:        3560
-    animation:  491
+    animation: 2539
 
   beclouding_dust:
     id:        3567
-    animation:  476
+    animation: 2524
 
   unnamed_3613:
     id:        3613
     name:      ''
-    animation: 295
+    animation: 2343
 
   unnamed_3614:
     id:        3614
     name:      ''
-    animation: 296
+    animation: 2344
 
   unnamed_3615:
     id:        3615
     name:      ''
-    animation: 297
+    animation: 2345
 
   unnamed_3616:
     id:        3616
     name:      ''
-    animation: 298
+    animation: 2346
 
   feast_of_arrows_3617:
     id:        3617            # Capture shows 299. Adding 2048 for it to work properly.
@@ -18224,17 +18224,17 @@ mob_skills:
   unnamed_3628:
     id:        3628
     name:      ''
-    animation: 339
+    animation: 2387
 
   unnamed_3629:
     id:        3629
     name:      ''
-    animation: 340
+    animation: 2388
 
   unnamed_3630:
     id:        3630
     name:      ''
-    animation: 341
+    animation: 2389
 
   start_from_scratch_3631:
     id:        3631
@@ -18244,7 +18244,7 @@ mob_skills:
   frenzied_thrust_3632:
     id:        3632
     name:      frenzied_thrust
-    animation: 343
+    animation: 2391
 
   sinners_cross_3633:
     id:        3633          # Capture shows 344. Adding 2048 for it to work properly.
@@ -18254,7 +18254,7 @@ mob_skills:
   open_coffin_3634:
     id:        3634
     name:      open_coffin
-    animation: 345
+    animation: 2393
 
   ravenous_assault_3635:
     id:        3635
@@ -18360,33 +18360,33 @@ mob_skills:
   unnamed_3659:
     id:        3659
     name:      ''
-    animation: 387
+    animation: 2435
 
   unnamed_3660:
     id:        3660
     name:      ''
-    animation: 388
+    animation: 2436
 
   unnamed_3661:
     id:        3661
     name:      ''
-    animation: 389
+    animation: 2437
 
   baneful_blades:
     id:        3662 # Rosulatia
-    animation:  390
+    animation: 2438
 
   wildwood_indignation:
     id:        3663
-    animation:  391
+    animation: 2439
 
   dryads_kiss:
     id:        3664
-    animation:  392
+    animation: 2440
 
   sepraved_dandia:
     id:        3665
-    animation:  394
+    animation: 2442
 
   matriarchal_fiat:
     id:        3666
@@ -18395,17 +18395,17 @@ mob_skills:
   unnamed_3673:
     id:        3673
     name:      ''
-    animation: 284
+    animation: 2332
 
   unnamed_3674:
     id:        3674
     name:      ''
-    animation: 285
+    animation: 2333
 
   unnamed_3675:
     id:        3675
     name:      ''
-    animation: 286
+    animation: 2334
 
   vehement_resolution_3676:
     id:        3676
@@ -18415,17 +18415,17 @@ mob_skills:
   camaraderie_of_the_crevasse_3677:
     id:        3677
     name:      camaraderie_of_the_crevasse
-    animation: 288
+    animation: 2336
 
   into_the_light_3678:
     id:        3678
     name:      into_the_light
-    animation: 289
+    animation: 2337
 
   arduous_decision_3679:
     id:        3679
     name:      arduous_decision
-    animation: 290
+    animation: 2338
 
   i_12_blades_of_remorse_3680:
     id:        3680
@@ -18435,17 +18435,17 @@ mob_skills:
   unnamed_3681:
     id:        3681
     name:      ''
-    animation: 272
+    animation: 2320
 
   unnamed_3682:
     id:        3682
     name:      ''
-    animation: 273
+    animation: 2321
 
   unnamed_3683:
     id:        3683
     name:      ''
-    animation: 274
+    animation: 2322
 
   aurous_charge_3684:
     id:        3684          # Capture shows 275. Adding 2048 for it to work properly.
@@ -18498,58 +18498,58 @@ mob_skills:
   unnamed_3693:
     id:        3693
     name:      ''
-    animation: 396
+    animation: 2444
 
   unnamed_3694:
     id:        3694
     name:      ''
-    animation: 397
+    animation: 2445
 
   unnamed_3695:
     id:        3695
     name:      ''
-    animation: 398
+    animation: 2446
 
   unnamed_3696:
     id:        3696
     name:      ''
-    animation: 399
+    animation: 2447
 
   ascension:
     id:        3697
-    animation:  400
+    animation: 2448
 
   descension:
     id:        3698
-    animation:  401
+    animation: 2449
 
   expunge_magic:
     id:        3699
-    animation:  402
+    animation: 2450
 
   harmonic_displacement:
     id:        3700
-    animation:  403
+    animation: 2451
 
   sight_unseen:
     id:        3701
-    animation:  404
+    animation: 2452
 
   darkest_hour:
     id:        3702
-    animation:  405
+    animation: 2453
 
   unceasing_dread:
     id:        3703
-    animation:  406
+    animation: 2454
 
   dignified_awe:
     id:        3704
-    animation:  407
+    animation: 2455
 
   naakuals_vengeance:
     id:        3705
-    animation:  408
+    animation: 2456
 
   # Trust: AAHM
   cross_reaver_3:
@@ -18620,7 +18620,7 @@ mob_skills:
   calamity_3716:
     id:         3716                  # AAMR
     name:       calamity
-    animation:  3460
+    animation:  645
     skillchain: [scission, impaction]
 
   havoc_spiral_3717:
@@ -18684,34 +18684,34 @@ mob_skills:
   amatsu_fuga_3732:
     id:        3732
     name:      amatsu_fuga
-    animation: 488
+    animation: 2536
 
   amatsu_kyori:
     id:        3733
-    animation:  492
+    animation: 2540
 
   amatsu_hanadoki_3734:
     id:        3734
     name:      amatsu_hanadoki
-    animation: 489
+    animation: 2537
 
   amatsu_choun_3735:
     id:        3735
     name:      amatsu_choun
-    animation: 490
+    animation: 2538
 
   amatsu_gachirin_3736:
     id:        3736
     name:      amatsu_gachirin
-    animation: 491
+    animation: 2539
 
   amatsu_suien:
     id:        3737
-    animation:  493
+    animation: 2541
 
   rise_from_ashes:
     id:        3738
-    animation:  516
+    animation: 2564
 
   # Trust: Shantotto II
   auto_attack_shantotto_ii:
@@ -18742,38 +18742,38 @@ mob_skills:
 
   shearing_undulation:
     id:        3750
-    animation:  509
+    animation: 2557
 
   celling_rupture:
     id:        3751
-    animation:  510
+    animation: 2558
 
   destitution:
     id:        3752
-    animation:  511
+    animation: 2559
 
   primordial_surge:
     id:        3754
-    animation:  513
+    animation: 2561
 
   waning_vigor:
     id:        3755
-    animation:  514
+    animation: 2562
 
   phototrophic_blessing_3813:
     id:        3813                  # Ygnas
     name:      phototrophic_blessing
-    animation: 116
+    animation: 2164
 
   phototrophic_wrath_3814:
     id:        3814
     name:      phototrophic_wrath
-    animation: 117
+    animation: 2165
 
   deific_gambol_3815:
     id:        3815
     name:      deific_gambol
-    animation: 118
+    animation: 2166
 
   # Jug Pet skills
   foot_kick_3:
@@ -19422,7 +19422,7 @@ mob_skills:
 
   venom_shower_jugpet:
     id:        3952
-    animation: 1778
+    animation: 2614
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
@@ -19573,7 +19573,7 @@ mob_skills:
 
   hi_potion:
     id:         4233
-    animation:  2597
+    animation:  2598
     ready_time: 1000
     target:     [self, player_party]
     range:      14
