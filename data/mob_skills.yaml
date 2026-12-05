@@ -18081,14 +18081,14 @@ mob_skills:
     id:        3538
     animation: 2522
 
-  hysteroanima:
+  psychoanima:
     id:         3539
     animation:  1094
     ready_time: 0
     target:     [self]
     flags:      [no_tp_cost]
 
-  psychoanima:
+  hysteroanima:
     id:         3540
     animation:  1094
     ready_time: 0
@@ -18384,7 +18384,7 @@ mob_skills:
     id:        3664
     animation: 2440
 
-  sepraved_dandia:
+  depraved_dandia:
     id:        3665
     animation: 2442
 
