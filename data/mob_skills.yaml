@@ -1991,7 +1991,7 @@ mob_skills:
     animation:  201
     ready_time: 0
     range:      15
-    knockback:  4
+    knockback:  7
 
   silence_gas_1:
     id:        314
@@ -2296,6 +2296,7 @@ mob_skills:
   grapple:
     id:        363
     animation: 831
+    knockback:   1
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 12.5}
@@ -2534,7 +2535,7 @@ mob_skills:
   dread_dive:
     id:        401
     animation: 145
-    knockback:   1
+    knockback:   2
 
   feather_barrier:
     id:        402
@@ -4122,7 +4123,6 @@ mob_skills:
     id:         639
     animation:  383
     ready_time: 800
-    knockback:    2
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 20}
@@ -4316,6 +4316,7 @@ mob_skills:
   kick_back:
     id:        668
     animation: 412
+    knockback:   3
 
   implosion:
     id:         669
@@ -4366,7 +4367,7 @@ mob_skills:
     id:          675
     animation:   419
     ready_time: 1000
-    knockback:     1
+    knockback:     2
 
   ice_break_1:
     id:         676
@@ -4441,7 +4442,7 @@ mob_skills:
     id:        685
     animation: 429
     range:      15
-    knockback:   2
+    knockback:   1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
@@ -4766,7 +4767,7 @@ mob_skills:
     id:        748
     name:      vanity_drive
     animation: 906
-    knockback: 1
+    knockback: 2
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 10}
@@ -6049,6 +6050,7 @@ mob_skills:
     id:         932
     animation:  634
     ready_time: 500
+    knockback:    2
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
@@ -6751,7 +6753,7 @@ mob_skills:
     id:         1035 # Ullikummi knockback heavy strike
     animation:   736
     ready_time: 1000
-    knockback:     1
+    knockback:     7
 
   maats_bash:
     id:         1036
@@ -8080,7 +8082,7 @@ mob_skills:
     id:         1275
     animation:   920
     ready_time: 1000
-    knockback:     1
+    knockback:     3
 
   promyvion_brume_2:
     id:         1276
@@ -8332,6 +8334,7 @@ mob_skills:
     animation:  654
     ready_time: 1000
     range:      23
+    knockback:  4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 23}
@@ -9580,6 +9583,7 @@ mob_skills:
     animation:  1085
     ready_time: 2000
     range:        10
+    knockback:     7
 
   laser_shower:
     id:         1527
@@ -10016,7 +10020,6 @@ mob_skills:
     name:       damnation_dive_nm
     animation:  343
     ready_time: 2000
-    knockback:  1
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 12.5}
@@ -10534,6 +10537,7 @@ mob_skills:
     name:       heavy_strike
     animation:  419
     ready_time: 1000
+    knockback:  2
 
   ice_break_2:
     id:         1650
@@ -11156,7 +11160,7 @@ mob_skills:
   overthrow:
     id:        1742
     animation: 1231
-    knockback:    6
+    knockback:    5
 
   rock_smash:
     id:        1743
@@ -11266,7 +11270,6 @@ mob_skills:
     id:        1765
     name:      gusting_gouge
     animation: 1252
-    knockback: 3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 7}
@@ -11490,6 +11493,7 @@ mob_skills:
   sledgehammer:
     id:        1802
     animation: 1351
+    knockback:    3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 12}
@@ -11702,6 +11706,7 @@ mob_skills:
     animation:  1311
     ready_time: 2000
     range:        12
+    knockback:     6
 
   nerve_gas:
     id:         1836
@@ -11764,7 +11769,7 @@ mob_skills:
     id:        1895
     name:      overthrow
     animation: 1242
-    knockback: 6
+    knockback: 5
 
   rock_smash_1896:
     id:        1896
@@ -11967,6 +11972,7 @@ mob_skills:
   shibaraku:
     id:        1936 # need correct animation & timings
     animation: 1299
+    knockback:    2
 
   warp_out_gessho:
     id:         1938
@@ -12517,7 +12523,7 @@ mob_skills:
     id:        2039
     animation: 1388
     range:       15
-    knockback:    2
+    knockback:    3
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
@@ -12595,7 +12601,7 @@ mob_skills:
     id:        2050
     animation: 1393
     range:       15
-    knockback:    2
+    knockback:    3
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
@@ -12754,7 +12760,7 @@ mob_skills:
     id:        2081
     name:      hammer-go-round
     animation: 1422
-    knockback: 3
+    knockback: 5
 
   drop_hammer:
     id:        2083
@@ -12781,6 +12787,7 @@ mob_skills:
   meteoric_impact:
     id:        2091 # Zazarg
     animation: 1430
+    knockback:    5
 
   scouring_bubbles:
     id:         2092                   # Mihli
@@ -12798,6 +12805,7 @@ mob_skills:
     id:         2095
     animation:  1437
     ready_time: 1000
+    knockback:     3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 16}
@@ -12806,6 +12814,7 @@ mob_skills:
     id:         2096
     animation:  1438
     ready_time: 1000
+    knockback:     3
     aoe:
       affects: [hostile]
       cone:    {origin: rear, distance: 16}
@@ -12824,6 +12833,7 @@ mob_skills:
     name:       batterhorn
     animation:  1437
     ready_time: 1000
+    knockback:  3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 16}
@@ -12861,6 +12871,7 @@ mob_skills:
   crippling_slam:
     id:        2104
     animation: 1436
+    knockback:    3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 15}
@@ -12901,6 +12912,7 @@ mob_skills:
     animation:  1454
     ready_time: 1000
     range:        20
+    knockback:     5
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 20}
@@ -12960,6 +12972,7 @@ mob_skills:
     animation:  1461
     ready_time: 1000
     range:        15
+    knockback:     5
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
@@ -13530,6 +13543,7 @@ mob_skills:
   kamaitachi:
     id:        2269 # need id verification & correct animation
     animation: 1622
+    knockback:    5
 
   immortal_shield_2289:
     id:        2289
@@ -14101,6 +14115,7 @@ mob_skills:
   cytokinesis:
     id:        2514
     animation: 1773
+    knockback:    7
 
   phason_beam:
     id:         2515
@@ -14147,6 +14162,7 @@ mob_skills:
     animation:  1758
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -14373,6 +14389,7 @@ mob_skills:
   acrid_stream:
     id:        2562
     animation: 1794
+    knockback:    3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 8}
@@ -14485,7 +14502,7 @@ mob_skills:
     animation:  1805
     ready_time: 3000
     range:        15
-    knockback:     1
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
@@ -14565,6 +14582,7 @@ mob_skills:
     animation:  1820
     ready_time: 1000
     range:        18
+    knockback:     5
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -14633,6 +14651,7 @@ mob_skills:
     animation:  1810
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -14642,6 +14661,7 @@ mob_skills:
     animation:  1811
     ready_time: 1000
     range:        18
+    knockback:     5
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -15051,6 +15071,7 @@ mob_skills:
     animation:  1905
     ready_time: 1000
     range:        18
+    knockback:     3
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -15174,6 +15195,7 @@ mob_skills:
     id:         2751
     animation:  1925
     ready_time: 1000
+    knockback:     3
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 12}
@@ -15565,6 +15587,7 @@ mob_skills:
     animation:  2008
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -15583,6 +15606,7 @@ mob_skills:
     animation:  2010
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -15691,6 +15715,7 @@ mob_skills:
     id:         2894
     animation:  2032
     ready_time: 0
+    knockback:  5
     skillchain: [fusion]
 
   knuckle_sandwich:
@@ -15894,6 +15919,7 @@ mob_skills:
     animation:  2170
     ready_time: 1000
     range:        18
+    knockback:     5
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16331,6 +16357,7 @@ mob_skills:
     animation:  2147
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16340,6 +16367,7 @@ mob_skills:
     animation:  2148
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16504,6 +16532,7 @@ mob_skills:
     animation:  2236
     ready_time: 1000
     range:        18
+    knockback:     7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16636,6 +16665,7 @@ mob_skills:
     animation:  2261
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16818,6 +16848,7 @@ mob_skills:
     animation:  2338
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16828,6 +16859,7 @@ mob_skills:
     animation:  2339
     ready_time: 1000
     range:      18
+    knockback:  7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16846,6 +16878,7 @@ mob_skills:
     animation:  2324
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -16864,6 +16897,7 @@ mob_skills:
     animation:  2326
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17003,6 +17037,7 @@ mob_skills:
     animation:  2300
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17021,6 +17056,7 @@ mob_skills:
     animation:  2302
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17135,7 +17171,6 @@ mob_skills:
     id:         3257
     name:       shibaraku
     animation:  1299
-    knockback:  1
     skillchain: [darkness, gravitation]
     aoe:
       affects: [hostile]
@@ -17273,6 +17308,7 @@ mob_skills:
     animation:  2349
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17412,6 +17448,7 @@ mob_skills:
     animation:  2373
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17430,6 +17467,7 @@ mob_skills:
     animation:  2375
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17449,6 +17487,7 @@ mob_skills:
     animation:  2377
     ready_time: 1000
     range:      18
+    knockback:  7
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17467,6 +17506,7 @@ mob_skills:
     animation:  2382
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17476,6 +17516,7 @@ mob_skills:
     animation:  2383
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17566,6 +17607,7 @@ mob_skills:
     animation:  2399
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17629,6 +17671,7 @@ mob_skills:
     animation:  2410
     ready_time: 1000
     range:        18
+    knockback:     4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17638,6 +17681,7 @@ mob_skills:
     animation:  2411
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17710,6 +17754,7 @@ mob_skills:
     animation:  2419
     ready_time: 1000
     range:        18
+    knockback:     1
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
@@ -17921,7 +17966,7 @@ mob_skills:
   great_wheel:
     id:         3470                      # Mildaurion
     animation:  2493
-    knockback:  1
+    knockback:  2
     skillchain: [fragmentation, scission]
     aoe:
       affects: [hostile]
@@ -18050,6 +18095,7 @@ mob_skills:
   sonic_buffet:
     id:        3512
     animation: 2500
+    knockback:    4
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 7}
@@ -18610,6 +18656,7 @@ mob_skills:
     name:       shield_strike
     animation:  638
     ready_time: 0
+    knockback:  2
 
   rampage_3715:
     id:         3715       # AAMR
@@ -18993,6 +19040,7 @@ mob_skills:
   rhino_attack_jugpet:
     id:        3877
     animation:   84
+    knockback:    1
 
   rhino_guard_jugpet:
     id:        3878
@@ -19152,6 +19200,7 @@ mob_skills:
   sudden_lunge_jugpet:
     id:        3904
     animation: 1576
+    knockback:    3
 
   spiral_spin_jugpet:
     id:        3905
@@ -19257,6 +19306,7 @@ mob_skills:
   beak_lunge_jugpet:
     id:        3923
     animation: 1161
+    knockback:    5
 
   intimidate_jugpet:
     id:        3924
@@ -19281,6 +19331,7 @@ mob_skills:
     id:         3927
     animation:  2168
     ready_time: 1000
+    knockback:     4
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 7}
@@ -19298,6 +19349,7 @@ mob_skills:
     id:         3929
     animation:  2233
     ready_time: 1000
+    knockback:     4
     aoe:
       affects: [hostile]
       cone:    {origin: front, distance: 7}
