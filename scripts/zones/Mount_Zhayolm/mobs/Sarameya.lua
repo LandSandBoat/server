@@ -71,7 +71,7 @@ entity.onMobFight = function(mob, target)
     end
 
     if useChainspell then
-        mob:useMobAbility(692) -- Chainspell
+        mob:useMobAbility(xi.mobSkill.CHAINSPELL_1)
         mob:setMobMod(xi.mobMod.GA_CHANCE, 100)
     end
 

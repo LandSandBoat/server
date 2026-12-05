@@ -61,11 +61,11 @@ local astralFlowPets = function()
                     petArg:getSpecies() == xi.mobSpecies.XZOMIT or -- xzomit
                     petArg:getSpecies() == xi.mobSpecies.XZOMIT_CHILD    -- xzomit child
                 then
-                    petArg:useMobAbility(xi.mobskill.MANTLE_PIERCE)
+                    petArg:useMobAbility(xi.mobSkill.MANTLE_PIERCE)
                 elseif petArg:getSpecies() == xi.mobSpecies.HPEMDE then -- hpemde
-                    petArg:useMobAbility(xi.mobskill.SINUATE_RUSH)
+                    petArg:useMobAbility(xi.mobSkill.SINUATE_RUSH)
                 elseif petArg:getSpecies() == xi.mobSpecies.PHUABO then -- Phuabo
-                    petArg:useMobAbility(xi.mobskill.AERIAL_COLLISION)
+                    petArg:useMobAbility(xi.mobSkill.AERIAL_COLLISION)
                 end
             end)
         end

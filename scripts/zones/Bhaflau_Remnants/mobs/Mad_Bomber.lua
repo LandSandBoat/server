@@ -28,7 +28,7 @@ entity.onMobFight = function(mob, target)
             mob:addImmunity(xi.immunity.DARK_SLEEP)
             mob:addImmunity(xi.immunity.STUN)
             mob:addImmunity(xi.immunity.TERROR)
-            mob:useMobAbility(597)
+            mob:useMobAbility(xi.mobSkill.SELF_DESTRUCT_BOMB_BIG)
             mob:setLocalVar('timeUp', 1)
         else
             mob:setLocalVar('shifttime', shifttime + 20)

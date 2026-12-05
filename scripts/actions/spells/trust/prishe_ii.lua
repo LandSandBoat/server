@@ -36,7 +36,7 @@ spellObject.onMobSpawn = function(mob)
     -- https://ffxiclopedia.fandom.com/wiki/Trust:_Prishe_II
 
     mob:addListener('WEAPONSKILL_USE', 'PRISHE_II_WEAPONSKILL_USE', function(mobArg, target, skill, tp, action, damage)
-        if skill:getID() == 3234 then -- Nullifying Dropkick
+        if skill:getID() == xi.mobSkill.NULLIFYING_DROPKICK then
             -- Welcome to Painville!
             xi.trust.message(mobArg, xi.trust.messageOffset.SPECIAL_MOVE_1)
         end

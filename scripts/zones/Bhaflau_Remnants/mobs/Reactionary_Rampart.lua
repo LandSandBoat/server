@@ -63,7 +63,7 @@ entity.onMobFight = function(mob, target)
 
             if not pet:isSpawned() then
                 mob:setLocalVar('spawn', petid)
-                mob:useMobAbility(2034)
+                mob:useMobAbility(xi.mobSkill.REINFORCEMENTS)
                 break
             end
 

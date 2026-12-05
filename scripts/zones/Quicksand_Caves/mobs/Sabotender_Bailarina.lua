@@ -38,9 +38,9 @@ entity.onMobFight = function(mob, target)
         local move = math.randomInt(1, 2)
 
         if move == 1 and (currentTime >= 6 and currentTime <= 18) then -- photosynthesis during daytime only
-            mob:useMobAbility(304)
+            mob:useMobAbility(xi.mobSkill.PHOTOSYNTHESIS_1)
         else
-            mob:useMobAbility(322)
+            mob:useMobAbility(xi.mobSkill.THOUSAND_NEEDLES_1)
         end
 
         mob:setLocalVar('1000', 2)
@@ -48,9 +48,9 @@ entity.onMobFight = function(mob, target)
         local move = math.randomInt(1, 2)
 
         if move == 1 and (currentTime >= 6 and currentTime <= 18) then
-            mob:useMobAbility(304)
+            mob:useMobAbility(xi.mobSkill.PHOTOSYNTHESIS_1)
         else
-            mob:useMobAbility(322)
+            mob:useMobAbility(xi.mobSkill.THOUSAND_NEEDLES_1)
         end
 
         mob:setLocalVar('1000', 1)
@@ -58,9 +58,9 @@ entity.onMobFight = function(mob, target)
         local move = math.randomInt(1, 2)
 
         if move == 1 and (currentTime >= 6 and currentTime <= 18) then
-            mob:useMobAbility(304)
+            mob:useMobAbility(xi.mobSkill.PHOTOSYNTHESIS_1)
         else
-            mob:useMobAbility(322)
+            mob:useMobAbility(xi.mobSkill.THOUSAND_NEEDLES_1)
         end
 
         mob:setLocalVar('1000', 0)

@@ -28,7 +28,7 @@ describe('Pet cleanup', function()
         fafnir:spawn()
         fafnir:updateClaim(player)
         fafnir:setTP(3000)
-        fafnir:useMobAbility(952, pet, 2000) -- Spike Flail
+        fafnir:useMobAbility(xi.mobSkill.SPIKE_FLAIL_1, pet, 2000)
         xi.test.world:tickEntity(fafnir)
         assert(fafnir:getCurrentAction() == xi.action.category.MOBABILITY_USING,
             'Fafnir did not ready Spike Flail')

@@ -228,11 +228,11 @@ local function findPendingMob(aliveShikarees)
             shikareeMob:getLocalVar('scPendingTime') > 0 and
             GetSystemTime() >= shikareeMob:getLocalVar('scPendingTime')
         then
-            return shikareeMob, shikareeMob:getLocalVar('scSkill')
+            return shikareeMob
         end
     end
 
-    return nil, 0
+    return nil
 end
 
 -- Check if both shikarees have completed their skills
@@ -256,7 +256,7 @@ local function executeSkillChain(battlefield, offsetID, scLeaderID, aliveShikare
     local scTarget    = scLeaderMob and scLeaderMob:getTarget() or nil
 
     -- Find and execute pending skill
-    local pendingMob, pendingSkill = findPendingMob(aliveShikarees)
+    local pendingMob = findPendingMob(aliveShikarees)
 
     if pendingMob then
         local target = scTarget or pendingMob:getTarget()
@@ -266,7 +266,7 @@ local function executeSkillChain(battlefield, offsetID, scLeaderID, aliveShikare
                 pendingMob:updateEnmity(scTarget)
             end
 
-            pendingMob:useMobAbility(pendingSkill, target)
+            pendingMob:useMobAbility(pendingMob:getLocalVar('scSkill'), target)
         end
     end
 
