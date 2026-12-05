@@ -23,6 +23,7 @@
 
 #include <common/database/query_validation.h>
 
+#include <array>
 #include <cstddef>
 #include <string_view>
 
@@ -85,6 +86,42 @@ struct SelectedQuery
 };
 
 } // namespace detail
+
+// A buffer for query text joined at compile time. Keep it in static storage, since a Query only views it.
+template <std::size_t N>
+struct QueryText
+{
+    char text[N]{};
+};
+
+template <std::size_t Count>
+consteval auto textSize(const std::array<std::string_view, Count>& parts) -> std::size_t
+{
+    auto size = std::size_t{ 1 };
+    for (const auto part : parts)
+    {
+        size += part.size();
+    }
+
+    return size;
+}
+
+// Use as joinText<textSize(parts)>(parts), with parts a constexpr array.
+template <std::size_t N, std::size_t Count>
+consteval auto joinText(const std::array<std::string_view, Count>& parts) -> QueryText<N>
+{
+    auto out = QueryText<N>{};
+    auto pos = std::size_t{ 0 };
+    for (const auto part : parts)
+    {
+        for (const auto c : part)
+        {
+            out.text[pos++] = c;
+        }
+    }
+
+    return out;
+}
 
 // Marks a query picked at runtime, such as from a table, so its argument count is checked when it runs.
 [[nodiscard]] constexpr auto selected(const Query query) noexcept -> detail::SelectedQuery

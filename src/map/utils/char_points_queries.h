@@ -254,40 +254,6 @@ inline constexpr auto charPointsColumns = std::to_array<CharPointsColumn>({
 namespace detail
 {
 
-template <std::size_t N>
-struct QueryText
-{
-    char text[N]{};
-};
-
-template <std::size_t Count>
-consteval auto textSize(const std::array<std::string_view, Count>& parts) -> std::size_t
-{
-    auto size = std::size_t{ 1 };
-    for (const auto part : parts)
-    {
-        size += part.size();
-    }
-
-    return size;
-}
-
-template <std::size_t N, std::size_t Count>
-consteval auto joinText(const std::array<std::string_view, Count>& parts) -> QueryText<N>
-{
-    auto out = QueryText<N>{};
-    auto pos = std::size_t{ 0 };
-    for (const auto part : parts)
-    {
-        for (const auto c : part)
-        {
-            out.text[pos++] = c;
-        }
-    }
-
-    return out;
-}
-
 template <std::size_t I>
 struct ColumnQueryText
 {
@@ -296,9 +262,9 @@ struct ColumnQueryText
     static constexpr auto updateParts = std::array<std::string_view, 3>{ "UPDATE char_points SET ", name, " = ? WHERE charid = ?" };
     // The columns are unsigned, so sign the value first or a debit fails out of range.
     static constexpr auto addParts = std::array<std::string_view, 5>{ "UPDATE char_points SET ", name, " = LEAST(GREATEST(CAST(", name, " AS SIGNED) + ?, 0), ?) WHERE charid = ?" };
-    static constexpr auto select   = joinText<textSize(selectParts)>(selectParts);
-    static constexpr auto update   = joinText<textSize(updateParts)>(updateParts);
-    static constexpr auto add      = joinText<textSize(addParts)>(addParts);
+    static constexpr auto select   = db::joinText<db::textSize(selectParts)>(selectParts);
+    static constexpr auto update   = db::joinText<db::textSize(updateParts)>(updateParts);
+    static constexpr auto add      = db::joinText<db::textSize(addParts)>(addParts);
 
     // Validated one column at a time. Every column in one constant expression exceeds Clang's step limit.
     static constexpr auto selectQuery = db::Query(select.text);
