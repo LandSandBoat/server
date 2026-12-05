@@ -104,6 +104,14 @@ describe('Conflict (Ballista) item restriction', function()
         player:addItem(antidote, 4)
     end)
 
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
+    end)
+
     it('refuses a normal item during a restricted match', function()
         startMatch(true)
 

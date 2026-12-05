@@ -9,6 +9,32 @@ xi = xi or {}
 xi.conflict = xi.conflict or {}
 xi.conflict.rook = xi.conflict.rook or {}
 
+-- The JP wiki puts a throw at about 5 yalms, inside the engine's 6 yalm trigger range.
+local rookThrowRange = 5
+
+-- TODO: Capture needed. How long a rook takes to rise or sink.
+local riseMilliseconds = 8000
+
+-- Rook setAnimationSub values.
+-- TODO: Capture needed. Not checked against retail.
+local rookAnimationSub =
+{
+    EMERGING   = 69,
+    RAISED     = 70,
+    SUBMERGING = 71,
+    LOWERED    = 72,
+}
+
+-- Rook models, which fly the flags of the two sides.
+-- TODO: Capture needed. Not checked against retail.
+local rookModel =
+{
+    SAN_DORIA_WINDURST = 322,
+    SAN_DORIA_BASTOK   = 323,
+    BASTOK_WINDURST    = 324,
+    BLANK              = 325,
+}
+
 xi.conflict.rook.onTrigger = function(player, npc)
     local zoneInfo = xi.conflict.getZoneInfo(player:getZoneID())
     if not zoneInfo then
@@ -31,7 +57,7 @@ xi.conflict.rook.onTrigger = function(player, npc)
         return
     end
 
-    if player:checkDistance(npc) > xi.conflict.rookThrowRange then
+    if player:checkDistance(npc) > rookThrowRange then
         player:messageBasic(xi.msg.basic.TOO_FAR_AWAY, 0, 0, npc)
         return
     end
@@ -44,14 +70,15 @@ xi.conflict.rook.onTrigger = function(player, npc)
     end
 
     local currentTime = GetSystemTime()
-    if player:getLocalVar('[Conflict]NextScore') > currentTime then
+    if player:getLocalVar(xi.conflict.localVar.NEXT_SCORE) > currentTime then
         player:messageText(npc, zoneInfo.text.MUST_WAIT_SCORE, { showName = false })
         return
     end
 
-    player:setLocalVar('[Conflict]NextScore', currentTime + 5)
+    player:setLocalVar(xi.conflict.localVar.NEXT_SCORE, currentTime + 5)
 
     -- The event plays only for the rook whose index it is given. Retail sends 2 in param 1.
+    -- TODO: Capture needed. Retail also sends params 2, 3, 6 and 7.
     local rookIndex = 0
     for index, rook in ipairs(xi.conflict.getRookEntities(player:getZone())) do
         if rook:getID() == npc:getID() then
@@ -87,7 +114,7 @@ xi.conflict.rook.onEventFinish = function(player, csid, option, npc)
         not entry:canScore() or
         player:isDead() or
         npc:getStatus() ~= xi.status.NORMAL or
-        player:checkDistance(npc) > xi.conflict.rookThrowRange
+        player:checkDistance(npc) > rookThrowRange
     then
         return
     end
@@ -163,7 +190,7 @@ end
 xi.conflict.rook.emerge = function(rook, rookInfo)
     rook:clearActionQueue()
 
-    local currentPosIdx = rook:getLocalVar('PositionIndex')
+    local currentPosIdx = rook:getLocalVar(xi.conflict.localVar.POSITION_INDEX)
     local newPosIdx     = currentPosIdx
 
     if currentPosIdx == 0 then
@@ -176,33 +203,33 @@ xi.conflict.rook.emerge = function(rook, rookInfo)
         end
     end
 
-    rook:setLocalVar('PositionIndex', newPosIdx)
+    rook:setLocalVar(xi.conflict.localVar.POSITION_INDEX, newPosIdx)
 
     local newPos = rookInfo.pos[newPosIdx]
     rook:setPos(newPos[1], newPos[2], newPos[3], newPos[4])
     rook:setUntargetable(true)
-    rook:setAnimationSub(xi.conflict.rookAnimationSub.EMERGING)
-    rook:queue(8000, function(queuedRook)
+    rook:setAnimationSub(rookAnimationSub.EMERGING)
+    rook:queue(riseMilliseconds, function(queuedRook)
         queuedRook:setUntargetable(false)
-        queuedRook:setAnimationSub(xi.conflict.rookAnimationSub.RAISED)
+        queuedRook:setAnimationSub(rookAnimationSub.RAISED)
     end)
 end
 
 xi.conflict.rook.submerge = function(rook)
     rook:clearActionQueue()
     rook:setUntargetable(true)
-    rook:setAnimationSub(xi.conflict.rookAnimationSub.SUBMERGING)
-    rook:queue(8000, function(queuedRook)
-        queuedRook:setAnimationSub(xi.conflict.rookAnimationSub.LOWERED)
+    rook:setAnimationSub(rookAnimationSub.SUBMERGING)
+    rook:queue(riseMilliseconds, function(queuedRook)
+        queuedRook:setAnimationSub(rookAnimationSub.LOWERED)
     end)
 end
 
 -- Keyed by the sum of the two sides' allegiances.
 local rookModelMap =
 {
-    [5] = xi.conflict.rookModel.SAN_DORIA_BASTOK,
-    [6] = xi.conflict.rookModel.SAN_DORIA_WINDURST,
-    [7] = xi.conflict.rookModel.BASTOK_WINDURST,
+    [5] = rookModel.SAN_DORIA_BASTOK,
+    [6] = rookModel.SAN_DORIA_WINDURST,
+    [7] = rookModel.BASTOK_WINDURST,
 }
 
 xi.conflict.rook.setup = function(conflict)
@@ -213,7 +240,7 @@ xi.conflict.rook.setup = function(conflict)
     end
 
     local allegiance1, allegiance2 = conflict:getTeamAllegiances()
-    local modelId = rookModelMap[allegiance1 + allegiance2] or xi.conflict.rookModel.BLANK
+    local modelId = rookModelMap[allegiance1 + allegiance2] or rookModel.BLANK
 
     local startTime = conflict:getStartTime()
     local endTime   = conflict:getEndTime()
@@ -272,7 +299,7 @@ end
 
 xi.conflict.setRookVisibility = function(conflict, visible)
     local statusToSet  = visible and xi.status.NORMAL or xi.status.DISAPPEAR
-    local animationSub = visible and xi.conflict.rookAnimationSub.RAISED or xi.conflict.rookAnimationSub.LOWERED
+    local animationSub = visible and rookAnimationSub.RAISED or rookAnimationSub.LOWERED
 
     xi.conflict.forEachRook(conflict, function(rook)
         rook:setStatus(statusToSet)

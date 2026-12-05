@@ -35,6 +35,14 @@ describe('Conflict (Ballista) ad-hoc match', function()
         p1 = xi.test.world:spawnPlayer(playerConfig)
     end)
 
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
+    end)
+
     it('initializes an ad-hoc conflict on the zone', function()
         local conflict = startMatch()
 

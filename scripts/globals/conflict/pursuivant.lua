@@ -38,7 +38,7 @@ local loanByOption =
 
 -- The client picks the line it sends back, so every handler checks this again.
 xi.conflict.isEnlisted = function(player)
-    return player:getRank(player:getNation()) >= 3 and
+    return player:getRank(player:getNation()) >= xi.conflict.minimumRank and
         player:hasKeyItem(xi.keyItem.BALLISTA_LICENSE)
 end
 
@@ -77,7 +77,7 @@ xi.conflict.pursuivant.onEventUpdate = function(player, csid, option, npc)
 
     if
         csid ~= eventByZone[player:getZoneID()] or
-        option % 65536 ~= menu.TELEPORT
+        bit.band(option, 0xFFFF) ~= menu.TELEPORT
     then
         return
     end
@@ -88,24 +88,26 @@ xi.conflict.pursuivant.onEventUpdate = function(player, csid, option, npc)
 
     -- Reply 1 is "I am sorry, but I cannot teleport you at this time". The client waits for one.
     -- An Instaport cannot be spent from inside a match.
+    -- TODO: Capture needed. Event 69 also refuses below the level requirement.
+    -- TODO: Capture needed. Event 69 also refuses with under twenty-four hours left before the next match.
     if
         nextMatch.zoneId == 0 or
         not hasFare or
         player:getConflictEntry() or
         not xi.conflict.isEnlisted(player) or
-        player:getLocalVar('[Conflict]Teleporting') == 1
+        player:getLocalVar(xi.conflict.localVar.TELEPORTING) == 1
     then
         player:updateEvent(1)
         return
     end
 
     -- The fare is spent once the trip is under way, and the client can repeat the update before then.
-    player:setLocalVar('[Conflict]Teleporting', 1)
+    player:setLocalVar(xi.conflict.localVar.TELEPORTING, 1)
     player:updateEvent(0)
 
     -- Long enough for the client to finish the event it is still playing out.
     player:timer(2000, function(timedPlayer)
-        timedPlayer:setLocalVar('[Conflict]Teleporting', 0)
+        timedPlayer:setLocalVar(xi.conflict.localVar.TELEPORTING, 0)
         xi.conflict.teleportToZone(timedPlayer, nextMatch.zoneId)
     end)
 end
@@ -138,35 +140,26 @@ xi.conflict.pursuivant.field.setup = function(conflict)
         return
     end
 
-    local nation1, nation2 = conflict:getTeamNations()
+    local nations = {}
+    nations[1], nations[2] = conflict:getTeamNations()
 
-    local zone = conflict:getZone()
-    local p1   = xi.conflict.getPursuivantEntity(zone, nation1)
-    local p2   = xi.conflict.getPursuivantEntity(zone, nation2)
+    local zone        = conflict:getZone()
+    local pursuivants = {}
+    for team = 1, 2 do
+        pursuivants[team] = xi.conflict.getPursuivantEntity(zone, nations[team])
+    end
 
-    local timeline = conflict:getTimelineAt(conflict:getStartTime())
-    timeline:addEvent(function()
-        if p1 then
-            local pos = zoneInfo.pursuivants.pos[1]
-            p1:setPos(pos[1], pos[2], pos[3], pos[4])
-            p1:setStatus(xi.status.NORMAL)
-        end
-
-        if p2 then
-            local pos = zoneInfo.pursuivants.pos[2]
-            p2:setPos(pos[1], pos[2], pos[3], pos[4])
-            p2:setStatus(xi.status.NORMAL)
+    conflict:getTimelineAt(conflict:getStartTime()):addEvent(function()
+        for team, pursuivant in pairs(pursuivants) do
+            local pos = zoneInfo.pursuivants.pos[team]
+            pursuivant:setPos(pos[1], pos[2], pos[3], pos[4])
+            pursuivant:setStatus(xi.status.NORMAL)
         end
     end)
 
-    timeline = conflict:getTimelineAt(conflict:getEndTime())
-    timeline:addEvent(function()
-        if p1 then
-            p1:setStatus(xi.status.DISAPPEAR)
-        end
-
-        if p2 then
-            p2:setStatus(xi.status.DISAPPEAR)
+    conflict:getTimelineAt(conflict:getEndTime()):addEvent(function()
+        for _, pursuivant in pairs(pursuivants) do
+            pursuivant:setStatus(xi.status.DISAPPEAR)
         end
     end)
 end

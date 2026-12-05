@@ -154,6 +154,9 @@ end
 
 xi.conflict.diorama.sessions = xi.conflict.diorama.sessions or {}
 
+-- A reservation block runs two hours.
+local reservationSeconds = 2 * 60 * 60
+
 -- The Herald's posts A to D. x and z are the client's map markers, y where a Pursuivant lands you.
 xi.conflict.diorama.heraldPosts =
 {
@@ -175,12 +178,6 @@ xi.conflict.diorama.moveHerald = function(zone, spot)
     xi.conflict.getZoneInfo(zone:getID()).herald = { pos = post }
 end
 
-local function getSessionConflict(session)
-    local zone = GetZone(session.zoneId)
-
-    return zone and zone:getConflict()
-end
-
 -- Called when a reservation starts. levelCap is printed on the redbook at reservation, 0 uncapped.
 xi.conflict.diorama.openSession = function(zone, data)
     local session =
@@ -188,7 +185,7 @@ xi.conflict.diorama.openSession = function(zone, data)
         zoneId       = zone:getID(),
         mcId         = data.mcId,
         levelCap     = data.levelCap or 0,
-        reservedFrom = data.reservedFrom or GetSystemTime(), -- Unix seconds. A block runs two hours.
+        reservedFrom = data.reservedFrom or GetSystemTime(), -- Unix seconds.
         rules        = xi.conflict.diorama.defaultRules(),
         phase        = xi.conflict.diorama.phase.SETTING,
         roster       = {}, -- Character id to team index. Survives from one match to the next.
@@ -198,6 +195,28 @@ xi.conflict.diorama.openSession = function(zone, data)
     xi.conflict.diorama.moveHerald(zone, session.rules.heraldSpot)
 
     return session
+end
+
+-- The zone's session, or nil once its reservation block has run out. An expired session's match is
+-- concluded and the session cleared.
+xi.conflict.diorama.getSession = function(zoneId)
+    local session = xi.conflict.diorama.sessions[zoneId]
+    if
+        not session or
+        GetSystemTime() < session.reservedFrom + reservationSeconds
+    then
+        return session
+    end
+
+    xi.conflict.diorama.sessions[zoneId] = nil
+
+    local zone     = GetZone(zoneId)
+    local conflict = zone and zone:getConflict()
+    if conflict then
+        xi.conflict.diorama.conclude(session, conflict)
+    end
+
+    return nil
 end
 
 xi.conflict.diorama.setRule = function(session, name, value)
@@ -271,17 +290,17 @@ xi.conflict.diorama.openEntries = function(session)
     local rules = session.rules
 
     local isCreated = zone:initializeConflict({
-        team1            = xi.allegiance.WYVERNS,
-        team2            = xi.allegiance.GRIFFONS,
-        type             = rules.matchType,
-        levelCap         = session.levelCap,
-        restrictItems    = not rules.normalItems,
-        tempItemSize     = rules.tempItemCapacity,
-        initialTempItems = rules.tempItemDistribution,
+        team1             = xi.allegiance.WYVERNS,
+        team2             = xi.allegiance.GRIFFONS,
+        type              = rules.matchType,
+        levelCap          = session.levelCap,
+        restrictItems     = not rules.normalItems,
+        tempItemSize      = rules.tempItemCapacity,
+        initialTempItems  = rules.tempItemDistribution,
         maxPetrasPerScore = rules.scoringLimit,
-        paysRewards      = false,
+        paysRewards       = false,
         -- Longer than any reservation, so the match is never cleaned up under the MC.
-        length           = 2 * xi.conflict.vanaTime.MINUTES_PER_DAY,
+        length            = 2 * xi.conflict.vanaTime.MINUTES_PER_DAY,
     })
 
     if not isCreated then
@@ -322,7 +341,8 @@ xi.conflict.diorama.apply = function(session, player, side)
     local result   = xi.conflict.diorama.entryResult
     local phase    = xi.conflict.diorama.phase
     local rules    = session.rules
-    local conflict = getSessionConflict(session)
+    local zone     = GetZone(session.zoneId)
+    local conflict = zone and zone:getConflict()
 
     local isOpen =
         session.phase == phase.ENTRY or
@@ -406,7 +426,8 @@ local function refreshRoster(session, conflict)
 end
 
 xi.conflict.diorama.autoBalance = function(session)
-    local conflict = getSessionConflict(session)
+    local zone     = GetZone(session.zoneId)
+    local conflict = zone and zone:getConflict()
     if not conflict then
         return
     end
@@ -417,7 +438,8 @@ end
 
 -- Deals the temporary entries out to alternate sides in a random order.
 xi.conflict.diorama.shuffle = function(session)
-    local conflict = getSessionConflict(session)
+    local zone     = GetZone(session.zoneId)
+    local conflict = zone and zone:getConflict()
     if not conflict then
         return
     end
@@ -450,27 +472,6 @@ local function clearMatchEffects(conflict)
 
     for _, player in pairs(conflict:getPlayers()) do
         player:delStatusEffect(xi.effect.SJ_RESTRICTION)
-    end
-
-    conflict:getZone():setLocalVar('[Diorama]Rooks', 0)
-end
-
--- Awards a best of three round to the side ahead. bonusTeam, set for the final round only, is the
--- high scorer's side, which takes two points if it wins.
-local function awardRound(conflict, zoneInfo, round, bonusTeam)
-    local score1, score2 = conflict:getTeamScores()
-    if score1 == score2 then
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_0P, round, score1, score2)
-        return
-    end
-
-    local winningTeam = score1 > score2 and 0 or 1
-    if winningTeam == bonusTeam then
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_2P_DIO, round, score1, score2, winningTeam)
-        conflict:addTeamRoundWon(winningTeam, 2)
-    else
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_1P_DIO, round, score1, score2, winningTeam)
-        conflict:addTeamRoundWon(winningTeam)
     end
 end
 
@@ -538,7 +539,7 @@ end
 
 -- Ends the match early once a called game lead is reached. Runs after every throw.
 xi.conflict.diorama.onScore = function(conflict)
-    local session = xi.conflict.diorama.sessions[conflict:getZoneID()]
+    local session = xi.conflict.diorama.getSession(conflict:getZoneID())
     if
         not session or
         session.rules.calledGame == 0
@@ -558,7 +559,7 @@ xi.conflict.hooks[xi.zone.DIORAMA_ABDHALJS_GHELSBA] =
 
     -- The MC can fill every hole. A GM's match here has no session.
     getQuarryMissChance = function(conflict, chance)
-        local session = xi.conflict.diorama.sessions[conflict:getZoneID()]
+        local session = xi.conflict.diorama.getSession(conflict:getZoneID())
         if session and session.rules.fillQuarryHoles then
             return 0
         end
@@ -566,27 +567,20 @@ xi.conflict.hooks[xi.zone.DIORAMA_ABDHALJS_GHELSBA] =
         return chance
     end,
 
-    -- The MC picks the rooks by letter.
+    -- The MC picks the rooks by letter, for the match from its briefing on. 0 leaves the default.
     getRookMask = function(conflict)
-        return conflict:getZone():getLocalVar('[Diorama]Rooks')
+        local session = xi.conflict.diorama.sessions[conflict:getZoneID()]
+        if
+            not session or
+            session.phase ~= xi.conflict.diorama.phase.BRIEFING and
+            session.phase ~= xi.conflict.diorama.phase.MATCH
+        then
+            return 0
+        end
+
+        return session.rules.rooks
     end,
 }
-
--- A side with nobody on it loses the match point it can't play for.
-local function awardWalkover(conflict, zoneInfo, counts)
-    if counts[0] == 0 and counts[1] == 0 then
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.NO_MEMBERS_EITHER_SIDE)
-        return
-    end
-
-    -- The lines name the empty side Griffons first, so they're indexed by the side that scores.
-    for teamIdx = 0, 1 do
-        if counts[1 - teamIdx] == 0 then
-            xi.conflict.messageSpecial(conflict, zoneInfo.text.NO_MEMBERS_OFFSET + teamIdx)
-            conflict:addTeamRoundWon(teamIdx)
-        end
-    end
-end
 
 -- Closes entries, runs the briefing, and plays the rounds. False when nobody has entered.
 xi.conflict.diorama.startMatch = function(session)
@@ -608,14 +602,21 @@ xi.conflict.diorama.startMatch = function(session)
         return false
     end
 
-    zone:setLocalVar('[Diorama]Rooks', rules.rooks)
+    -- The rook mask is read off the phase, so the briefing starts before the rooks are counted.
+    session.phase = xi.conflict.diorama.phase.BRIEFING
 
-    local rookCount = #xi.conflict.getActiveRookIndices(conflict)
-    if not xi.conflict.tryConfiguringMatch(conflict, { skipAutoBalance = true, minTeamSize = 0, rookCount = rookCount }) then
+    local options =
+    {
+        skipAutoBalance = true,
+        minTeamSize     = 0,
+        rookCount       = #xi.conflict.getActiveRookIndices(conflict),
+    }
+
+    if not xi.conflict.tryConfiguringMatch(conflict, options) then
+        session.phase = xi.conflict.diorama.phase.ENTRY
         return false
     end
 
-    session.phase      = xi.conflict.diorama.phase.BRIEFING
     session.matchStart = GetSystemTime() + rules.briefingSeconds
     session.matchEnd   = session.matchStart + rules.matchSeconds
 
@@ -646,8 +647,14 @@ xi.conflict.diorama.startMatch = function(session)
         xi.conflict.releaseLinedUpPlayers(conflict)
     end)
 
-    local rounds    = xi.conflict.diorama.getRounds(rules)
-    local isBestOf3 = rules.matchType == xi.conflictType.BEST_OF_THREE
+    local rounds        = xi.conflict.diorama.getRounds(rules)
+    local isBestOfThree = rules.matchType == xi.conflictType.BEST_OF_THREE
+    local roundMessages =
+    {
+        DRAW       = zoneInfo.text.END_MATCH_SCORE_0P,
+        ONE_POINT  = zoneInfo.text.END_MATCH_SCORE_1P_DIO,
+        TWO_POINTS = zoneInfo.text.END_MATCH_SCORE_2P_DIO,
+    }
 
     for round, window in ipairs(rounds) do
         timeline:resetOffset():offsetSeconds(rules.briefingSeconds + window.start)
@@ -661,7 +668,7 @@ xi.conflict.diorama.startMatch = function(session)
                 xi.conflict.messageSpecial(conflict, zoneInfo.text.LET_GAME_X_BEGIN, round)
             end
 
-            if isBestOf3 then
+            if isBestOfThree then
                 conflict:setPhase(round * 2 - 1)
             end
 
@@ -680,7 +687,7 @@ xi.conflict.diorama.startMatch = function(session)
 
                 conflict:setCombatEnabled(false)
                 xi.conflict.setRookVisibility(conflict, false)
-                awardRound(conflict, zoneInfo, round)
+                xi.conflict.awardRound(conflict, round, roundMessages)
                 conflict:setPhase(round * 2)
 
                 local rounds1, rounds2 = conflict:getTeamRounds()
@@ -692,9 +699,9 @@ xi.conflict.diorama.startMatch = function(session)
                     return
                 end
 
-                if isBestOf3 then
+                if isBestOfThree then
                     local highScorer = conflict:getHighScorer()
-                    awardRound(conflict, zoneInfo, round, highScorer and highScorer:getTeamIndex())
+                    xi.conflict.awardRound(conflict, round, roundMessages, highScorer and highScorer:getTeamIndex())
                 end
 
                 xi.conflict.diorama.conclude(session, conflict)
@@ -707,10 +714,24 @@ xi.conflict.diorama.startMatch = function(session)
     timeline:addImportantEvent(function()
         local counts = {}
         counts[0], counts[1] = conflict:getTeamCounts()
-        if counts[0] == 0 or counts[1] == 0 then
-            awardWalkover(conflict, zoneInfo, counts)
-            xi.conflict.diorama.conclude(session, conflict)
+        if counts[0] ~= 0 and counts[1] ~= 0 then
+            return
         end
+
+        -- A side with nobody on it loses the match point it can't play for. The lines name the
+        -- empty side Griffons first, so they're indexed by the side that scores.
+        if counts[0] == 0 and counts[1] == 0 then
+            xi.conflict.messageSpecial(conflict, zoneInfo.text.NO_MEMBERS_EITHER_SIDE)
+        else
+            for teamIdx = 0, 1 do
+                if counts[1 - teamIdx] == 0 then
+                    xi.conflict.messageSpecial(conflict, zoneInfo.text.NO_MEMBERS_OFFSET + teamIdx)
+                    conflict:addTeamRoundWon(teamIdx)
+                end
+            end
+        end
+
+        xi.conflict.diorama.conclude(session, conflict)
     end)
 
     return true
@@ -718,7 +739,8 @@ end
 
 -- Stops the match and tallies it as it stands (Herald: "Stop match").
 xi.conflict.diorama.stopMatch = function(session)
-    local conflict = getSessionConflict(session)
+    local zone     = GetZone(session.zoneId)
+    local conflict = zone and zone:getConflict()
     if
         not conflict or
         session.phase ~= xi.conflict.diorama.phase.MATCH
@@ -761,7 +783,6 @@ xi.conflict.diorama.cancelMatch = function(session)
         -- A refused create may already have torn the old match down, and this handle with it.
         if zone:getConflict() then
             session.phase = previousPhase
-            zone:setLocalVar('[Diorama]Rooks', session.rules.rooks)
         end
 
         return false

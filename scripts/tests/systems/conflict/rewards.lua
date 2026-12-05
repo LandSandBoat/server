@@ -47,6 +47,14 @@ describe('Conflict (Ballista) rewards', function()
         p1 = spawnEntrant()
     end)
 
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
+    end)
+
     it('refunds the fee to someone who leaves before the match starts', function()
         local conflict = startMatch()
 
@@ -185,6 +193,8 @@ describe('Conflict (Ballista) rewards', function()
 
         conflict:addPlayer(p1, 0)
         conflict:addPlayer(p2, 1)
+        conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setCombatEnabled(true)
 
         local entry1 = p1:getConflictEntry()
         assert(entry1, 'setup: the player should hold an entry')
@@ -229,6 +239,21 @@ describe('Conflict (Ballista) rewards', function()
         assert(p1:getCharVar('[Conflict]LastMatch') == 0, 'a match that never began was recorded')
     end)
 
+    it('pays no points for a match that never reached combat', function()
+        p2 = spawnEntrant()
+
+        local conflict = startMatch()
+
+        conflict:addPlayer(p1, 0)
+        conflict:addPlayer(p2, 1)
+        conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setState(xi.conflictState.POST_GAME)
+
+        assert(conflict:getState() == xi.conflictState.POST_GAME, 'the match should still close')
+        assert(p1:getCurrency('ballista_point') == 0, 'a match without combat paid the winner')
+        assert(p2:getCurrency('ballista_point') == 0, 'a match without combat paid the loser')
+    end)
+
     -- Sitting out the match in another zone must not pay better than discharging at the Herald.
     it('pays nothing to an entrant who left the zone before the end', function()
         p2 = spawnEntrant()
@@ -238,6 +263,7 @@ describe('Conflict (Ballista) rewards', function()
         conflict:addPlayer(p1, 0)
         conflict:addPlayer(p2, 1)
         conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setCombatEnabled(true)
 
         p2:gotoZone(xi.zone.BASTOK_MARKETS)
         assert(not p2:getConflictEntry(), 'setup: the player should no longer hold an entry')

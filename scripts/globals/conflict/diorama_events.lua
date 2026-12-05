@@ -11,6 +11,8 @@ xi.conflict.diorama = xi.conflict.diorama or {}
 xi.conflict.diorama.herald = xi.conflict.diorama.herald or {}
 xi.conflict.diorama.pursuivant = xi.conflict.diorama.pursuivant or {}
 
+local diorama = xi.conflict.diorama
+
 xi.conflict.diorama.event =
 {
     APPLY             = 2,
@@ -21,6 +23,9 @@ xi.conflict.diorama.event =
 
 -- The Herald asks for the rules block with this option, mid-event.
 local refreshOption = 0xFFFFFFFF
+
+-- The value the client sends and shows for a scoring limit of none, which the rules keep as 0.
+local noScoringLimit = 255
 
 -- Where a Pursuivant sets you down beside each post.
 local pursuivantArrivals =
@@ -53,7 +58,7 @@ local valueKind =
     ALLOW      = 1,
     PROHIBIT   = 2,
     MATCH_TYPE = 3,
-    LIMIT      = 4, -- 255 is no limit.
+    LIMIT      = 4, -- noScoringLimit is no limit.
 }
 
 -- The MC's settings, by the code the client sends with them.
@@ -137,7 +142,7 @@ xi.conflict.diorama.getRulesBlock = function(session, errorFlag)
             bit.lshift(matchStyle[rules.matchType], 8) +
             bit.lshift(rules.entryType, 16) +
             bit.lshift(rules.entryCancel and 1 or 0, 24),
-        (rules.scoringLimit == 0 and 255 or rules.scoringLimit) +
+        (rules.scoringLimit == 0 and noScoringLimit or rules.scoringLimit) +
             bit.lshift(rules.normalItems and 0 or 1, 8) +
             bit.lshift(rules.tempItemCapacity, 16),
         session.levelCap +
@@ -182,7 +187,7 @@ xi.conflict.diorama.getHeraldParams = function(session, player)
         (entry and 1 or 0) +
         bit.lshift(entry and entry:getTeamIndex() or 0, 1) +
         bit.lshift(mcPresent and 1 or 0, 3) +
-        bit.lshift(player:getLocalVar('[Diorama]Greeted'), 5) +
+        bit.lshift(player:getLocalVar(xi.conflict.localVar.DIORAMA_GREETED), 5) +
         bit.lshift(session.lastResult or 0, 6) +
         bit.lshift(rules.entryCancel and 1 or 0, 8) +
         bit.lshift(rules.midMatchEntry and 1 or 0, 9)
@@ -205,6 +210,7 @@ xi.conflict.diorama.getHeraldParams = function(session, player)
     return params
 end
 
+-- Kept out of onMenuOption, which luacheck already finds too complex with it inlined.
 local function decodeSetting(settingInfo, value)
     if settingInfo.kind == valueKind.ALLOW then
         return value == 1
@@ -213,7 +219,7 @@ local function decodeSetting(settingInfo, value)
     elseif settingInfo.kind == valueKind.MATCH_TYPE then
         return value == matchStyle[xi.conflictType.BEST_OF_THREE] and xi.conflictType.BEST_OF_THREE or xi.conflictType.ALL_OR_NOTHING
     elseif settingInfo.kind == valueKind.LIMIT then
-        return value == 255 and 0 or value
+        return value == noScoringLimit and 0 or value
     end
 
     return value
@@ -221,7 +227,6 @@ end
 
 -- Applies one MC menu choice. True when it was refused.
 xi.conflict.diorama.onMenuOption = function(session, player, code, value)
-    local diorama = xi.conflict.diorama
     local command = diorama.command
     local phase   = diorama.phase
 
@@ -311,8 +316,7 @@ xi.conflict.diorama.onMenuOption = function(session, player, code, value)
 end
 
 xi.conflict.diorama.herald.onTrigger = function(player, npc)
-    local diorama = xi.conflict.diorama
-    local session = diorama.sessions[player:getZoneID()]
+    local session = diorama.getSession(player:getZoneID())
 
     -- Without a reservation the Herald only greets.
     if not session then
@@ -322,14 +326,13 @@ xi.conflict.diorama.herald.onTrigger = function(player, npc)
 
     local eventId = session.mcId == player:getID() and diorama.event.MC_MENU or diorama.event.TALK
     player:startEvent(eventId, diorama.getHeraldParams(session, player))
-    player:setLocalVar('[Diorama]Greeted', 1)
+    player:setLocalVar(xi.conflict.localVar.DIORAMA_GREETED, 1)
 end
 
 -- An entry application opens by showing the Herald a page from the reservation's book.
 xi.conflict.diorama.herald.onTrade = function(player, npc, trade)
-    local diorama = xi.conflict.diorama
     local zoneId  = player:getZoneID()
-    local session = diorama.sessions[zoneId]
+    local session = diorama.getSession(zoneId)
 
     -- TODO: Capture needed. Refuse a page from another or an expired reservation, with their own lines.
     if
@@ -370,7 +373,6 @@ local applyReply =
 }
 
 local function onApplication(session, player, npc, option)
-    local diorama = xi.conflict.diorama
     local result  = diorama.entryResult
     local ID      = zones[player:getZoneID()]
 
@@ -406,15 +408,14 @@ local function onApplication(session, player, npc, option)
         player:messageSpecial(ID.text.ENTRY_ACCEPTED, entry:isTempEntry() and 1 or 0, entry:getTeamIndex(), session.rules.entryType, session.phase)
     end
 
-    player:updateEvent(side or 0, 0, 0, 0, 0, 0, 0, reply)
+    player:updateEvent({ [0] = side, [7] = reply })
 end
 
 xi.conflict.diorama.herald.onEventUpdate = function(player, csid, option, npc)
     -- A menu never moves the player, so ignore the position the client sends back.
     player:setLocalVar('noPosUpdate', 1)
 
-    local diorama = xi.conflict.diorama
-    local session = diorama.sessions[player:getZoneID()]
+    local session = diorama.getSession(player:getZoneID())
     if not session then
         return
     end
@@ -444,8 +445,7 @@ end
 -- The MC's menu acts on the update, and its finish repeats the last choice, so only a discharge
 -- from the talk event is left to act on here.
 xi.conflict.diorama.herald.onEventFinish = function(player, csid, option, npc)
-    local diorama = xi.conflict.diorama
-    local session = diorama.sessions[player:getZoneID()]
+    local session = diorama.getSession(player:getZoneID())
     local entry   = player:getConflictEntry()
 
     if
@@ -485,8 +485,7 @@ xi.conflict.diorama.pursuivantChoice =
 }
 
 xi.conflict.diorama.pursuivant.onTrigger = function(player, npc)
-    local diorama = xi.conflict.diorama
-    local session = diorama.sessions[player:getZoneID()]
+    local session = diorama.getSession(player:getZoneID())
     local rules   = session and session.rules or diorama.defaultRules()
     local post    = getPursuivantPost(npc)
 
@@ -507,22 +506,26 @@ xi.conflict.diorama.pursuivant.onEventUpdate = function(player, csid, option, np
 end
 
 xi.conflict.diorama.pursuivant.onEventFinish = function(player, csid, option, npc)
-    local diorama = xi.conflict.diorama
-    local session = diorama.sessions[player:getZoneID()]
-    local rules   = session and session.rules or diorama.defaultRules()
-    local choice  = diorama.pursuivantChoice
-
-    if option == choice.TO_JEUNO then
-        -- TODO: Capture needed. Where retail sets you down. This is beside Tillecoe.
-        player:setPos(36, 0, -6.4, 128, xi.zone.RULUDE_GARDENS)
+    local post = getPursuivantPost(npc)
+    if csid ~= diorama.event.PURSUIVANT_OFFSET + post then
         return
     end
+
+    local choice = diorama.pursuivantChoice
+    if option == choice.TO_JEUNO then
+        -- TODO: Capture needed. Where retail sets you down. This is beside Tillecoe.
+        player:setPos(36.000, 0.000, -6.400, 128, xi.zone.RULUDE_GARDENS)
+        return
+    end
+
+    local session = diorama.getSession(player:getZoneID())
+    local rules   = session and session.rules or diorama.defaultRules()
 
     -- The client offers the Herald neither mid-match nor at his own post, so a crafted choice is refused.
     if
         option ~= choice.TO_HERALD or
         session and session.phase == diorama.phase.MATCH or
-        getPursuivantPost(npc) == rules.heraldSpot
+        post == rules.heraldSpot
     then
         return
     end

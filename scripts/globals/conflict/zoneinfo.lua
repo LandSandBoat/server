@@ -155,12 +155,18 @@ dioramaTextOffsets.NO_MEMBERS_OFFSET         = 125 -- Griffons, then Wyverns, ha
 dioramaTextOffsets.NO_MEMBERS_EITHER_SIDE    = 127
 dioramaTextOffsets.IS_VICTORIOUS_DIO         = 131 -- Wyverns, then Griffons.
 
+-- Each nation's Pursuivant, by the nation index the scripts use.
 local pursuivantNames =
 {
-    'San_dOrian_Pursuivant',
-    'Bastokan_Pursuivant',
-    'Windurstian_Pursuivant',
+    [xi.nation.SANDORIA] = 'San_dOrian_Pursuivant',
+    [xi.nation.BASTOK  ] = 'Bastokan_Pursuivant',
+    [xi.nation.WINDURST] = 'Windurstian_Pursuivant',
 }
+
+local nationByPursuivantName = {}
+for nation, name in pairs(pursuivantNames) do
+    nationByPursuivantName[name] = nation
+end
 
 -- camps, pursuivants.pos and rookAlternates are per team or per rook, in that order.
 -- rookAlternates holds the spots a rook moves to besides its spawn.
@@ -346,33 +352,29 @@ local zoneInfos =
 
 xi.conflict.zoneInfo = xi.conflict.zoneInfo or {}
 
-local function setupZoneInfo(zoneId)
-    local zoneInfo = zoneInfos[zoneId]
-    if not zoneInfo then
-        return nil
-    end
-
-    local zoneIDs = zones[zoneId]
-    if
-        zoneIDs and
-        zoneIDs.text and
-        zoneIDs.text.BALLISTA_OFFSET
-    then
-        for name, offset in pairs(zoneInfo.textOffsets or textOffsets) do
-            zoneInfo.text[name] = zoneIDs.text.BALLISTA_OFFSET + offset
-        end
-    end
-
-    xi.conflict.zoneInfo[zoneId] = zoneInfo
-    return zoneInfo
-end
-
 xi.conflict.getZoneInfo = function(zoneId)
-    local zoneInfo = xi.conflict.zoneInfo[zoneId] or setupZoneInfo(zoneId)
-    if
-        not zoneInfo or
-        zoneInfo.herald and zoneInfo.rooks
-    then
+    local zoneInfo = xi.conflict.zoneInfo[zoneId]
+    if not zoneInfo then
+        zoneInfo = zoneInfos[zoneId]
+        if not zoneInfo then
+            return nil
+        end
+
+        local zoneIDs = zones[zoneId]
+        if
+            zoneIDs and
+            zoneIDs.text and
+            zoneIDs.text.BALLISTA_OFFSET
+        then
+            for name, offset in pairs(zoneInfo.textOffsets or textOffsets) do
+                zoneInfo.text[name] = zoneIDs.text.BALLISTA_OFFSET + offset
+            end
+        end
+
+        xi.conflict.zoneInfo[zoneId] = zoneInfo
+    end
+
+    if zoneInfo.herald and zoneInfo.rooks then
         return zoneInfo
     end
 
@@ -403,8 +405,8 @@ xi.conflict.getZoneInfo = function(zoneId)
 end
 
 -- The Ballista NPCs are found by name, since npc_list order is no contract. The announcer has no
--- name, so it alone is found by id. The rooks share a name and come back in spawn order, so the
--- index is the rook's identity.
+-- name, so its id is in the zone's IDs.lua. The rooks share a name and come back in spawn order,
+-- so the index is the rook's identity.
 xi.conflict.getRookEntities = function(zone)
     if not zone then
         return {}
@@ -423,14 +425,18 @@ end
 
 -- The unnamed NPC listed just before the Herald in Jugner, Pashhow and Meriphataud. Observed on
 -- retail: it calls the match start, time up, the victor and a cancelled match. In the Diorama that
--- id is the Pursuivant, so the Diorama must not use this.
+-- id is the Pursuivant, so the Diorama has no announcer.
 xi.conflict.getAnnouncerEntity = function(zone)
-    local herald = xi.conflict.getHeraldEntity(zone)
-    if not herald then
+    if not zone then
         return nil
     end
 
-    return GetNPCByID(herald:getID() - 1)
+    local announcerId = zones[zone:getID()].npc.BALLISTA_ANNOUNCER
+    if not announcerId then
+        return nil
+    end
+
+    return GetNPCByID(announcerId)
 end
 
 -- The Pursuivant for one nation: 0 San d'Oria, 1 Bastok, 2 Windurst.
@@ -440,7 +446,7 @@ xi.conflict.getPursuivantEntity = function(zone, nationIndex)
         return nil
     end
 
-    local name = pursuivantNames[nationIndex + 1]
+    local name = pursuivantNames[nationIndex]
     if not name then
         return nil
     end
@@ -449,16 +455,6 @@ xi.conflict.getPursuivantEntity = function(zone, nationIndex)
 end
 
 -- Which of the three Pursuivants this is, counted the way the scripts count nations.
-xi.conflict.getPursuivantIndex = function(zoneInfo, npc)
-    if not zoneInfo then
-        return 0
-    end
-
-    for index, name in ipairs(pursuivantNames) do
-        if npc:getName() == name then
-            return index - 1
-        end
-    end
-
-    return 0
+xi.conflict.getPursuivantIndex = function(npc)
+    return nationByPursuivantName[npc:getName()] or xi.nation.SANDORIA
 end

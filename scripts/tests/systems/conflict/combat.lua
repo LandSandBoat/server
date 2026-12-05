@@ -1,7 +1,8 @@
 -----------------------------------
 -- Conflict (Ballista): the combat rules that only apply inside a match.
 --
--- Damage and melee reach pass through unchanged. Retail does not soften PvP damage.
+-- Opposing participants can fight each other, melee reach is unchanged, and changing gear mid-match
+-- roots the player for a moment.
 -----------------------------------
 
 ---@diagnostic disable: inject-field, param-type-mismatch
@@ -50,53 +51,54 @@ describe('Conflict (Ballista) combat', function()
         local conflict = zone:getConflict()
         assert(conflict, 'setup: the zone should be running a match')
 
+        -- The second player is spawned here, not in before_each, so it only exists in cases that seat it.
+        p2 = xi.test.world:spawnPlayer(playerConfig)
+        p2:setPos(p1:getXPos(), p1:getYPos(), p1:getZPos())
+
         conflict:addPlayer(p1, 0)
         conflict:addPlayer(p2, 1)
 
         return conflict
     end
 
+    -- Engages and lets the auto-attack run until a hit lands, or gives up after half a minute.
+    local function meleeUntilHit(attacker, target)
+        local startHp = target:getHP()
+
+        attacker.actions:engage(target)
+
+        for _ = 1, 30 do
+            if target:getHP() < startHp then
+                return
+            end
+
+            xi.test.world:skipTime(1)
+        end
+    end
+
     before_each(function()
         p1 = xi.test.world:spawnPlayer(playerConfig)
-        p2 = xi.test.world:spawnPlayer(playerConfig)
-
-        p2:setPos(p1:getXPos(), p1:getYPos(), p1:getZPos())
     end)
 
-    -- Damage between participants is passed through untouched.
-    it('does not scale damage taken inside a match', function()
-        local conflict = startMatch()
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
 
-        p2:setMaxHP(5000)
-
-        local maxHp = p2:getMaxHP()
-
-        p2:setHP(maxHp)
-        p2:takeDamage(1000, p1)
-        local outsideLoss = maxHp - p2:getHP()
-
-        conflict:setCombatEnabled(true)
-        assert(p2:isInConflict(), 'setup: the target should be in the match')
-
-        p2:setHP(maxHp)
-        p2:takeDamage(1000, p1)
-        local insideLoss = maxHp - p2:getHP()
-
-        assert(insideLoss == outsideLoss,
-            string.format('a match should not change damage taken: %d inside vs %d outside', insideLoss, outsideLoss))
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
-    -- A weaponskill-sized hit, which any softening curve would have cut down.
-    it('lands a weaponskill-sized hit in full', function()
+    -- TODO: Capture needed. Retail softens PvP damage by an amount no source gives.
+    it('lands melee damage on an opposing participant', function()
         local conflict = startMatch()
 
         conflict:setCombatEnabled(true)
 
-        p2:setMaxHP(5000)
-        p2:setHP(5000)
-        p2:takeDamage(1833, p1)
+        local startHp = p2:getHP()
+        meleeUntilHit(p1, p2)
 
-        assert(5000 - p2:getHP() == 1833, string.format('expected the full 1833 to land, took %d', 5000 - p2:getHP()))
+        assert(p1:isEngaged(), 'an opposing participant should be a valid target')
+        assert(p2:getHP() < startHp, 'a melee round between opposing participants did no damage')
     end)
 
     it('leaves melee reach alone between two participants', function()
@@ -223,14 +225,14 @@ describe('Conflict (Ballista) combat', function()
 
             assert(not p1:hasStatusEffect(xi.effect.BERSERK), string.format('Berserk went off under %s', holding.name))
 
-            -- A second request straight after the first is not acted on.
+            -- Once the hold lifts, the same request goes through.
             p1:delStatusEffect(holding.effect)
             xi.test.world:skipTime(1)
 
             p1.actions:useAbility(p1, xi.jobAbility.BERSERK)
             xi.test.world:tickEntity(p1)
 
-            assert(p1:hasStatusEffect(xi.effect.BERSERK), 'setup: Berserk should go off once the hold lifts')
+            assert(p1:hasStatusEffect(xi.effect.BERSERK), 'Berserk should go off once the hold lifts')
         end)
     end
 
@@ -280,17 +282,16 @@ describe('Conflict (Ballista) combat', function()
         assert(not p1:hasStatusEffect(xi.effect.PENALTY), 'a gear change before the match is free')
     end)
 
-    it('leaves damage alone outside a match', function()
+    it('refuses an attack on a player before combat is enabled', function()
         startMatch()
-
-        local maxHp = p2:getMaxHP()
 
         -- Combat was never enabled, so nobody is fighting for a nation yet.
         assert(not p2:isInConflict(), 'setup: the target should not be in the match')
 
-        p2:setHP(maxHp)
-        p2:takeDamage(500, p1)
+        local startHp = p2:getHP()
+        meleeUntilHit(p1, p2)
 
-        assert(maxHp - p2:getHP() == 500, 'damage outside a match should be untouched')
+        assert(not p1:isEngaged(), 'a player not fighting for a side should not be a valid target')
+        assert(p2:getHP() == startHp, 'a player not fighting for a side took damage')
     end)
 end)

@@ -30,13 +30,36 @@ describe('Conflict (Ballista) death', function()
         local conflict = zone:getConflict()
         assert(conflict, 'setup: the zone should be running a match')
         conflict:addPlayer(player, 0)
+        conflict:setState(xi.conflictState.PREPARING)
+        conflict:setState(xi.conflictState.ACTIVE)
         conflict:setCombatEnabled(true)
 
         return conflict
     end
 
+    -- Brings a dead player back with an ordinary Raise, which the match leaves alone.
+    local function acceptRaise(target)
+        target:sendRaise(1)
+        target.actions:acceptRaise()
+        for _ = 1, 10 do
+            if target:getHP() > 0 then
+                return
+            end
+
+            xi.test.world:skipTime(1)
+        end
+    end
+
     before_each(function()
         player = xi.test.world:spawnPlayer(playerConfig)
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     -- A Raise is the one way back that keeps them, so a body still holds its petras.
@@ -106,7 +129,7 @@ describe('Conflict (Ballista) death', function()
         assert(player:hasStatusEffect(xi.effect.INVISIBLE), 'the revived player should be covered by Invisible')
     end)
 
-    -- The death menu's home point rezones the player into their camp, still in the match.
+    -- The death menu's home point sends the player to their camp, still in the match.
     it('takes the home point to the team camp without leaving the match', function()
         startMatch()
 
@@ -120,17 +143,40 @@ describe('Conflict (Ballista) death', function()
         xi.test.world:tick(xi.tick.ZONE)
 
         player.actions:acceptHomepoint()
-        xi.test.world:tick(xi.tick.ZONE)
 
-        assert(player:getZoneID() ~= xi.zone.JUGNER_FOREST, 'the home point should rezone the player')
+        assert(player:isPendingZone(), 'the home point should rezone the player')
+        assert(
+            math.abs(player:getXPos() - camp[1]) < 1 and
+            math.abs(player:getZPos() - camp[3]) < 1,
+            'the server should send the player to the team camp'
+        )
+        assert(player:getHP() == player:getMaxHP(), 'the camp should restore full HP')
+        assert(player:getMP() == player:getMaxMP(), 'the camp should restore full MP')
 
         -- The test client can't follow a server-driven rezone, so it zones back in at the camp.
         player:gotoZone(xi.zone.JUGNER_FOREST, { x = camp[1], y = camp[2], z = camp[3] })
 
-        assert(player:getZoneID() == xi.zone.JUGNER_FOREST, 'the home point should not leave the zone')
         assert(player:getConflictEntry(), 'the player should still be in the match')
-        assert(player:getHP() == player:getMaxHP(), 'the camp should restore full HP')
-        assert(player:getMP() == player:getMaxMP(), 'the camp should restore full MP')
+    end)
+
+    it('uses the ordinary home point while combat is off', function()
+        local conflict = startMatch()
+        conflict:setCombatEnabled(false)
+
+        local camp = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST).camps[1]
+
+        player:setHP(0)
+        xi.test.world:tick(xi.tick.ZONE)
+
+        player.actions:acceptHomepoint()
+        xi.test.world:tick(xi.tick.ZONE)
+
+        local atCamp =
+            player:getZoneID() == xi.zone.JUGNER_FOREST and
+            math.abs(player:getXPos() - camp[1]) < 1 and
+            math.abs(player:getZPos() - camp[3]) < 1
+
+        assert(not atCamp, 'a home point with combat off should not go to the team camp')
     end)
 
     it('makes each later revival wait longer', function()
@@ -264,5 +310,153 @@ describe('Conflict (Ballista) death', function()
 
         assert(player:getHP() > 0, 'setup: the player should have been revived')
         assert(player:isInConflict(), 'the revived player should be back on their team')
+    end)
+
+    -- Observed on retail: in a match, Weakness comes only from Raise (300 s) or Arise (180 s).
+    it('revives a player who accepts a Raise where they fell, still holding petras', function()
+        startMatch()
+
+        local entry = player:getConflictEntry()
+        assert(entry, 'setup: the player should hold an entry')
+        entry:addPetras(2)
+
+        local fellX = player:getXPos()
+        local fellZ = player:getZPos()
+
+        player:setHP(0)
+        xi.test.world:tick(xi.tick.ZONE)
+
+        acceptRaise(player)
+
+        assert(player:getHP() > 0, 'the Raise did not revive the player')
+        assert(math.abs(player:getXPos() - fellX) < 1 and math.abs(player:getZPos() - fellZ) < 1, 'the Raise should revive the player where they fell')
+        assert(entry:getHeldPetras() == 2, 'a Raise should keep the petras')
+        assert(player:hasStatusEffect(xi.effect.WEAKNESS), 'an accepted Raise should weaken the player')
+    end)
+
+    it('revives a player who died with Reraise up without weakening them', function()
+        startMatch()
+
+        player:addStatusEffect(xi.effect.RERAISE, { power = 1, duration = 3600, origin = player })
+
+        player:setHP(0)
+        xi.test.world:tick(xi.tick.ZONE)
+        xi.test.world:skipTime(35)
+        xi.test.world:tick(xi.tick.ZONE)
+
+        assert(player:getHP() == player:getMaxHP(), 'the match revival should restore full HP')
+        assert(not player:hasStatusEffect(xi.effect.WEAKNESS), 'a Reraise left pending should not weaken the match revival')
+    end)
+
+    it('costs no EXP to die in a match', function()
+        -- An operator can switch EXP loss off, which would make this pass for the wrong reason.
+        xi.test.world:setSetting('map.EXP_RETAIN', 0)
+        xi.test.world:setSetting('map.EXP_LOSS_RATE', 1)
+        xi.test.world:setSetting('map.EXP_LOSS_LEVEL', 31)
+
+        startMatch()
+        player:setCharVar('expLost', 0)
+
+        player:die()
+        xi.test.world:tickEntity(player)
+
+        assert(player:isDead(), 'setup: the player should be dead')
+        assert(player:getCharVar('expLost') == 0, 'a death in a match should not cost EXP')
+    end)
+
+    -- Not retail: a killer is paid for the same victim once per five minutes, so two players cannot farm each other.
+    describe('kill points', function()
+        local function spawnVictim(conflict)
+            local victim = xi.test.world:spawnPlayer(playerConfig)
+            conflict:addPlayer(victim, 1)
+
+            return victim
+        end
+
+        local function kill(victim)
+            victim:takeDamage(victim:getHP(), player)
+            xi.test.world:tick(xi.tick.ZONE)
+            assert(victim:isDead(), 'setup: the victim should have been killed')
+        end
+
+        -- Long enough for the victim's revival, which grows by 15 seconds each time.
+        -- The raise leaves the death state a few seconds after the HP comes back, and the entry rearms
+        -- its kill credit on the first tick after that.
+        local function revive(victim)
+            for _ = 1, 20 do
+                if not victim:isDead() then
+                    break
+                end
+
+                xi.test.world:skipTime(5)
+                xi.test.world:tick(xi.tick.ZONE)
+            end
+
+            assert(not victim:isDead(), 'setup: the victim should have been revived')
+            xi.test.world:tick(xi.tick.ZONE)
+        end
+
+        it('pays once for the same victim twice in the window, with Gate Breach both times', function()
+            local conflict = startMatch()
+            local victim   = spawnVictim(conflict)
+
+            local entry = player:getConflictEntry()
+            assert(entry, 'setup: the player should hold an entry')
+
+            local before = entry:getPoints()
+            kill(victim)
+            local perKill = entry:getPoints() - before
+            assert(perKill > 0, 'the first kill should pay')
+
+            revive(victim)
+            entry:removeGateBreach()
+
+            local beforeSecond = entry:getPoints()
+            kill(victim)
+
+            assert(entry:getPoints() == beforeSecond, 'the same victim paid twice in five minutes')
+            assert(entry:hasGateBreach(), 'the second kill should still give Gate Breach')
+        end)
+
+        it('pays for a different victim in the window', function()
+            local conflict = startMatch()
+            local first    = spawnVictim(conflict)
+            local second   = spawnVictim(conflict)
+
+            local entry = player:getConflictEntry()
+            assert(entry, 'setup: the player should hold an entry')
+
+            local before = entry:getPoints()
+            kill(first)
+            local perKill = entry:getPoints() - before
+            assert(perKill > 0, 'setup: the first kill should pay')
+
+            local beforeSecond = entry:getPoints()
+            kill(second)
+
+            assert(entry:getPoints() - beforeSecond == perKill, 'a different victim should pay in the window')
+        end)
+
+        it('pays for the same victim again after five minutes', function()
+            local conflict = startMatch()
+            local victim   = spawnVictim(conflict)
+
+            local entry = player:getConflictEntry()
+            assert(entry, 'setup: the player should hold an entry')
+
+            local before = entry:getPoints()
+            kill(victim)
+            local perKill = entry:getPoints() - before
+            assert(perKill > 0, 'setup: the first kill should pay')
+
+            xi.test.world:skipTime(301)
+            xi.test.world:tick(xi.tick.ZONE)
+            revive(victim)
+
+            local beforeSecond = entry:getPoints()
+            kill(victim)
+
+            assert(entry:getPoints() - beforeSecond == perKill, 'the same victim should pay again after five minutes')
+        end)
     end)
 end)

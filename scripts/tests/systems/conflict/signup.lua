@@ -67,9 +67,15 @@ describe('Conflict (Ballista) sign-up', function()
     end
 
     before_each(function()
-        xi.test.world:setSeed(1)
-
         players = {}
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     it('funnels entries onto the thinner side until both are viable', function()

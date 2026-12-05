@@ -34,6 +34,8 @@ describe('Conflict (Ballista) conclusion', function()
         local conflict = zone:getConflict()
         assert(conflict, 'setup: the zone should be running a match')
 
+        p2 = xi.test.world:spawnPlayer({ zone = xi.zone.JUGNER_FOREST, job = xi.job.WAR, level = 75 })
+
         conflict:addPlayer(p1, 0)
         conflict:addPlayer(p2, 1)
         conflict:setState(xi.conflictState.ACTIVE)
@@ -62,7 +64,14 @@ describe('Conflict (Ballista) conclusion', function()
 
     before_each(function()
         p1 = xi.test.world:spawnPlayer({ zone = xi.zone.JUGNER_FOREST, job = xi.job.WAR, level = 75 })
-        p2 = xi.test.world:spawnPlayer({ zone = xi.zone.JUGNER_FOREST, job = xi.job.WAR, level = 75 })
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     describe('All or Nothing', function()

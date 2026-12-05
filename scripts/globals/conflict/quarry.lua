@@ -37,9 +37,12 @@ local jobsWithMP =
 -- The quarry event's own item lists, in the client's order: the event params carry an item's
 -- position, from 0. Caps of 10 to 40 read the low list. Caps of 50 and 60, and no cap, read the
 -- high one, which grades each item up and adds the two giant's drinks.
--- Weights are finds across 730 retail digs on the low list. The high list's 107 are too few to
--- weigh alone, so each of its items borrows the weight of the low item it replaces.
--- TODO: Neither giant's drink turned up, so both stay at 0 until a capture shows one.
+-- Weights are finds across 730 retail digs on the low list.
+-- TODO: Capture needed. The high list's 107 digs are too few to weigh alone, so each of its items
+-- borrows the weight of the low item it replaces. That is an inference.
+-- TODO: Capture needed. Weight 0 drops Blinding Potion, Sleeping Potion, Silent Oil, Drachenessence,
+-- Panacea, Smelling Salts, Giant's Drink and Wizard's Drink, none of which turned up. BG Wiki and
+-- FFXIclopedia list the first six as quarry finds.
 local quarryItems =
 {
     low =
@@ -192,7 +195,8 @@ local function getQuarryResult(entry, levelCap)
 
     -- Across 1244 retail digs, 10% found nothing and 23% a petra.
     -- TODO: Capture needed for the curves.
-    -- Nothing turns up a little more often the closer the dig is to a rook.
+    -- The JP wiki says a dig near a rook finds fewer petras and more items. Missing more often
+    -- near a rook is a guess.
     local missChance = math.min(8.5 + 1000 / (rookDist * rookDist), 18)
 
     local conflict = entry:getConflict()
@@ -271,7 +275,7 @@ xi.conflict.onConflictQuarry = function(player)
                 timedPlayer:hasKeyItem(xi.keyItem.BALLISTA_BAND)
             then
                 -- The engine clears this whenever the pouch is emptied, so the offer dies with it.
-                timedPlayer:setLocalVar('[Conflict]PetraOffer', 1)
+                timedPlayer:setLocalVar(xi.conflict.localVar.PETRA_OFFER, 1)
                 timedPlayer:prepareEventForZone()
                 timedPlayer:startEvent(zoneInfo.events.KEEP_FIRST_PETRA)
             else
@@ -310,7 +314,7 @@ xi.conflict.onConflictQuarry = function(player)
                 end
             end
 
-            timedPlayer:setLocalVar('[Conflict]QuarryItemId', itemId)
+            timedPlayer:setLocalVar(xi.conflict.localVar.QUARRY_ITEM_ID, itemId)
 
             -- Quarrying involves no NPC, so the event would otherwise go to the last NPC talked to.
             timedPlayer:prepareEventForZone()
@@ -329,6 +333,7 @@ xi.conflict.distributeInitialItems = function(player)
     local levelCap = entry and entry:getConflict():getLevelCap() or 0
 
     -- Retail hands every entrant the same five, graded like the quarry list for the level cap.
+    -- TODO: Capture needed. Seen only at caps 30 and uncapped.
     local isHighList = getQuarryItems(levelCap) == quarryItems.high
 
     player:addTempItem(isHighList and xi.item.X_POTION or xi.item.HI_POTION)
@@ -342,6 +347,7 @@ xi.conflict.distributeInitialItems = function(player)
         local hasMP = jobsWithMP[timedPlayer:getMainJob()] or jobsWithMP[timedPlayer:getSubJob()]
 
         -- A job without MP got a Poison Potion in place of the ether.
+        -- TODO: Capture needed. Seen on COR and DNC only, and generalised to every job without MP.
         if hasMP then
             timedPlayer:addTempItem(isHighList and xi.item.SUPER_ETHER or xi.item.HI_ETHER)
         else

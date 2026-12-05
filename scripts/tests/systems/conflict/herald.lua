@@ -51,8 +51,35 @@ describe('Conflict (Ballista) Herald', function()
         player.entities:gotoAndTrigger('Herald', { eventId = heraldEvent, finishOption = finishOption })
     end
 
+    -- Seats p1 and p2 on opposite sides and closes the match with p1's side ahead.
+    local function finishMatchWonByP1(p2)
+        local conflict = startMatch()
+
+        conflict:addPlayer(p1, 0)
+        conflict:addPlayer(p2, 1)
+        conflict:setState(xi.conflictState.ACTIVE)
+
+        local entry1 = p1:getConflictEntry()
+        assert(entry1, 'setup: the player should hold an entry')
+        entry1:addPetras(3)
+        entry1:scorePetras()
+
+        conflict:setState(xi.conflictState.POST_GAME)
+        assert(conflict:getWinningTeam() == 0, 'setup: team 0 scored and should have won')
+
+        return conflict
+    end
+
     before_each(function()
         p1 = spawnEntrant()
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     it('ignores the position a client sends back from the menu', function()
@@ -153,19 +180,7 @@ describe('Conflict (Ballista) Herald', function()
 
     it('pays the winner the pot and the loser nothing', function()
         local p2       = spawnEntrant()
-        local conflict = startMatch()
-
-        conflict:addPlayer(p1, 0)
-        conflict:addPlayer(p2, 1)
-        conflict:setState(xi.conflictState.ACTIVE)
-
-        local entry1 = p1:getConflictEntry()
-        assert(entry1, 'setup: the player should hold an entry')
-        entry1:addPetras(3)
-        entry1:scorePetras()
-
-        conflict:setState(xi.conflictState.POST_GAME)
-        assert(conflict:getWinningTeam() == 0, 'setup: team 0 scored and should have won')
+        local conflict = finishMatchWonByP1(p2)
 
         local rewards = spy('npcUtil.giveReward')
 
@@ -207,5 +222,47 @@ describe('Conflict (Ballista) Herald', function()
 
         assert(p1:getConflictEntry(), 'a claim mid-match should leave the entry alone')
         assert(p1:getGil() == startGil - entryFee, 'a claim mid-match should pay nothing')
+    end)
+
+    it('gives the winner and the loser their reward', function()
+        local p2 = spawnEntrant()
+        finishMatchWonByP1(p2)
+
+        talkToHerald(p1, option.CLAIM_REWARD)
+        talkToHerald(p2, option.CLAIM_REWARD)
+
+        assert(p1:hasKeyItem(xi.keyItem.BALLISTA_INSTAWARP), 'the winner got no Instawarp')
+        assert(p2:hasKeyItem(xi.keyItem.BALLISTA_INSTAWARP), 'the loser got no Instawarp')
+        assert(p1:hasKeyItem(xi.keyItem.BALLISTA_INSTAPORT), 'the winner got no Instaport')
+        assert(p2:hasKeyItem(xi.keyItem.BALLISTA_INSTAPORT), 'the loser got no Instaport')
+    end)
+
+    it('pays nothing for a second claim', function()
+        local p2 = spawnEntrant()
+        finishMatchWonByP1(p2)
+
+        talkToHerald(p1, option.CLAIM_REWARD)
+        assert(p1:getGil() == startGil + entryFee, 'setup: the first claim should pay the pot')
+
+        local rewards = spy('npcUtil.giveReward')
+
+        talkToHerald(p1, option.CLAIM_REWARD)
+
+        rewards:called(0)
+        assert(p1:getGil() == startGil + entryFee, string.format('a second claim paid out, purse holds %d', p1:getGil()))
+    end)
+
+    it('still pays a claim after zoning out and back once the match has ended', function()
+        local p2 = spawnEntrant()
+        finishMatchWonByP1(p2)
+
+        p1:gotoZone(xi.zone.BATALLIA_DOWNS)
+        p1:gotoZone(xi.zone.JUGNER_FOREST)
+
+        talkToHerald(p1, option.CLAIM_REWARD)
+
+        assert(not p1:getConflictEntry(), 'the claim should end the entry')
+        assert(p1:getGil() == startGil + entryFee, string.format('the winner should take both fees, purse holds %d', p1:getGil()))
+        assert(p1:hasKeyItem(xi.keyItem.BALLISTA_INSTAWARP), 'the winner got no Instawarp')
     end)
 end)

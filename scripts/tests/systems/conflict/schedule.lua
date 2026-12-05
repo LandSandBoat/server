@@ -70,7 +70,7 @@ describe('Conflict (Ballista) calendar', function()
     end)
 
     -- The client's own calculator produces every pairing with the lower nation first.
-    it('always seats the lower-numbered nation as the first team', function()
+    it('always seats the lower-numbered nation as the first team #long', function()
         -- A full Vana'diel year, so every zone is visited in each of the three seasons.
         for _ = 1, 360 do
             local info = xi.conflict.getNextBallistaInfo()

@@ -19,7 +19,7 @@ xi.conflict.messageText = function(conflict, ...)
     end
 end
 
-xi.conflict.entityMessageSpecial = function(conflict, entity, ...)
+xi.conflict.showText = function(conflict, entity, ...)
     for _, player in pairs(conflict:getPlayers()) do
         player:showText(entity, ...)
     end
@@ -65,6 +65,7 @@ xi.conflict.payFare = function(player, keyItem)
     return false
 end
 
+-- TODO: Capture needed. Where an Instaport sets you down in each zone.
 local teleportZonePositions =
 {
     [xi.zone.JUGNER_FOREST        ] = {   33.832,   0.365,  -31.150, 214 },
@@ -100,6 +101,7 @@ xi.conflict.onReturnToCamp = function(player)
     end
 
     -- Retail rezones the player into camp, which drops any petras they held.
+    -- TODO: Capture needed. The rezone has only been seen in the Diorama.
     local camp = zoneInfo.camps[entry:getTeamIndex() + 1]
     player:setPos(camp[1], camp[2], camp[3], 0, player:getZoneID())
 end

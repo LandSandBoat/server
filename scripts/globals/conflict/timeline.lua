@@ -12,29 +12,43 @@ require('scripts/globals/conflict/zoneinfo')
 xi = xi or {}
 xi.conflict = xi.conflict or {}
 
+-- Maps the sum of the two competing nations to the offset of the nation-pair Herald line from
+-- BALLISTA_ANNOUNCEMENT.
+local teamsOffsetLookup =
+{
+    [1] = 2, -- San d'Oria and Bastok
+    [2] = 4, -- San d'Oria and Windurst
+    [3] = 3, -- Bastok and Windurst
+}
+
+-- Vana'diel timestamp to the in-game epoch seconds the client renders match times from.
+local function toGameEpoch(vanaTimestamp)
+    return math.floor(vanaTimestamp * 2.4)
+end
+
+-- TODO: Capture needed. The Herald's walking speed, and every turn he makes, are cosmetic guesses.
 local function walkHerald(herald, pos)
     herald:setBaseSpeed(13)
     herald:pathTo(pos.x, pos.y, pos.z, bit.bor(xi.path.flag.SCRIPT, xi.path.flag.SLIDE))
 end
 
--- Awards a round to the side ahead and announces the score. bonusNation, set for the final round
--- only, is the high scorer's nation, which takes two points if it wins.
-local function awardRound(conflict, zoneInfo, round, bonusNation)
-    local nation1, nation2 = conflict:getTeamNations()
-    local score1, score2   = conflict:getTeamScores()
-    if score1 == score2 then
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_0P, round, score1, score2)
-        return
+-- The Herald steps three yalms out from his post to address the line-up.
+local function beginSpeech(herald, heraldPos)
+    herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 1)
+    herald:initNpcAi()
+    walkHerald(herald, xi.conflict.offsetPos(heraldPos, 3, heraldPos.rot))
+end
+
+-- The match's end and the high scorer. True once the match is over, which stops the repeat.
+local function announceEnd(conflict, zoneInfo, endTimeEpoch)
+    if conflict:getState() > xi.conflictState.ACTIVE then
+        return true
     end
 
-    local winningTeam   = score1 > score2 and 0 or 1
-    local winningNation = score1 > score2 and nation1 or nation2
-    if winningNation == bonusNation then
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_2P, round, score1, score2, winningNation)
-        conflict:addTeamRoundWon(winningTeam, 2)
-    else
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.END_MATCH_SCORE_1P, round, score1, score2, winningNation)
-        conflict:addTeamRoundWon(winningTeam)
+    xi.conflict.messageSpecial(conflict, zoneInfo.text.MATCH_ENDS_AT, endTimeEpoch)
+    local highScorer = conflict:getHighScorer()
+    if highScorer then
+        xi.conflict.messageSpecial(conflict, zoneInfo.text.HIGHSCORER, highScorer:getTeamNation(), highScorer:getTotalScoredPetras())
     end
 end
 
@@ -51,42 +65,6 @@ xi.conflict.startSignup = function(conflict)
     end
 
     conflict:setState(xi.conflictState.SIGN_UP)
-end
-
--- The lines the Herald calls out while sign-ups are open: one per nation, plus the guest line
--- once guest entry opens.
-local function getHeraldMessages(conflict, zoneInfo)
-    local signupState = conflict:getSignupState()
-    if signupState == xi.conflictSignupState.TEMPORARY then
-        return { zoneInfo.text.NOW_ACCEPTING_TEMP }
-    end
-
-    local nations = {}
-    nations[0], nations[1] = conflict:getTeamNations()
-
-    local allowances = xi.conflict.getTeamEntryAllowances(conflict)
-    local messages   = {}
-
-    for i = 0, 1 do
-        if
-            allowances[i] == xi.conflict.entryAllowance.RESTRICTED_START or
-            allowances[i] == xi.conflict.entryAllowance.RESTRICTED_DIFF
-        then
-            messages[#messages + 1] = zoneInfo.text.ENTRY_INFLUX_OFFSET + nations[i]
-        elseif allowances[i] == xi.conflict.entryAllowance.FULL then
-            messages[#messages + 1] = zoneInfo.text.MAX_ENTRIES_OFFSET + nations[i]
-        else
-            messages[#messages + 1] = zoneInfo.text.NOW_ACCEPTING_OFFSET + nations[i]
-        end
-    end
-
-    if signupState == xi.conflictSignupState.GUEST then
-        -- The three nations are 0, 1 and 2, so the one not competing is what is left of their sum.
-        local guestNation = 3 - nations[0] - nations[1]
-        messages[#messages + 1] = zoneInfo.text.NOW_ACCEPTING_GUEST_OFFSET + guestNation
-    end
-
-    return messages
 end
 
 -- An ad-hoc match, the kind a script or a GM command starts, skips straight to play and schedules
@@ -117,7 +95,7 @@ xi.conflict.setupConflict = function(conflict, isScheduled)
     local nation1, nation2 = conflict:getTeamNations()
 
     -- A zone-wide Herald announcement every 2 Vana'diel hours until the match is prepared.
-    local teamsOffset = xi.conflict.teamsOffsetLookup[nation1 + nation2]
+    local teamsOffset = teamsOffsetLookup[nation1 + nation2]
     timeline:addRepeatingEvent({ vanaHours = 2 }, function()
         if conflict:getState() >= xi.conflictState.PREPARING then
             return true
@@ -127,15 +105,41 @@ xi.conflict.setupConflict = function(conflict, isScheduled)
         xi.conflict.zoneAnnouncement(zone, herald, zoneInfo.text.BALLISTA_ANNOUNCEMENT + teamsOffset)
     end)
 
-    -- The Herald calls out the entry state every 30 Vana'diel minutes until the match is prepared.
+    -- The Herald calls out the entry state every 30 Vana'diel minutes until the match is prepared:
+    -- one line per nation, plus the guest line once guest entry opens.
     timeline:addRepeatingEvent({ vanaMinutes = 30 }, function()
         if conflict:getState() >= xi.conflictState.PREPARING then
             return true
         end
 
-        local messages = getHeraldMessages(conflict, zoneInfo)
-        for i = 1, #messages do
-            herald:messageText(herald, messages[i])
+        local signupState = conflict:getSignupState()
+        if signupState == xi.conflictSignupState.TEMPORARY then
+            herald:messageText(herald, zoneInfo.text.NOW_ACCEPTING_TEMP)
+            return
+        end
+
+        local nations = {}
+        nations[0], nations[1] = conflict:getTeamNations()
+
+        local allowances = xi.conflict.getTeamEntryAllowances(conflict)
+        for i = 0, 1 do
+            local messageOffset = zoneInfo.text.NOW_ACCEPTING_OFFSET
+            if
+                allowances[i] == xi.conflict.entryAllowance.RESTRICTED_START or
+                allowances[i] == xi.conflict.entryAllowance.RESTRICTED_DIFF
+            then
+                messageOffset = zoneInfo.text.ENTRY_INFLUX_OFFSET
+            elseif allowances[i] == xi.conflict.entryAllowance.FULL then
+                messageOffset = zoneInfo.text.MAX_ENTRIES_OFFSET
+            end
+
+            herald:messageText(herald, messageOffset + nations[i])
+        end
+
+        if signupState == xi.conflictSignupState.GUEST then
+            -- The three nations are 0, 1 and 2, so the one not competing is what is left of their sum.
+            local guestNation = 3 - nations[0] - nations[1]
+            herald:messageText(herald, zoneInfo.text.NOW_ACCEPTING_GUEST_OFFSET + guestNation)
         end
     end)
 
@@ -192,17 +196,13 @@ xi.conflict.setupLineupTimeline = function(conflict, timestamp)
 
     local timeline  = conflict:getTimelineAt(timestamp)
     local heraldPos = zoneInfo.herald.pos
-    local speechPos = xi.conflict.offsetPos(heraldPos, 3, heraldPos.rot)
 
-    -- Start line-up speech
     timeline:addImportantEvent(function()
-        herald:setLocalVar('GivingSpeech', 1)
-        herald:initNpcAi()
-        walkHerald(herald, speechPos)
+        beginSpeech(herald, heraldPos)
     end)
 
     timeline:offsetSeconds(4):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.LINE_UP)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.LINE_UP)
     end)
 
     timeline:offsetSeconds(1):addEvent(function()
@@ -217,43 +217,43 @@ xi.conflict.setupLineupTimeline = function(conflict, timestamp)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.I_WILL_BE_SERVING)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.I_WILL_BE_SERVING)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
         herald:setRotation((heraldPos.rot - 48) % 256)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.LEVEL_RESTRICTION, conflict:getLevelCap() / 10)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.LEVEL_RESTRICTION, math.floor(conflict:getLevelCap() / 10))
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.ALL_LINKSHELLS_UNEQUIPPED)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.ALL_LINKSHELLS_UNEQUIPPED)
     end)
 
     local nation1, nation2 = conflict:getTeamNations()
     timeline:offsetSeconds(5):addEvent(function()
         herald:setRotation((heraldPos.rot + 48) % 256)
         local members1, members2 = conflict:getTeamCounts()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.TODAYS_MATCH_WILL_PIT, nation1, nation2, members1, members2)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.TODAYS_MATCH_WILL_PIT, nation1, nation2, members1, members2)
         local winnings1, winnings2 = conflict:getTeamWinnings()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.IF_IS_VICTORIOUS, nation1, nation2, winnings1, winnings2)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.IF_IS_VICTORIOUS, nation1, nation2, winnings1, winnings2)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.RULES_OF_BALLISTA)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.RULES_OF_BALLISTA)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.DO_NOT_FORGET, conflict:getRookCount())
+        xi.conflict.showText(conflict, herald, zoneInfo.text.DO_NOT_FORGET, conflict:getRookCount())
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
         herald:setRotation((heraldPos.rot - 64) % 256)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.OATH_OF_FAIR_PLAY, nation1)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.OATH_OF_FAIR_PLAY, nation1)
     end)
 
     timeline:offsetSeconds(20):addEvent(function()
         herald:setRotation((heraldPos.rot + 64) % 256)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.READ_NATION_OATH, nation2)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.READ_NATION_OATH, nation2)
     end)
 
     timeline:offsetSeconds(20):addEvent(function()
@@ -262,19 +262,20 @@ xi.conflict.setupLineupTimeline = function(conflict, timestamp)
 
     timeline:offsetSeconds(5):addEvent(function()
         herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.REMEMBER_BALLISTA_EXERCISE)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.REMEMBER_BALLISTA_EXERCISE)
     end)
 
     timeline:offsetSeconds(15):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.MAY_THE_BEST_SIDE_WIN)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.MAY_THE_BEST_SIDE_WIN)
     end)
 
     timeline:offsetSeconds(10):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.WE_HAVE_GATHERED)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.WE_HAVE_GATHERED)
     end)
 
-    timeline:offsetSeconds(5):addEvent(function()
-        herald:setLocalVar('GivingSpeech', 0)
+    -- Important, so a recovery replay still frees the Herald and the line-up.
+    timeline:offsetSeconds(5):addImportantEvent(function()
+        herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 0)
         xi.conflict.releaseLinedUpPlayers(conflict)
         conflict:setLevelRestrictionEnabled(true)
     end)
@@ -329,29 +330,22 @@ xi.conflict.setupAllOrNothingTimeline = function(conflict)
     end)
 
     local endTime      = conflict:getEndTime()
-    local endTimeEpoch = xi.conflict.toGameEpoch(endTime)
-
-    local function announceEnd()
-        if conflict:getState() > xi.conflictState.ACTIVE then
-            return true
-        end
-
-        xi.conflict.messageSpecial(conflict, zoneInfo.text.MATCH_ENDS_AT, endTimeEpoch)
-        local highScorer = conflict:getHighScorer()
-        if highScorer then
-            xi.conflict.messageSpecial(conflict, zoneInfo.text.HIGHSCORER, highScorer:getTeamNation(), highScorer:getTotalScoredPetras())
-        end
-    end
+    local endTimeEpoch = toGameEpoch(endTime)
 
     -- The end and the high scorer are announced at a slower cadence until the final stretch.
     local finalStretch  = math.max(startTime, endTime - 8 * 60)
     local earlyAnnounce = math.ceil((finalStretch - startTime) / 120)
 
     if earlyAnnounce > 0 then
-        timeline:addRepeatingEvent({ vanaHours = 2, times = earlyAnnounce }, announceEnd)
+        timeline:addRepeatingEvent({ vanaHours = 2, times = earlyAnnounce }, function()
+            return announceEnd(conflict, zoneInfo, endTimeEpoch)
+        end)
     end
 
-    timeline:setTimestamp(finalStretch):addRepeatingEvent({ vanaMinutes = 30, times = math.floor((endTime - finalStretch) / 30) }, announceEnd)
+    local lateAnnounce = math.floor((endTime - finalStretch) / 30)
+    timeline:setTimestamp(finalStretch):addRepeatingEvent({ vanaMinutes = 30, times = lateAnnounce }, function()
+        return announceEnd(conflict, zoneInfo, endTimeEpoch)
+    end)
 
     timeline:setTimestamp(endTime):addEvent(function()
         -- A recovered match replays a past-due end, so the state guards the award and the conclusion.
@@ -385,7 +379,15 @@ xi.conflict.setupBestOfThreeTimeline = function(conflict)
         xi.conflict.zoneAnnouncement(conflict:getZone(), announcer, zoneInfo.text.LET_THE_GAMES_BEGIN)
     end)
 
-    -- Three rounds with a pause between each fill the match window.
+    local roundMessages =
+    {
+        DRAW       = zoneInfo.text.END_MATCH_SCORE_0P,
+        ONE_POINT  = zoneInfo.text.END_MATCH_SCORE_1P,
+        TWO_POINTS = zoneInfo.text.END_MATCH_SCORE_2P,
+    }
+
+    -- Observed on retail: a day-long match plays 0:00-7:33, 8:13-15:46 and 16:26-24:00. The first
+    -- round opens with the match, and the last takes the minute the division leaves over.
     local pauseMinutes = 40
     local endTime      = conflict:getEndTime()
     local gameLength   = endTime - startTime
@@ -394,15 +396,19 @@ xi.conflict.setupBestOfThreeTimeline = function(conflict)
     local matchLength = math.floor((gameLength - 2 * pauseMinutes) / 3)
 
     for currentMatch = 1, 3 do
-        local currentMatchEnd      = endTime - matchLength * (3 - currentMatch) - pauseMinutes * (3 - currentMatch)
-        local currentMatchStart    = currentMatchEnd - matchLength
-        local currentMatchEndEpoch = xi.conflict.toGameEpoch(currentMatchEnd)
+        local currentMatchStart = startTime + (currentMatch - 1) * (matchLength + pauseMinutes)
+        local currentMatchEnd   = currentMatchStart + matchLength
+        if currentMatch == 3 then
+            currentMatchEnd = endTime
+        end
+
+        local currentMatchEndEpoch = toGameEpoch(currentMatchEnd)
 
         timeline:setTimestamp(currentMatchStart)
 
         -- Announce the next round during a break.
         if currentMatch > 1 then
-            local startEpoch = xi.conflict.toGameEpoch(currentMatchStart)
+            local startEpoch = toGameEpoch(currentMatchStart)
             for _ = 1, 2 do
                 timeline:offsetSeconds(-16)
                 timeline:addSkippableEvent(function()
@@ -423,7 +429,8 @@ xi.conflict.setupBestOfThreeTimeline = function(conflict)
         end)
 
         -- The round's end and the high scorer every 30 Vana'diel minutes, the first with the start.
-        timeline:addRepeatingEvent({ vanaMinutes = 30, times = 1 + math.floor((currentMatchEnd - currentMatchStart) / 30) }, function()
+        local announcements = 1 + math.floor((currentMatchEnd - currentMatchStart) / 30)
+        timeline:addRepeatingEvent({ vanaMinutes = 30, times = announcements }, function()
             xi.conflict.messageSpecial(conflict, zoneInfo.text.MATCH_X_ENDS_AT, currentMatch, currentMatchEndEpoch)
             local highScorer = conflict:getHighScorer()
             if highScorer then
@@ -444,7 +451,7 @@ xi.conflict.setupBestOfThreeTimeline = function(conflict)
                     return
                 end
 
-                awardRound(conflict, zoneInfo, currentMatch)
+                xi.conflict.awardRound(conflict, currentMatch, roundMessages)
                 conflict:setPhase(currentMatch * 2)
 
                 local nation1, nation2 = conflict:getTeamNations()
@@ -460,7 +467,7 @@ xi.conflict.setupBestOfThreeTimeline = function(conflict)
                 end
 
                 local highScorer = conflict:getHighScorer()
-                awardRound(conflict, zoneInfo, currentMatch, highScorer and highScorer:getTeamNation())
+                xi.conflict.awardRound(conflict, currentMatch, roundMessages, highScorer and highScorer:getTeamNation())
                 xi.conflict.setupConclusionTimeline(conflict)
             end)
         end
@@ -485,9 +492,7 @@ xi.conflict.setupConclusionTimeline = function(conflict)
     local announcer = xi.conflict.getAnnouncerEntity(zone)
 
     local heraldPos = zoneInfo.herald.pos
-    local speechPos = xi.conflict.offsetPos(heraldPos, 3, heraldPos.rot)
-
-    local timeline = conflict:getTimelineAt(conflict:getEndTime())
+    local timeline  = conflict:getTimelineAt(conflict:getEndTime())
 
     local isBestOfThree    = conflict:getType() == xi.conflictType.BEST_OF_THREE
     local nation1, nation2 = conflict:getTeamNations()
@@ -537,12 +542,8 @@ xi.conflict.setupConclusionTimeline = function(conflict)
             xi.conflict.zoneAnnouncement(zone, herald, zoneInfo.text.FINAL_SCORE_DRAW)
         end
 
-        -- Update state and start Herald ending sequence
         conflict:setState(xi.conflictState.POST_GAME)
-
-        herald:setLocalVar('GivingSpeech', 1)
-        herald:initNpcAi()
-        walkHerald(herald, speechPos)
+        beginSpeech(herald, heraldPos)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
@@ -558,11 +559,11 @@ xi.conflict.setupConclusionTimeline = function(conflict)
     end)
 
     timeline:offsetSeconds(4):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.MEMBERS_LINE_UP)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.MEMBERS_LINE_UP)
     end)
 
     timeline:offsetSeconds(10):addEvent(function()
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.SALUTE)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.SALUTE)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
@@ -573,9 +574,9 @@ xi.conflict.setupConclusionTimeline = function(conflict)
         local rotationSign = winningNation == nation2 and 1 or -1
         herald:setRotation((heraldPos.rot + 48 * rotationSign) % 256)
         if winningNation ~= -1 then
-            xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.VICTORY_CRY, winningNation)
+            xi.conflict.showText(conflict, herald, zoneInfo.text.VICTORY_CRY, winningNation)
         else
-            xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.NO_VICTOR)
+            xi.conflict.showText(conflict, herald, zoneInfo.text.NO_VICTOR)
         end
     end)
 
@@ -583,15 +584,15 @@ xi.conflict.setupConclusionTimeline = function(conflict)
         local rotationSign = losingNation == nation1 and -1 or 1
         herald:setRotation((heraldPos.rot + 48 * rotationSign) % 256)
         if losingNation ~= -1 then
-            xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.PONDER_DEFEAT, losingNation)
+            xi.conflict.showText(conflict, herald, zoneInfo.text.PONDER_DEFEAT, losingNation)
         else
-            xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.REFLECT_STRATEGY)
+            xi.conflict.showText(conflict, herald, zoneInfo.text.REFLECT_STRATEGY)
         end
     end)
 
     timeline:offsetSeconds(10):addEvent(function()
         herald:setRotation(heraldPos.rot)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.BRING_US_TOGETHER)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.BRING_US_TOGETHER)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
@@ -603,11 +604,14 @@ xi.conflict.setupConclusionTimeline = function(conflict)
     end)
 
     timeline:offsetSeconds(5):addEvent(function()
-        herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
-        xi.conflict.entityMessageSpecial(conflict, herald, zoneInfo.text.DISMISSED)
+        xi.conflict.showText(conflict, herald, zoneInfo.text.DISMISSED)
         xi.conflict.messageText(conflict, herald, partingGiftMessage, { showName = true })
+    end)
 
-        herald:setLocalVar('GivingSpeech', 0)
+    -- Important, so a recovery replay still frees the Herald and the line-up.
+    timeline:addImportantEvent(function()
+        herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
+        herald:setLocalVar(xi.conflict.localVar.GIVING_SPEECH, 0)
         xi.conflict.releaseLinedUpPlayers(conflict)
     end)
 

@@ -4,6 +4,7 @@
 -----------------------------------
 require('scripts/globals/conflict/constants')
 require('scripts/globals/conflict/quarry')
+require('scripts/globals/conflict/utils')
 require('scripts/globals/conflict/zoneinfo')
 -----------------------------------
 xi = xi or {}
@@ -30,36 +31,38 @@ xi.conflict.onConflictGateBreach = function(entry, timeline, shortGateBreach, al
         return
     end
 
-    if not alreadyHadGateBreach then
-        local player = entry:getPlayer()
-        if player then
-            player:messageSpecial(zoneInfo.text.GATE_BREACH_WILL_LAST, shortGateBreach and 3 or 7)
-            xi.conflict.showGameHint(player)
+    local player = entry:getPlayer()
+    if
+        player and
+        not alreadyHadGateBreach
+    then
+        player:messageSpecial(zoneInfo.text.GATE_BREACH_WILL_LAST, shortGateBreach and 3 or 7)
+
+        -- Observed on retail: gaining Gate Breach hints at the rook, petras held or not. Only the
+        -- earring's wearer gets hints, and the expiry brings none.
+        if player:hasKeyItem(xi.keyItem.BALLISTA_EARRING) then
+            player:messageSpecial(zoneInfo.text.THROW_PETRAS_INTO_ROOK)
         end
     end
 
-    -- Two tiers, announced to the player as approximately 3 and 7 Earth minutes.
+    -- Observed on retail: two tiers, announced to the player as approximately 3 and 7 Earth minutes.
     timeline:addVanaMinutes((shortGateBreach and 1 or 2) * 90)
     timeline:addEvent(function()
         entry:removeGateBreach()
-        local player = entry:getPlayer()
-        if player then
-            xi.conflict.showGameHint(player)
-        end
     end)
 
     -- The offsets accumulate, so these land 10 and then 30 seconds before the expiry above.
     timeline:offsetSeconds(-10):addEvent(function()
-        local player = entry:getPlayer()
-        if player then
-            player:messageSpecial(zoneInfo.text.DISENGAGE_GATE_BREACH_IN_X, 10)
+        local entrant = entry:getPlayer()
+        if entrant then
+            entrant:messageSpecial(zoneInfo.text.DISENGAGE_GATE_BREACH_IN_X, 10)
         end
     end)
 
     timeline:offsetSeconds(-20):addEvent(function()
-        local player = entry:getPlayer()
-        if player then
-            player:messageSpecial(zoneInfo.text.DISENGAGE_GATE_BREACH_IN_X, 30)
+        local entrant = entry:getPlayer()
+        if entrant then
+            entrant:messageSpecial(zoneInfo.text.DISENGAGE_GATE_BREACH_IN_X, 30)
         end
     end)
 end
@@ -75,11 +78,14 @@ local findOption =
 -- The quarry and throw prompts never move the player, so ignore the position the client sends back.
 xi.conflict.onEventUpdate = function(player, csid, option, npc)
     local zoneInfo = xi.conflict.getZoneInfo(player:getZoneID())
+    if not zoneInfo then
+        return
+    end
+
     if
-        zoneInfo and
-        (csid == zoneInfo.events.ROOK_THROW or
+        csid == zoneInfo.events.ROOK_THROW or
         csid == zoneInfo.events.KEEP_TEMP_ITEM or
-        csid == zoneInfo.events.KEEP_FIRST_PETRA)
+        csid == zoneInfo.events.KEEP_FIRST_PETRA
     then
         player:setLocalVar('noPosUpdate', 1)
     end
@@ -93,8 +99,8 @@ xi.conflict.onEventFinish = function(player, csid, option, npc)
     end
 
     if csid == zoneInfo.events.KEEP_TEMP_ITEM then
-        local itemId = player:getLocalVar('[Conflict]QuarryItemId')
-        player:setLocalVar('[Conflict]QuarryItemId', 0)
+        local itemId = player:getLocalVar(xi.conflict.localVar.QUARRY_ITEM_ID)
+        player:setLocalVar(xi.conflict.localVar.QUARRY_ITEM_ID, 0)
 
         if not xi.conflict.canKeepFind(player) then
             return
@@ -127,13 +133,12 @@ xi.conflict.onEventFinish = function(player, csid, option, npc)
             -- TODO: The exchange stays off until it checks the swap was offered and keeps one of each.
             player:messageSpecial(zoneInfo.text.FIND_BUT_THROW, itemId, 1)
         else
-            -- Throw it away.
             player:messageSpecial(zoneInfo.text.THROW_AWAY_ITEM, itemId)
         end
     elseif csid == zoneInfo.events.KEEP_FIRST_PETRA then
         -- An auto-raise or a round reset withdraws the offer while the prompt stays open.
-        local offered = player:getLocalVar('[Conflict]PetraOffer') == 1
-        player:setLocalVar('[Conflict]PetraOffer', 0)
+        local offered = player:getLocalVar(xi.conflict.localVar.PETRA_OFFER) == 1
+        player:setLocalVar(xi.conflict.localVar.PETRA_OFFER, 0)
 
         if
             not offered or
@@ -152,27 +157,30 @@ xi.conflict.onEventFinish = function(player, csid, option, npc)
 end
 
 xi.conflict.onZoneIn = function(player)
+    local entry = player:getConflictEntry()
+    if not entry then
+        return
+    end
+
+    local placeInTeam = entry:getIndex()
+    if not placeInTeam then
+        return
+    end
+
     local zoneInfo = xi.conflict.getZoneInfo(player:getZoneID())
     if not zoneInfo then
         return
     end
 
-    local conflictInfo = player:getConflictEntry()
-    if not conflictInfo then
+    local herald = xi.conflict.getHeraldEntity(player:getZone())
+    if
+        not herald or
+        herald:getLocalVar(xi.conflict.localVar.GIVING_SPEECH) ~= 1
+    then
         return
     end
 
-    local herald = xi.conflict.getHeraldEntity(player:getZone())
-
-    local placeInTeam = conflictInfo:getIndex()
-
-    if
-        herald and
-        herald:getLocalVar('GivingSpeech') == 1 and
-        placeInTeam
-    then
-        xi.conflict.lineupPlayer(player, zoneInfo, conflictInfo:getTeamIndex(), placeInTeam)
-    end
+    xi.conflict.lineupPlayer(player, zoneInfo, entry:getTeamIndex(), placeInTeam)
 end
 
 xi.conflict.teamSizeBalance = function(entries)
@@ -203,6 +211,7 @@ xi.conflict.teamSizeBalance = function(entries)
 end
 
 -- Secondary auto-balance metric: balance teams around similar jobs and roles.
+-- TODO: Capture needed. The job-category balance comes from Eden, not retail.
 local jobCategories =
 {
     -- Main damage dealers
@@ -314,7 +323,7 @@ xi.conflict.tryConfiguringMatch = function(conflict, options)
     end
 
     if rookCount == 0 then
-        -- TODO: Capture needed. The rulebook implies more rooks and moved camps at 40 or more a side.
+        -- TODO: Capture needed. FFXIclopedia gives more rooks and moved camps from 41 players in total.
         rookCount = 1
     end
 
@@ -335,12 +344,16 @@ xi.conflict.cleanupConflict = function(conflict)
     local zone = conflict:getZone()
 
     local herald = xi.conflict.getHeraldEntity(zone)
-    if
-        herald and
-        not zoneInfo.keepsHerald
-    then
-        herald:setStatus(xi.status.DISAPPEAR)
-        herald:resetLocalVars()
+    if herald then
+        -- A speech cut short, or skipped by a recovery replay, leaves him off his post.
+        local heraldPos = zoneInfo.herald.pos
+        herald:clearPath()
+        herald:setPos(heraldPos.x, heraldPos.y, heraldPos.z, heraldPos.rot)
+
+        if not zoneInfo.keepsHerald then
+            herald:setStatus(xi.status.DISAPPEAR)
+            herald:resetLocalVars()
+        end
     end
 
     for _, rook in ipairs(xi.conflict.getRookEntities(zone)) do
@@ -380,10 +393,36 @@ end
 -- Ends the line-up cutscene for everyone it is still holding.
 xi.conflict.releaseLinedUpPlayers = function(conflict)
     for _, player in pairs(conflict:getPlayers()) do
-        if player:getLocalVar('[Conflict]InEvent') == 1 then
+        if player:getLocalVar(xi.conflict.localVar.IN_EVENT) == 1 then
             player:release()
-            player:setLocalVar('[Conflict]InEvent', 0)
+            player:setLocalVar(xi.conflict.localVar.IN_EVENT, 0)
         end
+    end
+end
+
+-- Awards a best of three round to the side ahead and announces the score. messages holds the
+-- DRAW, ONE_POINT and TWO_POINTS lines. bonusSide, set for the final round only, is the high
+-- scorer's side as the lines name it, which takes two points if it wins.
+xi.conflict.awardRound = function(conflict, round, messages, bonusSide)
+    local score1, score2 = conflict:getTeamScores()
+    if score1 == score2 then
+        xi.conflict.messageSpecial(conflict, messages.DRAW, round, score1, score2)
+        return
+    end
+
+    local winningTeam = score1 > score2 and 0 or 1
+    local winningSide = winningTeam
+    if xi.conflict.hasNationTeams(conflict) then
+        local nation1, nation2 = conflict:getTeamNations()
+        winningSide = winningTeam == 0 and nation1 or nation2
+    end
+
+    if winningSide == bonusSide then
+        xi.conflict.messageSpecial(conflict, messages.TWO_POINTS, round, score1, score2, winningSide)
+        conflict:addTeamRoundWon(winningTeam, 2)
+    else
+        xi.conflict.messageSpecial(conflict, messages.ONE_POINT, round, score1, score2, winningSide)
+        conflict:addTeamRoundWon(winningTeam)
     end
 end
 
@@ -394,6 +433,7 @@ xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, re
         return
     end
 
+    -- TODO: Capture needed. The line-up spacing, and petraParam -1 before the match.
     local heraldPos = zoneInfo.herald.pos
     local teamRot   = heraldPos.rot + (teamIndex == 0 and -64 or 64)
     local teamZero  = xi.conflict.offsetPos(heraldPos, 1.5 * math.floor(playerIndex / 10 + 1), teamRot)
@@ -414,12 +454,17 @@ xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, re
     local highScorerNation = 0
     local highScorerPetra  = 0
     if highScorer then
-        highScorerName   = highScorer:getName() or '???'
+        highScorerName   = highScorer:getName()
         highScorerNation = xi.conflict.hasNationTeams(highScorer:getConflict()) and highScorer:getTeamNation() or highScorer:getTeamIndex()
         highScorerPetra  = highScorer:getTotalScoredPetras()
     end
 
-    player:setLocalVar('[Conflict]InEvent', 1)
+    player:setLocalVar(xi.conflict.localVar.IN_EVENT, 1)
+
+    -- The line-up involves no NPC, so the event would otherwise go to the last NPC talked to.
+    player:prepareEventForZone()
+
+    -- The spot in thousandths of a yalm, then the facing turned back to the Herald, in 4096 steps.
     player:startCutscene(
         zoneInfo.events.LINE_UP,
         highScorerName,
@@ -436,7 +481,8 @@ xi.conflict.lineupPlayer = function(player, zoneInfo, teamIndex, playerIndex, re
         highScorerPetra)
 end
 
--- Sign-ups close on the fuller side once it leads by this much. Sources disagree, one or four.
+-- Sign-ups close on the fuller side once it leads by this much.
+-- TODO: Capture needed. The 2004 notes say 1 and the JP wiki 4, so this takes the harder value.
 local maxMemberDifference = 1
 
 xi.conflict.entryAllowance =

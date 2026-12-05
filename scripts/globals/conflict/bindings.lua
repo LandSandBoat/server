@@ -23,10 +23,11 @@ xi.conflict.getRookIds = function(conflict, count)
 
     local ids = {}
     for _, index in ipairs(xi.conflict.getActiveRookIndices(conflict, count)) do
-        if
-            rooks[index] and
-            #ids < count
-        then
+        if #ids >= count then
+            break
+        end
+
+        if rooks[index] then
             table.insert(ids, rooks[index]:getID())
         end
     end

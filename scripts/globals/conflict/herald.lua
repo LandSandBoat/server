@@ -69,15 +69,16 @@ local teleportZoneByOption =
 
 local heraldOption =
 {
-    TEMPORARY_ENTRY    = 1,
-    SIGN_UP            = 2,
-    DISCHARGE_MID_GAME = 3,
-    DISCHARGE_PRE_GAME = 4,
-    CLAIM_REWARD_FIRST = 5,
-    CLAIM_REWARD_LAST  = 8,
-    WARP_HOME          = 9,
-    SIGN_UP_NAMED_LAST = 15,
-    SIGN_UP_OTHER      = 16, -- TODO: How does this line differ from SIGN_UP?
+    TEMPORARY_ENTRY     = 1,
+    SIGN_UP             = 2,
+    DISCHARGE_MID_GAME  = 3,
+    DISCHARGE_PRE_GAME  = 4,
+    CLAIM_REWARD_FIRST  = 5,
+    CLAIM_REWARD_LAST   = 8,
+    WARP_HOME           = 9,
+    SIGN_UP_NAMED_FIRST = 14,
+    SIGN_UP_NAMED_LAST  = 15,
+    SIGN_UP_OTHER       = 16, -- TODO: How does this line differ from SIGN_UP?
 }
 
 xi.conflict.herald.option = heraldOption
@@ -179,9 +180,8 @@ local function signupStatusFor(player, conflict, match)
     return heraldStatus.JOIN_OWN_NATION
 end
 
--- getWinningTeam is nil both for a draw and for a match that never ran, so the state tells the two apart.
 xi.conflict.herald.onTrigger = function(player, npc)
-    if npc:getLocalVar('GivingSpeech') ~= 0 then
+    if npc:getLocalVar(xi.conflict.localVar.GIVING_SPEECH) ~= 0 then
         return
     end
 
@@ -229,10 +229,13 @@ xi.conflict.herald.onTrigger = function(player, npc)
     params[2] = player:getNation() + bit.lshift(nation1, 2) + bit.lshift(nation2, 4)
 
     -- The first talk reads differently, and every later one sets this bit.
-    if player:getLocalVar('[Conflict]HeraldChat') == 1 or state == xi.conflictState.POST_GAME then
+    if
+        player:getLocalVar(xi.conflict.localVar.HERALD_CHAT) == 1 or
+        state == xi.conflictState.POST_GAME
+    then
         params[2] = params[2] + 0x40
     else
-        player:setLocalVar('[Conflict]HeraldChat', 1)
+        player:setLocalVar(xi.conflict.localVar.HERALD_CHAT, 1)
     end
 
     -- The player can afford the fee.
@@ -272,6 +275,7 @@ xi.conflict.herald.onTrigger = function(player, npc)
 
         -- When temporary entries open, for a player the nations have no room for. The client works
         -- out the time itself.
+        -- TODO: Capture needed. Bit 19 was seen with status 5, and statuses 6 to 8 are an extension.
         if
             params[0] == heraldStatus.NATIONS_TOO_EVEN or
             params[0] == heraldStatus.OPPONENT_TOO_FEW or
@@ -284,6 +288,7 @@ xi.conflict.herald.onTrigger = function(player, npc)
 
     -- The match is over, so there is a reward or a refund to collect.
     if entry and state > xi.conflictState.ACTIVE then
+        -- getWinningTeam is nil both for a draw and for a match that never ran, so the state tells the two apart.
         local winningTeam = conflict:getWinningTeam()
         local rewardKind  = reward.LOSS
         if state == xi.conflictState.CANCELLED then
@@ -294,7 +299,7 @@ xi.conflict.herald.onTrigger = function(player, npc)
             rewardKind = reward.DRAW
         end
 
-        player:setLocalVar('[Conflict]Reward', rewardKind)
+        player:setLocalVar(xi.conflict.localVar.REWARD, rewardKind)
 
         -- TODO: Capture needed. Bit 21 adds the experience line. Retail pays only some entrants, winners
         -- and losers alike, by a rule no source gives, so no one is paid until a capture settles it.
@@ -424,7 +429,7 @@ local function handleSignupRequest(player, npc, zoneInfo, conflict, option)
     params[4], params[5] = conflict:getTeamCounts()
 
     if signupState == xi.conflictSignupState.FILL then
-        xi.conflict.entityMessageSpecial(conflict, npc, zoneInfo.text.A_NEW_PARTICIPANT, entry:getTeamNation())
+        xi.conflict.showText(conflict, npc, zoneInfo.text.A_NEW_PARTICIPANT, entry:getTeamNation())
     end
 
     return params
@@ -442,6 +447,11 @@ xi.conflict.herald.onEventUpdate = function(player, csid, option, npc)
     -- TODO: Options 14 and 15 sign up for one named side. They are refused until that side is
     -- checked against the player's nation.
     if
+        option == heraldOption.SIGN_UP_NAMED_FIRST or
+        option == heraldOption.SIGN_UP_NAMED_LAST
+    then
+        player:updateEvent({ [0] = signupReply.REFUSED })
+    elseif
         option == heraldOption.TEMPORARY_ENTRY or
         option == heraldOption.SIGN_UP or
         option == heraldOption.SIGN_UP_OTHER
@@ -453,26 +463,18 @@ xi.conflict.herald.onEventUpdate = function(player, csid, option, npc)
 
         player:updateEvent(handleSignupRequest(player, npc, zoneInfo, conflict, option))
     elseif option == heraldOption.WARP_HOME then
-        if
-            not player:hasKeyItem(xi.keyItem.BALLISTA_INSTAWARP) and
-            player:getCurrency('ballista_point') < xi.conflict.teleportCost
-        then
-            player:updateEvent(0)
-            return
-        end
+        local canPay =
+            player:hasKeyItem(xi.keyItem.BALLISTA_INSTAWARP) or
+            player:getCurrency('ballista_point') >= xi.conflict.teleportCost
 
-        player:updateEvent(1)
+        player:updateEvent(canPay and 1 or 0)
     elseif teleportZoneByOption[option] then
         -- The ticket cannot be spent from inside a match.
-        if
-            player:getConflictEntry() or
-            not player:hasKeyItem(xi.keyItem.BALLISTA_INSTAPORT)
-        then
-            player:updateEvent(0)
-            return
-        end
+        local canTeleport =
+            not player:getConflictEntry() and
+            player:hasKeyItem(xi.keyItem.BALLISTA_INSTAPORT)
 
-        player:updateEvent(1)
+        player:updateEvent(canTeleport and 1 or 0)
     end
 end
 
@@ -486,7 +488,7 @@ local function claimReward(player, zoneInfo)
         return
     end
 
-    local rewardKind = player:getLocalVar('[Conflict]Reward')
+    local rewardKind = player:getLocalVar(xi.conflict.localVar.REWARD)
     local entry      = player:getConflictEntry()
     if
         rewardKind == 0 or
@@ -502,7 +504,7 @@ local function claimReward(player, zoneInfo)
         return
     end
 
-    player:setLocalVar('[Conflict]Reward', 0)
+    player:setLocalVar(xi.conflict.localVar.REWARD, 0)
 
     if rewardKind == reward.WIN then
         player:messageSpecial(zoneInfo.text.YOUR_NATION_REWARD, gilReward)

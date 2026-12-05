@@ -11,6 +11,8 @@
 -- A scheduled match is kept in the database and recovered by its start time, so every case
 -- starts its match at a time no other case uses.
 -----------------------------------
+local packetReader = require('scripts.tests.helpers.packet_reader')
+-----------------------------------
 
 describe('Conflict (Ballista) scheduled timeline', function()
     ---@type CClientEntityPair
@@ -72,6 +74,14 @@ describe('Conflict (Ballista) scheduled timeline', function()
             job   = xi.job.WAR,
             level = 75,
         })
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     it('opens sign-ups once the sign-up time is reached', function()
@@ -193,7 +203,7 @@ describe('Conflict (Ballista) scheduled timeline', function()
         xi.test.world:tick(xi.tick.ZONE)
 
         -- The conclusion is queued after skipTime has moved the timer past the wall clock, so it can't
-        -- come due here. PostGame and the payout are covered in rewards.lua.
+        -- come due here. PostGame and the payout are covered in conclusion.lua.
         assert(not conflict:isCombatEnabled(), 'combat should be off at the end')
     end)
 
@@ -259,5 +269,44 @@ describe('Conflict (Ballista) scheduled timeline', function()
 
         -- No sign-up timeline was scheduled, so nothing moved the state on its own.
         assert(conflict:getState() == xi.conflictState.SETUP, 'an ad-hoc match should not run the sign-up flow')
+    end)
+
+    -- The line-up places each player with the cutscene, in thousandths of a yalm.
+    it('lines each side up beside the Herald, apart from the other side', function()
+        local p2 = xi.test.world:spawnPlayer({
+            zone  = xi.zone.JUGNER_FOREST,
+            job   = xi.job.WAR,
+            level = 75,
+        })
+
+        local conflict = startAdHocMatch(xi.conflict.currentVanaTimestamp(), minutesPerDay)
+        conflict:addPlayer(player, 0)
+        conflict:addPlayer(p2, 1)
+
+        local heraldPos = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST).herald.pos
+
+        player.packets:clear()
+        p2.packets:clear()
+
+        xi.conflict.setupLineupTimeline(conflict, xi.conflict.currentVanaTimestamp())
+        xi.test.world:skipTime(6)
+        xi.test.world:tick(xi.tick.ZONE)
+
+        local spots = {}
+        for idx, entrant in ipairs({ player, p2 }) do
+            local params = packetReader.lastEventStart(entrant).params
+            local x      = params[0] >= 0x80000000 and params[0] - 0x100000000 or params[0]
+            local z      = params[1] >= 0x80000000 and params[1] - 0x100000000 or params[1]
+
+            spots[idx] = { x = x / 1000, z = z / 1000 }
+
+            local fromHerald = math.sqrt((spots[idx].x - heraldPos.x) ^ 2 + (spots[idx].z - heraldPos.z) ^ 2)
+            assert(fromHerald < 4, string.format('player %d was lined up %.1f yalms from the Herald', idx, fromHerald))
+        end
+
+        local apart = math.sqrt((spots[1].x - spots[2].x) ^ 2 + (spots[1].z - spots[2].z) ^ 2)
+        assert(apart > 2, string.format('the two sides were lined up %.1f yalms apart', apart))
+
+        xi.conflict.releaseLinedUpPlayers(conflict)
     end)
 end)

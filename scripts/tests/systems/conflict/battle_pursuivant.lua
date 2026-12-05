@@ -39,6 +39,14 @@ describe('Conflict (Ballista) field Pursuivant', function()
         pursuivant:setStatus(xi.status.NORMAL)
     end)
 
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
+    end)
+
     it('lends the Ballista Earring to a match entrant and takes it back', function()
         local conflict = player:getZone():getConflict()
         assert(conflict, 'setup: the zone should be running a match')

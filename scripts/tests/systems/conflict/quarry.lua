@@ -1,12 +1,13 @@
 -----------------------------------
 -- Conflict (Ballista): quarrying for petras and temporary items.
 --
--- The award is a weighted random roll, so these pin the seed and assert the shape of the result
--- rather than a specific item.
+-- The award is a weighted random roll, so these stub the roll or walk the weight tables rather
+-- than count what a seed happens to turn up.
 -----------------------------------
 
 ---@diagnostic disable: inject-field, param-type-mismatch
-local ffi = require('ffi')
+local ffi          = require('ffi')
+local packetReader = require('scripts.tests.helpers.packet_reader')
 
 ffi.cdef [[
     typedef struct {
@@ -29,28 +30,107 @@ describe('Conflict (Ballista) quarry', function()
     ---@type CClientEntityPair
     local player
 
-    local function startMatch(levelCap)
+    local function startMatch(levelCap, tempItemSize)
         local zone = player:getZone()
         assert(zone, 'setup: the player should be in a zone')
 
         zone:initializeConflict({
-            team1    = xi.allegiance.SAN_DORIA,
-            team2    = xi.allegiance.BASTOK,
-            length   = xi.conflict.vanaTime.MINUTES_PER_DAY,
-            levelCap = levelCap,
+            team1        = xi.allegiance.SAN_DORIA,
+            team2        = xi.allegiance.BASTOK,
+            length       = xi.conflict.vanaTime.MINUTES_PER_DAY,
+            levelCap     = levelCap,
+            tempItemSize = tempItemSize,
         })
 
         return zone:getConflict()
     end
 
-    before_each(function()
-        xi.test.world:setSeed(1)
+    -- A seated player in a running match with combat on.
+    local function startRunningMatch(tempItemSize)
+        local conflict = startMatch(0, tempItemSize)
+        conflict:addPlayer(player, 0)
+        conflict:setState(xi.conflictState.PREPARING)
+        conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setCombatEnabled(true)
 
+        local entry = player:getConflictEntry()
+        assert(entry, 'setup: the player should hold an entry')
+
+        return conflict, entry
+    end
+
+    -- Every item the weighted pick can return at a level cap, found by walking each roll in turn.
+    local function quarryableItems(levelCap)
+        local roll = 1
+        local totalWeight
+        stub('math.randomInt', function(_, high)
+            totalWeight = high
+            return roll
+        end)
+
+        local found = { [xi.conflict.determineQuarryItem(levelCap)] = true }
+        for nextRoll = 2, totalWeight do
+            roll = nextRoll
+            found[xi.conflict.determineQuarryItem(levelCap)] = true
+        end
+
+        return found
+    end
+
+    -- Mode 3 of the 0x0E6 packet, which sits in the top ten bits of the word at 0x04.
+    local function countScoutReplies()
+        local replies = 0
+        for _, packet in ipairs(player.packets:getIncoming()) do
+            if
+                packet.type == 0x0E6 and
+                bit.rshift(packetReader.readU16(packet.data, 0x04), 6) == 3
+            then
+                replies = replies + 1
+            end
+        end
+
+        return replies
+    end
+
+    local function sawMessage(messageId)
+        for _, packet in ipairs(player.packets:getIncoming()) do
+            if
+                packet.type == 0x02A and
+                bit.band(packetReader.readU16(packet.data, 0x1A), 0x7FFF) == messageId
+            then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    -- Sends Quarry and Sprint from the client and checks neither went through.
+    local function expectQuarryAndSprintRefused(who)
+        local quarrySpy = spy('xi.conflict.onConflictQuarry')
+
+        player.actions:quarry()
+        player.actions:sprint()
+        xi.test.world:tickEntity(player)
+
+        quarrySpy:called(0)
+        assert(not player:hasStatusEffect(xi.effect.SPRINT), string.format('%s could sprint', who))
+    end
+
+    before_each(function()
         player = xi.test.world:spawnPlayer({
             zone  = xi.zone.JUGNER_FOREST,
             job   = xi.job.WAR,
             level = 75,
         })
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     it('reports no rook distance before any rooks are placed', function()
@@ -87,13 +167,6 @@ describe('Conflict (Ballista) quarry', function()
         player:setPos(rooks[3]:getXPos(), rooks[3]:getYPos(), rooks[3]:getZPos())
         distance = entry:closestRookDistance()
         assert(distance and distance > 1, string.format('an unused rook was measured at %s', tostring(distance)))
-    end)
-
-    it('awards a temp item the player can actually receive', function()
-        local itemId = xi.conflict.determineQuarryItem(0)
-
-        assert(itemId, 'determineQuarryItem returned nothing')
-        assert(xi.conflict.getTempItemIndex(0, itemId), string.format('quarried item %d has no temp-item index', itemId))
     end)
 
     -- The client reads the index off one of two lists, picked by the match level cap.
@@ -200,16 +273,6 @@ describe('Conflict (Ballista) quarry', function()
         assert(entry:getHeldPetras() == 0, 'a petra offered last round was handed over')
     end)
 
-    local function digMany(levelCap)
-        local dug = {}
-        for _ = 1, 2000 do
-            local itemId = xi.conflict.determineQuarryItem(levelCap)
-            dug[itemId] = (dug[itemId] or 0) + 1
-        end
-
-        return dug
-    end
-
     -- Retail never turned these up, so neither list hands them out.
     local neverDug =
     {
@@ -221,29 +284,37 @@ describe('Conflict (Ballista) quarry', function()
         xi.item.CHUNK_OF_SMELLING_SALTS,
     }
 
-    it('digs up the low grades in a match capped at 40 or under', function()
-        local dug = digMany(30)
+    it('digs up only low grades the client can number in a match capped at 40 or under', function()
+        local found = quarryableItems(30)
 
-        for _, itemId in ipairs(neverDug) do
-            assert(not dug[itemId], string.format('item %d was dug up', itemId))
+        for itemId in pairs(found) do
+            assert(xi.conflict.getTempItemIndex(30, itemId), string.format('item %d has no index at cap 30', itemId))
         end
 
-        assert(dug[xi.item.POTION], 'no Potion was dug up')
-        assert(dug[xi.item.ANTIDOTE], 'no Antidote was dug up')
-        assert(dug[xi.item.FLASK_OF_HEALING_POWDER], 'no Healing Powder was dug up')
-        assert(not dug[xi.item.PRO_ETHER], 'a Pro-Ether was dug up at cap 30')
+        for _, itemId in ipairs(neverDug) do
+            assert(not found[itemId], string.format('item %d can be dug up', itemId))
+        end
+
+        assert(found[xi.item.POTION], 'a Potion cannot be dug up')
+        assert(found[xi.item.ANTIDOTE], 'an Antidote cannot be dug up')
+        assert(found[xi.item.FLASK_OF_HEALING_POWDER], 'Healing Powder cannot be dug up')
+        assert(not found[xi.item.PRO_ETHER], 'a Pro-Ether can be dug up at cap 30')
     end)
 
-    it('digs up the high grades in an uncapped match', function()
-        local dug = digMany(0)
+    it('digs up only high grades the client can number in an uncapped match', function()
+        local found = quarryableItems(0)
 
-        for _, itemId in ipairs(neverDug) do
-            assert(not dug[itemId], string.format('item %d was dug up', itemId))
+        for itemId in pairs(found) do
+            assert(xi.conflict.getTempItemIndex(0, itemId), string.format('item %d has no index uncapped', itemId))
         end
 
-        assert(dug[xi.item.PRO_ETHER], 'no Pro-Ether was dug up')
-        assert(dug[xi.item.FLASK_OF_PEAR_AU_LAIT], 'no Pear au Lait was dug up')
-        assert(not dug[xi.item.POTION], 'a Potion was dug up uncapped')
+        for _, itemId in ipairs(neverDug) do
+            assert(not found[itemId], string.format('item %d can be dug up', itemId))
+        end
+
+        assert(found[xi.item.PRO_ETHER], 'a Pro-Ether cannot be dug up')
+        assert(found[xi.item.FLASK_OF_PEAR_AU_LAIT], 'Pear au Lait cannot be dug up')
+        assert(not found[xi.item.POTION], 'a Potion can be dug up uncapped')
     end)
 
     -- Retail gave each entrant the same five, graded down when the match is level capped.
@@ -358,21 +429,6 @@ describe('Conflict (Ballista) quarry', function()
         p.ActIndex = player:getTargID()
         p.ActionID = 0x17 -- Scout
 
-        -- Mode 3 of the 0x0E6 packet, which sits in the top ten bits of the word at 0x04.
-        local function countScoutReplies()
-            local replies = 0
-            for _, packet in ipairs(player.packets:getIncoming()) do
-                if
-                    packet.type == 0x0E6 and
-                    bit.rshift(packet.data[0x04] + packet.data[0x05] * 256, 6) == 3
-                then
-                    replies = replies + 1
-                end
-            end
-
-            return replies
-        end
-
         player.packets:clear()
         player.packets:send(0x01A, p, ffi.sizeof(p))
         xi.test.world:tickEntity(player)
@@ -482,5 +538,143 @@ describe('Conflict (Ballista) quarry', function()
         player.events:expect({ eventId = zoneInfo.events.KEEP_TEMP_ITEM, finishOption = 0 })
 
         assert(player:hasItem(xi.item.FLASK_OF_HEALING_POWDER, xi.inv.TEMP_ITEMS), 'the find was not kept')
+    end)
+
+    -- A roll of 100 clears the miss and lands in the petra band, with no rook out to shrink it.
+    it('digs up a petra', function()
+        local _, entry = startRunningMatch()
+
+        stub('math.randomInt', function(_, high)
+            return math.min(high, 100)
+        end)
+
+        player.actions:quarry()
+        xi.test.world:skipTime(4)
+
+        assert(entry:getHeldPetras() == 1, string.format('the dig left %d petras', entry:getHeldPetras()))
+    end)
+
+    describe('with the Petra Shovel', function()
+        before_each(function()
+            player:addKeyItem(xi.keyItem.PETRA_SHOVEL)
+        end)
+
+        it('drops the find when the bag is full', function()
+            startRunningMatch(2)
+
+            player:addTempItem(xi.item.HI_POTION)
+            player:addTempItem(xi.item.REMEDY)
+            assert(player:getFreeSlotsCount(xi.inv.TEMP_ITEMS) == 0, 'setup: the bag should be full')
+
+            stub('math.randomInt', function(_, high)
+                return high
+            end)
+
+            local zoneInfo = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST)
+            assert(zoneInfo, 'setup: Jugner Forest should carry Conflict zone data')
+
+            player.packets:clear()
+            player.actions:quarry()
+            xi.test.world:skipTime(4)
+
+            assert(sawMessage(zoneInfo.text.CANT_CARRY_MORE_TEMP_ITEMS), 'no full-bag message was sent')
+            assert(not player:hasItem(xi.item.FLASK_OF_HEALING_POWDER, xi.inv.TEMP_ITEMS), 'the find went into a full bag')
+        end)
+
+        it('drops a find the player already carries', function()
+            startRunningMatch(4)
+
+            player:addTempItem(xi.item.FLASK_OF_HEALING_POWDER)
+
+            stub('math.randomInt', function(_, high)
+                return high
+            end)
+
+            local zoneInfo = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST)
+            assert(zoneInfo, 'setup: Jugner Forest should carry Conflict zone data')
+
+            player.packets:clear()
+            player.actions:quarry()
+            xi.test.world:skipTime(4)
+
+            assert(sawMessage(zoneInfo.text.CAN_ONLY_CARRY_ONE_TEMP_ITEM), 'no carry-one message was sent')
+            assert(player:getFreeSlotsCount(xi.inv.TEMP_ITEMS) == 3, 'a second copy went into the bag')
+        end)
+    end)
+
+    it('offers the first petra through the Ballista Band, and only with an empty pouch', function()
+        local _, entry = startRunningMatch()
+        player:addKeyItem(xi.keyItem.BALLISTA_BAND)
+
+        stub('math.randomInt', function(_, high)
+            return math.min(high, 100)
+        end)
+
+        local zoneInfo = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST)
+        assert(zoneInfo, 'setup: Jugner Forest should carry Conflict zone data')
+
+        player.actions:quarry()
+        xi.test.world:skipTime(4)
+        player.events:expect({ eventId = zoneInfo.events.KEEP_FIRST_PETRA, finishOption = 1 })
+        assert(entry:getHeldPetras() == 1, 'setup: the first petra should have been kept')
+
+        -- Clear of the 13 second cooldown.
+        xi.test.world:skipTime(14)
+        player.actions:quarry()
+        xi.test.world:skipTime(4)
+
+        assert(not player:isInEvent(), 'a petra holder was offered the petra')
+        assert(entry:getHeldPetras() == 2, 'the second petra should go straight into the pouch')
+    end)
+
+    -- TODO: Capture needed. Whether retail refuses these while mounted is unknown.
+    it('refuses quarry, sprint and scout while mounted', function()
+        local _, entry = startRunningMatch()
+
+        player:setAnimation(xi.animation.CHOCOBO)
+
+        expectQuarryAndSprintRefused('a mounted player')
+
+        entry:addPetras(1)
+
+        local p = ffi.new('GP_CLI_COMMAND_ACTION_TEST')
+        p.UniqueNo = player:getID()
+        p.ActIndex = player:getTargID()
+        p.ActionID = 0x17 -- Scout
+
+        player.packets:clear()
+        player.packets:send(0x01A, p, ffi.sizeof(p))
+        xi.test.world:tickEntity(player)
+
+        assert(countScoutReplies() == 0, 'a mounted player could scout')
+    end)
+
+    it('refuses quarry and sprint from the client without an entry', function()
+        startMatch()
+        assert(not player:getConflictEntry(), 'setup: the player should not hold an entry')
+
+        expectQuarryAndSprintRefused('a player outside the match')
+    end)
+
+    it('refuses quarry and sprint from a dead player', function()
+        startRunningMatch()
+
+        player:setHP(0)
+        xi.test.world:tick(xi.tick.ZONE)
+        assert(player:isDead(), 'setup: the player should be dead')
+
+        expectQuarryAndSprintRefused('a dead player')
+    end)
+
+    it('refuses quarry and sprint during an event', function()
+        startRunningMatch()
+
+        local zoneInfo = xi.conflict.getZoneInfo(xi.zone.JUGNER_FOREST)
+        assert(zoneInfo, 'setup: Jugner Forest should carry Conflict zone data')
+        player:prepareEventForZone()
+        player:startEvent(zoneInfo.events.KEEP_TEMP_ITEM)
+        assert(player:isInEvent(), 'setup: the player should be in an event')
+
+        expectQuarryAndSprintRefused('a player in an event')
     end)
 end)

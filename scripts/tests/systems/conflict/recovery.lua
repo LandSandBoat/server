@@ -2,7 +2,8 @@
 -- Conflict (Ballista): picking a match back up after a restart.
 --
 -- A scheduled match is kept in the database, and creating it again with the same start time
--- recovers it, which is what a map server restart does.
+-- recovers it, which is what a map server restart does. The harness can't drop a match without
+-- running its destructor, which saves combat as off, so these lean on the replay to turn it back on.
 -----------------------------------
 
 describe('Conflict (Ballista) restart recovery', function()
@@ -21,6 +22,14 @@ describe('Conflict (Ballista) restart recovery', function()
 
     before_each(function()
         p1 = spawnEntrant()
+    end)
+
+    after_each(function()
+        local zone = GetZone(xi.zone.JUGNER_FOREST)
+        assert(zone, 'teardown: Jugner Forest should be loaded')
+
+        -- Test characters reuse ids, and a later spawn would rejoin this case's match on zone-in.
+        zone:initializeConflict({ length = xi.conflict.vanaTime.MINUTES_PER_DAY })
     end)
 
     it('recovers the pot, scores, entries and rounds of a scheduled match', function()
@@ -182,5 +191,97 @@ describe('Conflict (Ballista) restart recovery', function()
 
         local rounds1, rounds2 = conflict:getTeamRounds()
         assert(rounds1 == 1 and rounds2 == 0, string.format('the replayed round end paid again: %d to %d', rounds1, rounds2))
+    end)
+
+    it('brings back combat and the level cap of a running match', function()
+        local zone = p1:getZone()
+        assert(zone, 'setup: the player should be in a zone')
+
+        local settings =
+        {
+            team1       = xi.allegiance.SAN_DORIA,
+            team2       = xi.allegiance.BASTOK,
+            isScheduled = true,
+            startTime   = xi.conflict.currentVanaTimestamp() - 30,
+            length      = xi.conflict.vanaTime.MINUTES_PER_DAY,
+            levelCap    = 50,
+        }
+
+        zone:initializeConflict(settings)
+
+        local conflict = zone:getConflict()
+        assert(conflict, 'setup: the scheduled match was not created')
+
+        conflict:setState(xi.conflictState.SIGN_UP)
+        conflict:addPlayer(p1, 0)
+        conflict:configureGameSetup(1, 1)
+        conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setCombatEnabled(true)
+        conflict:setLevelRestrictionEnabled(true)
+
+        assert(zone:initializeConflict(settings), 'the match could not be created again')
+
+        local recovered = zone:getConflict()
+        assert(recovered, 'the recovered match is missing')
+
+        -- The replay rebuilds the timeline first, then runs the past-due start.
+        for _ = 1, 3 do
+            xi.test.world:skipTime(1)
+            xi.test.world:tick(xi.tick.ZONE)
+        end
+
+        assert(recovered:isCombatEnabled(), 'combat stayed off after the restart')
+
+        -- Seated directly: the replayed line-up leaves the Herald mid-speech, which would line up a player zoning in.
+        recovered:addPlayer(p1, 0)
+
+        assert(p1:hasStatusEffect(xi.effect.LEVEL_RESTRICTION), 'the level cap was not put back')
+        assert(p1:getMainLvl() == 50, string.format('the rejoined player is level %d, expected 50', p1:getMainLvl()))
+    end)
+
+    it('pays Ballista points to an entrant who stays offline through a restart spanning the end', function()
+        local p2   = spawnEntrant()
+        local zone = p1:getZone()
+        assert(zone, 'setup: the player should be in a zone')
+
+        local length   = 60
+        local settings =
+        {
+            team1       = xi.allegiance.SAN_DORIA,
+            team2       = xi.allegiance.BASTOK,
+            signupFee   = entryFee,
+            isScheduled = true,
+            startTime   = xi.conflict.currentVanaTimestamp() - length - 10,
+            length      = length,
+        }
+
+        zone:initializeConflict(settings)
+
+        local conflict = zone:getConflict()
+        assert(conflict, 'setup: the scheduled match was not created')
+
+        conflict:setState(xi.conflictState.SIGN_UP)
+        conflict:addPlayer(p1, 0)
+        conflict:addPlayer(p2, 1)
+        conflict:configureGameSetup(1, 1)
+        conflict:setState(xi.conflictState.ACTIVE)
+        conflict:setCombatEnabled(true)
+
+        -- Gone before the restart and never back.
+        p2:gotoZone(xi.zone.BATALLIA_DOWNS)
+        local pointsBefore = p2:getCurrency('ballista_point')
+
+        assert(zone:initializeConflict(settings), 'the match could not be created again')
+
+        local recovered = zone:getConflict()
+        assert(recovered, 'the recovered match is missing')
+
+        for _ = 1, 3 do
+            xi.test.world:skipTime(1)
+            xi.test.world:tick(xi.tick.ZONE)
+        end
+
+        assert(recovered:getState() == xi.conflictState.POST_GAME, 'setup: the replayed end should have closed the match')
+        assert(p2:getCurrency('ballista_point') > pointsBefore, 'the offline entrant was paid no Ballista points')
     end)
 end)
