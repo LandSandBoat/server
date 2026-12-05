@@ -24,14 +24,19 @@
 #include "common/logging.h"
 #include "common/timer.h"
 
+#include "conflict_instance.h"
+#include "conflict_timeline.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
 #include "lua/lua_base_entity.h"
 #include "lua_base_entity.h"
 #include "luautils.h"
 #include "trigger_area.h"
+#include "utils/conflictutils.h"
 #include "ximesh/ximesh.h"
 #include "zone.h"
+
+#include <magic_enum/magic_enum.hpp>
 
 CLuaZone::CLuaZone(CZone* PZone)
 : m_pLuaZone(PZone)
@@ -182,6 +187,87 @@ auto CLuaZone::getRegionID() -> xi::Region
 auto CLuaZone::getTypeMask() -> xi::ZoneType
 {
     return m_pLuaZone->GetTypeMask();
+}
+
+auto CLuaZone::getConflict() -> ConflictInstance*
+{
+    return m_pLuaZone->conflict();
+}
+
+auto CLuaZone::initializeConflict(const sol::table& data) -> bool
+{
+    // Nil is the default, a value that names no team or format is refused.
+    const auto readTeam = [&](const char* key, const xi::Allegiance fallback) -> Maybe<xi::Allegiance>
+    {
+        const auto value = data.get<sol::optional<uint8>>(key);
+        if (!value)
+        {
+            return fallback;
+        }
+
+        // Brenner's Wyverns and Griffons are not run.
+        const auto allegiance = magic_enum::enum_cast<xi::Allegiance>(*value);
+        if (!allegiance || *allegiance < xi::Allegiance::SanDoria || *allegiance > xi::Allegiance::Windurst)
+        {
+            ShowErrorFmt("{} = {} is not a Conflict team.", key, *value);
+            return std::nullopt;
+        }
+
+        return allegiance;
+    };
+
+    const auto team1 = readTeam("team1", xi::Allegiance::SanDoria);
+    if (!team1)
+    {
+        return false;
+    }
+
+    const auto defaultTeam2 = [&]
+    {
+        if (*team1 == xi::Allegiance::SanDoria)
+        {
+            return xi::Allegiance::Bastok;
+        }
+
+        return xi::Allegiance::SanDoria;
+    }();
+
+    const auto team2 = readTeam("team2", defaultTeam2);
+    if (!team2)
+    {
+        return false;
+    }
+
+    if (*team1 == *team2)
+    {
+        ShowErrorFmt("Both Conflict teams are {}.", std::to_underlying(*team1));
+        return false;
+    }
+
+    const auto type = magic_enum::enum_cast<xi::ConflictType>(data.get<sol::optional<uint8>>("type").value_or(std::to_underlying(xi::ConflictType::AllOrNothing)));
+    if (!type)
+    {
+        ShowErrorFmt("type is not a Conflict type.");
+        return false;
+    }
+
+    const auto restrictNormalItems = data.get<sol::optional<bool>>("restrictItems").value_or(true);
+
+    // A script-started match is ad-hoc by default: it skips the Herald sign-up and starts at once.
+    return conflictutils::CreateConflictInstance(ConflictSettings{
+               .zoneId              = m_pLuaZone->GetID(),
+               .team1               = *team1,
+               .team2               = *team2,
+               .type                = *type,
+               .levelCap            = data.get<sol::optional<uint8>>("levelCap").value_or(0),
+               .restrictNormalItems = restrictNormalItems,
+               .tempItemSize        = std::min<uint8>(data.get<sol::optional<uint8>>("tempItemSize").value_or(conflictutils::GetTempItemSlots(conflictutils::RestrictNormalItems{ restrictNormalItems })), MAX_CONTAINER_SIZE),
+               .initialTempItems    = data.get<sol::optional<bool>>("initialTempItems").value_or(false),
+               .signupFee           = data.get<sol::optional<uint16>>("signupFee").value_or(0),
+               .isScheduled         = data.get<sol::optional<bool>>("isScheduled").value_or(false),
+               .matchStart          = data.get<sol::optional<uint32>>("startTime").value_or(conflict::GetCurrentVanaTimestamp()),
+               .matchLength         = data.get<sol::optional<uint32>>("length").value_or(conflictutils::kMatchLengthVanaMinutes),
+           }) != nullptr;
 }
 
 auto CLuaZone::getBattlefieldByInitiator(uint32 charID) -> CBattlefield*
@@ -413,6 +499,8 @@ void CLuaZone::Register()
     SOL_REGISTER("getName", CLuaZone::getName);
     SOL_REGISTER("getRegionID", CLuaZone::getRegionID);
     SOL_REGISTER("getTypeMask", CLuaZone::getTypeMask);
+    SOL_REGISTER("getConflict", CLuaZone::getConflict);
+    SOL_REGISTER("initializeConflict", CLuaZone::initializeConflict);
     SOL_REGISTER("getBattlefieldByInitiator", CLuaZone::getBattlefieldByInitiator);
     SOL_REGISTER("getWeather", CLuaZone::getWeather);
     SOL_REGISTER("getUptime", CLuaZone::getUptime);

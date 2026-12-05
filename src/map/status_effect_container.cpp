@@ -2175,14 +2175,19 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
 
 auto CStatusEffectContainer::HasPreventActionEffect(bool ignoreCharm) const -> bool
 {
+    return HasPreventActionEffectExceptPenalty(ignoreCharm) || HasStatusEffect(xi::StatusEffect::Penalty);
+}
+
+auto CStatusEffectContainer::HasPreventActionEffectExceptPenalty(bool ignoreCharm) const -> bool
+{
     if (ignoreCharm)
     {
         return HasStatusEffect(
-            { xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Petrification, xi::StatusEffect::Lullaby, xi::StatusEffect::Penalty, xi::StatusEffect::Stun, xi::StatusEffect::Terror });
+            { xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Petrification, xi::StatusEffect::Lullaby, xi::StatusEffect::Preparations, xi::StatusEffect::Stun, xi::StatusEffect::Terror });
     }
 
     return HasStatusEffect(
-        { xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Petrification, xi::StatusEffect::Lullaby, xi::StatusEffect::CharmI, xi::StatusEffect::CharmIi, xi::StatusEffect::Penalty, xi::StatusEffect::Stun, xi::StatusEffect::Terror });
+        { xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Petrification, xi::StatusEffect::Lullaby, xi::StatusEffect::CharmI, xi::StatusEffect::CharmIi, xi::StatusEffect::Preparations, xi::StatusEffect::Stun, xi::StatusEffect::Terror });
 }
 
 auto CStatusEffectContainer::GetConfrontationEffect() -> uint16

@@ -131,7 +131,8 @@ public:
 
     void WakeUp(); // remove sleep effects
     auto IsAsleep() const -> bool;
-    auto HasPreventActionEffect(bool ignoreCharm = false) const -> bool; // checks if owner has an effect that prevents actions, like stun, petrify, sleep etc
+    auto HasPreventActionEffect(bool ignoreCharm = false) const -> bool;              // checks if owner has an effect that prevents actions, like stun, petrify, sleep etc
+    auto HasPreventActionEffectExceptPenalty(bool ignoreCharm = false) const -> bool; // Penalty still lets a player quarry in a Conflict match
 
     auto GetConfrontationEffect() -> uint16;              // gets confrontation number (bcnm, confrontation, campaign, reive mark)
     auto GetConfrontationSubPower() const -> uint16;      // Fenced content GateId

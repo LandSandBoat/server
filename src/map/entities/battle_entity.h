@@ -167,6 +167,10 @@ public:
     auto isSitting() -> bool;
 
     auto GetMJob() const -> xi::Job;
+
+    // Switches sides, clearing the enmity this entity is holding and taking its pet along.
+    void changeAllegiance(xi::Allegiance newAllegiance);
+
     auto GetSJob(bool ignoreRestriction = false) const -> xi::Job;
     auto GetMLevel() const -> uint8;
     auto GetSLevel() const -> uint8;

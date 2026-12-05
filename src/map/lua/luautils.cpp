@@ -40,6 +40,8 @@
 #include <map/lua/lua_base_entity.h>
 #include <map/lua/lua_battlefield.h>
 #include <map/lua/lua_cache.h>
+#include <map/lua/lua_conflict.h>
+#include <map/lua/lua_conflictentry.h>
 #include <map/lua/lua_instance.h>
 #include <map/lua/lua_item.h>
 #include <map/lua/lua_item_puppet.h>
@@ -48,6 +50,7 @@
 #include <map/lua/lua_petskill.h>
 #include <map/lua/lua_spell.h>
 #include <map/lua/lua_statuseffect.h>
+#include <map/lua/lua_timeline.h>
 #include <map/lua/lua_trade_container.h>
 #include <map/lua/lua_trait.h>
 #include <map/lua/lua_treasure_pool.h>
@@ -71,7 +74,9 @@
 #include "persist_batch.h"
 #include "utils/battleutils.h"
 
+#include "conflict_timeline.h"
 #include "utils/charutils.h"
+#include "utils/conflictutils.h"
 #include "utils/instanceutils.h"
 #include "utils/itemutils.h"
 #include "utils/mobutils.h"
@@ -85,6 +90,7 @@
 #include "action/action.h"
 #include "battlefield.h"
 #include "besieged_system.h"
+#include "conflict_instance.h"
 #include "conquest_system.h"
 #include "daily_system.h"
 #include "data/datasets/zones/mobs/dataset.h"
@@ -415,6 +421,11 @@ void init(IPP mapIPP, bool isRunningInCI)
     lua.set_function("LoadExpDifficultyCurves", &luautils::LoadExpDifficultyCurves);
     lua.set_function("ReloadExperienceData", &charutils::LoadExpTable);
 
+    // Conflict (Ballista) Functions
+    auto conflictTable = lua["xi"].get_or_create<sol::table>()["conflict"].get_or_create<sol::table>();
+
+    conflictTable.set_function("getNextBallistaInfo", &luautils::GetNextBallistaInfo);
+
     // Fishing Contest Functions
     lua.set_function("GetFishingContest", &luautils::GetFishingContest);
     lua.set_function("InitNewFishingContest", &luautils::InitNewFishingContest);
@@ -448,6 +459,9 @@ void init(IPP mapIPP, bool isRunningInCI)
     CLuaAttack::Register();
     CLuaBaseEntity::Register();
     CLuaBattlefield::Register();
+    CLuaConflict::Register();
+    CLuaConflictEntry::Register();
+    CLuaTimeline::Register();
     CLuaInstance::Register();
     CLuaLootContainer::Register();
     CLuaMobSkill::Register();
@@ -897,6 +911,11 @@ auto getEffectCachedFunction(const std::string& effectName, const std::string& f
 }
 
 } // namespace
+
+auto GetZoneScriptPath(const std::string_view zoneName) -> std::string
+{
+    return fmt::format("./scripts/zones/{}/Zone.lua", zoneName);
+}
 
 // Assumes filename in the form "./scripts/folder0/folder1/folder2/mob_name.lua"
 // Loads (compiles + runs) that script and stores the object it returns into the Lua state at:
@@ -2608,7 +2627,7 @@ void OnZoneInitialize(const xi::ZoneId ZoneID)
     }
 
     auto name     = PZone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    auto filename = GetZoneScriptPath(name);
 
     ShowTraceFmt("luautils::OnZoneInitialize: {}", name);
 
@@ -2633,7 +2652,7 @@ void OnZoneTick(CZone* PZone)
     TracyZoneScoped;
 
     auto name     = PZone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    auto filename = GetZoneScriptPath(name);
 
     ShowTraceFmt("luautils::OnZoneTick: {}", name);
 
@@ -2649,6 +2668,90 @@ void OnZoneTick(CZone* PZone)
         sol::error err = result;
         ShowError("luautils::onZoneTick: %s", err.what());
     }
+}
+
+void ConflictSetup(ConflictInstance* instance)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.setupConflict", CLuaConflict(instance), instance->GetSettings().isScheduled);
+}
+
+void ConflictCleanup(ConflictInstance* instance)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.cleanupConflict", CLuaConflict(instance));
+}
+
+void ConflictUpdateRookState(ConflictInstance* instance)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.updateRookState", CLuaConflict(instance), instance->HasOpenRooks());
+}
+
+auto ConflictGetRookIds(ConflictInstance* instance) -> std::vector<uint32>
+{
+    TracyZoneScoped;
+
+    const auto rookIds = callGlobal<sol::table>("xi.conflict.getRookIds", CLuaConflict(instance), instance->GetRookCount());
+    if (!rookIds.valid())
+    {
+        return {};
+    }
+
+    auto ids = std::vector<uint32>();
+    ids.reserve(rookIds.size());
+
+    for (const auto& [key, value] : rookIds)
+    {
+        if (value.is<uint32>())
+        {
+            ids.emplace_back(value.as<uint32>());
+        }
+    }
+
+    return ids;
+}
+
+auto ConflictDistributeInitialItems(CCharEntity* PChar) -> bool
+{
+    TracyZoneScoped;
+
+    return callGlobal<bool>("xi.conflict.distributeInitialItems", CLuaBaseEntity(PChar));
+}
+
+void ConflictGameHint(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.showGameHint", CLuaBaseEntity(PChar));
+}
+
+void ConflictReturnToCamp(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.onReturnToCamp", CLuaBaseEntity(PChar));
+}
+
+void OnConflictGateBreach(ConflictEntry* entry, conflict::Timeline* timeline, const ShortGateBreach shortGateBreach, const HadGateBreach alreadyHad)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.onConflictGateBreach",
+                     CLuaConflictEntry(entry),
+                     CLuaTimeline(timeline, conflict::GetCurrentVanaTimestamp()),
+                     static_cast<bool>(shortGateBreach),
+                     static_cast<bool>(alreadyHad));
+}
+
+void OnConflictQuarry(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.conflict.onConflictQuarry", CLuaBaseEntity(PChar));
 }
 
 void OnGameIn(CCharEntity* PChar, bool zoning)
@@ -2690,7 +2793,7 @@ void OnZoneIn(CCharEntity* PChar)
     }
 
     auto name     = destinationZone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    auto filename = GetZoneScriptPath(name);
 
     ShowTraceFmt("luautils::OnZoneIn: {}: {} -> {}", PChar->getName(), prevZoneStr, name);
 
@@ -2733,7 +2836,7 @@ void AfterZoneIn(CBaseEntity* PChar)
     TracyZoneScoped;
 
     auto name     = PChar->loc.zone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    auto filename = GetZoneScriptPath(name);
 
     ShowTraceFmt("luautils::AfterZoneIn: {} ({})", PChar->getName(), name);
 
@@ -2754,7 +2857,7 @@ void OnZoneOut(CCharEntity* PChar)
     TracyZoneScoped;
 
     auto name     = PChar->loc.zone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    auto filename = GetZoneScriptPath(name);
 
     ShowTraceFmt("luautils::OnZoneOut: {} ({})", PChar->getName(), name);
 
@@ -2783,7 +2886,7 @@ void OnTriggerAreaEnter(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>&
     }
     else
     {
-        filename = std::string("./scripts/zones/") + PChar->loc.zone->getName() + "/Zone.lua";
+        filename = GetZoneScriptPath(PChar->loc.zone->getName());
     }
 
     // player may be entering because of an earlier event (event that changes position)
@@ -6039,7 +6142,7 @@ auto LoadEventScript(CCharEntity* PChar, const char* functionName) -> sol::funct
         }
     }
 
-    const auto zoneFilename = fmt::format("./scripts/zones/{}/Zone.lua", PChar->loc.zone->getName());
+    const auto zoneFilename = GetZoneScriptPath(PChar->loc.zone->getName());
     if (auto funcFromZone = getCachedFileFunction(zoneFilename, functionName); funcFromZone.valid())
     {
         return funcFromZone;
@@ -6603,6 +6706,24 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
     PEntity->updatemask |= UPDATE_ALL_CHAR;
 
     return PEntity;
+}
+
+// The Ballista match the calendar puts on next, which is today's if today is a match day.
+auto GetNextBallistaInfo() -> sol::table
+{
+    const auto& settings = conflictutils::GetNextBallistaSettings();
+
+    auto info = lua.create_table();
+
+    info["zoneId"]    = std::to_underlying(settings.zoneId);
+    info["nation1"]   = toNation(settings.team1);
+    info["nation2"]   = toNation(settings.team2);
+    info["type"]      = std::to_underlying(settings.type);
+    info["levelCap"]  = settings.levelCap;
+    info["signupFee"] = settings.signupFee;
+    info["startTime"] = settings.matchStart;
+
+    return info;
 }
 
 // Fishing Contest utilities

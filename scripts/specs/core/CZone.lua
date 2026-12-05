@@ -77,6 +77,18 @@ function CZone:getTypeMask()
 end
 
 ---@nodiscard
+---@return CConflict?
+function CZone:getConflict()
+end
+
+-- Starts a Conflict (Ballista) match in this zone. Ad-hoc by default, which skips the Herald
+-- sign-up flow. Pass isScheduled to run the full timeline instead.
+---@param data table
+---@return boolean
+function CZone:initializeConflict(data)
+end
+
+---@nodiscard
 ---@param charID integer
 ---@return CBattlefield?
 function CZone:getBattlefieldByInitiator(charID) -- Unused

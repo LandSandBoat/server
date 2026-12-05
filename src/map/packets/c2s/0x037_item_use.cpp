@@ -22,6 +22,8 @@
 #include "0x037_item_use.h"
 
 #include "ai/ai_container.h"
+#include "conflict_entry.h"
+#include "conflict_instance.h"
 #include "data/enums/msg_basic.h"
 #include "entities/char_entity.h"
 #include "packets/c2s/validation.h"
@@ -99,6 +101,18 @@ void GP_CLI_COMMAND_ITEM_USE::process(MapSession* PSession, CCharEntity* PChar) 
     {
         ShowWarningFmt("GP_CLI_COMMAND_ITEM_USE: {} trying to use a claimed item", PChar->getName());
         return;
+    }
+
+    // A match can bar a player's own items. TODO: Pet food is exempt, and reaches here.
+    if (static_cast<xi::Container>(this->Category) != xi::Container::TempItems && PChar->conflictEntry != nullptr)
+    {
+        const auto* instance = PChar->conflictEntry->GetInstance();
+        if (instance->GetSettings().restrictNormalItems && instance->IsActive())
+        {
+            // TODO: Capture needed for the refusal retail sends.
+            PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CannotUseItems);
+            return;
+        }
     }
 
     // TODO: Using a charged item on a non-eligible target (i.e. Soultrapper): Cannot use the <item> on <target>.

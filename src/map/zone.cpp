@@ -58,6 +58,8 @@ using RegionsDataset      = xi::data::datasets::zones::regions::Dataset;
 #include <filesystem>
 
 #include "battlefield.h"
+#include "conflict_entry.h"
+#include "conflict_instance.h"
 #include "enums/loot_recast.h"
 #include "ipc_client.h"
 #include "latent_effect_container.h"
@@ -115,6 +117,9 @@ CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, co
 CZone::~CZone()
 {
     TracyZoneScoped;
+
+    // A match's Lua cleanup looks up the zone's NPCs, so it goes before the entity lists.
+    conflict_.reset();
 
     destroy(m_TreasurePool);
     destroy(m_zoneEntities);
@@ -611,6 +616,18 @@ auto CZone::addRoamRegion(std::string name, RoamRegion region) -> const RoamRegi
     return entry->second.get();
 }
 
+auto CZone::conflict() const -> ConflictInstance*
+{
+    return conflict_.get();
+}
+
+void CZone::setConflict(Box<ConflictInstance> conflict)
+{
+    // The old match is torn down before the new one is installed.
+    conflict_.reset();
+    conflict_ = std::move(conflict);
+}
+
 void CZone::LoadXiMesh()
 {
     TracyZoneScoped;
@@ -1014,6 +1031,11 @@ auto CZone::ZoneServer(timer::time_point tick) -> Task<void>
         m_BattlefieldHandler->HandleBattlefields(tick);
     }
 
+    if (conflict_)
+    {
+        conflict_->Tick(tick);
+    }
+
     co_return;
 }
 
@@ -1184,7 +1206,7 @@ void CZone::CharZoneIn(CCharEntity* PChar)
 
     if (!((m_zoneType & xi::ZoneType::Instanced) != xi::ZoneType::Unknown))
     {
-        charutils::ClearTempItems(PChar);
+        charutils::ClearTempItems(PChar, SendUpdate::No);
         PChar->PInstance = nullptr;
     }
 
@@ -1282,12 +1304,24 @@ void CZone::CharZoneIn(CCharEntity* PChar)
         }
     }
 
+    // The mirror of the ZoneOut in CharZoneOut, so a player who zoned or relogged picks the match back up.
+    if (conflict_)
+    {
+        std::ignore = conflict_->TryRejoinPlayer(PChar);
+    }
+
     moduleutils::OnCharZoneIn(PChar);
 }
 
 void CZone::CharZoneOut(CCharEntity* PChar)
 {
     TracyZoneScoped;
+
+    // A Conflict match only speaks for players standing in its zone.
+    if (PChar->conflictEntry != nullptr)
+    {
+        PChar->conflictEntry->ZoneOut();
+    }
 
     for (const auto& triggerArea : m_triggerAreaList)
     {

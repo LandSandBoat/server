@@ -30,6 +30,7 @@
 #include <string>
 
 class CZone;
+class ConflictInstance;
 
 class CLuaZone
 {
@@ -63,6 +64,8 @@ public:
     auto getRegionID() -> xi::Region;
     auto getTypeMask() -> xi::ZoneType;
     auto getBattlefieldByInitiator(uint32 charID) -> CBattlefield*;
+    auto getConflict() -> ConflictInstance*;
+    auto initializeConflict(const sol::table& data) -> bool;
     auto getWeather() const -> xi::Weather;
     auto getUptime() -> uint32;
     void reloadNavmesh();

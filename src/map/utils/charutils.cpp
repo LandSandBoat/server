@@ -55,6 +55,7 @@
 #include "packets/s2c/0x009_message.h"
 #include "packets/s2c/0x00b_logout.h"
 #include "packets/s2c/0x01b_job_info.h"
+#include "packets/s2c/0x01c_item_max.h"
 #include "packets/s2c/0x01d_item_same.h"
 #include "packets/s2c/0x01e_item_num.h"
 #include "packets/s2c/0x01f_item_list.h"
@@ -5318,6 +5319,20 @@ void AddExperiencePoints(bool expFromRaise, bool awardRegionPoints, bool fromScr
 
 void SetLevelRestriction(CCharEntity* PChar, uint8 lvl)
 {
+    TracyZoneScoped;
+
+    // The effect script does the recapping. A zero duration lasts until removed.
+    PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction,
+                                                  std::to_underlying(xi::StatusEffect::LevelRestriction),
+                                                  lvl,
+                                                  0s,
+                                                  0s);
+
+    // The match reapplies the cap on the way back in, so it is never saved. No OnZone: a level sync strips those.
+    if (auto* PEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction))
+    {
+        PEffect->SetEffectFlags(PEffect->GetEffectFlags() | xi::StatusEffectFlag::Logout);
+    }
 }
 
 void SaveCharPosition(CCharEntity* PChar)
@@ -6512,14 +6527,34 @@ void ApplyAllEquipMods(CCharEntity* PChar)
     }
 }
 
-void ClearTempItems(CCharEntity* PChar)
+void ClearTempItems(CCharEntity* PChar, const SendUpdate sendUpdate)
 {
     TracyZoneScoped;
 
     CItemContainer* Temp = PChar->getStorage(xi::Container::TempItems);
 
+    // Otherwise a clear while the player stays in zone leaves the items in the client's list.
+    if (sendUpdate)
+    {
+        for (auto slotID = uint8{ 0 }; slotID < Temp->GetSize(); ++slotID)
+        {
+            if (Temp->GetItem(slotID) != nullptr)
+            {
+                PChar->pushPacket<GP_SERV_COMMAND_ITEM_NUM>(xi::Container::TempItems, slotID, 0);
+            }
+        }
+    }
+
     db::preparedStmt("DELETE FROM char_inventory WHERE charid = ? AND location = 3", PChar->id);
     Temp->Clear();
+
+    // A Ballista match narrows this container, so restore the character's real capacity.
+    Temp->SetSize(static_cast<uint8>(Temp->GetBuff()));
+
+    if (sendUpdate)
+    {
+        PChar->pushPacket<GP_SERV_COMMAND_ITEM_MAX>(PChar);
+    }
 }
 
 void LeaveParty(CCharEntity* PChar)
