@@ -121,10 +121,10 @@ templates:
         mp: 10000
 
   Mindertaur:
-    id:         2668
-    species:    taurus
-    type:       [notorious, battlefield]
-    spell_list: mindertaur
+    id:      2668
+    species: taurus
+    type:    [notorious, battlefield]
+    spells:  [cure_v, banish_ii, flash]
     skills:
       - triclip_1
       - back_swish_1

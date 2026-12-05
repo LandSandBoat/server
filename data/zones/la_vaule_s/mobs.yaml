@@ -1779,7 +1779,7 @@ templates:
     display_name: Kaiser_Behemoth
     species:      behemoth
     type:         [notorious, battlefield]
-    spell_list:   casting_behemoth
+    spells:       [meteor]
     skill_list:   king_behemoth
     attributes:
       combat:

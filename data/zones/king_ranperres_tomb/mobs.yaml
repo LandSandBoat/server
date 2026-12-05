@@ -29,7 +29,7 @@ templates:
     id:         5726
     species:    skeleton
     type:       [notorious]
-    spell_list: ankou
+    spells:     [bio, drain, aspir]
     skill_list: skeleton
     attributes:
       combat:
@@ -158,7 +158,7 @@ templates:
     id:         671
     species:    treant
     type:       [notorious]
-    spell_list: cemetery_cherry
+    spells:     [sleepga_ii, paralyga, graviga]
     skill_list: treant
     title:      mon_cherry
     attributes:
@@ -1596,7 +1596,7 @@ templates:
     id:         4261
     species:    dark_wyrm
     type:       [notorious]
-    spell_list: vrtra
+    spells:     [bio_iii, sleepga_ii, dispelga, blindga]
     skill_list: vrtra_wyrm
     title:      vrtra_vanquisher
     attributes:

@@ -785,7 +785,7 @@ templates:
     id:         3669
     species:    goblin
     type:       [notorious]
-    spell_list: slendlix_spindlethumb
+    spells:     [cure_iii, dia, diaga]
     skill_list: goblin
     attributes:
       combat:

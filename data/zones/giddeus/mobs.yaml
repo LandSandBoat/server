@@ -612,7 +612,7 @@ templates:
   Yagudo_Mendicant:
     id:         4432
     species:    yagudo
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:

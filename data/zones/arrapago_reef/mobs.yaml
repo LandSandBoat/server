@@ -3020,10 +3020,22 @@ templates:
         soulflayer_robe:  0
 
   Velionis:
-    id:         4217
-    species:    skeleton
-    type:       [notorious]
-    spell_list: velionis
+    id:      4217
+    species: skeleton
+    type:    [notorious]
+    spells:
+      - fire_iii
+      - blizzard_iii
+      - aero_iii
+      - stone_iii
+      - thunder_iii
+      - water_iii
+      - firaga_ii
+      - blizzaga_ii
+      - aeroga_ii
+      - stonega_ii
+      - thundaga_ii
+      - waterga_ii
     skills:
       - hell_slash
       - horror_cloud

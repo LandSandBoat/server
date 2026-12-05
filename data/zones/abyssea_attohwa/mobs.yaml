@@ -68,10 +68,10 @@ templates:
         giant_bird_feather: 0
 
   Amun:
-    id:         116
-    species:    hecteye
-    type:       [notorious]
-    spell_list: amun
+    id:      116
+    species: hecteye
+    type:    [notorious]
+    spells:  [fire_v, aero_v, firaga_iv, aeroga_iv, silencega]
     skills:
       # - petro_gaze
       - catharsis
@@ -168,10 +168,10 @@ templates:
         type: [scripted]
 
   Berstuk:
-    id:         398
-    species:    slug
-    type:       [notorious]
-    spell_list: berstuk
+    id:      398
+    species: slug
+    type:    [notorious]
+    spells:  [water_v, waterga_iv, graviga, waterja]
     skills:
       - corrosive_ooze
     attributes:
@@ -200,10 +200,10 @@ templates:
           one_of: [raiders_seal_head, tantra_seal_head, charis_seal_head, iga_seal_head]
 
   Blazing_Eruca:
-    id:         448
-    species:    eruca
-    type:       [notorious]
-    spell_list: blazing_eruca
+    id:      448
+    species: eruca
+    type:    [notorious]
+    spells:  [fire_v, firaga_iv, addle]
     attributes:
       combat:
         skill: staff
@@ -424,10 +424,10 @@ templates:
         type: [scripted]
 
   Drekavac:
-    id:         1117
-    species:    bhoot
-    type:       [notorious]
-    spell_list: drekavac
+    id:      1117
+    species: bhoot
+    type:    [notorious]
+    spells:  [aquaveil, rainstorm, water_v, waterga_iv, gain_mnd, waterja]
     skills:
       - grave_reel
     attributes:
@@ -711,10 +711,10 @@ templates:
           one_of: [ravagers_seal_head, lancers_seal_head, raiders_seal_head, charis_seal_head]
 
   Granite_Borer:
-    id:         1789
-    species:    wamouracampa
-    type:       [notorious]
-    spell_list: granite_borer
+    id:      1789
+    species: wamouracampa
+    type:    [notorious]
+    spells:  [fire_v, firaga_iv]
     skills:
       - vitriolic_spray # vitrolic spray
       - thermal_pulse
@@ -928,10 +928,10 @@ templates:
           item:   card_of_wieldance
 
   Itzpapalotl:
-    id:         2109
-    species:    wamoura
-    type:       [notorious]
-    spell_list: itzpapalotl
+    id:      2109
+    species: wamoura
+    type:    [notorious]
+    spells:  [firaga_iv]
     skills:
       - magma_fan
       - erratic_flutter
@@ -1003,10 +1003,10 @@ templates:
           one_of: [lancers_seal_head, unkai_seal_head, ravagers_seal_head, bale_seal_head]
 
   Kharon:
-    id:         2219
-    species:    draugar
-    type:       [notorious]
-    spell_list: kharon
+    id:      2219
+    species: draugar
+    type:    [notorious]
+    spells:  [absorb_tp, dread_spikes]
     skills:
       - black_cloud
       - blood_saber
@@ -1067,10 +1067,10 @@ templates:
           item:   card_of_ardor
 
   Maahes:
-    id:         2459
-    species:    coeurl
-    type:       [notorious]
-    spell_list: maahes
+    id:      2459
+    species: coeurl
+    type:    [notorious]
+    spells:  [thunder_iv, thunder_v, thundaga_iii, thundaga_iv]
     skills:
       - petrifactive_breath
       - charged_whisker
@@ -1098,10 +1098,10 @@ templates:
           item:   vallus_grip
 
   Mielikki:
-    id:         2650
-    species:    treant
-    type:       [notorious]
-    spell_list: mielikki
+    id:      2650
+    species: treant
+    type:    [notorious]
+    spells:  [sandstorm, stone_v, stonega_iii, stonega_iv, addle, stoneja]
     skills:
       - leafstorm
       - entangle
@@ -1252,11 +1252,11 @@ templates:
         type: [scripted]
 
   Pallid_Percy:
-    id:         3087
-    species:    worm
-    type:       [notorious]
-    roam:       [worm]
-    spell_list: pallid_percy
+    id:      3087
+    species: worm
+    type:    [notorious]
+    roam:    [worm]
+    spells:  [aero_v, stone_v, aeroga_iv, stonega_iv, slowga, silencega, graviga]
     skills:
       - sandspin
       - tremors
@@ -1487,10 +1487,10 @@ templates:
         type: [scripted]
 
   Smok:
-    id:         3678
-    species:    black_feathered
-    type:       [notorious]
-    spell_list: smok
+    id:      3678
+    species: black_feathered
+    type:    [notorious]
+    spells:  [fire_v, firaga_iv, flare, addle]
     skills:
       - tebbad_wing_1
       - spike_flail_3
@@ -1636,9 +1636,9 @@ templates:
         respawn: 300
 
   Svarbhanu:
-    id:         4662
-    species:    dragon
-    spell_list: svarbhanu
+    id:      4662
+    species: dragon
+    spells:  [break, addle, slowga]
     skills:
       - heavy_stomp
       - petro_eyes # petrosong
@@ -1709,10 +1709,10 @@ templates:
         eft_skin:   0
 
   Titlacauan:
-    id:         3932
-    species:    corse
-    type:       [notorious]
-    spell_list: titlacauan
+    id:      3932
+    species: corse
+    type:    [notorious]
+    spells:  [firaga_iv, blizzaga_iv, comet, drain, paralyga, dispelga, death]
     skills:
       - memento_mori
       - silence_seal
@@ -1781,11 +1781,11 @@ templates:
         slug_eye: 0
 
   Tunga:
-    id:         4051
-    species:    chigoe
-    type:       [notorious]
-    roam:       [stealth]
-    spell_list: tunga_mode1
+    id:      4051
+    species: chigoe
+    type:    [notorious]
+    roam:    [stealth]
+    spells:  [stonega_iii, break, slowga, dispelga, breakga]
     attributes:
       combat:
         skill: staff
@@ -1813,10 +1813,10 @@ templates:
           item:   piece_of_malachite
 
   Ulhuadshi:
-    id:         4080
-    species:    sandworm
-    type:       [notorious]
-    spell_list: ulhuadshi
+    id:      4080
+    species: sandworm
+    type:    [notorious]
+    spells:  [stonega_iv, slowga, stoneja]
     skills:
       - dustvoid
       - slaverous_gale # slavernous_gale
@@ -1996,10 +1996,10 @@ templates:
           one_of: [orison_seal_head, bale_seal_head, unkai_seal_head, mavi_seal_head]
 
   Yaanei:
-    id:         4400
-    species:    rook
-    type:       [notorious]
-    spell_list: yaanei
+    id:      4400
+    species: rook
+    type:    [notorious]
+    spells:  [stone_v, thunder_v, stonega_iv, thundaga_iv, break, sleepga_ii, slowga, breakga]
     skills:
       - stygian_cyclone
       - deathly_diminuendo

@@ -72,7 +72,7 @@ templates:
     id:         2284
     species:    quadav_statue
     type:       [notorious]
-    spell_list: gu_dha_effigy
+    spells:     [sleepga, bindga, breakga, graviga, death]
     skill_list: dynamis_statue_quadav
     attributes:
       combat:
@@ -229,7 +229,7 @@ templates:
     id:         1855
     species:    quadav_statue
     type:       [notorious]
-    spell_list: gu_dha_effigy
+    spells:     [sleepga, bindga, breakga, graviga, death]
     skill_list: dynamis_statue_quadav
     attributes:
       combat:
@@ -282,7 +282,7 @@ templates:
     id:         1859
     species:    dynamis_quadav
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_quadav_nm
     attributes:
       combat:
@@ -2041,7 +2041,7 @@ templates:
   Vanguard_Undertaker:
     id:         4194
     species:    dynamis_quadav
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_quadav
     attributes:
       combat:
@@ -2083,7 +2083,7 @@ templates:
     id:           4194
     display_name: Vanguard_Undertaker
     species:      dynamis_quadav
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_quadav
     attributes:
       combat:
@@ -2127,7 +2127,7 @@ templates:
     id:           7211
     display_name: Vanguard_Undertaker
     species:      dynamis_quadav
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_quadav
     attributes:
       combat:
@@ -2458,7 +2458,7 @@ templates:
     id:         4188
     species:    scorpion
     type:       [called]
-    spell_list: vanguard_s_scorpion
+    spells:     [breakga]
     skill_list: scorpion
     attributes:
       combat:

@@ -2276,7 +2276,7 @@ templates:
     display_name: Kaiser_Behemoth
     species:      behemoth
     type:         [notorious, battlefield]
-    spell_list:   casting_behemoth
+    spells:       [meteor]
     skill_list:   king_behemoth
     attributes:
       combat:
@@ -3902,7 +3902,7 @@ templates:
     id:         6581
     species:    vampyr
     type:       [notorious]
-    spell_list: nosferatu
+    spells:     [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
     skill_list: nosferatu
     attributes:
       combat:

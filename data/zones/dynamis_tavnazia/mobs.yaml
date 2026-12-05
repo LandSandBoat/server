@@ -37,11 +37,11 @@ templates:
           item:   one_byne_bill
 
   Diabolos_Club:
-    id:         1028
-    species:    diabolos
-    type:       [notorious]
-    spell_list: diabolos_club
-    title:      nightmare_awakener
+    id:      1028
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, sleepga_ii, dispelga, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: staff
@@ -72,11 +72,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Diamond:
-    id:         1029
-    species:    diabolos
-    type:       [notorious]
-    spell_list: diabolos_diamond
-    title:      nightmare_awakener
+    id:      1029
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, sleepga_ii, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: staff
@@ -107,11 +107,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Heart:
-    id:         1030
-    species:    diabolos
-    type:       [notorious]
-    spell_list: diabolos_heart
-    title:      nightmare_awakener
+    id:      1030
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, dispel, sleepga_ii, dispelga, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: scythe
@@ -838,7 +838,7 @@ templates:
   Hydra_Summoner:
     id:         2030
     species:    hydra_fomor
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: fomor_2
     attributes:
       combat:
@@ -997,10 +997,11 @@ templates:
         mp: 1000
 
   Hydras_Hound:
-    id:         2032
-    species:    hound
-    type:       [called]
-    spell_list: hydra_s_hound
+    id:      2032
+    species: hound
+    type:    [called]
+    spells:
+      blindga: {min_level: 10}
     skill_list: hound_2
     attributes:
       combat:

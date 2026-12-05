@@ -3,10 +3,26 @@
 templates:
 
   Ark_Angel_EV:
-    id:         235
-    species:    elvaan
-    type:       [notorious, battlefield]
-    spell_list: arkangelev
+    id:      235
+    species: elvaan
+    type:    [notorious, battlefield]
+    spells:
+      - cure_iv
+      - poisona
+      - paralyna
+      - blindna
+      - silena
+      - stona
+      - holy
+      - dia_iii
+      - banish_iv
+      - diaga_ii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - regen
+      - flash
     skill_list: ark_angel_ev
     attributes:
       combat:
@@ -37,8 +53,24 @@ templates:
     display_name: Ark_Angel_EV
     species:      elvaan
     type:         [notorious, battlefield]
-    spell_list:   arkangelev
-    skill_list:   ark_angel_ev
+    spells:
+      - cure_iv
+      - poisona
+      - paralyna
+      - blindna
+      - silena
+      - stona
+      - holy
+      - dia_iii
+      - banish_iv
+      - diaga_ii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - regen
+      - flash
+    skill_list: ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -154,7 +186,7 @@ templates:
     id:         237
     species:    humes
     type:       [notorious, battlefield]
-    spell_list: arkangelhm
+    spells:     [utsusemi_ichi, utsusemi_ni, jubaku_ni, hojo_ni, kurayami_ni, dokumori_ni]
     skill_list: ark_angel_hm
     attributes:
       combat:
@@ -202,7 +234,7 @@ templates:
     display_name: Ark_Angel_HM
     species:      humes
     type:         [notorious, battlefield]
-    spell_list:   arkangelhm
+    spells:       [utsusemi_ichi, utsusemi_ni, jubaku_ni, hojo_ni, kurayami_ni, dokumori_ni]
     skill_list:   ark_angel_hm
     attributes:
       combat:
@@ -333,10 +365,51 @@ templates:
         type: [scripted]
 
   Ark_Angel_TT:
-    id:         242
-    species:    tarutaru
-    type:       [notorious, battlefield]
-    spell_list: arkangeltt
+    id:      242
+    species: tarutaru
+    type:    [notorious, battlefield]
+    spells:
+      - fire_ii
+      - fire_iv
+      - blizzard_ii
+      - blizzard_iv
+      - aero_ii
+      - aero_iv
+      - stone_ii
+      - stone_iv
+      - thunder_ii
+      - thunder_iv
+      - water_ii
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - poison
+      - poisonga
+      - bio_ii
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
+      - absorb_tp
     skill_list: ark_angel_tt
     attributes:
       combat:
@@ -367,8 +440,49 @@ templates:
     display_name: Ark_Angel_TT
     species:      tarutaru
     type:         [notorious, battlefield]
-    spell_list:   arkangeltt
-    skill_list:   ark_angel_tt
+    spells:
+      - fire_ii
+      - fire_iv
+      - blizzard_ii
+      - blizzard_iv
+      - aero_ii
+      - aero_iv
+      - stone_ii
+      - stone_iv
+      - thunder_ii
+      - thunder_iv
+      - water_ii
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - poison
+      - poisonga
+      - bio_ii
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
+      - absorb_tp
+    skill_list: ark_angel_tt
     attributes:
       combat:
         skill:    scythe

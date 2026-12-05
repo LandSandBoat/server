@@ -60,10 +60,10 @@ templates:
         handful_of_fish_scales:  0
 
   Bastet:
-    id:         6841
-    species:    coeurl
-    type:       [notorious]
-    spell_list: bastet
+    id:      6841
+    species: coeurl
+    type:    [notorious]
+    spells:  [thunder_ii, thundaga_ii, burst, shock, shock_spikes, stun]
     attributes:
       combat:
         skill: dagger

@@ -277,7 +277,7 @@ templates:
     id:         317
     species:    dynamis_yagudo
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: dynamis_yagudo_nm
     attributes:
       combat:
@@ -590,7 +590,7 @@ templates:
     id:         1716
     species:    goblin_statue
     type:       [notorious]
-    spell_list: goblin_statue
+    spells:     [haste, protectra_iv, shellra_iv]
     skill_list: dynamis_statue_goblin
     attributes:
       combat:
@@ -3227,7 +3227,7 @@ templates:
   Vanguard_Dollmaster:
     id:         4144
     species:    dynamis_orc
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_orc
     attributes:
       combat:
@@ -3261,7 +3261,7 @@ templates:
     id:           4144
     display_name: Vanguard_Dollmaster
     species:      dynamis_orc
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_orc
     attributes:
       combat:
@@ -3295,7 +3295,7 @@ templates:
     id:           7223
     display_name: Vanguard_Dollmaster
     species:      dynamis_orc
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_orc
     attributes:
       combat:
@@ -5394,7 +5394,7 @@ templates:
   Vanguard_Necromancer:
     id:         4166
     species:    dynamis_goblin
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin
     attributes:
       combat:
@@ -5428,7 +5428,7 @@ templates:
     id:           4166
     display_name: Vanguard_Necromancer
     species:      dynamis_goblin
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_goblin
     attributes:
       combat:
@@ -5462,7 +5462,7 @@ templates:
     id:           7250
     display_name: Vanguard_Necromancer
     species:      dynamis_goblin
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_goblin
     attributes:
       combat:
@@ -5597,7 +5597,7 @@ templates:
   Vanguard_Oracle:
     id:         4168
     species:    dynamis_yagudo
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo
     attributes:
       combat:
@@ -5632,7 +5632,7 @@ templates:
     id:           4168
     display_name: Vanguard_Oracle
     species:      dynamis_yagudo
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_yagudo
     attributes:
       combat:
@@ -7593,7 +7593,7 @@ templates:
   Vanguard_Undertaker:
     id:         4194
     species:    dynamis_quadav
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_quadav
     attributes:
       combat:
@@ -7627,7 +7627,7 @@ templates:
     id:           4194
     display_name: Vanguard_Undertaker
     species:      dynamis_quadav
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_quadav
     attributes:
       combat:
@@ -7661,7 +7661,7 @@ templates:
     id:           7211
     display_name: Vanguard_Undertaker
     species:      dynamis_quadav
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_quadav
     attributes:
       combat:
@@ -8262,7 +8262,7 @@ templates:
     id:         4186
     species:    bird
     type:       [called]
-    spell_list: vanguard_s_crow
+    spells:     [silencega]
     skill_list: bird
     attributes:
       combat:
@@ -8301,7 +8301,7 @@ templates:
     id:         4187
     species:    hecteye
     type:       [called]
-    spell_list: vanguard_s_hecteyes
+    spells:     [dispelga]
     skill_list: hecteyes
     attributes:
       combat:
@@ -8340,7 +8340,7 @@ templates:
     id:         4188
     species:    scorpion
     type:       [called]
-    spell_list: vanguard_s_scorpion
+    spells:     [breakga]
     skill_list: scorpion
     attributes:
       combat:
@@ -8377,7 +8377,7 @@ templates:
     id:         4189
     species:    slime
     type:       [called]
-    spell_list: vanguard_s_slime
+    spells:     [paralyga]
     skill_list: slime_2
     attributes:
       combat:
@@ -8507,7 +8507,7 @@ templates:
     id:         4363
     species:    slime
     type:       [called]
-    spell_list: vanguard_s_slime
+    spells:     [paralyga]
     skill_list: slime_2
     attributes:
       combat:

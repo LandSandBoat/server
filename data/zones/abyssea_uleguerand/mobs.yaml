@@ -28,10 +28,10 @@ templates:
         raptor_skin: 0
 
   Anemic_Aloysius:
-    id:         135
-    species:    worm
-    roam:       [worm]
-    spell_list: anemic_aloysius
+    id:      135
+    species: worm
+    roam:    [worm]
+    spells:  [stone_v, stonega_ii, stonega_iii, stonega_iv, slowga, stoneja]
     skills:
       - full_force_blow
       - gastric_bomb
@@ -69,10 +69,10 @@ templates:
           item:   chunk_of_silver_ore
 
   Apademak:
-    id:         195
-    species:    khimaira
-    type:       [notorious]
-    spell_list: apademak
+    id:      195
+    species: khimaira
+    type:    [notorious]
+    spells:  [thunder_iv, thunder_v, thundaga_iii, thundaga_iv]
     skills:
       - tenebrous_mist
       - thunderstrike
@@ -484,10 +484,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Empousa:
-    id:         1212
-    species:    gargouille
-    type:       [notorious]
-    spell_list: empousa
+    id:      1212
+    species: gargouille
+    type:    [notorious]
+    spells:  [drain, dread_spikes, dispelga]
     skills:
       - triumphant_roar
       - terror_eye
@@ -819,10 +819,10 @@ templates:
           one_of: [tantra_seal_body, ferine_seal_body, cirque_seal_body, charis_seal_body]
 
   Isgebind:
-    id:         2106
-    species:    black_wyrm
-    type:       [notorious]
-    spell_list: isgebind
+    id:      2106
+    species: black_wyrm
+    type:    [notorious]
+    spells:  [blizzard_iv, blizzard_v, blizzaga_iii, blizzaga_iv]
     skills:
       - gregale_wing_1
       - spike_flail_4
@@ -1021,10 +1021,25 @@ templates:
         marid_hide: 0
 
   Pantokrator:
-    id:         3092
-    species:    omega
-    type:       [notorious]
-    spell_list: pantokrator_100_to_25
+    id:      3092
+    species: omega
+    type:    [notorious]
+    spells:
+      - fire_v
+      - blizzard_v
+      - aero_v
+      - stone_v
+      - thunder_v
+      - water_v
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - slowga
+      - silencega
+      - graviga
     skills:
       - guided_missile_ii
       - laser_shower
@@ -1369,10 +1384,10 @@ templates:
         mp: 900
 
   Upas-Kamuy:
-    id:         4104
-    species:    snoll
-    type:       [notorious]
-    spell_list: upas_kamuy
+    id:      4104
+    species: snoll
+    type:    [notorious]
+    spells:  [blizzard_iv, blizzard_v, freeze, freeze_ii]
     skills:
       - freeze_rush_2
       - cold_wave_3
@@ -1432,10 +1447,10 @@ templates:
         golem_shard:          0
 
   Veri_Selen:
-    id:         4223
-    species:    wyvern
-    type:       [notorious]
-    spell_list: veri_selen
+    id:      4223
+    species: wyvern
+    type:    [notorious]
+    spells:  [aero_iv, aero_v, aeroga_ii, aeroga_iii, silencega]
     skills:
       - dispelling_wind
       - deadly_drive

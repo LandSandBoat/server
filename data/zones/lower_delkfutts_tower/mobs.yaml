@@ -830,7 +830,7 @@ templates:
     id:         5427
     species:    doll
     type:       [notorious]
-    spell_list: tyrant
+    spells:     [flash]
     skill_list: doll_3
     attributes:
       combat:

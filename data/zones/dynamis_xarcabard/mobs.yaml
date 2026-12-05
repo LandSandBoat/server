@@ -71,10 +71,13 @@ templates:
         chr: a
 
   Animated_Claymore:
-    id:         143
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_claymore
+    id:      143
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      blizzaga_iii: {min_level: 37}
+      ice_spikes:   {min_level: 37}
+      sleepga:      {min_level: 37}
     skill_list: animated_weapon_greatsword
     attributes:
       combat:
@@ -112,10 +115,12 @@ templates:
           item:   intricate_fragment
 
   Animated_Dagger:
-    id:         144
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_dagger
+    id:      144
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      aeroga_iii:  {min_level: 37}
+      poisonga_ii: {min_level: 37}
     skill_list: animated_weapon_dagger
     attributes:
       combat:
@@ -313,10 +318,13 @@ templates:
           item:   mysterial_fragment
 
   Animated_Knuckles:
-    id:         149
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_knuckles
+    id:      149
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      protectra_iv: {min_level: 37}
+      blaze_spikes: {min_level: 37}
+      hastega:      {min_level: 37}
     skill_list: animated_weapon_handtohand
     attributes:
       combat:
@@ -436,10 +444,29 @@ templates:
           item:   snarled_fragment
 
   Animated_Longsword:
-    id:         152
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_longsword
+    id:      152
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      cure:        {min_level: 5, max_level: 16}
+      cure_ii:     {min_level: 17, max_level: 29}
+      cure_iii:    {min_level: 30, max_level: 54}
+      cure_iv:     {min_level: 55}
+      holy:        {min_level: 55, max_level: 98}
+      holy_ii:     {min_level: 99}
+      banish:      {min_level: 7, max_level: 33}
+      banish_ii:   {min_level: 34}
+      protect:     {min_level: 10, max_level: 29}
+      protect_ii:  {min_level: 30, max_level: 49}
+      protect_iii: {min_level: 50, max_level: 69}
+      protect_iv:  {min_level: 70, max_level: 89}
+      protect_v:   {min_level: 90}
+      shell:       {min_level: 20, max_level: 39}
+      shell_ii:    {min_level: 40, max_level: 59}
+      shell_iii:   {min_level: 60, max_level: 79}
+      shell_iv:    {min_level: 80}
+      flash:       {min_level: 37}
+      dispelga:    {min_level: 30, max_level: 49}
     skill_list: animated_weapon_sword
     attributes:
       combat:
@@ -477,10 +504,11 @@ templates:
           item:   holy_fragment
 
   Animated_Scythe:
-    id:         153
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_scythe
+    id:      153
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      blindga: {min_level: 37}
     skill_list: animated_weapon_scythe
     attributes:
       combat:
@@ -518,10 +546,12 @@ templates:
           item:   tenebrous_fragment
 
   Animated_Shield:
-    id:         154
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_shield
+    id:      154
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      phalanx: {min_level: 37}
+      sleepga: {min_level: 37}
     skill_list: demoiselle_desolee
     attributes:
       combat:
@@ -601,10 +631,15 @@ templates:
           item:   stellar_fragment
 
   Animated_Staff:
-    id:         156
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_staff
+    id:      156
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      stone_iii:   {min_level: 37}
+      stonega_iii: {min_level: 37}
+      stonega_iv:  {min_level: 37}
+      sleepga:     {min_level: 37}
+      breakga:     {min_level: 37}
     skill_list: animated_weapon_staff
     attributes:
       combat:
@@ -642,10 +677,12 @@ templates:
           item:   celestial_fragment
 
   Animated_Tabar:
-    id:         157
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_tabar
+    id:      157
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      sleepga:  {min_level: 37}
+      paralyga: {min_level: 37}
     skill_list: animated_weapon_axe
     attributes:
       combat:
@@ -683,10 +720,11 @@ templates:
           item:   runaeic_fragment
 
   Animated_Tachi:
-    id:         158
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: animated_tachi
+    id:      158
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      silencega: {min_level: 37}
     skill_list: animated_weapon_greatkatana
     attributes:
       combat:
@@ -724,10 +762,23 @@ templates:
           item:   divine_fragment
 
   Arch_Dynamis_Lord:
-    id:         6059
-    species:    shadow_lord
-    type:       [notorious]
-    spell_list: dynamis_lord
+    id:      6059
+    species: shadow_lord
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 10}
+      blizzaga_iii: {min_level: 10}
+      aeroga_iii:   {min_level: 10}
+      stonega_iii:  {min_level: 10}
+      thundaga_iii: {min_level: 10}
+      waterga_iii:  {min_level: 10}
+      sleepga:      {min_level: 10}
+      slowga:       {min_level: 10}
+      silencega:    {min_level: 10}
+      dispelga:     {min_level: 10}
+      bindga:       {min_level: 10}
+      breakga:      {min_level: 10}
+      death:        {min_level: 10}
     attributes:
       speed: 60
       combat:
@@ -903,7 +954,7 @@ templates:
     id:         6057
     species:    dynamis_kindred
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: dynamis_demon
     attributes:
       combat:
@@ -1230,10 +1281,23 @@ templates:
           one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Dynamis_Lord:
-    id:         1154
-    species:    shadow_lord
-    type:       [notorious]
-    spell_list: dynamis_lord
+    id:      1154
+    species: shadow_lord
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 10}
+      blizzaga_iii: {min_level: 10}
+      aeroga_iii:   {min_level: 10}
+      stonega_iii:  {min_level: 10}
+      thundaga_iii: {min_level: 10}
+      waterga_iii:  {min_level: 10}
+      sleepga:      {min_level: 10}
+      slowga:       {min_level: 10}
+      silencega:    {min_level: 10}
+      dispelga:     {min_level: 10}
+      bindga:       {min_level: 10}
+      breakga:      {min_level: 10}
+      death:        {min_level: 10}
     skill_list: dynamis_lord
     title:      lifter_of_shadows
     attributes:
@@ -2827,7 +2891,7 @@ templates:
     id:         2576
     species:    dynamis_kindred
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_demon
     attributes:
       combat:
@@ -3543,10 +3607,14 @@ templates:
           item:   stellar_goad
 
   Satellite_Staves:
-    id:         3480
-    species:    animated_weapons
-    type:       [notorious]
-    spell_list: satellite_staves
+    id:      3480
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      cure_iv:     {min_level: 37}
+      stone_iii:   {min_level: 37}
+      stonega_ii:  {min_level: 37}
+      stonega_iii: {min_level: 37}
     skill_list: animated_weapon_staff
     attributes:
       combat:

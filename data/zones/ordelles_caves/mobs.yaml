@@ -206,10 +206,10 @@ templates:
         slice_of_hare_meat: 0
 
   Bombast:
-    id:         5169
-    species:    bomb
-    type:       [notorious]
-    spell_list: bombast
+    id:      5169
+    species: bomb
+    type:    [notorious]
+    spells:  [burn]
     attributes:
       combat:
         skill: club

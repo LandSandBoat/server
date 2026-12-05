@@ -438,7 +438,7 @@ templates:
     id:         4576
     species:    yagudo
     type:       [notorious]
-    spell_list: saa_doyi_the_fervid
+    spells:     [katon_ichi]
     skill_list: yagudo
     attributes:
       combat:
@@ -467,7 +467,7 @@ templates:
     id:         4072
     species:    manifest
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo_nm
     title:      deity_debunker
     attributes:
@@ -648,7 +648,7 @@ templates:
     id:         4408
     species:    yagudo
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:
@@ -1088,7 +1088,7 @@ templates:
   Yagudo_Oracle:
     id:         4437
     species:    yagudo
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:

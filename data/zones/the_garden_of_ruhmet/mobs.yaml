@@ -800,10 +800,19 @@ templates:
             vice_of_aspersion:   15
 
   Ixaern_drgs_Wynav:
-    id:         5536
-    species:    wynav
-    type:       [notorious, called]
-    spell_list: aern_s_wynav
+    id:      5536
+    species: wynav
+    type:    [notorious, called]
+    spells:
+      - foe_requiem_v
+      - horde_lullaby
+      - armys_paeon_v
+      - knights_minne_iv
+      - valor_minuet_iv
+      - blade_madrigal
+      - carnage_elegy
+      - magic_finale
+      - maidens_virelai
     skill_list: mob_wyvern
     attributes:
       combat:
@@ -860,8 +869,18 @@ templates:
     display_name: Ixzdei
     species:      zdei
     type:         [notorious]
-    spell_list:   ixzdei_blm
-    skill_list:   zdei
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+    skill_list: zdei
     attributes:
       combat:
         skill: scythe
@@ -888,7 +907,7 @@ templates:
     display_name: Ixzdei
     species:      zdei
     type:         [notorious]
-    spell_list:   ixzdei_rdm
+    spells:       [stonega_iii, blind, dispel]
     skill_list:   zdei
     attributes:
       combat:
@@ -915,7 +934,7 @@ templates:
     id:         2130
     species:    euvhi
     type:       [notorious]
-    spell_list: jailer_of_faith
+    spells:     [stone_iv, stonega_iii, slowga, breakga]
     skill_list: euvhi
     attributes:
       combat:

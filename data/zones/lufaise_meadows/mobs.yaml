@@ -968,7 +968,7 @@ templates:
   Fomor_Summoner:
     id:         1391
     species:    fomor
-    spell_list: fomor_smn
+    spells:     [fire_spirit, ice_spirit, air_spirit, earth_spirit, thunder_spirit]
     skill_list: fomor_1
     attributes:
       combat:

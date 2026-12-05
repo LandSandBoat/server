@@ -7,7 +7,7 @@ templates:
     display_name: Diabolos
     species:      diabolos
     type:         [notorious, battlefield]
-    spell_list:   diabolos_darkness_named
+    spells:       [bio_ii, drain, aspir, blind, sleep_ii, sleepga]
     skill_list:   diabolos
     attributes:
       combat:
@@ -36,7 +36,7 @@ templates:
     display_name: Diabolos
     species:      diabolos
     type:         [notorious, battlefield]
-    spell_list:   diabolos_waking_dream
+    spells:       [drain, aspir, sleepga_ii, dispelga]
     skill_list:   diabolos
     attributes:
       combat:
@@ -64,7 +64,7 @@ templates:
     display_name: Diabolos
     species:      diabolos
     type:         [notorious, battlefield]
-    spell_list:   diabolos_waking_dream
+    spells:       [drain, aspir, sleepga_ii, dispelga]
     skill_list:   diabolos
     attributes:
       combat:
@@ -140,7 +140,7 @@ templates:
     id:         3104
     species:    diremite
     type:       [battlefield]
-    spell_list: pasuk
+    spells:     [drain, aspir]
     skill_list: diremite
     attributes:
       combat:

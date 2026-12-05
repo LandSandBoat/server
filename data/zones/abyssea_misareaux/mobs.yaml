@@ -6,7 +6,7 @@ templates:
     id:         25
     species:    cluster
     type:       [notorious]
-    spell_list: abyssic_cluster
+    spells:     [fire_v, firaga_iv, flare_ii, blaze_spikes]
     skill_list: abyssic_cluster
     attributes:
       combat:
@@ -60,10 +60,10 @@ templates:
         bugard_tusk: 0
 
   Amhuluk:
-    id:         108
-    species:    amphiptere
-    type:       [notorious]
-    spell_list: amhuluk
+    id:      108
+    species: amphiptere
+    type:    [notorious]
+    spells:  [aeroga_iv, tornado, drain, silencega, graviga]
     skills:
       - reaving_wind
       - storm_wing
@@ -161,7 +161,7 @@ templates:
     id:         276
     species:    spider
     type:       [notorious]
-    spell_list: athamas
+    spells:     [addle, silencega, graviga]
     skill_list: spider
     attributes:
       combat:
@@ -1112,7 +1112,7 @@ templates:
     id:         2195
     species:    crab
     type:       [notorious]
-    spell_list: karkatakam
+    spells:     [waterga_ii, flood]
     skill_list: crab_4
     attributes:
       combat:
@@ -1132,10 +1132,10 @@ templates:
           item:   ebullient_cape
 
   Kutharei:
-    id:         2302
-    species:    knight
-    type:       [notorious]
-    spell_list: kutharei
+    id:      2302
+    species: knight
+    type:    [notorious]
+    spells:  [fire_iv, aero_iv, firaga_iv, aeroga_iv, addle, silencega, dispelga, graviga]
     skills:
       - diabolic_claw
       - afflicting_gaze
@@ -1767,10 +1767,10 @@ templates:
         crab_shell:              0
 
   Sobek:
-    id:         3695
-    species:    bugard
-    type:       [notorious]
-    spell_list: sobek
+    id:      3695
+    species: bugard
+    type:    [notorious]
+    spells:  [blizzaga_iv, sleepga_ii, paralyga, dispelga, bindga]
     skills:
       - awful_eye
       - heavy_bellow

@@ -7,8 +7,24 @@ templates:
     display_name: Ark_Angel_EV
     species:      elvaan
     type:         [battlefield]
-    spell_list:   arkangelev
-    skill_list:   ark_angel_ev
+    spells:
+      - cure_iv
+      - poisona
+      - paralyna
+      - blindna
+      - silena
+      - stona
+      - holy
+      - dia_iii
+      - banish_iv
+      - diaga_ii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - regen
+      - flash
+    skill_list: ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -62,7 +78,7 @@ templates:
     display_name: Ark_Angel_HM
     species:      humes
     type:         [battlefield]
-    spell_list:   arkangelhm
+    spells:       [utsusemi_ichi, utsusemi_ni, jubaku_ni, hojo_ni, kurayami_ni, dokumori_ni]
     skill_list:   ark_angel_hm
     attributes:
       combat:
@@ -117,8 +133,49 @@ templates:
     display_name: Ark_Angel_TT
     species:      tarutaru
     type:         [battlefield]
-    spell_list:   arkangeltt
-    skill_list:   ark_angel_tt
+    spells:
+      - fire_ii
+      - fire_iv
+      - blizzard_ii
+      - blizzard_iv
+      - aero_ii
+      - aero_iv
+      - stone_ii
+      - stone_iv
+      - thunder_ii
+      - thunder_iv
+      - water_ii
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - poison
+      - poisonga
+      - bio_ii
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
+      - absorb_tp
+    skill_list: ark_angel_tt
     attributes:
       combat:
         skill:    scythe
@@ -212,10 +269,17 @@ templates:
         type: [scripted]
 
   Ealdnarche:
-    id:         1158
-    species:    humes
-    type:       [battlefield]
-    spell_list: eald_narche
+    id:      1158
+    species: humes
+    type:    [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
     skill_list: gears3
     attributes:
       combat:
@@ -241,8 +305,15 @@ templates:
     display_name: Ealdnarche
     species:      humes
     type:         [battlefield]
-    spell_list:   eald_narche
-    skill_list:   gears3
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+    skill_list: gears3
     attributes:
       combat:
         skill:    katana
@@ -264,8 +335,16 @@ templates:
     display_name: Ealdnarche_2
     species:      humes
     type:         [battlefield]
-    spell_list:   eald_narche_2
-    skill_list:   ealdnarche_celestial_nexus_phase_2
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:
@@ -289,8 +368,16 @@ templates:
     display_name: Ealdnarche_2
     species:      humes
     type:         [battlefield]
-    spell_list:   eald_narche_2
-    skill_list:   ealdnarche_celestial_nexus_phase_2
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:
@@ -317,8 +404,16 @@ templates:
     display_name: Ealdnarche
     species:      humes
     type:         [battlefield]
-    spell_list:   eald_narche_2
-    skill_list:   ealdnarche_celestial_nexus_phase_2
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:

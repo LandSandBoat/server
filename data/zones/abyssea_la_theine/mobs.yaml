@@ -87,10 +87,10 @@ templates:
         black_tiger_hide: 0
 
   Baba_Yaga:
-    id:         319
-    species:    pixie
-    type:       [notorious]
-    spell_list: baba_yaga
+    id:      319
+    species: pixie
+    type:    [notorious]
+    spells:  [aeroga_iii, silencega, graviga]
     skills:
       - zephyr_arrow
       - lethe_arrows
@@ -326,7 +326,7 @@ templates:
     id:         633
     species:    pixie
     type:       [notorious]
-    spell_list: carabosse
+    spells:     [cure_v, cure_vi, protect_v, shell_v, stoneskin]
     skill_list: carabosse
     attributes:
       jobs: [whm, rdm]
@@ -1117,7 +1117,7 @@ templates:
     id:         2104
     species:    corpselight
     type:       [notorious]
-    spell_list: irrlicht
+    spells:     [blizzaga_ii, sleepga_ii, dispelga, bindga]
     skill_list: nm_corpselights
     attributes:
       combat:
@@ -1215,7 +1215,7 @@ templates:
     id:         2380
     species:    fly
     type:       [notorious]
-    spell_list: la_theine_liege
+    spells:     [aeroga]
     skill_list: fly_1
     attributes:
       combat:
@@ -1357,11 +1357,11 @@ templates:
           item:   forbidden_key
 
   Megamaw_Mikey:
-    id:         2610
-    species:    worm
-    type:       [notorious]
-    roam:       [worm]
-    spell_list: megamaw_mikey
+    id:      2610
+    species: worm
+    type:    [notorious]
+    roam:    [worm]
+    spells:  [stone_v, stonega_iii, quake]
     skills:
       - full_force_blow
     attributes:
@@ -1676,10 +1676,10 @@ templates:
         slice_of_hare_meat: 0
 
   Poroggo_Dom_Juan:
-    id:         3180
-    species:    green_poroggo
-    type:       [notorious]
-    spell_list: poroggo_dom_juan
+    id:      3180
+    species: green_poroggo
+    type:    [notorious]
+    spells:  [waterga_iii, poisonga_ii]
     skills:
       - frog_song
       - water_bomb

@@ -199,7 +199,7 @@ templates:
     display_name: Cryptonberry_Assassin
     species:      tonberry
     type:         [notorious]
-    spell_list:   tonberry_smn
+    spells:       [fire_spirit, water_spirit, light_spirit]
     skill_list:   cryptonberry_cop
     attributes:
       combat:

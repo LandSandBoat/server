@@ -650,7 +650,7 @@ templates:
     id:         2910
     species:    vampyr
     type:       [notorious]
-    spell_list: nosferatu
+    spells:     [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
     skill_list: nosferatu
     attributes:
       combat:

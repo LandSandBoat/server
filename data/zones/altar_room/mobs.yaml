@@ -157,7 +157,7 @@ templates:
     id:         4408
     species:    yagudo
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:

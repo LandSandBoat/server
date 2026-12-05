@@ -7,7 +7,15 @@ templates:
     display_name: Ealdnarche
     species:      humes
     type:         [notorious, battlefield]
-    spell_list:   ealdnarche_apoc_nigh
+    spells:
+      firaga_iii:   {min_level: 75}
+      blizzaga_iii: {min_level: 75}
+      aeroga_iii:   {min_level: 75}
+      stonega_iii:  {min_level: 75}
+      thundaga_iii: {min_level: 75}
+      waterga_iii:  {min_level: 75}
+      sleepga_ii:   {min_level: 75}
+      bindga:       {min_level: 75}
     skills:
       - stellar_burst
       - stellar_burst_1
@@ -61,7 +69,12 @@ templates:
     display_name: Kamlanaut
     species:      humes
     type:         [notorious, battlefield]
-    spell_list:   kamlanaut_apoc_nigh
+    spells:
+      paralyga:  {min_level: 76}
+      slowga:    {min_level: 75}
+      silencega: {min_level: 75}
+      dispelga:  {min_level: 75}
+      graviga:   {min_level: 76}
     skills:
       - great_wheel_1
       - light_blade_1
@@ -110,7 +123,7 @@ templates:
     id:         4820
     species:    promathia
     type:       [notorious, battlefield]
-    spell_list: promathia_2
+    spells:     [meteor, comet]
     skill_list: god_2
     attributes:
       combat:
@@ -161,7 +174,7 @@ templates:
     display_name: Promathia
     species:      promathia
     type:         [notorious, battlefield]
-    spell_list:   promathia_1
+    spells:       [comet]
     skills:
       - chains_of_apathy
       - chains_of_arrogance
@@ -202,7 +215,7 @@ templates:
     display_name: Promathia
     species:      promathia
     type:         [notorious, battlefield]
-    spell_list:   promathia_2
+    spells:       [meteor, comet]
     skill_list:   god_2
     attributes:
       combat:

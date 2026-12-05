@@ -502,7 +502,7 @@ templates:
     display_name: Kirin
     species:      legendary_manticore
     type:         [notorious]
-    spell_list:   kirin
+    spells:       [stone_v, stonega_iv, quake, rasp, sleepga]
     skill_list:   kirin
     attributes:
       combat:

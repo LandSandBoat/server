@@ -73,10 +73,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Bedrock_Barry:
-    id:         5418
-    species:    worm
-    type:       [notorious]
-    spell_list: bedrock_barry
+    id:      5418
+    species: worm
+    type:    [notorious]
+    spells:  [rasp]
     attributes:
       combat:
         skill: scythe
@@ -940,10 +940,15 @@ templates:
         goblin_mushpot:            0
 
   Ground_Guzzler:
-    id:         7001
-    species:    worm
-    type:       [notorious]
-    spell_list: ground_guzzler
+    id:      7001
+    species: worm
+    type:    [notorious]
+    spells:
+      stoneskin:   {min_level: 68}
+      stonega_iii: {min_level: 63}
+      quake:       {min_level: 54}
+      rasp:        {min_level: 18}
+      bind:        {min_level:  7}
     skill_list: worm
     attributes:
       combat:
@@ -1490,10 +1495,23 @@ templates:
     content: wotg
 
   Shoggoth:
-    id:         7003
-    species:    hecteye
-    type:       [notorious]
-    spell_list: shoggoth
+    id:      7003
+    species: hecteye
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - sleepga_ii
     skill_list: hecteyes
     attributes:
       combat:
@@ -1746,10 +1764,21 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

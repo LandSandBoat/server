@@ -418,9 +418,10 @@ templates:
         bone_chip: 0
 
   Giollemitte_B_Feroun:
-    id:         1605
-    species:    shadow
-    spell_list: giollemitte_b_feroun
+    id:      1605
+    species: shadow
+    spells:
+      flash: {min_level: 37}
     skill_list: shadow_1
     attributes:
       combat:
@@ -2418,10 +2419,21 @@ templates:
     content: wotg
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

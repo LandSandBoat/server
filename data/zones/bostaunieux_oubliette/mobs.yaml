@@ -838,7 +838,7 @@ templates:
   Wurdalak:
     id:         6582
     species:    vampyr
-    spell_list: nosferatu
+    spells:     [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
     skill_list: nosferatu
     attributes:
       combat:

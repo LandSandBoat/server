@@ -454,7 +454,7 @@ templates:
     id:         6096
     species:    snoll
     type:       [notorious]
-    spell_list: frost_flambeau
+    spells:     [blizzaga_ii]
     skill_list: snoll
     attributes:
       combat:
@@ -679,7 +679,7 @@ templates:
     id:         2156
     species:    blue_wyrm
     type:       [notorious]
-    spell_list: jormungand
+    spells:     [blizzaga_iii, ice_spikes, paralyga, bindga]
     skill_list: jormungand_wyrm
     title:      world_serpent_slayer
     attributes:
@@ -1115,11 +1115,17 @@ templates:
         chunk_of_zinc_ore:   0
 
   Mountain_Worm_NM:
-    id:         6095
-    species:    worm
-    type:       [notorious]
-    roam:       [worm]
-    spell_list: mountain_worm_nm
+    id:      6095
+    species: worm
+    type:    [notorious]
+    roam:    [worm]
+    spells:
+      stoneskin:   {min_level: 28}
+      stone_iv:    {min_level: 68, max_level: 76}
+      stonega_iii: {min_level: 63}
+      quake:       {min_level: 54}
+      rasp:        {min_level: 18, max_level: 50}
+      bind:        {min_level: 7}
     skill_list: worm
     attributes:
       combat:

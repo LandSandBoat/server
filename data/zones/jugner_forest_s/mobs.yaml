@@ -896,7 +896,7 @@ templates:
     id:         5847
     species:    orc_s
     type:       [notorious]
-    spell_list: drumskull_zogdregg
+    spells:     [stonega_iii]
     skill_list: orc
     attributes:
       combat:
@@ -1823,7 +1823,7 @@ templates:
     display_name: Kaiser_Behemoth
     species:      behemoth
     type:         [notorious, battlefield]
-    spell_list:   casting_behemoth
+    spells:       [meteor]
     skill_list:   king_behemoth
     attributes:
       combat:
@@ -4263,10 +4263,21 @@ templates:
           item:   backlash_torque
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

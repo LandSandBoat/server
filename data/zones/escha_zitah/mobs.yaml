@@ -100,7 +100,7 @@ templates:
     id:         5699
     species:    orange_wyrm
     type:       [notorious]
-    spell_list: tiamat
+    spells:     [firaga_iii, blaze_spikes]
     skill_list: tiamat_wyrm
     attributes:
       combat:

@@ -27,10 +27,16 @@ templates:
         hp: 5000
 
   Bladmall:
-    id:         444
-    species:    uragnite
-    type:       [battlefield]
-    spell_list: bladmall
+    id:      444
+    species: uragnite
+    type:    [battlefield]
+    spells:
+      protect_iv:  {min_level: 63}
+      shellra_iv:  {min_level: 68}
+      water_iv:    {min_level: 70}
+      waterga_ii:  {min_level: 44}
+      waterga_iii: {min_level: 65}
+      flood:       {}
     skill_list: uragnite
     attributes:
       combat:
@@ -147,10 +153,13 @@ templates:
         base_damage_multiplier: 150
 
   Nepionic_Bladmall:
-    id:         2832
-    species:    uragnite
-    type:       [battlefield]
-    spell_list: nepionic_bladmall
+    id:      2832
+    species: uragnite
+    type:    [battlefield]
+    spells:
+      cure_iv:    {min_level: 41}
+      protect_iv: {min_level: 63}
+      shell_iv:   {min_level: 68}
     skill_list: uragnite
     attributes:
       combat:
@@ -228,7 +237,7 @@ templates:
     species:    eft
     type:       [notorious, battlefield]
     roam:       [scripted]
-    spell_list: race_runner
+    spells:     [blink, aero_v, aeroga_iii, gravity]
     skill_list: eft
     attributes:
       combat:
@@ -251,10 +260,21 @@ templates:
         mp: 2000
 
   Shikaree_X:
-    id:         3598
-    species:    mithra
-    type:       [notorious, battlefield]
-    spell_list: shikaree_x
+    id:      3598
+    species: mithra
+    type:    [notorious, battlefield]
+    spells:
+      - katon_ichi
+      - hyoton_ichi
+      - huton_ichi
+      - doton_ichi
+      - raiton_ichi
+      - suiton_ichi
+      - utsusemi_ni
+      - jubaku_ichi
+      - hojo_ichi
+      - kurayami_ichi
+      - dokumori_ichi
     skill_list: shikaree_x
     attributes:
       combat:
@@ -281,8 +301,19 @@ templates:
     display_name: Shikaree_X
     species:      mithra
     type:         [notorious, battlefield]
-    spell_list:   shikaree_x
-    skill_list:   shikaree_x
+    spells:
+      - katon_ichi
+      - hyoton_ichi
+      - huton_ichi
+      - doton_ichi
+      - raiton_ichi
+      - suiton_ichi
+      - utsusemi_ni
+      - jubaku_ichi
+      - hojo_ichi
+      - kurayami_ichi
+      - dokumori_ichi
+    skill_list: shikaree_x
     attributes:
       combat:
         skill: dagger
@@ -347,10 +378,28 @@ templates:
         hp: 4500
 
   Shikaree_Y:
-    id:         3600
-    species:    mithra
-    type:       [battlefield]
-    spell_list: shikaree_y
+    id:      3600
+    species: mithra
+    type:    [battlefield]
+    spells:
+      - fire_ii
+      - blizzard_ii
+      - aero_ii
+      - stone_ii
+      - thunder_ii
+      - water_ii
+      - poison
+      - bio_ii
+      - drain
+      - aspir
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp
     skill_list: shikaree_y
     attributes:
       combat:
@@ -378,8 +427,26 @@ templates:
     display_name: Shikaree_Y
     species:      mithra
     type:         [battlefield]
-    spell_list:   shikaree_y
-    skill_list:   shikaree_y
+    spells:
+      - fire_ii
+      - blizzard_ii
+      - aero_ii
+      - stone_ii
+      - thunder_ii
+      - water_ii
+      - poison
+      - bio_ii
+      - drain
+      - aspir
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp
+    skill_list: shikaree_y
     attributes:
       combat:
         skill: scythe
@@ -405,7 +472,7 @@ templates:
     id:         3601
     species:    mithra
     type:       [notorious, battlefield]
-    spell_list: shikaree_z
+    spells:     [poisona, paralyna, dia, banish, diaga, banishga, blink, aquaveil]
     skill_list: shikaree_z
     attributes:
       combat:
@@ -433,7 +500,7 @@ templates:
     display_name: Shikaree_Z
     species:      mithra
     type:         [notorious, battlefield]
-    spell_list:   shikaree_z
+    spells:       [poisona, paralyna, dia, banish, diaga, banishga, blink, aquaveil]
     skill_list:   shikaree_z
     attributes:
       combat:

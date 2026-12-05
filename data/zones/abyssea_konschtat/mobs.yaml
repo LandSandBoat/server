@@ -60,10 +60,25 @@ templates:
           item:   mesmeric_cape
 
   Arimaspi:
-    id:         232
-    species:    ahriman
-    type:       [notorious]
-    spell_list: arimaspi
+    id:      232
+    species: ahriman
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - fire_v
+      - blizzard_iv
+      - blizzard_v
+      - aero_iv
+      - aero_v
+      - stone_iv
+      - stone_v
+      - thunder_iv
+      - thunder_v
+      - water_iv
+      - water_v
+      - stun
+      - curse
+      - sleep_ii
     skill_list: ahriman
     attributes:
       combat:
@@ -93,7 +108,7 @@ templates:
     id:         261
     species:    soulflayer
     type:       [notorious]
-    spell_list: ashtaerh_the_gallvexed
+    spells:     [thunder_iv, thunder_v, thundaga_iii, thundaga_iv, waterga_iii, waterga_iv]
     skill_list: soulflayer_nm
     attributes:
       combat:
@@ -109,10 +124,10 @@ templates:
         hp: 25500
 
   Bakka:
-    id:         326
-    species:    imp
-    type:       [notorious]
-    spell_list: bakka
+    id:      326
+    species: imp
+    type:    [notorious]
+    spells:  [blizzard_iv, blizzard_v, blizzaga_iii, blizzaga_iv, freeze, frost, paralyga, bindga]
     skills:
       - frenetic_rip # frentic rip
       - grating_tantara # grating tantra
@@ -195,10 +210,22 @@ templates:
           item:   ravagers_gorget
 
   Bloodeye_Vileberry:
-    id:         457
-    species:    tonberry
-    type:       [notorious]
-    spell_list: bloodeye_vileberry
+    id:      457
+    species: tonberry
+    type:    [notorious]
+    spells:
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - poisonga_iii
+      - break
+      - paralyga
+      - bindga
+      - graviga
+      - death
     skills:
       - words_of_bane
       - sigh
@@ -998,10 +1025,10 @@ templates:
           item:   scathacha
 
   Gangly_Gean:
-    id:         1457
-    species:    treant
-    type:       [notorious]
-    spell_list: gangly_gean
+    id:      1457
+    species: treant
+    type:    [notorious]
+    spells:  [thunder_iv, water_iv, thundaga_iii, waterga_iii, poisonga_ii, stun, sleepga_ii]
     skills:
       - drill_branch
       - entangle # entangle -- adds endrain effect when used
@@ -1092,7 +1119,7 @@ templates:
   Guimauve:
     id:         1840
     species:    flan
-    spell_list: guimauve
+    spells:     [blizzard_iv, aeroga, stonega_iii, paralyga, slowga, silencega]
     skill_list: dextrose
     attributes:
       combat:
@@ -1551,10 +1578,10 @@ templates:
           item:   jewel_of_vision
 
   Lentor:
-    id:         2389
-    species:    slug
-    type:       [notorious]
-    spell_list: lentor
+    id:      2389
+    species: slug
+    type:    [notorious]
+    spells:  [water_v, waterga_iii, waterga_iv]
     skills:
       - corrosive_ooze
       - mucilaginous_ooze # (60 seconds of encumbrance)
@@ -1580,10 +1607,24 @@ templates:
           item:   missile_boots
 
   Lesser_Arimaspi:
-    id:         2395
-    species:    ahriman
-    type:       [notorious]
-    spell_list: lesser_arimaspi
+    id:      2395
+    species: ahriman
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - fire_v
+      - blizzard_iv
+      - blizzard_v
+      - aero_iv
+      - aero_v
+      - stone_iv
+      - stone_v
+      - thunder_iv
+      - thunder_v
+      - water_iv
+      - water_v
+      - break
+      - sleep_ii
     skill_list: ahriman
     attributes:
       combat:
@@ -2287,10 +2328,10 @@ templates:
         lizard_egg:  0
 
   Siranpa-kamuy:
-    id:         3633
-    species:    treant
-    type:       [notorious]
-    spell_list: siranpa_kamuy
+    id:      3633
+    species: treant
+    type:    [notorious]
+    spells:  [aero_iv, stone_iv, aeroga_iii, stonega_iii, silencega]
     attributes:
       combat:
         skill: staff
@@ -2470,7 +2511,7 @@ templates:
     id:         3962
     species:    tonberry
     type:       [notorious]
-    spell_list: tonberry_lieje
+    spells:     [fire_iv, fire_v, firaga_iii, firaga_iv, flare, flare_ii]
     skill_list: tonberry
     attributes:
       combat:

@@ -294,7 +294,7 @@ templates:
     id:         4519
     species:    uragnite
     type:       [notorious]
-    spell_list: zoredonite
+    spells:     [cure_iii, banish_iii, flash]
     skill_list: uragnite
     attributes:
       combat:

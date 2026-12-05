@@ -160,7 +160,7 @@ templates:
   Cryptonberry_Harrier:
     id:         852
     species:    tonberry
-    spell_list: tonberry_smn
+    spells:     [fire_spirit, water_spirit, light_spirit]
     skill_list: cryptonberry_cop
     attributes:
       combat:
@@ -1685,7 +1685,7 @@ templates:
     id:         2922
     species:    golem
     type:       [notorious]
-    spell_list: nunyunuwi
+    spells:     [dispelga, bindga]
     skill_list: golem
     attributes:
       combat:

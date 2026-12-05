@@ -721,7 +721,7 @@ templates:
     display_name: Ghul-I-Beaban
     species:      skeleton
     type:         [battlefield]
-    spell_list:   ghul_i_beaban_blm
+    spells:       [fire_ii, blizzard_ii, firaga, blizzaga]
     skill_list:   skeleton
     attributes:
       combat:
@@ -750,8 +750,17 @@ templates:
     display_name: Ghul-I-Beaban
     species:      skeleton
     type:         [battlefield]
-    spell_list:   ghul_i_beaban_drk
-    skill_list:   skeleton
+    spells:
+      - fire
+      - thunder
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+    skill_list: skeleton
     attributes:
       combat:
         skill: staff

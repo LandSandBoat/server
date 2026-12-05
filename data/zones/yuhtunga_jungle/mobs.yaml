@@ -1197,7 +1197,7 @@ templates:
     id:         6845
     species:    blue_sahagin
     type:       [notorious]
-    spell_list: pyuu_the_spatemaker
+    spells:     [water_iv, waterga_iii]
     skill_list: pyuu_the_spatemaker
     attributes:
       combat:

@@ -303,7 +303,7 @@ templates:
     id:         7009
     species:    fly
     type:       [notorious]
-    spell_list: farrucafly
+    spells:     [blink, aero_iv, aeroga_iii, silencega, graviga]
     skill_list: fly_cop
     attributes:
       combat:
@@ -1438,7 +1438,7 @@ templates:
     id:         3892
     species:    yagudo
     type:       [notorious]
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo_nm
     attributes:
       combat:
@@ -1653,7 +1653,7 @@ templates:
   Yagudo_Mendicant:
     id:         4432
     species:    yagudo
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:
@@ -2063,10 +2063,21 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

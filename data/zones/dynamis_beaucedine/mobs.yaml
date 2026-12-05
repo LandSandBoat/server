@@ -265,7 +265,7 @@ templates:
     id:         401
     species:    dynamis_quadav
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_quadav_nm
     attributes:
       combat:
@@ -699,7 +699,7 @@ templates:
     id:         934
     species:    dynamis_orc
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_orc_nm
     attributes:
       combat:
@@ -1222,7 +1222,7 @@ templates:
     id:         1716
     species:    goblin_statue
     type:       [notorious]
-    spell_list: goblin_statue
+    spells:     [haste, protectra_iv, shellra_iv]
     skill_list: dynamis_statue_goblin
     attributes:
       combat:
@@ -2379,7 +2379,7 @@ templates:
   Hydra_Summoner:
     id:         2030
     species:    hydra_fomor
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: fomor_2
     attributes:
       combat:
@@ -2414,7 +2414,7 @@ templates:
   Hydra_Summoner_HI:
     id:         6497
     species:    dynamis_fomor
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: fomor_2
     attributes:
       combat:
@@ -2683,10 +2683,11 @@ templates:
         mp: 1000
 
   Hydras_Hound:
-    id:         2032
-    species:    hound
-    type:       [called]
-    spell_list: hydra_s_hound
+    id:      2032
+    species: hound
+    type:    [called]
+    spells:
+      blindga: {min_level: 10}
     skill_list: hound_2
     attributes:
       combat:
@@ -3277,7 +3278,7 @@ templates:
     id:         2740
     species:    dynamis_goblin
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin_nm
     attributes:
       combat:
@@ -3627,7 +3628,7 @@ templates:
     id:         3238
     species:    dynamis_yagudo
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo_nm
     attributes:
       combat:
@@ -4954,7 +4955,7 @@ templates:
   Vanguard_Dollmaster:
     id:         4144
     species:    dynamis_orc
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_orc
     attributes:
       combat:
@@ -5842,7 +5843,7 @@ templates:
   Vanguard_Necromancer:
     id:         4166
     species:    dynamis_goblin
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin
     attributes:
       combat:
@@ -5919,7 +5920,7 @@ templates:
   Vanguard_Oracle:
     id:         4168
     species:    dynamis_yagudo
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo
     attributes:
       combat:
@@ -6704,7 +6705,7 @@ templates:
   Vanguard_Undertaker:
     id:         4194
     species:    dynamis_quadav
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_quadav
     attributes:
       combat:
@@ -6969,7 +6970,7 @@ templates:
     id:         4186
     species:    bird
     type:       [called]
-    spell_list: vanguard_s_crow
+    spells:     [silencega]
     skill_list: bird
     attributes:
       combat:
@@ -7007,7 +7008,7 @@ templates:
     id:         4187
     species:    hecteye
     type:       [called]
-    spell_list: vanguard_s_hecteyes
+    spells:     [dispelga]
     skill_list: hecteyes
     attributes:
       combat:
@@ -7045,7 +7046,7 @@ templates:
     id:         4188
     species:    scorpion
     type:       [called]
-    spell_list: vanguard_s_scorpion
+    spells:     [breakga]
     skill_list: scorpion
     attributes:
       combat:
@@ -7081,7 +7082,7 @@ templates:
     id:         4189
     species:    slime
     type:       [called]
-    spell_list: vanguard_s_slime
+    spells:     [paralyga]
     skill_list: slime_2
     attributes:
       combat:

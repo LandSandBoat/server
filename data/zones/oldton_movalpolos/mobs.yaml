@@ -859,10 +859,21 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Wolfman:
-    id:         1746
-    species:    goblin
-    type:       [notorious]
-    spell_list: goblin_wolfman
+    id:      1746
+    species: goblin
+    type:    [notorious]
+    spells:
+      drain:      {min_level: 10}
+      aspir:      {min_level: 20}
+      stun:       {min_level: 20}
+      absorb_str: {min_level: 43}
+      absorb_dex: {min_level: 41}
+      absorb_vit: {min_level: 35}
+      absorb_agi: {min_level: 37}
+      absorb_int: {min_level: 39}
+      absorb_mnd: {min_level: 31}
+      absorb_chr: {min_level: 33}
+      absorb_tp:  {min_level: 45}
     skill_list: goblin_nm
     attributes:
       combat:

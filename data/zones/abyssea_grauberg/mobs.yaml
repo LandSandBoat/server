@@ -66,11 +66,11 @@ templates:
           item:   card_of_ardor
 
   Amphitrite:
-    id:         114
-    species:    uragnite
-    type:       [notorious]
-    spell_list: amphitrite
-    title:      amphitrite_shucker
+    id:      114
+    species: uragnite
+    type:    [notorious]
+    spells:  [firaga_iii, stonega_iii, waterga_iii]
+    title:   amphitrite_shucker
     attributes:
       combat:
         skill: staff
@@ -98,10 +98,10 @@ templates:
           item:   card_of_wieldance
 
   Assailer_Chariot:
-    id:         270
-    species:    chariot
-    type:       [notorious]
-    spell_list: assailer_chariot
+    id:      270
+    species: chariot
+    type:    [notorious]
+    spells:  [thunder_iv, thundaga_iii, shock]
     skills:
       - inertia_stream
       - discharge
@@ -149,10 +149,23 @@ templates:
           item:   cirque_earring
 
   Azdaja:
-    id:         309
-    species:    black_wyrm
-    type:       [notorious]
-    spell_list: azdaja
+    id:      309
+    species: black_wyrm
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - stun
+      - dispel
+      - sleepga_ii
+      - addle
+      - silencega
+      - bindga
+      - breakga
+      - graviga
     skills:
       - cyclone_wing_1
       - spike_flail_6
@@ -215,10 +228,10 @@ templates:
         mp: 900
 
   Bomblix_Flamefinger:
-    id:         492
-    species:    goblin
-    type:       [notorious]
-    spell_list: aby_grauberg_goblin_nm
+    id:      492
+    species: goblin
+    type:    [notorious]
+    spells:  [fire_v, firaga_iv, firaja]
     attributes:
       combat:
         skill: club
@@ -246,7 +259,7 @@ templates:
     id:         587
     species:    goblin
     type:       [notorious]
-    spell_list: aby_grauberg_goblin_nm
+    spells:     [fire_v, firaga_iv, firaja]
     skill_list: burstrox_powderpate
     attributes:
       combat:
@@ -412,10 +425,10 @@ templates:
         wyvern_wing:              0
 
   Fleshflayer_Killakriq:
-    id:         1367
-    species:    goblin
-    type:       [notorious]
-    spell_list: fleshflayer_killakriq
+    id:      1367
+    species: goblin
+    type:    [notorious]
+    spells:  [firaga_iii, burn, addle]
     skills:
       - frypan_1
       - smokebomb_1
@@ -466,10 +479,10 @@ templates:
         type: [scripted]
 
   Fuath:
-    id:         1434
-    species:    pixie
-    type:       [notorious]
-    spell_list: fuath
+    id:      1434
+    species: pixie
+    type:    [notorious]
+    spells:  [firaga_iii, blizzaga_iii, aeroga_iii, stonega_iii, thundaga_iii, waterga_iii, drain, aspir]
     skills:
       - zephyr_arrow
       - lethe_arrows
@@ -743,7 +756,7 @@ templates:
     id:         2055
     species:    pugil
     type:       [notorious]
-    spell_list: ika_roa
+    spells:     [waterga_ii, waterga_iii, waterga_iv, waterja]
     skill_list: pugil
     attributes:
       combat:
@@ -870,10 +883,10 @@ templates:
         clionid_wing: 0
 
   Lorelei:
-    id:         2441
-    species:    pixie
-    type:       [notorious]
-    spell_list: lorelei
+    id:      2441
+    species: pixie
+    type:    [notorious]
+    spells:  [diaga_iii, aero_v, aeroga_iv, paralyga, slowga, silencega, aeroja]
     skills:
       - zephyr_arrow
       - lethe_arrows
@@ -971,10 +984,10 @@ templates:
           item:   uragnite_shell
 
   Minaruja:
-    id:         2665
-    species:    ajattara
-    type:       [notorious]
-    spell_list: minaruja
+    id:      2665
+    species: ajattara
+    type:    [notorious]
+    spells:  [aero_v, aeroga_iv, slowga, silencega]
     skills:
       - dispelling_wind
       - deadly_drive
@@ -1192,10 +1205,19 @@ templates:
         vial_of_chimera_blood: 0
 
   Raja:
-    id:         3313
-    species:    bishop
-    type:       [notorious]
-    spell_list: raja
+    id:      3313
+    species: bishop
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - waterga_iv
+      - curse
+      - slowga
+      - blindga
     skills:
       - stygian_cyclone
       - stygian_sphere
@@ -1230,7 +1252,7 @@ templates:
     id:         3350
     species:    chariot
     type:       [notorious]
-    spell_list: rencounter_chariot
+    spells:     [firaga_iv, thundaga_iv, burn, shock, absorb_int, absorb_mnd]
     skill_list: chariot
     attributes:
       combat:
@@ -1461,10 +1483,20 @@ templates:
           item:   djinn_arm
 
   Teekesselchen:
-    id:         3859
-    species:    magic_pot
-    type:       [notorious]
-    spell_list: teekesselchen
+    id:      3859
+    species: magic_pot
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - waterga_iv
+      - sleepga_ii
+      - slowga
+      - silencega
+      - breakga
     skill_list: magic_pot
     attributes:
       combat:
@@ -1495,10 +1527,21 @@ templates:
           one_of: [goetia_seal_hands, aoidos_seal_hands, callers_seal_hands, cirque_seal_hands]
 
   Teugghia:
-    id:         3883
-    species:    pixie
-    type:       [notorious]
-    spell_list: teugghia
+    id:      3883
+    species: pixie
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - waterga_iv
+      - sleepga_ii
+      - addle
+      - paralyga
+      - bindga
+      - graviga
     skills:
       - autumn_breeze
     attributes:
@@ -1596,7 +1639,7 @@ templates:
     id:         4395
     species:    skeleton
     type:       [notorious]
-    spell_list: xibalba
+    spells:     [aero_v, aeroga_ii, aeroga_iii, stun, sleepga, silencega, blindga, graviga, death, aeroja]
     skill_list: skeleton
     attributes:
       combat:

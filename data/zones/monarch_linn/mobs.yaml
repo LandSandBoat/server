@@ -37,7 +37,7 @@ templates:
     id:         1834
     species:    hippogryph
     type:       [notorious, battlefield]
-    spell_list: beloved_of_the_atlantes
+    spells:     [foe_requiem_v, armys_paeon_iv, advancing_march, carnage_elegy, foe_lullaby]
     skill_list: hippogryph
     attributes:
       combat:
@@ -225,10 +225,28 @@ templates:
         base_damage_multiplier: 150
 
   Mammet-19_Epsilon:
-    id:         2499
-    species:    mammet
-    type:       [notorious, battlefield]
-    spell_list: mammet
+    id:      2499
+    species: mammet
+    type:    [notorious, battlefield]
+    spells:
+      firaga:       {min_level: 43, max_level: 44}
+      firaga_ii:    {min_level: 55, max_level: 56}
+      firaga_iii:   {min_level: 75, max_level: 75}
+      blizzaga:     {min_level: 43, max_level: 44}
+      blizzaga_ii:  {min_level: 55, max_level: 56}
+      blizzaga_iii: {min_level: 75, max_level: 75}
+      aeroga:       {min_level: 43, max_level: 44}
+      aeroga_ii:    {min_level: 55, max_level: 56}
+      aeroga_iii:   {min_level: 75, max_level: 75}
+      stonega:      {min_level: 43, max_level: 44}
+      stonega_ii:   {min_level: 55, max_level: 56}
+      stonega_iii:  {min_level: 75, max_level: 75}
+      thundaga:     {min_level: 43, max_level: 44}
+      thundaga_ii:  {min_level: 55, max_level: 56}
+      thundaga_iii: {min_level: 75, max_level: 75}
+      waterga:      {min_level: 43, max_level: 44}
+      waterga_ii:   {min_level: 55, max_level: 56}
+      waterga_iii:  {min_level: 75, max_level: 75}
     skill_list: mammet
     attributes:
       combat:
@@ -259,10 +277,11 @@ templates:
           item:   bottle_of_yellow_liquid
 
   Mammet-800:
-    id:         2501
-    species:    mammet
-    type:       [battlefield]
-    spell_list: t3_ga_spells
+    id:      2501
+    species: mammet
+    type:    [battlefield]
+    # T3 Elemental Ga Spells - Mammet-800
+    spells:     [firaga_iii, blizzaga_iii, aeroga_iii, stonega_iii, thundaga_iii, waterga_iii]
     skill_list: mammet
     attributes:
       combat:
@@ -314,10 +333,11 @@ templates:
         type: [scripted]
 
   Ouryu:
-    id:         3070
-    species:    earth_wyrm
-    type:       [notorious, battlefield]
-    spell_list: ouryu_the_savage
+    id:      3070
+    species: earth_wyrm
+    type:    [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
     skill_list: ouryu_wyrm
     attributes:
       combat:
@@ -346,8 +366,9 @@ templates:
     display_name: Ouryu
     species:      earth_wyrm
     type:         [notorious, battlefield]
-    spell_list:   ouryu_the_savage
-    skill_list:   ouryu_wyrm
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe

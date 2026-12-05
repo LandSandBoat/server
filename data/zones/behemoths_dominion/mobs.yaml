@@ -522,7 +522,7 @@ templates:
     id:         6855
     species:    behemoth
     type:       [notorious]
-    spell_list: casting_behemoth
+    spells:     [meteor]
     skill_list: behemoth
     attributes:
       combat:

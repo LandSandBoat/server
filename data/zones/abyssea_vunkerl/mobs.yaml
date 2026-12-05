@@ -171,10 +171,10 @@ templates:
         handful_of_fish_scales:  0
 
   Bukhis:
-    id:         572
-    species:    taurus
-    type:       [notorious]
-    spell_list: bukhis
+    id:      572
+    species: taurus
+    type:    [notorious]
+    spells:  [blizzard_v, blizzaga_iv, paralyga, bindga]
     skills:
       - apocalyptic_ray
       # - 2389 # Lethal Triclip (mob skill 2389 is not defined)
@@ -221,10 +221,10 @@ templates:
           item:   jewel_of_ardor
 
   Chhir_Batti:
-    id:         712
-    species:    djinn
-    type:       [notorious]
-    spell_list: chhir_batti
+    id:      712
+    species: djinn
+    type:    [notorious]
+    spells:  [blink, stoneskin, haste, voidstorm, paralyga, slowga, silencega, bindga]
     skills:
       - dark_wave
       # - 2220 # Tartarean_Storm (mob skill 2220 is not defined)
@@ -445,10 +445,24 @@ templates:
           one_of: [ravagers_seal_feet, orison_seal_feet, navarchs_seal_feet, charis_seal_feet]
 
   Durinn:
-    id:         1140
-    species:    warden
-    type:       [notorious]
-    spell_list: durinn
+    id:      1140
+    species: warden
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - waterga_iv
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - paralyga
+      - silencega
     skills:
       - hellsnap
       - hellclap
@@ -503,10 +517,21 @@ templates:
           item:   card_of_wieldance
 
   Dvalinn:
-    id:         1148
-    species:    warden
-    type:       [notorious]
-    spell_list: dvalinn
+    id:      1148
+    species: warden
+    type:    [notorious]
+    spells:
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - paralyga
+      - slowga
+      - silencega
+      - bindga
+      - graviga
     skills:
       - hellclap
       - cackle
@@ -753,10 +778,10 @@ templates:
         gargouille_eye:   0
 
   Hanuman:
-    id:         1890
-    species:    opo_opo
-    type:       [notorious]
-    spell_list: hanuman
+    id:      1890
+    species: opo_opo
+    type:    [notorious]
+    spells:  [aeroga_iii, sleepga_ii, silencega, graviga]
     skills:
       - spinning_claw
       - claw_storm
@@ -833,10 +858,10 @@ templates:
         type: [scripted]
 
   Hrosshvalur:
-    id:         1998
-    species:    pugil
-    type:       [notorious]
-    spell_list: hrosshvalur
+    id:      1998
+    species: pugil
+    type:    [notorious]
+    spells:  [waterja]
     skills:
       - aqua_ball
       - recoil_dive_1
@@ -891,10 +916,10 @@ templates:
           one_of: [estoqueurs_seal_feet, raiders_seal_feet, creed_seal_feet, unkai_seal_feet]
 
   Iku-Turso:
-    id:         2057
-    species:    sea_monk
-    type:       [notorious]
-    spell_list: iku_turso
+    id:      2057
+    species: sea_monk
+    type:    [notorious]
+    spells:  [water_v, waterga_iv, waterja]
     skills:
       - maelstrom_1
     attributes:
@@ -1001,10 +1026,10 @@ templates:
         seashell: 0
 
   Kadraeth_the_Hatespawn:
-    id:         2178
-    species:    soulflayer
-    type:       [notorious]
-    spell_list: kadraeth_the_hatespawn
+    id:      2178
+    species: soulflayer
+    type:    [notorious]
+    spells:  [thundaga_iv, stun]
     skills:
       - mind_blast
       # - immortal_mind # Immortal Shield
@@ -1034,10 +1059,10 @@ templates:
           one_of: [creed_seal_feet, aoidos_seal_feet, sylvan_seal_feet, mavi_seal_feet]
 
   Karkadann:
-    id:         2194
-    species:    monoceros
-    type:       [notorious]
-    spell_list: karkadann
+    id:      2194
+    species: monoceros
+    type:    [notorious]
+    spells:  [thundaga_iv]
     skills:
       - lightning_spear
       - damsel_memento
@@ -1135,10 +1160,10 @@ templates:
           one_of: [ravagers_seal_feet, bale_seal_feet, unkai_seal_feet, lancers_seal_feet]
 
   Lord_Varney:
-    id:         2440
-    species:    vampyr
-    type:       [notorious]
-    spell_list: lord_varney
+    id:      2440
+    species: vampyr
+    type:    [notorious]
+    spells:  [blink, haste, aero_iv, aero_v, aeroga_iv, silencega, graviga]
     skills:
       - decollation
       - heliovoid
@@ -1231,7 +1256,7 @@ templates:
     id:         3101
     species:    crawler
     type:       [notorious]
-    spell_list: pascerpot
+    spells:     [holy, holy_ii, banishga_iii, paralyze, silence, paralyga, slowga, silencega]
     skill_list: crawler
     attributes:
       combat:
@@ -1385,10 +1410,10 @@ templates:
           one_of: [orison_seal_feet, goetia_seal_feet, estoqueurs_seal_feet, savants_seal_feet]
 
   Rakshas:
-    id:         3314
-    species:    tiger
-    type:       [notorious]
-    spell_list: rakshas
+    id:      3314
+    species: tiger
+    type:    [notorious]
+    spells:  [firaga_iii, stonega_iii, break, addle, slowga]
     skills:
       - roar_1
       - razor_fang_1
@@ -1548,10 +1573,10 @@ templates:
         type: [scripted]
 
   Sedna:
-    id:         3528
-    species:    ruszor
-    type:       [notorious]
-    spell_list: sedna
+    id:      3528
+    species: ruszor
+    type:    [notorious]
+    spells:  [aquaveil, water_v, waterga_iv, flood, dispelga, waterja]
     skills:
       - aqua_blast
       - hydro_wave

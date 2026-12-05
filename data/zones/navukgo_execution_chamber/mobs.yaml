@@ -181,10 +181,25 @@ templates:
         hp: 1900
 
   Two-faced_Flan:
-    id:         4058
-    species:    flan
-    type:       [notorious, battlefield]
-    spell_list: two_faced_flan
+    id:      4058
+    species: flan
+    type:    [notorious, battlefield]
+    # Two-faced Flan from Happy Caster ISNM3000
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - sleepga_ii
+      - bindga
     skills:
       - amplification
       - boiling_point

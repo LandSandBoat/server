@@ -119,10 +119,10 @@ templates:
       steal: cluster_core
 
   Carmine_Dobsonfly:
-    id:         641
-    species:    fly
-    type:       [notorious]
-    spell_list: dobsonfly
+    id:      641
+    species: fly
+    type:    [notorious]
+    spells:  [haste, aero_ii, slowga]
     skills:
       - somersault_1
       - cursed_sphere_1
@@ -434,10 +434,11 @@ templates:
         hippogryph_tailfeather: 0
 
   Ouryu:
-    id:         3070
-    species:    earth_wyrm
-    type:       [notorious, battlefield]
-    spell_list: ouryu_the_savage
+    id:      3070
+    species: earth_wyrm
+    type:    [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
     skill_list: ouryu_wyrm
     attributes:
       combat:
@@ -499,9 +500,10 @@ templates:
     display_name: Ouryu
     species:      earth_wyrm
     type:         [notorious, battlefield]
-    spell_list:   ouryu_the_savage
-    skill_list:   ouryu_wyrm
-    title:        ouryu_overwhelmer
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
+    title:      ouryu_overwhelmer
     attributes:
       combat:
         skill: scythe

@@ -556,9 +556,16 @@ templates:
         pinch_of_bomb_ash: 0
 
   Friars_Lantern_Grow:
-    id:         6587
-    species:    bomb
-    spell_list: bomb_queen
+    id:      6587
+    species: bomb
+    # Bomb_Queen / Big Bomb / Friars Lantern
+    spells:
+      enfire:       {min_level: 24}
+      fire_iv:      {min_level: 73, max_level: 85}
+      firaga_iii:   {min_level: 69}
+      flare:        {min_level: 60}
+      burn:         {min_level: 24}
+      blaze_spikes: {min_level: 10}
     skill_list: bomb_grow
     attributes:
       combat:

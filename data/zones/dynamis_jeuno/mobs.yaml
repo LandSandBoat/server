@@ -46,10 +46,21 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Arch_Goblin_Golem:
-    id:         4844
-    species:    goblin_statue
-    type:       [notorious]
-    spell_list: goblin_golem
+    id:      4844
+    species: goblin_statue
+    type:    [notorious]
+    spells:
+      poisona:      {min_level: 6}
+      paralyna:     {min_level: 9}
+      blindna:      {min_level: 14}
+      silena:       {min_level: 19}
+      stona:        {min_level: 39}
+      viruna:       {min_level: 34}
+      cursna:       {min_level: 29}
+      haste:        {}
+      protectra_iv: {}
+      shellra_iv:   {}
+      death:        {}
     skill_list: dynamis_statue_goblin
     attributes:
       combat:
@@ -505,7 +516,7 @@ templates:
     id:         2841
     species:    slime
     type:       [called]
-    spell_list: vanguard_s_slime
+    spells:     [paralyga]
     skill_list: slime_2
     attributes:
       combat:
@@ -579,10 +590,21 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Goblin_Golem:
-    id:         1668
-    species:    goblin_statue
-    type:       [notorious]
-    spell_list: goblin_golem
+    id:      1668
+    species: goblin_statue
+    type:    [notorious]
+    spells:
+      poisona:      {min_level: 6}
+      paralyna:     {min_level: 9}
+      blindna:      {min_level: 14}
+      silena:       {min_level: 19}
+      stona:        {min_level: 39}
+      viruna:       {min_level: 34}
+      cursna:       {min_level: 29}
+      haste:        {}
+      protectra_iv: {}
+      shellra_iv:   {}
+      death:        {}
     skill_list: dynamis_statue_goblin
     attributes:
       combat:
@@ -673,7 +695,7 @@ templates:
     id:         1716
     species:    goblin_statue
     type:       [notorious]
-    spell_list: goblin_statue
+    spells:     [haste, protectra_iv, shellra_iv]
     skill_list: dynamis_statue_goblin
     attributes:
       combat:
@@ -1061,7 +1083,7 @@ templates:
     id:         2747
     species:    dynamis_goblin
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin_nm
     attributes:
       combat:
@@ -1106,7 +1128,7 @@ templates:
     id:         2751
     species:    dynamis_goblin
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin_nm
     attributes:
       combat:
@@ -2621,7 +2643,7 @@ templates:
   Vanguard_Necromancer:
     id:         4166
     species:    dynamis_goblin
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_goblin
     attributes:
       combat:
@@ -2661,7 +2683,7 @@ templates:
     id:           4166
     display_name: Vanguard_Necromancer
     species:      dynamis_goblin
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_goblin
     attributes:
       combat:
@@ -2703,7 +2725,7 @@ templates:
     id:           7250
     display_name: Vanguard_Necromancer
     species:      dynamis_goblin
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_goblin
     attributes:
       combat:
@@ -3630,7 +3652,7 @@ templates:
     id:         4189
     species:    slime
     type:       [called]
-    spell_list: vanguard_s_slime
+    spells:     [paralyga]
     skill_list: slime_2
     attributes:
       combat:

@@ -1284,7 +1284,7 @@ templates:
     species:    worm
     type:       [notorious]
     roam:       [worm]
-    spell_list: trembler_tabitha
+    spells:     [quake]
     skill_list: worm
     attributes:
       combat:

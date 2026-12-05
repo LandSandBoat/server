@@ -586,7 +586,7 @@ templates:
     id:         2265
     species:    legendary_manticore
     type:       [notorious]
-    spell_list: kirin
+    spells:     [stone_v, stonega_iv, quake, rasp, sleepga]
     skill_list: kirin
     title:      kirin_captivator
     attributes:
@@ -669,7 +669,7 @@ templates:
     id:         2755
     species:    spheroid
     type:       [notorious]
-    spell_list: mother_globe
+    spells:     [thunder_iv, thundaga_iii, burst, shock]
     skill_list: spheroid
     attributes:
       combat:
@@ -799,7 +799,7 @@ templates:
     id:         4716
     species:    legendary_manticore
     type:       [notorious]
-    spell_list: kirin
+    spells:     [stone_v, stonega_iv, quake, rasp, sleepga]
     skill_list: kirin
     attributes:
       combat:
@@ -975,10 +975,10 @@ templates:
           item:   lightning_cluster
 
   Ullikummi:
-    id:         4082
-    species:    golem
-    type:       [notorious]
-    spell_list: ullikummi
+    id:      4082
+    species: golem
+    type:    [notorious]
+    spells:  [diaga_ii, banishga_iii, flash]
     skills:
       - heavy_strike_ulli # Heavy Strike
     attributes:

@@ -144,10 +144,18 @@ templates:
         type: [scripted]
 
   Bloody_Coffin:
-    id:         466
-    species:    crab
-    type:       [notorious]
-    spell_list: bloody_coffin
+    id:      466
+    species: crab
+    type:    [notorious]
+    # Bloody Coffin (RDM)
+    spells:
+      diaga_ii:   {min_level: 45}
+      slow:       {}
+      haste:      {}
+      enwater:    {}
+      regen:      {}
+      ice_spikes: {}
+      blind:      {}
     skills:
       - bubble_shower_1
       - bubble_curtain_1
@@ -654,7 +662,7 @@ templates:
   Fomor_Summoner:
     id:         1391
     species:    fomor
-    spell_list: fomor_smn
+    spells:     [fire_spirit, ice_spirit, air_spirit, earth_spirit, thunder_spirit]
     skill_list: fomor_1
     attributes:
       combat:

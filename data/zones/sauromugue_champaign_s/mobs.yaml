@@ -44,10 +44,10 @@ templates:
         type: [scripted]
 
   Aither:
-    id:         7021
-    species:    air_elemental
-    type:       [notorious]
-    spell_list: aither
+    id:      7021
+    species: air_elemental
+    type:    [notorious]
+    spells:  [silence, enaero, aero_iv, aeroga_iii, tornado, gravity, choke]
     attributes:
       combat:
         skill: staff
@@ -310,10 +310,23 @@ templates:
           item:   slice_of_lynx_meat
 
   Beorht:
-    id:         7024
-    species:    light_elemental
-    type:       [notorious]
-    spell_list: beorht
+    id:      7024
+    species: light_elemental
+    type:    [notorious]
+    spells:
+      - holy
+      - dia_ii
+      - banish_iii
+      - diaga_ii
+      - banishga_iii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - aquaveil
+      - haste
+      - regen
+      - flash
     attributes:
       combat:
         skill: staff
@@ -685,10 +698,20 @@ templates:
         type: [scripted]
 
   Deorc:
-    id:         7023
-    species:    dark_elemental
-    type:       [notorious]
-    spell_list: deorc
+    id:      7023
+    species: dark_elemental
+    type:    [notorious]
+    spells:
+      - bio_iii
+      - drain
+      - aspir
+      - stun
+      - dispel
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
     attributes:
       combat:
         skill: staff
@@ -980,10 +1003,10 @@ templates:
           item:   earth_cluster
 
   Eorthe:
-    id:         7025
-    species:    earth_elemental
-    type:       [notorious]
-    spell_list: eorthe
+    id:      7025
+    species: earth_elemental
+    type:    [notorious]
+    spells:  [stoneskin, enstone, stone_iv, stonega_iii, quake, rasp]
     attributes:
       combat:
         skill: staff
@@ -1717,7 +1740,7 @@ templates:
     display_name: Kaiser_Behemoth
     species:      behemoth
     type:         [notorious, battlefield]
-    spell_list:   casting_behemoth
+    spells:       [meteor]
     skill_list:   king_behemoth
     attributes:
       combat:
@@ -1854,10 +1877,10 @@ templates:
         type: [scripted]
 
   Lacus:
-    id:         7029
-    species:    water_elemental
-    type:       [notorious]
-    spell_list: lacus
+    id:      7029
+    species: water_elemental
+    type:    [notorious]
+    spells:  [aquaveil, enwater, water_iv, waterga_iii, flood, poisonga_ii]
     attributes:
       combat:
         skill: staff
@@ -2341,10 +2364,10 @@ templates:
         type: [scripted]
 
   Pruina:
-    id:         7022
-    species:    ice_elemental
-    type:       [notorious]
-    spell_list: pruina
+    id:      7022
+    species: ice_elemental
+    type:    [notorious]
+    spells:  [paralyze, blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind, enblizzard_ii]
     attributes:
       combat:
         skill: staff
@@ -2362,10 +2385,10 @@ templates:
         hp: 4400
 
   Puretos:
-    id:         7028
-    species:    fire_elemental
-    type:       [notorious]
-    spell_list: puretos
+    id:      7028
+    species: fire_elemental
+    type:    [notorious]
+    spells:  [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
     attributes:
       combat:
         skill: staff
@@ -2843,10 +2866,27 @@ templates:
         type: [scripted]
 
   Skuld:
-    id:         7030
-    species:    pixie
-    type:       [notorious]
-    spell_list: skuld
+    id:      7030
+    species: pixie
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - paralyga
+      - slowga
+      - dispelga
+      - bindga
+      - graviga
     skill_list: pixie
     attributes:
       combat:
@@ -2947,10 +2987,10 @@ templates:
         type: [scripted]
 
   Thunor:
-    id:         7027
-    species:    thunder_elemental
-    type:       [notorious]
-    spell_list: thunor
+    id:      7027
+    species: thunder_elemental
+    type:    [notorious]
+    spells:  [enthunder, thunder_iv, thundaga_iii, burst, shock, shock_spikes]
     attributes:
       combat:
         skill: staff
@@ -3031,7 +3071,7 @@ templates:
     id:         7031
     species:    pixie
     type:       [notorious]
-    spell_list: urd
+    spells:     [cure_iv, protect_iv, shell_iv, stoneskin, regen]
     skill_list: pixie
     attributes:
       combat:
@@ -3126,7 +3166,7 @@ templates:
     id:         7032
     species:    pixie
     type:       [notorious]
-    spell_list: verthandi
+    spells:     [holy_ii, protect_v, shell_v, stoneskin, regen]
     skill_list: pixie
     title:      verthandi_ensnarer
     attributes:
@@ -3647,7 +3687,7 @@ templates:
   Yagudo_Pythoness:
     id:         4447
     species:    yagudo_s
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:
@@ -3780,10 +3820,21 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

@@ -1349,7 +1349,7 @@ templates:
     display_name: Kaiser_Behemoth
     species:      behemoth
     type:         [notorious, battlefield]
-    spell_list:   casting_behemoth
+    spells:       [meteor]
     skill_list:   king_behemoth
     attributes:
       combat:
@@ -2832,7 +2832,7 @@ templates:
   Yagudo_Pythoness:
     id:         4447
     species:    yagudo_s
-    spell_list: yagudo_smn
+    spells:     [fire_spirit, air_spirit, earth_spirit]
     skill_list: yagudo
     attributes:
       combat:

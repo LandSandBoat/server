@@ -3,10 +3,10 @@
 templates:
 
   Abas:
-    id:         4549
-    species:    eft
-    type:       [notorious]
-    spell_list: abas
+    id:      4549
+    species: eft
+    type:    [notorious]
+    spells:  [water_iv, waterga_iii, flood, poisonga_ii]
     skills:
       - toxic_spit
     attributes:
@@ -233,10 +233,21 @@ templates:
         qutrub_gorget:  0
 
   Cannered_Noz:
-    id:         4545
-    species:    corpselight
-    type:       [notorious]
-    spell_list: cannered_noz
+    id:      4545
+    species: corpselight
+    type:    [notorious]
+    spells:
+      - blizzard_iv
+      - blizzard_v
+      - blizzaga_iii
+      - blizzaga_iv
+      - freeze
+      - freeze_ii
+      - sleepga_ii
+      - paralyga
+      - silencega
+      - graviga
+      - death
     skill_list: nm_corpselights
     attributes:
       combat:
@@ -390,7 +401,7 @@ templates:
     id:         4559
     species:    adamantoise
     type:       [notorious]
-    spell_list: chukwa
+    spells:     [stonega_iv, waterga_iv, quake_ii, flood_ii]
     skill_list: chukwa
     attributes:
       combat:
@@ -453,10 +464,10 @@ templates:
         giant_bird_feather: 0
 
   Cuelebre:
-    id:         4557
-    species:    earth_wyrm
-    type:       [notorious]
-    spell_list: cuelebre
+    id:      4557
+    species: earth_wyrm
+    type:    [notorious]
+    spells:  [stoneskin, slowga, breakga]
     skills:
       - ocher_blast
       - bai_wing
@@ -780,10 +791,10 @@ templates:
           item:   thew_bomblet
 
   Glavoid:
-    id:         4555
-    species:    sandworm
-    type:       [notorious]
-    spell_list: glavoid
+    id:      4555
+    species: sandworm
+    type:    [notorious]
+    spells:  [stonega_iv, quake_ii, slowga]
     skills:
       - dustvoid
       - slaverous_gale
@@ -923,10 +934,10 @@ templates:
         clionid_wing: 0
 
   Halimede:
-    id:         4542
-    species:    clionid
-    type:       [notorious]
-    spell_list: halimede
+    id:      4542
+    species: clionid
+    type:    [notorious]
+    spells:  [blizzaga_iii, waterga_iii, freeze, flood, poisonga_ii, paralyga]
     skills:
       - acrid_stream
       - rime_spray
@@ -1150,10 +1161,10 @@ templates:
           item:   witchstone
 
   Lacovie:
-    id:         4556
-    species:    adamantoise
-    type:       [notorious]
-    spell_list: lacovie
+    id:      4556
+    species: adamantoise
+    type:    [notorious]
+    spells:  [slow_ii, stone_v, quake, break]
     skills:
       # - 1047 # tortise song **modified removes 3 buffs** (mob skill 1047 is not defined)
       - testudo_tremor # tetsudo tremor
@@ -1213,10 +1224,10 @@ templates:
           item:   moaning_vestige
 
   Manananggal:
-    id:         4563
-    species:    qutrub
-    type:       [notorious]
-    spell_list: manananggal
+    id:      4563
+    species: qutrub
+    type:    [notorious]
+    spells:  [blizzard_ii, bio_ii, absorb_dex, absorb_vit, absorb_tp]
     skills:
       - spinal_cleave
       - mangle
@@ -1250,10 +1261,29 @@ templates:
           item:   bale_belt
 
   Mictlantecuhtli:
-    id:         4558
-    species:    corse
-    type:       [notorious]
-    spell_list: mictlantecuhtli
+    id:      4558
+    species: corse
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - drain
+      - sleep_ii
+      - sleepga_ii
     skills:
       - memento_mori
       - silence_seal
@@ -1502,7 +1532,7 @@ templates:
     id:         4562
     species:    legendary_roc
     type:       [notorious]
-    spell_list: quetzalli
+    spells:     [fire_v, firaga_iv, flare]
     skill_list: suzaku
     attributes:
       combat:

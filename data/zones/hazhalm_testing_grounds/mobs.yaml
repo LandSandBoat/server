@@ -3,10 +3,26 @@
 templates:
 
   Andhrimnir:
-    id:         133
-    species:    corse
-    type:       [notorious, battlefield]
-    spell_list: andhrimnir
+    id:      133
+    species: corse
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - poisonga_ii
+      - bio_iii
+      - choke
+      - drown
+      - blaze_spikes
+      - ice_spikes
+      - shock_spikes
+      - stun
+      - bind
+      - sleepga_ii
     skill_list: andhrimnir
     attributes:
       combat:
@@ -218,8 +234,24 @@ templates:
     display_name: Berserkr
     species:      kindred
     type:         [notorious]
-    spell_list:   berserkr_blm
-    skill_list:   kindred_2
+    spells:
+      - fire_iv
+      - aero_iv
+      - thunder_iv
+      - thundaga_iii
+      - flare
+      - poison
+      - bio_ii
+      - burn
+      - frost
+      - choke
+      - drown
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleepga
+    skill_list: kindred_2
     attributes:
       combat:
         skill: staff
@@ -250,8 +282,25 @@ templates:
     display_name: Berserkr
     species:      kindred
     type:         [notorious]
-    spell_list:   berserkr_drk
-    skill_list:   kindred_2
+    spells:
+      - fire_ii
+      - blizzard_ii
+      - aero_ii
+      - stone_iii
+      - thunder_ii
+      - poison
+      - drain
+      - aspir
+      - stun
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -486,7 +535,7 @@ templates:
     id:         829
     species:    ghost
     type:       [notorious]
-    spell_list: craven_einherjar
+    spells:     [blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind]
     skill_list: ghost
     attributes:
       combat:
@@ -517,7 +566,7 @@ templates:
     display_name: Craven_Einherjar
     species:      bhoot
     type:         [notorious]
-    spell_list:   craven_einherjar
+    spells:       [blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind]
     skill_list:   ghost
     attributes:
       combat:
@@ -561,7 +610,21 @@ templates:
     display_name: Dark_Elemental
     species:      dark_elemental
     type:         [notorious]
-    spell_list:   dark_elemental_einherjar
+    spells:
+      - bio_iii
+      - drain
+      - aspir
+      - stun
+      - dispel
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga
+      - sleepga_ii
     attributes:
       combat:
         skill: club
@@ -700,7 +763,7 @@ templates:
     species:    worm
     type:       [notorious]
     roam:       [worm]
-    spell_list: einherjar_eater
+    spells:     [stoneskin, stone_iv, stonega_iii, quake, rasp, bind]
     skill_list: worm
     attributes:
       combat:
@@ -1503,10 +1566,28 @@ templates:
           item:   page_from_balrahns_reflections
 
   Liquified_Einherjar:
-    id:         2422
-    species:    flan
-    type:       [notorious]
-    spell_list: liquified_einherjar
+    id:      2422
+    species: flan
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - thunder_iv
+      - firaga_iii
+      - stonega_iii
+      - flare
+      - quake
+      - burst
+      - bio_ii
+      - burn
+      - rasp
+      - shock
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - blind
+      - sleepga
+      - sleepga_ii
     skill_list: flan
     attributes:
       combat:
@@ -1541,7 +1622,7 @@ templates:
     id:         7083
     species:    bomb
     type:       [notorious]
-    spell_list: logi
+    spells:     [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
     skill_list: logi
     attributes:
       combat:
@@ -1572,7 +1653,7 @@ templates:
     display_name: Logi
     species:      bomb
     type:         [notorious]
-    spell_list:   logi
+    spells:       [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
     skill_list:   logi
     attributes:
       combat:
@@ -1633,10 +1714,34 @@ templates:
           item:   page_from_balrahns_reflections
 
   Margygr:
-    id:         2561
-    species:    ahriman
-    type:       [notorious]
-    spell_list: margygr
+    id:      2561
+    species: ahriman
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - thundaga_iii
+      - flare
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - frost
+      - choke
+      - drown
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
+      - sleepga_ii
     skill_list: ahriman
     attributes:
       combat:
@@ -1747,10 +1852,25 @@ templates:
         hp: 90000
 
   Motsognir:
-    id:         2756
-    species:    dvergr
-    type:       [notorious, battlefield]
-    spell_list: motsognir
+    id:      2756
+    species: dvergr
+    type:    [notorious, battlefield]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - thunder_iv
+      - firaga_iii
+      - blizzaga_iii
+      - thundaga_iii
+      - poisonga_ii
+      - bio_iii
+      - burn
+      - choke
+      - shock
+      - stun
+      - blind
+      - bind
+      - sleepga_ii
     skill_list: dvergr
     attributes:
       combat:
@@ -1905,10 +2025,30 @@ templates:
           one_of: [hofud, valkyries_fork, valhalla_helm, valhalla_breastplate]
 
   Odins_Fool:
-    id:         2942
-    species:    imp
-    type:       [notorious]
-    spell_list: odins_jester
+    id:      2942
+    species: imp
+    type:    [notorious]
+    # Odin's Jester, Odin's Fool
+    spells:
+      - blizzard_iii
+      - aero_iii
+      - thunder_iii
+      - water_iii
+      - firaga_ii
+      - thundaga_ii
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - choke
+      - drown
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
     skill_list: imp
     attributes:
       combat:
@@ -1938,10 +2078,30 @@ templates:
           item:   page_from_balrahns_reflections
 
   Odins_Jester:
-    id:         2943
-    species:    imp
-    type:       [notorious]
-    spell_list: odins_jester
+    id:      2943
+    species: imp
+    type:    [notorious]
+    # Odin's Jester, Odin's Fool
+    spells:
+      - blizzard_iii
+      - aero_iii
+      - thunder_iii
+      - water_iii
+      - firaga_ii
+      - thundaga_ii
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - choke
+      - drown
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
     skill_list: imp
     attributes:
       combat:
@@ -2110,8 +2270,32 @@ templates:
     display_name: Rotting_Huskarl
     species:      skeleton
     type:         [notorious]
-    spell_list:   rotting_huskarl_blm
-    skill_list:   rotting_huskarl
+    spells:
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - blizzaga_iii
+      - thundaga_iii
+      - burst
+      - flood
+      - gravity
+      - poisonga_ii
+      - bio_iii
+      - frost
+      - choke
+      - rasp
+      - drown
+      - drain
+      - aspir
+      - ice_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
+      - sleepga_ii
+    skill_list: rotting_huskarl
     attributes:
       combat:
         skill: scythe
@@ -2141,8 +2325,23 @@ templates:
     display_name: Rotting_Huskarl
     species:      skeleton
     type:         [notorious]
-    spell_list:   rotting_huskarl_drk
-    skill_list:   rotting_huskarl
+    spells:
+      - blizzard_ii
+      - stone_iii
+      - thunder_ii
+      - water_iii
+      - poison_ii
+      - bio_ii
+      - drain
+      - aspir
+      - stun
+      - bind
+      - absorb_str
+      - absorb_dex
+      - absorb_agi
+      - absorb_int
+      - absorb_tp
+    skill_list: rotting_huskarl
     attributes:
       combat:
         skill: sword
@@ -2383,7 +2582,30 @@ templates:
     display_name: Soulflayer
     species:      soulflayer
     type:         [notorious]
-    spell_list:   soulflayer_einherjar
+    spells:
+      - blizzard_iv
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - blizzaga_iii
+      - thundaga_iii
+      - burst
+      - flood
+      - gravity
+      - poisonga_ii
+      - bio_iii
+      - frost
+      - choke
+      - rasp
+      - drown
+      - drain
+      - aspir
+      - ice_spikes
+      - stun
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga_ii
     attributes:
       combat:
         skill: axe
@@ -2676,10 +2898,22 @@ templates:
           item:   page_from_balrahns_reflections
 
   Vampyr_Jarl:
-    id:         4130
-    species:    vampyr
-    type:       [notorious, battlefield]
-    spell_list: vampyr_jarl
+    id:      4130
+    species: vampyr
+    type:    [notorious, battlefield]
+    spells:
+      - poisonga_ii
+      - bio_iii
+      - drain_ii
+      - stun
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - sleepga_ii
+      - absorb_tp
+      - dread_spikes
+      - bindga
     skill_list: vampyr_jarl
     attributes:
       combat:
@@ -2728,8 +2962,21 @@ templates:
     display_name: Vanquished_Einherjar
     species:      draugar
     type:         [notorious]
-    spell_list:   vanquished_einherjar_blm
-    skill_list:   bloody_bones_1
+    spells:
+      - blizzard_iv
+      - aero_iv
+      - thundaga_iii
+      - flood
+      - bio_iii
+      - frost
+      - choke
+      - drain
+      - aspir
+      - ice_spikes
+      - blind
+      - bind
+      - sleepga
+    skill_list: bloody_bones_1
     attributes:
       combat:
         skill: staff
@@ -2762,8 +3009,21 @@ templates:
     display_name: Vanquished_Einherjar
     species:      draugar
     type:         [notorious]
-    spell_list:   vanquished_einherjar_drk
-    skill_list:   bloody_bones_1
+    spells:
+      - aero_ii
+      - thunder_ii
+      - poison_ii
+      - drain
+      - aspir
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_tp
+    skill_list: bloody_bones_1
     attributes:
       combat:
         skill: sword
@@ -2825,10 +3085,33 @@ templates:
           item:   page_from_balrahns_reflections
 
   Waldgeist:
-    id:         4276
-    species:    hecteye
-    type:       [notorious]
-    spell_list: waldgeist
+    id:      4276
+    species: hecteye
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - water_v
+      - firaga_iii
+      - aeroga_iii
+      - thundaga_iii
+      - flare
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - frost
+      - choke
+      - drown
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - blind
+      - sleep_ii
     skills:
       - death_ray
       - hex_eye # Hex Ray

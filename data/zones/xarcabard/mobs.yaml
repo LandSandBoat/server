@@ -249,7 +249,7 @@ templates:
     id:         511
     species:    tiger
     type:       [notorious]
-    spell_list: boreal_tiger
+    spells:     [firaga_ii, flare, blaze_spikes]
     skill_list: tiger
     attributes:
       combat:
@@ -626,10 +626,22 @@ templates:
     content: wotg
 
   Erebus:
-    id:         7013
-    species:    skeleton
-    type:       [notorious]
-    spell_list: erebus
+    id:      7013
+    species: skeleton
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
     skill_list: skeleton
     attributes:
       combat:
@@ -650,10 +662,11 @@ templates:
     content: wotg
 
   Ereshkigal:
-    id:         1252
-    species:    ghost
-    type:       [notorious]
-    spell_list: ereshkigal
+    id:      1252
+    species: ghost
+    type:    [notorious]
+    # Xarcabard NM Ereshkigal
+    spells:     [blizzard_ii, blizzaga, freeze, bio_ii, ice_spikes]
     skill_list: ghost
     attributes:
       combat:
@@ -753,7 +766,7 @@ templates:
     id:         7014
     species:    doomed
     type:       [notorious]
-    spell_list: feuerunke
+    spells:     [slowga]
     skill_list: doomed
     attributes:
       combat:
@@ -915,10 +928,30 @@ templates:
         type: [scripted]
 
   Gjenganger:
-    id:         7012
-    species:    ghost
-    type:       [notorious]
-    spell_list: gjenganger
+    id:      7012
+    species: ghost
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - drain
+      - aspir
     skill_list: ghost
     attributes:
       combat:
@@ -1581,10 +1614,21 @@ templates:
     content: wotg
 
   Yilbegan:
-    id:         6999
-    species:    zilant
-    type:       [notorious]
-    spell_list: yilbegan
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
     skill_list: yilbegan
     title:      yilbegan_hideflayer
     attributes:

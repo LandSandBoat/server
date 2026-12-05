@@ -6,7 +6,7 @@ templates:
     id:         6087
     species:    orc_statue
     type:       [notorious]
-    spell_list: overlord_s_tombstone
+    spells:     [sleepga, paralyga, bindga, graviga, death]
     skill_list: dynamis_statue_orc
     attributes:
       combat:
@@ -238,7 +238,7 @@ templates:
     id:         3076
     species:    orc_statue
     type:       [notorious]
-    spell_list: overlord_s_tombstone
+    spells:     [sleepga, paralyga, bindga, graviga, death]
     skill_list: dynamis_statue_orc
     attributes:
       combat:
@@ -291,7 +291,7 @@ templates:
     id:         3340
     species:    dynamis_orc
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_orc_nm
     attributes:
       combat:
@@ -757,7 +757,7 @@ templates:
   Vanguard_Dollmaster:
     id:         4144
     species:    dynamis_orc
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_orc
     attributes:
       combat:
@@ -799,7 +799,7 @@ templates:
     id:           4144
     display_name: Vanguard_Dollmaster
     species:      dynamis_orc
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_orc
     attributes:
       combat:
@@ -1779,7 +1779,7 @@ templates:
     id:         4187
     species:    hecteye
     type:       [called]
-    spell_list: vanguard_s_hecteyes
+    spells:     [dispelga]
     skill_list: hecteyes
     attributes:
       combat:

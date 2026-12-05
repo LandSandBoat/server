@@ -946,10 +946,12 @@ templates:
             scroll_of_refresh_ii:  5
 
   Tros:
-    id:         4041
-    species:    sea_monk
-    type:       [notorious]
-    spell_list: tros
+    id:      4041
+    species: sea_monk
+    type:    [notorious]
+    spells:
+      waterga_ii: {min_level: 10}
+      blindga:    {min_level: 10}
     skill_list: sea_monk
     attributes:
       combat:

@@ -52,10 +52,30 @@ templates:
         type: [scripted]
 
   Kukki-Chebukki:
-    id:         2293
-    species:    humes
-    type:       [notorious]
-    spell_list: kukki_chebukki_cop
+    id:      2293
+    species: humes
+    type:    [notorious]
+    spells:
+      - fire_iii
+      - blizzard_iii
+      - stone_iii
+      - thunder_iii
+      - firaga_ii
+      - stonega_iii
+      - thundaga_ii
+      - waterga_iii
+      - poisonga_ii
+      - bio_iii
+      - burn
+      - frost
+      - choke
+      - rasp
+      - shock
+      - drown
+      - drain
+      - aspir
+      - bind
+      - sleepga_ii
     skill_list: humanoid_hume
     attributes:
       combat:
@@ -82,8 +102,28 @@ templates:
     display_name: Kukki-Chebukki
     species:      humes
     type:         [notorious]
-    spell_list:   kukki_chebukki_cop
-    skill_list:   humanoid_hume
+    spells:
+      - fire_iii
+      - blizzard_iii
+      - stone_iii
+      - thunder_iii
+      - firaga_ii
+      - stonega_iii
+      - thundaga_ii
+      - waterga_iii
+      - poisonga_ii
+      - bio_iii
+      - burn
+      - frost
+      - choke
+      - rasp
+      - shock
+      - drown
+      - drain
+      - aspir
+      - bind
+      - sleepga_ii
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -150,10 +190,28 @@ templates:
         type: [scripted]
 
   Mammet-22_Zeta:
-    id:         2500
-    species:    mammet
-    type:       [notorious, battlefield]
-    spell_list: mammet
+    id:      2500
+    species: mammet
+    type:    [notorious, battlefield]
+    spells:
+      firaga:       {min_level: 43, max_level: 44}
+      firaga_ii:    {min_level: 55, max_level: 56}
+      firaga_iii:   {min_level: 75, max_level: 75}
+      blizzaga:     {min_level: 43, max_level: 44}
+      blizzaga_ii:  {min_level: 55, max_level: 56}
+      blizzaga_iii: {min_level: 75, max_level: 75}
+      aeroga:       {min_level: 43, max_level: 44}
+      aeroga_ii:    {min_level: 55, max_level: 56}
+      aeroga_iii:   {min_level: 75, max_level: 75}
+      stonega:      {min_level: 43, max_level: 44}
+      stonega_ii:   {min_level: 55, max_level: 56}
+      stonega_iii:  {min_level: 75, max_level: 75}
+      thundaga:     {min_level: 43, max_level: 44}
+      thundaga_ii:  {min_level: 55, max_level: 56}
+      thundaga_iii: {min_level: 75, max_level: 75}
+      waterga:      {min_level: 43, max_level: 44}
+      waterga_ii:   {min_level: 55, max_level: 56}
+      waterga_iii:  {min_level: 75, max_level: 75}
     skill_list: mammet
     attributes:
       combat:

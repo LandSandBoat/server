@@ -182,7 +182,7 @@ templates:
     id:         917
     species:    bomb
     type:       [notorious]
-    spell_list: dark_spark
+    spells:     [bio_iii, drain, aspir]
     skill_list: bomb
     attributes:
       combat:
@@ -1132,10 +1132,10 @@ templates:
         demon_skull: 0
 
   Likho:
-    id:         2414
-    species:    ahriman
-    type:       [notorious]
-    spell_list: likho
+    id:      2414
+    species: ahriman
+    type:    [notorious]
+    spells:  [firaga_ii]
     skills:
       - mind_break_1
       - magic_barrier_1

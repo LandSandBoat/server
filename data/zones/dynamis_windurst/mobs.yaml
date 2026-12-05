@@ -3,10 +3,26 @@
 templates:
 
   Arch_Tzee_Xicu_Idol:
-    id:         6092
-    species:    yagudo_statue
-    type:       [notorious]
-    spell_list: tzee_xicu_idol
+    id:      6092
+    species: yagudo_statue
+    type:    [notorious]
+    spells:
+      fire_iv:      {min_level: 73, max_level: 85}
+      blizzard_iv:  {min_level: 74, max_level: 88}
+      aero_iv:      {min_level: 72, max_level: 82}
+      stone_v:      {min_level: 77}
+      thunder_iv:   {min_level: 75, max_level: 92}
+      water_iv:     {min_level: 70, max_level: 78}
+      blizzaga_iii: {min_level: 71}
+      aeroga_iii:   {min_level: 67, max_level: 71}
+      stonega:      {min_level: 15, max_level: 22}
+      stonega_ii:   {min_level: 40, max_level: 47}
+      stonega_iii:  {min_level: 63, max_level: 67}
+      thundaga:     {min_level: 36, max_level: 43}
+      thundaga_ii:  {min_level: 61, max_level: 65}
+      thundaga_iii: {min_level: 73}
+      waterga_iii:  {min_level: 65}
+      death:        {}
     skill_list: dynamis_statue_yagudo
     attributes:
       combat:
@@ -174,7 +190,7 @@ templates:
     id:         1864
     species:    dynamis_yagudo
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo_nm
     attributes:
       combat:
@@ -413,10 +429,26 @@ templates:
           one_of: [mirage_charuqs, argute_loafers, pantin_dastanas, etoile_bangles]
 
   Tzee_Xicu_Idol:
-    id:         4070
-    species:    yagudo_statue
-    type:       [notorious]
-    spell_list: tzee_xicu_idol
+    id:      4070
+    species: yagudo_statue
+    type:    [notorious]
+    spells:
+      fire_iv:      {min_level: 73, max_level: 85}
+      blizzard_iv:  {min_level: 74, max_level: 88}
+      aero_iv:      {min_level: 72, max_level: 82}
+      stone_v:      {min_level: 77}
+      thunder_iv:   {min_level: 75, max_level: 92}
+      water_iv:     {min_level: 70, max_level: 78}
+      blizzaga_iii: {min_level: 71}
+      aeroga_iii:   {min_level: 67, max_level: 71}
+      stonega:      {min_level: 15, max_level: 22}
+      stonega_ii:   {min_level: 40, max_level: 47}
+      stonega_iii:  {min_level: 63, max_level: 67}
+      thundaga:     {min_level: 36, max_level: 43}
+      thundaga_ii:  {min_level: 61, max_level: 65}
+      thundaga_iii: {min_level: 73}
+      waterga_iii:  {min_level: 65}
+      death:        {}
     skill_list: dynamis_statue_yagudo
     attributes:
       combat:
@@ -1256,7 +1288,7 @@ templates:
   Vanguard_Oracle:
     id:         4168
     species:    dynamis_yagudo
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo
     attributes:
       combat:
@@ -1299,7 +1331,7 @@ templates:
     id:           4168
     display_name: Vanguard_Oracle
     species:      dynamis_yagudo
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_yagudo
     attributes:
       combat:
@@ -1344,7 +1376,7 @@ templates:
     id:           7241
     display_name: Vanguard_Oracle
     species:      dynamis_yagudo
-    spell_list:   avatar_smn
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list:   dynamis_yagudo
     attributes:
       combat:
@@ -2443,7 +2475,7 @@ templates:
     id:         4186
     species:    bird
     type:       [called]
-    spell_list: vanguard_s_crow
+    spells:     [silencega]
     skill_list: bird
     attributes:
       combat:
@@ -2600,7 +2632,7 @@ templates:
     id:         4896
     species:    dynamis_yagudo
     type:       [notorious]
-    spell_list: avatar_smn
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
     skill_list: dynamis_yagudo_nm
     attributes:
       combat:

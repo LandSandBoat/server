@@ -556,10 +556,17 @@ templates:
         raptor_skin: 0
 
   Mastop:
-    id:         6912
-    species:    gnat
-    type:       [notorious]
-    spell_list: mastop
+    id:      6912
+    species: gnat
+    type:    [notorious]
+    spells:
+      addle:     {min_level: 83}
+      stun:      {min_level: 37}
+      slowga:    {min_level: 44}
+      silencega: {min_level: 75}
+      sleepga:   {min_level: 31}
+      dispelga:  {min_level: 38}
+      breakga:   {min_level: 49}
     skills:
       - insipid_nip
       - bombilation
@@ -916,7 +923,7 @@ templates:
   Unfettered_Twitherym:
     id:         4862
     species:    twitherym
-    spell_list: unfettered_twitherym
+    spells:     [graviga, paralyga, bindga, slowga, silencega, dispelga, aeroga_iv]
     skill_list: unfettered_twitherym
     attributes:
       combat:

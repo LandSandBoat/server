@@ -33,10 +33,10 @@ templates:
         scorpion_claw:  0
 
   Amarok:
-    id:         102
-    species:    cerberus
-    type:       [notorious]
-    spell_list: amarok
+    id:      102
+    species: cerberus
+    type:    [notorious]
+    spells:  [fire_iv, firaga_iii, addle]
     skills:
       - lava_spit
       - sulfurous_breath
@@ -81,7 +81,7 @@ templates:
     id:         161
     species:    tiger
     type:       [notorious]
-    spell_list: ansherekh
+    spells:     [fire_iv, addle]
     skill_list: tiger
     attributes:
       combat:
@@ -230,10 +230,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Battlerigged_Chariot:
-    id:         368
-    species:    chariot
-    type:       [notorious]
-    spell_list: battlerigged_chariot
+    id:      368
+    species: chariot
+    type:    [notorious]
+    spells:  [fire_iv, firaga_iii, flare, addle]
     skills:
       - diffusion_ray
       - inertia_stream
@@ -497,10 +497,10 @@ templates:
           one_of: [unkai_seal_hands, estoqueurs_seal_hands, creed_seal_hands, raiders_seal_hands]
 
   Cuijatender:
-    id:         859
-    species:    sabotender
-    type:       [notorious]
-    spell_list: cuijatender
+    id:      859
+    species: sabotender
+    type:    [notorious]
+    spells:  [paralyga, silencega]
     skills:
       - photosynthesis_1
       # - 2704 # ???_Needles (mob skill 2704 is not defined)
@@ -599,10 +599,10 @@ templates:
         puk_egg:               0
 
   Dragua:
-    id:         1106
-    species:    earth_wyrm
-    type:       [notorious]
-    spell_list: dragua
+    id:      1106
+    species: earth_wyrm
+    type:    [notorious]
+    spells:  [stoneskin, stone_v, stonega_iv, slowga, stoneja]
     skills:
       - typhoon_wing
       - geotic_breath
@@ -920,10 +920,10 @@ templates:
           item:   unkai_mimikazari
 
   Hedjedjet:
-    id:         1913
-    species:    scorpion
-    type:       [notorious]
-    spell_list: hedjedjet_pre_50
+    id:      1913
+    species: scorpion
+    type:    [notorious]
+    spells:  [bindga]
     skills:
       - death_scissors
       - wild_rage
@@ -1159,10 +1159,10 @@ templates:
         amoeban_pseudopod: 0
 
   Orthrus:
-    id:         3061
-    species:    orthrus
-    type:       [notorious]
-    spell_list: orthrus
+    id:      3061
+    species: orthrus
+    type:    [notorious]
+    spells:  [fire_iii, fire_iv, fire_v, firaga_iii, firaga_iv, flare, blaze_spikes]
     skills:
       - lava_spit
       - sulfurous_breath
@@ -1205,7 +1205,7 @@ templates:
     id:         3071
     species:    gagana
     type:       [notorious]
-    spell_list: ouzelum
+    spells:     [fire_iv, fire_v, aero_iv, aero_v, addle, silencega]
     skill_list: giant_bird
     attributes:
       combat:
@@ -1365,10 +1365,10 @@ templates:
         doll_shard: 0
 
   Sharabha:
-    id:         3585
-    species:    manticore
-    type:       [notorious]
-    spell_list: sharabha_100_to_50
+    id:      3585
+    species: manticore
+    type:    [notorious]
+    spells:  [stone_iv, stonega_iii]
     skills:
       - deadly_hold_1
       - tail_swing_1
@@ -1518,10 +1518,10 @@ templates:
         mp: 9999
 
   Vadleany:
-    id:         4116
-    species:    ladybug
-    type:       [notorious]
-    spell_list: vadleany
+    id:      4116
+    species: ladybug
+    type:    [notorious]
+    spells:  [aero_v, aeroga_iv, tornado, aeroja]
     skills:
       - spiral_burst # Spiral_Spin
     attributes:
@@ -1555,10 +1555,18 @@ templates:
           one_of: [tantra_seal_hands, aoidos_seal_hands, lancers_seal_hands, savants_seal_hands]
 
   Waugyl:
-    id:         4316
-    species:    puk
-    type:       [notorious]
-    spell_list: waugyl
+    id:      4316
+    species: puk
+    type:    [notorious]
+    spells:
+      - sandstorm
+      - rainstorm
+      - windstorm
+      - firestorm
+      - hailstorm
+      - thunderstorm
+      - voidstorm
+      - aurorastorm
     skills:
       - wind_shear
       - ill_wind

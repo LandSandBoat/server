@@ -659,7 +659,7 @@ templates:
     id:         1165
     species:    manticore
     type:       [notorious, event]
-    spell_list: easternsphinx
+    spells:     [dispelga]
     skill_list: manticore
     attributes:
       combat:
@@ -1283,7 +1283,7 @@ templates:
     id:         4324
     species:    manticore
     type:       [notorious, event]
-    spell_list: westernsphinx
+    spells:     [slowga]
     skill_list: manticore
     attributes:
       combat:

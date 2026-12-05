@@ -654,10 +654,10 @@ templates:
         handful_of_fish_scales:  0
 
   Hoar-knuckled_Rimberry:
-    id:         5857
-    species:    tonberry
-    type:       [notorious]
-    spell_list: hoar_knuckled_rimberry
+    id:      5857
+    species: tonberry
+    type:    [notorious]
+    spells:  [hyoton_ni, jubaku_ni]
     attributes:
       combat:
         skill: hand_to_hand
@@ -1063,7 +1063,7 @@ templates:
     id:         2901
     species:    tonberry
     type:       [notorious]
-    spell_list: tonberry_smn
+    spells:     [fire_spirit, water_spirit, light_spirit]
     skill_list: tonberry
     attributes:
       combat:
@@ -1296,7 +1296,7 @@ templates:
   Tonberry_Harasser:
     id:         3956
     species:    tonberry
-    spell_list: tonberry_smn
+    spells:     [fire_spirit, water_spirit, light_spirit]
     skill_list: tonberry
     attributes:
       combat:
@@ -1334,7 +1334,7 @@ templates:
     id:           3956
     display_name: Tonberry_Harasser
     species:      tonberry
-    spell_list:   tonberry_smn
+    spells:       [fire_spirit, water_spirit, light_spirit]
     skill_list:   tonberry
     attributes:
       combat:

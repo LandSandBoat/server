@@ -180,9 +180,31 @@ templates:
     content: abyssea
 
   Book_Browser_Bokabraq:
-    id:         503
-    species:    moblin
-    spell_list: book_browser_bokabraq
+    id:      503
+    species: moblin
+    # Book Browser Bokabraq (BLM) Go! Go! Gobmuffin!
+    spells:
+      - fire_ii
+      - stone_iii
+      - thunder_ii
+      - water_ii
+      - aeroga_ii
+      - stonega_ii
+      - tornado
+      - poison_ii
+      - burn
+      - frost
+      - choke
+      - drown
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
     skills:
       - crispy_candle_1
       - goblin_rush_2
@@ -249,9 +271,27 @@ templates:
           item:   boroka_earring
 
   Chemical_Cook_Chemachiq:
-    id:         708
-    species:    moblin
-    spell_list: chemical_cook_chemachiq
+    id:      708
+    species: moblin
+    # Chemical Cook Chemachiq (WHM) Go! Go! Gobmuffin!
+    spells:
+      - cure_iv
+      - poisona
+      - silena
+      - holy
+      - dia_ii
+      - banish_ii
+      - diaga_ii
+      - banishga_ii
+      - protect_iii
+      - shell_ii
+      - blink
+      - stoneskin
+      - aquaveil
+      - slow
+      - haste
+      - silence
+      - flash
     skills:
       - crispy_candle_1
       - goblin_rush_2
@@ -405,7 +445,7 @@ templates:
     display_name: Jormungand
     species:      blue_wyrm
     type:         [notorious]
-    spell_list:   jormungand
+    spells:       [blizzaga_iii, ice_spikes, paralyga, bindga]
     skill_list:   jormungand_wyrm
     attributes:
       combat:
@@ -563,8 +603,9 @@ templates:
     display_name: Ouryu
     species:      earth_wyrm
     type:         [notorious, battlefield]
-    spell_list:   ouryu_the_savage
-    skill_list:   ouryu_wyrm
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -737,7 +778,7 @@ templates:
     display_name: Tiamat
     species:      orange_wyrm
     type:         [notorious]
-    spell_list:   tiamat
+    spells:       [firaga_iii, blaze_spikes]
     skill_list:   tiamat_wyrm
     attributes:
       combat:
@@ -800,7 +841,7 @@ templates:
     display_name: Vrtra
     species:      black_wyrm
     type:         [notorious]
-    spell_list:   vrtra
+    spells:       [bio_iii, sleepga_ii, dispelga, blindga]
     skill_list:   vrtra_wyrm
     attributes:
       combat:
