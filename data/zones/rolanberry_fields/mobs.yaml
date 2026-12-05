@@ -3,10 +3,10 @@
 templates:
 
   Aither:
-    id:            7021
-    species:       air_elemental
-    type:          [notorious]
-    spell_list_id: 443
+    id:         7021
+    species:    air_elemental
+    type:       [notorious]
+    spell_list: aither
     attributes:
       combat:
         skill: staff
@@ -23,10 +23,10 @@ templates:
     content: wotg
 
   Beorht:
-    id:            7024
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 446
+    id:         7024
+    species:    light_elemental
+    type:       [notorious]
+    spell_list: beorht
     attributes:
       combat:
         skill: staff
@@ -156,10 +156,10 @@ templates:
           item:   bat_fang
 
   Brass_Quadav:
-    id:            525
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         525
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -189,10 +189,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Bronze_Quadav:
-    id:            538
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         538
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -332,10 +332,10 @@ templates:
         pot_of_honey:  0
 
   Deorc:
-    id:            7023
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 445
+    id:         7023
+    species:    dark_elemental
+    type:       [notorious]
+    spell_list: deorc
     attributes:
       combat:
         skill: staff
@@ -419,10 +419,10 @@ templates:
     content: wotg
 
   Eorthe:
-    id:            7025
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 447
+    id:         7025
+    species:    earth_elemental
+    type:       [notorious]
+    spell_list: eorthe
     attributes:
       combat:
         skill: staff
@@ -439,10 +439,10 @@ templates:
     content: wotg
 
   Evil_Spirit:
-    id:            1266
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1266
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -492,9 +492,9 @@ templates:
         respawn: 300
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -524,10 +524,10 @@ templates:
           item:   fire_cluster
 
   Garnet_Quadav:
-    id:            1472
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1472
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -640,10 +640,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -676,10 +676,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -800,10 +800,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1004,10 +1004,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Lacus:
-    id:            7029
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 450
+    id:         7029
+    species:    water_elemental
+    type:       [notorious]
+    spell_list: lacus
     attributes:
       combat:
         skill: staff
@@ -1186,10 +1186,10 @@ templates:
         vial_of_bird_blood:     0
 
   Pruina:
-    id:            7022
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 444
+    id:         7022
+    species:    ice_elemental
+    type:       [notorious]
+    spell_list: pruina
     attributes:
       combat:
         skill: staff
@@ -1208,10 +1208,10 @@ templates:
     content: wotg
 
   Puretos:
-    id:            7028
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 449
+    id:         7028
+    species:    fire_elemental
+    type:       [notorious]
+    spell_list: puretos
     attributes:
       combat:
         skill: staff
@@ -1314,12 +1314,12 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Simurgh:
-    id:            3630
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 45
-    skill_list:    nm_rocs
-    title:         simurgh_poacher
+    id:         3630
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: roc_brd
+    skill_list: nm_rocs
+    title:      simurgh_poacher
     attributes:
       combat:
         skill:    axe
@@ -1354,11 +1354,11 @@ templates:
           item:   damascus_ingot
 
   Skuld:
-    id:            7030
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 451
-    skill_list:    pixie
+    id:         7030
+    species:    pixie
+    type:       [notorious]
+    spell_list: skuld
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -1421,10 +1421,10 @@ templates:
         crab_shell:              0
 
   Sprite:
-    id:            3745
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3745
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1467,10 +1467,10 @@ templates:
         type: [scripted]
 
   Thunor:
-    id:            7027
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 448
+    id:         7027
+    species:    thunder_elemental
+    type:       [notorious]
+    spell_list: thunor
     attributes:
       combat:
         skill: staff
@@ -1487,11 +1487,11 @@ templates:
     content: wotg
 
   Urayuli:
-    id:            4107
-    species:       goobbue
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goobbue
+    id:         4107
+    species:    goobbue
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -1510,11 +1510,11 @@ templates:
         base_damage_multiplier: 150
 
   Urd:
-    id:            7031
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 452
-    skill_list:    pixie
+    id:         7031
+    species:    pixie
+    type:       [notorious]
+    spell_list: urd
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -1541,12 +1541,12 @@ templates:
     content: wotg
 
   Verthandi:
-    id:            7032
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 453
-    skill_list:    pixie
-    title:         verthandi_ensnarer
+    id:         7032
+    species:    pixie
+    type:       [notorious]
+    spell_list: verthandi
+    skill_list: pixie
+    title:      verthandi_ensnarer
     attributes:
       combat:
         skill: staff
@@ -1695,9 +1695,9 @@ templates:
     content: wotg
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -1727,10 +1727,10 @@ templates:
           item:   water_cluster
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1815,12 +1815,12 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:         6999
+    species:    zilant
+    type:       [notorious]
+    spell_list: yilbegan
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe
@@ -1967,10 +1967,10 @@ templates:
     content: wotg
 
   Zircon_Quadav:
-    id:            4506
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         4506
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe

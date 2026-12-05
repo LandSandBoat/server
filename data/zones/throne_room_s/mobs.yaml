@@ -27,11 +27,11 @@ templates:
         mp:  9999
 
   Marquis_Amon_past:
-    id:            5829
-    species:       kindred
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    kindred_2
+    id:         5829
+    species:    kindred
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: great_katana
@@ -53,11 +53,11 @@ templates:
         mp:  9999
 
   Zeid:
-    id:            4498
-    species:       galks
-    type:          [notorious, battlefield]
-    spell_list_id: 396
-    skill_list:    zeid
+    id:         4498
+    species:    galks
+    type:       [notorious, battlefield]
+    spell_list: trust_balamor
+    skill_list: zeid
     attributes:
       combat:
         skill: great_sword

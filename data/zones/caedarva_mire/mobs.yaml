@@ -3,11 +3,11 @@
 templates:
 
   Arisen_Soulflayer:
-    id:            6119
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         6119
+    species:    soulflayer
+    type:       [notorious]
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -27,11 +27,11 @@ templates:
         type: [scripted]
 
   Awoken_Vampyr_Jarl:
-    id:            6097
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    vampyr_jarl
+    id:         6097
+    species:    vampyr
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: vampyr_jarl
     attributes:
       combat:
         skill: scythe
@@ -81,11 +81,11 @@ templates:
     content: wotg
 
   Brekekekex:
-    id:            5207
-    species:       blue_poroggo
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         5207
+    species:    blue_poroggo
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: staff
@@ -316,10 +316,10 @@ templates:
         mp: 20000
 
   Dark_Bugler:
-    id:            910
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         910
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -340,9 +340,9 @@ templates:
         type: [scripted]
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -392,11 +392,11 @@ templates:
         type: [scripted]
 
   Dark_Rider:
-    id:            916
-    species:       odin
-    type:          [notorious]
-    roam:          [scripted]
-    spell_list_id: 5
+    id:         916
+    species:    odin
+    type:       [notorious]
+    roam:       [scripted]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: sword
@@ -434,11 +434,11 @@ templates:
         type: [scripted]
 
   Descended_Winebibber:
-    id:            6120
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         6120
+    species:    soulflayer
+    type:       [notorious]
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -459,11 +459,11 @@ templates:
         type: [scripted]
 
   Draugar_Servant_blm:
-    id:            5195
-    display_name:  Draugar_Servant
-    species:       draugar
-    spell_list_id: 21
-    skill_list:    bloody_bones_2
+    id:           5195
+    display_name: Draugar_Servant
+    species:      draugar
+    spell_list:   beastmen_blm
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -520,11 +520,11 @@ templates:
         bone_chip: 0
 
   Draugar_Servant_drk:
-    id:            1111
-    display_name:  Draugar_Servant
-    species:       draugar
-    spell_list_id: 5
-    skill_list:    bloody_bones_2
+    id:           1111
+    display_name: Draugar_Servant
+    species:      draugar
+    spell_list:   beastmen_drk
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -676,11 +676,11 @@ templates:
           item:   timeworn_talisman
 
   Ephramadian_Shade_rdm:
-    id:            5202
-    display_name:  Ephramadian_Shade
-    species:       fomor
-    spell_list_id: 3
-    skill_list:    fomor_1
+    id:           5202
+    display_name: Ephramadian_Shade
+    species:      fomor
+    spell_list:   beastmen_rdm
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: sword
@@ -790,10 +790,10 @@ templates:
         type: [scripted]
 
   Guard_Bhoot:
-    id:            1833
-    species:       bhoot
-    spell_list_id: 28
-    skill_list:    bhoot
+    id:         1833
+    species:    bhoot
+    spell_list: undead
+    skill_list: bhoot
     attributes:
       combat:
         skill: club
@@ -819,10 +819,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Guard_Skeleton_blm:
-    id:            1835
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1835
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -883,10 +883,10 @@ templates:
         bone_chip: 0
 
   Heraldic_Imp_CM:
-    id:            6636
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         6636
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: axe
@@ -1098,11 +1098,11 @@ templates:
         lamian_kaman_-1: 0
 
   Lamia_Idolater_blm:
-    id:            6748
-    display_name:  Lamia_Idolater
-    species:       qutrub
-    spell_list_id: 21
-    skill_list:    qutrub_1
+    id:           6748
+    display_name: Lamia_Idolater
+    species:      qutrub
+    spell_list:   beastmen_blm
+    skill_list:   qutrub_1
     attributes:
       combat:
         skill: axe
@@ -1130,11 +1130,11 @@ templates:
         qutrub_gorget:  0
 
   Lamia_Idolater_drk:
-    id:            2335
-    display_name:  Lamia_Idolater
-    species:       qutrub
-    spell_list_id: 5
-    skill_list:    qutrub_1
+    id:           2335
+    display_name: Lamia_Idolater
+    species:      qutrub
+    spell_list:   beastmen_drk
+    skill_list:   qutrub_1
     attributes:
       combat:
         skill: axe
@@ -1162,11 +1162,11 @@ templates:
         qutrub_gorget:  0
 
   Lamia_Necromancer_CM:
-    id:            6672
-    display_name:  Lamia_Necromancer
-    species:       lamiae
-    spell_list_id: 28
-    skill_list:    lamiae
+    id:           6672
+    display_name: Lamia_Necromancer
+    species:      lamiae
+    spell_list:   undead
+    skill_list:   lamiae
     attributes:
       combat:
         skill: axe
@@ -1196,11 +1196,11 @@ templates:
         lamian_kaman_-1: 0
 
   Lamia_No27:
-    id:            2349
-    species:       lamiae
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    lamiae
+    id:         2349
+    species:    lamiae
+    type:       [notorious]
+    spell_list: undead
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1288,10 +1288,10 @@ templates:
         undead_skin: 0
 
   Locus_Imp:
-    id:            7356
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         7356
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -1333,11 +1333,11 @@ templates:
         type: [scripted]
 
   Mahjlaef_the_Paintorn:
-    id:            2489
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    soulflayer_nm
+    id:         2489
+    species:    soulflayer
+    type:       [notorious]
+    spell_list: undead
+    skill_list: soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -1459,10 +1459,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Merrow_Shadowdancer:
-    id:            2627
-    species:       merrow
-    spell_list_id: 3
-    skill_list:    merrow
+    id:         2627
+    species:    merrow
+    spell_list: beastmen_rdm
+    skill_list: merrow
     attributes:
       combat:
         skill: great_sword
@@ -1521,11 +1521,11 @@ templates:
     allegiance: player
 
   Moshdahn:
-    id:            2752
-    species:       qutrub
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    qutrub_1
+    id:         2752
+    species:    qutrub
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: qutrub_1
     attributes:
       combat:
         skill: axe
@@ -1619,10 +1619,10 @@ templates:
         vial_of_slime_oil: 0
 
   Orderly_Imp:
-    id:            3049
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         3049
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -1809,11 +1809,11 @@ templates:
           item:   elm_log
 
   Reserve_Draugar_CM_blm:
-    id:            6575
-    display_name:  Reserve_Draugar
-    species:       draugar
-    spell_list_id: 21
-    skill_list:    bloody_bones_2
+    id:           6575
+    display_name: Reserve_Draugar
+    species:      draugar
+    spell_list:   beastmen_blm
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1936,10 +1936,10 @@ templates:
     content: abyssea
 
   Soulflayer:
-    id:            3704
-    species:       soulflayer
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         3704
+    species:    soulflayer
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -2021,9 +2021,9 @@ templates:
         handful_of_fish_scales:  0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -2179,10 +2179,10 @@ templates:
     content: abyssea
 
   Verdelet:
-    id:            4221
-    species:       imp
-    type:          [notorious]
-    spell_list_id: 21
+    id:         4221
+    species:    imp
+    type:       [notorious]
+    spell_list: beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara
@@ -2231,9 +2231,9 @@ templates:
           item:   muse_tariqah
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -2291,10 +2291,10 @@ templates:
         sheep_tooth: 0
 
   Zikko:
-    id:            4503
-    species:       imp
-    type:          [notorious]
-    spell_list_id: 1
+    id:         4503
+    species:    imp
+    type:       [notorious]
+    spell_list: default_buff
     skills:
       - frenetic_rip
       - grating_tantara

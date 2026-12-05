@@ -241,10 +241,10 @@ templates:
         crab_shell:              0
 
   Revenant_SoZ_ENS_FY:
-    id:            3358
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3358
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -271,9 +271,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -302,9 +302,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

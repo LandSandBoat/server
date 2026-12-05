@@ -3,12 +3,12 @@
 templates:
 
   Earth_Elemental_T:
-    id:            6140
-    display_name:  Earth_Elemental
-    species:       earth_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 13
+    id:           6140
+    display_name: Earth_Elemental
+    species:      earth_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_earth
     attributes:
       combat:
         skill: staff
@@ -33,11 +33,11 @@ templates:
         hp: 3000
 
   Galgalim:
-    id:            1451
-    species:       hecteye
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    hecteyes
+    id:         1451
+    species:    hecteye
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff

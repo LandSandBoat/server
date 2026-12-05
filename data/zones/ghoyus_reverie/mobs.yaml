@@ -131,10 +131,10 @@ templates:
         type: [scripted]
 
   Arch_Demon:
-    id:            226
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         226
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -780,11 +780,11 @@ templates:
         type: [scripted]
 
   Count_Bifrons:
-    id:            812
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         812
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: axe
@@ -955,10 +955,10 @@ templates:
         type: [scripted]
 
   Emerald_Quadav:
-    id:            1207
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1207
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -997,11 +997,11 @@ templates:
         type: [scripted]
 
   Excenmille_S:
-    id:            5786
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    trion
+    id:         5786
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: trion
     attributes:
       combat:
         skill: sword
@@ -1642,10 +1642,10 @@ templates:
         type: [scripted]
 
   Laa_Yaku_the_Austere:
-    id:            2309
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         2309
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -2044,10 +2044,10 @@ templates:
         type: [scripted]
 
   Nickel_Quadav:
-    id:            2837
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2837
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -2258,10 +2258,10 @@ templates:
         type: [scripted]
 
   Orcish_Hexspinner_past:
-    id:            5558
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         5558
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2339,10 +2339,10 @@ templates:
         type: [scripted]
 
   Orcish_Trooper_past:
-    id:            6284
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         6284
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -2683,10 +2683,10 @@ templates:
     allegiance: player
 
   Sapphirine_Quadav:
-    id:            3464
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3464
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -2750,11 +2750,11 @@ templates:
         type: [scripted]
 
   Serket:
-    id:            3549
-    species:       great_scorpion
-    type:          [notorious]
-    spell_list_id: 46
-    skill_list:    serket
+    id:         3549
+    species:    great_scorpion
+    type:       [notorious]
+    spell_list: serket
+    skill_list: serket
     attributes:
       combat:
         skill:    scythe
@@ -3606,10 +3606,10 @@ templates:
         type: [scripted]
 
   Yagudo_Drummer_past:
-    id:            5490
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         5490
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3666,10 +3666,10 @@ templates:
         type: [scripted]
 
   Yagudo_Herald_past:
-    id:            5486
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         5486
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -3745,10 +3745,10 @@ templates:
         type: [scripted]
 
   Yagudo_Priest_past:
-    id:            5484
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:         5484
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -3767,10 +3767,10 @@ templates:
         type: [scripted]
 
   Yagudo_Prior_past:
-    id:            5491
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         5491
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3823,10 +3823,10 @@ templates:
         type: [scripted]
 
   Yagudo_Theologist:
-    id:            4456
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4456
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3886,10 +3886,10 @@ templates:
         type: [scripted]
 
   Zircon_Quadav_past:
-    id:            5825
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         5825
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe

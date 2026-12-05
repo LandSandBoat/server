@@ -161,11 +161,11 @@ templates:
         type: [scripted]
 
   Carrion_Worm:
-    id:            656
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         656
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -275,10 +275,10 @@ templates:
         bat_wing: 0
 
   Enchanted_Bones_blm:
-    id:            1214
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1214
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -530,10 +530,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Weaver:
-    id:            1744
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1744
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -626,10 +626,10 @@ templates:
           item:   rabbit_charm
       steal: san_dorian_carrot
   Lancing_Lamorak:
-    id:            5166
-    species:       beetle
-    spell_list_id: 21
-    skill_list:    beetle
+    id:         5166
+    species:    beetle
+    spell_list: beastmen_blm
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -796,11 +796,11 @@ templates:
           item:   mannequin_feet
 
   Orcish_Cursemaker_G:
-    id:            6975
-    display_name:  Orcish_Cursemaker
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:           6975
+    display_name: Orcish_Cursemaker
+    species:      orc
+    spell_list:   beastmen_blm
+    skill_list:   orc
     attributes:
       combat:
         skill: axe
@@ -935,10 +935,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Mesmerizer:
-    id:            3022
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3022
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -967,10 +967,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1027,10 +1027,10 @@ templates:
         crab_shell:              0
 
   Pixie:
-    id:            3148
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3148
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1050,10 +1050,10 @@ templates:
           item:   pinch_of_stygian_ash
 
   Pyracmon:
-    id:            3241
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3241
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       render:
         look:
@@ -1192,11 +1192,11 @@ templates:
         crab_shell:              0
 
   Tunnel_Worm:
-    id:            4053
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4053
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

@@ -3,11 +3,11 @@
 templates:
 
   Bahamut:
-    id:            325
-    species:       bahamut
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    bahamut
+    id:         325
+    species:    bahamut
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: bahamut
     attributes:
       combat:
         skill: scythe
@@ -299,10 +299,10 @@ templates:
         type: [scripted]
 
   Ragelise:
-    id:            3305
-    species:       shadow
-    type:          [notorious, battlefield]
-    spell_list_id: 4
+    id:         3305
+    species:    shadow
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: great_sword

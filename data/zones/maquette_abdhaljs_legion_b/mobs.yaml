@@ -70,11 +70,11 @@ templates:
         type: [scripted]
 
   Lofty_Ferromantoise:
-    id:            5749
-    species:       adamantoise
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    adamantoise
+    id:         5749
+    species:    adamantoise
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: adamantoise
     attributes:
       combat:
         skill: staff
@@ -93,11 +93,11 @@ templates:
         type: [scripted]
 
   Lofty_Harpeia:
-    id:            5750
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5750
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -320,11 +320,11 @@ templates:
         type: [scripted]
 
   Mired_Mantis:
-    id:            5783
-    species:       green_mantid
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         5783
+    species:    green_mantid
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -341,11 +341,11 @@ templates:
         type: [scripted]
 
   Mired_Orthrus:
-    id:            5794
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    cerberus
+    id:         5794
+    species:    cerberus
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: cerberus
     attributes:
       combat:
         skill: scythe
@@ -370,11 +370,11 @@ templates:
         type: [scripted]
 
   Paramount_Botulus:
-    id:            5776
-    species:       botulus
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         5776
+    species:    botulus
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -413,11 +413,11 @@ templates:
         type: [scripted]
 
   Paramount_Gallu:
-    id:            5777
-    species:       gallu
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    gallu
+    id:         5777
+    species:    gallu
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: gallu
     attributes:
       combat:
         skill: staff
@@ -433,11 +433,11 @@ templates:
         type: [scripted]
 
   Paramount_Harpeia:
-    id:            5780
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5780
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -478,11 +478,11 @@ templates:
         type: [scripted]
 
   Paramount_Mantis:
-    id:            5779
-    species:       red_mantid
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         5779
+    species:    red_mantid
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -523,11 +523,11 @@ templates:
         type: [scripted]
 
   Soaring_Corse:
-    id:            5797
-    species:       corse
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         5797
+    species:    corse
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -546,11 +546,11 @@ templates:
         type: [scripted]
 
   Soaring_Dvergr:
-    id:            5796
-    species:       dvergr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    pandemonium
+    id:         5796
+    species:    dvergr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: pandemonium
     attributes:
       combat:
         skill: staff
@@ -583,11 +583,11 @@ templates:
         type: [scripted]
 
   Soaring_Dweorg:
-    id:            5799
-    species:       dvergr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    pandemonium
+    id:         5799
+    species:    dvergr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: pandemonium
     attributes:
       combat:
         skill: staff
@@ -620,11 +620,11 @@ templates:
         type: [scripted]
 
   Soaring_Kumakatok:
-    id:            5800
-    species:       kumakatok
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         5800
+    species:    kumakatok
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -641,11 +641,11 @@ templates:
         type: [scripted]
 
   Soaring_Naraka:
-    id:            5784
-    species:       naraka
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    naraka
+    id:         5784
+    species:    naraka
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -668,11 +668,11 @@ templates:
         type: [scripted]
 
   Soaring_Strigoi:
-    id:            5798
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    nosferatu
+    id:         5798
+    species:    vampyr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: nosferatu
     attributes:
       combat:
         skill: staff
@@ -688,10 +688,10 @@ templates:
         type: [scripted]
 
   Soaring_Vampyr:
-    id:            5795
-    species:       vampyr
-    spell_list_id: 5
-    skill_list:    vampyr
+    id:         5795
+    species:    vampyr
+    spell_list: beastmen_drk
+    skill_list: vampyr
     attributes:
       combat:
         skill: scythe
@@ -740,12 +740,12 @@ templates:
         type: [scripted]
 
   Veiled_Amphiptere:
-    id:            5805
-    species:       amphiptere
-    type:          [notorious]
-    roam:          [stealth]
-    spell_list_id: 21
-    skill_list:    amphiptere
+    id:         5805
+    species:    amphiptere
+    type:       [notorious]
+    roam:       [stealth]
+    spell_list: beastmen_blm
+    skill_list: amphiptere
     attributes:
       combat:
         skill: staff
@@ -762,10 +762,10 @@ templates:
         type: [scripted]
 
   Veiled_Gigaworm:
-    id:            5804
-    species:       sandworm
-    type:          [notorious]
-    spell_list_id: 5
+    id:         5804
+    species:    sandworm
+    type:       [notorious]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: scythe

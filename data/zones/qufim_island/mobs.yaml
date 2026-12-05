@@ -94,11 +94,11 @@ templates:
     content: wotg
 
   Awoken_Tanngrisnir:
-    id:            6113
-    species:       dragon
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    tanngrisnir
+    id:         6113
+    species:    dragon
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: tanngrisnir
     attributes:
       combat:
         skill: staff
@@ -116,10 +116,10 @@ templates:
         type: [scripted]
 
   Banshee:
-    id:            338
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         338
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -761,11 +761,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -784,11 +784,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -828,11 +828,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -893,11 +893,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -987,11 +987,11 @@ templates:
         type: [scripted]
 
   Kaggen:
-    id:            4694
-    species:       green_mantid
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         4694
+    species:    green_mantid
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -1075,12 +1075,12 @@ templates:
           item:   blue_rock
 
   Land_Worm_Qufim:
-    id:            2374
-    display_name:  Land_Worm
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:           2374
+    display_name: Land_Worm
+    species:      worm
+    roam:         [worm]
+    spell_list:   worm
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -1114,9 +1114,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -1166,11 +1166,11 @@ templates:
     allegiance: player
 
   Malefic_Fencer:
-    id:            2496
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    evil_weapon
+    id:         2496
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1381,9 +1381,9 @@ templates:
     content: wotg
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1463,10 +1463,10 @@ templates:
         handful_of_fish_scales:  0
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

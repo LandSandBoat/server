@@ -222,10 +222,10 @@ templates:
         type: [scripted]
 
   Ascended_Cyhiraeth:
-    id:            5568
-    species:       corpselight
-    type:          [notorious]
-    spell_list_id: 21
+    id:         5568
+    species:    corpselight
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       jobs: [blm, war]
       render:
@@ -257,10 +257,10 @@ templates:
         type: [scripted]
 
   Ascended_Gefyrst:
-    id:            5576
-    species:       gefyrst
-    type:          [notorious]
-    spell_list_id: 3
+    id:         5576
+    species:    gefyrst
+    type:       [notorious]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -274,11 +274,11 @@ templates:
         type: [scripted]
 
   Ascended_Hippogryph:
-    id:            5574
-    species:       hippogryph
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    hippogryph_nm
+    id:         5574
+    species:    hippogryph
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: hippogryph_nm
     attributes:
       combat:
         skill: dagger
@@ -440,11 +440,11 @@ templates:
         type: [scripted]
 
   Ascended_Panopt:
-    id:            5571
-    species:       panopt
-    type:          [notorious]
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         5571
+    species:    panopt
+    type:       [notorious]
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club
@@ -464,11 +464,11 @@ templates:
         type: [scripted]
 
   Ascended_Poroggo:
-    id:            5572
-    species:       green_poroggo
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         5572
+    species:    green_poroggo
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: staff
@@ -533,10 +533,10 @@ templates:
         type: [scripted]
 
   Ascended_Ungeweder:
-    id:            5577
-    species:       ungeweder
-    type:          [notorious]
-    spell_list_id: 3
+    id:         5577
+    species:    ungeweder
+    type:       [notorious]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -552,9 +552,9 @@ templates:
         type: [scripted]
 
   Asphyxiating_Cyhiraeth:
-    id:            5380
-    species:       corpselight
-    spell_list_id: 21
+    id:         5380
+    species:    corpselight
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -575,11 +575,11 @@ templates:
         mp: 9999
 
   Awoken_Stoorworm:
-    id:            6104
-    species:       hydra
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    hydra
+    id:         6104
+    species:    hydra
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: hydra
     attributes:
       combat:
         skill: scythe
@@ -664,11 +664,11 @@ templates:
         type: [scripted]
 
   Belphegor:
-    id:            5584
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         5584
+    species:    corse
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -688,11 +688,11 @@ templates:
         type: [scripted]
 
   Boobrie:
-    id:            5612
-    species:       amphiptere
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    amphiptere
+    id:         5612
+    species:    amphiptere
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: amphiptere
     attributes:
       combat:
         skill: staff
@@ -959,10 +959,10 @@ templates:
         type: [scripted]
 
   Jeering_Pixie:
-    id:            5383
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         5383
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -981,11 +981,11 @@ templates:
         mp: 9999
 
   Kabandha:
-    id:            5585
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    ahriman
+    id:         5585
+    species:    ahriman
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -1073,10 +1073,10 @@ templates:
         mp: 9999
 
   Macabre_Skeleton:
-    id:            5377
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         5377
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1118,11 +1118,11 @@ templates:
         type: [scripted]
 
   Mauve-Wristed_Gomberry:
-    id:            5581
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         5581
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1162,10 +1162,10 @@ templates:
         type: [scripted]
 
   Obstreperous_Panopt:
-    id:            5367
-    species:       panopt
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         5367
+    species:    panopt
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club
@@ -1187,10 +1187,10 @@ templates:
         mp: 9999
 
   Officious_Unseelie:
-    id:            5376
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         5376
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: club
@@ -1212,11 +1212,11 @@ templates:
         mp: 9999
 
   Old_Shuck:
-    id:            5594
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    cerberus
+    id:         5594
+    species:    cerberus
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: cerberus
     attributes:
       combat:
         skill: scythe
@@ -1264,11 +1264,11 @@ templates:
         type: [scripted]
 
   Onycophoras_Sandworm:
-    id:            5610
-    species:       sandworm
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    sandworm_2
+    id:         5610
+    species:    sandworm
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: sandworm_2
     attributes:
       combat:
         skill: scythe
@@ -1374,11 +1374,11 @@ templates:
         respawn: 180
 
   Quetzalcoatl:
-    id:            5613
-    species:       black_wyrm
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    nidhogg_wyrm
+    id:         5613
+    species:    black_wyrm
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: nidhogg_wyrm
     attributes:
       combat:
         skill: staff
@@ -1677,11 +1677,11 @@ templates:
         respawn: 180
 
   Strophadia:
-    id:            5590
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5590
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1705,11 +1705,11 @@ templates:
         type: [scripted]
 
   Taelmoth_the_Diremaw:
-    id:            5583
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    soulflayer_nm
+    id:         5583
+    species:    soulflayer
+    type:       [notorious]
+    spell_list: undead
+    skill_list: soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -1748,11 +1748,11 @@ templates:
         type: [scripted]
 
   Teles:
-    id:            5597
-    species:       siren
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5597
+    species:    siren
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1794,10 +1794,10 @@ templates:
         respawn: 180
 
   Thunder_Elemental_R:
-    id:            5381
-    display_name:  Thunder_Elemental
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:           5381
+    display_name: Thunder_Elemental
+    species:      thunder_elemental
+    spell_list:   elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1820,11 +1820,11 @@ templates:
         mp: 9999
 
   Vinipata:
-    id:            5602
-    species:       naraka
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    naraka
+    id:         5602
+    species:    naraka
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -1876,11 +1876,11 @@ templates:
         type: [scripted]
 
   Vinipatas_Naraka_2:
-    id:            5604
-    species:       naraka
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    naraka
+    id:         5604
+    species:    naraka
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -1905,10 +1905,10 @@ templates:
         type: [scripted]
 
   Wanton_Danaid:
-    id:            5388
-    species:       danaid
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         5388
+    species:    danaid
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1927,10 +1927,10 @@ templates:
         mp: 9999
 
   Water_Elemental_R:
-    id:            5374
-    display_name:  Water_Elemental
-    species:       water_elemental
-    spell_list_id: 15
+    id:           5374
+    display_name: Water_Elemental
+    species:      water_elemental
+    spell_list:   elemental_water
     attributes:
       combat:
         skill: staff
@@ -1953,10 +1953,10 @@ templates:
         mp: 9999
 
   Wretched_Poroggo:
-    id:            5375
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         5375
+    species:    green_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -1979,12 +1979,12 @@ templates:
         mp: 9999
 
   Wretched_Poroggo_fished:
-    id:            6944
-    display_name:  Wretched_Poroggo
-    species:       green_poroggo
-    type:          [fished]
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           6944
+    display_name: Wretched_Poroggo
+    species:      green_poroggo
+    type:         [fished]
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2045,11 +2045,11 @@ templates:
         type: [scripted]
 
   Zerde:
-    id:            5598
-    species:       botulus
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         5598
+    species:    botulus
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -2091,11 +2091,11 @@ templates:
         type: [scripted]
 
   Zerdes_Drisheen:
-    id:            5601
-    species:       botulus
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         5601
+    species:    botulus
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -2140,11 +2140,11 @@ templates:
         type: [scripted]
 
   Zerdes_Haupia:
-    id:            5599
-    species:       botulus
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    flan
+    id:         5599
+    species:    botulus
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -2189,11 +2189,11 @@ templates:
         type: [scripted]
 
   Zerdes_Kacamak:
-    id:            5600
-    species:       botulus
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         5600
+    species:    botulus
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff

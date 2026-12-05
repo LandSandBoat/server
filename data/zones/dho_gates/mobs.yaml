@@ -315,11 +315,11 @@ templates:
         mp: 999
 
   Midnight_Worm:
-    id:            6418
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         6418
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -578,10 +578,10 @@ templates:
         respawn: 300
 
   Velkk_Archmagus:
-    id:            5523
-    species:       blue_velkk
-    spell_list_id: 21
-    skill_list:    velkk
+    id:         5523
+    species:    blue_velkk
+    spell_list: beastmen_blm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -622,10 +622,10 @@ templates:
         respawn: 300
 
   Velkk_Cyclonicist:
-    id:            5522
-    species:       blue_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         5522
+    species:    blue_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -666,10 +666,10 @@ templates:
         respawn: 300
 
   Velkk_Magus:
-    id:            4977
-    species:       blue_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         4977
+    species:    blue_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -690,10 +690,10 @@ templates:
         mp: 999
 
   Velkk_Manipulator:
-    id:            4903
-    species:       blue_velkk
-    spell_list_id: 21
-    skill_list:    velkk
+    id:         4903
+    species:    blue_velkk
+    spell_list: beastmen_blm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -788,10 +788,10 @@ templates:
         mp: 999
 
   Velkk_Stormcaller:
-    id:            4978
-    species:       blue_velkk
-    spell_list_id: 21
-    skill_list:    velkk
+    id:         4978
+    species:    blue_velkk
+    spell_list: beastmen_blm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -833,10 +833,10 @@ templates:
         respawn: 300
 
   Velkk_Vaticinator:
-    id:            4899
-    species:       red_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         4899
+    species:    red_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -859,11 +859,11 @@ templates:
         mp:  5000
 
   Void_Worm:
-    id:            4985
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4985
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

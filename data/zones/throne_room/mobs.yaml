@@ -3,11 +3,11 @@
 templates:
 
   Count_Andromalius:
-    id:            811
-    species:       kindred
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    kindred_2
+    id:         811
+    species:    kindred
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -31,12 +31,12 @@ templates:
         base_damage_multiplier: 150
 
   Count_Andromalius_2:
-    id:            811
-    display_name:  Count_Andromalius
-    species:       kindred
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    kindred_2
+    id:           811
+    display_name: Count_Andromalius
+    species:      kindred
+    type:         [battlefield]
+    spell_list:   default_no_buff
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: axe
@@ -116,9 +116,9 @@ templates:
         type: [scripted]
 
   Demons_Elemental:
-    id:            994
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         994
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -137,11 +137,11 @@ templates:
         type: [scripted]
 
   Duke_Amduscias:
-    id:            1130
-    species:       kindred
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    kindred_2
+    id:         1130
+    species:    kindred
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -166,12 +166,12 @@ templates:
         base_damage_multiplier: 150
 
   Duke_Amduscias_2:
-    id:            1130
-    display_name:  Duke_Amduscias
-    species:       kindred
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    kindred_2
+    id:           1130
+    display_name: Duke_Amduscias
+    species:      kindred
+    type:         [battlefield]
+    spell_list:   default_buff
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: axe
@@ -406,12 +406,12 @@ templates:
         type: [scripted]
 
   Shadow_Lord_1:
-    id:            3579
-    display_name:  Shadow_Lord
-    species:       shadow_lord
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    shadow_lord
+    id:           3579
+    display_name: Shadow_Lord
+    species:      shadow_lord
+    type:         [notorious, battlefield]
+    spell_list:   default_no_buff
+    skill_list:   shadow_lord
     attributes:
       combat:
         skill: great_sword
@@ -432,12 +432,12 @@ templates:
         hp: 10000
 
   Shadow_Lord_1_2:
-    id:            3579
-    display_name:  Shadow_Lord
-    species:       shadow_lord
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    shadow_lord
+    id:           3579
+    display_name: Shadow_Lord
+    species:      shadow_lord
+    type:         [notorious, battlefield]
+    spell_list:   default_no_buff
+    skill_list:   shadow_lord
     attributes:
       combat:
         skill: great_sword

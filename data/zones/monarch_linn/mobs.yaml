@@ -3,9 +3,9 @@
 templates:
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -34,11 +34,11 @@ templates:
           item:   earth_cluster
 
   Guard_Hippogryph:
-    id:            1834
-    species:       hippogryph
-    type:          [notorious, battlefield]
-    spell_list_id: 554
-    skill_list:    hippogryph
+    id:         1834
+    species:    hippogryph
+    type:       [notorious, battlefield]
+    spell_list: beloved_of_the_atlantes
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -67,10 +67,10 @@ templates:
         hp: 1000
 
   Gullin_Baelfyr:
-    id:            6950
-    species:       baelfyr
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         6950
+    species:    baelfyr
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -88,10 +88,10 @@ templates:
         type: [scripted]
 
   Gullin_Byrgen:
-    id:            6953
-    species:       byrgen
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         6953
+    species:    byrgen
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -109,11 +109,11 @@ templates:
         type: [scripted]
 
   Gullin_Gefyrst:
-    id:            6951
-    display_name:  Gefyrst
-    species:       gefyrst
-    type:          [battlefield]
-    spell_list_id: 3
+    id:           6951
+    display_name: Gefyrst
+    species:      gefyrst
+    type:         [battlefield]
+    spell_list:   beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -131,10 +131,10 @@ templates:
         type: [scripted]
 
   Gullin_Ungeweder:
-    id:            6952
-    species:       ungeweder
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         6952
+    species:    ungeweder
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -225,11 +225,11 @@ templates:
         base_damage_multiplier: 150
 
   Mammet-19_Epsilon:
-    id:            2499
-    species:       mammet
-    type:          [notorious, battlefield]
-    spell_list_id: 29
-    skill_list:    mammet
+    id:         2499
+    species:    mammet
+    type:       [notorious, battlefield]
+    spell_list: mammet
+    skill_list: mammet
     attributes:
       combat:
         skill: great_sword
@@ -259,11 +259,11 @@ templates:
           item:   bottle_of_yellow_liquid
 
   Mammet-800:
-    id:            2501
-    species:       mammet
-    type:          [battlefield]
-    spell_list_id: 549
-    skill_list:    mammet
+    id:         2501
+    species:    mammet
+    type:       [battlefield]
+    spell_list: t3_ga_spells
+    skill_list: mammet
     attributes:
       combat:
         skill: great_sword
@@ -314,11 +314,11 @@ templates:
         type: [scripted]
 
   Ouryu:
-    id:            3070
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
+    id:         3070
+    species:    earth_wyrm
+    type:       [notorious, battlefield]
+    spell_list: ouryu_the_savage
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -342,12 +342,12 @@ templates:
         hp: 10500
 
   Ouryu_2:
-    id:            3070
-    display_name:  Ouryu
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
+    id:           3070
+    display_name: Ouryu
+    species:      earth_wyrm
+    type:         [notorious, battlefield]
+    spell_list:   ouryu_the_savage
+    skill_list:   ouryu_wyrm
     attributes:
       combat:
         skill: scythe

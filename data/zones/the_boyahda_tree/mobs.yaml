@@ -3,11 +3,11 @@
 templates:
 
   Agas:
-    id:            60
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         60
+    species:    ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -674,11 +674,11 @@ templates:
           item:   boyahda_coffer_key
 
   Modron:
-    id:            5159
-    species:       treant
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    treant
+    id:         5159
+    species:    treant
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1167,9 +1167,9 @@ templates:
         type: [scripted]
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1311,9 +1311,9 @@ templates:
       steal: malboro_vine
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

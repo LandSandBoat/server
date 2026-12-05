@@ -3,10 +3,10 @@
 templates:
 
   Beady_Panopt:
-    id:            5027
-    species:       panopt
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         5027
+    species:    panopt
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club
@@ -89,10 +89,10 @@ templates:
         respawn: 300
 
   Burning_Mantis:
-    id:            5023
-    species:       red_mantid
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         5023
+    species:    red_mantid
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -252,9 +252,9 @@ templates:
         respawn: 300
 
   Jungle_Baelfyr:
-    id:            4861
-    species:       baelfyr
-    spell_list_id: 17
+    id:         4861
+    species:    baelfyr
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -492,10 +492,10 @@ templates:
         mp:   999
 
   Shy_Heartwing:
-    id:            4748
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         4748
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -698,9 +698,9 @@ templates:
         mp: 999
 
   Wooded_Ungeweder:
-    id:            4738
-    species:       ungeweder
-    spell_list_id: 3
+    id:         4738
+    species:    ungeweder
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club

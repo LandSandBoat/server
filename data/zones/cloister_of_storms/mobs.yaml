@@ -177,12 +177,12 @@ templates:
         hp: 25000
 
   Thunder_Elemental_T:
-    id:            6141
-    display_name:  Thunder_Elemental
-    species:       thunder_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 16
+    id:           6141
+    display_name: Thunder_Elemental
+    species:      thunder_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -207,11 +207,11 @@ templates:
         hp: 3000
 
   Thunder_Gremlin:
-    id:            3914
-    species:       evil_weapon
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    evil_weapon
+    id:         3914
+    species:    evil_weapon
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword

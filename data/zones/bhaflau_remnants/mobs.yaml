@@ -320,10 +320,10 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Black_Pudding:
-    id:            437
-    species:       flan
-    spell_list_id: 21
-    skill_list:    flan
+    id:         437
+    species:    flan
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -343,11 +343,11 @@ templates:
         type: [scripted]
 
   Black_Pudding_2:
-    id:            437
-    display_name:  Black_Pudding
-    species:       flan
-    spell_list_id: 21
-    skill_list:    flan
+    id:           437
+    display_name: Black_Pudding
+    species:      flan
+    spell_list:   beastmen_blm
+    skill_list:   flan
     attributes:
       combat:
         skill: staff
@@ -498,10 +498,10 @@ templates:
         type: [scripted]
 
   Demented_Jalaawa:
-    id:            967
-    species:       soulflayer
-    spell_list_id: 21
-    skill_list:    soulflayer
+    id:         967
+    species:    soulflayer
+    spell_list: beastmen_blm
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -524,11 +524,11 @@ templates:
           item:   anus_doublet
 
   Empathic_Flan:
-    id:            1209
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         1209
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -564,11 +564,11 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Flux_Flan:
-    id:            1372
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         1372
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -918,10 +918,10 @@ templates:
         hp: 3940
 
   Troll_Cameist:
-    id:            4010
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         4010
+    species:    light_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -941,11 +941,11 @@ templates:
         type: [scripted]
 
   Troll_Cameist_2:
-    id:            4010
-    display_name:  Troll_Cameist
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:           4010
+    display_name: Troll_Cameist
+    species:      light_troll
+    spell_list:   beastmen_rdm
+    skill_list:   troll
     attributes:
       combat:
         skill: great_sword
@@ -971,11 +971,11 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Troll_Cameist_3:
-    id:            4010
-    display_name:  Troll_Cameist
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:           4010
+    display_name: Troll_Cameist
+    species:      light_troll
+    spell_list:   beastmen_rdm
+    skill_list:   troll
     attributes:
       combat:
         skill: great_sword
@@ -1084,10 +1084,10 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Troll_Gemologist:
-    id:            4017
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         4017
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1107,11 +1107,11 @@ templates:
         type: [scripted]
 
   Troll_Gemologist_2:
-    id:            4017
-    display_name:  Troll_Gemologist
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:           4017
+    display_name: Troll_Gemologist
+    species:      heavy_troll
+    spell_list:   beastmen_pld
+    skill_list:   armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1137,11 +1137,11 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Troll_Gemologist_3:
-    id:            4017
-    display_name:  Troll_Gemologist
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:           4017
+    display_name: Troll_Gemologist
+    species:      heavy_troll
+    spell_list:   beastmen_pld
+    skill_list:   armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1278,10 +1278,10 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Troll_Lapidarist:
-    id:            4022
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:         4022
+    species:    heavy_troll
+    spell_list: beastmen_drk
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -1301,11 +1301,11 @@ templates:
         type: [scripted]
 
   Troll_Lapidarist_2:
-    id:            4022
-    display_name:  Troll_Lapidarist
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:           4022
+    display_name: Troll_Lapidarist
+    species:      heavy_troll
+    spell_list:   beastmen_drk
+    skill_list:   armored_troll
     attributes:
       combat:
         skill: axe
@@ -1331,11 +1331,11 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Troll_Lapidarist_3:
-    id:            4022
-    display_name:  Troll_Lapidarist
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:           4022
+    display_name: Troll_Lapidarist
+    species:      heavy_troll
+    spell_list:   beastmen_drk
+    skill_list:   armored_troll
     attributes:
       combat:
         skill: axe
@@ -1524,10 +1524,10 @@ templates:
           one_of: [hoshikazu_tekko, enyos_leggings, nemains_sabots, njords_trousers, anus_tiara]
 
   Trolls_Automaton:
-    id:            4035
-    species:       automaton
-    spell_list_id: 567
-    skill_list:    automaton_harlequin
+    id:         4035
+    species:    automaton
+    spell_list: harlequin_frame
+    skill_list: automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -1546,11 +1546,11 @@ templates:
         type: [scripted]
 
   Trolls_Automaton_2:
-    id:            4035
-    display_name:  Trolls_Automaton
-    species:       automaton
-    spell_list_id: 567
-    skill_list:    automaton_harlequin
+    id:           4035
+    display_name: Trolls_Automaton
+    species:      automaton
+    spell_list:   harlequin_frame
+    skill_list:   automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -1571,11 +1571,11 @@ templates:
         hp: 4065
 
   Trolls_Automaton_3:
-    id:            4035
-    display_name:  Trolls_Automaton
-    species:       automaton
-    spell_list_id: 567
-    skill_list:    automaton_harlequin
+    id:           4035
+    display_name: Trolls_Automaton
+    species:      automaton
+    spell_list:   harlequin_frame
+    skill_list:   automaton_harlequin
     attributes:
       combat:
         skill: club

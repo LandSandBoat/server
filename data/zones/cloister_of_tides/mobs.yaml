@@ -161,12 +161,12 @@ templates:
         hp: 25000
 
   Water_Elemental_T:
-    id:            6142
-    display_name:  Water_Elemental
-    species:       water_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 15
+    id:           6142
+    display_name: Water_Elemental
+    species:      water_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_water
     attributes:
       combat:
         skill: staff

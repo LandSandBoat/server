@@ -18758,7 +18758,7 @@ auto CLuaBaseEntity::setDamage(uint16 damage, uint8 slot) -> void
  *  Example : local spellListId = mob:getSpellListId()
  ************************************************************************/
 
-auto CLuaBaseEntity::getSpellListId() const -> uint16
+auto CLuaBaseEntity::getSpellListId() const -> xi::MobSpellList
 {
     if (const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18768,7 +18768,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
             if (!listId)
             {
                 ShowErrorFmt("CLuaBaseEntity::getSpellListId: {} names its own spells and has no list id", PMob->getName());
-                return 0;
+                return xi::MobSpellList::None;
             }
 
             return *listId;
@@ -18776,7 +18776,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
     }
 
     ShowError("function call on invalid entity! (name: %s type: %d)", m_PBaseEntity->name, m_PBaseEntity->objtype);
-    return 0;
+    return xi::MobSpellList::None;
 }
 
 /************************************************************************
@@ -18803,7 +18803,7 @@ auto CLuaBaseEntity::hasSpellList() const -> bool
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::setSpellList(const uint16 spellListId) const
+void CLuaBaseEntity::setSpellList(const xi::MobSpellList spellListId) const
 {
     if (auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {

@@ -42,12 +42,12 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   BiGho_Headtaker_B:
-    id:            427
-    display_name:  BiGho_Headtaker
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:           427
+    display_name: BiGho_Headtaker
+    species:      quadav
+    type:         [notorious]
+    spell_list:   beastmen_drk
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -139,10 +139,10 @@ templates:
         handful_of_fish_scales:  0
 
   Brass_Quadav:
-    id:            525
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         525
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -180,10 +180,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Bronze_Quadav:
-    id:            538
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         538
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -409,10 +409,10 @@ templates:
             mithran_scimitar: 10
 
   Darksteel_Quadav:
-    id:            907
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         907
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -522,10 +522,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
-    id:            1207
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1207
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -563,11 +563,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   GaBhu_Unvanquished:
-    id:            1482
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1482
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -603,10 +603,10 @@ templates:
       steal: mythril_beastcoin
 
   Garnet_Quadav:
-    id:            1472
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1472
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -646,11 +646,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   GeDha_Evileye:
-    id:            1509
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1509
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -825,10 +825,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Iron_Quadav:
-    id:            2102
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2102
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -946,11 +946,11 @@ templates:
         crawler_egg:             0
 
   Magnes_Quadav_NM:
-    id:            7089
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         7089
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1009,10 +1009,10 @@ templates:
           item:   beadeaux_coffer_key
 
   Mythril_Quadav:
-    id:            2795
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         2795
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1052,11 +1052,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Nickel_Quadav_NM:
-    id:            7090
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         7090
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1173,10 +1173,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Sapphire_Quadav:
-    id:            3463
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3463
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1260,10 +1260,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Spinel_Quadav:
-    id:            3731
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3731
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1299,10 +1299,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Steel_Quadav:
-    id:            3769
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         3769
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1338,9 +1338,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1370,10 +1370,10 @@ templates:
           item:   lightning_cluster
 
   Topaz_Quadav:
-    id:            3974
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3974
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1410,9 +1410,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -1442,10 +1442,10 @@ templates:
           item:   water_cluster
 
   Zircon_Quadav:
-    id:            4506
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         4506
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1481,11 +1481,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   ZoKhu_Blackcloud:
-    id:            4522
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         4522
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe

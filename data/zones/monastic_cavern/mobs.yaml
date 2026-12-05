@@ -3,11 +3,11 @@
 templates:
 
   Bugaboo:
-    id:            555
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         555
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -28,10 +28,10 @@ templates:
         mp: 3500
 
   Chillgaze_Foddrud:
-    id:            719
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         719
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -387,11 +387,11 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Hexspinner:
-    id:            3019
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3019
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -427,11 +427,11 @@ templates:
           item:   scroll_of_stone_iv
 
   Orcish_Overlord:
-    id:            3027
-    species:       warchief
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3027
+    species:    warchief
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -500,10 +500,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Protector:
-    id:            3031
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3031
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -531,10 +531,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Trooper:
-    id:            3039
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3039
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -609,10 +609,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Warchief:
-    id:            3043
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3043
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -648,11 +648,11 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Warlord:
-    id:            3044
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3044
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -691,10 +691,10 @@ templates:
       steal: beastcoin
 
   Orcish_Zerker:
-    id:            3046
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3046
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -736,12 +736,12 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Overlord_Bakgodek:
-    id:            3075
-    species:       warchief
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
-    title:         overlord_overthrower
+    id:         3075
+    species:    warchief
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
+    title:      overlord_overthrower
     attributes:
       combat:
         skill:    sword
@@ -808,10 +808,10 @@ templates:
       steal: platinum_beastcoin
 
   Rictusgrin_Prakpok:
-    id:            3362
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3362
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe

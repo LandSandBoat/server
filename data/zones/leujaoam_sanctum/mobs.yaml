@@ -3,11 +3,11 @@
 templates:
 
   Afrhaad:
-    id:            59
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         59
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -27,11 +27,11 @@ templates:
         type: [scripted]
 
   Bashdeel:
-    id:            353
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         353
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -91,10 +91,10 @@ templates:
         type: [scripted]
 
   Count_Dracula:
-    id:            813
-    species:       vampyr
-    spell_list_id: 5
-    skill_list:    vampyr
+    id:         813
+    species:    vampyr
+    spell_list: beastmen_drk
+    skill_list: vampyr
     attributes:
       combat:
         skill: scythe
@@ -131,11 +131,11 @@ templates:
         type: [scripted]
 
   Danzo:
-    id:            901
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         901
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -206,10 +206,10 @@ templates:
         type: [scripted]
 
   Gasharyad:
-    id:            1474
-    species:       humes
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         1474
+    species:    humes
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -225,10 +225,10 @@ templates:
         type: [scripted]
 
   Gelid_Bhoot:
-    id:            1489
-    species:       bhoot
-    spell_list_id: 28
-    skill_list:    bhoot
+    id:         1489
+    species:    bhoot
+    spell_list: undead
+    skill_list: bhoot
     attributes:
       combat:
         skill: club
@@ -262,11 +262,11 @@ templates:
         type: [scripted]
 
   Ghayaraan:
-    id:            1512
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         1512
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -286,11 +286,11 @@ templates:
         type: [scripted]
 
   Habraheem:
-    id:            1866
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         1866
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -310,11 +310,11 @@ templates:
         type: [scripted]
 
   Hkadouf:
-    id:            1963
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         1963
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -334,10 +334,10 @@ templates:
         type: [scripted]
 
   Imp:
-    id:            2065
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2065
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -373,11 +373,11 @@ templates:
         type: [scripted]
 
   Krinahal:
-    id:            2288
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         2288
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -397,11 +397,11 @@ templates:
         type: [scripted]
 
   Kudagitsune:
-    id:            2290
-    species:       bhoot
-    type:          [battlefield]
-    spell_list_id: 28
-    skill_list:    bhoot
+    id:         2290
+    species:    bhoot
+    type:       [battlefield]
+    spell_list: undead
+    skill_list: bhoot
     attributes:
       combat:
         skill: staff
@@ -421,11 +421,11 @@ templates:
         mp: 9999
 
   Kusa:
-    id:            2301
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2301
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -464,10 +464,10 @@ templates:
         type: [scripted]
 
   Lamia_Prosector:
-    id:            2355
-    species:       lamiae
-    spell_list_id: 28
-    skill_list:    lamiae
+    id:         2355
+    species:    lamiae
+    spell_list: undead
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -503,11 +503,11 @@ templates:
         type: [scripted]
 
   Leujaoam_Worm:
-    id:            2401
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2401
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -527,11 +527,11 @@ templates:
         mp: 9999
 
   Mareyamad:
-    id:            2560
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         2560
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -551,11 +551,11 @@ templates:
         type: [scripted]
 
   Mineral_Eater:
-    id:            2671
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2671
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -576,11 +576,11 @@ templates:
         mp: 9999
 
   Nareema:
-    id:            2810
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         2810
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -598,11 +598,11 @@ templates:
         type: [scripted]
 
   Oko:
-    id:            2960
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2960
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -641,11 +641,11 @@ templates:
         type: [scripted]
 
   Qudeen:
-    id:            3279
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         3279
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -681,11 +681,11 @@ templates:
         type: [scripted]
 
   Raubahn_redvsbl:
-    id:            5751
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         5751
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -722,11 +722,11 @@ templates:
         type: [scripted]
 
   Saizo:
-    id:            3443
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         3443
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -761,11 +761,11 @@ templates:
         type: [scripted]
 
   Salyhaar:
-    id:            3447
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         3447
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -802,11 +802,11 @@ templates:
         type: [scripted]
 
   Sharayaan:
-    id:            3586
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         3586
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -826,11 +826,11 @@ templates:
         type: [scripted]
 
   Shayaam:
-    id:            3590
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         3590
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -866,11 +866,11 @@ templates:
         type: [scripted]
 
   Ubdeen:
-    id:            4073
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         4073
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -890,11 +890,11 @@ templates:
         type: [scripted]
 
   Udhaaman:
-    id:            4075
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         4075
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -912,11 +912,11 @@ templates:
         type: [scripted]
 
   Varajahl:
-    id:            4202
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         4202
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -936,11 +936,11 @@ templates:
         type: [scripted]
 
   Wharadi:
-    id:            4326
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         4326
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -960,11 +960,11 @@ templates:
         type: [scripted]
 
   Yhalbin:
-    id:            4469
-    species:       humes
-    type:          [called]
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         4469
+    species:    humes
+    type:       [called]
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger

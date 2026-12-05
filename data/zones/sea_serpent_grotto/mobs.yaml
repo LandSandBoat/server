@@ -3,11 +3,11 @@
 templates:
 
   Abyss_Sahagin:
-    id:            27
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         27
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -164,11 +164,11 @@ templates:
         crab_shell:              0
 
   Blubber_Eyes:
-    id:            476
-    display_name:  Blubber_Eyes_PX
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:           476
+    display_name: Blubber_Eyes_PX
+    species:      hecteye
+    spell_list:   hecteyes
+    skill_list:   hecteyes
     attributes:
       combat:
         skill: staff
@@ -318,10 +318,10 @@ templates:
           item:   piece_of_oxblood
 
   Coastal_Sahagin:
-    id:            752
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         752
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -368,11 +368,11 @@ templates:
         coral_butterfly: 0
 
   Coral_Sahagin:
-    id:            795
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         795
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -449,11 +449,11 @@ templates:
         coral_butterfly: 0
 
   Denn_the_Orcavoiced:
-    id:            999
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         999
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -557,11 +557,11 @@ templates:
         bat_wing: 0
 
   Fyuu_the_Seabellow:
-    id:            1443
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         1443
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -593,10 +593,10 @@ templates:
           item:   quus
 
   Ghast_blm:
-    id:            1511
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1511
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -805,10 +805,10 @@ templates:
         type: [scripted]
 
   Lagoon_Sahagin:
-    id:            2317
-    species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         2317
+    species:    yellow_sahagin
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -849,10 +849,10 @@ templates:
         coral_butterfly: 0
 
   Lake_Sahagin:
-    id:            2321
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         2321
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -991,10 +991,10 @@ templates:
           item:   grotto_coffer_key
 
   Mindgazer_SSG:
-    id:            6390
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         6390
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -1089,11 +1089,11 @@ templates:
       steal: gold_beastcoin
 
   Namtar:
-    id:            2803
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2803
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1158,11 +1158,11 @@ templates:
         bat_wing: 0
 
   Novv_the_Whitehearted:
-    id:            2914
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         2914
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1400,10 +1400,10 @@ templates:
         handful_of_fish_scales:  0
 
   Riparian_Sahagin:
-    id:            3369
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         3369
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -1438,10 +1438,10 @@ templates:
         coral_butterfly: 0
 
   Rivulet_Sahagin:
-    id:            3374
-    species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         3374
+    species:    yellow_sahagin
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1720,11 +1720,11 @@ templates:
           item:   shall_shell
 
   Seww_the_Squidlimbed:
-    id:            3558
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         3558
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -1784,10 +1784,10 @@ templates:
         coral_butterfly: 0
 
   Spring_Sahagin:
-    id:            3743
-    species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         3743
+    species:    yellow_sahagin
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1845,10 +1845,10 @@ templates:
         handful_of_fish_scales:  0
 
   Swamp_Sahagin:
-    id:            3822
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         3822
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -1889,9 +1889,9 @@ templates:
         coral_butterfly: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -2022,9 +2022,9 @@ templates:
       steal: gold_beastcoin
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -2112,11 +2112,11 @@ templates:
           item:   quus
 
   Wuur_the_Sandcomber:
-    id:            4383
-    species:       blue_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         4383
+    species:    blue_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -2150,11 +2150,11 @@ templates:
           item:   quus
 
   Yarr_the_Pearleyed:
-    id:            4467
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         4467
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword

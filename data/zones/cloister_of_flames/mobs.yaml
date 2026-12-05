@@ -3,12 +3,12 @@
 templates:
 
   Fire_Elemental_T:
-    id:            6137
-    display_name:  Fire_Elemental
-    species:       fire_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 17
+    id:           6137
+    display_name: Fire_Elemental
+    species:      fire_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_fire
     attributes:
       combat:
         skill: staff

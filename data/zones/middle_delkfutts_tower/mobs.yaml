@@ -3,10 +3,10 @@
 templates:
 
   Banshee:
-    id:            338
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         338
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -103,10 +103,10 @@ templates:
           item:   maple_shield
 
   Evil_Spirit_MDT:
-    id:            6506
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6506
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -137,11 +137,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Gerwitzs_Scythe:
-    id:            1502
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    evil_weapon
+    id:         1502
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: scythe
@@ -487,10 +487,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -607,9 +607,9 @@ templates:
           item:   vial_of_mercury
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -637,10 +637,10 @@ templates:
           item:   light_cluster
 
   Magic_Jar:
-    id:            2477
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2477
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -666,10 +666,10 @@ templates:
         magic_pot_shard: 0
 
   Magic_Pot:
-    id:            2480
-    species:       magic_pot
-    spell_list_id: 3
-    skill_list:    magic_pot
+    id:         2480
+    species:    magic_pot
+    spell_list: beastmen_rdm
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -921,10 +921,10 @@ templates:
           item:   maple_shield
 
   Scythe_Victim_blm:
-    id:            6564
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6564
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: dagger
@@ -998,9 +998,9 @@ templates:
         bat_wing: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

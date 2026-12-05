@@ -3,11 +3,11 @@
 templates:
 
   Ancient_Vessel:
-    id:            128
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    magic_pot
+    id:         128
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -67,10 +67,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Antesignanus:
-    id:            166
-    species:       antica
-    spell_list_id: 4
-    skill_list:    antica
+    id:         166
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -177,11 +177,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Legatus:
-    id:            178
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         178
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -249,11 +249,11 @@ templates:
       steal: gold_beastcoin
 
   Antican_Praefectus:
-    id:            180
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         180
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -285,11 +285,11 @@ templates:
       steal: gold_beastcoin
 
   Antican_Praetor:
-    id:            181
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         181
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -324,10 +324,10 @@ templates:
       steal: gold_beastcoin
 
   Antican_Princeps:
-    id:            182
-    species:       antica
-    spell_list_id: 4
-    skill_list:    antica
+    id:         182
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -362,11 +362,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Proconsul:
-    id:            183
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         183
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -397,10 +397,10 @@ templates:
           item:   scroll_of_stonega_iii
 
   Antican_Quaestor:
-    id:            184
-    species:       antica
-    spell_list_id: 21
-    skill_list:    antica
+    id:         184
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -437,10 +437,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Signifer:
-    id:            188
-    species:       antica
-    spell_list_id: 21
-    skill_list:    antica
+    id:         188
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -566,11 +566,11 @@ templates:
         type: [scripted]
 
   Centurio_X-I:
-    id:            674
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         674
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -617,11 +617,11 @@ templates:
           item:   chunk_of_adaman_ore
 
   Centurio_XX-I:
-    id:            6902
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         6902
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -641,11 +641,11 @@ templates:
         type: [scripted]
 
   Diamond_Daig:
-    id:            1033
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    beetle
+    id:         1033
+    species:    beetle
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: beetle
     attributes:
       combat:
         skill: great_sword
@@ -795,11 +795,11 @@ templates:
         beetle_jaw:   0
 
   Honor:
-    id:            1987
-    species:       sea_monk
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    sea_monk
+    id:         1987
+    species:    sea_monk
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -954,11 +954,11 @@ templates:
         type: [scripted]
 
   Princeps_IV-XLV:
-    id:            3193
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         3193
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -978,11 +978,11 @@ templates:
         type: [scripted]
 
   Proconsul_XII:
-    id:            3201
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         3201
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -1177,11 +1177,11 @@ templates:
           item:   chunk_of_adaman_ore
 
   Sand_Digger:
-    id:            3453
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3453
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1210,11 +1210,11 @@ templates:
         chunk_of_zinc_ore:   0
 
   Sand_Eater:
-    id:            3454
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3454
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1444,11 +1444,11 @@ templates:
         type: [scripted]
 
   Triarius_IV-XIV:
-    id:            3999
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         3999
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff

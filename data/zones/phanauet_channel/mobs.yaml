@@ -163,11 +163,11 @@ templates:
         vial_of_slime_oil: 0
 
   Orcs_Wyvern:
-    id:            3048
-    species:       blue_wyvern
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    mob_wyvern
+    id:         3048
+    species:    blue_wyvern
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -248,11 +248,11 @@ templates:
         crab_shell:              0
 
   Stubborn_Dredvodd:
-    id:            3796
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    orc_drg
+    id:         3796
+    species:    orc
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -319,9 +319,9 @@ templates:
         crab_shell:              0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -351,11 +351,11 @@ templates:
           item:   lightning_cluster
 
   Vodyanoi:
-    id:            4242
-    species:       doomed
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    doomed
+    id:         4242
+    species:    doomed
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: doomed
     attributes:
       combat:
         skill: axe
@@ -388,9 +388,9 @@ templates:
           item:   war_hose
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

@@ -181,9 +181,9 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         throw std::runtime_error(fmt::format("template '{}' declares reserved pool id 0", key));
     }
 
-    if (source.spells && source.spell_list_id)
+    if (source.spells && source.spell_list)
     {
-        throw std::runtime_error(fmt::format("template '{}' names its own spells and a spell_list_id", key));
+        throw std::runtime_error(fmt::format("template '{}' sets both spells and spell_list", key));
     }
 
     if (source.spells && source.spells->empty())
@@ -220,7 +220,7 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .Species     = yaml::resolveEnum(source.species),
         .Type        = yaml::resolveFlags(source.type),
         .RoamFlags   = yaml::resolveFlags(source.roam),
-        .SpellList   = source.spell_list_id.value_or(0),
+        .SpellList   = yaml::resolveEnum(source.spell_list),
         .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
         .Spells      = source.spells.value_or(std::vector<std::string>{}),
         .Skills      = std::move(skills),

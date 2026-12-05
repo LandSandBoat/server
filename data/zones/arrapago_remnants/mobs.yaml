@@ -265,11 +265,11 @@ templates:
           item:   stratus_cell
 
   Deviate_Bhoot:
-    id:            1015
-    species:       bhoot
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    bhoot
+    id:         1015
+    species:    bhoot
+    type:       [notorious]
+    spell_list: undead
+    skill_list: bhoot
     attributes:
       combat:
         skill: staff
@@ -343,10 +343,10 @@ templates:
         type: [scripted]
 
   Gespenst:
-    id:            1505
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1505
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -428,10 +428,10 @@ templates:
           item:   nimbus_cell
 
   Lamia_Dancer:
-    id:            2328
-    species:       lamiae
-    spell_list_id: 33
-    skill_list:    lamiae
+    id:         2328
+    species:    lamiae
+    spell_list: lamiae_smn
+    skill_list: lamiae
     attributes:
       combat:
         skill: great_sword
@@ -515,10 +515,10 @@ templates:
           item:   opacus_cell
 
   Lamia_Graverobber:
-    id:            2334
-    species:       lamiae
-    spell_list_id: 28
-    skill_list:    lamiae
+    id:         2334
+    species:    lamiae
+    spell_list: undead
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -544,9 +544,9 @@ templates:
           item:   spissatus_cell
 
   Lamias_Elemental:
-    id:            2359
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         2359
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -563,10 +563,10 @@ templates:
         type: [scripted]
 
   Merrow_Chantress:
-    id:            2619
-    species:       merrow
-    spell_list_id: 6
-    skill_list:    merrow
+    id:         2619
+    species:    merrow
+    spell_list: beastmen_brd
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -648,10 +648,10 @@ templates:
           item:   spissatus_cell
 
   Merrow_Shadowdancer:
-    id:            2627
-    species:       merrow
-    spell_list_id: 3
-    skill_list:    merrow
+    id:         2627
+    species:    merrow
+    spell_list: beastmen_rdm
+    skill_list: merrow
     attributes:
       combat:
         skill: great_sword
@@ -783,11 +783,11 @@ templates:
           item:   radiatus_cell
 
   Princess_Pudding:
-    id:            3197
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         3197
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -817,10 +817,10 @@ templates:
           item:   spissatus_cell
 
   Psycheflayer:
-    id:            3215
-    species:       soulflayer
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         3215
+    species:    soulflayer
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: scythe
@@ -851,10 +851,10 @@ templates:
           item:   cotton_coin_purse
 
   Qiqirn_Astrologer:
-    id:            3246
-    species:       qiqirn
-    spell_list_id: 21
-    skill_list:    qiqirn
+    id:         3246
+    species:    qiqirn
+    spell_list: beastmen_blm
+    skill_list: qiqirn
     attributes:
       combat:
         skill: katana
@@ -957,11 +957,11 @@ templates:
       steal: cumulus_cell
 
   Qutrub_drk:
-    id:            3294
-    display_name:  Qutrub
-    species:       qutrub
-    spell_list_id: 5
-    skill_list:    qutrub_1
+    id:           3294
+    display_name: Qutrub
+    species:      qutrub
+    spell_list:   beastmen_drk
+    skill_list:   qutrub_1
     attributes:
       combat:
         skill: axe
@@ -985,11 +985,11 @@ templates:
           item:   castellanus_cell
 
   Reserve_Draugar_AR_blm:
-    id:            3355
-    display_name:  Reserve_Draugar
-    species:       draugar
-    spell_list_id: 21
-    skill_list:    bloody_bones_2
+    id:           3355
+    display_name: Reserve_Draugar
+    species:      draugar
+    spell_list:   beastmen_blm
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1056,11 +1056,11 @@ templates:
           item:   humilus_cell
 
   Reserve_Draugar_AR_drk:
-    id:            5193
-    display_name:  Reserve_Draugar
-    species:       draugar
-    spell_list_id: 5
-    skill_list:    bloody_bones_2
+    id:           5193
+    display_name: Reserve_Draugar
+    species:      draugar
+    spell_list:   beastmen_drk
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1199,10 +1199,10 @@ templates:
           item:   pileus_cell
 
   Vile_Wahzil:
-    id:            4233
-    species:       imp
-    spell_list_id: 21
-    skill_list:    soulflayer
+    id:         4233
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: soulflayer
     attributes:
       combat:
         skill: scythe

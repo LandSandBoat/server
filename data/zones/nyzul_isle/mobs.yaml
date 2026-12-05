@@ -52,10 +52,10 @@ templates:
           item:   wyvern_wing
 
   Alexander_Image:
-    id:            7088
-    species:       alexander
-    type:          [notorious, called, battlefield]
-    spell_list_id: 547
+    id:         7088
+    species:    alexander
+    type:       [notorious, called, battlefield]
+    spell_list: alexander_image
     attributes:
       combat:
         skill: club
@@ -77,12 +77,12 @@ templates:
         hp: 2050
 
   Alexander_NP:
-    id:            82
-    display_name:  Alexander
-    species:       alexander
-    type:          [notorious, event]
-    spell_list_id: 214
-    skill_list:    alexander
+    id:           82
+    display_name: Alexander
+    species:      alexander
+    type:         [notorious, event]
+    spell_list:   alexander_np
+    skill_list:   alexander
     attributes:
       combat:
         skill: club
@@ -102,12 +102,12 @@ templates:
         type: [scripted]
 
   Alexander_WTC:
-    id:            7087
-    display_name:  Alexander
-    species:       alexander
-    type:          [notorious, battlefield]
-    spell_list_id: 546
-    skill_list:    alexander
+    id:           7087
+    display_name: Alexander
+    species:      alexander
+    type:         [notorious, battlefield]
+    spell_list:   alexander_wtc
+    skill_list:   alexander
     attributes:
       combat:
         skill: club
@@ -223,11 +223,11 @@ templates:
           item:   scorpion_shell
 
   Amnaf_Psycheflayer:
-    id:            5310
-    species:       soulflayer
-    type:          [notorious, event]
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         5310
+    species:    soulflayer
+    type:       [notorious, event]
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: scythe
@@ -247,11 +247,11 @@ templates:
         mp: 999
 
   Amnaf_blu:
-    id:            110
-    species:       humes
-    type:          [notorious, event]
-    spell_list_id: 212
-    skill_list:    amnaf_blu
+    id:         110
+    species:    humes
+    type:       [notorious, event]
+    spell_list: amnaf_blu
+    skill_list: amnaf_blu
     attributes:
       combat:
         skill: sword
@@ -296,11 +296,11 @@ templates:
         base_damage_multiplier: 150
 
   Anise_Custard:
-    id:            159
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         159
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -439,11 +439,11 @@ templates:
         type: [scripted]
 
   Argus:
-    id:            228
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         228
+    species:    hecteye
+    type:       [notorious]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -489,11 +489,11 @@ templates:
         type: [scripted]
 
   Asphyxiated_Amsel:
-    id:            267
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         267
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -520,11 +520,11 @@ templates:
           item:   luminicloth
 
   Balrahn:
-    id:            334
-    species:       ephramadian
-    type:          [notorious, battlefield]
-    spell_list_id: 538
-    skill_list:    soulflayer_nm
+    id:         334
+    species:    ephramadian
+    type:       [notorious, battlefield]
+    spell_list: balrahn
+    skill_list: soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -567,10 +567,10 @@ templates:
         type: [scripted]
 
   Bat_Eye:
-    id:            374
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         374
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -654,10 +654,10 @@ templates:
         type: [scripted]
 
   Bhoot_NI:
-    id:            6514
-    species:       bhoot
-    spell_list_id: 28
-    skill_list:    bhoot
+    id:         6514
+    species:    bhoot
+    spell_list: undead
+    skill_list: bhoot
     attributes:
       combat:
         skill: club
@@ -681,10 +681,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Black_Pudding:
-    id:            437
-    species:       flan
-    spell_list_id: 21
-    skill_list:    flan
+    id:         437
+    species:    flan
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -852,11 +852,11 @@ templates:
           item:   buffalo_hide
 
   Boroka:
-    id:            513
-    species:       hippogryph
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    hippogryph_nm
+    id:         513
+    species:    hippogryph
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: hippogryph_nm
     attributes:
       combat:
         skill: dagger
@@ -992,11 +992,11 @@ templates:
         type: [scripted]
 
   Burned_Bergmann:
-    id:            585
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         585
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1023,11 +1023,11 @@ templates:
           item:   luminicloth
 
   Byakko:
-    id:            592
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
-    skill_list:    byakko
+    id:         592
+    species:    legendary_tigers
+    type:       [notorious]
+    spell_list: byakko
+    skill_list: byakko
     attributes:
       combat:
         skill:    scythe
@@ -1107,11 +1107,11 @@ templates:
           item:   malboro_vine
 
   Caraway_Custard:
-    id:            635
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         635
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -1301,11 +1301,11 @@ templates:
         type: [scripted]
 
   Cinnamon_Custard:
-    id:            728
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         728
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -1327,11 +1327,11 @@ templates:
         type: [scripted]
 
   Crushed_Krause:
-    id:            845
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         845
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1358,11 +1358,11 @@ templates:
           item:   luminicloth
 
   Cumin_Custard:
-    id:            860
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         860
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -1384,11 +1384,11 @@ templates:
         type: [scripted]
 
   Cwn_Cyrff:
-    id:            876
-    species:       hound
-    type:          [notorious]
-    spell_list_id: 104
-    skill_list:    hound_2
+    id:         876
+    species:    hound
+    type:       [notorious]
+    spell_list: cwn_cyrff
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1521,11 +1521,11 @@ templates:
         raptor_skin: 0
 
   Demonic_Tiphia:
-    id:            979
-    species:       yellow_bee
-    type:          [notorious]
-    spell_list_id: 98
-    skill_list:    demonic_tiphia
+    id:         979
+    species:    yellow_bee
+    type:       [notorious]
+    spell_list: demonic_tiphia
+    skill_list: demonic_tiphia
     attributes:
       combat:
         skill: club
@@ -1570,11 +1570,11 @@ templates:
         type: [scripted]
 
   Diamond_Daig:
-    id:            1033
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    beetle
+    id:         1033
+    species:    beetle
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: beetle
     attributes:
       combat:
         skill: great_sword
@@ -1683,10 +1683,10 @@ templates:
         type: [scripted]
 
   Draugar:
-    id:            1110
-    species:       draugar
-    spell_list_id: 21
-    skill_list:    bloody_bones_2
+    id:         1110
+    species:    draugar
+    spell_list: beastmen_blm
+    skill_list: bloody_bones_2
     attributes:
       combat:
         skill: staff
@@ -1860,10 +1860,10 @@ templates:
           item:   revival_tree_root
 
   Ebony_Pudding:
-    id:            1170
-    species:       flan
-    spell_list_id: 430
-    skill_list:    flan
+    id:         1170
+    species:    flan
+    spell_list: ebony_pudding
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -1909,11 +1909,11 @@ templates:
         type: [scripted]
 
   Elel:
-    id:            1196
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    corse
+    id:         1196
+    species:    corse
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -2028,10 +2028,10 @@ templates:
           item:   crawler_egg
 
   Eriri_Samariri:
-    id:            1254
-    species:       red_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         1254
+    species:    red_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -2155,10 +2155,10 @@ templates:
           item:   bomb_arm
 
   Friars_Lantern:
-    id:            1426
-    species:       bomb
-    spell_list_id: 17
-    skill_list:    bomb
+    id:         1426
+    species:    bomb
+    spell_list: elemental_fire
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -2325,11 +2325,11 @@ templates:
           item:   handful_of_almonds
 
   Genbu:
-    id:            1491
-    species:       legendary_adamantoise
-    type:          [notorious]
-    spell_list_id: 24
-    skill_list:    genbu
+    id:         1491
+    species:    legendary_adamantoise
+    type:       [notorious]
+    spell_list: genbu
+    skill_list: genbu
     attributes:
       combat:
         skill:    scythe
@@ -2377,11 +2377,11 @@ templates:
         type: [scripted]
 
   Ginger_Custard:
-    id:            1604
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         1604
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -2589,10 +2589,10 @@ templates:
         undead_skin: 0
 
   Heraldic_Imp:
-    id:            1933
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         1933
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: axe
@@ -2680,11 +2680,11 @@ templates:
         type: [scripted]
 
   Hovering_Hotpot:
-    id:            5841
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list:    hovering_hotpot
+    id:         5841
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: hovering_hotpot
     attributes:
       combat:
         skill: scythe
@@ -2749,10 +2749,10 @@ templates:
         type: [scripted]
 
   Imp:
-    id:            2065
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2065
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -2938,11 +2938,11 @@ templates:
           item:   bag_of_tree_cuttings
 
   Juggler_Hecatomb:
-    id:            2165
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         2165
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -3031,11 +3031,11 @@ templates:
         type: [scripted]
 
   King_Arthro:
-    id:            2254
-    species:       crab
-    type:          [notorious]
-    spell_list_id: 79
-    skill_list:    crab_3
+    id:         2254
+    species:    crab
+    type:       [notorious]
+    spell_list: king_arthro
+    skill_list: crab_3
     attributes:
       combat:
         skill: staff
@@ -3283,11 +3283,11 @@ templates:
         type: [scripted]
 
   Lizardtrap:
-    id:            5188
-    species:       flytrap
-    type:          [notorious]
-    spell_list_id: 303
-    skill_list:    flytrap
+    id:         5188
+    species:    flytrap
+    type:       [notorious]
+    spell_list: lizardtrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -3410,11 +3410,11 @@ templates:
         type: [scripted]
 
   Lord_of_Onzozo:
-    id:            2439
-    species:       sea_monk
-    type:          [notorious]
-    spell_list_id: 152
-    skill_list:    sea_monk
+    id:         2439
+    species:    sea_monk
+    type:       [notorious]
+    spell_list: lord_of_onzozo
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -3434,11 +3434,11 @@ templates:
         type: [scripted]
 
   Lumber_Jack:
-    id:            2450
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 56
-    skill_list:    beetle
+    id:         2450
+    species:    beetle
+    type:       [notorious]
+    spell_list: lumber_jack
+    skill_list: beetle
     attributes:
       combat:
         skill: scythe
@@ -3460,10 +3460,10 @@ templates:
         type: [scripted]
 
   Magic_Flagon_NI:
-    id:            6599
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         6599
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -3534,11 +3534,11 @@ templates:
           item:   bag_of_fruit_seeds
 
   Maltha:
-    id:            2498
-    species:       slime
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    slime_1
+    id:         2498
+    species:    slime
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: slime_1
     attributes:
       combat:
         skill: scythe
@@ -3662,11 +3662,11 @@ templates:
         type: [scripted]
 
   Mint_Custard:
-    id:            2676
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         2676
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -3717,11 +3717,11 @@ templates:
           item:   thundermelon
 
   Mokka:
-    id:            2713
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2713
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -3739,11 +3739,11 @@ templates:
         type: [scripted]
 
   Mokke:
-    id:            2714
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2714
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -3761,11 +3761,11 @@ templates:
         type: [scripted]
 
   Mokku:
-    id:            2715
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2715
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -3807,11 +3807,11 @@ templates:
         vial_of_slime_oil: 0
 
   Mucoid_Mass:
-    id:            4574
-    species:       slime
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    slime_1
+    id:         4574
+    species:    slime
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: slime_1
     attributes:
       combat:
         skill: scythe
@@ -3830,11 +3830,11 @@ templates:
         type: [scripted]
 
   Mycophile:
-    id:            2784
-    species:       funguar
-    type:          [notorious]
-    spell_list_id: 99
-    skill_list:    funguar
+    id:         2784
+    species:    funguar
+    type:       [notorious]
+    spell_list: mycophile
+    skill_list: funguar
     attributes:
       combat:
         skill: axe
@@ -3895,11 +3895,11 @@ templates:
         type: [scripted]
 
   Nightmare_Vase:
-    id:            2873
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2873
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -3954,11 +3954,11 @@ templates:
         type: [scripted]
 
   Noble_Mold:
-    id:            2898
-    species:       funguar
-    type:          [notorious]
-    spell_list_id: 15
-    skill_list:    funguar
+    id:         2898
+    species:    funguar
+    type:       [notorious]
+    spell_list: elemental_water
+    skill_list: funguar
     attributes:
       combat:
         skill: staff
@@ -3977,11 +3977,11 @@ templates:
         type: [scripted]
 
   Nocuous_Weapon:
-    id:            4567
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         4567
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: club
@@ -4111,11 +4111,11 @@ templates:
         type: [scripted]
 
   Nutmeg_Custard:
-    id:            2925
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         2925
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -4219,10 +4219,10 @@ templates:
         bat_wing: 0
 
   Ominous_Weapon_NI:
-    id:            6594
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         6594
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -4292,10 +4292,10 @@ templates:
         flytrap_leaf: 0
 
   Oriri_Samariri:
-    id:            3053
-    species:       red_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         3053
+    species:    red_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -4336,11 +4336,11 @@ templates:
         type: [scripted]
 
   Panzer_Percival:
-    id:            3095
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    beetle
+    id:         3095
+    species:    beetle
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: beetle
     attributes:
       combat:
         skill: sword
@@ -4511,11 +4511,11 @@ templates:
         giant_bird_feather: 0
 
   Phanduron_the_Condemned:
-    id:            3125
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         3125
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -4549,10 +4549,10 @@ templates:
         type: [scripted]
 
   Poroggo_Gent:
-    id:            3181
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         3181
+    species:    green_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -4577,10 +4577,10 @@ templates:
         poroggo_hat: 0
 
   Psycheflayer:
-    id:            3215
-    species:       soulflayer
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         3215
+    species:    soulflayer
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: scythe
@@ -4660,11 +4660,11 @@ templates:
         flytrap_leaf: 0
 
   Pulverized_Pfeffer:
-    id:            3226
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3226
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -4831,11 +4831,11 @@ templates:
         base_damage_multiplier: 150
 
   Raubahn:
-    id:            3327
-    species:       humes
-    type:          [notorious, battlefield, event]
-    spell_list_id: 1
-    skill_list:    raubahn
+    id:         3327
+    species:    humes
+    type:       [notorious, battlefield, event]
+    spell_list: default_buff
+    skill_list: raubahn
     attributes:
       combat:
         skill: dagger
@@ -4855,10 +4855,10 @@ templates:
         type: [scripted]
 
   Razfahd:
-    id:            3332
-    species:       alexander
-    type:          [notorious, event]
-    spell_list_id: 214
+    id:         3332
+    species:    alexander
+    type:       [notorious, event]
+    spell_list: alexander_np
     attributes:
       combat:
         skill: sword
@@ -4877,11 +4877,11 @@ templates:
         type: [scripted]
 
   Roc:
-    id:            3376
-    species:       roc
-    type:          [notorious]
-    spell_list_id: 45
-    skill_list:    nm_rocs
+    id:         3376
+    species:    roc
+    type:       [notorious]
+    spell_list: roc_brd
+    skill_list: nm_rocs
     attributes:
       combat:
         skill:    club
@@ -4995,11 +4995,11 @@ templates:
           item:   lizard_skin
 
   Seiryu:
-    id:            3540
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
-    skill_list:    seiryu
+    id:         3540
+    species:    legendary_wyvern
+    type:       [notorious]
+    spell_list: seiryu
+    skill_list: seiryu
     attributes:
       combat:
         skill:    scythe
@@ -5022,11 +5022,11 @@ templates:
         type: [scripted]
 
   Sekhmet:
-    id:            5537
-    species:       coeurl
-    type:          [notorious]
-    spell_list_id: 137
-    skill_list:    sekhmet
+    id:         5537
+    species:    coeurl
+    type:       [notorious]
+    spell_list: sekhmet
+    skill_list: sekhmet
     attributes:
       combat:
         skill: dagger
@@ -5049,11 +5049,11 @@ templates:
         type: [scripted]
 
   Serket:
-    id:            3549
-    species:       great_scorpion
-    type:          [notorious]
-    spell_list_id: 46
-    skill_list:    serket
+    id:         3549
+    species:    great_scorpion
+    type:       [notorious]
+    spell_list: serket
+    skill_list: serket
     attributes:
       combat:
         skill:    scythe
@@ -5159,11 +5159,11 @@ templates:
         vial_of_slime_oil: 0
 
   Shadow_Eye:
-    id:            3576
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3576
+    species:    ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -5275,11 +5275,11 @@ templates:
         type: [scripted]
 
   Simurgh:
-    id:            3630
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 45
-    skill_list:    nm_rocs
+    id:         3630
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: roc_brd
+    skill_list: nm_rocs
     attributes:
       combat:
         skill:    axe
@@ -5412,11 +5412,11 @@ templates:
         type: [scripted]
 
   Skull_of_Pride:
-    id:            3658
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         3658
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -5435,11 +5435,11 @@ templates:
         type: [scripted]
 
   Skull_of_Sloth:
-    id:            3659
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         3659
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -5500,11 +5500,11 @@ templates:
         type: [scripted]
 
   Smothered_Schmidt:
-    id:            3680
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3680
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -5531,11 +5531,11 @@ templates:
           item:   luminicloth
 
   Southern_Shadow:
-    id:            3709
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    shadow_3
+    id:         3709
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_3
     attributes:
       combat:
         skill: great_sword
@@ -5787,11 +5787,11 @@ templates:
         handful_of_fish_scales:  0
 
   Suzaku:
-    id:            3816
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
-    skill_list:    suzaku
+    id:         3816
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: suzaku
+    skill_list: suzaku
     attributes:
       combat:
         skill:    sword
@@ -5895,11 +5895,11 @@ templates:
         undead_skin: 0
 
   Taisaijin:
-    id:            3839
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 81
-    skill_list:    hecteyes
+    id:         3839
+    species:    hecteye
+    type:       [notorious]
+    spell_list: taisaijin
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -5969,10 +5969,10 @@ templates:
         type: [scripted]
 
   Thousand_Eyes_NI:
-    id:            6392
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         6392
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -6213,10 +6213,10 @@ templates:
           item:   slice_of_hare_meat
 
   Uriri_Samariri:
-    id:            4108
-    species:       red_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         4108
+    species:    red_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -6262,11 +6262,11 @@ templates:
         insect_wing: 0
 
   Vanilla_Custard:
-    id:            4200
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         4200
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -6287,10 +6287,10 @@ templates:
         type: [scripted]
 
   Vile_Ineef:
-    id:            4231
-    species:       soulflayer
-    spell_list_id: 21
-    skill_list:    soulflayer
+    id:         4231
+    species:    soulflayer
+    spell_list: beastmen_blm
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -6308,10 +6308,10 @@ templates:
         type: [scripted]
 
   Vile_Wahdaha:
-    id:            4232
-    species:       soulflayer
-    spell_list_id: 21
-    skill_list:    soulflayer
+    id:         4232
+    species:    soulflayer
+    spell_list: beastmen_blm
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -6331,10 +6331,10 @@ templates:
         type: [scripted]
 
   Vile_Yabeewa:
-    id:            4234
-    species:       soulflayer
-    spell_list_id: 21
-    skill_list:    soulflayer
+    id:         4234
+    species:    soulflayer
+    spell_list: beastmen_blm
+    skill_list: soulflayer
     attributes:
       combat:
         skill: axe
@@ -6432,11 +6432,11 @@ templates:
         black_tiger_hide: 0
 
   Wake_Warder_Wanda:
-    id:            5741
-    species:       crab
-    type:          [notorious]
-    spell_list_id: 151
-    skill_list:    wake_warder_wanda
+    id:         5741
+    species:    crab
+    type:       [notorious]
+    spell_list: wake_warder_wanda
+    skill_list: wake_warder_wanda
     attributes:
       combat:
         skill: great_sword
@@ -6510,11 +6510,11 @@ templates:
           item:   wamoura_cocoon
 
   Waraxe_Beak:
-    id:            4287
-    species:       cockatrice
-    type:          [notorious]
-    spell_list_id: 55
-    skill_list:    cockatrice
+    id:         4287
+    species:    cockatrice
+    type:       [notorious]
+    spell_list: waraxe_beak
+    skill_list: cockatrice
     attributes:
       combat:
         skill: staff
@@ -6623,11 +6623,11 @@ templates:
         type: [scripted]
 
   Wounded_Wurfel:
-    id:            4378
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         4378
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff

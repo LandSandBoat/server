@@ -145,11 +145,11 @@ templates:
         base_damage_multiplier: 166
 
   Chekochuk:
-    id:            707
-    species:       moblin
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         707
+    species:    moblin
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -173,11 +173,11 @@ templates:
         hp: 2200
 
   Elvaan_Automaton:
-    id:            1206
-    species:       elvaan
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    adamantoise
+    id:         1206
+    species:    elvaan
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -199,11 +199,11 @@ templates:
         mp: 3000
 
   Fantoccini:
-    id:            1296
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    humanoid_hume
+    id:         1296
+    species:    humes
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: humanoid_hume
     attributes:
       render:
         look:
@@ -221,11 +221,11 @@ templates:
         mp: 8000
 
   Fantoccini_Automaton:
-    id:            1297
-    species:       automaton
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    automaton_harlequin
+    id:         1297
+    species:    automaton
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: automaton_harlequin
     attributes:
       combat:
         skill: axe
@@ -246,11 +246,11 @@ templates:
         mp: 8000
 
   Fantoccini_Avatar:
-    id:            1298
-    species:       carbuncle
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    avatar_carbuncle
+    id:         1298
+    species:    carbuncle
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -318,11 +318,11 @@ templates:
         hp: 750
 
   Galkan_Automaton:
-    id:            1452
-    species:       galks
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    adamantoise
+    id:         1452
+    species:    galks
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
+    skill_list: adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -344,10 +344,10 @@ templates:
         mp: 3600
 
   Gloom_Phantom:
-    id:            6160
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 1
+    id:         6160
+    species:    goblin
+    type:       [notorious]
+    spell_list: default_buff
     attributes:
       combat:
         skill: hand_to_hand
@@ -365,11 +365,11 @@ templates:
         type: [scripted]
 
   Hume_Automaton:
-    id:            2006
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    adamantoise
+    id:         2006
+    species:    humes
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -389,10 +389,10 @@ templates:
         mp: 3000
 
   Jabbos:
-    id:            6161
-    species:       galks
-    type:          [notorious]
-    spell_list_id: 1
+    id:         6161
+    species:    galks
+    type:       [notorious]
+    spell_list: default_buff
     attributes:
       combat:
         skill: hand_to_hand
@@ -419,11 +419,11 @@ templates:
     allegiance: player
 
   Mithran_Automaton:
-    id:            2680
-    species:       mithra
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    adamantoise
+    id:         2680
+    species:    mithra
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
+    skill_list: adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -445,11 +445,11 @@ templates:
         mp: 2900
 
   Moblin_Clergyman:
-    id:            2688
-    species:       moblin
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2688
+    species:    moblin
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -493,11 +493,11 @@ templates:
         hp: 3800
 
   Moblin_Wisewoman:
-    id:            2707
-    species:       moblin
-    type:          [battlefield]
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2707
+    species:    moblin
+    type:       [battlefield]
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -519,11 +519,11 @@ templates:
         mp: 2500
 
   Movamuq:
-    id:            2766
-    species:       moblin
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2766
+    species:    moblin
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -574,11 +574,11 @@ templates:
         hp: 2400
 
   Tarutaru_Automaton:
-    id:            3850
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    adamantoise
+    id:         3850
+    species:    tarutaru
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -600,11 +600,11 @@ templates:
         mp: 2000
 
   Trikotrak:
-    id:            4005
-    species:       moblin
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         4005
+    species:    moblin
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -628,11 +628,11 @@ templates:
         hp: 2300
 
   Twilotak:
-    id:            4057
-    species:       moblin
-    type:          [battlefield]
-    spell_list_id: 5
-    skill_list:    moblin
+    id:         4057
+    species:    moblin
+    type:       [battlefield]
+    spell_list: beastmen_drk
+    skill_list: moblin
     attributes:
       combat:
         skill: axe

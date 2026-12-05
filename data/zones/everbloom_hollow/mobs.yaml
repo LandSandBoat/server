@@ -43,9 +43,9 @@ templates:
         type: [scripted]
 
   Aragoneu_Knight:
-    id:            208
-    species:       elvaan
-    spell_list_id: 4
+    id:         208
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -70,11 +70,11 @@ templates:
         type: [scripted]
 
   Arch_Ahriman:
-    id:            224
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         224
+    species:    ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -109,11 +109,11 @@ templates:
         type: [scripted]
 
   Bostillette:
-    id:            5788
-    species:       orcish_warmachine
-    type:          [notorious]
-    spell_list_id: 84
-    skill_list:    orcish_warmachine
+    id:         5788
+    species:    orcish_warmachine
+    type:       [notorious]
+    spell_list: death_clan_destroyer
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -252,11 +252,11 @@ templates:
         type: [scripted]
 
   Excenmille_S:
-    id:            5786
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    trion
+    id:         5786
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: trion
     attributes:
       combat:
         skill: sword
@@ -275,11 +275,11 @@ templates:
     allegiance: player
 
   Fangmonger_Colossus:
-    id:            5785
-    species:       goblin_statue
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    dynamis_statue_orc
+    id:         5785
+    species:    goblin_statue
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -357,11 +357,11 @@ templates:
         type: [scripted]
 
   Five_Moons:
-    id:            1349
-    species:       galks
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    gowam
+    id:         1349
+    species:    galks
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: gowam
     attributes:
       combat:
         skill: scythe
@@ -552,9 +552,9 @@ templates:
         type: [scripted]
 
   Iron_Ram_Knight:
-    id:            2103
-    species:       elvaan
-    spell_list_id: 4
+    id:         2103
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -613,11 +613,11 @@ templates:
         type: [scripted]
 
   King_Arthro:
-    id:            2254
-    species:       crab
-    type:          [notorious]
-    spell_list_id: 79
-    skill_list:    crab_3
+    id:         2254
+    species:    crab
+    type:       [notorious]
+    spell_list: king_arthro
+    skill_list: crab_3
     attributes:
       combat:
         skill: staff
@@ -768,11 +768,11 @@ templates:
         type: [scripted]
 
   Maxcimille:
-    id:            5787
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    trion
+    id:         5787
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: trion
     attributes:
       combat:
         skill: sword
@@ -931,10 +931,10 @@ templates:
         type: [scripted]
 
   Nickel_Quadav:
-    id:            2837
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2837
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -977,9 +977,9 @@ templates:
         type: [scripted]
 
   Norvallen_Knight:
-    id:            2909
-    species:       elvaan
-    spell_list_id: 4
+    id:         2909
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1004,12 +1004,12 @@ templates:
         type: [scripted]
 
   One-eyed_Gwajboj_S:
-    id:            6759
-    display_name:  One-eyed_Gwajboj
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:           6759
+    display_name: One-eyed_Gwajboj
+    species:      orc
+    type:         [notorious]
+    spell_list:   beastmen_pld
+    skill_list:   orc
     attributes:
       combat:
         skill: sword
@@ -1107,10 +1107,10 @@ templates:
         type: [scripted]
 
   Orcish_Hexspinner_past:
-    id:            5558
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         5558
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1147,10 +1147,10 @@ templates:
         type: [scripted]
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1185,10 +1185,10 @@ templates:
         type: [scripted]
 
   Orcish_Trooper_past:
-    id:            6284
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         6284
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1349,9 +1349,9 @@ templates:
         type: [scripted]
 
   Rongelouts_N_Distaud:
-    id:            3389
-    species:       elvaan
-    spell_list_id: 4
+    id:         3389
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1392,9 +1392,9 @@ templates:
         type: [scripted]
 
   Royal_Guard:
-    id:            3403
-    species:       elvaan
-    spell_list_id: 4
+    id:         3403
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1440,9 +1440,9 @@ templates:
         type: [scripted]
 
   Royal_Knight:
-    id:            3405
-    species:       elvaan
-    spell_list_id: 4
+    id:         3405
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1467,11 +1467,11 @@ templates:
         type: [scripted]
 
   Ruby_Quadav:
-    id:            3410
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         3410
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1731,10 +1731,10 @@ templates:
         type: [scripted]
 
   Yagudo_Abbot_outdoor_S:
-    id:            6264
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         6264
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1753,10 +1753,10 @@ templates:
         type: [scripted]
 
   Yagudo_Missionary:
-    id:            4433
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4433
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger

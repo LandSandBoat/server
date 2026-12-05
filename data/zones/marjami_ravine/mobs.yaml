@@ -55,9 +55,9 @@ templates:
         respawn: 300
 
   Crackling_Ungeweder:
-    id:            4767
-    species:       ungeweder
-    spell_list_id: 17
+    id:         4767
+    species:    ungeweder
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -77,10 +77,10 @@ templates:
         mp: 9999
 
   Diffident_Heartwing:
-    id:            4963
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         4963
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -373,11 +373,11 @@ templates:
         respawn: 300
 
   Mligni-Vorgut:
-    id:            6937
-    species:       blue_velkk
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    velkk
+    id:         6937
+    species:    blue_velkk
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -435,11 +435,11 @@ templates:
         respawn: 300
 
   Podarge:
-    id:            6936
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         6936
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -734,10 +734,10 @@ templates:
         type: [scripted]
 
   Velkk_Inquisitor:
-    id:            4992
-    species:       blue_velkk
-    spell_list_id: 21
-    skill_list:    velkk
+    id:         4992
+    species:    blue_velkk
+    spell_list: beastmen_blm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -756,12 +756,12 @@ templates:
         respawn: 300
 
   Velkk_Inquisitor_TVR:
-    id:            5550
-    display_name:  Velkk_Inquisitor
-    species:       blue_velkk
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    velkk
+    id:           5550
+    display_name: Velkk_Inquisitor
+    species:      blue_velkk
+    type:         [notorious]
+    spell_list:   beastmen_blm
+    skill_list:   velkk
     attributes:
       combat:
         skill: katana

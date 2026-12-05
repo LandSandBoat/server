@@ -100,10 +100,10 @@ templates:
         respawn: 300
 
   Cave_Panopt:
-    id:            5082
-    species:       panopt
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         5082
+    species:    panopt
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club
@@ -124,11 +124,11 @@ templates:
         mp: 999
 
   Conflagrant_Eruca:
-    id:            5088
-    species:       eruca
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    eruca_1
+    id:         5088
+    species:    eruca
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: eruca_1
     attributes:
       combat:
         skill: staff
@@ -144,9 +144,9 @@ templates:
         respawn: 300
 
   Consecrated_Baelfyr:
-    id:            4818
-    species:       baelfyr
-    spell_list_id: 3
+    id:         4818
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -165,9 +165,9 @@ templates:
         mp: 9999
 
   Crestfallen_Baelfyr:
-    id:            4920
-    species:       baelfyr
-    spell_list_id: 3
+    id:         4920
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -312,9 +312,9 @@ templates:
         respawn: 300
 
   Gleeful_Ungeweder:
-    id:            5092
-    species:       ungeweder
-    spell_list_id: 17
+    id:         5092
+    species:    ungeweder
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -370,10 +370,10 @@ templates:
         respawn: 300
 
   Incandescent_Baelfyr:
-    id:            5473
-    species:       baelfyr
-    type:          [notorious]
-    spell_list_id: 3
+    id:         5473
+    species:    baelfyr
+    type:       [notorious]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -691,10 +691,10 @@ templates:
         respawn: 300
 
   Staumarth:
-    id:            4817
-    species:       gefyrst
-    type:          [notorious]
-    spell_list_id: 14
+    id:         4817
+    species:    gefyrst
+    type:       [notorious]
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff

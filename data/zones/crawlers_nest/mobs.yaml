@@ -241,11 +241,11 @@ templates:
         pot_of_honey:  0
 
   Demonic_Tiphia:
-    id:            979
-    species:       yellow_bee
-    type:          [notorious]
-    spell_list_id: 98
-    skill_list:    demonic_tiphia
+    id:         979
+    species:    yellow_bee
+    type:       [notorious]
+    spell_list: demonic_tiphia
+    skill_list: demonic_tiphia
     attributes:
       combat:
         skill: club
@@ -474,9 +474,9 @@ templates:
         agaricus_mushroom: 0
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -1170,9 +1170,9 @@ templates:
     content: abyssea
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -1206,11 +1206,11 @@ templates:
           item:   nest_chest_key
 
   Water_Elemental_SA:
-    id:            5532
-    display_name:  Water_Elemental
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 15
+    id:           5532
+    display_name: Water_Elemental
+    species:      water_elemental
+    type:         [notorious]
+    spell_list:   elemental_water
     attributes:
       combat:
         skill: staff
