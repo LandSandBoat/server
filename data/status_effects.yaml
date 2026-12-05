@@ -330,6 +330,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     negative: weight
     element:  wind
 
@@ -339,6 +340,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     negative: slow
     element:  wind
     sort_key: 100
@@ -349,6 +351,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         fire
     sort_key:        800
@@ -359,6 +362,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         ice
     sort_key:        800
@@ -369,6 +373,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blink
     block:           copy_image
     element:         wind
@@ -380,6 +385,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     overwrite: tier_higher
     element:   earth
     sort_key:  600
@@ -390,6 +396,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         thunder
     sort_key:        800
@@ -400,6 +407,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     element:  water
     sort_key: 650
 
@@ -409,6 +417,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     element:  light
     sort_key: 200
 
@@ -418,6 +427,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     element:  light
     sort_key: 250
 
@@ -427,6 +437,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     element:  light
     sort_key: 700
 
@@ -436,6 +447,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     element:  light
     sort_key: 750
 
@@ -445,6 +457,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: fire
 
   boost:
@@ -453,6 +466,7 @@ status_effects:
       - empathy
       - death
       - on_jobchange
+      - on_level_sync
     element: fire
 
   hundred_fists:
@@ -461,6 +475,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: thunder
 
   manafont:
@@ -469,6 +484,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: water
 
   chainspell:
@@ -477,6 +493,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: thunder
 
   perfect_dodge:
@@ -485,6 +502,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: wind
 
   invincible:
@@ -493,6 +511,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: earth
 
   blood_weapon:
@@ -501,6 +520,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: enfire
     element:         dark
 
@@ -510,6 +530,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: light
 
   eagle_eye_shot:
@@ -518,6 +539,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: thunder
 
   meikyo_shisui:
@@ -526,6 +548,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: thunder
 
   astral_flow:
@@ -534,6 +557,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     element: thunder
 
   berserk:
@@ -543,6 +567,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     element: fire
 
   defender:
@@ -551,6 +576,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     element: earth
 
   aggressor:
@@ -559,6 +585,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   focus:
     id: 59
@@ -567,6 +594,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
 
   dodge:
     id: 60
@@ -575,6 +603,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
 
   counterstance:
     id: 61
@@ -582,6 +611,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   sentinel:
     id: 62
@@ -589,6 +619,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   souleater:
     id: 63
@@ -597,6 +628,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   last_resort:
     id: 64
@@ -605,6 +637,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
 
   sneak_attack:
     id: 65
@@ -612,12 +645,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   copy_image:
     id: 66
     flags:
       - dispelable
       - death
+      - on_level_sync
     remove:   blink
     element:  wind
     sort_key: 50
@@ -628,6 +663,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   warcry:
     id: 68
@@ -635,6 +671,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     remove:   blood_rage
     sort_key: 400
 
@@ -649,6 +686,7 @@ status_effects:
       - invisible
       - detectable
       - logout
+      - on_level_sync
     overwrite: never
     element:   wind
     sort_key:  850
@@ -662,6 +700,7 @@ status_effects:
       - on_zone
       - detectable
       - logout
+      - on_level_sync
     overwrite: never
     element:   wind
     sort_key:  1100
@@ -675,6 +714,7 @@ status_effects:
       - on_zone
       - detectable
       - logout
+      - on_level_sync
     overwrite: never
     element:   wind
     sort_key:  1150
@@ -685,6 +725,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   barrage:
     id: 73
@@ -692,6 +733,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: barrage
 
   holy_circle:
@@ -700,6 +742,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   arcane_circle:
     id: 75
@@ -707,6 +750,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   hide:
     id: 76
@@ -719,6 +763,7 @@ status_effects:
       - invisible
       - detectable
       - logout
+      - on_level_sync
 
   camouflage:
     id: 77
@@ -731,6 +776,7 @@ status_effects:
       - invisible
       - detectable
       - logout
+      - on_level_sync
 
   divine_seal:
     id: 78
@@ -739,6 +785,7 @@ status_effects:
       - death
       - magic_end
       - on_zone
+      - on_level_sync
 
   elemental_seal:
     id: 79
@@ -747,6 +794,7 @@ status_effects:
       - death
       - magic_end
       - on_zone
+      - on_level_sync
 
   str_boost:
     id: 80
@@ -755,6 +803,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: str_down
     element:  fire
 
@@ -765,6 +814,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: dex_down
     element:  thunder
 
@@ -775,6 +825,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: vit_down
     element:  earth
 
@@ -785,6 +836,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: agi_down
     element:  wind
 
@@ -795,6 +847,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: int_down
     element:  ice
 
@@ -805,6 +858,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: mnd_down
     element:  water
 
@@ -815,6 +869,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: chr_down
     element:  light
 
@@ -824,6 +879,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   max_hp_boost:
     id: 88
@@ -832,6 +888,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: max_hp_down
     element:  light
 
@@ -842,6 +899,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: max_mp_down
     element:  dark
 
@@ -852,6 +910,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: accuracy_down
     element:  thunder
 
@@ -862,6 +921,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: attack_down
     element:  fire
 
@@ -872,6 +932,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: evasion_down
     element:  wind
 
@@ -882,6 +943,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     negative: defense_down
     element:  earth
 
@@ -892,6 +954,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         fire
@@ -904,6 +967,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         ice
@@ -916,6 +980,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         wind
@@ -928,6 +993,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         earth
@@ -940,6 +1006,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         thunder
@@ -952,6 +1019,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         water
@@ -963,6 +1031,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         water
     sort_key:        500
@@ -973,6 +1042,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         fire
     sort_key:        500
@@ -983,6 +1053,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         ice
     sort_key:        500
@@ -993,6 +1064,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         wind
     sort_key:        500
@@ -1003,6 +1075,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         earth
     sort_key:        500
@@ -1013,6 +1086,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barfire
     element:         thunder
     sort_key:        500
@@ -1023,6 +1097,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         light
     sort_key:        500
@@ -1033,6 +1108,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         thunder
     sort_key:        500
@@ -1043,6 +1119,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         fire
     sort_key:        500
@@ -1053,6 +1130,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         light
     sort_key:        500
@@ -1063,6 +1141,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         ice
     sort_key:        500
@@ -1073,6 +1152,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         wind
     sort_key:        500
@@ -1083,6 +1163,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     element:         water
     sort_key:        500
@@ -1101,6 +1182,7 @@ status_effects:
     flags:
       - death
       - on_jobchange
+      - on_level_sync
 
   unlimited_shot:
     id: 115
@@ -1108,6 +1190,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: barrage
 
   phalanx:
@@ -1116,6 +1199,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     element:  light
     sort_key: 1050
 
@@ -1125,6 +1209,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   ancient_circle:
     id: 118
@@ -1132,6 +1217,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   str_boost_ii:
     id:   119
@@ -1142,6 +1228,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: fire
 
   dex_boost_ii:
@@ -1153,6 +1240,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: thunder
 
   vit_boost_ii:
@@ -1164,6 +1252,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: earth
 
   agi_boost_ii:
@@ -1175,6 +1264,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: wind
 
   int_boost_ii:
@@ -1186,6 +1276,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: ice
 
   mnd_boost_ii:
@@ -1197,6 +1288,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: water
 
   chr_boost_ii:
@@ -1208,6 +1300,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     element: light
 
   spirit_surge:
@@ -1216,6 +1309,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   costume:
     id: 127
@@ -1460,6 +1554,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   arrow_shield:
     id: 151
@@ -1467,6 +1562,7 @@ status_effects:
       - dispelable
       - death
       - no_cancel
+      - on_level_sync
 
   magic_shield:
     id: 152
@@ -1474,6 +1570,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   damage_spikes:
     id: 153
@@ -1482,6 +1579,7 @@ status_effects:
       - empathy
       - death
       - no_cancel
+      - on_level_sync
     exclusion_group: blaze_spikes
     sort_key:        800
 
@@ -1493,6 +1591,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
 
   medicine:
     id: 155
@@ -1552,6 +1651,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
     overwrite:           ignore_duplicate
     wear_off_message_id: 204
 
@@ -1561,6 +1661,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   chain_affinity:
     id: 164
@@ -1568,6 +1669,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   burst_affinity:
     id: 165
@@ -1575,6 +1677,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   overdrive:
     id: 166
@@ -1582,6 +1685,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   magic_def_down:
     id: 167
@@ -1605,6 +1709,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
 
   regain:
     id: 170
@@ -1612,6 +1717,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     element: light
 
   pax:
@@ -1620,6 +1726,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
 
   intension:
     id: 172
@@ -1633,6 +1740,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     sort_key:        800
 
@@ -1665,6 +1773,7 @@ status_effects:
       - death
       - on_jobchange
       - on_attack
+      - on_level_sync
     wear_off_message_id: 204
 
   encumbrance_ii:
@@ -1681,6 +1790,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   hailstorm:
     id: 179
@@ -1688,6 +1798,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   windstorm:
     id: 180
@@ -1695,6 +1806,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   sandstorm:
     id: 181
@@ -1702,6 +1814,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   thunderstorm:
     id: 182
@@ -1709,6 +1822,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   rainstorm:
     id: 183
@@ -1716,6 +1830,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   aurorastorm:
     id: 184
@@ -1723,6 +1838,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   voidstorm:
     id: 185
@@ -1730,6 +1846,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   helix:
     id: 186
@@ -1745,6 +1862,7 @@ status_effects:
       - on_jobchange
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   sublimation_complete:
     id: 188
@@ -1752,6 +1870,7 @@ status_effects:
       - death
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   max_tp_down:
     id: 189
@@ -1770,6 +1889,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     element: ice
 
   magic_def_boost:
@@ -1779,6 +1899,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     element: water
 
   requiem:
@@ -1830,6 +1951,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   light
     sort_key:  2000
@@ -1843,6 +1965,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   light
     sort_key:  2000
@@ -1856,6 +1979,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   earth
     sort_key:  2000
@@ -1869,6 +1993,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   fire
     sort_key:  2000
@@ -1882,6 +2007,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   thunder
     sort_key:  2000
@@ -1895,6 +2021,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1907,6 +2034,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1919,6 +2047,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1931,6 +2060,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1954,6 +2084,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1966,6 +2097,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -1978,6 +2110,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2001,6 +2134,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2013,6 +2147,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2058,6 +2193,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2070,6 +2206,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2082,6 +2219,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2106,6 +2244,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2120,6 +2259,7 @@ status_effects:
       - song
       - no_cancel
       - on_attack
+      - on_level_sync
     sort_key: 2000
 
   sirvente:
@@ -2131,6 +2271,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2143,6 +2284,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2155,6 +2297,7 @@ status_effects:
       - on_zone
       - song
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  2000
 
@@ -2172,6 +2315,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   embrava:
     id: 228
@@ -2179,6 +2323,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     negative: kaustra
 
   manawell:
@@ -2188,6 +2333,7 @@ status_effects:
       - magic_end
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   spontaneity:
     id: 230
@@ -2195,6 +2341,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   marcato:
     id: 231
@@ -2202,6 +2349,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   auto_regen:
     id:   233
@@ -2483,6 +2631,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
 
   aftermath_lv2:
     id: 271
@@ -2490,6 +2639,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
 
   aftermath_lv3:
     id: 272
@@ -2497,6 +2647,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
 
   aftermath:
     id: 273
@@ -2504,6 +2655,7 @@ status_effects:
       - death
       - on_zone
       - no_cancel
+      - on_level_sync
 
   enlight:
     id: 274
@@ -2512,6 +2664,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         light
@@ -2522,6 +2675,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         light
@@ -2542,6 +2696,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         fire
@@ -2553,6 +2708,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         ice
@@ -2564,6 +2720,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         wind
@@ -2575,6 +2732,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         earth
@@ -2586,6 +2744,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         thunder
@@ -2597,6 +2756,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         water
@@ -2608,6 +2768,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   egg:
     id: 284
@@ -2628,6 +2789,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: barsleep
     sort_key:        500
 
@@ -2646,6 +2808,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
     negative:        blood_weapon
     element:         dark
@@ -2654,6 +2817,7 @@ status_effects:
     id: 289
     flags:
       - death
+      - on_level_sync
     element: fire
 
   subtle_blow_plus:
@@ -2661,6 +2825,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   enmity_down:
     id: 291
@@ -2684,6 +2849,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     block: petrification
 
   negate_terror:
@@ -2692,6 +2858,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     block: terror
 
   negate_amnesia:
@@ -2700,6 +2867,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     block: amnesia
 
   negate_doom:
@@ -2708,6 +2876,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     block: doom
 
   negate_poison:
@@ -2716,6 +2885,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     block: poison
 
   crit_hit_evasion_down:
@@ -2744,6 +2914,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2756,6 +2927,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2768,6 +2940,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2780,6 +2953,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2792,6 +2966,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2804,6 +2979,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2816,6 +2992,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2828,6 +3005,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     sort_key:  3000
 
@@ -2839,6 +3017,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
     sort_key: 2050
 
   bust:
@@ -2862,6 +3041,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2876,6 +3056,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2890,6 +3071,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2904,6 +3086,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2918,6 +3101,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2932,6 +3116,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2946,6 +3131,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2960,6 +3146,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2974,6 +3161,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -2988,6 +3176,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3002,6 +3191,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3016,6 +3206,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3030,6 +3221,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3044,6 +3236,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3058,6 +3251,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3072,6 +3266,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3086,6 +3281,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3100,6 +3296,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3114,6 +3311,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3128,6 +3326,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3145,6 +3344,7 @@ status_effects:
       - on_jobchange
       - no_cancel
       - on_attack
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3159,6 +3359,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3173,6 +3374,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3187,6 +3389,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3201,6 +3404,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3215,6 +3419,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3229,6 +3434,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3243,6 +3449,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3257,6 +3464,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3271,6 +3479,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -3281,6 +3490,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   formless_strikes:
     id: 341
@@ -3288,6 +3498,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   assassins_charge:
     id: 342
@@ -3296,12 +3507,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   feint:
     id: 343
     flags:
       - death
       - on_jobchange
+      - on_level_sync
 
   fealty:
     id: 344
@@ -3310,6 +3523,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   dark_seal:
     id: 345
@@ -3318,6 +3532,7 @@ status_effects:
       - death
       - magic_end
       - on_zone
+      - on_level_sync
 
   diabolic_eye:
     id: 346
@@ -3325,6 +3540,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   nightingale:
     id: 347
@@ -3332,6 +3548,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   troubadour:
     id: 348
@@ -3339,12 +3556,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   killer_instinct:
     id: 349
     flags:
       - death
       - on_jobchange
+      - on_level_sync
 
   stealth_shot:
     id: 350
@@ -3352,6 +3571,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   flashy_shot:
     id: 351
@@ -3359,12 +3579,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   sange:
     id: 352
     flags:
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: barrage
 
   hasso:
@@ -3374,6 +3596,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: hasso
 
   seigan:
@@ -3383,6 +3606,7 @@ status_effects:
       - empathy
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: hasso
 
   convergence:
@@ -3391,6 +3615,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   diffusion:
     id: 356
@@ -3398,6 +3623,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   snake_eye:
     id: 357
@@ -3405,6 +3631,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   light_arts:
     id: 358
@@ -3414,6 +3641,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   dark_arts:
     id: 359
@@ -3422,6 +3650,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   penury:
     id: 360
@@ -3429,6 +3658,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   parsimony:
     id: 361
@@ -3436,6 +3666,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   celerity:
     id: 362
@@ -3443,6 +3674,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   alacrity:
     id: 363
@@ -3450,6 +3682,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   rapture:
     id: 364
@@ -3457,6 +3690,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   ebullience:
     id: 365
@@ -3464,6 +3698,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   accession:
     id: 366
@@ -3471,6 +3706,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   manifestation:
     id: 367
@@ -3478,6 +3714,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   drain_samba:
     id: 368
@@ -3486,6 +3723,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: drain_samba
 
   aspir_samba:
@@ -3495,6 +3733,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: drain_samba
 
   haste_samba:
@@ -3504,6 +3743,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     exclusion_group: drain_samba
 
   velocity_shot:
@@ -3512,6 +3752,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   building_flourish:
     id: 375
@@ -3520,6 +3761,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   trance:
     id: 376
@@ -3527,6 +3769,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   tabula_rasa:
     id: 377
@@ -3534,6 +3777,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   drain_daze:
     id: 378
@@ -3561,6 +3805,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   finishing_move_2:
     id:   382
@@ -3570,6 +3815,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   finishing_move_3:
     id:   383
@@ -3579,6 +3825,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   finishing_move_4:
     id:   384
@@ -3588,6 +3835,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   finishing_move_5:
     id:   385
@@ -3597,6 +3845,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   lethargic_daze_1:
     id: 386
@@ -3695,6 +3944,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   addendum_black:
     id: 402
@@ -3703,12 +3953,14 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   reprisal:
     id: 403
     flags:
       - dispelable
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
 
   magic_evasion_down:
@@ -3725,6 +3977,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   footwork:
     id: 406
@@ -3732,6 +3985,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   klimaform:
     id: 407
@@ -3739,6 +3993,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   sekkanoki:
     id: 408
@@ -3746,6 +4001,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   pianissimo:
     id: 409
@@ -3753,6 +4009,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   saber_dance:
     id: 410
@@ -3760,6 +4017,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   fan_dance:
     id: 411
@@ -3767,6 +4025,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   altruism:
     id: 412
@@ -3774,6 +4033,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   focalization:
     id: 413
@@ -3781,6 +4041,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   tranquility:
     id: 414
@@ -3788,6 +4049,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   equanimity:
     id: 415
@@ -3795,6 +4057,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   enlightenment:
     id: 416
@@ -3802,6 +4065,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   afflatus_solace:
     id: 417
@@ -3809,6 +4073,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   afflatus_misery:
     id: 418
@@ -3816,6 +4081,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   composure:
     id: 419
@@ -3823,6 +4089,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   yonin:
     id: 420
@@ -3830,6 +4097,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: yonin
 
   innin:
@@ -3838,6 +4106,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: yonin
 
   carbuncles_favor:
@@ -3847,6 +4116,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   ifrits_favor:
     id: 423
@@ -3855,6 +4125,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   shivas_favor:
     id: 424
@@ -3863,6 +4134,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   garudas_favor:
     id: 425
@@ -3871,6 +4143,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   titans_favor:
     id: 426
@@ -3879,6 +4152,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   ramuhs_favor:
     id: 427
@@ -3887,6 +4161,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   leviathans_favor:
     id: 428
@@ -3895,6 +4170,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   fenrirs_favor:
     id: 429
@@ -3903,6 +4179,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   diaboloss_favor:
     id: 430
@@ -3911,6 +4188,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   avatars_favor:
     id: 431
@@ -3921,24 +4199,28 @@ status_effects:
       - on_jobchange
       - offline_tick
       - hide_timer
+      - on_level_sync
 
   multi_strikes:
     id: 432
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   double_shot:
     id: 433
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   transcendency:
     id: 434
     flags:
       - on_zone
       - no_cancel
+      - on_level_sync
 
   restraint:
     id: 435
@@ -3947,6 +4229,7 @@ status_effects:
       - on_zone
       - logout
       - on_jobchange
+      - on_level_sync
 
   perfect_counter:
     id: 436
@@ -3954,6 +4237,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   mana_wall:
     id: 437
@@ -3961,6 +4245,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   divine_emblem:
     id: 438
@@ -3968,6 +4253,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   nether_void:
     id: 439
@@ -3975,6 +4261,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   sengikori:
     id: 440
@@ -3982,6 +4269,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   futae:
     id: 441
@@ -3989,6 +4277,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   presto:
     id: 442
@@ -3996,6 +4285,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   climactic_flourish:
     id: 443
@@ -4003,6 +4293,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   copy_image_2:
     id:   444
@@ -4037,6 +4328,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   bewildered_daze_1:
     id: 448
@@ -4075,6 +4367,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   saboteur:
     id: 454
@@ -4082,6 +4375,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   tenuto:
     id: 455
@@ -4089,6 +4383,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   spur:
     id: 456
@@ -4101,6 +4396,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   earthen_armor:
     id: 458
@@ -4108,6 +4404,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   divine_caress_ii:
     id:   459
@@ -4116,12 +4413,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   blood_rage:
     id: 460
     flags:
       - death
       - on_jobchange
+      - on_level_sync
     remove: warcry
 
   impetus:
@@ -4130,6 +4429,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   conspirator:
     id: 462
@@ -4137,6 +4437,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   sepulcher:
     id: 463
@@ -4168,6 +4469,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   striking_flourish:
     id: 468
@@ -4175,6 +4477,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   perpetuance:
     id: 469
@@ -4182,6 +4485,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   immanence:
     id: 470
@@ -4189,6 +4493,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   migawari:
     id: 471
@@ -4197,6 +4502,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   # DNC 93
   ternary_flourish:
@@ -4205,6 +4511,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # MOB EFFECT
   muddle:
@@ -4245,6 +4552,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # PLD 95
   palisade:
@@ -4253,6 +4561,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # DRK 95
   scarlet_delirium:
@@ -4262,6 +4571,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   # DRK 95
   scarlet_delirium_1:
@@ -4271,6 +4581,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   abdhaljs_seal:
     id: 481
@@ -4283,6 +4594,7 @@ status_effects:
     flags:
       - death
       - on_jobchange
+      - on_level_sync
     exclusion_group: decoy_shot
 
   # SAM 95
@@ -4292,6 +4604,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # NIN 95
   issekigan:
@@ -4300,6 +4613,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # BLU 95
   unbridled_learning:
@@ -4308,6 +4622,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # ENDRAIN                  = 487, -- FENRIR 96
   counter_boost:
@@ -4320,6 +4635,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
 
   # FENRIR 96
@@ -4328,6 +4644,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: enfire
 
   # WS AFTEREFFECT
@@ -4344,6 +4661,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   inner_strength:
     id: 491
@@ -4351,6 +4669,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   asylum:
     id: 492
@@ -4358,6 +4677,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   subtle_sorcery:
     id: 493
@@ -4365,6 +4685,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   stymie:
     id: 494
@@ -4372,6 +4693,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   macro_test:
     id: 495
@@ -4397,6 +4719,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   unleash:
     id: 498
@@ -4404,6 +4727,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   clarion_call:
     id: 499
@@ -4411,6 +4735,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   overkill:
     id: 500
@@ -4418,6 +4743,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   yaegasumi:
     id: 501
@@ -4425,6 +4751,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   mikage:
     id: 502
@@ -4432,12 +4759,14 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   fly_high:
     id: 503
     flags:
       - death
       - on_jobchange
+      - on_level_sync
 
   astral_conduit:
     id: 504
@@ -4445,6 +4774,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   # NONE                      = 506,
   unbridled_wisdom:
@@ -4453,6 +4783,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   grace:
     id: 506
@@ -4462,6 +4793,7 @@ status_effects:
       - on_jobchange
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   grand_pas:
     id: 507
@@ -4469,6 +4801,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   widened_compass:
     id: 508
@@ -4476,6 +4809,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   odyllic_subterfuge:
     id: 509
@@ -4511,6 +4845,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   lasting_emanation:
     id: 515
@@ -4529,6 +4864,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   dematerialize:
     id: 518
@@ -4542,6 +4878,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   elemental_sforzo:
     id: 522
@@ -4549,6 +4886,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   ignis:
     id: 523
@@ -4559,6 +4897,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   fire
 
@@ -4571,6 +4910,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   ice
 
@@ -4583,6 +4923,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   wind
 
@@ -4595,6 +4936,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   earth
 
@@ -4607,6 +4949,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   thunder
 
@@ -4619,6 +4962,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   water
 
@@ -4631,6 +4975,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   light
 
@@ -4643,6 +4988,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: ignore_duplicate
     element:   dark
 
@@ -4652,6 +4998,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   swordplay:
     id: 532
@@ -4659,6 +5006,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   pflug:
     id: 533
@@ -4666,6 +5014,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   embolden:
     id:   534
@@ -4674,6 +5023,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   valiance:
     id: 535
@@ -4681,6 +5031,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
     block: vallation
 
   gambit:
@@ -4697,6 +5048,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   one_for_all:
     id: 538
@@ -4704,6 +5056,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   geo_regen:
     id: 539
@@ -4943,6 +5296,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   blaze_of_glory:
     id: 569
@@ -4950,6 +5304,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   battuta:
     id: 570
@@ -4958,6 +5313,7 @@ status_effects:
       - on_zone
       - logout
       - on_jobchange
+      - on_level_sync
 
   rayke:
     id: 571
@@ -4979,6 +5335,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         water
     sort_key:        800
@@ -4987,6 +5344,7 @@ status_effects:
     id: 574
     flags:
       - death
+      - on_level_sync
 
   gestation:
     id: 575
@@ -5008,6 +5366,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   fishy_intuition:
     id: 578
@@ -5034,6 +5393,7 @@ status_effects:
     flags:
       - death
       - on_jobchange
+      - on_level_sync
 
   contradance:
     id: 582
@@ -5042,6 +5402,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   apogee:
     id: 583
@@ -5051,6 +5412,7 @@ status_effects:
       - on_zone
       - bloodpact
       - no_cancel
+      - on_level_sync
 
   entrust:
     id: 584
@@ -5058,6 +5420,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   costume_ii:
     id:   585
@@ -5073,12 +5436,14 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   tp_bonus:
     id: 587
     flags:
       - death
       - on_zone
+      - on_level_sync
 
   finishing_move_6:
     id:   588
@@ -5088,6 +5453,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   firestorm_ii:
     id: 589
@@ -5095,6 +5461,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   hailstorm_ii:
     id: 590
@@ -5102,6 +5469,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   windstorm_ii:
     id: 591
@@ -5109,6 +5477,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   sandstorm_ii:
     id: 592
@@ -5116,6 +5485,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   thunderstorm_ii:
     id: 593
@@ -5123,6 +5493,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   rainstorm_ii:
     id: 594
@@ -5130,6 +5501,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   aurorastorm_ii:
     id: 595
@@ -5137,6 +5509,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   voidstorm_ii:
     id: 596
@@ -5144,6 +5517,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   inundation:
     id: 597
@@ -5157,6 +5531,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   consume_mana:
     id: 599
@@ -5164,6 +5539,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   runeists_roll:
     id: 600
@@ -5176,6 +5552,7 @@ status_effects:
       - logout
       - on_jobchange
       - no_cancel
+      - on_level_sync
     overwrite: always
     sort_key:  2000
 
@@ -5185,6 +5562,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   vorseal:
     id: 602
@@ -5207,6 +5585,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   gale_spikes:
     id: 605
@@ -5214,6 +5593,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         wind
     sort_key:        800
@@ -5224,6 +5604,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         earth
     sort_key:        800
@@ -5234,6 +5615,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
     exclusion_group: blaze_spikes
     element:         light
     sort_key:        800
@@ -5244,6 +5626,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   negate_curse:
     id: 609
@@ -5251,6 +5634,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   negate_charm:
     id: 610
@@ -5258,6 +5642,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   magic_evasion_boost:
     id:   611
@@ -5271,6 +5656,7 @@ status_effects:
       - on_zone
       - logout
       - no_cancel
+      - on_level_sync
     overwrite: always
 
   mumors_radiance:
@@ -5308,6 +5694,7 @@ status_effects:
       - death
       - on_zone
       - on_jobchange
+      - on_level_sync
 
   emporoxs_gift:
     id: 618
@@ -5323,6 +5710,7 @@ status_effects:
       - on_zone
       - logout
       - on_jobchange
+      - on_level_sync
 
   awaken:
     id: 620
@@ -5338,6 +5726,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   guarding_rate_boost:
     id: 622
@@ -5345,6 +5734,7 @@ status_effects:
       - dispelable
       - empathy
       - death
+      - on_level_sync
 
   rampart:
     id: 623
@@ -5353,6 +5743,7 @@ status_effects:
       - on_zone
       - logout
       - on_jobchange
+      - on_level_sync
 
   winds_blessing:
     id: 624
@@ -5362,6 +5753,7 @@ status_effects:
       - on_zone
       - on_jobchange
       - no_cancel
+      - on_level_sync
 
   sirens_favor:
     id: 625
@@ -5370,6 +5762,7 @@ status_effects:
       - on_zone
       - no_cancel
       - hide_timer
+      - on_level_sync
 
   negate_sleep:
     id: 626
@@ -5377,6 +5770,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
 
   mobilization:
     id: 627
@@ -5392,6 +5786,7 @@ status_effects:
       - dispelable
       - death
       - on_zone
+      - on_level_sync
     exclusion_group: decoy_shot
 
   moogle_amplifier:
@@ -5626,6 +6021,7 @@ status_effects:
     flags:
       - magic_begin
       - on_zone
+      - on_level_sync
 
   teleport:
     id: 797
@@ -5654,6 +6050,7 @@ status_effects:
     flags:
       - death
       - on_zone
+      - on_level_sync
     element: light
 
   # Elemental resistance down

@@ -72,7 +72,8 @@ entity.onEventFinish = function(player, csid, option)
     -- Title CS - Digestive
     if option == 10008 then
         player:addTitle(xi.title.BROWN_MAGE_GUINEA_PIG)
-        player:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = 3600, origin = player }) -- https://wiki.ffo.jp/html/12891.html claim a RR3 effect is bestowed.
+        -- https://wiki.ffo.jp/html/12891.html claim a RR3 effect is bestowed.
+        player:addStatusEffect(xi.effect.RERAISE, { power = 3, duration = 3600, origin = player, flag = xi.effectFlag.ON_LEVEL_SYNC })
 
     -- Title CS - Science
     elseif option == 10009 then

@@ -31,7 +31,9 @@ end
 
 effectObject.onEffectLose = function(target, effect)
     if target:getObjType() == xi.objType.PC then
-        target:levelRestriction(0)
+        local sync = target:getStatusEffect(xi.effect.LEVEL_SYNC)
+        local cap  = sync and sync:getPower() or 0
+        target:levelRestriction(cap)
     end
 end
 
