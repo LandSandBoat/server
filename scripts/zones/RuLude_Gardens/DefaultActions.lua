@@ -36,7 +36,6 @@ return {
     ['Petva']                = { event = 151 },
     ['Pherimociel']          = { event = 155 },
     ['Pitenorelieu']         = { event = 77 },
-    ['Pursuivant']           = { event = 69 },
     ['qm1']                  = { messageSpecial = ID.text.NOTHING_OUT_OF_ORDINARY },
     ['Radeivepart']          = { event = 159 },
     ['relic']                = { messageSpecial = ID.text.NOTHING_OUT_OF_ORDINARY }, -- Blank QM at base of the fountain next to Radeivepart

@@ -216,7 +216,7 @@ xi.settings.main =
     GARRISON_RANK          = 2,     -- Set to minumum Nation Rank to start Garrison (default: 2).
 
     -- BALLISTA SETTINGS
-    ENABLE_BALLISTA = false, -- If true, enables Conflict (Ballista) matches
+    ENABLE_BALLISTA = true, -- If true, enables Conflict (Ballista) matches
 
     -- DYNAMIS SETTINGS
     BETWEEN_2DYNA_WAIT_TIME     = 24,       -- Hours before player can re-enter Dynamis. Default is 1 Earthday (24 hours).
