@@ -43,7 +43,7 @@
 namespace xi::data
 {
 
-// dat_skill_id is what the client sends, mob_skill_id is what runs. A disabled move is still learned, but not usable.
+// dat_skill_id is what the client sends, mob_skill is what runs. A disabled move is still learned, but not usable.
 struct MonstrosityTpSkill
 {
     uint16                 datSkillId{};
