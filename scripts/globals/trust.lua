@@ -335,25 +335,21 @@ xi.trust.canCast = function(caster, spell, notAllowedTrustIds)
     local numTrusts = 0
     local party     = caster:getPartyWithTrusts()
 
+    -- Callers pass one id or a list of them.
+    local blockedIds = notAllowedTrustIds
+    if type(blockedIds) ~= 'table' then
+        blockedIds = { notAllowedTrustIds }
+    end
+
     for _, member in pairs(party) do
         if member:getObjType() == xi.objType.TRUST then
-            -- Check for same trust
-            if member:getTrustID() == spell:getID() then
+            -- The same trust, or a combination that isn't allowed (Shantotto I vs Shantotto II)
+            if
+                member:getTrustID() == spell:getID() or
+                utils.contains(member:getTrustID(), blockedIds)
+            then
                 caster:messageSystem(xi.msg.system.TRUST_ALREADY_CALLED)
                 return -1
-            -- Check not allowed trust combinations (Shantotto I vs Shantotto II)
-            elseif type(notAllowedTrustIds) == 'number' then
-                if member:getTrustID() == notAllowedTrustIds then
-                    caster:messageSystem(xi.msg.system.TRUST_ALREADY_CALLED)
-                    return -1
-                end
-            elseif type(notAllowedTrustIds) == 'table' then
-                for _, v in pairs(notAllowedTrustIds) do
-                    if member:getTrustID() == v then
-                        caster:messageSystem(xi.msg.system.TRUST_ALREADY_CALLED)
-                        return -1
-                    end
-                end
             end
 
             numTrusts = numTrusts + 1
