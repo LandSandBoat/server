@@ -211,7 +211,7 @@ mob_skill_lists:
   #     - ultimate_terror
   #     - nightmare
 
-  avatar_fenrir_1:
+  avatar_fenrir:
     id: 36
     skills:
       - moonlit_charge
@@ -278,18 +278,6 @@ mob_skill_lists:
   #     - 2561 # mob skill 2561 is not defined
 
   # 42: Dark Rider
-  avatar_ramuh_misc:
-    id: 43
-    skills:
-      - shock_strike
-      - thunder_ii
-      - rolling_thunder
-      - thunderspark
-      - lightning_armor
-      - thunder_iv
-      - chaotic_strike
-      - thunderstorm
-
   avatar_shiva_misc:
     id: 44
     skills:
@@ -886,14 +874,6 @@ mob_skill_lists:
       - damnation_dive_ghrah
       - sickle_slash
 
-  ghrah_2:
-    id: 123
-    skills:
-      - actinic_burst
-      - hexidiscs
-      - damnation_dive_ghrah
-      - sickle_slash
-
   ghrah_3:
     id: 124
     skills:
@@ -941,16 +921,6 @@ mob_skill_lists:
       - grand_slam_1
       - power_attack_unarmed
 
-  gigas:
-    id: 130
-    skills:
-      - lightning_roar
-      - ice_roar_1
-      - impact_roar_1
-      - grand_slam_1
-      - power_attack_unarmed
-      - power_attack_armed_1
-
   gnat:
     id: 131
     skills:
@@ -970,7 +940,7 @@ mob_skill_lists:
       - nox_blast
       - asuran_claws
 
-  goblin_1:
+  goblin:
     id: 133
     skills:
       - goblin_rush
@@ -1595,16 +1565,6 @@ mob_skill_lists:
       - animating_wail
       - fortifying_wail
 
-  qutrub_2:
-    id: 204
-    skills:
-      - spinal_cleave
-      - mangle
-      - leaping_cleave
-      - hex_palm
-      - animating_wail
-      - fortifying_wail
-
   qutrub_3:
     id: 205
     skills:
@@ -1714,19 +1674,8 @@ mob_skill_lists:
       - earth_pounder
       - sharp_strike
 
-  sea_monk_1:
+  sea_monk:
     id: 218
-    skills:
-      - tentacle
-      - ink_jet_1
-      - hard_membrane_1
-      - cross_attack_1
-      - regeneration_1
-      - maelstrom_1
-      - whirlwind
-
-  sea_monk_2:
-    id: 219
     skills:
       - tentacle
       - ink_jet_1
@@ -1747,11 +1696,6 @@ mob_skill_lists:
 
   shadow_1:
     id: 221
-    skills:
-      - dimensional_death
-
-  shadow_2:
-    id: 222
     skills:
       - dimensional_death
 
@@ -1798,13 +1742,6 @@ mob_skill_lists:
 
   slime_2:
     id: 229
-    skills:
-      - fluid_spread
-      - fluid_toss
-      - digest
-
-  slime_3:
-    id: 230
     skills:
       - fluid_spread
       - fluid_toss
@@ -2077,14 +2014,6 @@ mob_skill_lists:
       - spike_flail_1 # Alliance only targeting version of Spike Flail
       - dragon_breath_1
       - absolute_terror_1
-      - horrid_roar_1
-
-  cynoprosopi_wyrm:
-    id: 261
-    skills:
-      - hurricane_wing_1
-      - spike_flail_1
-      - dragon_breath_1
       - horrid_roar_1
 
   ks99_wyrm:
@@ -2604,14 +2533,6 @@ mob_skill_lists:
       - predator_claws # Trial By Wind, predator_claws
       - wind_blade # Trial By Wind, wind_blade
 
-  avatar_fenrir_2:
-    id: 325
-    skills:
-      - lunar_cry
-      - lunar_roar
-      - eclipse_bite
-      - howling_moon_1
-
   troll_gurfurlur:
     id: 326
     skills:
@@ -2621,15 +2542,6 @@ mob_skill_lists:
       - incessant_fists
       - arcane_stomp
       - pleiades_ray
-
-  goblin_2:
-    id: 327
-    skills:
-      - goblin_rush
-      - bomb_toss_1
-      - smokebomb_1
-      - crispy_candle_1
-      - paralysis_shower_1
 
   # 328: Cottus
   absolute_virtue:
@@ -2786,15 +2698,6 @@ mob_skill_lists:
       - enervating_grasp
       - orogenic_storm
       - subduction
-
-  matamata:
-    id: 348
-    skills:
-      - cranial_thrust
-      - tail_thwack
-      - embalming_earth
-      - scalding_breath
-      - debilitating_spout
 
   geyser:
     id: 349
@@ -3077,13 +2980,6 @@ mob_skill_lists:
   fly_2:
     id: 374
     skills:
-      - venom_1
-
-  fly_dark:
-    id: 375
-    skills:
-      - somersault_1
-      - cursed_sphere_1
       - venom_1
 
   raptor_2:
@@ -3566,21 +3462,6 @@ mob_skill_lists:
       - bewailing_wake
       - flight_of_the_fluttyries
 
-  bahamut_1:
-    id: 449
-    skills:
-      - trample_bahamut
-      - tempest_wing
-      - touchdown_bahamut
-      - sweeping_flail
-      - prodigious_spike
-      - impulsion
-      - absolute_terror_bahamut
-      - horrible_roar_bahamut
-      - megaflare
-      - gigaflare
-      - teraflare
-
   caturae:
     id: 450
     skills:
@@ -3611,16 +3492,6 @@ mob_skill_lists:
       - waterspout
       - angry_seas
       - thar_she_blows
-
-  rockfin:
-    id: 452
-    skills:
-      - protolithic_puncture
-      - aquatic_lance
-      - pelagic_cleaver
-      - carcharian_verve
-      - tidal_guillotine
-      - marine_mayhem
 
   belladona:
     id: 453
@@ -3725,14 +3596,6 @@ mob_skill_lists:
       - graviton_crux
       - crystal_bolide
       - fragor_maximus
-
-  panopt:
-    id: 463
-    skills:
-      - retinal_glare
-      - sylvan_slumber
-      - crushing_gaze
-      - vaskania
 
   snapweed:
     id: 464
@@ -3949,46 +3812,10 @@ mob_skill_lists:
       - rousing_samba
       - vivifying_waltz
 
-  hadesv1:
-    id: 485
-    skills:
-      - fulminous_smash
-      - flaming_kick
-      - icy_grasp
-      - flash_flood
-      - eroding_flesh
-      - vivisection
-
   # arciela:
   #   id: 486
   #   skills:
   #     - 3081 # mob skill 3081 is not defined
-
-  hadesv2:
-    id: 487
-    skills:
-      - impudence
-      - incessant_void
-      - tenbrous_grip
-      - demon_fire
-      - frozen_blood
-      - blast_of_reticence
-      - ensepulcher
-      - ceaseless_surge
-      - torrential_pain
-      - eternal_misery
-      - crippling_agony
-      - bane_of_tartarus
-
-  theodor:
-    id: 488
-    skills:
-      - start_from_scratch
-      - frenzied_thrust
-      - sinners_cross
-      - open_coffin
-      - ravenous_assault
-      - hemocladis
 
   darrcuiln:
     id: 489
@@ -3998,20 +3825,6 @@ mob_skill_lists:
       - righteous_rasp
       - starward_yowl
       - stalking_prey
-
-  dhokmak:
-    id: 490
-    skills:
-      - feast_of_arrows
-      - cruel_joke
-      - regurgitated_swarm
-      - setting_the_stage
-      - last_laugh
-      - cesspool
-      - fetid_eddies
-      - nullifying_rain
-      - noyade
-      - clobering_wave
 
   morimar:
     id: 491
@@ -4030,32 +3843,10 @@ mob_skill_lists:
       - petro_gaze
       - catharsis
 
-  ashrakk:
-    id: 493
-    skills:
-      - tearing_gust
-      - concussive_shock
-      - chokehold
-      - zap
-      - shrieking_gale_3367
-      - undulating_shockwave
-
   sekhmet:
     id: 494
     skills:
       - charged_whisker
-
-  astral_flow_pet:
-    id: 495
-    skills:
-      - howling_moon_2
-      - searing_light_1
-      - inferno_2
-      - earthen_fury_2
-      - tidal_wave_2
-      - aerial_blast_2
-      - diamond_dust_2
-      - judgment_bolt_2
 
   chaneque_mandragora:
     id: 496
@@ -4312,7 +4103,7 @@ mob_skill_lists:
       - calcifying_deluge
       - gorgon_dance
 
-  bahamut_2:
+  bahamut:
     id: 726
     skills:
       - trample_bahamut
@@ -4327,29 +4118,12 @@ mob_skill_lists:
       - gigaflare
       - teraflare
 
-  proto_omega:
-    id: 727
-    skills:
-      - pile_pitch_2
-      - guided_missile_2
-      - hyper_pulse_3
-      - target_analysis_2
-      - ion_efflux_2
-      - rear_lasers_2
-
   ultima_phase1:
     id: 728
     skills:
       - wire_cutter
       - chemical_bomb
       - particle_shield
-
-  proto_ultima_phase1:
-    id: 729
-    skills:
-      - wire_cutter
-      - antimatter
-      - chemical_bomb
 
   tiamat_flying_attack:
     id: 730
@@ -4586,12 +4360,6 @@ mob_skill_lists:
       - 770 # nectarous_deluge
       - 771 # nepenthic_plunge
 
-  jug_fly_hi:
-    id: 761
-    abilities:
-      - 713 # venom
-      - 772 # somersault
-
   jug_acuex:
     id: 762
     abilities:
@@ -4705,22 +4473,6 @@ mob_skill_lists:
       - happobarai # Sweep; 300-1200 AoE damage and Stun, blockable by shadows
       - rinpyotosha # Warcry effect
 
-  # Gessho v2 (Aht Urhgan Mission 35: Legacy of the Lost)
-  gessho_ii:
-    id: 778
-    skills:
-      - shibaraku # 500-2000 AoE damage and knockback, blockable by shadows
-      - hane_fubuki # Feather Storm; ranged attack and Poison
-      - hiden_sokyaku # Double Kick; knockback and Stun
-      - shiko_no_mitate # Parry; Defense Boost on self
-      - happobarai # Sweep; 300-1200 AoE damage and Stun, blockable by shadows
-      - rinpyotosha # Warcry effect
-      # - kamaitachi # (Below 50%): AoE physical damage + major knockback and dispel all. Dispel effect can be avoided by shield blocks and utsusemi.
-      # - kagedourou # (Above 50%): Summons multiple clones.
-      # Clones will depop once sufficient damage is done to Gessho. Clones themselves can be defeated as well.
-      # - karakuridourou # (Above 50%): Summons multiple clones.
-      # - tsujikaze # (Below 50%): AoE magical damage + silence, defense down, and magic defense down. ~14.9' range.
-
   khimaira_13:
     id: 779
     skills:
@@ -4788,16 +4540,6 @@ mob_skill_lists:
       - gospel_of_the_lost # Gospel of the Lost "Bask in my Glory"
       - void_of_repentance # Void of Repentance "Repent thy irreverence..."
       - divine_judgment # Divine Judgment    "Accept thy destruction..."
-
-  alkonost:
-    id: 786
-    skills:
-      - back_heel_1
-      - nihility_song_1 # nihlity song
-      - choke_breath_1
-      - fantod_1
-      - hoof_volley
-      - jettatura
 
   # 787: free
   bakka_low_hp:
@@ -4994,16 +4736,6 @@ mob_skill_lists:
     skills:
       - zephyr_arrow
       - lethe_arrows
-
-  carabosse_post_benediction:
-    id: 813
-    skills:
-      - zephyr_arrow # zephyr arrow  -- group 813 used only after benediction
-      - lethe_arrows
-      - spring_breeze
-      - summer_breeze
-      - autumn_breeze
-      - winter_breeze
 
   chasmic_hornet:
     id: 814
@@ -5378,18 +5110,6 @@ mob_skill_lists:
     skills:
       - death_scissors
 
-  kampe_mode1:
-    id: 866
-    skills:
-      - numbing_breath
-      - cold_breath
-
-  kampe_mode2:
-    id: 867
-    skills:
-      - wild_rage
-      - earth_pounder
-
   kharon:
     id: 868
     skills:
@@ -5451,16 +5171,6 @@ mob_skill_lists:
       - fire_iv # (bloodpact)
       - flaming_crush
       - meteor_strike
-
-  tejas_post50:
-    id: 876
-    skills:
-      # - 0 # crimson _howl not in xi database at all (mob skill 0 is not defined)
-      - burning_strike
-      - fire_iv # (bloodpact)
-      - flaming_crush
-      - meteor_strike
-      - inferno_2
 
   titlacauan:
     id: 877
@@ -5554,17 +5264,6 @@ mob_skill_lists:
       - hypnic_lamp # sesmec_tail
       - seismic_tail # hypnic_lamp
       - seaspray
-      # - abominable_belch
-      # - 2639 # mayhem_lantern (mob skill 2639 is not defined)
-
-  cirein_croin_post50:
-    id: 890
-    skills:
-      - vile_belch
-      - hypnic_lamp # sesmec_tail
-      - seismic_tail # hypnic_lamp
-      - seaspray
-      # - deathgnash
       # - abominable_belch
       # - 2639 # mayhem_lantern (mob skill 2639 is not defined)
 
@@ -5942,16 +5641,6 @@ mob_skill_lists:
       - magma_hoplon
       - gates_of_hades
 
-  orthrus_post_50:
-    id: 945
-    skills:
-      - lava_spit
-      - sulfurous_breath
-      - scorching_lash
-      - ululation
-      - magma_hoplon
-      # - acheron_flame
-
   # 946: free
   rani:
     id: 947
@@ -6043,21 +5732,7 @@ mob_skill_lists:
       - abrasive_tantara
       - deafening_tantara
 
-  chillwing_hwitti_post_50:
-    id: 959
-    skills:
-      - abrasive_tantara
-      - deafening_tantara
-      # - grating_tantara
-      # - stifling_tantara
-
   # 960: free
-  empousa_flying:
-    id: 962
-    skills:
-      - dark_orb
-      - dark_mist
-
   empousa_ground:
     id: 961
     skills:
@@ -6155,12 +5830,6 @@ mob_skill_lists:
     skills:
       - roar_1
       # - disorienting_waul
-
-  yaguarogui_group_2:
-    id: 975
-    skills:
-      - claw_cyclone_1
-      # - crossthrash_1
 
   alfard:
     id: 976
@@ -6530,11 +6199,6 @@ mob_skill_lists:
       - wheeling_thrust
       - impulse_drive
 
-  # trust_cherukiki:
-  #   id: 1031
-  #   skills:
-  #     - 0 # mob skill 0 is not defined
-
   trust_iron_eater:
     id: 1032
     skills:
@@ -6756,11 +6420,6 @@ mob_skill_lists:
 
   # trust_invincible_shield_uc:
   #   id: 1069
-  #   skills:
-  #     - 0 # mob skill 0 is not defined
-
-  # trust_apururu_uc:
-  #   id: 1070
   #   skills:
   #     - 0 # mob skill 0 is not defined
 
@@ -7179,22 +6838,6 @@ mob_skill_lists:
     skills:
       - flame_blast_attack
 
-  ks99_wyrm_flying:
-    id: 1147
-    skills:
-      - flame_blast_1
-      - hurricane_wing_flying
-
-  trust_mastui_p:
-    id: 1148
-    skills:
-      - blade_rin
-      - blade_retsu
-      - blade_ei
-      - blade_jin
-      - blade_kamu
-      - blade_shun
-
   # Voidwalker
   capricornus:
     id: 1149
@@ -7236,13 +6879,6 @@ mob_skill_lists:
       - somersault_1
       - cursed_sphere_1
       - venom_1
-
-  orcus:
-    id: 1154
-    skills:
-      - mandibular_bite_1
-      - gravitic_horn
-      - quake_blast
 
   lord_ruthen:
     id: 1155
@@ -7440,75 +7076,6 @@ mob_skill_lists:
     skills:
       - ultrasonics_1
 
-  omega_critical:
-    id: 1187
-    skills:
-      - guided_missile # pile pitch
-      - discharger
-
-  proto_omega_standing:
-    id: 1188
-    skills:
-      - guided_missile_ii
-      - floodlight
-      - hyper_pulse_2
-      - stun_cannon
-
-  proto_omega_final:
-    id: 1189
-    skills:
-      - colossal_blow
-      - laser_shower
-
-  ultima_phase2:
-    id: 1190
-    skills:
-      - nuclear_waste
-
-  ultima_phase3:
-    id: 1191
-    skills:
-      - equalizer
-      - chemical_bomb
-      - particle_shield
-
-  ultima_phase4:
-    id: 1192
-    skills:
-      - antimatter
-      - particle_shield
-
-  proto_ultima_phase2:
-    id: 1193
-    skills:
-      - wire_cutter
-      - antimatter
-      - nuclear_waste
-      - chemical_bomb
-
-  proto_ultima_phase3:
-    id: 1194
-    skills:
-      - antimatter
-      - equalizer
-      - nuclear_waste
-
-  proto_ultima_phase4:
-    id: 1195
-    skills:
-      - antimatter
-      - equalizer
-      - armor_buster
-      - energy_screen
-      - mana_screen
-
-  proto_ultima_phase5:
-    id: 1196
-    skills:
-      - armor_buster
-      - energy_screen
-      - mana_screen
-
   trust_august_melee:
     id: 1197
     skills:
@@ -7648,14 +7215,6 @@ mob_skill_lists:
     skills:
       - smouldering_swarm
 
-  # supernal_chapuli:
-  #   id: 2019
-  #   skills:
-  #     - natures_meditation
-  #     - sensilla_blades
-  #     - tegmina_buffet
-  #     - sanguinary_slash
-
   transcendent_scorpion:
     id: 2020
     skills:
@@ -7681,27 +7240,6 @@ mob_skill_lists:
       - cimicine_discharge
       - emetic_discharge
       - booming_bombination
-
-  # taxet:
-  #   id: 2023
-  #   skills:
-  #     - magma_fan
-  #     - erratic_flutter
-  #     - proboscis
-  #     - erosion_dust
-  #     - exuviation
-  #     - fire_break
-
-  # taxet_low_50:
-  #   id: 2024
-  #   skills:
-  #     - magma_fan # (Below 50%)
-  #     - erratic_flutter # (Below 50%)
-  #     - proboscis # (Below 50%)
-  #     - erosion_dust # (Below 50%)
-  #     - exuviation # (Below 50%)
-  #     - fire_break # (Below 50%)
-  #     - benumbing_blaze # (Below 50%)
 
   avatar_shiva_wtb:
     id: 2025
@@ -7825,16 +7363,6 @@ mob_skill_lists:
       - vulcanian_impact_2
       - heat_wave_2
       - hellstorm
-
-  hildesvini:
-    id: 2041
-    skills:
-      - barrier_tusk
-      - onrush
-      - stampede
-      - flailing_trunk
-      - voracious_trunk
-      - proboscis_shower
 
   himinrjot:
     id: 2042
@@ -8299,16 +7827,6 @@ mob_skill_lists:
       - dancing_chains
       - barbed_crescent
 
-  fomor_hand_to_hand:
-    id: 2100
-    skills:
-      - shackled_fists
-      - netherspikes
-      - carnal_nightmare
-      - aegis_schism
-      - dancing_chains
-      - barbed_crescent
-
   shadow_lord:
     id: 2101
     skills:
@@ -8437,16 +7955,3 @@ mob_skill_lists:
       - gilded_torpor
 
   # Next ID : 2115
-  #
-  # Start of Ambuscade section
-  # NOTE: The mobs are changed every update in the DATs, so using out-of-date
-  # mob entries will result in the current update's names being shown.
-  # April 2021 V1: Meebles
-  bozzetto_breadwinner:
-    id: 30000
-    skills:
-      - thrashing_assault
-      - drill_claw
-
-  # End of Ambuscade section
-  #
