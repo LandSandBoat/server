@@ -95,12 +95,12 @@ local function handleDiremiteEnmityReset(diremite, battlefield)
     end
 end
 
--- Diremites respawn 10 seconds after death
+-- Diremites respawn 2 seconds after despawn.
 local function handleDiremiteRespawn(diremite)
     if not diremite:isAlive() then
         local deathTime = diremite:getLocalVar('deathTime')
 
-        if deathTime > 0 and (GetSystemTime() - deathTime) >= 10 then
+        if deathTime > 0 and (GetSystemTime() - deathTime) >= 2 then
             diremite:setLocalVar('deathTime', 0)
             SpawnMob(diremite:getID())
         end

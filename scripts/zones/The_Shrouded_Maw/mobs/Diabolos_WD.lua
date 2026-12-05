@@ -88,6 +88,8 @@ entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.UFASTCAST, 0)
     mob:setMod(xi.mod.REGAIN, 55)
     mob:setMobMod(xi.mobMod.DETECTION, xi.detects.SIGHT)
+    -- Aggroes players who con him too weak.
+    mob:setMobMod(xi.mobMod.ALWAYS_AGGRO, 1)
 
     mob:addListener('WEAPONSKILL_STATE_EXIT', 'DIABOLOS_NIGHTMARE_WS', function(mobArg, skillId, wasExecuted)
         if
@@ -110,7 +112,7 @@ entity.onMobSpawn = function(mob)
                 if tile and tile:getAnimation() == xi.animation.CLOSE_DOOR then
                     SendEntityVisualPacket(tileId, tileDropAnimations[index + 1][instance + 1])
                     SendEntityVisualPacket(tileId, 's123')
-                    tile:timer(5000, function(tileArg)
+                    tile:timer(2500, function(tileArg)
                         tileArg:setAnimation(xi.animation.OPEN_DOOR)
                     end)
                 end
@@ -182,7 +184,8 @@ entity.onMobFight = function(mob, target)
         mob:getHPP() <= mob:getLocalVar('ruinousOmenPercent') and
         mob:getLocalVar('ruinousOmenUsed') == 0
     then
-        mob:useMobAbility(xi.mobSkill.RUINOUS_OMEN_1)
+        -- Ruinous Omen readies in 2 seconds.
+        mob:useMobAbility(xi.mobSkill.RUINOUS_OMEN_1, nil, 2000)
     end
 end
 
@@ -212,6 +215,19 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
     end
 
     return xi.mobSkill.NOCTOSHIELD_1
+end
+
+-- Camisado goes off as soon as he readies it.
+-- 1 ms, since 0 skips the readies message.
+entity.onMobSkillReadyTime = function(target, mob, skill)
+    local skillId = skill:getID()
+
+    if
+        skillId == xi.mobSkill.CAMISADO_1 or
+        skillId == xi.mobSkill.CAMISADO_2
+    then
+        return 1
+    end
 end
 
 entity.onMobWeaponSkill = function(mob, target, skill, action)
@@ -247,6 +263,7 @@ entity.onMobWeaponSkill = function(mob, target, skill, action)
     end
 
     -- Camisado follows these moves. 544 until the tiles drop, the heavier 1554 after.
+    -- It starts about 4 seconds after they finish.
     if
         skillId == xi.mobSkill.ULTIMATE_TERROR_1 or
         skillId == xi.mobSkill.CACODEMONIA_1 or
@@ -254,8 +271,8 @@ entity.onMobWeaponSkill = function(mob, target, skill, action)
         skillId == xi.mobSkill.SOMNOLENCE_1
     then
         local camisado = mob:getLocalVar('nightmareUsed') == 1 and xi.mobSkill.CAMISADO_2 or xi.mobSkill.CAMISADO_1
-        mob:queue(0, function(mobArg)
-            mobArg:useMobAbility(camisado)
+        mob:queue(3600, function(mobArg)
+            mobArg:useMobAbility(camisado, nil, 1)
         end)
     end
 end

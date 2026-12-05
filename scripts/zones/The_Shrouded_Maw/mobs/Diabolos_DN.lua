@@ -74,6 +74,8 @@ entity.onMobSpawn = function(mob)
     mob:setMagicCastingEnabled(false)
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 150)
     mob:setMobMod(xi.mobMod.NO_STANDBACK, 1)
+    -- Aggroes players who con him too weak.
+    mob:setMobMod(xi.mobMod.ALWAYS_AGGRO, 1)
 
     mob:addListener('WEAPONSKILL_STATE_EXIT', 'DIABOLOS_NIGHTMARE_WS', function(mobArg, skillId, wasExecuted)
         if
@@ -93,7 +95,7 @@ entity.onMobSpawn = function(mob)
                 if tile and tile:getAnimation() == xi.animation.CLOSE_DOOR then
                     SendEntityVisualPacket(tileId, tileDropAnimations[index + 1][instance + 1])
                     SendEntityVisualPacket(tileId, 's123')
-                    tile:timer(5000, function(tileArg)
+                    tile:timer(2500, function(tileArg)
                         tileArg:setAnimation(xi.animation.OPEN_DOOR)
                     end)
                 end
@@ -164,9 +166,10 @@ end
 entity.onMobMobskillChoose = function(mob, target, skillId)
     local skills =
     {
-        { skill = xi.mobSkill.NOCTOSHIELD_1,     weight = 50 },
-        { skill = xi.mobSkill.ULTIMATE_TERROR_1, weight = 30 },
-        { skill = xi.mobSkill.NIGHTMARE_1,       weight = 20 },
+        { skill = xi.mobSkill.NOCTOSHIELD_1,     weight = 33 },
+        { skill = xi.mobSkill.CAMISADO_1,        weight = 31 },
+        { skill = xi.mobSkill.ULTIMATE_TERROR_1, weight = 21 },
+        { skill = xi.mobSkill.NIGHTMARE_1,       weight = 15 },
     }
 
     local roll = math.randomInt(1, 100)
@@ -182,16 +185,24 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
     return xi.mobSkill.NOCTOSHIELD_1
 end
 
+-- Camisado readies in 1 second.
+entity.onMobSkillReadyTime = function(target, mob, skill)
+    if skill:getID() == xi.mobSkill.CAMISADO_1 then
+        return 1000
+    end
+end
+
 entity.onMobWeaponSkill = function(mob, target, skill, action)
     if target:getID() == action:getPrimaryTargetID() then
         local skillId = skill:getID()
 
+        -- Camisado starts about 4 seconds after these moves finish.
         if
             skillId == xi.mobSkill.NIGHTMARE_1 or
             skillId == xi.mobSkill.ULTIMATE_TERROR_1
         then
-            mob:queue(0, function(mobArg)
-                mobArg:useMobAbility(xi.mobSkill.CAMISADO_1)
+            mob:queue(3600, function(mobArg)
+                mobArg:useMobAbility(xi.mobSkill.CAMISADO_1, nil, 1000)
             end)
         end
     end

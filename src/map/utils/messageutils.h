@@ -45,6 +45,7 @@ const HashMap<xi::MsgBasic, xi::MsgBasic> aoeVariants = {
     { xi::MsgBasic::SkillDrainMp, xi::MsgBasic::TargetMpDrained },
     { xi::MsgBasic::SkillEnfeebIs, xi::MsgBasic::TargetStatus },
     { xi::MsgBasic::SkillEnfeeb, xi::MsgBasic::TargetReceivesEffect },
+    { xi::MsgBasic::AttrDrained, xi::MsgBasic::NumberTargetAttributesDrained },
     { xi::MsgBasic::EffectDrained, xi::MsgBasic::TargetEffectDrained },
     { xi::MsgBasic::TpReduced, xi::MsgBasic::TargetTpReduced },
     { xi::MsgBasic::SkillRecoversMp, xi::MsgBasic::TargetRecoversMp },
