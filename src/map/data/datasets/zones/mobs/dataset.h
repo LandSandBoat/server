@@ -32,10 +32,10 @@
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/species.h"
-#include "data/enums/spell.h"
 #include "data/enums/title.h"
 #include "data/enums/zone.h"
 #include "data/shared_types/mob_attributes/dataset.h"
+#include "data/shared_types/mob_spells/dataset.h"
 
 #include <string>
 #include <string_view>
@@ -76,7 +76,7 @@ struct MobTemplateData
     xi::MobSpellList SpellList{};
     uint16           SkillList{}; // the zone loader fills this in for a template with its own Skills
 
-    std::vector<xi::Spell>    Spells;
+    std::vector<MobSpellData> Spells;
     std::vector<xi::MobSkill> Skills;
 
     MobAttributesOverrides Attributes{}; // applied over the species chain

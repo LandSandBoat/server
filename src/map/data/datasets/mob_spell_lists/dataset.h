@@ -23,7 +23,7 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/mob_spell_list.h"
-#include "data/enums/spell.h"
+#include "data/shared_types/mob_spells/dataset.h"
 
 #include <string>
 #include <string_view>
@@ -31,13 +31,6 @@
 
 namespace xi::data
 {
-
-struct MobSpellData
-{
-    xi::Spell Spell{};
-    uint8     MinLevel{};
-    uint8     MaxLevel{};
-};
 
 struct MobSpellListData
 {

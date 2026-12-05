@@ -140,13 +140,13 @@ auto buildDropList(const xi::ZoneId zoneId, const std::string& templateName, con
                                 });
 }
 
-auto buildSpellList(const std::vector<xi::Spell>& spells) -> CMobSpellList*
+auto buildSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
 {
     CMobSpellList spellList(std::nullopt);
 
-    for (const auto spell : spells)
+    for (const auto& entry : spells)
     {
-        spellList.AddSpell(spell, 0, 255);
+        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
     }
 
     return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*

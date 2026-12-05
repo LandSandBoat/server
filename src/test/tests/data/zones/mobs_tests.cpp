@@ -228,8 +228,36 @@ spawns:
     const auto  records = MobsDataset::decode(named);
     const auto& hare    = records.Templates.at("Forest_Hare");
 
-    REQUIRE(hare.Spells == std::vector{ xi::Spell::Stone, xi::Spell::StoneIi, xi::Spell::Dia });
+    REQUIRE(hare.Spells == std::vector<xi::data::MobSpellData>{
+                               { .Spell = xi::Spell::Dia, .MinLevel = 0, .MaxLevel = 255 },
+                               { .Spell = xi::Spell::Stone, .MinLevel = 0, .MaxLevel = 255 },
+                               { .Spell = xi::Spell::StoneIi, .MinLevel = 0, .MaxLevel = 255 },
+                           });
     REQUIRE(hare.SpellList == xi::MobSpellList::None);
+}
+
+TEST_CASE("mobs: a template's own spells can have level ranges", "[data][mob]")
+{
+    constexpr auto ranged = R"(
+templates:
+  Forest_Hare:
+    id:      1
+    species: rabbit
+    spells:
+      cure:  {min_level: 3, max_level: 13}
+      dia:   {max_level: 30}
+      stone: {}
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    const auto records = MobsDataset::decode(ranged);
+
+    REQUIRE(records.Templates.at("Forest_Hare").Spells == std::vector<xi::data::MobSpellData>{
+                                                              { .Spell = xi::Spell::Dia, .MinLevel = 0, .MaxLevel = 30 },
+                                                              { .Spell = xi::Spell::Stone, .MinLevel = 0, .MaxLevel = 255 },
+                                                              { .Spell = xi::Spell::Cure, .MinLevel = 3, .MaxLevel = 13 },
+                                                          });
 }
 
 TEST_CASE("mobs: a template names a spell list", "[data][mob]")

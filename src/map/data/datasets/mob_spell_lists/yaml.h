@@ -22,33 +22,21 @@
 #pragma once
 
 #include "common/cbasetypes.h"
-#include "data/enums/spell.h"
-#include "data/yaml/enum_token.h"
+#include "data/shared_types/mob_spells/yaml.h"
 #include "data/yaml/schema_annotations.h"
 
 #include <glaze/glaze.hpp>
 
 #include <map>
-#include <optional>
 #include <string>
-#include <variant>
-#include <vector>
 
 namespace xi::data::datasets::mob_spell_lists::wire
 {
 
-struct Levels
-{
-    std::optional<uint8> min_level;
-    std::optional<uint8> max_level;
-};
-
-using Spells = std::variant<std::vector<yaml::EnumToken<xi::Spell>>, std::map<std::string, Levels>>;
-
 struct MobSpellList
 {
-    uint16 id{};
-    Spells spells;
+    uint16            id{};
+    shared::MobSpells spells;
 };
 
 struct Document
@@ -59,13 +47,6 @@ struct Document
 };
 
 } // namespace xi::data::datasets::mob_spell_lists::wire
-
-template <>
-struct glz::json_schema<xi::data::datasets::mob_spell_lists::wire::Levels>
-{
-    glz::schema min_level{ .description = "Lowest level that casts it.", .defaultValue = 0, .minimum = 0L, .maximum = 255L };
-    glz::schema max_level{ .description = "Highest level that casts it.", .defaultValue = 255, .minimum = 0L, .maximum = 255L };
-};
 
 template <>
 struct glz::json_schema<xi::data::datasets::mob_spell_lists::wire::MobSpellList>

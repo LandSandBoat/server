@@ -21,6 +21,7 @@
 
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/mobs/yaml.h"
+#include "data/shared_types/mob_spells/yaml.h"
 #include "data/shared_types/position.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/read.h"
@@ -174,17 +175,6 @@ auto convertLoot(const std::optional<wire::Loot>& source, const std::string_view
     return loot;
 }
 
-auto convertSpells(const std::optional<std::vector<yaml::EnumToken<xi::Spell>>>& source) -> std::vector<xi::Spell>
-{
-    std::vector<xi::Spell> spells;
-    for (const auto& token : source.value_or(std::vector<yaml::EnumToken<xi::Spell>>{}))
-    {
-        spells.emplace_back(yaml::resolveEnum(token));
-    }
-
-    return spells;
-}
-
 auto convertTemplate(const std::string& key, const wire::Template& source) -> MobTemplateData
 {
     if (source.id == 0)
@@ -197,10 +187,21 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         throw std::runtime_error(fmt::format("template '{}' sets both spells and spell_list", key));
     }
 
-    if (source.spells && source.spells->empty())
+    const auto spells = [&]
     {
-        throw std::runtime_error(fmt::format("template '{}' has a spells list that names nothing", key));
-    }
+        if (!source.spells)
+        {
+            return std::vector<MobSpellData>{};
+        }
+
+        auto converted = shared::toMobSpells(*source.spells, fmt::format("template '{}'", key));
+        if (converted.empty())
+        {
+            throw std::runtime_error(fmt::format("template '{}' has a spells list that names nothing", key));
+        }
+
+        return converted;
+    }();
 
     if (source.skills && source.skill_list)
     {
@@ -233,7 +234,7 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .RoamFlags   = yaml::resolveFlags(source.roam),
         .SpellList   = yaml::resolveEnum(source.spell_list),
         .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
-        .Spells      = convertSpells(source.spells),
+        .Spells      = spells,
         .Skills      = std::move(skills),
         .Attributes  = convertAttributes(source.attributes, key),
         .Loot        = convertLoot(source.loot, key),
