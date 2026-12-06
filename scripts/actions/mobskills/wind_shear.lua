@@ -19,7 +19,7 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     params.element        = xi.element.WIND
     params.attackType     = xi.attackType.MAGICAL
     params.damageType     = xi.damageType.WIND
-    params.shadowBehavior = xi.mobskills.shadowBehavior.WIPE_SHADOWS -- TODO: Capture shadowBehavior.
+    params.shadowBehavior = xi.mobskills.shadowBehavior.NUMSHADOWS_3
     -- TODO: Jimmayus spreadsheet states if this is fully resisted, it misses(Knockback nullified as well?).
     -- Might want to verify if physical or magical. Spreadsheet says Wind, JP Wiki says physical.
 
