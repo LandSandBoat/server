@@ -136,6 +136,7 @@ private:
     void SetLeader(const std::string& MemberName);          // set party leader
     void SetQuarterMaster(const std::string& MemberName);   // set Quartermaster
     auto RemovePartyLeader(CBattleEntity* PEntity) -> bool; // attempt to remove the leader of the party. Returns false if party is disbanded or otherwise invalid.
+    void DetachFromAlliance();
     auto GetPartyInfo() const -> std::vector<partyInfo_t>;
     void RefreshFlags(std::vector<partyInfo_t>&);
 };
