@@ -18,7 +18,7 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.BIND)
     mob:addImmunity(xi.immunity.GRAVITY)
 
-    mob:setMobSkillAttack(2043) -- himinrjot_aa skill list
+    mob:setMobSkillAttack(xi.mobSkillList.HIMINRJOT_AA)
 end
 
 entity.onMobSpawn = function(mob)

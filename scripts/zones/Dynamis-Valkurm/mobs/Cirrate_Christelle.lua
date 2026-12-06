@@ -8,7 +8,7 @@ local entity = {}
 
 entity.onMobSpawn = function(mob)
     xi.dynamis.mobInfo(mob)
-    mob:setMobSkillAttack(2010)
+    mob:setMobSkillAttack(xi.mobSkillList.CIRRATE_CHRISTELLE)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.DARK_SLEEP)
     mob:addImmunity(xi.immunity.BIND)

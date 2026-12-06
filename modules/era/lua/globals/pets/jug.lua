@@ -7,25 +7,25 @@ require('modules/module_utils')
 local m = Module:new('era_jugpet_adjustments')
 
 -- Jug pet skill lists mapped to mob species for utilization in Sic.
--- Baseline skill lists in mob_skill_list.sql for jugs map to pet_skill.sql for use in "Ready"
+-- The jug lists in data/mob_skill_lists.yaml hold the job abilities for "Ready"
 -- This breaks when reverting to Sic, causing jug pets to use the wrong skills
 local jugSkillLists =
 {
-    [xi.mobSpecies.RABBIT]       = 733,
-    [xi.mobSpecies.MANDRAGORA]   = 734,
-    [xi.mobSpecies.KORRIGAN]     = 734,
-    [xi.mobSpecies.TIGER]        = 735,
-    [xi.mobSpecies.HILL_LIZARD]  = 736,
-    [xi.mobSpecies.SHEEP]        = 737,
-    [xi.mobSpecies.CRAB]         = 738,
-    [xi.mobSpecies.SABOTENDER]   = 739,
-    [xi.mobSpecies.FUNGUAR]      = 740,
-    [xi.mobSpecies.BEETLE]       = 741,
-    [xi.mobSpecies.FLY]          = 742,
-    [xi.mobSpecies.ANTLION]      = 743,
-    [xi.mobSpecies.FLYTRAP]      = 744,
-    [xi.mobSpecies.EFT]          = 745,
-    [xi.mobSpecies.DIREMITE]     = 746,
+    [xi.mobSpecies.RABBIT]       = xi.mobSkillList.JUG_HARE,
+    [xi.mobSpecies.MANDRAGORA]   = xi.mobSkillList.JUG_MANDRAGORA,
+    [xi.mobSpecies.KORRIGAN]     = xi.mobSkillList.JUG_MANDRAGORA,
+    [xi.mobSpecies.TIGER]        = xi.mobSkillList.JUG_TIGER,
+    [xi.mobSpecies.HILL_LIZARD]  = xi.mobSkillList.JUG_LIZARD,
+    [xi.mobSpecies.SHEEP]        = xi.mobSkillList.JUG_SHEEP,
+    [xi.mobSpecies.CRAB]         = xi.mobSkillList.JUG_CRAB,
+    [xi.mobSpecies.SABOTENDER]   = xi.mobSkillList.JUG_CACTUAR,
+    [xi.mobSpecies.FUNGUAR]      = xi.mobSkillList.JUG_FUNGUAR,
+    [xi.mobSpecies.BEETLE]       = xi.mobSkillList.JUG_BEETLE,
+    [xi.mobSpecies.FLY]          = xi.mobSkillList.JUG_FLY,
+    [xi.mobSpecies.ANTLION]      = xi.mobSkillList.JUG_ANTLION,
+    [xi.mobSpecies.FLYTRAP]      = xi.mobSkillList.JUG_FLYTRAP,
+    [xi.mobSpecies.EFT]          = xi.mobSkillList.JUG_EFT,
+    [xi.mobSpecies.DIREMITE]     = xi.mobSkillList.JUG_DIREMITE,
 }
 
 -- Jug Pets: Applies a skill list on spawn of pet to properly utilize Sic.

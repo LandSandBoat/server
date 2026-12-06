@@ -141,7 +141,7 @@ spellObject.onMobSpawn = function(mob)
         { ai.c.SUB_ANIMATION, 5 },
         { ai.c.STATUS, xi.effect.DIVINE_EMBLEM }, }, { ai.r.MA, ai.s.HIGHEST,  xi.magic.spellFamily.HOLY })
 
-    mob:setMobSkillAttack(1197)
+    mob:setMobSkillAttack(xi.mobSkillList.TRUST_AUGUST_MELEE)
 
     mob:setTrustTPSkillSettings(ai.tp.OPENER, ai.s.SPECIAL_AUGUST)
 

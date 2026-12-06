@@ -7,14 +7,14 @@
 local entity = {}
 
 local function enterFlight(mob)
-    mob:setMobSkillAttack(732)
+    mob:setMobSkillAttack(xi.mobSkillList.JORMUNGAND_FLYING_ATTACK)
     mob:addStatusEffect(xi.effect.ALL_MISS, { power = 1, duration = 7200, origin = mob, icon = 0 })
     mob:setBehavior(bit.band(mob:getBehavior(), bit.bnot(xi.behavior.NO_TURN)))
     mob:setAnimationSub(1)
 end
 
 local function exitFlight(mob)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:useMobAbility(xi.mobSkill.TOUCHDOWN_4)
     mob:delStatusEffect(xi.effect.ALL_MISS)
     mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))
@@ -34,7 +34,7 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setSpawnAnimation(xi.spawnAnimation.SPECIAL)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setAnimationSub(0)
     mob:setMod(xi.mod.ATT, 322)
     mob:setMod(xi.mod.ACC, 358)
@@ -197,7 +197,7 @@ end
 
 entity.onMobDisengage = function(mob)
     if mob:getAnimationSub() == 1 then
-        mob:setMobSkillAttack(0)
+        mob:setMobSkillAttack(xi.mobSkillList.NONE)
         mob:injectActionPacket(mob:getID(), 11, 974, 0, 0x18, 0, 0, 0)
         mob:delStatusEffect(xi.effect.ALL_MISS)
         mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))

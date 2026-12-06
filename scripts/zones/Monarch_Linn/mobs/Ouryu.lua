@@ -27,14 +27,14 @@ end
 local function fly(mob)
     mob:setAnimationSub(allFlightPhaseAnimationSub)
     mob:addStatusEffect(xi.effect.ALL_MISS, { power = 1, duration = 7200, origin = mob, icon = 0 })
-    mob:setMobSkillAttack(731)
+    mob:setMobSkillAttack(xi.mobSkillList.OURYU_FLYING_ATTACK)
     setNextPhaseTriggers(mob, subsequentPhaseDuration)
 end
 
 local function landWithoutTouchdown(mob)
     mob:setAnimationSub(subsequentGroundPhaseAnimationSub)
     mob:delStatusEffect(xi.effect.ALL_MISS)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     setNextPhaseTriggers(mob, subsequentPhaseDuration)
     -- need to still show the touchdown animation (as per capture)
     mob:injectActionPacket(mob:getID(), 11, 974, 0, 0x18, 0, 0, 0)
@@ -45,7 +45,7 @@ end
 entity.onMobSpawn = function(mob)
     mob:setMobMod(xi.mobMod.ADD_EFFECT, 1)
     -- resetting so it doesn't respawn in flight mode
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     -- subanim 0 is only used when it spawns until first flight
     mob:setAnimationSub(initialGroundPhaseAnimationSub)
 

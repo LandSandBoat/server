@@ -31,7 +31,7 @@ end
 
 mobskillObject.onMobSkillFinalize = function(mob, skill)
     mob:delStatusEffect(xi.effect.ALL_MISS)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setAnimationSub(2)
 end
 

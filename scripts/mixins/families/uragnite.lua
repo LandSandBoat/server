@@ -5,8 +5,8 @@ https://www.bg-wiki.com/bg/Category:Uragnite
 Uragnite mob can optionally be modified by calling xi.mix.uragnite.config(mob, params) from within onMobSpawn.
 
 params is a table that can contain the following keys:
-    inShellSkillList : skill list given to mob when it enters shell (default: 250)
-    noShellSkillList : skill list given to mob when it exits shell (default: 251)
+    inShellSkillList : skill list given to mob when it enters shell (default: xi.mobSkillList.URAGNITE_SHELL)
+    noShellSkillList : skill list given to mob when it exits shell (default: xi.mobSkillList.URAGNITE)
     chanceToShell    : percent chance to enter shell when hit by a physical attack (default: 20)
     timeInShellMin   : least time mob can stay in shell, in seconds (default: 30)
     timeInShellMax   : most time mob can stay in shell, in seconds (default: 45)
@@ -103,8 +103,8 @@ g_mixins.families.uragnite = function(uragniteMob)
     -- these defaults can be overwritten by using xi.mix.uragnite.config() in onMobSpawn.
 
     uragniteMob:addListener('PRESPAWN', 'URAGNITE_SPAWN', function(mob)
-        mob:setLocalVar('[uragnite]noShellSkillList', 251)
-        mob:setLocalVar('[uragnite]inShellSkillList', 250)
+        mob:setLocalVar('[uragnite]noShellSkillList', xi.mobSkillList.URAGNITE)
+        mob:setLocalVar('[uragnite]inShellSkillList', xi.mobSkillList.URAGNITE_SHELL)
         mob:setLocalVar('[uragnite]chanceToShell', 20)
         mob:setLocalVar('[uragnite]timeInShellMin', 30)
         mob:setLocalVar('[uragnite]timeInShellMax', 45)

@@ -20,9 +20,9 @@ entity.onMobFight = function(mob, target)
 
     -- Favors Back Swish when higher HP and at around 50% it starts using Mow and Mortal Ray.
     if hpp < 50 then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 156)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.ASTERION_0)
     else
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 155)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.ASTERION_50)
     end
 end
 

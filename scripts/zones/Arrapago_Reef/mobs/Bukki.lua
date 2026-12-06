@@ -20,7 +20,7 @@ entity.onMobSpawn = function(mob)
     })
 
     mob:setTP(3000)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setMagicCastingEnabled(true)
     mob:setMobMod(xi.mobMod.IDLE_DESPAWN, 300)
     mob:setMobMod(xi.mobMod.GIL_MAX, -1)
@@ -32,7 +32,7 @@ entity.onMobSpawn = function(mob)
         then
             mobArg:setLocalVar('tp_spam', 0)
             mobArg:setMagicCastingEnabled(false)
-            mobArg:setMobSkillAttack(788)
+            mobArg:setMobSkillAttack(xi.mobSkillList.BAKKA_LOW_HP)
         end
     end)
 end

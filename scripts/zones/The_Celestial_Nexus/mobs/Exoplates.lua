@@ -18,7 +18,7 @@ entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.DESPAWN_TIME_REDUCTION, 15) -- Fast despawn.
     mob:setMod(xi.mod.MDEF, 50)
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MODIFIER, 40)
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 2057)     -- Default skill list.
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.EXOPLATE_PHASE_1)     -- Default skill list.
     mob:setAnimationSub(0)
     mob:setAutoAttackEnabled(false)
     mob:setUnkillable(true) -- Death is scripted.
@@ -52,14 +52,14 @@ entity.onMobWeaponSkill = function(mob, target, skill, action)
 
     -- First phase end.
     if skillId == xi.mobSkill.PHASE_SHIFT_1_EXOPLATES then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2058)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.EXOPLATE_PHASE_2)
         mob:timer(2000, function(mobArg)
             mobArg:setAnimationSub(1)
         end)
 
     -- Second phase end.
     elseif skillId == xi.mobSkill.PHASE_SHIFT_2_EXOPLATES then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2059)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.EXOPLATE_PHASE_3)
         mob:timer(2000, function(mobArg)
             mobArg:setAnimationSub(2)
         end)

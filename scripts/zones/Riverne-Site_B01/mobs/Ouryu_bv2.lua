@@ -29,14 +29,14 @@ local addTable =
 -- Enter/Exit Flight Functions
 -----------------------------------
 local function enterFlight(mob)
-    mob:setMobSkillAttack(425)
+    mob:setMobSkillAttack(xi.mobSkillList.OURYU_COMETH)
     mob:addStatusEffect(xi.effect.ALL_MISS, { power = 1, duration = 7200, origin = mob, icon = 0 })
     mob:setBehavior(bit.band(mob:getBehavior(), bit.bnot(xi.behavior.NO_TURN)))
     mob:setAnimationSub(1)
 end
 
 local function exitFlight(mob)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:useMobAbility(xi.mobSkill.TOUCHDOWN_1)
     mob:delStatusEffect(xi.effect.ALL_MISS)
     mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))
@@ -55,7 +55,7 @@ local function executeMistmelt(mob)
         mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))
         mob:setAnimationSub(2)
         mob:delStatusEffect(xi.effect.ALL_MISS)
-        mob:setMobSkillAttack(0)
+        mob:setMobSkillAttack(xi.mobSkillList.NONE)
     end
 
     mob:setLocalVar('mistmeltUsed', 0)
@@ -73,7 +73,7 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setAnimationSub(0)
     mob:setMod(xi.mod.UDMGRANGE, -5000)
     mob:setMod(xi.mod.UDMGMAGIC, -5000)
@@ -210,7 +210,7 @@ end
 
 entity.onMobDisengage = function(mob)
     if mob:getAnimationSub() == 1 then
-        mob:setMobSkillAttack(0)
+        mob:setMobSkillAttack(xi.mobSkillList.NONE)
         mob:injectActionPacket(mob:getID(), 11, 974, 0, 0x18, 0, 0, 0)
         mob:delStatusEffect(xi.effect.ALL_MISS)
         mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))

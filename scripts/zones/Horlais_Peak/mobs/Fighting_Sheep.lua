@@ -14,7 +14,7 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setMobSkillAttack(701) -- Uses Sheep Charge as its' melee attack
+    mob:setMobSkillAttack(xi.mobSkillList.FIGHTING_SHEEP_AUTO_ATTACK) -- Uses Sheep Charge as its' melee attack
 end
 
 return entity

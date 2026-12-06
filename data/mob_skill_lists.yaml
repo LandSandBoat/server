@@ -5,9 +5,10 @@ meta:
     - cpp:
         underlying: uint16_t
         class:      MobSkillList
-        none:       true
       lua:
         table: xi.mobSkillList
+      values:
+        none: 0
 
 # The server reads the skills in the order shown here.
 # A mob with ATTACK_SKILL_LIST takes its attack range from the first skill.

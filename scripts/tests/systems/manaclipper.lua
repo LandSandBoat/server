@@ -323,7 +323,7 @@ describe('Manaclipper mobs', function()
 
                 if mobId == ID.mob.URAGNITE[1] or mobId == ID.mob.URAGNITE[2] then
                     assert(mob:getAnimationSub() == 4)
-                    assert(mob:getMobMod(xi.mobMod.SKILL_LIST) == 251)
+                    assert(mob:getMobMod(xi.mobMod.SKILL_LIST) == xi.mobSkillList.URAGNITE)
                     assert(mob:getLocalVar('[uragnite]chanceToShell') == 20)
                     assert(mob:hasListener('ROAM_TICK'))
                     assert(mob:hasListener('TAKE_DAMAGE'))

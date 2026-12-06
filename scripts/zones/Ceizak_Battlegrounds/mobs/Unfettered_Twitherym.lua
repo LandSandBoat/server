@@ -70,9 +70,9 @@ end
 
 entity.onMobFight = function(mob)
     if mob:getHPP() <= 50 then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2018)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.UNFETTERED_TWITHERYM_LOW_50)
     else
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2017)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.UNFETTERED_TWITHERYM)
     end
 end
 

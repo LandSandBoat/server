@@ -18,14 +18,13 @@ g_mixins.families.gear = function(gearMob)
             local tripleGear = 0
             local doubleGear = 1
             local singleGear = 2
-            local skillList  = 150
             local dropFirst  = mob:getLocalVar('gearDrop1')
             local dropSecond = mob:getLocalVar('gearDrop2')
 
             if mobHPP >= dropSecond and mobHPP <= dropFirst then
                 if mob:getAnimationSub() ~= doubleGear then
                     mob:setAnimationSub(doubleGear)
-                    mob:setMobMod(xi.mobMod.SKILL_LIST, skillList + doubleGear)
+                    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.GEARS2)
                 end
 
                 if mob:getLocalVar('Def1') == 0 then
@@ -36,7 +35,7 @@ g_mixins.families.gear = function(gearMob)
             elseif mobHPP <= dropSecond then
                 if mob:getAnimationSub() ~= singleGear then
                     mob:setAnimationSub(singleGear)
-                    mob:setMobMod(xi.mobMod.SKILL_LIST, skillList + singleGear)
+                    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.GEARS1)
                 end
 
                 if mob:getLocalVar('Def2') == 0 then
@@ -47,7 +46,7 @@ g_mixins.families.gear = function(gearMob)
             elseif mobHPP > dropFirst then
                 if mob:getAnimationSub() ~= 0 then
                     mob:setAnimationSub(tripleGear)
-                    mob:setMobMod(xi.mobMod.SKILL_LIST, skillList)
+                    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.GEARS3)
                 end
             end
         end
