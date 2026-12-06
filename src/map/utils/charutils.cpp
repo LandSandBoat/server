@@ -3373,10 +3373,10 @@ void BuildingCharPetAbilityTable(CCharEntity* PChar, CPetEntity* PPet, uint32 Pe
     }
     if (PPet->getPetType() == PET_TYPE::JUG_PET && !hasAbility(PChar, ABILITY_SIC) && PChar->GetMLevel() >= 25)
     {
-        auto skillList{ battleutils::GetMobSkillList(PPet->m_MobSkillList) };
-        for (auto&& abilityid : skillList)
+        // jug pet lists hold the job ability ids of the pet's Ready moves
+        for (const auto abilityid : battleutils::GetMobSkillList(PPet->m_MobSkillList))
         {
-            addPetAbility(PChar, abilityid - ABILITY_HEALING_RUBY);
+            addPetAbility(PChar, std::to_underlying(abilityid) - ABILITY_HEALING_RUBY);
         }
     }
 

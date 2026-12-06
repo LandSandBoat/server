@@ -714,38 +714,39 @@ void LoadTrustStatsAndSkills(CTrustEntity* PTrust)
     controller->m_GambitsContainer->tp_select  = G_SELECT::RANDOM;
 
     auto skillList = battleutils::GetMobSkillList(PTrust->m_MobSkillList);
-    for (uint16 skill_id : skillList)
+    for (const auto mobSkill : skillList)
     {
+        const auto   skillId = std::to_underlying(mobSkill);
         TrustSkill_t skill;
-        if (skill_id <= 255) // Player WSs
+        if (skillId <= 255) // Player WSs
         {
-            CWeaponSkill* PWeaponSkill = battleutils::GetWeaponSkill(skill_id);
+            CWeaponSkill* PWeaponSkill = battleutils::GetWeaponSkill(skillId);
             if (!PWeaponSkill)
             {
-                ShowWarning("LoadTrustStatsAndSkills: Error loading WeaponSkill id %d for trust %s", skill_id, PTrust->name);
+                ShowWarning("LoadTrustStatsAndSkills: Error loading WeaponSkill id %d for trust %s", skillId, PTrust->name);
                 break;
             }
 
             skill = TrustSkill_t{
                 G_REACTION::WS,
-                skill_id,
+                skillId,
                 PWeaponSkill->getPrimarySkillchain(),
                 PWeaponSkill->getSecondarySkillchain(),
                 PWeaponSkill->getTertiarySkillchain(),
-                battleutils::isValidSelfTargetWeaponskill(skill_id) ? xi::TargetType::Self : xi::TargetType::Enemy,
+                battleutils::isValidSelfTargetWeaponskill(skillId) ? xi::TargetType::Self : xi::TargetType::Enemy,
             };
         }
         else // MobSkills
         {
-            CMobSkill* PMobSkill = battleutils::GetMobSkill(skill_id);
+            CMobSkill* PMobSkill = battleutils::GetMobSkill(mobSkill);
             if (!PMobSkill)
             {
-                ShowWarning("LoadTrustStatsAndSkills: Error loading MobSkill id %d for trust %s", skill_id, PTrust->name);
+                ShowWarning("LoadTrustStatsAndSkills: Error loading MobSkill id %d for trust %s", skillId, PTrust->name);
                 break;
             }
             skill = {
                 G_REACTION::MS,
-                skill_id,
+                skillId,
                 PMobSkill->getPrimarySkillchain(),
                 PMobSkill->getSecondarySkillchain(),
                 PMobSkill->getTertiarySkillchain(),

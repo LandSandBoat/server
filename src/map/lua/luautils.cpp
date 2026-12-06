@@ -4575,36 +4575,35 @@ auto OnUseWeaponSkill(CBattleEntity* PChar, CBaseEntity* PMob, CWeaponSkill* wsk
     return std::make_tuple(dmg, tpHitsLanded, extraHitsLanded);
 }
 
-auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, uint16 chosenSkillId) -> uint16
+auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, const xi::MobSkill chosenSkill) -> xi::MobSkill
 {
     TracyZoneScoped;
 
     if (PMob == nullptr || PTarget == nullptr)
     {
-        return 0;
+        return xi::MobSkill::None;
     }
 
     sol::function onMobMobskillChoose = getEntityCachedFunction(PMob, "onMobMobskillChoose");
     if (!onMobMobskillChoose.valid())
     {
-        return 0;
+        return xi::MobSkill::None;
     }
 
-    auto result = onMobMobskillChoose(PMob, PTarget, chosenSkillId);
+    auto result = onMobMobskillChoose(PMob, PTarget, chosenSkill);
     if (!result.valid())
     {
         sol::error err = result;
         ShowError("luautils::onMobMobskillChoose: %s", err.what());
-        return 0;
+        return xi::MobSkill::None;
     }
 
-    uint16 retVal = result.get_type(0) == sol::type::number ? result.template get<uint16>(0) : 0;
-    if (retVal > 0)
+    if (result.get_type(0) != sol::type::number)
     {
-        return retVal;
+        return xi::MobSkill::None;
     }
 
-    return 0;
+    return static_cast<xi::MobSkill>(result.template get<uint16>(0));
 }
 
 auto OnMobWeaponSkill(CBaseEntity* PMob, CBaseEntity* PTarget, CMobSkill* PMobSkill, action_t* action) -> int32

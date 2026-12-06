@@ -25,6 +25,7 @@
 #include "common/types/hash_map.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/job.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/mod.h"
 #include "data/enums/monstrosity_species.h"
 #include "data/enums/monstrosity_variant.h"
@@ -45,13 +46,13 @@ namespace xi::data::datasets::monstrosity::wire
 
 struct TpSkill
 {
-    std::string           skill{};
-    uint16                dat_skill_id{};
-    uint16                mob_skill_id{};
-    uint8                 unlock_level{};
-    uint16                tp_cost{};
-    std::optional<uint16> ready_time;
-    bool                  enabled{ false };
+    std::string                   skill{};
+    uint16                        dat_skill_id{};
+    yaml::EnumToken<xi::MobSkill> mob_skill{};
+    uint8                         unlock_level{};
+    uint16                        tp_cost{};
+    std::optional<uint16>         ready_time;
+    bool                          enabled{ false };
 };
 
 struct Species
@@ -122,12 +123,12 @@ struct Document
 template <>
 struct glz::json_schema<xi::data::datasets::monstrosity::wire::TpSkill>
 {
-    glz::schema skill{ .description = "Name of the move, matching its mob_skills row." };
+    glz::schema skill{ .description = "Name of the move." };
     glz::schema dat_skill_id{ .description = "Id the client sends when the move is used.", .minimum = 1L, .maximum = 65535L };
-    glz::schema mob_skill_id{ .description = "mob_skills row that runs when the move resolves.", .minimum = 1L, .maximum = 65535L };
+    glz::schema mob_skill{ .description = "Key of the data/mob_skills.yaml entry that runs when the move resolves." };
     glz::schema unlock_level{ .description = "Species level the move is learned at, from the client species DAT.", .minimum = 1L, .maximum = 99L };
     glz::schema tp_cost{ .description = "TP the move costs. A Monipulator spends only this, not the whole bar.", .minimum = 0L, .maximum = 3000L };
-    glz::schema ready_time{ .description = "Milliseconds from readying to using the move. Defaults to the mob_skills activation time.", .minimum = 0L, .maximum = 10000L };
+    glz::schema ready_time{ .description = "Milliseconds from readying to using the move. Defaults to the mob skill's ready_time.", .minimum = 0L, .maximum = 10000L };
     glz::schema enabled{ .description = "Only true once a retail capture has verified the move." };
 };
 

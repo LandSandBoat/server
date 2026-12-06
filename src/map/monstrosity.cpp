@@ -331,9 +331,6 @@ constexpr auto kInfamyCapBelligerency = 50000;
 constexpr auto kInfamyPerRank = 10000;
 constexpr auto kTopRank       = 2;
 
-// Fighting Stance α, which Gnole and Wamouracampa use to change form.
-constexpr auto kFightingStanceSkill = 3123;
-
 // Out-of-combat HP and MP recovery per regen tick, a share of the maximum.
 constexpr auto kIdleRegenPercent = 5;
 
@@ -1107,9 +1104,10 @@ void monstrosity::HandleMonsterSkillActionPacket(CCharEntity* PChar, const GP_CL
 }
 
 // Retail redraws the model for Fighting Stance.
-void monstrosity::HandleMobSkillFired(CCharEntity* PChar, const uint16 mobSkillId)
+void monstrosity::HandleMobSkillFired(CCharEntity* PChar, const xi::MobSkill mobSkillId)
 {
-    if (mobSkillId != kFightingStanceSkill)
+    // gnole and wamouracampa change form with fighting stance
+    if (mobSkillId != xi::MobSkill::FightingStanceA)
     {
         return;
     }
@@ -1601,7 +1599,7 @@ void monstrosity::HandleLevelUp(CCharEntity* PChar)
         {
             if (skill.unlockLevel == mLvl)
             {
-                PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, skill.mobSkillId, 0, xi::MsgBasic::LearnsAbility);
+                PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, std::to_underlying(skill.mobSkillId), 0, xi::MsgBasic::LearnsAbility);
             }
         }
     }

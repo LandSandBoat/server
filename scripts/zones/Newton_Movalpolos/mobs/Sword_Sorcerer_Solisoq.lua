@@ -19,7 +19,7 @@ entity.onMobFight = function(mob, player)
             chainCount == k and
             not mob:hasStatusEffect(xi.effect.CHAINSPELL)
         then
-            mob:useMobAbility(692)
+            mob:useMobAbility(xi.mobSkill.CHAINSPELL_1)
             mob:setLocalVar('chainCount', chainCount + 1)
         end
     end

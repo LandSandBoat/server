@@ -57,7 +57,7 @@ local function dropBomb(mob)
     if target ~= nil then
         bombMob:updateEnmity(target)
         bombMob:timer(1000, function(bomb)
-            bomb:useMobAbility(1838)
+            bomb:useMobAbility(xi.mobSkill.MINE_BLAST)
         end)
     end
 

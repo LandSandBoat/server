@@ -118,7 +118,7 @@ entity.onMobFight = function(mob, target)
             elseif mob:getAnimationSub() == allFlightPhaseAnimationSub then
                 -- use touchdown mobskill
                 -- touchdown script changes the animation sub, miss status, and mob skill attack
-                mob:useMobAbility(1302)
+                mob:useMobAbility(xi.mobSkill.TOUCHDOWN)
             -- subanimation 2 is on ground animation, so check if should fly
             elseif  mob:getAnimationSub() == subsequentGroundPhaseAnimationSub then
                 fly(mob)
@@ -139,7 +139,7 @@ end
 
 entity.onMobWeaponSkill = function(mob, target, skill, action)
     -- only reset change vars if actually perform touchdown mobskill
-    if skill:getID() == 1302 then
+    if skill:getID() == xi.mobSkill.TOUCHDOWN then
         setNextPhaseTriggers(mob, subsequentPhaseDuration)
         -- always set this no matter how ouryu lands to avoid any issues
         mob:setLocalVar('mistmeltUsed', 0)

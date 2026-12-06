@@ -20,7 +20,7 @@ function CMobSkill:getMobHPP()
 end
 
 ---@nodiscard
----@return integer
+---@return xi.mobSkill
 function CMobSkill:getID()
 end
 

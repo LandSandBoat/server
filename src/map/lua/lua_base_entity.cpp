@@ -19452,7 +19452,7 @@ void CLuaBaseEntity::useMobAbility(sol::variadic_args va)
         return;
     }
 
-    auto     skillid{ va.get<uint16>(0) };
+    auto     skillid{ va.get<xi::MobSkill>(0) };
     EntityId targetId{};
     auto*    PMobSkill{ battleutils::GetMobSkill(skillid) };
 
@@ -19588,17 +19588,17 @@ void CLuaBaseEntity::usePetAbility(uint16 skillId, const sol::object& target) co
 
 /************************************************************************
  *  Function: getAbilityDistance()
- *  Purpose : Returns the distance for a specified ability from mob_skills
- *  Example : mob:getAbilityDistance(740)
+ *  Purpose : Returns the distance for a specified ability from data/mob_skills.yaml
+ *  Example : mob:getAbilityDistance(xi.mobSkill.KICK_OUT)
  *  Notes   : Uses Ability ID Only
  ************************************************************************/
-auto CLuaBaseEntity::getAbilityDistance(uint16 skillID) -> float
+auto CLuaBaseEntity::getAbilityDistance(const xi::MobSkill skillID) -> float
 {
     auto* PMobSkill = battleutils::GetMobSkill(skillID);
 
     if (PMobSkill == nullptr)
     {
-        ShowWarning("Invalid SkillID (%d) returned null, returning 0 for distance.", skillID);
+        ShowWarning("Invalid SkillID (%d) returned null, returning 0 for distance.", std::to_underlying(skillID));
         return 0.0f;
     }
 
@@ -19631,7 +19631,7 @@ auto CLuaBaseEntity::hasTPMoves() -> bool
         skillListID = PMob->m_MobSkillList;
     }
 
-    const std::vector<uint16>& MobSkills = battleutils::GetMobSkillList(skillListID);
+    const auto& MobSkills = battleutils::GetMobSkillList(skillListID);
     return !MobSkills.empty();
 }
 
