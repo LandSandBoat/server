@@ -101,9 +101,10 @@ void CParty::DisbandParty(bool playerInitiated)
         m_PAlliance->removeParty(this);
     }
 
+    DetachFromAlliance();
+
     m_PSyncTarget = nullptr;
     m_PLeader     = nullptr;
-    m_PAlliance   = nullptr;
 
     if (m_PartyType == PARTY_PCS)
     {
@@ -471,23 +472,32 @@ void CParty::PopMember(CBattleEntity* PEntity)
     // free memory, party will re reinsatiated when they zone back in
     if (members.empty())
     {
-        if (m_PAlliance)
-        {
-            if (m_PAlliance->getMainParty() == this)
-            {
-                m_PAlliance->setMainParty(nullptr);
-            }
-
-            std::erase(m_PAlliance->partyList, this);
-
-            if (m_PAlliance->partyList.empty())
-            {
-                delete m_PAlliance; // cpp.sh allow
-            }
-        }
+        DetachFromAlliance();
         delete this; // cpp.sh allow
     }
     PEntity->PParty = nullptr;
+}
+
+void CParty::DetachFromAlliance()
+{
+    if (!m_PAlliance)
+    {
+        return;
+    }
+
+    if (m_PAlliance->getMainParty() == this)
+    {
+        m_PAlliance->setMainParty(nullptr);
+    }
+
+    std::erase(m_PAlliance->partyList, this);
+
+    if (m_PAlliance->partyList.empty())
+    {
+        delete m_PAlliance; // cpp.sh allow
+    }
+
+    m_PAlliance = nullptr;
 }
 
 auto CParty::RemovePartyLeader(CBattleEntity* PEntity) -> bool
