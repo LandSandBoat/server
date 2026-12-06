@@ -1549,7 +1549,7 @@ void CCharEntity::OnCastFinished(CMagicState& state, action_t& action)
             if (actionResult.param > 0 &&
                 PSpell->dealsDamage() &&
                 PSpell->getSpellGroup() == xi::SpellGroup::Blue &&
-                (StatusEffectContainer->HasStatusEffect(xi::StatusEffect::ChainAffinity) || StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AzureLore)) &&
+                (StatusEffectContainer->HasStatusEffect(xi::StatusEffect::ChainAffinity) || getMod(xi::Mod::AZURE_LORE_CHAIN_BURST) > 0) &&
                 static_cast<CBlueSpell*>(PSpell)->getPrimarySkillchain() != 0)
             {
                 auto*      PBlueSpell = static_cast<CBlueSpell*>(PSpell);
