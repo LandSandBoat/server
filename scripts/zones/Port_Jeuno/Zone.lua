@@ -13,6 +13,7 @@ local berths =
 }
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     xi.rentalChocobo.initZone(zone)
     zone:registerCuboidTriggerArea(474, -84.1, 7.1,  113.1, -51.9, 12.9,  141.2) -- San d'Oria airship berth
     zone:registerCuboidTriggerArea(475, -86.1, 7.1, -141.2, -53.9, 12.9, -113.1) -- Bastok airship berth
@@ -25,9 +26,10 @@ zoneObject.onZoneIn = function(player, prevZone)
     local day = JstDayOfTheMonth()
 
     -- Retail start/end dates vary, set to Dec 5th through Jan 5th.
+    -- The 2007 edition follows its own published dates instead.
     if
-        (month == 12 and day >= 5) or
-        (month == 1 and day <= 5)
+        xi.settings.main.STARLIGHT_YEAR == 0 and
+        ((month == 12 and day >= 5) or (month == 1 and day <= 5))
     then
         player:changeMusic(xi.musicSlot.ZONE_DAY, 239)
         player:changeMusic(xi.musicSlot.ZONE_NIGHT, 239)

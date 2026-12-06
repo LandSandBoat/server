@@ -127,6 +127,8 @@ zones[xi.zone.NORTHERN_SAN_DORIA] =
         THANK_YOU                     = 13101, -- Thank you...
         EGG_HUNT_OFFSET               = 13136, -- Egg-cellent! Here's your prize, kupo! Now if only somebody would bring me a super combo... Oh, egg-scuse me! Forget I said that, kupo!
         FFR_LOOKS_CURIOUSLY_BASE      = 13425, -- Coullene looks over curiously for a moment.
+        STARLIGHT_CHILD_OFFSET        = 13434, -- Thank you! Thank you! Thank you!
+        STARLIGHT_MOOGLE_OFFSET       = 17327, -- The Starlight Celebration is here again, kupo!
         MOG_HOUSE_NOT_OPEN            = 17361, -- That Mog House is not currently open for visits.
         FRAGMENT_FAR_TOO_SMALL        = 18145, -- You obtain <keyitem>. However, it is far too small to house an adequate amount of energy. Alone, it serves no purpose.
         FRAGMENTS_MELD                = 18146, -- The tiny fragments of Lilisette's memory meld together to form <keyitem>!
@@ -150,6 +152,7 @@ zones[xi.zone.NORTHERN_SAN_DORIA] =
             [17723492] = 52, -- Antonian
             [17723497] = 51, -- Attarena
         },
+        CHARMEALAUT     = GetFirstID('Charmealaut'),
         EXPLORER_MOOGLE = GetFirstID('Explorer_Moogle'),
     },
 }

@@ -7,6 +7,7 @@ local ID = zones[xi.zone.PORT_WINDURST]
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     xi.server.setExplorerMoogles(ID.npc.EXPLORER_MOOGLE)
     zone:registerCuboidTriggerArea(416, 235.43, -6.8, 53.05, 263.51, -1.0, 85.3, -2.3562) -- Jeuno airship boarding area, off-axis
 end
