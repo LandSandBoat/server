@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
-type: [outdoors]
+type: [city]
 misc: [mazurka, mogmenu, auction_house, yell, assist]
 music:
   day:          175
