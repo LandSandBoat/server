@@ -27,7 +27,9 @@
 
 #include <algorithm>
 #include <limits>
+#include <stdexcept>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -104,4 +106,45 @@ TEST_CASE("charutils::charPointsQueries matches every char_points column", "[dat
     std::ranges::sort(listed);
 
     CHECK(listed == schema);
+}
+
+TEST_CASE("charutils::charPointsQueries add query clamps to the cap and floors at zero", "[database]")
+{
+    const auto queries = std::ranges::find_if(
+        charutils::charPointsQueries,
+        [](const charutils::CharPointsQueries& candidate)
+        {
+            return candidate.column.name == "fire_fewell";
+        });
+    REQUIRE(queries != charutils::charPointsQueries.end());
+
+    // Above the test character range, and rolled back, so nothing is left behind.
+    constexpr auto charId = uint32{ 29999999 };
+    const auto     cap    = queries->column.max;
+
+    const auto read = [&]
+    {
+        const auto rset = db::preparedStmt(db::selected(queries->select), charId);
+        REQUIRE(rset);
+        REQUIRE(rset->next());
+
+        return rset->get<int64>("fire_fewell");
+    };
+
+    std::ignore = db::transaction(
+        [&]()
+        {
+            REQUIRE(db::preparedStmt("INSERT INTO char_points (charid) VALUES (?)", charId));
+
+            REQUIRE(db::preparedStmt(db::selected(queries->add), 300, cap, charId));
+            CHECK(read() == cap);
+
+            REQUIRE(db::preparedStmt(db::selected(queries->add), -1000, cap, charId));
+            CHECK(read() == 0);
+
+            REQUIRE(db::preparedStmt(db::selected(queries->add), 40, cap, charId));
+            CHECK(read() == 40);
+
+            throw std::runtime_error("roll back the test row");
+        });
 }

@@ -25,6 +25,9 @@ zones[xi.zone.JUGNER_FOREST] =
         BEASTMEN_BANNER_CURSE         = 7174,  -- There was a curse on the beastmen's banner!
         BEASTMEN_BANNER_LIFTED        = 7175,  -- The curse of the beastmen's banner has been lifted!
         BEASTMEN_BANNER               = 7176,  -- There is a beastmen's banner.
+        BALLISTA_OFFSET               = 7254,  -- The IRNC welcomes all adventurers to participate in "Ballista"! If you think you've got what it takes, report immediately to the Herald in sector I-8!
+        USE_BALLISTA_POINTS           = 7687,  -- You use <number> Ballista [Point/Points]!
+        HAND_OVER_KEYITEM             = 7688,  -- You hand over the key item: <keyitem>.
         FISHING_MESSAGE_OFFSET        = 7728,  -- You can't fish here.
         DIG_THROW_AWAY                = 7741,  -- You dig up <item>, but your inventory is full. You regretfully throw the <item> away.
         FIND_NOTHING                  = 7743,  -- You dig and you dig, but find nothing.
@@ -123,11 +126,12 @@ zones[xi.zone.JUGNER_FOREST] =
 
     npc =
     {
-        BEASTMENS_BANNER = GetFirstID('Beastmens_Banner'),
-        LOGGING          = GetTableOfIDs('Logging_Point'),
-        OVERSEER_BASE    = GetFirstID('Chaplion_RK'),
-        SIGNPOST         = GetTableOfIDs('Signpost'),
-        TIMELYVISITQM    = GetFirstID('qm1'),
+        BALLISTA_ANNOUNCER = 17203825,
+        BEASTMENS_BANNER   = GetFirstID('Beastmens_Banner'),
+        LOGGING            = GetTableOfIDs('Logging_Point'),
+        OVERSEER_BASE      = GetFirstID('Chaplion_RK'),
+        SIGNPOST           = GetTableOfIDs('Signpost'),
+        TIMELYVISITQM      = GetFirstID('qm1'),
     },
 }
 

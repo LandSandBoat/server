@@ -51,6 +51,7 @@
 enum class POSMODE : uint8;
 class CBaseEntity;
 class CCharEntity;
+class ConflictEntry;
 class CLuaBattlefield;
 class CLuaInstance;
 class CLuaItem;
@@ -127,6 +128,7 @@ public:
 
     void updateEvent(sol::variadic_args va);
     void updateEventString(sol::variadic_args va); // (string, string, string, string, uint32, ...)
+    void prepareEventForZone();                    // Route the next event's handlers to the zone script
     auto getEventTarget() -> CBaseEntity*;
     auto isInEvent() -> bool;     // Returns true if the player is in an event
     void release();               // Stops event
@@ -634,6 +636,11 @@ public:
 
     auto getConfrontationEffect() -> uint16;
     auto copyConfrontationEffect(uint16 targetID) -> uint16; // copy confrontation effect, param = targetEntity:getTargID()
+
+    // Conflict (Ballista)
+    auto useTempItem(uint16 itemId) const -> bool;   // use an item held in temporary storage
+    auto isInConflict() const -> bool;               // fighting for a nation in a Conflict match
+    auto getConflictEntry() const -> ConflictEntry*; // this player's entry in a match, or nullptr
 
     // Battlefields
     auto getBattlefield() const -> CBattlefield*;

@@ -220,6 +220,21 @@ end
 function CClientEntityPairActions:acceptRaise()
 end
 
+---Accept the death menu's home point
+---@return nil
+function CClientEntityPairActions:acceptHomepoint()
+end
+
+---Quarry in a Ballista match
+---@return nil
+function CClientEntityPairActions:quarry()
+end
+
+---Sprint in a Ballista match
+---@return nil
+function CClientEntityPairActions:sprint()
+end
+
 ---Move to, face and engage entity.
 ---@param mob CBaseEntity Monster to engage
 ---@return nil

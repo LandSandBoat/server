@@ -31,7 +31,10 @@ zones[xi.zone.MERIPHATAUD_MOUNTAINS] =
         AMK_DIGGING_OFFSET            = 7335,  -- You spot some familiar footprints. You are convinced that your moogle friend has been digging in the immediate vicinity.
         FOUND_ITEM_WITH_EASE          = 7344,  -- It appears your chocobo found this item with ease.
         BEASTMEN_CACHE_OFFSET         = 7349,  -- You discover a cache of beastman resources and receive <number> conquest point[/s]!
+        BALLISTA_OFFSET               = 7355,  -- The IRNC welcomes all adventurers to participate in "Ballista"! If you think you've got what it takes, report immediately to the Herald in sector G-7!
         NOTHING_FOUND                 = 7513,  -- You find nothing.
+        USE_BALLISTA_POINTS           = 7788,  -- You use <number> Ballista [Point/Points]!
+        HAND_OVER_KEYITEM             = 7789,  -- You hand over the key item: <keyitem>.
         CONQUEST                      = 7925,  -- You've earned conquest points!
         ITEMS_ITEMS_LA_LA             = 8299,  -- You can hear a strange voice... Items, items, la la la la la
         GOBLIN_SLIPPED_AWAY           = 8305,  -- The Goblin slipped away when you were not looking...
@@ -113,8 +116,9 @@ zones[xi.zone.MERIPHATAUD_MOUNTAINS] =
 
     npc =
     {
-        BEASTMENS_BANNER = GetFirstID('Beastmens_Banner'),
-        OVERSEER_BASE    = GetFirstID('Chegourt_RK'),
+        BALLISTA_ANNOUNCER = 17265248,
+        BEASTMENS_BANNER   = GetFirstID('Beastmens_Banner'),
+        OVERSEER_BASE      = GetFirstID('Chegourt_RK'),
     },
 }
 

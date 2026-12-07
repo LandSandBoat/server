@@ -26,6 +26,7 @@
 #include <common/mmo.h>
 #include <common/scheduler/scheduler.h>
 #include <common/timer.h>
+#include <common/types/box.h>
 #include <common/types/maybe.h>
 #include <common/vana_time.h>
 
@@ -146,6 +147,7 @@ class CNpcEntity;
 class CPetEntity;
 class CBattleEntity;
 class CTrustEntity;
+class ConflictInstance;
 class CTreasurePool;
 class CZoneEntities;
 class NominateManager;
@@ -270,6 +272,9 @@ public:
     auto campaignHandler() const -> CCampaignHandler*;
     auto battlefieldHandler() const -> CBattlefieldHandler*;
 
+    auto conflict() const -> ConflictInstance*; // The Conflict (Ballista) match running in this zone, if any
+    void setConflict(Box<ConflictInstance> conflict);
+
     auto navMesh() const -> NavMesh*;
     auto xiMesh() const -> XiMesh*;
 
@@ -334,9 +339,10 @@ private:
     HashMap<std::string, QueryByNameResult_t> m_queryByNameResults;
 
     CBattlefieldHandler*             m_BattlefieldHandler{}; // BCNM Instances in this zone
-    CCampaignHandler*                m_CampaignHandler;      // WOTG campaign information for this zone
-    std::unique_ptr<SpawnHandler>    m_spawnHandler;         // Handles mob respawns
-    std::unique_ptr<NominateManager> nominateManager_;       // Active /nominate proposals in this zone
+    Box<ConflictInstance>            conflict_;
+    CCampaignHandler*                m_CampaignHandler; // WOTG campaign information for this zone
+    std::unique_ptr<SpawnHandler>    m_spawnHandler;    // Handles mob respawns
+    std::unique_ptr<NominateManager> nominateManager_;  // Active /nominate proposals in this zone
 
     timer::time_point m_LoadedAt; // The time the zone was loaded
 };

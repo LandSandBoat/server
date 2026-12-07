@@ -40,7 +40,6 @@ return {
     ['Paujean']          = { event = 25 },
     ['Pelinvarde']       = { event = 266 },
     ['Powhatan']         = { text = ID.text.POWHATAN_DIALOG_1 },
-    ['Pursuivant']       = { event = 304 },
     ['Qiji']             = { event = 33 },
     ['Rafaela']          = { event = 22 },
     ['Raifa']            = { event = 279 },

@@ -55,6 +55,7 @@
 #include "packets/s2c/0x009_message.h"
 #include "packets/s2c/0x00b_logout.h"
 #include "packets/s2c/0x01b_job_info.h"
+#include "packets/s2c/0x01c_item_max.h"
 #include "packets/s2c/0x01d_item_same.h"
 #include "packets/s2c/0x01e_item_num.h"
 #include "packets/s2c/0x01f_item_list.h"
@@ -822,6 +823,20 @@ auto LoadFromCharFlagsSQL(CCharEntity* PChar) -> void
         }
 
         PChar->m_isGMHidden = gmHidden;
+    }
+}
+
+void onPointsChanged(CCharEntity* PChar, const char* type)
+{
+    // Spending infamy can lower a Monipulator's rank.
+    if (strcmp(type, "infamy") == 0 && PChar->m_PMonstrosity != nullptr)
+    {
+        monstrosity::UpdateRank(PChar, GetPoints(PChar, type));
+    }
+
+    if (strcmp(type, "spark_of_eminence") == 0)
+    {
+        PChar->pushPacket<GP_SERV_COMMAND_UNITY>(PChar);
     }
 }
 
@@ -5304,6 +5319,20 @@ void AddExperiencePoints(bool expFromRaise, bool awardRegionPoints, bool fromScr
 
 void SetLevelRestriction(CCharEntity* PChar, uint8 lvl)
 {
+    TracyZoneScoped;
+
+    // The effect script does the recapping. A zero duration lasts until removed.
+    PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction,
+                                                  std::to_underlying(xi::StatusEffect::LevelRestriction),
+                                                  lvl,
+                                                  0s,
+                                                  0s);
+
+    // The match reapplies the cap on the way back in, so it is never saved. No OnZone: a level sync strips those.
+    if (auto* PEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction))
+    {
+        PEffect->SetEffectFlags(PEffect->GetEffectFlags() | xi::StatusEffectFlag::Logout);
+    }
 }
 
 void SaveCharPosition(CCharEntity* PChar)
@@ -6498,14 +6527,34 @@ void ApplyAllEquipMods(CCharEntity* PChar)
     }
 }
 
-void ClearTempItems(CCharEntity* PChar)
+void ClearTempItems(CCharEntity* PChar, const SendUpdate sendUpdate)
 {
     TracyZoneScoped;
 
     CItemContainer* Temp = PChar->getStorage(xi::Container::TempItems);
 
+    // Otherwise a clear while the player stays in zone leaves the items in the client's list.
+    if (sendUpdate)
+    {
+        for (auto slotID = uint8{ 0 }; slotID < Temp->GetSize(); ++slotID)
+        {
+            if (Temp->GetItem(slotID) != nullptr)
+            {
+                PChar->pushPacket<GP_SERV_COMMAND_ITEM_NUM>(xi::Container::TempItems, slotID, 0);
+            }
+        }
+    }
+
     db::preparedStmt("DELETE FROM char_inventory WHERE charid = ? AND location = 3", PChar->id);
     Temp->Clear();
+
+    // A Ballista match narrows this container, so restore the character's real capacity.
+    Temp->SetSize(static_cast<uint8>(Temp->GetBuff()));
+
+    if (sendUpdate)
+    {
+        PChar->pushPacket<GP_SERV_COMMAND_ITEM_MAX>(PChar);
+    }
 }
 
 void LeaveParty(CCharEntity* PChar)
@@ -6706,11 +6755,13 @@ void AddPoints(CCharEntity* PChar, const char* type, int32 amount, int32 max)
 {
     TracyZoneScoped;
 
-    const auto currentPointsValue = GetPoints(PChar, type);
-    // 64-bit sum so amount can't overflow, and max is sanitized: callers (including Lua's
-    // addCurrency) can pass a non-positive cap, which would otherwise invert the clamp bounds.
-    const auto newPointsValue = static_cast<int32>(std::clamp<int64>(static_cast<int64>(currentPointsValue) + amount, 0, std::max(max, 0)));
-    SetPoints(PChar, type, newPointsValue);
+    // Clamped by the database, so a concurrent writer on another connection is not lost.
+    if (!AddPointsByCharId(PChar->id, type, amount, max))
+    {
+        return;
+    }
+
+    onPointsChanged(PChar, type);
 
     if (strcmp(type, "unity_accolades") == 0 && amount > 0)
     {
@@ -6724,6 +6775,28 @@ void AddPoints(CCharEntity* PChar, const char* type, int32 amount, int32 max)
 
         PChar->pushPacket<GP_SERV_COMMAND_CLISTATUS>(PChar);
     }
+}
+
+auto AddPointsByCharId(const uint32 charId, const char* type, const int32 amount, const int32 max) -> bool
+{
+    TracyZoneScoped;
+
+    const auto* queries = findCharPointsQueries(type);
+    if (queries == nullptr)
+    {
+        ShowErrorFmt("Invalid type {} for character {}", type, charId);
+        return false;
+    }
+
+    // Strict mode refuses a value the column can't hold, so the cap never exceeds the column.
+    const auto cap = std::clamp<int64>(max, 0, queries->column.max);
+    if (!db::preparedStmt(db::selected(queries->add), amount, cap, charId))
+    {
+        ShowErrorFmt("Failed to award {} to character {}", type, charId);
+        return false;
+    }
+
+    return true;
 }
 
 void SetPoints(CCharEntity* PChar, const char* type, int32 amount)
@@ -6749,16 +6822,7 @@ void SetPoints(CCharEntity* PChar, const char* type, int32 amount)
         ShowErrorFmt("Failed to save {} for {}", type, PChar->getName());
     }
 
-    if (strcmp(type, "spark_of_eminence") == 0)
-    {
-        PChar->pushPacket<GP_SERV_COMMAND_UNITY>(PChar);
-    }
-
-    // Spending infamy can lower a Monipulator's rank.
-    if (strcmp(type, "infamy") == 0 && PChar->m_PMonstrosity != nullptr)
-    {
-        monstrosity::UpdateRank(PChar, value);
-    }
+    onPointsChanged(PChar, type);
 }
 
 auto GetPoints(CCharEntity* PChar, const char* type) -> int32

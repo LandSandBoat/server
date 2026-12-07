@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# What a character's place in a match is worth to them. Written to conflict_entries.type, and read
+# back by the search server to colour a participant, so the numbers are part of the schema.
+meta:
+  cpp:
+    underlying: uint8_t
+  lua:
+    table: xi.conflictEntryType
+
+values:
+  none:                 0 # Never seated.
+  locked:               1 # Fighting for the side they entered on.
+  temporary:            2 # Seated pending the balancing pass, and still movable.
+  finalized:            3 # The match is over and the reward has been claimed.
+  discharged_refund:    4 # Left before the match started, fee returned.
+  discharged_no_refund: 5 # Left a live match, fee forfeited.

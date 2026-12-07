@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=schemas/ballista.schema.json
+#
+# The Ballista match calendar. Matches run on even days of the Vana'diel month.
+
+ballista:
+  # Day 2 of each six-day block is the first slot, day 4 the second, day 6 the third.
+  rotation:
+    - zone:                  jugner_forest
+      type:                  all_or_nothing
+      restrict_normal_items: false
+      initial_temp_items:    false
+      pairings:
+        - {through_month: 4, team1: san_doria, team2: bastok}
+        - {through_month: 8, team1: bastok, team2: windurst}
+        - {through_month: 12, team1: san_doria, team2: windurst}
+
+    # Only Pashhow bars a player's own items.
+    - zone:                  pashhow_marshlands
+      type:                  all_or_nothing
+      restrict_normal_items: true
+      initial_temp_items:    true
+      pairings:
+        - {through_month: 4, team1: bastok, team2: windurst}
+        - {through_month: 8, team1: san_doria, team2: windurst}
+        - {through_month: 12, team1: san_doria, team2: bastok}
+
+    - zone:                  meriphataud_mountains
+      type:                  best_of_three
+      restrict_normal_items: false
+      initial_temp_items:    false
+      pairings:
+        - {through_month: 4, team1: san_doria, team2: windurst}
+        - {through_month: 8, team1: san_doria, team2: bastok}
+        - {through_month: 12, team1: bastok, team2: windurst}
+
+  # Days 1-6, 7-12, 13-18, 19-24 and 25-30. 0 is uncapped.
+  level_caps: [30, 40, 50, 60, 0]
+
+  entry_fees:
+    30:  500
+    40: 1000
+    50: 1500
+    60: 2000
+    0:  3000
+
+  # The 2005-02-24 version update raised the match that bars a player's own items to fifteen.
+  temp_item_slots:
+    # Capture needed. No source for ten. Eden uses fifteen, so this keeps the harder value.
+    open:       10
+    restricted: 15
