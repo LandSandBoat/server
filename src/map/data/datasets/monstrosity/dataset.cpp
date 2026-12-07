@@ -169,7 +169,7 @@ auto Dataset::decode(const std::string_view text) -> Records
             {
                 record.tpSkills.push_back(MonstrosityTpSkill{
                     .datSkillId  = skill.dat_skill_id,
-                    .mobSkillId  = skill.mob_skill_id,
+                    .mobSkillId  = yaml::resolveEnum(skill.mob_skill),
                     .unlockLevel = skill.unlock_level,
                     .tpCost      = skill.tp_cost,
                     .readyTime   = skill.ready_time.transform(

@@ -29,7 +29,7 @@ class CBattleEntity;
 class CMobSkillState : public CState
 {
 public:
-    CMobSkillState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, uint16 wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride = std::nullopt);
+    CMobSkillState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride = std::nullopt);
 
     auto init() -> StateErrorOr<void> override;
 
@@ -49,7 +49,7 @@ private:
     // Shadows CState::m_PEntity
     CBattleEntity* const m_PEntity;
 
-    const uint16                 m_wsid;
+    const xi::MobSkill           m_wsid;
     const Maybe<timer::duration> m_castTimeOverride;
     const Maybe<uint16>          m_tpCostOverride;
     std::unique_ptr<CMobSkill>   m_PSkill;

@@ -13,7 +13,7 @@ spellObject.onSpellCast = function(caster, target, spell)
 end
 
 spellObject.onMobSpawn = function(mob)
-    local psychoAnima  = 3539
+    local psychoAnima  = xi.mobSkill.PSYCHOANIMA
 
     xi.trust.teamworkMessage(mob, {
         [xi.magic.spell.TENZEN_II   ] = xi.trust.messageOffset.TEAMWORK_1,
@@ -25,7 +25,7 @@ spellObject.onMobSpawn = function(mob)
 
     local itemOneGambit = mob:addGambit(ai.t.SELF, { ai.c.HPP_LT, 35 }, { ai.r.MS, ai.s.SPECIFIC, psychoAnima })
     -- TODO: Add additional logic for Hysteroanima
-    -- local itemTwoGambit = mob:addGambit(ai.t.TARGET, { ai.c.CASTING_MA, 35 }, { ai.r.MS, ai.s.SPECIFIC, 3540 })
+    -- local itemTwoGambit = mob:addGambit(ai.t.TARGET, { ai.c.CASTING_MA, 35 }, { ai.r.MS, ai.s.SPECIFIC, xi.mobSkill.HYSTEROANIMA })
 
     mob:addGambit(ai.t.PARTY, { ai.c.HPP_LT, 25 }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.CURAGA })
     mob:addGambit(ai.t.PARTY, { ai.c.STATUS, xi.effect.SLEEP_I }, { ai.r.MA, ai.s.SPECIFIC, xi.magic.spell.CURAGA })
@@ -36,7 +36,7 @@ spellObject.onMobSpawn = function(mob)
     -- https://ffxiclopedia.fandom.com/wiki/Trust:_Prishe_II
 
     mob:addListener('WEAPONSKILL_USE', 'PRISHE_II_WEAPONSKILL_USE', function(mobArg, target, skill, tp, action, damage)
-        if skill:getID() == 3234 then -- Nullifying Dropkick
+        if skill:getID() == xi.mobSkill.NULLIFYING_DROPKICK then
             -- Welcome to Painville!
             xi.trust.message(mobArg, xi.trust.messageOffset.SPECIAL_MOVE_1)
         end

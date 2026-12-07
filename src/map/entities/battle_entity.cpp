@@ -2879,7 +2879,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     {
         action.actiontype = ActionCategory::PetSkillFinish;
     }
-    else if (PSkill->getID() < 256)
+    else if (std::to_underlying(PSkill->getID()) < 256)
     {
         action.actiontype = ActionCategory::SkillFinish;
     }
@@ -2887,9 +2887,9 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     {
         action.actiontype = ActionCategory::MobSkillFinish;
     }
-    action.actionid = PSkill->getID();
+    action.actionid = std::to_underlying(PSkill->getID());
 
-    // Self-centered AoEs (mob_skill_aoe = 1) don't have a "primary target" concept
+    // Self-centered AoEs (sphere around the caster) don't have a "primary target" concept
     // They should find targets around the mob regardless of where any specific entity is
     const bool isSelfCenteredAoE = PSkill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER);
 
@@ -2940,7 +2940,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     // No targets, perhaps something like Super Jump or otherwise untargetable
     if (targets == 0)
     {
-        if (PSkill->getFlag() & SKILLFLAG_ALWAYS_ANIMATE)
+        if (PSkill->hasFlag(xi::MobSkillFlag::AlwaysAnimate))
         {
             // Animation completes even if no targets in range
             action_target_t& actionTarget = action.addTarget(id);

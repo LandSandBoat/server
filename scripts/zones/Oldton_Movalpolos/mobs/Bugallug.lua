@@ -9,9 +9,9 @@ local entity = {}
 entity.onMobSpawn = function(mob)
     mob:addImmunity(xi.immunity.GRAVITY)
     -- Immediately uses Bionic Boost and Heavy Whisk
-    mob:useMobAbility(359)
+    mob:useMobAbility(xi.mobSkill.BIONIC_BOOST)
     mob:queue(2000, function(mobArg)
-        mobArg:useMobAbility(358)
+        mobArg:useMobAbility(xi.mobSkill.HEAVY_WHISK)
     end)
 end
 

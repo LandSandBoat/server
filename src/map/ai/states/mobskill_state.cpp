@@ -41,7 +41,7 @@
 #include "utils/battleutils.h"
 #include "zone.h"
 
-CMobSkillState::CMobSkillState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, const uint16 wsid, const Maybe<timer::duration> castTimeOverride, const Maybe<uint16> tpCostOverride)
+CMobSkillState::CMobSkillState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, const xi::MobSkill wsid, const Maybe<timer::duration> castTimeOverride, const Maybe<uint16> tpCostOverride)
 : CState(PEntity, target)
 , m_PEntity(PEntity)
 , m_wsid(wsid)
@@ -116,8 +116,8 @@ auto CMobSkillState::init() -> StateErrorOr<void>
                     .actorId = targetID,
                     .results = {
                         {
-                            .param     = m_PSkill->getID(),
-                            .messageID = m_PSkill->getFlag() & SKILLFLAG_NO_START_MSG ? xi::MsgBasic::None : xi::MsgBasic::ReadiesWs,
+                            .param     = std::to_underlying(m_PSkill->getID()),
+                            .messageID = m_PSkill->hasFlag(xi::MobSkillFlag::NoStartMsg) ? xi::MsgBasic::None : xi::MsgBasic::ReadiesWs,
                         },
                     },
                 },
@@ -231,7 +231,7 @@ auto CMobSkillState::Update(const timer::time_point tick) -> bool
         m_PEntity->OnMobSkillFinished(*this, action);
 
         // Zero message ID
-        if (m_PSkill->getFlag() & SKILLFLAG_NO_FINISH_MSG)
+        if (m_PSkill->hasFlag(xi::MobSkillFlag::NoFinishMsg))
         {
             action.ForEachResult(
                 [&](action_result_t& result)
@@ -252,7 +252,28 @@ auto CMobSkillState::Update(const timer::time_point tick) -> bool
             }
         }
 
-        m_finishTime = tick + m_PSkill->getAnimationTime();
+        // scripts can change the category or animation, so the lock is looked up from what was sent
+        const auto animationLock = [&]() -> timer::duration
+        {
+            if (const auto overrideTime = m_PSkill->getAnimationTime())
+            {
+                return *overrideTime;
+            }
+
+            const auto animation = [&]
+            {
+                if (action.targets.empty() || action.targets.front().results.empty())
+                {
+                    return m_PSkill->getAnimationID();
+                }
+
+                return action.targets.front().results.front().animation;
+            }();
+
+            return battleutils::GetAnimationLock(action.actiontype, std::to_underlying(animation)).value_or(2000ms);
+        }();
+
+        m_finishTime = tick + animationLock;
         Complete();
     }
 

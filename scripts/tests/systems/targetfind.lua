@@ -64,7 +64,7 @@ describe('TargetFind', function()
 
         -- Use Spike Flail
         fafnir:setTP(3000)
-        fafnir:useMobAbility(952, p1)
+        fafnir:useMobAbility(xi.mobSkill.SPIKE_FLAIL_1, p1)
         -- Give some time for the AI to progress through Prepare and Complete
         xi.test.world:skipTime(5)
         xi.test.world:skipTime(5)
@@ -105,7 +105,7 @@ describe('TargetFind', function()
         nidhogg.assert:isAlive()
         nidhogg:updateClaim(p1)
         nidhogg:setTP(3000)
-        nidhogg:useMobAbility(1040, p1)
+        nidhogg:useMobAbility(xi.mobSkill.SPIKE_FLAIL, p1)
         -- Give some time for the AI to progress through Prepare and Complete
         xi.test.world:skipTime(5)
         xi.test.world:skipTime(5)

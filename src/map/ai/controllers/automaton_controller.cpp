@@ -254,7 +254,7 @@ auto CAutomatonController::TryShieldBash() -> bool
     if (m_shieldbashCooldown > 0s && PState && PState->CanInterrupt() &&
         m_Tick > m_LastShieldBashTime + (m_shieldbashCooldown - std::chrono::seconds(PAutomaton->getMod(xi::Mod::AUTO_SHIELD_BASH_DELAY))))
     {
-        return MobSkill(PTarget->entityId(), m_ShieldBashAbility, std::nullopt);
+        return MobSkill(PTarget->entityId(), xi::MobSkill::ShieldBashAutomaton, std::nullopt);
     }
 
     return false;
@@ -610,7 +610,7 @@ auto CAutomatonController::Cast(const EntityId target, xi::Spell spellid) -> boo
     return CPetController::Cast(target, spellid);
 }
 
-auto CAutomatonController::MobSkill(const EntityId target, uint16 wsid, const Maybe<timer::duration> castTimeOverride) -> bool
+auto CAutomatonController::MobSkill(const EntityId target, const xi::MobSkill wsid, const Maybe<timer::duration> castTimeOverride) -> bool
 {
     if (PAutomaton->PRecastContainer->HasRecast(xi::RecastType::Ability, static_cast<xi::Recast>(wsid), 0s))
     {
@@ -1667,7 +1667,7 @@ auto CAutomatonController::TryRangedAttack() -> bool // TODO: Find the animation
 
         if (m_rangedCooldown > 0s && m_Tick > m_LastRangedTime + std::max(attackTime, minDelay))
         {
-            return MobSkill(PTarget->entityId(), m_RangedAbility, std::nullopt);
+            return MobSkill(PTarget->entityId(), xi::MobSkill::RangedAttackAutomaton, std::nullopt);
         }
     }
 

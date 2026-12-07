@@ -41,7 +41,7 @@ entity.onMobFight = function(mob, target)
         mob:getHPP() < mob:getLocalVar('useWise') and
         mob:getLocalVar('usedMainSpec') == 0
     then
-        mob:useMobAbility(1702)
+        mob:useMobAbility(xi.mobSkill.WISECRACK)
         mob:setLocalVar('usedMainSpec', 1)
     end
 

@@ -14,17 +14,20 @@ mixins = { require('scripts/mixins/job_special') }
 -----------------------------------
 local entity = {}
 
+local warbles =
+{
+    xi.mobSkill.FIRE_MEEBLE_WARBLE,
+    xi.mobSkill.BLIZZARD_MEEBLE_WARBLE,
+    xi.mobSkill.THUNDER_MEEBLE_WARBLE,
+    xi.mobSkill.STONE_MEEBLE_WARBLE,
+    xi.mobSkill.WATER_MEEBLE_WARBLE,
+    xi.mobSkill.AERO_MEEBLE_WARBLE,
+}
+
 local doWarble
 doWarble = function(mob)
-    -- 3968 -- fire_meeble_warble
-    -- 3969 -- blizzard_meeble_warble
-    -- 3970 -- thunder_meeble_warble
-    -- 3971 -- stone_meeble_warble
-    -- 3972 -- water_meeble_warble
-    -- 3973 -- aero_meeble_warble
     if mob:isEngaged() then
-        local randomOffset = math.randomInt(0, 5)
-        mob:useMobAbility(3968 + randomOffset)
+        mob:useMobAbility(warbles[math.randomInt(1, #warbles)])
 
         -- Again in 30s
         mob:timer(30000, function(mobArg)

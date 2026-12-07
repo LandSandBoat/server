@@ -28,6 +28,7 @@
 #include "entities/battle_entity.h"
 #include "packets/c2s/0x01a_action.h"
 
+#include "data/enums/mob_skill.h"
 #include "data/enums/zone.h"
 
 #include <array>
@@ -149,7 +150,7 @@ void               HandleBelligerentDefeat(CCharEntity* PLoser, CCharEntity* PWi
 void               HandleGladiatorGearChange(CCharEntity* PChar);
 [[nodiscard]] auto GetBaseDelay(const CCharEntity* PChar) -> uint16;
 void               ApplyIdleRegen(CCharEntity* PChar);
-void               HandleMobSkillFired(CCharEntity* PChar, uint16 mobSkillId);
+void               HandleMobSkillFired(CCharEntity* PChar, xi::MobSkill mobSkillId);
 [[nodiscard]] auto GetDisplaySpecies(const CCharEntity* PChar) -> uint16;
 [[nodiscard]] auto GetBaseDamage(const CCharEntity* PChar, xi::Mod rating) -> uint16;
 [[nodiscard]] auto GetExpNEXTLevel(uint8 level) -> uint32;

@@ -25,6 +25,7 @@
 
 #include "common/types/cached.h"
 #include "common/types/maybe.h"
+#include "data/enums/mob_skill.h"
 
 enum class FollowType : uint8
 {
@@ -47,10 +48,10 @@ public:
     void Despawn() override;
     void Reset() override;
 
-    virtual auto MobSkill(EntityId target, uint16 wsid, Maybe<timer::duration> castTimeOverride) -> bool;
+    virtual auto MobSkill(EntityId target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride) -> bool;
     auto         Ability(EntityId target, uint16 abilityid) -> bool override;
     auto         MobSkill(int listId = 0) -> bool;
-    auto         TryMobSkill(uint16 skillId, CBattleEntity* PTarget) -> bool;
+    auto         TryMobSkill(xi::MobSkill skillId, CBattleEntity* PTarget) -> bool;
     auto         TryCastSpell() -> bool;
     auto         TrySpecialSkill() -> bool;
     auto         CanFollowTarget(CBattleEntity*) const -> bool;
