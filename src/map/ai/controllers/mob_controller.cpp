@@ -1681,13 +1681,15 @@ void CMobController::HandleEnmity()
         ChangeTarget(PHighestEnmityTarget->entityId());
     }
 
+    const bool isBound = ((PMob->m_roamFlags & xi::RoamFlag::Worm) != xi::RoamFlag::None) || PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bind);
+
     // When bound and unable to reach the current target, retarget the closest attackable enmity owner.
     // TODO: do mobs with bind attack players *without* enmity if they are in the same party?
     // TODO: do jug pets do this?
     // TODO: this code assumes charmed mobs can do this -- they DO keep an enmity table, after all.
     const bool isBoundAndAttacking = PMob->objtype == TYPE_MOB &&
                                      PMob->StatusEffectContainer &&
-                                     PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bind) &&
+                                     isBound &&
                                      PMob->PAI->IsCurrentState<CAttackState>();
     if (!isBoundAndAttacking)
     {
@@ -1740,9 +1742,10 @@ void CMobController::HandleEnmity()
         ChangeTarget(PClosestAttackable->entityId());
     }
 
-    if (PTarget)
+    // Face updated target (set in ChangeTarget)
+    if (PMob->battleTarget().isSet())
     {
-        FaceTarget(PTarget->entityId());
+        FaceTarget(PMob->battleTarget());
     }
 }
 
