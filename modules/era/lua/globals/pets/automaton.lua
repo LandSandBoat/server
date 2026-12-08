@@ -71,6 +71,7 @@ local eraMagicCooldowns =
         global        = 25,
         healing       = 15,
         enfeebling    = 30,
+        enhancing     = 25,
         statusRemoval = 15,
     },
 
