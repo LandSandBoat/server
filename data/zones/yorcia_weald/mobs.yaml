@@ -6,7 +6,7 @@ templates:
     id:            4811
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -40,9 +40,9 @@ templates:
         respawn: 300
 
   Bronzecap:
-    id:            4934
-    species:       coppercap
-    skill_list_id: 116
+    id:         4934
+    species:    coppercap
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -61,9 +61,9 @@ templates:
         respawn: 300
 
   Cheeky_Opo-opo:
-    id:            4930
-    species:       opo_opo
-    skill_list_id: 188
+    id:         4930
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -83,9 +83,9 @@ templates:
         respawn: 300
 
   Corpse_Flower:
-    id:            4938
-    species:       rafflesia
-    skill_list_id: 207
+    id:         4938
+    species:    rafflesia
+    skill_list: rafflesia
     attributes:
       combat:
         skill: scythe
@@ -103,10 +103,10 @@ templates:
         respawn: 300
 
   Crabapple_Treant:
-    id:            4878
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         4878
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -121,9 +121,9 @@ templates:
         type: [scripted]
 
   Droughted_Treant:
-    id:            4937
-    species:       winter_treant
-    skill_list_id: 245
+    id:         4937
+    species:    winter_treant
+    skill_list: treant
     attributes:
       combat:
         skill: polearm
@@ -138,10 +138,10 @@ templates:
         respawn: 300
 
   Fervid_Funguar:
-    id:            4875
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         4875
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -156,10 +156,10 @@ templates:
         respawn: 300
 
   Furfluff_Lapinion:
-    id:            4880
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         4880
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -174,10 +174,10 @@ templates:
         type: [scripted]
 
   Furibund_Rafflesia:
-    id:            4876
-    species:       rafflesia
-    type:          [notorious]
-    skill_list_id: 207
+    id:         4876
+    species:    rafflesia
+    type:       [notorious]
+    skill_list: rafflesia
     attributes:
       combat:
         skill: scythe
@@ -213,9 +213,9 @@ templates:
         type: [scripted]
 
   Grove_Wasp:
-    id:            4771
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         4771
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -234,10 +234,10 @@ templates:
         respawn: 300
 
   Gully_Toad:
-    id:            4947
-    species:       toad
-    type:          [fished]
-    skill_list_id: 196
+    id:         4947
+    species:    toad
+    type:       [fished]
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -248,10 +248,10 @@ templates:
         type: [scripted]
 
   Inquisitor_Mortuus:
-    id:            6924
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         6924
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -280,9 +280,9 @@ templates:
         type: [scripted]
 
   Irksome_Leafkin:
-    id:            4870
-    species:       leafkin
-    skill_list_id: 455
+    id:         4870
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -303,7 +303,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -323,10 +323,10 @@ templates:
         type: [scripted]
 
   Larkish_Opo-opo:
-    id:            4879
-    species:       opo_opo
-    type:          [notorious]
-    skill_list_id: 188
+    id:         4879
+    species:    opo_opo
+    type:       [notorious]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -345,9 +345,9 @@ templates:
         type: [scripted]
 
   Leaflick_Lapinion_YW:
-    id:            5357
-    species:       rabbit
-    skill_list_id: 206
+    id:         5357
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -363,9 +363,9 @@ templates:
         respawn: 300
 
   Loyal_Snapweed:
-    id:            4871
-    species:       snapweed
-    skill_list_id: 464
+    id:         4871
+    species:    snapweed
+    skill_list: snapweed
     attributes:
       combat:
         skill: scythe
@@ -384,9 +384,9 @@ templates:
         respawn: 300
 
   Luckybug:
-    id:            4939
-    species:       ladybug
-    skill_list_id: 170
+    id:         4939
+    species:    ladybug
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -406,10 +406,10 @@ templates:
         respawn: 300
 
   Morseiu:
-    id:            6923
-    species:       snapweed
-    type:          [notorious]
-    skill_list_id: 464
+    id:         6923
+    species:    snapweed
+    type:       [notorious]
+    skill_list: snapweed
     attributes:
       combat:
         skill: scythe
@@ -429,9 +429,9 @@ templates:
         type: [scripted]
 
   Nascent_Sapling:
-    id:            4940
-    species:       sapling
-    skill_list_id: 216
+    id:         4940
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -451,10 +451,9 @@ templates:
         mp: 900
 
   Numbing_Blossom:
-    id:            5013
-    species:       unclassified
-    type:          [notorious]
-    skill_list_id: 341
+    id:      5013
+    species: unclassified
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -476,7 +475,7 @@ templates:
     id:            4769
     species:       panopt
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -498,9 +497,9 @@ templates:
         mp: 9999
 
   Saptrap:
-    id:            4948
-    species:       flytrap
-    skill_list_id: 114
+    id:         4948
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -518,9 +517,9 @@ templates:
         respawn: 300
 
   Shade-speckled_Spider:
-    id:            4944
-    species:       spider
-    skill_list_id: 236
+    id:         4944
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -539,9 +538,9 @@ templates:
         respawn: 300
 
   Shadowscourge_Umbril:
-    id:            4936
-    species:       umbril
-    skill_list_id: 468
+    id:         4936
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -563,9 +562,9 @@ templates:
         mp: 9999
 
   Sloshmouth_Snapweed:
-    id:            4945
-    species:       snapweed
-    skill_list_id: 464
+    id:         4945
+    species:    snapweed
+    skill_list: snapweed
     attributes:
       combat:
         skill: scythe
@@ -584,9 +583,9 @@ templates:
         type: [scripted]
 
   Snapweed:
-    id:            4946
-    species:       snapweed
-    skill_list_id: 464
+    id:         4946
+    species:    snapweed
+    skill_list: snapweed
     attributes:
       combat:
         skill: scythe
@@ -603,10 +602,10 @@ templates:
         respawn: 300
 
   Soiled_Funguar:
-    id:            4770
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         4770
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -624,7 +623,6 @@ templates:
     id:            4941
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -642,10 +640,9 @@ templates:
         mp: 9999
 
   Swollen_Chigoe:
-    id:            4933
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      4933
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -670,7 +667,7 @@ templates:
     species:       panopt
     type:          [notorious]
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -692,10 +689,10 @@ templates:
         mp: 9999
 
   Tight-lipped_Flytrap:
-    id:            4874
-    species:       flytrap
-    type:          [battlefield]
-    skill_list_id: 114
+    id:         4874
+    species:    flytrap
+    type:       [battlefield]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -715,9 +712,9 @@ templates:
         respawn: 300
 
   Twitherym:
-    id:            4935
-    species:       twitherym
-    skill_list_id: 338
+    id:         4935
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -737,9 +734,9 @@ templates:
         mp: 900
 
   Twitherym_Windstorm:
-    id:            4882
-    species:       twitherym
-    skill_list_id: 338
+    id:         4882
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -757,10 +754,10 @@ templates:
         type: [scripted]
 
   Underwood_Eruca:
-    id:            4772
-    species:       eruca
-    type:          [notorious]
-    skill_list_id: 107
+    id:         4772
+    species:    eruca
+    type:       [notorious]
+    skill_list: eruca_1
     attributes:
       combat:
         skill: staff
@@ -776,10 +773,10 @@ templates:
         respawn: 300
 
   Uprooted_Sapling:
-    id:            4881
-    species:       sapling
-    type:          [notorious]
-    skill_list_id: 216
+    id:         4881
+    species:    sapling
+    type:       [notorious]
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -796,9 +793,9 @@ templates:
         type: [scripted]
 
   Yumcax:
-    id:            4926
-    species:       yggdreant
-    skill_list_id: 465
+    id:         4926
+    species:    yggdreant
+    skill_list: yumcax
     attributes:
       combat:
         skill: polearm

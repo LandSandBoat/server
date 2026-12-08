@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -36,10 +35,10 @@ templates:
           item:   wind_cluster
 
   Amemet:
-    id:            105
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:         105
+    species:    hill_lizard
+    type:       [notorious]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -70,10 +69,10 @@ templates:
           item:   amemet_skin
 
   Arachne:
-    id:            207
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 236
+    id:         207
+    species:    spider
+    type:       [notorious]
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -105,10 +104,10 @@ templates:
           item:   arachne_web
 
   Bloodthirster_Madkix:
-    id:            463
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         463
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -140,10 +139,10 @@ templates:
       steal: gold_beastcoin
 
   Cancer:
-    id:            620
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 372
+    id:         620
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_4
     attributes:
       combat:
         skill: great_sword
@@ -181,7 +180,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -217,9 +216,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Deinonychus:
-    id:            962
-    species:       raptor
-    skill_list_id: 210
+    id:         962
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -248,7 +247,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -267,11 +266,11 @@ templates:
         type: [scripted]
 
   Devil_Manta_fished:
-    id:            6778
-    display_name:  Devil_Manta
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6778
+    display_name: Devil_Manta
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -294,9 +293,9 @@ templates:
           item:   piece_of_angel_skin
 
   Diplopod:
-    id:            1039
-    species:       scorpion
-    skill_list_id: 217
+    id:         1039
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -328,7 +327,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -362,7 +360,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -384,7 +382,7 @@ templates:
     id:            1634
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -425,9 +423,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Bandit:
-    id:            1637
-    species:       goblin
-    skill_list_id: 133
+    id:         1637
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -460,9 +458,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mercenary:
-    id:            1687
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1687
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -494,9 +492,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tamer:
-    id:            1734
-    species:       goblin
-    skill_list_id: 133
+    id:         1734
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -538,9 +536,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Spider:
-    id:            1732
-    species:       spider
-    skill_list_id: 236
+    id:         1732
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -561,7 +559,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -581,9 +579,9 @@ templates:
         type: [scripted]
 
   Greater_Cockatrice:
-    id:            1801
-    species:       cockatrice
-    skill_list_id: 70
+    id:         1801
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -612,10 +610,10 @@ templates:
         giant_bird_feather: 0
 
   Guivre:
-    id:            1841
-    species:       wyvern
-    type:          [notorious]
-    skill_list_id: 267
+    id:         1841
+    species:    wyvern
+    type:       [notorious]
+    skill_list: guivre_wyvern
     attributes:
       combat:
         skill: scythe
@@ -647,7 +645,7 @@ templates:
     id:            1900
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -682,7 +680,7 @@ templates:
     species:       beetle
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 49
+    skill_list:    beetle
     attributes:
       combat:
         skill: sword
@@ -702,10 +700,10 @@ templates:
         hp: 10500
 
   Koura:
-    id:            5181
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         5181
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -729,7 +727,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -767,7 +765,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -801,9 +799,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Ladon:
-    id:            2314
-    species:       wyvern
-    skill_list_id: 266
+    id:         2314
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -832,9 +830,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Machairodus:
-    id:            3677
-    species:       tiger
-    skill_list_id: 242
+    id:         3677
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -865,10 +863,10 @@ templates:
     content: abyssea
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -897,10 +895,10 @@ templates:
           item:   kuftal_coffer_key
 
   Moki:
-    id:            5183
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         5183
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -916,9 +914,9 @@ templates:
         type: [scripted]
 
   Ovinnik:
-    id:            3079
-    species:       tiger
-    skill_list_id: 242
+    id:         3079
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -945,10 +943,10 @@ templates:
         black_tiger_hide: 0
 
   Pekapeka:
-    id:            5182
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         5182
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -966,10 +964,10 @@ templates:
         type: [scripted]
 
   Pelican:
-    id:            3115
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
+    id:         3115
+    species:    cockatrice
+    type:       [notorious]
+    skill_list: cockatrice
     attributes:
       combat:
         skill: great_axe
@@ -1012,7 +1010,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1056,9 +1054,9 @@ templates:
             chunk_of_adaman_ore:     5
 
   Recluse_Spider:
-    id:            3342
-    species:       spider
-    skill_list_id: 236
+    id:         3342
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -1089,9 +1087,9 @@ templates:
         spider_web:              0
 
   Robber_Crab:
-    id:            3375
-    species:       crab
-    skill_list_id: 77
+    id:         3375
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1123,10 +1121,10 @@ templates:
         crab_shell:              0
 
   Robber_Crab_2:
-    id:            3375
-    display_name:  Robber_Crab
-    species:       crab
-    skill_list_id: 77
+    id:           3375
+    display_name: Robber_Crab
+    species:      crab
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1158,10 +1156,10 @@ templates:
         crab_shell:              0
 
   Sabotender_Mariachi:
-    id:            3432
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         3432
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1190,9 +1188,9 @@ templates:
           item:   cactuar_root
 
   Sabotender_Sediendo:
-    id:            3433
-    species:       sabotender
-    skill_list_id: 212
+    id:         3433
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1225,9 +1223,9 @@ templates:
         cactuar_needle: 0
 
   Sand_Lizard:
-    id:            3456
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3456
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1259,11 +1257,11 @@ templates:
         lizard_egg:  0
 
   Scavenger_Crab_fished:
-    id:            6781
-    display_name:  Scavenger_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6781
+    display_name: Scavenger_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1302,7 +1300,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1323,11 +1321,11 @@ templates:
         type: [scripted]
 
   Stygian_Pugil_fished:
-    id:            6768
-    display_name:  Stygian_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6768
+    display_name: Stygian_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1356,7 +1354,7 @@ templates:
     species:       uragnite
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 251
+    skill_list:    uragnite
     attributes:
       combat:
         skill: staff
@@ -1379,10 +1377,10 @@ templates:
         mp: 50000
 
   Yowie:
-    id:            4478
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 210
+    id:         4478
+    species:    raptor
+    type:       [notorious]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe

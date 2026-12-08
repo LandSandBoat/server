@@ -3,10 +3,10 @@
 templates:
 
   Agonizer:
-    id:            63
-    species:       thinker
-    type:          [notorious, battlefield]
-    skill_list_id: 706
+    id:         63
+    species:    thinker
+    type:       [notorious, battlefield]
+    skill_list: thinker_nm
     attributes:
       combat:
         skill: scythe
@@ -29,10 +29,10 @@ templates:
         hp: 5000
 
   Contemplator:
-    id:            782
-    species:       thinker
-    type:          [battlefield]
-    skill_list_id: 706
+    id:         782
+    species:    thinker
+    type:       [battlefield]
+    skill_list: thinker_nm
     attributes:
       combat:
         skill: scythe
@@ -48,10 +48,10 @@ templates:
         type: [scripted]
 
   Cumulator:
-    id:            861
-    species:       craver
-    type:          [notorious, battlefield]
-    skill_list_id: 707
+    id:         861
+    species:    craver
+    type:       [notorious, battlefield]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm
@@ -74,10 +74,10 @@ templates:
         hp: 5000
 
   Ingurgitator:
-    id:            2081
-    species:       gorger
-    type:          [battlefield]
-    skill_list_id: 137
+    id:         2081
+    species:    gorger
+    type:       [battlefield]
+    skill_list: gorger
     attributes:
       combat:
         skill: sword
@@ -94,11 +94,11 @@ templates:
         type: [scripted]
 
   Memory_Receptacle_PH:
-    id:            2614
-    display_name:  Memory_Receptacle
-    species:       receptacle
-    type:          [notorious, battlefield]
-    skill_list_id: 181
+    id:           2614
+    display_name: Memory_Receptacle
+    species:      receptacle
+    type:         [notorious, battlefield]
+    skill_list:   memory_receptacle
     attributes:
       combat:
         skill: scythe
@@ -122,11 +122,11 @@ templates:
         hp: 3000
 
   Memory_Receptacle_PH_2:
-    id:            2614
-    display_name:  Memory_Receptacle
-    species:       receptacle
-    type:          [notorious, battlefield]
-    skill_list_id: 181
+    id:           2614
+    display_name: Memory_Receptacle
+    species:      receptacle
+    type:         [notorious, battlefield]
+    skill_list:   memory_receptacle
     attributes:
       combat:
         skill: scythe
@@ -150,10 +150,10 @@ templates:
         hp: 1500
 
   Neoingurgitator:
-    id:            2826
-    species:       gorger
-    type:          [notorious, battlefield]
-    skill_list_id: 137
+    id:         2826
+    species:    gorger
+    type:       [notorious, battlefield]
+    skill_list: gorger
     attributes:
       combat:
         skill: sword
@@ -168,10 +168,10 @@ templates:
         type: [scripted]
 
   Offspring:
-    id:            2947
-    species:       gorger
-    type:          [battlefield]
-    skill_list_id: 137
+    id:         2947
+    species:    gorger
+    type:       [battlefield]
+    skill_list: gorger
     attributes:
       combat:
         skill: sword
@@ -194,10 +194,10 @@ templates:
         hp: 800
 
   Procreator:
-    id:            3202
-    species:       gorger
-    type:          [notorious, battlefield]
-    skill_list_id: 138
+    id:         3202
+    species:    gorger
+    type:       [notorious, battlefield]
+    skill_list: gorger_nm
     attributes:
       combat:
         skill: sword
@@ -220,10 +220,10 @@ templates:
         hp: 5000
 
   Repiner:
-    id:            3351
-    species:       craver
-    type:          [battlefield]
-    skill_list_id: 707
+    id:         3351
+    species:    craver
+    type:       [battlefield]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm

@@ -3,9 +3,9 @@
 templates:
 
   Apex_Bats:
-    id:            5389
-    species:       flock_bat
-    skill_list_id: 47
+    id:         5389
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -26,7 +26,7 @@ templates:
     id:            4829
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -70,7 +70,7 @@ templates:
     species:       draugar
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: staff
@@ -88,10 +88,10 @@ templates:
         respawn: 300
 
   Apex_Draugar_drg:
-    id:            4825
-    display_name:  Apex_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           4825
+    display_name: Apex_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -114,7 +114,7 @@ templates:
     display_name:  Apex_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -133,9 +133,9 @@ templates:
         respawn: 300
 
   Apex_Poxhound:
-    id:            4828
-    species:       hound
-    skill_list_id: 143
+    id:         4828
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -152,9 +152,9 @@ templates:
         respawn: 300
 
   Apex_Umbril:
-    id:            4822
-    species:       umbril
-    skill_list_id: 468
+    id:         4822
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -176,7 +176,7 @@ templates:
     id:            4823
     species:       gargouille
     spell_list_id: 5
-    skill_list_id: 118
+    skill_list:    gargoyle_2
     attributes:
       combat:
         skill: scythe
@@ -197,9 +197,9 @@ templates:
         respawn: 300
 
   Bilespouting_Acuex:
-    id:            5448
-    species:       acuex
-    skill_list_id: 345
+    id:         5448
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -216,9 +216,9 @@ templates:
         respawn: 300
 
   Boilridden_Umbril:
-    id:            5446
-    species:       umbril
-    skill_list_id: 468
+    id:         5446
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -242,7 +242,7 @@ templates:
     id:            5451
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: club
@@ -267,7 +267,7 @@ templates:
     display_name:  Deserter_Draugar
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -288,10 +288,10 @@ templates:
         mp: 9999
 
   Deserter_Draugar_drg:
-    id:            6579
-    display_name:  Deserter_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           6579
+    display_name: Deserter_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -314,7 +314,7 @@ templates:
     display_name:  Deserter_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -356,7 +356,7 @@ templates:
     id:            5450
     species:       naraka
     spell_list_id: 21
-    skill_list_id: 472
+    skill_list:    naraka
     attributes:
       combat:
         skill: great_katana
@@ -375,11 +375,11 @@ templates:
         mp: 9000
 
   Distraught_Draugar_4843:
-    id:            4843
-    display_name:  Distraught_Draugar
-    species:       draugar
-    type:          [notorious]
-    skill_list_id: 89
+    id:           4843
+    display_name: Distraught_Draugar
+    species:      draugar
+    type:         [notorious]
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -400,11 +400,11 @@ templates:
         respawn: 3600
 
   Distraught_Draugar_6577:
-    id:            6577
-    display_name:  Distraught_Draugar
-    species:       draugar
-    type:          [notorious]
-    skill_list_id: 89
+    id:           6577
+    display_name: Distraught_Draugar
+    species:      draugar
+    type:         [notorious]
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -447,9 +447,9 @@ templates:
         mp: 9000
 
   Draftdance_Fluturini:
-    id:            6329
-    species:       fluturini
-    skill_list_id: 448
+    id:         6329
+    species:    fluturini
+    skill_list: fluturini
     attributes:
       combat:
         skill: staff
@@ -466,9 +466,9 @@ templates:
         respawn: 300
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -488,7 +488,7 @@ templates:
     id:            5444
     species:       vampyr
     spell_list_id: 5
-    skill_list_id: 252
+    skill_list:    vampyr
     attributes:
       combat:
         skill: scythe
@@ -529,7 +529,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -552,7 +552,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -575,7 +575,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -598,7 +598,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -622,7 +622,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -646,7 +646,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -670,7 +670,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -693,7 +693,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -715,7 +715,7 @@ templates:
     id:            5462
     species:       corse
     spell_list_id: 28
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: club
@@ -733,10 +733,10 @@ templates:
         respawn: 300
 
   Ironclad_Animus:
-    id:            5453
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 350
+    id:         5453
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: iron_giant
     attributes:
       combat:
         skill: dagger
@@ -755,10 +755,10 @@ templates:
         mp: 9000
 
   Ironclad_Wrecker:
-    id:            5461
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 350
+    id:         5461
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -780,7 +780,7 @@ templates:
     id:            5447
     species:       dvergr
     spell_list_id: 21
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -800,9 +800,9 @@ templates:
         mp: 9000
 
   Poxhound:
-    id:            5432
-    species:       hound
-    skill_list_id: 143
+    id:         5432
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -822,7 +822,7 @@ templates:
     id:            5445
     species:       gargouille
     spell_list_id: 5
-    skill_list_id: 118
+    skill_list:    gargoyle_2
     attributes:
       combat:
         skill: scythe
@@ -845,9 +845,9 @@ templates:
         mp: 9000
 
   Slimeskin_Obdella:
-    id:            5449
-    species:       leech
-    skill_list_id: 172
+    id:         5449
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -867,7 +867,7 @@ templates:
     id:            5438
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -891,7 +891,7 @@ templates:
     id:            5439
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -915,7 +915,7 @@ templates:
     id:            5440
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -939,7 +939,7 @@ templates:
     id:            5436
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -963,7 +963,7 @@ templates:
     id:            5442
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -987,7 +987,7 @@ templates:
     id:            5437
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -1011,7 +1011,7 @@ templates:
     id:            5435
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -1035,7 +1035,7 @@ templates:
     id:            5441
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -1056,10 +1056,10 @@ templates:
         mp: 9000
 
   Suspended_Sculpture:
-    id:            5247
-    species:       sculptures
-    type:          [notorious]
-    skill_list_id: 349
+    id:         5247
+    species:    sculptures
+    type:       [notorious]
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -1077,7 +1077,6 @@ templates:
     id:            5452
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -1098,7 +1097,7 @@ templates:
     id:            5433
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -1119,9 +1118,9 @@ templates:
         mp: 9000
 
   Whitenoise_Bats:
-    id:            5443
-    species:       flock_bat
-    skill_list_id: 47
+    id:         5443
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1139,9 +1138,9 @@ templates:
         respawn: 300
 
   Wretched_Umbril:
-    id:            5454
-    species:       umbril
-    skill_list_id: 468
+    id:         5454
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff

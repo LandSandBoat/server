@@ -7,7 +7,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: great_axe
@@ -36,9 +36,9 @@ templates:
       steal: beastcoin
 
   Grotto_Bats:
-    id:            1825
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1825
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -67,7 +67,7 @@ templates:
     id:            3004
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -103,9 +103,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Fighter:
-    id:            3009
-    species:       orc
-    skill_list_id: 189
+    id:         3009
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -146,9 +146,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -187,7 +187,7 @@ templates:
     id:            3023
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -226,7 +226,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -258,9 +258,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonechucker:
-    id:            3033
-    species:       orc
-    skill_list_id: 189
+    id:         3033
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -296,9 +296,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Riding_Lizard:
-    id:            3363
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3363
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -325,9 +325,9 @@ templates:
         lizard_egg:  0
 
   Stealth_Bat:
-    id:            3761
-    species:       bat
-    skill_list_id: 46
+    id:         3761
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club

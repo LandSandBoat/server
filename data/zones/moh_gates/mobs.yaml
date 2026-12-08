@@ -3,9 +3,9 @@
 templates:
 
   Apex_Eft:
-    id:            5397
-    species:       eft
-    skill_list_id: 98
+    id:         5397
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -20,9 +20,9 @@ templates:
         respawn: 180
 
   Apex_Eruca:
-    id:            5398
-    species:       eruca
-    skill_list_id: 107
+    id:         5398
+    species:    eruca
+    skill_list: eruca_1
     attributes:
       combat:
         skill: club
@@ -42,9 +42,8 @@ templates:
         respawn: 180
 
   Apex_Matamata:
-    id:            5396
-    species:       matamata
-    skill_list_id: 275
+    id:      5396
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -61,9 +60,9 @@ templates:
         respawn: 180
 
   Apex_Raptor:
-    id:            5395
-    species:       raptor
-    skill_list_id: 210
+    id:         5395
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -82,9 +81,9 @@ templates:
         respawn: 180
 
   Blustering_Twitherym:
-    id:            4922
-    species:       twitherym
-    skill_list_id: 338
+    id:         4922
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -104,7 +103,7 @@ templates:
     id:            5082
     species:       panopt
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -129,7 +128,7 @@ templates:
     species:       eruca
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 107
+    skill_list:    eruca_1
     attributes:
       combat:
         skill: staff
@@ -148,7 +147,6 @@ templates:
     id:            4818
     species:       baelfyr
     spell_list_id: 3
-    skill_list_id: 101
     attributes:
       combat:
         skill: club
@@ -170,7 +168,6 @@ templates:
     id:            4920
     species:       baelfyr
     spell_list_id: 3
-    skill_list_id: 101
     attributes:
       combat:
         skill: club
@@ -188,9 +185,9 @@ templates:
         mp: 9999
 
   Cthonic_Chapuli_MG:
-    id:            6311
-    species:       chapuli
-    skill_list_id: 339
+    id:         6311
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -206,9 +203,8 @@ templates:
         respawn: 300
 
   Disturbed_Matamata:
-    id:            5086
-    species:       matamata
-    skill_list_id: 275
+    id:      5086
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -225,9 +221,9 @@ templates:
         respawn: 300
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -244,10 +240,10 @@ templates:
         respawn: 300
 
   Erupting_Geyser:
-    id:            5090
-    species:       unclassified
-    type:          [notorious]
-    skill_list_id: 349
+    id:         5090
+    species:    unclassified
+    type:       [notorious]
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -264,9 +260,9 @@ templates:
         respawn: 300
 
   Erythemic_Eft:
-    id:            5087
-    species:       eft
-    skill_list_id: 98
+    id:         5087
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -280,9 +276,9 @@ templates:
         respawn: 300
 
   Ferocious_Funguar:
-    id:            5063
-    species:       funguar
-    skill_list_id: 116
+    id:         5063
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -299,9 +295,8 @@ templates:
         respawn: 300
 
   Gelatinous_Clot:
-    id:            6805
-    species:       clot
-    skill_list_id: 67
+    id:      6805
+    species: clot
     attributes:
       combat:
         skill: club
@@ -320,7 +315,6 @@ templates:
     id:            5092
     species:       ungeweder
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -339,9 +333,8 @@ templates:
         type:    [weather]
 
   Groundstomp_Matamata:
-    id:            4892
-    species:       matamata
-    skill_list_id: 275
+    id:      4892
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -358,9 +351,9 @@ templates:
         respawn: 300
 
   Highwing_Chapuli:
-    id:            4921
-    species:       chapuli
-    skill_list_id: 339
+    id:         4921
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -381,7 +374,6 @@ templates:
     species:       baelfyr
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 102
     attributes:
       combat:
         skill: club
@@ -420,10 +412,10 @@ templates:
         type: [scripted]
 
   Liquidbone_Leech:
-    id:            6405
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         6405
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -437,9 +429,9 @@ templates:
         respawn: 300
 
   Menacing_Mantis:
-    id:            4924
-    species:       red_mantid
-    skill_list_id: 340
+    id:         4924
+    species:    red_mantid
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -457,10 +449,10 @@ templates:
         respawn: 300
 
   Murkmoan_Umbril:
-    id:            6705
-    species:       umbril
-    type:          [notorious]
-    skill_list_id: 468
+    id:         6705
+    species:    umbril
+    type:       [notorious]
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -487,9 +479,9 @@ templates:
         mp: 9999
 
   Nachtschatten:
-    id:            5084
-    species:       korrigan
-    skill_list_id: 178
+    id:         5084
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -508,9 +500,9 @@ templates:
         respawn: 300
 
   Pepper_Hare:
-    id:            5089
-    species:       rabbit
-    skill_list_id: 206
+    id:         5089
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -527,9 +519,9 @@ templates:
         respawn: 300
 
   Praying_Chapuli:
-    id:            6804
-    species:       chapuli
-    skill_list_id: 339
+    id:         6804
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -566,9 +558,9 @@ templates:
         respawn: 300
 
   Rank_Eft:
-    id:            6803
-    species:       eft
-    skill_list_id: 98
+    id:         6803
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -582,9 +574,9 @@ templates:
         respawn: 300
 
   Repugnant_Twitherym:
-    id:            5083
-    species:       twitherym
-    skill_list_id: 338
+    id:         5083
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -601,9 +593,9 @@ templates:
         respawn: 300
 
   Ruby_Raptor:
-    id:            5085
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         5085
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -622,10 +614,10 @@ templates:
         type: [scripted]
 
   Ruby_Raptor_Small:
-    id:            7285
-    display_name:  Ruby_Raptor
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:           7285
+    display_name: Ruby_Raptor
+    species:      ruby_raptors
+    skill_list:   raptor_1
     attributes:
       combat:
         skill: scythe
@@ -643,9 +635,9 @@ templates:
         type: [scripted]
 
   Scoriaceous_Clot:
-    id:            5091
-    species:       clot
-    skill_list_id: 66
+    id:         5091
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -661,9 +653,8 @@ templates:
         type: [scripted]
 
   Skittish_Matamata:
-    id:            4766
-    species:       matamata
-    skill_list_id: 275
+    id:      4766
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -681,9 +672,9 @@ templates:
         type: [scripted]
 
   Splotched_Acuex:
-    id:            5211
-    species:       acuex
-    skill_list_id: 345
+    id:         5211
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -704,7 +695,6 @@ templates:
     species:       gefyrst
     type:          [notorious]
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -724,9 +714,9 @@ templates:
         mp: 9999
 
   Steelclaw_Raptor:
-    id:            5645
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         5645
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -744,9 +734,9 @@ templates:
         respawn: 300
 
   Thirsting_Obdella:
-    id:            4923
-    species:       leech
-    skill_list_id: 172
+    id:         4923
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -764,9 +754,9 @@ templates:
         respawn: 300
 
   Writhing_Obdella:
-    id:            4891
-    species:       leech
-    skill_list_id: 172
+    id:         4891
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe

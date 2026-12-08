@@ -3,9 +3,9 @@
 templates:
 
   Apex_Bats:
-    id:            5389
-    species:       flock_bat
-    skill_list_id: 47
+    id:         5389
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -23,9 +23,9 @@ templates:
         respawn: 300
 
   Apex_Crab:
-    id:            5390
-    species:       crab
-    skill_list_id: 77
+    id:         5390
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -41,9 +41,9 @@ templates:
         respawn: 300
 
   Apex_Craklaw:
-    id:            6374
-    species:       craklaw
-    skill_list_id: 344
+    id:         6374
+    species:    craklaw
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -61,9 +61,9 @@ templates:
         respawn: 300
 
   Apex_Jagil:
-    id:            5393
-    species:       pugil
-    skill_list_id: 6
+    id:         5393
+    species:    pugil
+    skill_list: jagil
     attributes:
       render:
         look:
@@ -78,10 +78,10 @@ templates:
         respawn: 300
 
   Blightdella:
-    id:            4919
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         4919
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -98,9 +98,9 @@ templates:
         respawn: 300
 
   Bloodspattered_Fly:
-    id:            5527
-    species:       fly
-    skill_list_id: 113
+    id:         5527
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -117,9 +117,9 @@ templates:
         respawn: 300
 
   Crevice_Tarichuk:
-    id:            4904
-    species:       eft
-    skill_list_id: 98
+    id:         4904
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -140,9 +140,9 @@ templates:
         mp:  5000
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -159,9 +159,9 @@ templates:
         respawn: 300
 
   Duskprowlers:
-    id:            4982
-    species:       flock_bat
-    skill_list_id: 47
+    id:         4982
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -176,9 +176,9 @@ templates:
         respawn: 300
 
   Dwende:
-    id:            6351
-    species:       morbol
-    skill_list_id: 186
+    id:         6351
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -196,9 +196,9 @@ templates:
         respawn: 300
 
   Fetid_Umbril:
-    id:            6701
-    species:       umbril
-    skill_list_id: 468
+    id:         6701
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -216,9 +216,9 @@ templates:
         respawn: 300
 
   Firth_Umbril:
-    id:            4975
-    species:       umbril
-    skill_list_id: 468
+    id:         4975
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -239,9 +239,9 @@ templates:
         mp: 999
 
   Fleshrending_Obdella:
-    id:            6407
-    species:       leech
-    skill_list_id: 172
+    id:         6407
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -257,9 +257,9 @@ templates:
         respawn: 300
 
   Irascible_Tarichuk:
-    id:            5639
-    species:       eft
-    skill_list_id: 98
+    id:         5639
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -294,9 +294,9 @@ templates:
         type: [scripted]
 
   Leafdancer_Twitherym:
-    id:            4979
-    species:       brown_twitherym
-    skill_list_id: 338
+    id:         4979
+    species:    brown_twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -319,7 +319,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -340,9 +340,9 @@ templates:
         mp: 9999
 
   Peevish_Acuex:
-    id:            6385
-    species:       acuex
-    skill_list_id: 345
+    id:         6385
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -379,9 +379,9 @@ templates:
         respawn: 300
 
   Rancidclaw_Crab:
-    id:            6364
-    species:       crab
-    skill_list_id: 77
+    id:         6364
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -399,9 +399,9 @@ templates:
         respawn: 300
 
   Ripsaw_Jagil:
-    id:            4981
-    species:       pugil
-    skill_list_id: 709
+    id:         4981
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -417,9 +417,9 @@ templates:
         respawn: 300
 
   Septic_Acuex:
-    id:            4917
-    species:       acuex
-    skill_list_id: 345
+    id:         4917
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -436,9 +436,9 @@ templates:
         respawn: 300
 
   Slinking_Slug:
-    id:            5526
-    species:       slug
-    skill_list_id: 231
+    id:         5526
+    species:    slug
+    skill_list: slug
     attributes:
       combat:
         skill: scythe
@@ -473,9 +473,9 @@ templates:
         respawn: 300
 
   Spumous_Slug:
-    id:            4918
-    species:       slug
-    skill_list_id: 231
+    id:         4918
+    species:    slug
+    skill_list: slug
     attributes:
       combat:
         skill: scythe
@@ -492,10 +492,10 @@ templates:
         respawn: 300
 
   Surly_Craklaw:
-    id:            6373
-    species:       craklaw
-    type:          [notorious]
-    skill_list_id: 344
+    id:         6373
+    species:    craklaw
+    type:       [notorious]
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -519,9 +519,9 @@ templates:
         respawn: 300
 
   Trogloptera:
-    id:            4901
-    species:       bat
-    skill_list_id: 46
+    id:         4901
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -541,9 +541,9 @@ templates:
         mp:  5000
 
   Twilight_Bat:
-    id:            4984
-    species:       bat
-    skill_list_id: 46
+    id:         4984
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -560,9 +560,9 @@ templates:
         respawn: 300
 
   Unyielding_Tarichuk:
-    id:            4980
-    species:       eft
-    skill_list_id: 98
+    id:         4980
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -581,7 +581,7 @@ templates:
     id:            5523
     species:       blue_velkk
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -602,9 +602,9 @@ templates:
         mp: 9999
 
   Velkk_Berserker:
-    id:            4983
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4983
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -625,7 +625,7 @@ templates:
     id:            5522
     species:       blue_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -646,9 +646,9 @@ templates:
         mp: 9999
 
   Velkk_Dreadnought:
-    id:            5525
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         5525
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -669,7 +669,7 @@ templates:
     id:            4977
     species:       blue_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -693,7 +693,7 @@ templates:
     id:            4903
     species:       blue_velkk
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -716,9 +716,9 @@ templates:
         mp:  5000
 
   Velkk_Punisher:
-    id:            4900
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         4900
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -741,9 +741,9 @@ templates:
         mp:  5000
 
   Velkk_Ravager:
-    id:            4902
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4902
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -765,9 +765,9 @@ templates:
         mp:  5000
 
   Velkk_Reaver:
-    id:            4976
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4976
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -791,7 +791,7 @@ templates:
     id:            4978
     species:       blue_velkk
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -812,9 +812,9 @@ templates:
         mp: 999
 
   Velkk_Trampler:
-    id:            5524
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         5524
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -836,7 +836,7 @@ templates:
     id:            4899
     species:       red_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -863,7 +863,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe

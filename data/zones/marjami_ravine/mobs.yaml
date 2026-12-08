@@ -22,9 +22,9 @@ templates:
         mp:  5000
 
   Canyon_Apkallu:
-    id:            4987
-    species:       inguza
-    skill_list_id: 27
+    id:         4987
+    species:    inguza
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -58,7 +58,6 @@ templates:
     id:            4767
     species:       ungeweder
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -81,7 +80,7 @@ templates:
     id:            4963
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -96,9 +95,9 @@ templates:
         respawn: 300
 
   Dirtcaked_Jagil:
-    id:            4988
-    species:       pugil
-    skill_list_id: 709
+    id:         4988
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -114,9 +113,9 @@ templates:
         respawn: 300
 
   Embattled_Roc:
-    id:            4908
-    species:       roc
-    skill_list_id: 125
+    id:         4908
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -136,9 +135,9 @@ templates:
         mp:  5000
 
   Foraging_Apkallu:
-    id:            4912
-    species:       inguza
-    skill_list_id: 27
+    id:         4912
+    species:    inguza
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -161,9 +160,9 @@ templates:
         mp:  5000
 
   Gerent_Apkallu:
-    id:            4797
-    species:       inguza
-    skill_list_id: 27
+    id:         4797
+    species:    inguza
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -186,10 +185,10 @@ templates:
         mp:  5000
 
   Gorge_Vulture:
-    id:            4909
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         4909
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -211,10 +210,10 @@ templates:
         mp:  5000
 
   Gramk-Droog:
-    id:            6130
-    species:       blue_velkk
-    type:          [notorious]
-    skill_list_id: 342
+    id:         6130
+    species:    blue_velkk
+    type:       [notorious]
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -234,10 +233,10 @@ templates:
         type: [scripted]
 
   Gully_Toad:
-    id:            4947
-    species:       toad
-    type:          [fished]
-    skill_list_id: 196
+    id:         4947
+    species:    toad
+    type:       [fished]
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -248,10 +247,10 @@ templates:
         type: [scripted]
 
   Hakawai:
-    id:            6934
-    species:       tulfaire
-    type:          [notorious]
-    skill_list_id: 454
+    id:         6934
+    species:    tulfaire
+    type:       [notorious]
+    skill_list: tulfaire
     attributes:
       combat:
         skill: dagger
@@ -274,9 +273,9 @@ templates:
         type: [scripted]
 
   Hurkan:
-    id:            4678
-    species:       waktza
-    skill_list_id: 460
+    id:         4678
+    species:    waktza
+    skill_list: hurkan
     attributes:
       combat:
         skill: scythe
@@ -294,10 +293,10 @@ templates:
         mp: 9999
 
   Ironbeak_Inguza:
-    id:            6935
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 27
+    id:         6935
+    species:    apkallu
+    type:       [notorious]
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -317,9 +316,9 @@ templates:
         type: [scripted]
 
   Lapinion:
-    id:            4961
-    species:       rabbit
-    skill_list_id: 206
+    id:         4961
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -334,9 +333,9 @@ templates:
         respawn: 300
 
   Lapiniontrap:
-    id:            4998
-    species:       flytrap
-    skill_list_id: 114
+    id:         4998
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -354,9 +353,9 @@ templates:
         respawn: 300
 
   Longface_Colibri:
-    id:            4990
-    species:       colibri
-    skill_list_id: 72
+    id:         4990
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -378,7 +377,7 @@ templates:
     species:       blue_velkk
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -419,9 +418,9 @@ templates:
         mp:  5000
 
   Playful_Leafkin:
-    id:            4962
-    species:       leafkin
-    skill_list_id: 455
+    id:         4962
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -440,7 +439,7 @@ templates:
     species:       harpeia
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -465,10 +464,10 @@ templates:
         type: [scripted]
 
   Precipice_Vulture:
-    id:            4907
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         4907
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -490,10 +489,10 @@ templates:
         mp:  5000
 
   Preening_Tulfaire:
-    id:            4796
-    species:       tulfaire
-    type:          [notorious]
-    skill_list_id: 454
+    id:         4796
+    species:    tulfaire
+    type:       [notorious]
+    skill_list: tulfaire
     attributes:
       combat:
         skill: dagger
@@ -518,10 +517,10 @@ templates:
         mp:  5000
 
   Resilient_Colibri:
-    id:            4906
-    species:       colibri
-    type:          [notorious]
-    skill_list_id: 287
+    id:         4906
+    species:    colibri
+    type:       [notorious]
+    skill_list: chamrosh
     attributes:
       combat:
         skill: dagger
@@ -544,9 +543,9 @@ templates:
         mp:  5000
 
   Riverscum:
-    id:            4986
-    species:       clot
-    skill_list_id: 66
+    id:         4986
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -562,9 +561,9 @@ templates:
         respawn: 300
 
   Soulwrenching_Umbril:
-    id:            6932
-    species:       umbril
-    skill_list_id: 468
+    id:         6932
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -602,9 +601,9 @@ templates:
         respawn: 300
 
   Stryx:
-    id:            4997
-    species:       roc
-    skill_list_id: 125
+    id:         4997
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -622,9 +621,9 @@ templates:
         respawn: 300
 
   Trembling_Tulfaire:
-    id:            4913
-    species:       tulfaire
-    skill_list_id: 454
+    id:         4913
+    species:    tulfaire
+    skill_list: tulfaire
     attributes:
       combat:
         skill: dagger
@@ -645,9 +644,9 @@ templates:
         mp: 9999
 
   Tulfaire:
-    id:            4999
-    species:       tulfaire
-    skill_list_id: 454
+    id:         4999
+    species:    tulfaire
+    skill_list: tulfaire
     attributes:
       combat:
         skill: dagger
@@ -665,10 +664,10 @@ templates:
         respawn: 300
 
   Undaunted_Colibri:
-    id:            4910
-    species:       colibri
-    type:          [notorious]
-    skill_list_id: 287
+    id:         4910
+    species:    colibri
+    type:       [notorious]
+    skill_list: chamrosh
     attributes:
       combat:
         skill: dagger
@@ -691,9 +690,9 @@ templates:
         mp:  5000
 
   Velkk_Defiler:
-    id:            4993
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4993
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -712,11 +711,11 @@ templates:
         respawn: 300
 
   Velkk_Defiler_TVR:
-    id:            7070
-    display_name:  Velkk_Defiler
-    species:       red_velkk
-    type:          [notorious]
-    skill_list_id: 342
+    id:           7070
+    display_name: Velkk_Defiler
+    species:      red_velkk
+    type:         [notorious]
+    skill_list:   velkk
     attributes:
       combat:
         skill: katana
@@ -738,7 +737,7 @@ templates:
     id:            4992
     species:       blue_velkk
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -762,7 +761,7 @@ templates:
     species:       blue_velkk
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -781,9 +780,9 @@ templates:
         type: [scripted]
 
   Velkk_Jaguar:
-    id:            4994
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4994
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -802,10 +801,10 @@ templates:
         respawn: 300
 
   Velkk_Sentinel:
-    id:            6933
-    species:       blue_velkk
-    type:          [notorious]
-    skill_list_id: 342
+    id:         6933
+    species:    blue_velkk
+    type:       [notorious]
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -824,9 +823,9 @@ templates:
         type: [scripted]
 
   Velkk_Shadowmancer:
-    id:            4995
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         4995
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -845,9 +844,9 @@ templates:
         respawn: 300
 
   Vinelash_Vulture:
-    id:            4928
-    species:       bird
-    skill_list_id: 55
+    id:         4928
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -867,9 +866,9 @@ templates:
         mp:  5000
 
   Whispering_Twitherym:
-    id:            4996
-    species:       twitherym
-    skill_list_id: 338
+    id:         4996
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff

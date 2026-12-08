@@ -191,9 +191,9 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         throw std::runtime_error(fmt::format("template '{}' has a spells list that names nothing", key));
     }
 
-    if (source.skills && source.skill_list_id)
+    if (source.skills && source.skill_list)
     {
-        throw std::runtime_error(fmt::format("template '{}' names its own skills and a skill_list_id", key));
+        throw std::runtime_error(fmt::format("template '{}' names its own skills and a skill_list", key));
     }
 
     if (source.skills && source.skills->empty())
@@ -221,7 +221,7 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .Type        = yaml::resolveFlags(source.type),
         .RoamFlags   = yaml::resolveFlags(source.roam),
         .SpellList   = source.spell_list_id.value_or(0),
-        .SkillList   = source.skill_list_id.value_or(0),
+        .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
         .Spells      = source.spells.value_or(std::vector<std::string>{}),
         .Skills      = std::move(skills),
         .Attributes  = convertAttributes(source.attributes, key),

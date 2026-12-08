@@ -7,7 +7,6 @@ templates:
     species:       dark_elemental
     type:          [called]
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: scythe
@@ -26,10 +25,10 @@ templates:
         type: [scripted]
 
   Aerns_Euvhi:
-    id:            55
-    species:       euvhi
-    type:          [called]
-    skill_list_id: 109
+    id:         55
+    species:    euvhi
+    type:       [called]
+    skill_list: euvhi
     attributes:
       combat:
         skill: club
@@ -46,10 +45,10 @@ templates:
         type: [scripted]
 
   Aerns_Wynav:
-    id:            56
-    species:       wynav
-    type:          [called]
-    skill_list_id: 714
+    id:         56
+    species:    wynav
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -69,9 +68,9 @@ templates:
         type: [scripted]
 
   Eoeuvhi:
-    id:            1240
-    species:       euvhi
-    skill_list_id: 109
+    id:         1240
+    species:    euvhi
+    skill_list: euvhi
     attributes:
       combat:
         skill: club
@@ -99,10 +98,10 @@ templates:
         sample_of_luminian_tissue: 0
 
   Eoeuvhi_closed:
-    id:            7093
-    display_name:  Eoeuvhi
-    species:       euvhi
-    skill_list_id: 109
+    id:           7093
+    display_name: Eoeuvhi
+    species:      euvhi
+    skill_list:   euvhi
     attributes:
       combat:
         skill: club
@@ -130,9 +129,9 @@ templates:
         sample_of_luminian_tissue: 0
 
   Eoghrah:
-    id:            1241
-    species:       bird_ghrah
-    skill_list_id: 122
+    id:         1241
+    species:    bird_ghrah
+    skill_list: ghrah_1
     attributes:
       combat:
         skill: scythe
@@ -164,9 +163,9 @@ templates:
         ghrah_m_chip:  0
 
   Eozdei:
-    id:            1242
-    species:       zdei
-    skill_list_id: 272
+    id:         1242
+    species:    zdei
+    skill_list: zdei
     attributes:
       combat:
         skill: scythe
@@ -190,10 +189,10 @@ templates:
           item:   luminion_chip
 
   Eozdei_Left:
-    id:            7095
-    display_name:  Eozdei
-    species:       zdei
-    skill_list_id: 272
+    id:           7095
+    display_name: Eozdei
+    species:      zdei
+    skill_list:   zdei
     attributes:
       combat:
         skill: scythe
@@ -220,7 +219,7 @@ templates:
     id:            6176
     species:       aern
     spell_list_id: 21
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -256,7 +255,7 @@ templates:
     id:            6182
     species:       aern
     spell_list_id: 6
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -288,9 +287,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_bst:
-    id:            6181
-    species:       aern
-    skill_list_id: 443
+    id:         6181
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -322,9 +321,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_drg:
-    id:            6186
-    species:       aern
-    skill_list_id: 440
+    id:         6186
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -359,7 +358,7 @@ templates:
     id:            6180
     species:       aern
     spell_list_id: 5
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -393,9 +392,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_mnk:
-    id:            6174
-    species:       aern
-    skill_list_id: 3
+    id:         6174
+    species:    aern
+    skill_list: aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -430,7 +429,7 @@ templates:
     id:            6185
     species:       aern
     spell_list_id: 7
-    skill_list_id: 3
+    skill_list:    aern
     attributes:
       combat:
         skill: katana
@@ -464,7 +463,7 @@ templates:
     id:            6179
     species:       aern
     spell_list_id: 4
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -501,7 +500,7 @@ templates:
     id:            6177
     species:       aern
     spell_list_id: 3
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -535,9 +534,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_rng:
-    id:            6183
-    species:       aern
-    skill_list_id: 443
+    id:         6183
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -569,9 +568,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_sam:
-    id:            6184
-    species:       aern
-    skill_list_id: 440
+    id:         6184
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -603,9 +602,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_smn:
-    id:            6187
-    species:       aern
-    skill_list_id: 439
+    id:         6187
+    species:    aern
+    skill_list: aern_staff
     attributes:
       combat:
         skill: staff
@@ -639,9 +638,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_thf:
-    id:            6178
-    species:       aern
-    skill_list_id: 442
+    id:         6178
+    species:    aern
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -672,9 +671,9 @@ templates:
         aern_organ:                0
 
   Indoor_aern_war:
-    id:            6173
-    species:       aern
-    skill_list_id: 443
+    id:         6173
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -708,7 +707,7 @@ templates:
     id:            6175
     species:       aern
     spell_list_id: 20
-    skill_list_id: 439
+    skill_list:    aern_staff
     attributes:
       combat:
         skill: staff
@@ -742,10 +741,10 @@ templates:
         aern_organ:                0
 
   Ixaern_mnk:
-    id:            4661
-    species:       aern
-    type:          [notorious]
-    skill_list_id: 3
+    id:         4661
+    species:    aern
+    type:       [notorious]
+    skill_list: aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -772,7 +771,7 @@ templates:
     species:       bird_ghrah
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 122
+    skill_list:    ghrah_1
     attributes:
       combat:
         skill: scythe
@@ -794,10 +793,10 @@ templates:
         hp: 9000
 
   Jailer_of_Temperance:
-    id:            2136
-    species:       zdei
-    type:          [notorious]
-    skill_list_id: 272
+    id:         2136
+    species:    zdei
+    type:       [notorious]
+    skill_list: zdei
     attributes:
       combat:
         skill:    scythe
@@ -832,7 +831,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: great_sword
@@ -857,7 +856,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 439
+    skill_list:    aern_staff
     attributes:
       combat:
         skill: great_sword

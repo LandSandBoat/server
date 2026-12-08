@@ -3,9 +3,9 @@
 templates:
 
   Apex_Chapuli:
-    id:            5391
-    species:       chapuli
-    skill_list_id: 339
+    id:         5391
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -22,9 +22,9 @@ templates:
         respawn: 300
 
   Apex_Jagil:
-    id:            5393
-    species:       pugil
-    skill_list_id: 6
+    id:         5393
+    species:    pugil
+    skill_list: jagil
     attributes:
       render:
         look:
@@ -39,9 +39,9 @@ templates:
         respawn: 300
 
   Apex_Leech:
-    id:            5394
-    species:       leech
-    skill_list_id: 172
+    id:         5394
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -58,9 +58,9 @@ templates:
         respawn: 300
 
   Apex_Mandragora:
-    id:            5392
-    species:       mandragora
-    skill_list_id: 178
+    id:         5392
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -79,9 +79,9 @@ templates:
         mp: 9999
 
   Bloated_Acuex:
-    id:            5062
-    species:       acuex
-    skill_list_id: 345
+    id:         5062
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -99,9 +99,9 @@ templates:
         respawn: 300
 
   Bonaria:
-    id:            5055
-    species:       mandragora
-    skill_list_id: 178
+    id:         5055
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -118,9 +118,9 @@ templates:
         respawn: 300
 
   Burrowing_Chapuli:
-    id:            5054
-    species:       chapuli
-    skill_list_id: 339
+    id:         5054
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -137,9 +137,9 @@ templates:
         respawn: 300
 
   Choleric_Umbril:
-    id:            6702
-    species:       umbril
-    skill_list_id: 468
+    id:         6702
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -157,10 +157,10 @@ templates:
         respawn: 300
 
   Craklaw_SG:
-    id:            6371
-    species:       craklaw
-    type:          [notorious]
-    skill_list_id: 344
+    id:         6371
+    species:    craklaw
+    type:       [notorious]
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -183,9 +183,9 @@ templates:
         respawn: 300
 
   Cthonic_Chapuli_SG:
-    id:            5081
-    species:       chapuli
-    skill_list_id: 339
+    id:         5081
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -204,9 +204,9 @@ templates:
         hp: 20000
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -223,9 +223,9 @@ templates:
         respawn: 300
 
   Echo_Bats:
-    id:            4887
-    species:       flock_bat
-    skill_list_id: 47
+    id:         4887
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -246,9 +246,9 @@ templates:
         mp: 5000
 
   Esurient_Bat:
-    id:            6465
-    species:       bat
-    skill_list_id: 46
+    id:         6465
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -264,9 +264,9 @@ templates:
         respawn: 300
 
   Ferocious_Funguar:
-    id:            5063
-    species:       funguar
-    skill_list_id: 116
+    id:         5063
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -283,9 +283,9 @@ templates:
         respawn: 300
 
   Fetid_Twitherym:
-    id:            4884
-    species:       twitherym
-    skill_list_id: 338
+    id:         4884
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -306,9 +306,9 @@ templates:
         hp: 20000
 
   Flitting_Bee:
-    id:            5520
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         5520
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -325,10 +325,10 @@ templates:
         respawn: 300
 
   Fomor_Pioneer:
-    id:            4890
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         4890
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -350,9 +350,9 @@ templates:
         mp: 5000
 
   Fulvous_Jagil:
-    id:            5061
-    species:       pugil
-    skill_list_id: 709
+    id:         5061
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -368,10 +368,10 @@ templates:
         respawn: 300
 
   Furious_Arundmite:
-    id:            5521
-    species:       diremite
-    type:          [notorious]
-    skill_list_id: 81
+    id:         5521
+    species:    diremite
+    type:       [notorious]
+    skill_list: diremite
     attributes:
       combat:
         skill: great_katana
@@ -387,9 +387,9 @@ templates:
         type: [scripted]
 
   Hemorraghic_Bats:
-    id:            6441
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6441
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -407,9 +407,9 @@ templates:
         respawn: 300
 
   Javelin_Wasp:
-    id:            5056
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         5056
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -445,9 +445,9 @@ templates:
         type: [scripted]
 
   Loathsome_Leech:
-    id:            4889
-    species:       leech
-    skill_list_id: 172
+    id:         4889
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -466,9 +466,9 @@ templates:
         mp: 5000
 
   Loathsome_Obdella:
-    id:            5057
-    species:       leech
-    skill_list_id: 172
+    id:         5057
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -486,9 +486,9 @@ templates:
         respawn: 300
 
   Lyngbakr:
-    id:            5518
-    species:       sea_monk
-    skill_list_id: 218
+    id:         5518
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -506,9 +506,9 @@ templates:
         respawn: 300
 
   Macabre_Bat:
-    id:            4888
-    species:       bat
-    skill_list_id: 46
+    id:         4888
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: axe
@@ -528,9 +528,9 @@ templates:
         mp: 5000
 
   Malodorous_Twitherym:
-    id:            5058
-    species:       twitherym
-    skill_list_id: 338
+    id:         5058
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -548,9 +548,9 @@ templates:
         respawn: 300
 
   Mighty_Craklaw:
-    id:            5059
-    species:       craklaw
-    skill_list_id: 344
+    id:         5059
+    species:    craklaw
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -590,9 +590,9 @@ templates:
         respawn: 300
 
   Quiescent_Leech:
-    id:            5517
-    species:       leech
-    skill_list_id: 172
+    id:         5517
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -611,9 +611,9 @@ templates:
         respawn: 300
 
   Snapping_Craklaw:
-    id:            5519
-    species:       craklaw
-    skill_list_id: 344
+    id:         5519
+    species:    craklaw
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -630,9 +630,9 @@ templates:
         respawn: 300
 
   Somber_Obdella:
-    id:            4885
-    species:       leech
-    skill_list_id: 172
+    id:         4885
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -656,7 +656,6 @@ templates:
     id:            4773
     species:       gefyrst
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -679,7 +678,6 @@ templates:
     id:            4774
     species:       ungeweder
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -700,9 +698,9 @@ templates:
         hp: 20000
 
   Sprightly_Acuex:
-    id:            6323
-    species:       acuex
-    skill_list_id: 345
+    id:         6323
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -719,9 +717,9 @@ templates:
         respawn: 300
 
   Tortured_Diremite:
-    id:            6384
-    species:       diremite
-    skill_list_id: 81
+    id:         6384
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe

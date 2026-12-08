@@ -7,7 +7,7 @@ templates:
     species:       knight
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -67,7 +67,7 @@ templates:
     species:       bishop
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: staff
@@ -133,7 +133,7 @@ templates:
     species:       rook
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -175,7 +175,7 @@ templates:
     species:       pawn
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -217,7 +217,7 @@ templates:
     species:       king
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -242,7 +242,7 @@ templates:
     species:       queen
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe

@@ -7,7 +7,7 @@ templates:
     species:       elvaan
     type:          [notorious, battlefield]
     spell_list_id: 37
-    skill_list_id: 352
+    skill_list:    ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -38,7 +38,7 @@ templates:
     species:       elvaan
     type:          [notorious, battlefield]
     spell_list_id: 37
-    skill_list_id: 352
+    skill_list:    ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -61,10 +61,10 @@ templates:
         type: [scripted]
 
   Ark_Angel_GK:
-    id:            236
-    species:       galks
-    type:          [notorious, battlefield]
-    skill_list_id: 353
+    id:         236
+    species:    galks
+    type:       [notorious, battlefield]
+    skill_list: ark_angel_gk
     attributes:
       combat:
         skill:    great_katana
@@ -107,11 +107,11 @@ templates:
         mp:  1000
 
   Ark_Angel_GK_2:
-    id:            236
-    display_name:  Ark_Angel_GK
-    species:       galks
-    type:          [notorious, battlefield]
-    skill_list_id: 353
+    id:           236
+    display_name: Ark_Angel_GK
+    species:      galks
+    type:         [notorious, battlefield]
+    skill_list:   ark_angel_gk
     attributes:
       combat:
         skill:    great_katana
@@ -155,7 +155,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 38
-    skill_list_id: 354
+    skill_list:    ark_angel_hm
     attributes:
       combat:
         skill:    sword
@@ -203,7 +203,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 38
-    skill_list_id: 354
+    skill_list:    ark_angel_hm
     attributes:
       combat:
         skill:    sword
@@ -243,10 +243,10 @@ templates:
         type: [scripted]
 
   Ark_Angel_MR:
-    id:            238
-    species:       mithra
-    type:          [notorious, battlefield]
-    skill_list_id: 355
+    id:         238
+    species:    mithra
+    type:       [notorious, battlefield]
+    skill_list: ark_angel_mr
     attributes:
       combat:
         skill:    dagger
@@ -289,11 +289,11 @@ templates:
         mp:  1000
 
   Ark_Angel_MR_2:
-    id:            238
-    display_name:  Ark_Angel_MR
-    species:       mithra
-    type:          [notorious, battlefield]
-    skill_list_id: 355
+    id:           238
+    display_name: Ark_Angel_MR
+    species:      mithra
+    type:         [notorious, battlefield]
+    skill_list:   ark_angel_mr
     attributes:
       combat:
         skill:    dagger
@@ -337,7 +337,7 @@ templates:
     species:       tarutaru
     type:          [notorious, battlefield]
     spell_list_id: 39
-    skill_list_id: 356
+    skill_list:    ark_angel_tt
     attributes:
       combat:
         skill:    scythe
@@ -368,7 +368,7 @@ templates:
     species:       tarutaru
     type:          [notorious, battlefield]
     spell_list_id: 39
-    skill_list_id: 356
+    skill_list:    ark_angel_tt
     attributes:
       combat:
         skill:    scythe
@@ -395,7 +395,7 @@ templates:
     species:       korrigan
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 178
+    skill_list:    mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -425,7 +425,7 @@ templates:
     species:       korrigan
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 178
+    skill_list:    mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -448,10 +448,10 @@ templates:
         base_damage_multiplier: 166
 
   Ark_Angels_Tiger:
-    id:            240
-    species:       tiger
-    type:          [notorious, battlefield]
-    skill_list_id: 242
+    id:         240
+    species:    tiger
+    type:       [notorious, battlefield]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -471,11 +471,11 @@ templates:
         hp: 2500
 
   Ark_Angels_Tiger_2:
-    id:            240
-    display_name:  Ark_Angels_Tiger
-    species:       tiger
-    type:          [notorious, battlefield]
-    skill_list_id: 242
+    id:           240
+    display_name: Ark_Angels_Tiger
+    species:      tiger
+    type:         [notorious, battlefield]
+    skill_list:   tiger
     attributes:
       combat:
         skill: scythe
@@ -493,10 +493,10 @@ templates:
         type: [scripted]
 
   Ark_Angels_Wyvern:
-    id:            241
-    species:       shadow_wyvern
-    type:          [notorious, battlefield]
-    skill_list_id: 714
+    id:         241
+    species:    shadow_wyvern
+    type:       [notorious, battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -518,11 +518,11 @@ templates:
         hp: 2500
 
   Ark_Angels_Wyvern_2:
-    id:            241
-    display_name:  Ark_Angels_Wyvern
-    species:       shadow_wyvern
-    type:          [notorious, battlefield]
-    skill_list_id: 714
+    id:           241
+    display_name: Ark_Angels_Wyvern
+    species:      shadow_wyvern
+    type:         [notorious, battlefield]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe

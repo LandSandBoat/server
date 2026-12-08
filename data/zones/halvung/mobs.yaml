@@ -3,10 +3,10 @@
 templates:
 
   Achamoth:
-    id:            34
-    species:       wamoura
-    type:          [notorious]
-    skill_list_id: 253
+    id:         34
+    species:    wamoura
+    type:       [notorious]
+    skill_list: wamoura
     attributes:
       combat:
         skill: scythe
@@ -42,9 +42,9 @@ templates:
           one_of: [organics, aurum_sabatons, oracles_braconi]
 
   Achamoth_Nympha:
-    id:            36
-    species:       wamoura
-    skill_list_id: 253
+    id:         36
+    species:    wamoura
+    skill_list: wamoura
     attributes:
       combat:
         skill: scythe
@@ -67,10 +67,10 @@ templates:
         hp: 12000
 
   Achamothcampa:
-    id:            35
-    species:       wamouracampa
-    type:          [notorious]
-    skill_list_id: 254
+    id:         35
+    species:    wamouracampa
+    type:       [notorious]
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -103,9 +103,9 @@ templates:
         hp: 8000
 
   Antares_H:
-    id:            163
-    species:       scorpion
-    skill_list_id: 217
+    id:         163
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -158,7 +158,7 @@ templates:
     species:       bomb
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2090
+    skill_list:    bomb_grow
     attributes:
       combat:
         skill: staff
@@ -188,7 +188,7 @@ templates:
     id:            437
     species:       flan
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -219,7 +219,7 @@ templates:
     id:            718
     species:       heavy_troll
     spell_list_id: 4
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: dagger
@@ -278,9 +278,9 @@ templates:
     content: wotg
 
   Dahak:
-    id:            894
-    species:       dahak
-    skill_list_id: 2007
+    id:         894
+    species:    dahak
+    skill_list: dahak
     attributes:
       combat:
         skill: staff
@@ -301,7 +301,7 @@ templates:
     species:       gold_flan
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 299
+    skill_list:    dextrose
     attributes:
       combat:
         skill: staff
@@ -337,10 +337,10 @@ templates:
           item:   ruby_seraweels
 
   Dorgerwor_the_Astute:
-    id:            1091
-    species:       light_troll
-    type:          [notorious]
-    skill_list_id: 246
+    id:         1091
+    species:    light_troll
+    type:       [notorious]
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -372,7 +372,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -405,7 +404,7 @@ templates:
     id:            1170
     species:       flan
     spell_list_id: 430
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -431,10 +430,10 @@ templates:
         chunk_of_flan_meat: 0
 
   Farlarder_the_Shrewd:
-    id:            1302
-    species:       light_troll
-    type:          [notorious]
-    skill_list_id: 246
+    id:         1302
+    species:    light_troll
+    type:       [notorious]
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -466,7 +465,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -496,10 +494,10 @@ templates:
           item:   fire_cluster
 
   Flammeri:
-    id:            5210
-    species:       flan
-    type:          [notorious]
-    skill_list_id: 112
+    id:         5210
+    species:    flan
+    type:       [notorious]
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -530,7 +528,7 @@ templates:
     id:            1426
     species:       bomb
     spell_list_id: 17
-    skill_list_id: 56
+    skill_list:    bomb
     attributes:
       combat:
         skill: club
@@ -561,7 +559,7 @@ templates:
     id:            6587
     species:       bomb
     spell_list_id: 295
-    skill_list_id: 2090
+    skill_list:    bomb_grow
     attributes:
       combat:
         skill: club
@@ -587,11 +585,11 @@ templates:
         pinch_of_bomb_ash: 0
 
   Gurfurlur_the_Menacing:
-    id:            1851
-    species:       general
-    type:          [notorious]
-    skill_list_id: 326
-    title:         troll_subjugator
+    id:         1851
+    species:    general
+    type:       [notorious]
+    skill_list: troll_gurfurlur
+    title:      troll_subjugator
     attributes:
       combat:
         skill:    hand_to_hand
@@ -624,9 +622,9 @@ templates:
           item:   mercenarys_ring
 
   Hetairoi_Vuryargur:
-    id:            1937
-    species:       light_troll
-    skill_list_id: 246
+    id:         1937
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -647,7 +645,7 @@ templates:
     id:            1938
     species:       heavy_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: great_sword
@@ -669,7 +667,7 @@ templates:
     species:       heavy_troll
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: dagger
@@ -693,7 +691,7 @@ templates:
     id:            1948
     species:       light_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: great_sword
@@ -718,7 +716,7 @@ templates:
     species:       heavy_troll
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: axe
@@ -747,9 +745,9 @@ templates:
           item:   troll_vambrace
 
   Magmatic_Eruca:
-    id:            2485
-    species:       eruca
-    skill_list_id: 107
+    id:         2485
+    species:    eruca
+    skill_list: eruca_1
     attributes:
       combat:
         skill: club
@@ -782,7 +780,7 @@ templates:
     id:            2686
     species:       moblin
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -817,7 +815,7 @@ templates:
     id:            2697
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_axe
@@ -855,7 +853,7 @@ templates:
     species:       moblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -884,10 +882,10 @@ templates:
           item:   moblin_armor
 
   Purgatory_Bat_Halvung:
-    id:            6471
-    display_name:  Purgatory_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           6471
+    display_name: Purgatory_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -918,9 +916,9 @@ templates:
         bat_wing: 0
 
   Qiqirn_Diamantaire:
-    id:            3249
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3249
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -961,9 +959,9 @@ templates:
         qiqirn_sandbag: 0
 
   Qiqirn_Mercenary:
-    id:            3257
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3257
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -1030,7 +1028,7 @@ templates:
     species:       bomb
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 300
+    skill_list:    reacton
     attributes:
       combat:
         skill: staff
@@ -1064,10 +1062,10 @@ templates:
       steal: bomb_arm
 
   Troll_Artilleryman_H:
-    id:            4009
-    display_name:  Troll_Artilleryman
-    species:       light_troll
-    skill_list_id: 246
+    id:           4009
+    display_name: Troll_Artilleryman
+    species:      light_troll
+    skill_list:   troll
     attributes:
       combat:
         skill: axe
@@ -1101,7 +1099,7 @@ templates:
     id:            4010
     species:       light_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: great_sword
@@ -1133,9 +1131,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Combatant:
-    id:            4012
-    species:       light_troll
-    skill_list_id: 246
+    id:         4012
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -1171,7 +1169,7 @@ templates:
     display_name:  Troll_Cuirasser
     species:       heavy_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: great_sword
@@ -1200,9 +1198,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Engraver:
-    id:            4015
-    species:       light_troll
-    skill_list_id: 246
+    id:         4015
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -1238,7 +1236,7 @@ templates:
     id:            4017
     species:       heavy_troll
     spell_list_id: 4
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1270,10 +1268,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Grenadier_H:
-    id:            4018
-    display_name:  Troll_Grenadier
-    species:       light_troll
-    skill_list_id: 246
+    id:           4018
+    display_name: Troll_Grenadier
+    species:      light_troll
+    skill_list:   troll
     attributes:
       combat:
         skill: axe
@@ -1302,9 +1300,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Ironworker:
-    id:            4021
-    species:       heavy_troll
-    skill_list_id: 247
+    id:         4021
+    species:    heavy_troll
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -1338,7 +1336,7 @@ templates:
     id:            4022
     species:       heavy_troll
     spell_list_id: 5
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: axe
@@ -1370,9 +1368,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Machinist:
-    id:            4023
-    species:       light_troll
-    skill_list_id: 246
+    id:         4023
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -1406,7 +1404,7 @@ templates:
     id:            4024
     species:       heavy_troll
     spell_list_id: 5
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: axe
@@ -1427,9 +1425,9 @@ templates:
         type: [scripted]
 
   Troll_Scrimer:
-    id:            4028
-    species:       heavy_troll
-    skill_list_id: 247
+    id:         4028
+    species:    heavy_troll
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -1459,9 +1457,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Smelter:
-    id:            4030
-    species:       light_troll
-    skill_list_id: 246
+    id:         4030
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -1491,9 +1489,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Stoneworker:
-    id:            4032
-    species:       light_troll
-    skill_list_id: 246
+    id:         4032
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -1527,7 +1525,7 @@ templates:
     id:            4036
     species:       heavy_troll
     spell_list_id: 4
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1561,7 +1559,7 @@ templates:
     id:            4035
     species:       automaton
     spell_list_id: 567
-    skill_list_id: 363
+    skill_list:    automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -1580,9 +1578,9 @@ templates:
         type: [scripted]
 
   Volcanic_Bats:
-    id:            4244
-    species:       flock_bat
-    skill_list_id: 2015
+    id:         4244
+    species:    flock_bat
+    skill_list: bats_cop
     attributes:
       combat:
         skill: club
@@ -1613,9 +1611,9 @@ templates:
         bat_wing: 0
 
   Wamoura:
-    id:            4280
-    species:       wamoura
-    skill_list_id: 253
+    id:         4280
+    species:    wamoura
+    skill_list: wamoura
     attributes:
       combat:
         skill: scythe
@@ -1643,9 +1641,9 @@ templates:
         wamoura_scale: 0
 
   Wamouracampa:
-    id:            4281
-    species:       wamouracampa
-    skill_list_id: 254
+    id:         4281
+    species:    wamouracampa
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -1670,10 +1668,10 @@ templates:
         wamoura_scale: 0
 
   Wamouracampa_Small:
-    id:            7268
-    display_name:  Wamouracampa
-    species:       wamouracampa
-    skill_list_id: 254
+    id:           7268
+    display_name: Wamouracampa
+    species:      wamouracampa
+    skill_list:   wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -1697,9 +1695,9 @@ templates:
         wamoura_scale: 0
 
   Wheel_Wamoura:
-    id:            4327
-    species:       wamouracampa
-    skill_list_id: 254
+    id:         4327
+    species:    wamouracampa
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -1718,10 +1716,10 @@ templates:
         type: [scripted]
 
   Woodtroll_Elite_Guard:
-    id:            4365
-    species:       light_troll
-    type:          [notorious]
-    skill_list_id: 246
+    id:         4365
+    species:    light_troll
+    type:       [notorious]
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -1746,7 +1744,7 @@ templates:
     species:       heavy_troll
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: axe

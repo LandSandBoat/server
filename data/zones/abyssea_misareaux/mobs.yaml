@@ -7,7 +7,7 @@ templates:
     species:       cluster
     type:          [notorious]
     spell_list_id: 230
-    skill_list_id: 883
+    skill_list:    abyssic_cluster
     attributes:
       combat:
         skill: staff
@@ -30,9 +30,9 @@ templates:
           item:   marotte_claws
 
   Abyssobugard:
-    id:            26
-    species:       abyssobugard
-    skill_list_id: 58
+    id:         26
+    species:    abyssobugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -101,9 +101,9 @@ templates:
           item:   jewel_of_ardor
 
   Ancient_Orobon:
-    id:            124
-    species:       orobon
-    skill_list_id: 191
+    id:         124
+    species:    orobon
+    skill_list: orobon
     attributes:
       combat:
         delay: 260
@@ -162,7 +162,7 @@ templates:
     species:       spider
     type:          [notorious]
     spell_list_id: 232
-    skill_list_id: 236
+    skill_list:    spider
     attributes:
       combat:
         skill: sword
@@ -189,9 +189,9 @@ templates:
           one_of: [tantra_seal_legs, iga_seal_legs, raiders_seal_legs, charis_seal_legs]
 
   Atrociraptor:
-    id:            279
-    species:       raptor
-    skill_list_id: 210
+    id:         279
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: sword
@@ -220,7 +220,7 @@ templates:
     species:       colibri
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 72
+    skill_list:    colibri
     attributes:
       combat:
         skill: dagger
@@ -293,9 +293,9 @@ templates:
         type: [scripted]
 
   Boartrap:
-    id:            481
-    species:       flytrap
-    skill_list_id: 114
+    id:         481
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -314,7 +314,7 @@ templates:
     id:            533
     species:       crab
     spell_list_id: 4
-    skill_list_id: 77
+    skill_list:    crab_3
     attributes:
       combat:
         skill: great_sword
@@ -333,9 +333,9 @@ templates:
           item:   powder_casket
 
   Buzzfly:
-    id:            589
-    species:       fly
-    skill_list_id: 113
+    id:         589
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -392,11 +392,11 @@ templates:
           one_of: [unkai_seal_legs, orison_seal_legs, bale_seal_legs, mavi_seal_legs]
 
   Cirein-croin:
-    id:            729
-    species:       ogrebon
-    type:          [notorious]
-    skill_list_id: 889
-    title:         cirein_croin_harpooner
+    id:         729
+    species:    ogrebon
+    type:       [notorious]
+    skill_list: cirein_croin_pre50
+    title:      cirein_croin_harpooner
     attributes:
       combat:
         skill: great_axe
@@ -433,9 +433,9 @@ templates:
           item:   stone_of_wieldance
 
   Coastal_Colibri:
-    id:            750
-    species:       colibri
-    skill_list_id: 72
+    id:         750
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -465,9 +465,9 @@ templates:
         colibri_beak:    0
 
   Crabtrap:
-    id:            825
-    species:       flytrap
-    skill_list_id: 114
+    id:         825
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -531,9 +531,9 @@ templates:
         type: [scripted]
 
   Dusk_Lizard:
-    id:            1142
-    species:       ash_lizard
-    skill_list_id: 174
+    id:         1142
+    species:    ash_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -563,9 +563,9 @@ templates:
         lizard_egg:  0
 
   Dynamo_Cluster:
-    id:            1157
-    species:       cluster
-    skill_list_id: 68
+    id:         1157
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club
@@ -591,9 +591,9 @@ templates:
           item:   pinch_of_cluster_ash
 
   Earth_Mover:
-    id:            1162
-    species:       acrolith
-    skill_list_id: 302
+    id:         1162
+    species:    acrolith
+    skill_list: wulgaru
     attributes:
       combat:
         skill: scythe
@@ -608,10 +608,10 @@ templates:
         type: [scripted]
 
   Edifier:
-    id:            1176
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         1176
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -647,7 +647,7 @@ templates:
     id:            1243
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: club
@@ -678,7 +678,7 @@ templates:
     id:            1246
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: club
@@ -709,7 +709,7 @@ templates:
     id:            1258
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: club
@@ -736,9 +736,9 @@ templates:
         murex_spicule: 0
 
   Flame_Skimmer:
-    id:            1359
-    species:       fly
-    skill_list_id: 997
+    id:         1359
+    species:    fly
+    skill_list: flame_skimmer
     attributes:
       combat:
         skill: sword
@@ -762,9 +762,9 @@ templates:
           one_of: [ferine_seal_legs, callers_seal_legs, navarchs_seal_legs, cirque_seal_legs]
 
   Frigatebird:
-    id:            1427
-    species:       bird
-    skill_list_id: 55
+    id:         1427
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -825,9 +825,9 @@ templates:
           one_of: [aoidos_seal_legs, cirque_seal_legs, goetia_seal_legs, callers_seal_legs]
 
   Gasher:
-    id:            1475
-    species:       crab
-    skill_list_id: 77
+    id:         1475
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -856,9 +856,9 @@ templates:
         crab_shell:              0
 
   Gore_Bats:
-    id:            1766
-    species:       flock_bat
-    skill_list_id: 46
+    id:         1766
+    species:    flock_bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -972,9 +972,9 @@ templates:
           one_of: [ravagers_seal_legs, bale_seal_legs, unkai_seal_legs, lancers_seal_legs]
 
   Immobilizer:
-    id:            2061
-    species:       chariot
-    skill_list_id: 63
+    id:         2061
+    species:    chariot
+    skill_list: chariot
     attributes:
       render:
         look:
@@ -1113,7 +1113,7 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 234
-    skill_list_id: 372
+    skill_list:    crab_4
     attributes:
       combat:
         skill: club
@@ -1187,9 +1187,9 @@ templates:
           item:   laurel_wreath
 
   Limestone_Hare:
-    id:            2418
-    species:       rabbit
-    skill_list_id: 206
+    id:         2418
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: sword
@@ -1241,9 +1241,9 @@ templates:
           one_of: [ravagers_seal_legs, raiders_seal_legs, lancers_seal_legs, charis_seal_legs]
 
   Maritime_Peiste:
-    id:            2567
-    species:       peiste
-    skill_list_id: 192
+    id:         2567
+    species:    peiste
+    skill_list: peiste
     attributes:
       combat:
         skill: dagger
@@ -1268,10 +1268,10 @@ templates:
           item:   peiste_skin
 
   Mighrah:
-    id:            2682
-    species:       bird_ghrah
-    type:          [notorious]
-    skill_list_id: 122
+    id:         2682
+    species:    bird_ghrah
+    type:       [notorious]
+    skill_list: ghrah_1
     attributes:
       combat:
         skill: great_axe
@@ -1323,7 +1323,7 @@ templates:
     species:       bird_ghrah
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 122
+    skill_list:    ghrah_1
     attributes:
       combat:
         skill: staff
@@ -1433,9 +1433,9 @@ templates:
           one_of: [ravagers_seal_legs, orison_seal_legs, navarchs_seal_legs, charis_seal_legs]
 
   Observer:
-    id:            2933
-    species:       spheroid
-    skill_list_id: 235
+    id:         2933
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: great_axe
@@ -1456,9 +1456,9 @@ templates:
           item:   spheroid_plate
 
   Oppressor:
-    id:            2991
-    species:       chariot
-    skill_list_id: 63
+    id:         2991
+    species:    chariot
+    skill_list: chariot
     attributes:
       combat:
         delay: 0
@@ -1473,9 +1473,9 @@ templates:
         type: [scripted]
 
   Orapodium:
-    id:            2992
-    species:       mandragora
-    skill_list_id: 178
+    id:         2992
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1505,9 +1505,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Overking_Apkallu:
-    id:            3074
-    species:       apkallu
-    skill_list_id: 27
+    id:         3074
+    species:    apkallu
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -1560,7 +1560,7 @@ templates:
     id:            3210
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: staff
@@ -1590,7 +1590,7 @@ templates:
     id:            3247
     species:       qiqirn
     spell_list_id: 3
-    skill_list_id: 199
+    skill_list:    qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1608,9 +1608,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Trapper:
-    id:            3266
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3266
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1625,10 +1625,10 @@ templates:
         type: [scripted]
 
   Ravager_Chariot:
-    id:            3329
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         3329
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -1677,9 +1677,9 @@ templates:
         type: [scripted]
 
   Shore_Spider:
-    id:            3610
-    species:       spider
-    skill_list_id: 236
+    id:         3610
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: sword
@@ -1736,9 +1736,9 @@ templates:
           one_of: [ferine_seal_legs, savants_seal_legs, estoqueurs_seal_legs, sylvan_seal_legs]
 
   Slasher:
-    id:            3661
-    species:       crab
-    skill_list_id: 77
+    id:         3661
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1870,9 +1870,9 @@ templates:
         type: [scripted]
 
   Surveyor:
-    id:            3813
-    species:       spheroid
-    skill_list_id: 235
+    id:         3813
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: club
@@ -1889,10 +1889,10 @@ templates:
         respawn: 300
 
   Surveyor_Small:
-    id:            7101
-    display_name:  Surveyor
-    species:       spheroid
-    skill_list_id: 235
+    id:           7101
+    display_name: Surveyor
+    species:      spheroid
+    skill_list:   spheroid
     attributes:
       combat:
         skill: club
@@ -1912,7 +1912,7 @@ templates:
     species:       phuabo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 194
+    skill_list:    phuabo
     attributes:
       combat:
         skill: staff
@@ -1939,10 +1939,10 @@ templates:
           item:   jewel_of_wieldance
 
   Tuskertrap:
-    id:            4056
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 114
+    id:         4056
+    species:    flytrap
+    type:       [notorious]
+    skill_list: flytrap
     attributes:
       combat:
         skill: great_axe
@@ -1966,10 +1966,10 @@ templates:
           one_of: [ferine_seal_legs, sylvan_seal_legs, callers_seal_legs, mavi_seal_legs]
 
   Vigilant_Gear:
-    id:            4229
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         4229
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: club
@@ -1984,10 +1984,10 @@ templates:
         type: [scripted]
 
   Vigilant_Gears:
-    id:            4230
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         4230
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: club

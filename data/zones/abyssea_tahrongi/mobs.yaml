@@ -34,10 +34,10 @@ templates:
           item:   maestria_mask
 
   Adze:
-    id:            4561
-    species:       gnat
-    type:          [notorious]
-    skill_list_id: 831
+    id:         4561
+    species:    gnat
+    type:       [notorious]
+    skill_list: adze
     attributes:
       combat:
         skill: dagger
@@ -94,10 +94,10 @@ templates:
           item:   hoard_ring
 
   Ambuscader_Antlion:
-    id:            4565
-    species:       antlion
-    type:          [notorious]
-    skill_list_id: 26
+    id:         4565
+    species:    antlion
+    type:       [notorious]
+    skill_list: antlion
     attributes:
       combat:
         skill: great_axe
@@ -114,7 +114,7 @@ templates:
     id:            388
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -171,9 +171,9 @@ templates:
           item:   forbidden_key
 
   Blood_Bat:
-    id:            470
-    species:       bat
-    skill_list_id: 46
+    id:         470
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -203,7 +203,7 @@ templates:
     id:            4537
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: sword
@@ -237,7 +237,7 @@ templates:
     species:       corpselight
     type:          [notorious]
     spell_list_id: 184
-    skill_list_id: 834
+    skill_list:    nm_corpselights
     attributes:
       combat:
         skill: staff
@@ -261,9 +261,9 @@ templates:
           item:   artemiss_medal
 
   Canyon_Eft:
-    id:            625
-    species:       eft
-    skill_list_id: 98
+    id:         625
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -291,9 +291,9 @@ templates:
         eft_skin:   0
 
   Canyon_Scorpion:
-    id:            627
-    species:       scorpion
-    skill_list_id: 217
+    id:         627
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: axe
@@ -391,7 +391,7 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 185
-    skill_list_id: 836
+    skill_list:    chukwa
     attributes:
       combat:
         skill: great_axe
@@ -421,9 +421,9 @@ templates:
           item:   creed_collar
 
   Cluckatrice:
-    id:            748
-    species:       cockatrice
-    skill_list_id: 70
+    id:         748
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -492,7 +492,7 @@ templates:
     id:            1244
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -524,7 +524,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -556,7 +556,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -587,7 +587,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -618,7 +618,7 @@ templates:
     id:            1245
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -652,7 +652,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -686,7 +686,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -719,7 +719,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -829,7 +829,7 @@ templates:
     id:            1843
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -862,7 +862,7 @@ templates:
     display_name:  Gulch_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -895,7 +895,7 @@ templates:
     id:            1845
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -982,10 +982,10 @@ templates:
           item:   lizard_helm_+1
 
   Hieracosphinx:
-    id:            1941
-    species:       manticore
-    type:          [battlefield]
-    skill_list_id: 179
+    id:         1941
+    species:    manticore
+    type:       [battlefield]
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -1017,10 +1017,10 @@ templates:
         lock_of_manticore_hair: 0
 
   Hungerer:
-    id:            4541
-    species:       craver
-    type:          [notorious]
-    skill_list_id: 707
+    id:         4541
+    species:    craver
+    type:       [notorious]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm
@@ -1080,9 +1080,9 @@ templates:
           item:   forbidden_key
 
   Jaguarundi:
-    id:            2129
-    species:       coeurl
-    skill_list_id: 71
+    id:         2129
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -1185,9 +1185,9 @@ templates:
           item:   stone_of_balance
 
   Lamenter:
-    id:            2323
-    species:       weeper
-    skill_list_id: 256
+    id:         2323
+    species:    weeper
+    skill_list: weeper
     attributes:
       combat:
         skill: sword
@@ -1387,9 +1387,9 @@ templates:
           item:   coin_of_balance
 
   Naul:
-    id:            2813
-    species:       black_wyrm
-    skill_list_id: 260
+    id:         2813
+    species:    black_wyrm
+    skill_list: fafnir_wyrm
     attributes:
       combat:
         skill: great_axe
@@ -1409,9 +1409,9 @@ templates:
           item:   forbidden_key
 
   Nematocera:
-    id:            4536
-    species:       gnat
-    skill_list_id: 131
+    id:         4536
+    species:    gnat
+    skill_list: gnat
     attributes:
       combat:
         skill: dagger
@@ -1468,9 +1468,9 @@ templates:
           item:   wicca_subligar
 
   Pachypodium:
-    id:            3082
-    species:       pachypodium
-    skill_list_id: 178
+    id:         3082
+    species:    pachypodium
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1503,7 +1503,7 @@ templates:
     species:       legendary_roc
     type:          [notorious]
     spell_list_id: 199
-    skill_list_id: 280
+    skill_list:    suzaku
     attributes:
       combat:
         skill: club
@@ -1529,10 +1529,10 @@ templates:
           item:   ziel_charm
 
   Rubicund_Adenium:
-    id:            3409
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 178
+    id:         3409
+    species:    mandragora
+    type:       [notorious]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1598,10 +1598,10 @@ templates:
           item:   sentry_belt
 
   Thalassinon:
-    id:            4534
-    species:       adamantoise
-    type:          [battlefield]
-    skill_list_id: 2
+    id:         4534
+    species:    adamantoise
+    type:       [battlefield]
+    skill_list: adamantoise
     attributes:
       combat:
         skill: scythe
@@ -1653,7 +1653,7 @@ templates:
     species:       craver
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 707
+    skill_list:    craver_nm
     attributes:
       combat:
         skill: scythe
@@ -1666,9 +1666,9 @@ templates:
         type: [scripted]
 
   Vermes_Carnium:
-    id:            4533
-    species:       sandworm
-    skill_list_id: 214
+    id:         4533
+    species:    sandworm
+    skill_list: sandworm_1
     attributes:
       combat:
         skill: great_axe
@@ -1725,7 +1725,7 @@ templates:
     id:            4535
     species:       corse
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: hand_to_hand
@@ -1750,10 +1750,10 @@ templates:
           item:   forbidden_key
 
   Yearner:
-    id:            4540
-    species:       craver
-    type:          [notorious]
-    skill_list_id: 707
+    id:         4540
+    species:    craver
+    type:       [notorious]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: staff

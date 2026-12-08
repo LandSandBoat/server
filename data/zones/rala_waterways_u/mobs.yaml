@@ -3,9 +3,9 @@
 templates:
 
   Achuka:
-    id:            4677
-    species:       gabbrath
-    skill_list_id: 461
+    id:         4677
+    species:    gabbrath
+    skill_list: achuka
     attributes:
       combat:
         skill: scythe
@@ -26,7 +26,6 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 486
     attributes:
       combat:
         skill: sword
@@ -45,10 +44,10 @@ templates:
     allegiance: player
 
   Balamor:
-    id:            5505
-    species:       defiant
-    type:          [notorious]
-    skill_list_id: 492
+    id:         5505
+    species:    defiant
+    type:       [notorious]
+    skill_list: sobbing_eyes
     attributes:
       combat:
         skill: great_katana
@@ -64,10 +63,10 @@ templates:
         type: [scripted]
 
   Balamors_Sycophant:
-    id:            5503
-    species:       dullahan
-    type:          [notorious]
-    skill_list_id: 447
+    id:         5503
+    species:    dullahan
+    type:       [notorious]
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -88,10 +87,10 @@ templates:
         type: [scripted]
 
   Colkhab:
-    id:            4927
-    species:       bztavian
-    type:          [notorious]
-    skill_list_id: 456
+    id:         4927
+    species:    bztavian
+    type:       [notorious]
+    skill_list: colkhab
     attributes:
       combat:
         skill: dagger
@@ -108,9 +107,9 @@ templates:
         type: [scripted]
 
   Darrcuiln:
-    id:            5499
-    species:       collared_lynx
-    skill_list_id: 489
+    id:         5499
+    species:    collared_lynx
+    skill_list: darrcuiln
     attributes:
       combat:
         skill: scythe
@@ -127,9 +126,9 @@ templates:
         type: [scripted]
 
   Hurkan:
-    id:            4678
-    species:       waktza
-    skill_list_id: 460
+    id:         4678
+    species:    waktza
+    skill_list: hurkan
     attributes:
       combat:
         skill: scythe
@@ -149,7 +148,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -167,10 +166,10 @@ templates:
         type: [scripted]
 
   Kumhau:
-    id:            4799
-    species:       cehuetzi
-    type:          [notorious]
-    skill_list_id: 457
+    id:         4799
+    species:    cehuetzi
+    type:       [notorious]
+    skill_list: kumhau
     attributes:
       combat:
         skill: scythe
@@ -191,7 +190,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 457
-    skill_list_id: 1159
+    skill_list:    mistdagger
     attributes:
       combat:
         skill: sword
@@ -219,10 +218,10 @@ templates:
         hp: 9000
 
   Morimar:
-    id:            5501
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 491
+    id:         5501
+    species:    humes
+    type:       [battlefield]
+    skill_list: morimar
     attributes:
       combat:
         skill: sword
@@ -239,10 +238,10 @@ templates:
         type: [scripted]
 
   Regicidal_Dullahan:
-    id:            5504
-    species:       dullahan
-    type:          [notorious]
-    skill_list_id: 447
+    id:         5504
+    species:    dullahan
+    type:       [notorious]
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -263,9 +262,9 @@ templates:
         type: [scripted]
 
   Tchakka:
-    id:            4925
-    species:       rockfin
-    skill_list_id: 461
+    id:         4925
+    species:    rockfin
+    skill_list: achuka
     attributes:
       combat:
         skill: polearm
@@ -286,7 +285,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 458
-    skill_list_id: 1160
+    skill_list:    the_briars_elv
     attributes:
       combat:
         skill: sword
@@ -318,7 +317,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 459
-    skill_list_id: 1161
+    skill_list:    the_briars_gal
     attributes:
       combat:
         skill: sword
@@ -348,7 +347,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 456
-    skill_list_id: 1158
+    skill_list:    the_keeper
     attributes:
       combat:
         skill: sword
@@ -375,9 +374,9 @@ templates:
         hp: 24000
 
   Yumcax:
-    id:            4926
-    species:       yggdreant
-    skill_list_id: 465
+    id:         4926
+    species:    yggdreant
+    skill_list: yumcax
     attributes:
       combat:
         skill: polearm
@@ -391,10 +390,9 @@ templates:
         type: [scripted]
 
   Zurko-Bazurko:
-    id:            5507
-    species:       tarutaru
-    type:          [notorious]
-    skill_list_id: 153
+    id:      5507
+    species: tarutaru
+    type:    [notorious]
     attributes:
       combat:
         delay: 0

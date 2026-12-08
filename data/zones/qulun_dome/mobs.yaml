@@ -7,7 +7,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -47,9 +47,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Ancient_Quadav:
-    id:            125
-    species:       quadav
-    skill_list_id: 202
+    id:         125
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -87,7 +87,7 @@ templates:
     id:            907
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -117,9 +117,9 @@ templates:
         hard-boiled_egg:              0
 
   DePha_Unscarred:
-    id:            1022
-    species:       quadav
-    skill_list_id: 202
+    id:         1022
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -141,7 +141,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: club
@@ -193,7 +193,7 @@ templates:
     id:            2017
     species:       quadav
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -212,9 +212,9 @@ templates:
         type: [scripted]
 
   KaGhi_Trovetaker:
-    id:            2199
-    species:       quadav
-    skill_list_id: 202
+    id:         2199
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -236,7 +236,7 @@ templates:
     id:            2780
     species:       quadav
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: club
@@ -258,7 +258,7 @@ templates:
     id:            2915
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: hand_to_hand
@@ -277,9 +277,9 @@ templates:
         type: [scripted]
 
   Platinum_Quadav:
-    id:            3156
-    species:       quadav
-    skill_list_id: 202
+    id:         3156
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -313,7 +313,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -355,7 +355,7 @@ templates:
     id:            3463
     species:       quadav
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -402,7 +402,7 @@ templates:
     id:            3716
     species:       quadav
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -426,7 +426,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     title:         adamantking_usurper
     attributes:
       combat:

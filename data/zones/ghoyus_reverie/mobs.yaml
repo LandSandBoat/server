@@ -3,9 +3,9 @@
 templates:
 
   2nd_Legion_Scout:
-    id:            9
-    species:       humes
-    skill_list_id: 149
+    id:         9
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: polearm
@@ -106,9 +106,8 @@ templates:
         type: [scripted]
 
   Aquarian_Caster:
-    id:            205
-    species:       tarutaru
-    skill_list_id: 153
+    id:      205
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -135,7 +134,7 @@ templates:
     id:            226
     species:       kindred
     spell_list_id: 5
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: scythe
@@ -249,9 +248,9 @@ templates:
         type: [scripted]
 
   Bloodwing_Deathrainer:
-    id:            5346
-    species:       orc
-    skill_list_id: 190
+    id:         5346
+    species:    orc
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: dagger
@@ -269,9 +268,9 @@ templates:
         type: [scripted]
 
   Bloodwing_Maimer:
-    id:            5815
-    species:       orc
-    skill_list_id: 190
+    id:         5815
+    species:    orc
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: dagger
@@ -289,10 +288,10 @@ templates:
         type: [scripted]
 
   BoDhos_Shieldwarrior_GR:
-    id:            5827
-    display_name:  BoDhos_Shieldwarrior
-    species:       quadav
-    skill_list_id: 202
+    id:           5827
+    display_name: BoDhos_Shieldwarrior
+    species:      quadav
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -347,9 +346,8 @@ templates:
         type: [scripted]
 
   Capricornian_Caster:
-    id:            631
-    species:       tarutaru
-    skill_list_id: 153
+    id:      631
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -506,9 +504,9 @@ templates:
         type: [scripted]
 
   Cobra_Mercenary:
-    id:            756
-    species:       mithra
-    skill_list_id: 151
+    id:         756
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -532,9 +530,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_1:
-    id:            5817
-    species:       mithra
-    skill_list_id: 151
+    id:         5817
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -559,9 +557,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_2:
-    id:            5818
-    species:       mithra
-    skill_list_id: 151
+    id:         5818
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -585,9 +583,9 @@ templates:
         type: [scripted]
 
   Cobra_Mercenary_3:
-    id:            5819
-    species:       mithra
-    skill_list_id: 151
+    id:         5819
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -612,9 +610,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_4:
-    id:            5820
-    species:       mithra
-    skill_list_id: 151
+    id:         5820
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -639,9 +637,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_5:
-    id:            5821
-    species:       mithra
-    skill_list_id: 151
+    id:         5821
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -666,9 +664,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_6:
-    id:            5822
-    species:       mithra
-    skill_list_id: 151
+    id:         5822
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -693,9 +691,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_7:
-    id:            5823
-    species:       mithra
-    skill_list_id: 151
+    id:         5823
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -720,9 +718,9 @@ templates:
     allegiance: player
 
   Cobra_Mercenary_8:
-    id:            5824
-    species:       mithra
-    skill_list_id: 151
+    id:         5824
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -786,7 +784,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: axe
@@ -921,9 +919,9 @@ templates:
         type: [scripted]
 
   Effluvial_Grenade:
-    id:            1180
-    species:       tubes
-    skill_list_id: 247
+    id:         1180
+    species:    tubes
+    skill_list: armored_troll
     attributes:
       combat:
         skill: scythe
@@ -960,7 +958,7 @@ templates:
     id:            1207
     species:       quadav
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1003,7 +1001,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 483
+    skill_list:    trion
     attributes:
       combat:
         skill: sword
@@ -1060,9 +1058,8 @@ templates:
         type: [scripted]
 
   Federation_Garrison:
-    id:            1315
-    species:       tarutaru
-    skill_list_id: 153
+    id:      1315
+    species: tarutaru
     attributes:
       render:
         look:
@@ -1078,9 +1075,8 @@ templates:
         type: [scripted]
 
   Federation_Infantry:
-    id:            1316
-    species:       tarutaru
-    skill_list_id: 153
+    id:      1316
+    species: tarutaru
     attributes:
       render:
         look:
@@ -1248,9 +1244,9 @@ templates:
         type: [scripted]
 
   Gigas_Flanker:
-    id:            1560
-    species:       gigas
-    skill_list_id: 126
+    id:         1560
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -1266,9 +1262,9 @@ templates:
         type: [scripted]
 
   Gigas_Trebucket:
-    id:            1596
-    species:       gigas
-    skill_list_id: 126
+    id:         1596
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -1361,9 +1357,9 @@ templates:
         type: [scripted]
 
   Goblin_Poisoner:
-    id:            1702
-    species:       goblin
-    skill_list_id: 133
+    id:         1702
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1589,9 +1585,9 @@ templates:
         type: [scripted]
 
   Kingslayer_Doggvdegg:
-    id:            2252
-    species:       orc
-    skill_list_id: 189
+    id:         2252
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: great_sword
@@ -1649,7 +1645,7 @@ templates:
     id:            2309
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1706,9 +1702,9 @@ templates:
         type: [scripted]
 
   Lambton_Worm:
-    id:            2322
-    species:       sandworm
-    skill_list_id: 214
+    id:         2322
+    species:    sandworm
+    skill_list: sandworm_1
     attributes:
       combat:
         skill: scythe
@@ -1757,9 +1753,8 @@ templates:
         type: [scripted]
 
   Libran_Caster:
-    id:            2406
-    species:       tarutaru
-    skill_list_id: 153
+    id:      2406
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -2052,7 +2047,7 @@ templates:
     id:            2837
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -2167,9 +2162,9 @@ templates:
         type: [scripted]
 
   Old_Quadav_past:
-    id:            6242
-    species:       quadav
-    skill_list_id: 202
+    id:         6242
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -2221,9 +2216,9 @@ templates:
         type: [scripted]
 
   Orcish_Brawler_past:
-    id:            6272
-    species:       orc
-    skill_list_id: 189
+    id:         6272
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -2243,9 +2238,9 @@ templates:
         type: [scripted]
 
   Orcish_Footsoldier_past:
-    id:            6280
-    species:       orc
-    skill_list_id: 189
+    id:         6280
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -2266,7 +2261,7 @@ templates:
     id:            5558
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -2285,9 +2280,9 @@ templates:
         type: [scripted]
 
   Orcish_Impaler:
-    id:            3020
-    species:       orc
-    skill_list_id: 713
+    id:         3020
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -2347,7 +2342,7 @@ templates:
     id:            6284
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -2366,9 +2361,9 @@ templates:
         type: [scripted]
 
   Orcish_Turret:
-    id:            3040
-    species:       orcish_turret
-    skill_list_id: 248
+    id:         3040
+    species:    orcish_turret
+    skill_list: pyuu_the_spatemaker
     attributes:
       combat:
         skill: scythe
@@ -2558,9 +2553,9 @@ templates:
         type: [scripted]
 
   Python_Mercenary:
-    id:            3243
-    species:       mithra
-    skill_list_id: 151
+    id:         3243
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -2661,9 +2656,9 @@ templates:
         type: [scripted]
 
   Romaa_Mihgo:
-    id:            3387
-    species:       mithra
-    skill_list_id: 151
+    id:         3387
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -2691,7 +2686,7 @@ templates:
     id:            3464
     species:       quadav
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -2711,9 +2706,8 @@ templates:
         type: [scripted]
 
   Scorpion_Caster:
-    id:            3504
-    species:       tarutaru
-    skill_list_id: 153
+    id:      3504
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -2760,7 +2754,7 @@ templates:
     species:       great_scorpion
     type:          [notorious]
     spell_list_id: 46
-    skill_list_id: 273
+    skill_list:    serket
     attributes:
       combat:
         skill:    scythe
@@ -2894,9 +2888,9 @@ templates:
         type: [scripted]
 
   Silver_Quadav_PMS:
-    id:            5826
-    species:       quadav
-    skill_list_id: 202
+    id:         5826
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -3334,9 +3328,9 @@ templates:
         type: [scripted]
 
   Trained_Bat:
-    id:            3986
-    species:       bat
-    skill_list_id: 46
+    id:         3986
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -3348,9 +3342,9 @@ templates:
         type: [scripted]
 
   Trained_Crab:
-    id:            3987
-    species:       crab
-    skill_list_id: 77
+    id:         3987
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -3363,9 +3357,9 @@ templates:
         type: [scripted]
 
   Trained_Scorpion:
-    id:            3988
-    species:       scorpion
-    skill_list_id: 217
+    id:         3988
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -3475,9 +3469,9 @@ templates:
         type: [scripted]
 
   Virulent_Flask:
-    id:            4237
-    species:       tubes
-    skill_list_id: 247
+    id:         4237
+    species:    tubes
+    skill_list: armored_troll
     attributes:
       combat:
         skill: scythe
@@ -3511,9 +3505,9 @@ templates:
         type: [scripted]
 
   Wildcat_Volunteer:
-    id:            4339
-    species:       mithra
-    skill_list_id: 151
+    id:         4339
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -3576,9 +3570,9 @@ templates:
         type: [scripted]
 
   Yagudo_Carrier:
-    id:            4409
-    species:       yagudo
-    skill_list_id: 270
+    id:         4409
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -3594,9 +3588,9 @@ templates:
         type: [scripted]
 
   Yagudo_Conversus:
-    id:            4414
-    species:       yagudo
-    skill_list_id: 270
+    id:         4414
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: scythe
@@ -3615,7 +3609,7 @@ templates:
     id:            5490
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -3634,9 +3628,9 @@ templates:
         type: [scripted]
 
   Yagudo_Guard:
-    id:            4421
-    species:       yagudo
-    skill_list_id: 270
+    id:         4421
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -3655,9 +3649,9 @@ templates:
         type: [scripted]
 
   Yagudo_Gyrovague:
-    id:            4422
-    species:       yagudo
-    skill_list_id: 270
+    id:         4422
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: scythe
@@ -3675,7 +3669,7 @@ templates:
     id:            5486
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -3694,9 +3688,9 @@ templates:
         type: [scripted]
 
   Yagudo_Interrogator_past:
-    id:            5483
-    species:       yagudo
-    skill_list_id: 270
+    id:         5483
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -3734,9 +3728,9 @@ templates:
         type: [scripted]
 
   Yagudo_Neophyte:
-    id:            4435
-    species:       yagudo
-    skill_list_id: 270
+    id:         4435
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: scythe
@@ -3754,7 +3748,7 @@ templates:
     id:            5484
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -3776,7 +3770,7 @@ templates:
     id:            5491
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -3795,9 +3789,9 @@ templates:
         type: [scripted]
 
   Yagudo_Seminarian:
-    id:            4449
-    species:       yagudo
-    skill_list_id: 270
+    id:         4449
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: scythe
@@ -3812,9 +3806,9 @@ templates:
         type: [scripted]
 
   Yagudo_Stormer:
-    id:            4451
-    species:       yagudo
-    skill_list_id: 270
+    id:         4451
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: scythe
@@ -3832,7 +3826,7 @@ templates:
     id:            4456
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -3851,9 +3845,9 @@ templates:
         type: [scripted]
 
   Yagudo_Votary_past:
-    id:            5489
-    species:       yagudo
-    skill_list_id: 270
+    id:         5489
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -3895,7 +3889,7 @@ templates:
     id:            5825
     species:       quadav
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe

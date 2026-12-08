@@ -3,9 +3,9 @@
 templates:
 
   Archaic_Chest:
-    id:            217
-    species:       mimic
-    skill_list_id: 183
+    id:         217
+    species:    mimic
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -28,9 +28,9 @@ templates:
           item:   cyan_chip
 
   Avalanche:
-    id:            292
-    species:       snoll
-    skill_list_id: 232
+    id:         292
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -54,7 +54,7 @@ templates:
     id:            6386
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -82,9 +82,9 @@ templates:
         hecteyes_eye: 0
 
   Camazotz_PX:
-    id:            614
-    species:       bat
-    skill_list_id: 224
+    id:         614
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -118,7 +118,7 @@ templates:
     id:            849
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -161,7 +161,7 @@ templates:
     id:            852
     species:       tonberry
     spell_list_id: 32
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -198,7 +198,7 @@ templates:
     id:            854
     species:       cryptonberry
     spell_list_id: 21
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -232,9 +232,9 @@ templates:
         bag_of_poison_flour:  0
 
   Cryptonberry_Stalker:
-    id:            856
-    species:       tonberry
-    skill_list_id: 500
+    id:         856
+    species:    tonberry
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -274,7 +274,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -307,7 +306,7 @@ templates:
     id:            975
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -333,10 +332,10 @@ templates:
         magic_pot_shard: 0
 
   Dire_Bat_PsoXja:
-    id:            7318
-    display_name:  Dire_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7318
+    display_name: Dire_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -366,9 +365,9 @@ templates:
         bat_wing: 0
 
   Diremite:
-    id:            1040
-    species:       diremite
-    skill_list_id: 81
+    id:         1040
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -402,9 +401,9 @@ templates:
         spool_of_bloodthread:   0
 
   Diremite_Assaulter:
-    id:            1041
-    species:       diremite
-    skill_list_id: 81
+    id:         1041
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -436,9 +435,9 @@ templates:
         spool_of_bloodthread:   0
 
   Diremite_Dominator:
-    id:            1042
-    species:       diremite
-    skill_list_id: 81
+    id:         1042
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -470,9 +469,9 @@ templates:
         spool_of_bloodthread:   0
 
   Diremite_Stalker:
-    id:            1043
-    species:       diremite
-    skill_list_id: 81
+    id:         1043
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -501,9 +500,9 @@ templates:
       steal: vial_of_fiend_blood
 
   Frost_Lizard:
-    id:            1432
-    species:       snow_lizard
-    skill_list_id: 97
+    id:         1432
+    species:    snow_lizard
+    skill_list: ice_lizard
     attributes:
       combat:
         skill: scythe
@@ -537,7 +536,7 @@ templates:
     species:       gargoyles
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 83
+    skill_list:    doll_1
     attributes:
       combat:
         skill: staff
@@ -560,7 +559,7 @@ templates:
     species:       gargoyles
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 83
+    skill_list:    doll_1
     attributes:
       combat:
         skill: staff
@@ -583,7 +582,7 @@ templates:
     species:       gargoyles
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 84
+    skill_list:    doll_2
     attributes:
       combat:
         skill: staff
@@ -606,7 +605,7 @@ templates:
     species:       gargoyles
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 84
+    skill_list:    doll_2
     attributes:
       combat:
         skill: staff
@@ -625,10 +624,10 @@ templates:
         type: [scripted]
 
   Gargoyle_1463:
-    id:            1463
-    display_name:  Gargoyle
-    species:       gargoyles
-    skill_list_id: 85
+    id:           1463
+    display_name: Gargoyle
+    species:      gargoyles
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -654,11 +653,11 @@ templates:
           item:   vial_of_mercury
 
   Gargoyle_5158:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -679,11 +678,11 @@ templates:
         hp: 2700
 
   Gargoyle_5158_10:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -704,11 +703,11 @@ templates:
         hp: 3600
 
   Gargoyle_5158_11:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -729,11 +728,11 @@ templates:
         hp: 3700
 
   Gargoyle_5158_12:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -754,11 +753,11 @@ templates:
         hp: 3800
 
   Gargoyle_5158_13:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -779,11 +778,11 @@ templates:
         hp: 3900
 
   Gargoyle_5158_14:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -804,11 +803,11 @@ templates:
         hp: 4000
 
   Gargoyle_5158_15:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -829,11 +828,11 @@ templates:
         hp: 4100
 
   Gargoyle_5158_16:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -854,11 +853,11 @@ templates:
         hp: 4200
 
   Gargoyle_5158_2:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -879,11 +878,11 @@ templates:
         hp: 2800
 
   Gargoyle_5158_3:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -904,11 +903,11 @@ templates:
         hp: 2900
 
   Gargoyle_5158_4:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -929,11 +928,11 @@ templates:
         hp: 3000
 
   Gargoyle_5158_5:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -954,11 +953,11 @@ templates:
         hp: 3100
 
   Gargoyle_5158_6:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -979,11 +978,11 @@ templates:
         hp: 3200
 
   Gargoyle_5158_7:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -1004,11 +1003,11 @@ templates:
         hp: 3300
 
   Gargoyle_5158_8:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -1029,11 +1028,11 @@ templates:
         hp: 3400
 
   Gargoyle_5158_9:
-    id:            5158
-    display_name:  Gargoyle
-    species:       doll
-    type:          [notorious, event]
-    skill_list_id: 85
+    id:           5158
+    display_name: Gargoyle
+    species:      doll
+    type:         [notorious, event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -1057,7 +1056,7 @@ templates:
     id:            6387
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1086,7 +1085,7 @@ templates:
     id:            1634
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -1127,9 +1126,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Bandit:
-    id:            1637
-    species:       goblin
-    skill_list_id: 133
+    id:         1637
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1162,9 +1161,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Bouncer:
-    id:            1641
-    species:       goblin
-    skill_list_id: 133
+    id:         1641
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1199,7 +1198,7 @@ templates:
     id:            1654
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -1238,9 +1237,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hunter:
-    id:            1677
-    species:       goblin
-    skill_list_id: 133
+    id:         1677
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1273,9 +1272,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Jeweler:
-    id:            1679
-    species:       goblin
-    skill_list_id: 133
+    id:         1679
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1312,9 +1311,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mercenary:
-    id:            1687
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1687
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1348,9 +1347,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Veterinarian:
-    id:            1742
-    species:       goblin
-    skill_list_id: 133
+    id:         1742
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1385,10 +1384,10 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bat_PsoXja:
-    id:            7324
-    display_name:  Goblins_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7324
+    display_name: Goblins_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -1410,7 +1409,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: club
@@ -1435,11 +1434,11 @@ templates:
         mp: 30000
 
   Gyre-Carlin_PX:
-    id:            6963
-    display_name:  Gyre-Carlin
-    species:       diremite
-    type:          [notorious]
-    skill_list_id: 81
+    id:           6963
+    display_name: Gyre-Carlin
+    species:      diremite
+    type:         [notorious]
+    skill_list:   diremite
     attributes:
       combat:
         skill: axe
@@ -1474,7 +1473,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -1504,10 +1502,10 @@ templates:
           item:   ice_cluster
 
   Labyrinth_Lizard_PX:
-    id:            5548
-    display_name:  Labyrinth_Lizard
-    species:       hill_lizard
-    skill_list_id: 97
+    id:           5548
+    display_name: Labyrinth_Lizard
+    species:      hill_lizard
+    skill_list:   ice_lizard
     attributes:
       combat:
         skill: scythe
@@ -1542,7 +1540,7 @@ templates:
     id:            2479
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1572,7 +1570,7 @@ templates:
     id:            2495
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1600,9 +1598,9 @@ templates:
         magic_pot_shard: 0
 
   Maze_Lizard:
-    id:            5547
-    species:       snow_lizard
-    skill_list_id: 97
+    id:         5547
+    species:    snow_lizard
+    skill_list: ice_lizard
     attributes:
       combat:
         skill: scythe
@@ -1634,7 +1632,7 @@ templates:
     id:            6389
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1661,9 +1659,9 @@ templates:
         hecteyes_eye: 0
 
   Morozko:
-    id:            2750
-    species:       snoll
-    skill_list_id: 232
+    id:         2750
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1688,7 +1686,7 @@ templates:
     species:       golem
     type:          [notorious]
     spell_list_id: 105
-    skill_list_id: 135
+    skill_list:    golem
     attributes:
       combat:
         skill: club
@@ -1714,10 +1712,10 @@ templates:
         base_damage_multiplier: 150
 
   Purgatory_Bat_PsoXja:
-    id:            7329
-    display_name:  Purgatory_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7329
+    display_name: Purgatory_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -1748,9 +1746,9 @@ templates:
         bat_wing: 0
 
   Snoll:
-    id:            3683
-    species:       snoll
-    skill_list_id: 232
+    id:         3683
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1773,9 +1771,9 @@ templates:
         snoll_arm: 0
 
   Snow_Lizard:
-    id:            3689
-    species:       snow_lizard
-    skill_list_id: 97
+    id:         3689
+    species:    snow_lizard
+    skill_list: ice_lizard
     attributes:
       combat:
         skill: scythe
@@ -1805,9 +1803,9 @@ templates:
         lizard_egg:  0
 
   Snowball:
-    id:            3685
-    species:       snoll
-    skill_list_id: 232
+    id:         3685
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1835,7 +1833,7 @@ templates:
     id:            3900
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1868,7 +1866,6 @@ templates:
     species:       fire_elemental
     type:          [called]
     spell_list_id: 21
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -1888,9 +1885,9 @@ templates:
         type: [scripted]
 
   Treasure_Chest:
-    id:            3992
-    species:       mimic
-    skill_list_id: 183
+    id:         3992
+    species:    mimic
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -1909,10 +1906,10 @@ templates:
         type: [scripted]
 
   Vampire_Bat_PsoXja:
-    id:            7335
-    display_name:  Vampire_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7335
+    display_name: Vampire_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club

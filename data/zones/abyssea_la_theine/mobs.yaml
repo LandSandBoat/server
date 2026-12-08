@@ -57,9 +57,9 @@ templates:
           item:   forbidden_key
 
   Angler_Tiger:
-    id:            140
-    species:       tiger
-    skill_list_id: 242
+    id:         140
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -123,9 +123,9 @@ templates:
           item:   aristo_belt
 
   Bathyal_Gigas:
-    id:            358
-    species:       gigas
-    skill_list_id: 126
+    id:         358
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -154,9 +154,9 @@ templates:
         square_of_wool_cloth: 0
 
   Black_Merino:
-    id:            436
-    species:       karakul
-    skill_list_id: 167
+    id:         436
+    species:    karakul
+    skill_list: karakul
     attributes:
       combat:
         skill: club
@@ -185,9 +185,9 @@ templates:
         sheep_tooth: 0
 
   Brae_Opo-Opo:
-    id:            520
-    species:       opo_opo
-    skill_list_id: 188
+    id:         520
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         delay: 220
@@ -267,10 +267,10 @@ templates:
           item:   briareuss_sash
 
   Brooder:
-    id:            540
-    species:       thinker
-    type:          [notorious]
-    skill_list_id: 241
+    id:         540
+    species:    thinker
+    type:       [notorious]
+    skill_list: thinker
     attributes:
       combat:
         skill: great_axe
@@ -293,9 +293,9 @@ templates:
           item:   serpentes_sabots
 
   Cankercap:
-    id:            622
-    species:       funguar
-    skill_list_id: 116
+    id:         622
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -327,7 +327,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 177
-    skill_list_id: 812
+    skill_list:    carabosse
     attributes:
       jobs: [whm, rdm]
       resists:
@@ -430,9 +430,9 @@ templates:
         poroggo_hat: 0
 
   Crepuscule_Puk:
-    id:            834
-    species:       puk
-    skill_list_id: 198
+    id:         834
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: sword
@@ -463,9 +463,9 @@ templates:
         revival_tree_root:     0
 
   Demersal_Gigas:
-    id:            968
-    species:       gigas
-    skill_list_id: 126
+    id:         968
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -527,7 +527,7 @@ templates:
     id:            1244
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -558,7 +558,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -589,7 +589,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -619,7 +619,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -649,7 +649,7 @@ templates:
     id:            1245
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -682,7 +682,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -715,7 +715,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -747,7 +747,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -779,7 +779,7 @@ templates:
     id:            1301
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: staff
@@ -804,9 +804,9 @@ templates:
           item:   lambent_scale
 
   Geier:
-    id:            1488
-    species:       bird
-    skill_list_id: 55
+    id:         1488
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -837,7 +837,7 @@ templates:
     id:            1548
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -869,7 +869,7 @@ templates:
     display_name:  Gigadaphnia
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -930,9 +930,9 @@ templates:
           item:   cognition_belt
 
   Great_Wasp:
-    id:            1810
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         1810
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: club
@@ -966,9 +966,9 @@ templates:
         pot_of_honey:  0
 
   Hadal_Gigas:
-    id:            1867
-    species:       gigas
-    skill_list_id: 127
+    id:         1867
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -1039,9 +1039,9 @@ templates:
           item:   jewel_of_voyage
 
   Hammering_Ram:
-    id:            1888
-    species:       ram
-    skill_list_id: 208
+    id:         1888
+    species:    ram
+    skill_list: ram
     attributes:
       combat:
         skill: staff
@@ -1082,9 +1082,9 @@ templates:
         ram_horn: 0
 
   Irate_Sheep:
-    id:            2088
-    species:       sheep
-    skill_list_id: 226
+    id:         2088
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: club
@@ -1118,7 +1118,7 @@ templates:
     species:       corpselight
     type:          [notorious]
     spell_list_id: 178
-    skill_list_id: 834
+    skill_list:    nm_corpselights
     attributes:
       combat:
         skill: staff
@@ -1143,10 +1143,10 @@ templates:
           item:   raiders_belt
 
   Karkinos:
-    id:            2196
-    species:       crab
-    type:          [notorious, fished]
-    skill_list_id: 77
+    id:         2196
+    species:    crab
+    type:       [notorious, fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_axe
@@ -1216,7 +1216,7 @@ templates:
     species:       fly
     type:          [notorious]
     spell_list_id: 179
-    skill_list_id: 113
+    skill_list:    fly_1
     attributes:
       combat:
         skill: club
@@ -1267,9 +1267,9 @@ templates:
           item:   poise_shoes
 
   Luison:
-    id:            2448
-    species:       gnole
-    skill_list_id: 132
+    id:         2448
+    species:    gnole
+    skill_list: gnole
     attributes:
       combat:
         skill: hand_to_hand
@@ -1335,10 +1335,10 @@ templates:
           item:   orison_cape
 
   Meditator:
-    id:            2604
-    species:       seether
-    type:          [notorious]
-    skill_list_id: 220
+    id:         2604
+    species:    seether
+    type:       [notorious]
+    skill_list: seether
     attributes:
       combat:
         skill: great_axe
@@ -1419,10 +1419,10 @@ templates:
           item:   tumbler_trunks
 
   Nahn:
-    id:            2798
-    species:       crab
-    type:          [notorious, fished]
-    skill_list_id: 77
+    id:         2798
+    species:    crab
+    type:       [notorious, fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: staff
@@ -1558,9 +1558,9 @@ templates:
           item:   arctiers_torque
 
   Pasture_Funguar:
-    id:            3103
-    species:       funguar
-    skill_list_id: 116
+    id:         3103
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1619,9 +1619,9 @@ templates:
           item:   navarchs_choker
 
   Plateau_Glider:
-    id:            3154
-    species:       fly
-    skill_list_id: 113
+    id:         3154
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -1646,9 +1646,9 @@ templates:
         insect_wing: 0
 
   Plateau_Hare:
-    id:            3155
-    species:       rabbit
-    skill_list_id: 206
+    id:         3155
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: sword
@@ -1712,7 +1712,7 @@ templates:
     id:            3185
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: staff
@@ -1741,7 +1741,7 @@ templates:
     id:            3216
     species:       corpselight
     spell_list_id: 21
-    skill_list_id: 91
+    skill_list:    pandemonium_lamp
     attributes:
       combat:
         skill: staff
@@ -1767,7 +1767,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: staff
@@ -1802,10 +1802,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Ruminator:
-    id:            3416
-    species:       thinker
-    type:          [notorious]
-    skill_list_id: 241
+    id:         3416
+    species:    thinker
+    type:       [notorious]
+    skill_list: thinker
     attributes:
       combat:
         skill: great_axe
@@ -1835,10 +1835,10 @@ templates:
           item:   card_of_voyage
 
   Sentinel_Crab:
-    id:            3543
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3543
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1959,7 +1959,7 @@ templates:
     id:            4216
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: staff
@@ -1988,7 +1988,7 @@ templates:
     display_name:  Veld_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: staff

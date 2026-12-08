@@ -3,10 +3,10 @@
 templates:
 
   Blanched_Kraken:
-    id:            445
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:         445
+    species:    sea_monk
+    type:       [fished]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -31,9 +31,9 @@ templates:
         seashell: 0
 
   Gugru_Crab:
-    id:            1837
-    species:       crab
-    skill_list_id: 77
+    id:         1837
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -62,10 +62,10 @@ templates:
         crab_shell:              0
 
   Gugru_Jagil:
-    id:            1838
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 709
+    id:         1838
+    species:    pugil
+    type:       [fished]
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -90,10 +90,10 @@ templates:
         handful_of_fish_scales:  0
 
   Gugru_Orobon:
-    id:            1839
-    species:       orobon
-    type:          [fished]
-    skill_list_id: 191
+    id:         1839
+    species:    orobon
+    type:       [fished]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -120,10 +120,10 @@ templates:
         chunk_of_orobon_meat: 0
 
   Northern_Piranu:
-    id:            2906
-    species:       orobon
-    type:          [fished]
-    skill_list_id: 191
+    id:         2906
+    species:    orobon
+    type:       [fished]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -150,9 +150,9 @@ templates:
           item:   spagyric_nails
 
   Ocean_Jagil:
-    id:            2935
-    species:       pugil
-    skill_list_id: 709
+    id:         2935
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -178,9 +178,9 @@ templates:
         handful_of_fish_scales:  0
 
   Ocean_Kraken:
-    id:            2936
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2936
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -205,10 +205,10 @@ templates:
         seashell: 0
 
   Passage_Crab:
-    id:            3102
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3102
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -244,7 +244,7 @@ templates:
     id:            3358
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -274,7 +274,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -306,7 +305,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

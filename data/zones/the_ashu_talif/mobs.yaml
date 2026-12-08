@@ -3,10 +3,10 @@
 templates:
 
   Ashu_Talif_Captain:
-    id:            262
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 776
+    id:         262
+    species:    fomor
+    type:       [notorious, battlefield]
+    skill_list: ashu_talif_captain
     attributes:
       combat:
         skill: sword
@@ -28,11 +28,11 @@ templates:
         hp: 11800
 
   Ashu_Talif_Crew_mnk:
-    id:            5430
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:           5430
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -57,7 +57,7 @@ templates:
     species:       fomor
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -77,11 +77,11 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Crew_rng:
-    id:            263
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:           263
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: dagger
@@ -101,10 +101,10 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Marine:
-    id:            264
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:         264
+    species:    fomor
+    type:       [notorious, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -120,10 +120,10 @@ templates:
         type: [scripted]
 
   Black_Bartholomew:
-    id:            432
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         432
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -138,10 +138,10 @@ templates:
         type: [scripted]
 
   Bubbly:
-    id:            550
-    species:       opo_opo
-    type:          [battlefield]
-    skill_list_id: 188
+    id:         550
+    species:    opo_opo
+    type:       [battlefield]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -158,10 +158,10 @@ templates:
         type: [scripted]
 
   Cutthroat_Kabsalah:
-    id:            873
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         873
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -177,9 +177,9 @@ templates:
         type: [scripted]
 
   Faluuya:
-    id:            1294
-    species:       humes
-    skill_list_id: 149
+    id:         1294
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -194,10 +194,10 @@ templates:
         type: [scripted]
 
   Flan_Princess:
-    id:            7498
-    species:       flan
-    type:          [battlefield]
-    skill_list_id: 112
+    id:         7498
+    species:    flan
+    type:       [battlefield]
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -218,7 +218,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield, event]
     spell_list_id: 7
-    skill_list_id: 777
+    skill_list:    gessho_i
     attributes:
       combat:
         skill: dagger
@@ -245,7 +245,7 @@ templates:
     species:       humes
     type:          [notorious, event]
     spell_list_id: 1
-    skill_list_id: 146
+    skill_list:    gowam
     attributes:
       combat:
         skill: sword
@@ -280,7 +280,7 @@ templates:
     id:            3826
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -300,7 +300,7 @@ templates:
     id:            4305
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -320,7 +320,7 @@ templates:
     id:            4348
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -336,10 +336,10 @@ templates:
         type: [scripted]
 
   Yazquhl:
-    id:            4468
-    species:       humes
-    type:          [notorious, event]
-    skill_list_id: 146
+    id:         4468
+    species:    humes
+    type:       [notorious, event]
+    skill_list: gowam
     attributes:
       combat:
         skill: sword

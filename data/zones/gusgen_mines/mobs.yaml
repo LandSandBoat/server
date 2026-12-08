@@ -3,9 +3,9 @@
 templates:
 
   Accursed_Soldier:
-    id:            6532
-    species:       skeleton
-    skill_list_id: 227
+    id:         6532
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -35,7 +35,7 @@ templates:
     id:            6537
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -65,7 +65,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -102,10 +102,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Aroma_Fly:
-    id:            251
-    species:       fly
-    type:          [notorious]
-    skill_list_id: 113
+    id:         251
+    species:    fly
+    type:       [notorious]
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -129,7 +129,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -161,9 +161,9 @@ templates:
       steal: square_of_cotton_cloth
 
   Bandersnatch:
-    id:            335
-    species:       hound
-    skill_list_id: 143
+    id:         335
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -192,7 +192,7 @@ templates:
     id:            6502
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -226,10 +226,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Blind_Moby:
-    id:            452
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         452
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -256,7 +256,7 @@ templates:
     id:            485
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -289,7 +289,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -325,7 +325,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -360,7 +360,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -397,7 +396,6 @@ templates:
     species:       earth_elemental
     type:          [notorious]
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -425,9 +423,9 @@ templates:
           item:   earth_cluster
 
   Feu_Follet:
-    id:            1329
-    species:       bomb
-    skill_list_id: 56
+    id:         1329
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -456,9 +454,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Fly_Agaric_GM:
-    id:            1376
-    species:       funguar
-    skill_list_id: 116
+    id:         1376
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -486,9 +484,9 @@ templates:
         agaricus_mushroom: 0
 
   Foul_Meat:
-    id:            1412
-    species:       doomed
-    skill_list_id: 86
+    id:         1412
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -517,9 +515,9 @@ templates:
           item:   clay_amulet
 
   Gallinipper_GM:
-    id:            4943
-    species:       fly
-    skill_list_id: 113
+    id:         4943
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -549,7 +547,7 @@ templates:
     id:            6550
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -581,7 +579,7 @@ templates:
     id:            6552
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -611,9 +609,9 @@ templates:
         bone_chip: 0
 
   Ghoul_war_GM_MoS:
-    id:            6551
-    species:       skeleton
-    skill_list_id: 227
+    id:         6551
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -642,10 +640,10 @@ templates:
         bone_chip: 0
 
   Greater_Pugil_KT_GM:
-    id:            1797
-    display_name:  Greater_Pugil
-    species:       pugil
-    skill_list_id: 197
+    id:           1797
+    display_name: Greater_Pugil
+    species:      pugil
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -672,11 +670,11 @@ templates:
         handful_of_fish_scales:  0
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -703,9 +701,9 @@ templates:
         handful_of_fish_scales:  0
 
   Jelly_KT_GM:
-    id:            2146
-    species:       slime
-    skill_list_id: 229
+    id:         2146
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -732,7 +730,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -756,10 +754,10 @@ templates:
           item:   heavy_halberd
 
   Lorbulcrud:
-    id:            5311
-    species:       boil
-    type:          [notorious]
-    skill_list_id: 66
+    id:         5311
+    species:    boil
+    type:       [notorious]
+    skill_list: clot
     attributes:
       combat:
         skill: axe
@@ -778,9 +776,9 @@ templates:
         mp: 99999
 
   Madfly:
-    id:            6802
-    species:       fly
-    skill_list_id: 113
+    id:         6802
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -803,9 +801,9 @@ templates:
     content: abyssea
 
   Mauthe_Doog_GM:
-    id:            6528
-    species:       hound
-    skill_list_id: 143
+    id:         6528
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -833,10 +831,10 @@ templates:
         revival_tree_root: 0
 
   Mush:
-    id:            2774
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:         2774
+    species:    slime
+    type:       [fished]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -859,9 +857,9 @@ templates:
         vial_of_slime_oil: 0
 
   Myconid:
-    id:            2783
-    species:       funguar
-    skill_list_id: 116
+    id:         2783
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -892,11 +890,11 @@ templates:
         agaricus_mushroom: 0
 
   Ooze_fished:
-    id:            6789
-    display_name:  Ooze
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:           6789
+    display_name: Ooze
+    species:      slime
+    type:         [fished]
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -923,7 +921,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -957,10 +955,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Pirate_Pugil:
-    id:            3138
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3138
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -982,10 +980,10 @@ templates:
         handful_of_fish_scales:  0
 
   Pudding:
-    id:            3218
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 229
+    id:         3218
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1008,7 +1006,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1040,9 +1038,9 @@ templates:
       steal: square_of_cotton_cloth
 
   Rancid_Ooze:
-    id:            3320
-    species:       slime
-    skill_list_id: 229
+    id:         3320
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1073,7 +1071,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1107,9 +1105,9 @@ templates:
     content: abyssea
 
   Sadfly:
-    id:            3435
-    species:       fly
-    skill_list_id: 113
+    id:         3435
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -1134,9 +1132,9 @@ templates:
         insect_wing: 0
 
   Skeleton_Warrior_GM:
-    id:            6565
-    species:       skeleton
-    skill_list_id: 227
+    id:         6565
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1163,7 +1161,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1192,9 +1190,9 @@ templates:
           item:   luminicloth
 
   Spunkie_GM:
-    id:            6590
-    species:       bomb
-    skill_list_id: 56
+    id:         6590
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1223,7 +1221,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1259,7 +1256,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1284,9 +1281,9 @@ templates:
           item:   miners_pendant
 
   Wendigo_war:
-    id:            4319
-    species:       skeleton
-    skill_list_id: 227
+    id:         4319
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1317,7 +1314,7 @@ templates:
     id:            6570
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1354,9 +1351,9 @@ templates:
         bone_chip: 0
 
   Wight_war_GM:
-    id:            6572
-    species:       skeleton
-    skill_list_id: 227
+    id:         6572
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1396,7 +1393,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff

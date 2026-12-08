@@ -3,9 +3,9 @@
 templates:
 
   Apex_Idle_Drifter:
-    id:            2048
-    species:       wanderer
-    skill_list_id: 255
+    id:         2048
+    species:    wanderer
+    skill_list: wanderer
     attributes:
       combat:
         skill: club
@@ -28,9 +28,9 @@ templates:
     content: abyssea
 
   Apex_Livid_Rager:
-    id:            4527
-    species:       seether
-    skill_list_id: 220
+    id:         4527
+    species:    seether
+    skill_list: seether
     attributes:
       combat:
         skill: scythe
@@ -54,9 +54,9 @@ templates:
     content: abyssea
 
   Apex_Woeful_Lamenter:
-    id:            298
-    species:       weeper
-    skill_list_id: 256
+    id:         298
+    species:    weeper
+    skill_list: weeper
     attributes:
       combat:
         skill: scythe
@@ -79,10 +79,10 @@ templates:
     content: abyssea
 
   Craver_PV:
-    id:            6643
-    display_name:  Craver
-    species:       craver
-    skill_list_id: 78
+    id:           6643
+    display_name: Craver
+    species:      craver
+    skill_list:   craver
     attributes:
       combat:
         skill: polearm
@@ -112,10 +112,10 @@ templates:
           one_of: [remnant_of_a_burning_memory, remnant_of_a_bitter_memory, remnant_of_a_fleeting_memory, remnant_of_a_profane_memory, remnant_of_a_startling_memory, remnant_of_a_somber_memory, remnant_of_a_radiant_memory, remnant_of_a_malevolent_memory]
 
   Deviator:
-    id:            1016
-    species:       wanderer
-    type:          [notorious]
-    skill_list_id: 255
+    id:         1016
+    species:    wanderer
+    type:       [notorious]
+    skill_list: wanderer
     attributes:
       combat:
         skill: scythe
@@ -156,10 +156,10 @@ templates:
           item:   recollection_of_suffering
 
   Gorger_PV:
-    id:            6644
-    display_name:  Gorger
-    species:       gorger
-    skill_list_id: 137
+    id:           6644
+    display_name: Gorger
+    species:      gorger
+    skill_list:   gorger
     attributes:
       combat:
         skill: sword
@@ -189,11 +189,11 @@ templates:
           one_of: [remnant_of_a_burning_memory, remnant_of_a_bitter_memory, remnant_of_a_fleeting_memory, remnant_of_a_profane_memory, remnant_of_a_startling_memory, remnant_of_a_somber_memory, remnant_of_a_radiant_memory, remnant_of_a_malevolent_memory]
 
   Memory_Receptacle_PV:
-    id:            6647
-    display_name:  Memory_Receptacle
-    species:       receptacle
-    type:          [notorious]
-    skill_list_id: 181
+    id:           6647
+    display_name: Memory_Receptacle
+    species:      receptacle
+    type:         [notorious]
+    skill_list:   memory_receptacle
     attributes:
       combat:
         skill: scythe
@@ -217,10 +217,10 @@ templates:
         hp: 5200
 
   Offspring:
-    id:            2947
-    species:       gorger
-    type:          [battlefield]
-    skill_list_id: 137
+    id:         2947
+    species:    gorger
+    type:       [battlefield]
+    skill_list: gorger
     attributes:
       combat:
         skill: sword
@@ -243,10 +243,10 @@ templates:
         hp: 800
 
   Ponderer:
-    id:            3172
-    species:       thinker
-    type:          [notorious]
-    skill_list_id: 241
+    id:         3172
+    species:    thinker
+    type:       [notorious]
+    skill_list: thinker
     attributes:
       combat:
         skill: scythe
@@ -268,10 +268,10 @@ templates:
         hp: 3850
 
   Propagator:
-    id:            3206
-    species:       gorger
-    type:          [notorious]
-    skill_list_id: 138
+    id:         3206
+    species:    gorger
+    type:       [notorious]
+    skill_list: gorger_nm
     attributes:
       combat:
         skill: sword
@@ -291,10 +291,10 @@ templates:
         type: [scripted]
 
   Provoker:
-    id:            3212
-    species:       seether
-    type:          [notorious]
-    skill_list_id: 220
+    id:         3212
+    species:    seether
+    type:       [notorious]
+    skill_list: seether
     attributes:
       combat:
         skill: scythe
@@ -327,10 +327,10 @@ templates:
           item:   recollection_of_anxiety
 
   Seether_PV:
-    id:            6648
-    display_name:  Seether
-    species:       seether
-    skill_list_id: 220
+    id:           6648
+    display_name: Seether
+    species:      seether
+    skill_list:   seether
     attributes:
       combat:
         skill: scythe
@@ -356,10 +356,10 @@ templates:
           one_of: [remnant_of_a_burning_memory, remnant_of_a_bitter_memory, remnant_of_a_fleeting_memory, remnant_of_a_profane_memory, remnant_of_a_startling_memory, remnant_of_a_somber_memory, remnant_of_a_radiant_memory, remnant_of_a_malevolent_memory]
 
   Solicitor:
-    id:            3699
-    species:       craver
-    type:          [notorious]
-    skill_list_id: 707
+    id:         3699
+    species:    craver
+    type:       [notorious]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm
@@ -379,11 +379,11 @@ templates:
         type: [scripted]
 
   Stray_PV:
-    id:            6650
-    display_name:  Stray
-    species:       wanderer
-    type:          [notorious]
-    skill_list_id: 255
+    id:           6650
+    display_name: Stray
+    species:      wanderer
+    type:         [notorious]
+    skill_list:   wanderer
     attributes:
       combat:
         skill: scythe
@@ -405,11 +405,11 @@ templates:
         hp: 450
 
   Stray_Seether_PV:
-    id:            8171
-    display_name:  Stray
-    species:       seether
-    type:          [notorious]
-    skill_list_id: 220
+    id:           8171
+    display_name: Stray
+    species:      seether
+    type:         [notorious]
+    skill_list:   seether
     attributes:
       combat:
         skill: scythe
@@ -431,11 +431,11 @@ templates:
         hp: 450
 
   Stray_Weeper_PV:
-    id:            8170
-    display_name:  Stray
-    species:       weeper
-    type:          [notorious]
-    skill_list_id: 256
+    id:           8170
+    display_name: Stray
+    species:      weeper
+    type:         [notorious]
+    skill_list:   weeper
     attributes:
       combat:
         skill: scythe
@@ -457,10 +457,10 @@ templates:
         hp: 450
 
   Thinker_PV:
-    id:            6649
-    display_name:  Thinker
-    species:       thinker
-    skill_list_id: 241
+    id:           6649
+    display_name: Thinker
+    species:      thinker
+    skill_list:   thinker
     attributes:
       combat:
         skill: scythe
@@ -490,10 +490,10 @@ templates:
           one_of: [remnant_of_a_burning_memory, remnant_of_a_bitter_memory, remnant_of_a_fleeting_memory, remnant_of_a_profane_memory, remnant_of_a_startling_memory, remnant_of_a_somber_memory, remnant_of_a_radiant_memory, remnant_of_a_malevolent_memory]
 
   Wailer:
-    id:            4274
-    species:       weeper
-    type:          [notorious]
-    skill_list_id: 256
+    id:         4274
+    species:    weeper
+    type:       [notorious]
+    skill_list: weeper
     attributes:
       combat:
         skill: scythe
@@ -533,10 +533,10 @@ templates:
           item:   recollection_of_animosity
 
   Wanderer_Large:
-    id:            7290
-    display_name:  Wanderer
-    species:       wanderer
-    skill_list_id: 255
+    id:           7290
+    display_name: Wanderer
+    species:      wanderer
+    skill_list:   wanderer
     attributes:
       combat:
         skill: scythe
@@ -562,10 +562,10 @@ templates:
           one_of: [remnant_of_a_burning_memory, remnant_of_a_bitter_memory, remnant_of_a_fleeting_memory, remnant_of_a_profane_memory, remnant_of_a_startling_memory, remnant_of_a_somber_memory, remnant_of_a_radiant_memory, remnant_of_a_malevolent_memory]
 
   Weeper_Large:
-    id:            7291
-    display_name:  Weeper
-    species:       weeper
-    skill_list_id: 256
+    id:           7291
+    display_name: Weeper
+    species:      weeper
+    skill_list:   weeper
     attributes:
       combat:
         skill: scythe

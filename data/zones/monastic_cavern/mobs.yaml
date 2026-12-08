@@ -7,7 +7,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -31,7 +31,7 @@ templates:
     id:            719
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -51,9 +51,9 @@ templates:
         type: [scripted]
 
   Grimbolt_Onkzok:
-    id:            1814
-    species:       orc
-    skill_list_id: 189
+    id:         1814
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -73,10 +73,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -105,10 +105,10 @@ templates:
           item:   davoi_coffer_key
 
   Orcish_Bewitcher:
-    id:            6041
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         6041
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -127,9 +127,9 @@ templates:
         type: [scripted]
 
   Orcish_Bowshooter:
-    id:            2997
-    species:       orc
-    skill_list_id: 189
+    id:         2997
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -163,9 +163,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Champion:
-    id:            3000
-    species:       orc
-    skill_list_id: 189
+    id:         3000
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -204,9 +204,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Dragoon:
-    id:            3006
-    species:       orc
-    skill_list_id: 713
+    id:         3006
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -236,9 +236,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Dreadnought:
-    id:            3007
-    species:       orc
-    skill_list_id: 189
+    id:         3007
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -275,9 +275,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Farkiller:
-    id:            3008
-    species:       orc
-    skill_list_id: 189
+    id:         3008
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -309,9 +309,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Footsoldier:
-    id:            3014
-    species:       orc
-    skill_list_id: 189
+    id:         3014
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -348,9 +348,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Gladiator:
-    id:            3015
-    species:       orc
-    skill_list_id: 189
+    id:         3015
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -391,7 +391,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -431,7 +431,7 @@ templates:
     species:       warchief
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -464,9 +464,9 @@ templates:
       steal: beastcoin
 
   Orcish_Predator:
-    id:            3029
-    species:       orc
-    skill_list_id: 189
+    id:         3029
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -503,7 +503,7 @@ templates:
     id:            3031
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -534,7 +534,7 @@ templates:
     id:            3039
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -574,9 +574,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Veteran:
-    id:            3041
-    species:       orc
-    skill_list_id: 189
+    id:         3041
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -612,7 +612,7 @@ templates:
     id:            3043
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -652,7 +652,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -694,7 +694,7 @@ templates:
     id:            3046
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -740,7 +740,7 @@ templates:
     species:       warchief
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     title:         overlord_overthrower
     attributes:
       combat:
@@ -811,7 +811,7 @@ templates:
     id:            3362
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -831,9 +831,9 @@ templates:
         type: [scripted]
 
   Sevenskewer_Krugglug:
-    id:            3552
-    species:       orc
-    skill_list_id: 189
+    id:         3552
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -852,10 +852,10 @@ templates:
         type: [scripted]
 
   Shatterskull_Mippdapp:
-    id:            3588
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         3588
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -877,9 +877,9 @@ templates:
         type: [scripted]
 
   Siegebreaker_Wujroj:
-    id:            3618
-    species:       orc
-    skill_list_id: 189
+    id:         3618
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand

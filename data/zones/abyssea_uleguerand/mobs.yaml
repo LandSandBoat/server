@@ -3,9 +3,9 @@
 templates:
 
   Adasaurus:
-    id:            48
-    species:       raptor
-    skill_list_id: 210
+    id:         48
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: sword
@@ -198,9 +198,9 @@ templates:
         mp: 900
 
   Benumbed_Vodoriga:
-    id:            392
-    species:       gargouille
-    skill_list_id: 118
+    id:         392
+    species:    gargouille
+    skill_list: gargoyle_2
     attributes:
       combat:
         skill: sword
@@ -265,9 +265,9 @@ templates:
           one_of: [creed_seal_body, raiders_seal_body, aoidos_seal_body, sylvan_seal_body]
 
   Bluffalo:
-    id:            480
-    species:       buffalo
-    skill_list_id: 57
+    id:         480
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: staff
@@ -299,7 +299,6 @@ templates:
     id:            593
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -358,7 +357,7 @@ templates:
     species:       shiva
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 44
+    skill_list:    avatar_shiva_misc
     attributes:
       combat:
         skill: staff
@@ -386,7 +385,7 @@ templates:
     id:            826
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: staff
@@ -418,7 +417,7 @@ templates:
     species:       khimaira
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 168
+    skill_list:    khimaira
     attributes:
       combat:
         skill: dagger
@@ -451,7 +450,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: club
@@ -524,7 +523,7 @@ templates:
     id:            1256
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -556,7 +555,7 @@ templates:
     id:            1371
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: club
@@ -584,10 +583,10 @@ templates:
         amoeban_pseudopod: 0
 
   Frost_Bomb_Mk-II:
-    id:            1430
-    species:       snoll
-    type:          [notorious]
-    skill_list_id: 232
+    id:         1430
+    species:    snoll
+    type:       [notorious]
+    skill_list: snoll
     attributes:
       combat:
         skill: great_axe
@@ -624,9 +623,9 @@ templates:
         mp: 900
 
   Hoarmite:
-    id:            1966
-    species:       diremite
-    skill_list_id: 81
+    id:         1966
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -655,7 +654,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -679,7 +677,7 @@ templates:
     id:            2040
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: staff
@@ -791,10 +789,10 @@ templates:
           item:   coin_of_ardor
 
   Ironclad_Triturator:
-    id:            2098
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 942
+    id:         2098
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: ironclad_smiter
     attributes:
       combat:
         skill: club
@@ -930,9 +928,9 @@ templates:
           item:   tantra_earring
 
   Mechanical_Menace:
-    id:            2603
-    species:       acrolith
-    skill_list_id: 302
+    id:         2603
+    species:    acrolith
+    skill_list: wulgaru
     attributes:
       combat:
         skill: dagger
@@ -993,9 +991,9 @@ templates:
           item:   burattinaios
 
   Olyphant:
-    id:            2972
-    species:       marid
-    skill_list_id: 180
+    id:         2972
+    species:    marid
+    skill_list: marid_1
     attributes:
       combat:
         skill: polearm
@@ -1061,7 +1059,7 @@ templates:
     id:            3322
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: staff
@@ -1174,9 +1172,9 @@ templates:
           item:   jewel_of_wieldance
 
   Sierra_Tiger:
-    id:            3623
-    species:       tiger
-    skill_list_id: 242
+    id:         3623
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: sword
@@ -1203,10 +1201,10 @@ templates:
         black_tiger_hide: 0
 
   Sisyphus:
-    id:            3636
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 135
+    id:         3636
+    species:    golem
+    type:       [notorious]
+    skill_list: golem
     attributes:
       combat:
         skill: great_axe
@@ -1234,9 +1232,9 @@ templates:
           item:   golem_shard
 
   Snowflake:
-    id:            3686
-    species:       snoll
-    skill_list_id: 232
+    id:         3686
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: club
@@ -1262,9 +1260,9 @@ templates:
         snoll_arm: 0
 
   Spectator:
-    id:            3722
-    species:       spheroid
-    skill_list_id: 235
+    id:         3722
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: club
@@ -1299,9 +1297,9 @@ templates:
         type: [scripted]
 
   Sub-zero_Gear:
-    id:            3804
-    species:       gear
-    skill_list_id: 120
+    id:         3804
+    species:    gear
+    skill_list: gear
     attributes:
       combat:
         skill: club
@@ -1322,9 +1320,9 @@ templates:
           item:   vial_of_gear_fluid
 
   Svelldrake:
-    id:            3817
-    species:       wyvern
-    skill_list_id: 266
+    id:         3817
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: sword
@@ -1353,7 +1351,6 @@ templates:
     id:            4099
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -1406,9 +1403,9 @@ templates:
           one_of: [creed_seal_hands, aoidos_seal_hands, sylvan_seal_hands, mavi_seal_hands]
 
   Verglas_Golem:
-    id:            4222
-    species:       golem
-    skill_list_id: 135
+    id:         4222
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -1487,7 +1484,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

@@ -3,10 +3,9 @@
 templates:
 
   Acrolith:
-    id:            39
-    species:       acrolith
-    type:          [event]
-    skill_list_id: 1
+    id:      39
+    species: acrolith
+    type:    [event]
     attributes:
       combat:
         skill: scythe
@@ -26,10 +25,10 @@ templates:
         type: [scripted]
 
   Archaic_Chariot:
-    id:            216
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         216
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -73,11 +72,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Chariot_2:
-    id:            216
-    display_name:  Archaic_Chariot
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:           216
+    display_name: Archaic_Chariot
+    species:      chariot
+    type:         [notorious]
+    skill_list:   chariot
     attributes:
       combat:
         skill: great_axe
@@ -121,11 +120,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Chariot_3:
-    id:            216
-    display_name:  Archaic_Chariot
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:           216
+    display_name: Archaic_Chariot
+    species:      chariot
+    type:         [notorious]
+    skill_list:   chariot
     attributes:
       combat:
         skill: great_axe
@@ -161,10 +160,10 @@ templates:
         type: [scripted]
 
   Archaic_Gear:
-    id:            218
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         218
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -191,11 +190,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gear_2:
-    id:            218
-    display_name:  Archaic_Gear
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           218
+    display_name: Archaic_Gear
+    species:      gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -222,11 +221,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gear_3:
-    id:            218
-    display_name:  Archaic_Gear
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           218
+    display_name: Archaic_Gear
+    species:      gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -245,10 +244,10 @@ templates:
         type: [scripted]
 
   Archaic_Gears:
-    id:            219
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         219
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -276,11 +275,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gears_2:
-    id:            219
-    display_name:  Archaic_Gears
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           219
+    display_name: Archaic_Gears
+    species:      triple_gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -308,11 +307,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gears_3:
-    id:            219
-    display_name:  Archaic_Gears
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           219
+    display_name: Archaic_Gears
+    species:      triple_gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -332,10 +331,10 @@ templates:
         type: [scripted]
 
   Archaic_Rampart:
-    id:            221
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:         221
+    species:    rampart
+    type:       [notorious]
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -362,11 +361,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_2:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -393,11 +392,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_3:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -424,11 +423,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_4:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -455,11 +454,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_5:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -486,11 +485,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_6:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -517,11 +516,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_7:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -540,10 +539,10 @@ templates:
         type: [scripted]
 
   Battleclad_Chariot:
-    id:            364
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         364
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -589,11 +588,11 @@ templates:
           one_of: [tsukikazu_togi, phoboss_cuisses, freyrs_gloves, tsukikazu_jinpachi, eas_crackows, bodbs_slops]
 
   Battleclad_Chariot_2:
-    id:            364
-    display_name:  Battleclad_Chariot
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:           364
+    display_name: Battleclad_Chariot
+    species:      chariot
+    type:         [notorious]
+    skill_list:   chariot
     attributes:
       combat:
         skill: great_axe
@@ -629,9 +628,9 @@ templates:
         type: [scripted]
 
   Bull_Bugard:
-    id:            577
-    species:       bugard
-    skill_list_id: 58
+    id:         577
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -659,10 +658,10 @@ templates:
           item:   duplicatus_cell
 
   Bull_Bugard_2:
-    id:            577
-    display_name:  Bull_Bugard
-    species:       bugard
-    skill_list_id: 58
+    id:           577
+    display_name: Bull_Bugard
+    species:      bugard
+    skill_list:   bugard
     attributes:
       combat:
         skill: sword
@@ -690,10 +689,10 @@ templates:
           item:   praecipitatio_cell
 
   Bull_Bugard_3:
-    id:            577
-    display_name:  Bull_Bugard
-    species:       bugard
-    skill_list_id: 58
+    id:           577
+    display_name: Bull_Bugard
+    species:      bugard
+    skill_list:   bugard
     attributes:
       combat:
         skill: sword
@@ -715,10 +714,10 @@ templates:
         hp: 1700
 
   Bull_Bugard_4:
-    id:            577
-    display_name:  Bull_Bugard
-    species:       bugard
-    skill_list_id: 58
+    id:           577
+    display_name: Bull_Bugard
+    species:      bugard
+    skill_list:   bugard
     attributes:
       combat:
         skill: sword
@@ -744,9 +743,9 @@ templates:
           item:   duplicatus_cell
 
   Crawler:
-    id:            831
-    species:       crawler
-    skill_list_id: 79
+    id:         831
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -762,9 +761,9 @@ templates:
         type: [scripted]
 
   Diremite:
-    id:            1040
-    species:       diremite
-    skill_list_id: 81
+    id:         1040
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -782,9 +781,9 @@ templates:
         type: [scripted]
 
   Draco_Lizard:
-    id:            1098
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         1098
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -810,10 +809,10 @@ templates:
           item:   radiatus_cell
 
   Draco_Lizard_2:
-    id:            1098
-    display_name:  Draco_Lizard
-    species:       hill_lizard
-    skill_list_id: 174
+    id:           1098
+    display_name: Draco_Lizard
+    species:      hill_lizard
+    skill_list:   lizard
     attributes:
       combat:
         skill: scythe
@@ -831,10 +830,10 @@ templates:
         hp: 2830
 
   Draco_Lizard_3:
-    id:            1098
-    display_name:  Draco_Lizard
-    species:       hill_lizard
-    skill_list_id: 174
+    id:           1098
+    display_name: Draco_Lizard
+    species:      hill_lizard
+    skill_list:   lizard
     attributes:
       combat:
         skill: scythe
@@ -856,9 +855,9 @@ templates:
           item:   cirrocumulus_cell
 
   First_Rampart:
-    id:            1345
-    species:       rampart
-    skill_list_id: 209
+    id:         1345
+    species:    rampart
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -882,9 +881,9 @@ templates:
           item:   zhayolm_card
 
   Fourth_Rampart:
-    id:            1413
-    species:       rampart
-    skill_list_id: 209
+    id:         1413
+    species:    rampart
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -907,9 +906,9 @@ templates:
           item:   piece_of_alexandrite
 
   Greater_Manticore:
-    id:            1806
-    species:       manticore
-    skill_list_id: 179
+    id:         1806
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -930,10 +929,10 @@ templates:
         type: [scripted]
 
   Hydra:
-    id:            2018
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 164
+    id:         2018
+    species:    hydra
+    type:       [notorious]
+    skill_list: hydra
     attributes:
       combat:
         skill:    scythe
@@ -978,7 +977,7 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -1005,9 +1004,9 @@ templates:
           item:   njords_jerkin
 
   Mamool_Ja_Bounder:
-    id:            2508
-    species:       warrior
-    skill_list_id: 176
+    id:         2508
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1035,10 +1034,10 @@ templates:
           item:   cumulus_cell
 
   Mamool_Ja_Bounder_2:
-    id:            2508
-    display_name:  Mamool_Ja_Bounder
-    species:       warrior
-    skill_list_id: 176
+    id:           2508
+    display_name: Mamool_Ja_Bounder
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1072,10 +1071,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Bounder_3:
-    id:            2508
-    display_name:  Mamool_Ja_Bounder
-    species:       warrior
-    skill_list_id: 176
+    id:           2508
+    display_name: Mamool_Ja_Bounder
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1109,10 +1108,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Bounder_4:
-    id:            2508
-    display_name:  Mamool_Ja_Bounder
-    species:       warrior
-    skill_list_id: 176
+    id:           2508
+    display_name: Mamool_Ja_Bounder
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1152,10 +1151,10 @@ templates:
           one_of: [humilus_cell, spissatus_cell]
 
   Mamool_Ja_Bounder_5:
-    id:            2508
-    display_name:  Mamool_Ja_Bounder
-    species:       warrior
-    skill_list_id: 176
+    id:           2508
+    display_name: Mamool_Ja_Bounder
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1178,7 +1177,7 @@ templates:
     id:            2526
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1204,7 +1203,7 @@ templates:
     display_name:  Mamool_Ja_Mimicker
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1230,7 +1229,7 @@ templates:
     display_name:  Mamool_Ja_Mimicker
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1262,7 +1261,7 @@ templates:
     display_name:  Mamool_Ja_Mimicker
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1294,7 +1293,7 @@ templates:
     display_name:  Mamool_Ja_Mimicker
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1317,7 +1316,7 @@ templates:
     id:            2533
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1347,7 +1346,7 @@ templates:
     display_name:  Mamool_Ja_Savant
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1374,7 +1373,7 @@ templates:
     display_name:  Mamool_Ja_Savant
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1407,7 +1406,7 @@ templates:
     display_name:  Mamool_Ja_Savant
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1440,7 +1439,7 @@ templates:
     display_name:  Mamool_Ja_Savant
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1467,7 +1466,7 @@ templates:
     display_name:  Mamool_Ja_Savant
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1490,7 +1489,7 @@ templates:
     id:            2534
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1517,7 +1516,7 @@ templates:
     display_name:  Mamool_Ja_Sophist
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1549,7 +1548,7 @@ templates:
     display_name:  Mamool_Ja_Sophist
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1581,7 +1580,7 @@ templates:
     display_name:  Mamool_Ja_Sophist
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1613,7 +1612,7 @@ templates:
     display_name:  Mamool_Ja_Sophist
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1645,7 +1644,7 @@ templates:
     display_name:  Mamool_Ja_Sophist
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1665,9 +1664,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Spearman:
-    id:            2535
-    species:       warrior
-    skill_list_id: 176
+    id:         2535
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1695,10 +1694,10 @@ templates:
           item:   cumulus_cell
 
   Mamool_Ja_Spearman_2:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1732,10 +1731,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Spearman_3:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1769,10 +1768,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Spearman_4:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1806,10 +1805,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Spearman_5:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1843,10 +1842,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Spearman_6:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1880,10 +1879,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Spearman_7:
-    id:            2535
-    display_name:  Mamool_Ja_Spearman
-    species:       warrior
-    skill_list_id: 176
+    id:           2535
+    display_name: Mamool_Ja_Spearman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1923,9 +1922,9 @@ templates:
           one_of: [humilus_cell, spissatus_cell]
 
   Mamool_Ja_Strapper:
-    id:            2538
-    species:       warrior
-    skill_list_id: 176
+    id:         2538
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1959,10 +1958,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Strapper_2:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1996,10 +1995,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Strapper_3:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -2033,10 +2032,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Strapper_4:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -2070,10 +2069,10 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Strapper_5:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -2095,10 +2094,10 @@ templates:
         hp: 2280
 
   Mamool_Ja_Strapper_6:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -2138,10 +2137,10 @@ templates:
           one_of: [humilus_cell, spissatus_cell]
 
   Mamool_Ja_Strapper_7:
-    id:            2538
-    display_name:  Mamool_Ja_Strapper
-    species:       warrior
-    skill_list_id: 176
+    id:           2538
+    display_name: Mamool_Ja_Strapper
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -2164,7 +2163,7 @@ templates:
     id:            2545
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2196,7 +2195,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2228,7 +2227,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2266,7 +2265,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2304,7 +2303,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2342,7 +2341,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2368,7 +2367,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2406,7 +2405,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2450,7 +2449,7 @@ templates:
     display_name:  Mamool_Ja_Zenist
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2470,9 +2469,9 @@ templates:
         type: [scripted]
 
   Mamool_Jas_Lizard:
-    id:            2539
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         2539
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -2492,10 +2491,10 @@ templates:
         hp: 2370
 
   Mamool_Jas_Lizard_2:
-    id:            2539
-    display_name:  Mamool_Jas_Lizard
-    species:       hill_lizard
-    skill_list_id: 174
+    id:           2539
+    display_name: Mamool_Jas_Lizard
+    species:      hill_lizard
+    skill_list:   lizard
     attributes:
       combat:
         skill: scythe
@@ -2513,9 +2512,9 @@ templates:
         type: [scripted]
 
   Mamool_Jas_Wyvern:
-    id:            2541
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:         2541
+    species:    blue_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -2536,10 +2535,10 @@ templates:
         hp: 842
 
   Mamool_Jas_Wyvern_2:
-    id:            2541
-    display_name:  Mamool_Jas_Wyvern
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:           2541
+    display_name: Mamool_Jas_Wyvern
+    species:      blue_wyvern
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -2563,7 +2562,7 @@ templates:
     id:            2669
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -2585,7 +2584,7 @@ templates:
     id:            3181
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2617,7 +2616,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2649,7 +2648,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2681,7 +2680,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2713,7 +2712,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2745,7 +2744,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2777,7 +2776,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2809,7 +2808,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2835,7 +2834,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2861,7 +2860,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2893,7 +2892,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2925,7 +2924,7 @@ templates:
     display_name:  Poroggo_Gent
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2956,7 +2955,7 @@ templates:
     id:            3183
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2987,7 +2986,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3014,7 +3013,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3041,7 +3040,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3068,7 +3067,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3105,7 +3104,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3132,7 +3131,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3169,7 +3168,7 @@ templates:
     display_name:  Poroggo_Madame
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -3200,9 +3199,9 @@ templates:
           item:   enlils_tiara
 
   Pugil:
-    id:            3221
-    species:       pugil
-    skill_list_id: 197
+    id:         3221
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -3216,9 +3215,9 @@ templates:
         type: [scripted]
 
   Puk_WW:
-    id:            3223
-    species:       puk
-    skill_list_id: 198
+    id:         3223
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -3244,10 +3243,10 @@ templates:
           item:   duplicatus_cell
 
   Puk_WW_2:
-    id:            3223
-    display_name:  Puk_WW
-    species:       puk
-    skill_list_id: 198
+    id:           3223
+    display_name: Puk_WW
+    species:      puk
+    skill_list:   puk
     attributes:
       combat:
         skill: scythe
@@ -3273,10 +3272,10 @@ templates:
           item:   praecipitatio_cell
 
   Puk_WW_3:
-    id:            3223
-    display_name:  Puk_WW
-    species:       puk
-    skill_list_id: 198
+    id:           3223
+    display_name: Puk_WW
+    species:      puk
+    skill_list:   puk
     attributes:
       combat:
         skill: scythe
@@ -3296,10 +3295,10 @@ templates:
         hp: 1380
 
   Puk_WW_4:
-    id:            3223
-    display_name:  Puk_WW
-    species:       puk
-    skill_list_id: 198
+    id:           3223
+    display_name: Puk_WW
+    species:      puk
+    skill_list:   puk
     attributes:
       combat:
         skill: scythe
@@ -3323,9 +3322,9 @@ templates:
           item:   incus_cell
 
   Rogue_Marid:
-    id:            3383
-    species:       marid
-    skill_list_id: 180
+    id:         3383
+    species:    marid
+    skill_list: marid_1
     attributes:
       combat:
         skill: scythe
@@ -3342,9 +3341,9 @@ templates:
         hp: 10135
 
   Second_Rampart:
-    id:            3526
-    species:       rampart
-    skill_list_id: 209
+    id:         3526
+    species:    rampart
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -3367,9 +3366,9 @@ templates:
           item:   zhayolm_card
 
   Slime_Mold:
-    id:            3670
-    species:       slime
-    skill_list_id: 229
+    id:         3670
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -3386,9 +3385,9 @@ templates:
         type: [scripted]
 
   Third_Rampart:
-    id:            3898
-    species:       rampart
-    skill_list_id: 209
+    id:         3898
+    species:    rampart
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -3431,9 +3430,9 @@ templates:
         type: [scripted]
 
   Torama:
-    id:            3976
-    species:       coeurl
-    skill_list_id: 71
+    id:         3976
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -3450,9 +3449,9 @@ templates:
         type: [scripted]
 
   Vagrant_Lindwurm:
-    id:            4117
-    species:       raptor
-    skill_list_id: 210
+    id:         4117
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -3478,10 +3477,10 @@ templates:
           item:   praecipitatio_cell
 
   Vagrant_Lindwurm_2:
-    id:            4117
-    display_name:  Vagrant_Lindwurm
-    species:       raptor
-    skill_list_id: 210
+    id:           4117
+    display_name: Vagrant_Lindwurm
+    species:      raptor
+    skill_list:   raptor_1
     attributes:
       combat:
         skill: scythe
@@ -3507,10 +3506,10 @@ templates:
           item:   duplicatus_cell
 
   Vagrant_Lindwurm_3:
-    id:            4117
-    display_name:  Vagrant_Lindwurm
-    species:       raptor
-    skill_list_id: 210
+    id:           4117
+    display_name: Vagrant_Lindwurm
+    species:      raptor
+    skill_list:   raptor_1
     attributes:
       combat:
         skill: scythe
@@ -3530,10 +3529,10 @@ templates:
         hp: 1400
 
   Vagrant_Lindwurm_4:
-    id:            4117
-    display_name:  Vagrant_Lindwurm
-    species:       raptor
-    skill_list_id: 210
+    id:           4117
+    display_name: Vagrant_Lindwurm
+    species:      raptor
+    skill_list:   raptor_1
     attributes:
       combat:
         skill: scythe
@@ -3557,9 +3556,9 @@ templates:
           item:   opacus_cell
 
   Wajaom_Tiger:
-    id:            4275
-    species:       tiger
-    skill_list_id: 242
+    id:         4275
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -3576,9 +3575,9 @@ templates:
         type: [scripted]
 
   Wyvern:
-    id:            4389
-    species:       wyvern
-    skill_list_id: 266
+    id:         4389
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -3605,10 +3604,10 @@ templates:
           item:   cumulus_cell
 
   Wyvern_2:
-    id:            4389
-    display_name:  Wyvern
-    species:       wyvern
-    skill_list_id: 266
+    id:           4389
+    display_name: Wyvern
+    species:      wyvern
+    skill_list:   wyvern
     attributes:
       combat:
         skill: scythe
@@ -3627,10 +3626,10 @@ templates:
         hp: 4700
 
   Wyvern_3:
-    id:            4389
-    display_name:  Wyvern
-    species:       wyvern
-    skill_list_id: 266
+    id:           4389
+    display_name: Wyvern
+    species:      wyvern
+    skill_list:   wyvern
     attributes:
       combat:
         skill: scythe
@@ -3657,9 +3656,9 @@ templates:
           item:   stratus_cell
 
   Ziz:
-    id:            4508
-    species:       ziz
-    skill_list_id: 70
+    id:         4508
+    species:    ziz
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -3685,10 +3684,10 @@ templates:
           item:   praecipitatio_cell
 
   Ziz_2:
-    id:            4508
-    display_name:  Ziz
-    species:       cockatrice
-    skill_list_id: 70
+    id:           4508
+    display_name: Ziz
+    species:      cockatrice
+    skill_list:   cockatrice
     attributes:
       combat:
         skill: club
@@ -3708,10 +3707,10 @@ templates:
         hp: 2037
 
   Ziz_3:
-    id:            4508
-    display_name:  Ziz
-    species:       cockatrice
-    skill_list_id: 70
+    id:           4508
+    display_name: Ziz
+    species:      cockatrice
+    skill_list:   cockatrice
     attributes:
       combat:
         skill: club
@@ -3731,10 +3730,10 @@ templates:
         hp: 1890
 
   Ziz_4:
-    id:            4508
-    display_name:  Ziz
-    species:       cockatrice
-    skill_list_id: 70
+    id:           4508
+    display_name: Ziz
+    species:      cockatrice
+    skill_list:   cockatrice
     attributes:
       combat:
         skill: club

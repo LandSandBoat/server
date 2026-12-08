@@ -111,7 +111,7 @@ templates:
     species:       promathia
     type:          [notorious, battlefield]
     spell_list_id: 128
-    skill_list_id: 478
+    skill_list:    god_2
     attributes:
       combat:
         skill: sword
@@ -134,7 +134,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 129
-    skill_list_id: 476
+    skill_list:    prishe
     attributes:
       combat:
         skill: hand_to_hand
@@ -203,7 +203,7 @@ templates:
     species:       promathia
     type:          [notorious, battlefield]
     spell_list_id: 128
-    skill_list_id: 478
+    skill_list:    god_2
     attributes:
       combat:
         skill: sword
@@ -230,11 +230,11 @@ templates:
         hp: 12000
 
   Selhteus:
-    id:            5417
-    display_name:  Selh'teus
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 477
+    id:           5417
+    display_name: Selh'teus
+    species:      humes
+    type:         [battlefield]
+    skill_list:   selhteus
     attributes:
       combat:
         skill: hand_to_hand

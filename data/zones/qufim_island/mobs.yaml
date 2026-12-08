@@ -3,9 +3,9 @@
 templates:
 
   Acrophies:
-    id:            40
-    species:       leech
-    skill_list_id: 172
+    id:         40
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -32,10 +32,10 @@ templates:
         vial_of_bird_blood:     0
 
   Ancient_Bat_Qufim:
-    id:            53
-    display_name:  Ancient_Bat
-    species:       bat
-    skill_list_id: 46
+    id:           53
+    display_name: Ancient_Bat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -98,7 +98,7 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2049
+    skill_list:    tanngrisnir
     attributes:
       combat:
         skill: staff
@@ -119,7 +119,7 @@ templates:
     id:            338
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -152,9 +152,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Clipper:
-    id:            743
-    species:       crab
-    skill_list_id: 77
+    id:         743
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -182,9 +182,9 @@ templates:
         crab_shell:              0
 
   Dancing_Weapon:
-    id:            900
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         900
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -206,9 +206,9 @@ templates:
           item:   kaiser_sword
 
   Dark_Bats:
-    id:            909
-    species:       flock_bat
-    skill_list_id: 47
+    id:         909
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -256,10 +256,10 @@ templates:
     allegiance: player
 
   Dosetsu_Tree:
-    id:            1093
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         1093
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -301,9 +301,9 @@ templates:
         type: [scripted]
 
   Giant_Ascetic:
-    id:            1521
-    species:       gigas
-    skill_list_id: 127
+    id:         1521
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -330,10 +330,10 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Beastmaster:
-    id:            1523
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         1523
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -352,10 +352,10 @@ templates:
         type: [scripted]
 
   Giant_High_Ranger:
-    id:            1529
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 127
+    id:         1529
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: club
@@ -373,9 +373,9 @@ templates:
         type: [scripted]
 
   Giant_Hunter:
-    id:            1530
-    species:       gigas
-    skill_list_id: 127
+    id:         1530
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -401,10 +401,10 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Hunter_2:
-    id:            1530
-    display_name:  Giant_Hunter
-    species:       gigas
-    skill_list_id: 127
+    id:           1530
+    display_name: Giant_Hunter
+    species:      gigas
+    skill_list:   gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -429,10 +429,10 @@ templates:
           item:   mannequin_feet
 
   Giant_Monk:
-    id:            1533
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 127
+    id:         1533
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -452,9 +452,9 @@ templates:
         type: [scripted]
 
   Giant_Ranger:
-    id:            1536
-    species:       gigas
-    skill_list_id: 126
+    id:         1536
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -479,10 +479,10 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Ranger_2:
-    id:            1536
-    display_name:  Giant_Ranger
-    species:       gigas
-    skill_list_id: 126
+    id:           1536
+    display_name: Giant_Ranger
+    species:      gigas
+    skill_list:   gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -506,9 +506,9 @@ templates:
           item:   mannequin_feet
 
   Giant_Trapper:
-    id:            1540
-    species:       gigas
-    skill_list_id: 126
+    id:         1540
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -534,10 +534,10 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Warrior:
-    id:            1541
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         1541
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -555,9 +555,9 @@ templates:
         type: [scripted]
 
   Gigass_Leech:
-    id:            1591
-    species:       leech
-    skill_list_id: 172
+    id:         1591
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -596,9 +596,9 @@ templates:
     allegiance: player
 
   Glow_Bat:
-    id:            1625
-    species:       bat
-    skill_list_id: 46
+    id:         1625
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -625,10 +625,10 @@ templates:
         bat_wing: 0
 
   Goblin_Bounty_Hunter:
-    id:            1642
-    species:       armored_goblin
-    roam:          [scripted]
-    skill_list_id: 133
+    id:         1642
+    species:    armored_goblin
+    roam:       [scripted]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -659,9 +659,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Leech:
-    id:            1728
-    species:       leech
-    skill_list_id: 172
+    id:         1728
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -678,10 +678,10 @@ templates:
         type: [scripted]
 
   Greater_Pugil_QI:
-    id:            1807
-    display_name:  Greater_Pugil
-    species:       pugil
-    skill_list_id: 197
+    id:           1807
+    display_name: Greater_Pugil
+    species:      pugil
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -708,11 +708,11 @@ templates:
         handful_of_fish_scales:  0
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -739,10 +739,10 @@ templates:
         handful_of_fish_scales:  0
 
   Hobgoblin_Beastmaster:
-    id:            1971
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1971
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -765,7 +765,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -788,7 +788,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -806,10 +806,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Ranger:
-    id:            1978
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1978
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -832,7 +832,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -850,10 +850,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Thief:
-    id:            1980
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1980
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -872,10 +872,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Warrior:
-    id:            1983
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1983
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -897,7 +897,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -916,9 +916,9 @@ templates:
         type: [scripted]
 
   Hunting_Chief:
-    id:            2012
-    species:       gigas
-    skill_list_id: 127
+    id:         2012
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -942,10 +942,10 @@ templates:
           item:   mannequin_feet
 
   Ingaevon:
-    id:            2079
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         2079
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -966,10 +966,10 @@ templates:
         type: [scripted]
 
   Jester_Malatrix:
-    id:            4855
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         4855
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: axe
@@ -991,7 +991,7 @@ templates:
     species:       green_mantid
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 340
+    skill_list:    mantis
     attributes:
       combat:
         skill: staff
@@ -1013,9 +1013,9 @@ templates:
         mp: 9999
 
   Kraken:
-    id:            2286
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2286
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -1042,11 +1042,11 @@ templates:
         seashell: 0
 
   Kraken_fished_NM:
-    id:            6030
-    display_name:  Kraken
-    species:       sea_monk
-    type:          [notorious, fished]
-    skill_list_id: 218
+    id:           6030
+    display_name: Kraken
+    species:      sea_monk
+    type:         [notorious, fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -1080,7 +1080,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1117,7 +1117,6 @@ templates:
     id:            2413
     species:       light_elemental
     spell_list_id: 19
-    skill_list_id: 104
     attributes:
       combat:
         skill: club
@@ -1171,7 +1170,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1219,10 +1218,10 @@ templates:
         type: [scripted]
 
   Qoofim:
-    id:            6024
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         6024
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1248,10 +1247,10 @@ templates:
     content: wotg
 
   Qufim_Pugil:
-    id:            3287
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3287
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1273,10 +1272,10 @@ templates:
         handful_of_fish_scales:  0
 
   Sea_Bishop:
-    id:            3518
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:         3518
+    species:    sea_monk
+    type:       [fished]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -1325,10 +1324,10 @@ templates:
         type: [scripted]
 
   Seeker_Bats_KT_RP_Qufim:
-    id:            3642
-    display_name:  Seeker_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3642
+    display_name: Seeker_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1353,10 +1352,10 @@ templates:
         bat_wing: 0
 
   Slippery_Sucker:
-    id:            5848
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         5848
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1385,7 +1384,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1415,10 +1413,10 @@ templates:
           item:   lightning_cluster
 
   Trickster_Kinetix:
-    id:            4004
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         4004
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1440,10 +1438,10 @@ templates:
           item:   tabar
 
   Vepar:
-    id:            4220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         4220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1468,7 +1466,7 @@ templates:
     id:            6570
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1496,9 +1494,9 @@ templates:
         bone_chip: 0
 
   Wight_war:
-    id:            4337
-    species:       skeleton
-    skill_list_id: 227
+    id:         4337
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

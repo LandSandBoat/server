@@ -7,7 +7,7 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 62
+    skill_list:    cerberus
     attributes:
       combat:
         skill: scythe
@@ -61,9 +61,9 @@ templates:
         hp: 2400
 
   Broken_Troll_Soldier_mnk:
-    id:            535
-    species:       light_troll
-    skill_list_id: 246
+    id:         535
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: scythe
@@ -86,7 +86,7 @@ templates:
     id:            5470
     species:       heavy_troll
     spell_list_id: 4
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: scythe
@@ -111,7 +111,7 @@ templates:
     id:            5472
     species:       light_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: scythe
@@ -133,9 +133,9 @@ templates:
         mp: 9999
 
   Broken_Troll_Soldier_war:
-    id:            5471
-    species:       heavy_troll
-    skill_list_id: 246
+    id:         5471
+    species:    heavy_troll
+    skill_list: troll
     attributes:
       combat:
         skill: scythe
@@ -154,10 +154,10 @@ templates:
         type: [scripted]
 
   Crimson_Eruca:
-    id:            837
-    species:       eruca
-    type:          [notorious]
-    skill_list_id: 107
+    id:         837
+    species:    eruca
+    type:       [notorious]
+    skill_list: eruca_1
     attributes:
       combat:
         skill: club
@@ -176,9 +176,9 @@ templates:
         type: [scripted]
 
   Dahak:
-    id:            894
-    species:       dahak
-    skill_list_id: 2007
+    id:         894
+    species:    dahak
+    skill_list: dahak
     attributes:
       combat:
         skill: staff
@@ -198,7 +198,7 @@ templates:
     id:            1070
     species:       humes
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -216,7 +216,7 @@ templates:
     id:            2157
     species:       heavy_troll
     spell_list_id: 5
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: axe
@@ -235,9 +235,9 @@ templates:
         type: [scripted]
 
   Kadjaya:
-    id:            2177
-    species:       humes
-    skill_list_id: 149
+    id:         2177
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -260,7 +260,7 @@ templates:
     id:            2291
     species:       humes
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -279,7 +279,6 @@ templates:
     species:       fire_elemental
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -297,9 +296,9 @@ templates:
         type: [scripted]
 
   Old_Troll:
-    id:            2967
-    species:       light_troll
-    skill_list_id: 246
+    id:         2967
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -321,9 +320,9 @@ templates:
         hp: 4500
 
   Qiqirn_Ceramist:
-    id:            3248
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3248
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -342,9 +341,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Eggler:
-    id:            3251
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3251
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -388,9 +387,9 @@ templates:
     allegiance: player
 
   Qiqirn_Volcanist:
-    id:            3268
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3268
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -411,9 +410,9 @@ templates:
         type: [scripted]
 
   Ranch_Wamoura:
-    id:            3318
-    species:       wamoura
-    skill_list_id: 253
+    id:         3318
+    species:    wamoura
+    skill_list: wamoura
     attributes:
       combat:
         skill: scythe
@@ -433,9 +432,9 @@ templates:
         hp: 5000
 
   Ranch_Wamouracampa:
-    id:            3319
-    species:       wamouracampa
-    skill_list_id: 254
+    id:         3319
+    species:    wamouracampa
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -456,9 +455,9 @@ templates:
         hp: 4000
 
   Troll_Combatant:
-    id:            4012
-    species:       light_troll
-    skill_list_id: 246
+    id:         4012
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -480,9 +479,9 @@ templates:
         type: [scripted]
 
   Volcanic_Bomb:
-    id:            4245
-    species:       bomb
-    skill_list_id: 56
+    id:         4245
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -503,7 +502,7 @@ templates:
     id:            4263
     species:       bomb
     spell_list_id: 21
-    skill_list_id: 56
+    skill_list:    bomb
     attributes:
       combat:
         skill: staff
@@ -519,9 +518,9 @@ templates:
         type: [scripted]
 
   Wamouracampa:
-    id:            4281
-    species:       wamouracampa
-    skill_list_id: 254
+    id:         4281
+    species:    wamouracampa
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: scythe
@@ -540,9 +539,9 @@ templates:
         type: [scripted]
 
   Yanshaal:
-    id:            4465
-    species:       humes
-    skill_list_id: 149
+    id:         4465
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0

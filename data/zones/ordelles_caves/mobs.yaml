@@ -32,7 +32,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -69,7 +68,6 @@ templates:
     species:       air_elemental
     type:          [notorious]
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -99,9 +97,9 @@ templates:
           item:   ordelle_chest_key
 
   Ancient_Bat:
-    id:            120
-    species:       bat
-    skill_list_id: 46
+    id:         120
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -128,10 +126,10 @@ templates:
         bat_wing: 0
 
   Aroma_Leech:
-    id:            252
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         252
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -151,9 +149,9 @@ templates:
         hp: 2330
 
   Bilis_Leech:
-    id:            6395
-    species:       leech
-    skill_list_id: 172
+    id:         6395
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -179,9 +177,9 @@ templates:
     content: abyssea
 
   Blood_Bunny:
-    id:            471
-    species:       rabbit
-    skill_list_id: 206
+    id:         471
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -240,9 +238,9 @@ templates:
     content: wotg
 
   Buds_Bunny:
-    id:            5356
-    species:       rabbit
-    skill_list_id: 206
+    id:         5356
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -268,9 +266,9 @@ templates:
     content: abyssea
 
   Clipper:
-    id:            743
-    species:       crab
-    skill_list_id: 77
+    id:         743
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -296,10 +294,10 @@ templates:
         crab_shell:              0
 
   Donggu:
-    id:            5895
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         5895
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -325,9 +323,9 @@ templates:
     content: wotg
 
   Dung_Beetle:
-    id:            1139
-    species:       beetle
-    skill_list_id: 49
+    id:         1139
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -356,9 +354,9 @@ templates:
         beetle_jaw:   0
 
   Fly_Agaric_OC:
-    id:            6343
-    species:       funguar
-    skill_list_id: 116
+    id:         6343
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -385,10 +383,10 @@ templates:
         agaricus_mushroom: 0
 
   Gerwitzs_Axe:
-    id:            1501
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         1501
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -417,7 +415,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -444,7 +442,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: great_sword
@@ -471,9 +469,9 @@ templates:
           item:   gerwitzs_sword
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -510,9 +508,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -546,9 +544,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Furrier:
-    id:            1665
-    species:       goblin
-    skill_list_id: 133
+    id:         1665
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -598,7 +596,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -638,7 +636,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -689,9 +687,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -726,9 +724,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Pathfinder:
-    id:            1694
-    species:       goblin
-    skill_list_id: 133
+    id:         1694
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -770,7 +768,7 @@ templates:
     id:            1710
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -807,9 +805,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -848,7 +846,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -883,9 +881,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bats:
-    id:            1721
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1721
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -904,10 +902,10 @@ templates:
         type: [scripted]
 
   Goliath_Beetle_aggro:
-    id:            6076
-    display_name:  Goliath_Beetle
-    species:       beetle
-    skill_list_id: 49
+    id:           6076
+    display_name: Goliath_Beetle
+    species:      beetle
+    skill_list:   beetle
     attributes:
       combat:
         skill: polearm
@@ -940,9 +938,9 @@ templates:
         beetle_jaw:   0
 
   Hognosed_Bat:
-    id:            1985
-    species:       bat
-    skill_list_id: 46
+    id:         1985
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -967,9 +965,9 @@ templates:
         bat_wing: 0
 
   Jelly_MS_OC:
-    id:            6408
-    species:       slime
-    skill_list_id: 229
+    id:         6408
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -995,7 +993,7 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 77
+    skill_list:    crab_3
     attributes:
       combat:
         skill: great_axe
@@ -1014,9 +1012,9 @@ templates:
         mp: 9999
 
   Metallic_Slime:
-    id:            2633
-    species:       slime
-    skill_list_id: 229
+    id:         2633
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1033,11 +1031,11 @@ templates:
         type: [scripted]
 
   Morbolger:
-    id:            2742
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 186
-    title:         morbolbane
+    id:         2742
+    species:    morbol
+    type:       [notorious]
+    skill_list: morbol
+    title:      morbolbane
     attributes:
       combat:
         skill: scythe
@@ -1071,9 +1069,9 @@ templates:
       steal: malboro_vine
 
   Napalm:
-    id:            2808
-    species:       bomb
-    skill_list_id: 56
+    id:         2808
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1104,10 +1102,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Necroplasm:
-    id:            2817
-    species:       doomed
-    type:          [notorious]
-    skill_list_id: 86
+    id:         2817
+    species:    doomed
+    type:       [notorious]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -1132,10 +1130,10 @@ templates:
         hp: 1600
 
   Poison_Leech_OC:
-    id:            5134
-    display_name:  Poison_Leech
-    species:       leech
-    skill_list_id: 172
+    id:           5134
+    display_name: Poison_Leech
+    species:      leech
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -1161,10 +1159,10 @@ templates:
         vial_of_bird_blood:     0
 
   Poison_Leech_OC_2:
-    id:            5134
-    display_name:  Poison_Leech
-    species:       leech
-    skill_list_id: 172
+    id:           5134
+    display_name: Poison_Leech
+    species:      leech
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -1196,7 +1194,6 @@ templates:
     species:       earth_elemental
     type:          [notorious]
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: sword
@@ -1219,11 +1216,11 @@ templates:
         mp: 2000
 
   Rancid_Ooze_fished:
-    id:            6787
-    display_name:  Rancid_Ooze
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:           6787
+    display_name: Rancid_Ooze
+    species:      slime
+    type:         [fished]
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -1246,10 +1243,10 @@ templates:
         vial_of_slime_oil: 0
 
   Seeker_Bats_MoS_Ord:
-    id:            3537
-    display_name:  Seeker_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3537
+    display_name: Seeker_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1277,9 +1274,9 @@ templates:
         bat_wing: 0
 
   Shrieker_OC:
-    id:            6345
-    species:       funguar
-    skill_list_id: 116
+    id:         6345
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1309,9 +1306,9 @@ templates:
         agaricus_mushroom: 0
 
   Slash_Pine:
-    id:            3662
-    species:       sapling
-    skill_list_id: 216
+    id:         3662
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1339,9 +1336,9 @@ templates:
       steal: bag_of_vegetable_seeds
 
   Snipper_OC:
-    id:            5141
-    species:       crab
-    skill_list_id: 77
+    id:         5141
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1370,10 +1367,10 @@ templates:
         crab_shell:              0
 
   Stag_Crab:
-    id:            3753
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3753
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1403,10 +1400,10 @@ templates:
         crab_shell:              0
 
   Stalking_Sapling_OC:
-    id:            3758
-    display_name:  Stalking_Sapling
-    species:       sapling
-    skill_list_id: 216
+    id:           3758
+    display_name: Stalking_Sapling
+    species:      sapling
+    skill_list:   sapling
     attributes:
       combat:
         skill: scythe
@@ -1436,9 +1433,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Stink_Bats:
-    id:            3775
-    species:       flock_bat
-    skill_list_id: 47
+    id:         3775
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1464,9 +1461,9 @@ templates:
         bat_wing: 0
 
   Stroper:
-    id:            3794
-    species:       morbol
-    skill_list_id: 186
+    id:         3794
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -1499,9 +1496,9 @@ templates:
       steal: malboro_vine
 
   Stroper_Chyme:
-    id:            3795
-    species:       slime
-    skill_list_id: 229
+    id:         3795
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1530,9 +1527,9 @@ templates:
         vial_of_slime_oil: 0
 
   Swagger_Spruce:
-    id:            6352
-    species:       sapling
-    skill_list_id: 216
+    id:         6352
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1563,9 +1560,9 @@ templates:
     content: abyssea
 
   Targe_Beetle:
-    id:            6074
-    species:       beetle
-    skill_list_id: 49
+    id:         6074
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1596,9 +1593,9 @@ templates:
     content: abyssea
 
   Thread_Leech_OC:
-    id:            6403
-    species:       leech
-    skill_list_id: 172
+    id:         6403
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1622,11 +1619,11 @@ templates:
         vial_of_bird_blood:     0
 
   Thread_Leech_fished:
-    id:            5133
-    display_name:  Thread_Leech
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:           5133
+    display_name: Thread_Leech
+    species:      leech
+    type:         [fished]
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -1651,9 +1648,9 @@ templates:
         vial_of_bird_blood:     0
 
   Vorpal_Bunny:
-    id:            4256
-    species:       rabbit
-    skill_list_id: 206
+    id:         4256
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -1683,7 +1680,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1715,9 +1711,9 @@ templates:
           item:   ordelle_chest_key
 
   Will-o-the-Wisp:
-    id:            4345
-    species:       bomb
-    skill_list_id: 56
+    id:         4345
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club

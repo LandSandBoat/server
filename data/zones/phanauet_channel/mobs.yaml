@@ -3,10 +3,10 @@
 templates:
 
   Aipaloovik:
-    id:            69
-    species:       pugil
-    type:          [notorious, fished]
-    skill_list_id: 197
+    id:         69
+    species:    pugil
+    type:       [notorious, fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -29,11 +29,11 @@ templates:
         handful_of_fish_scales:  0
 
   Big_Jaw_fished:
-    id:            417
-    display_name:  Big_Jaw
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           417
+    display_name: Big_Jaw
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -55,10 +55,10 @@ templates:
         handful_of_fish_scales:  0
 
   Fishtrap:
-    id:            1347
-    species:       flytrap
-    type:          [fished]
-    skill_list_id: 114
+    id:         1347
+    species:    flytrap
+    type:       [fished]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -82,9 +82,9 @@ templates:
           item:   flytrap_leaf
 
   Flytrap:
-    id:            1375
-    species:       flytrap
-    skill_list_id: 114
+    id:         1375
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -107,9 +107,9 @@ templates:
         flytrap_leaf: 0
 
   Giant_Pugil:
-    id:            1535
-    species:       pugil
-    skill_list_id: 197
+    id:         1535
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -136,9 +136,9 @@ templates:
         handful_of_fish_scales:  0
 
   Ooze:
-    id:            2987
-    species:       slime
-    skill_list_id: 229
+    id:         2987
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -167,7 +167,7 @@ templates:
     species:       blue_wyvern
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 714
+    skill_list:    mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -185,11 +185,11 @@ templates:
         hp: 450
 
   Protozoan_fished:
-    id:            5867
-    display_name:  Protozoan
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:           5867
+    display_name: Protozoan
+    species:      slime
+    type:         [fished]
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -214,11 +214,11 @@ templates:
         vial_of_slime_oil: 0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -252,7 +252,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 713
+    skill_list:    orc_drg
     attributes:
       combat:
         skill: polearm
@@ -286,11 +286,11 @@ templates:
           item:   gargoyle_boots
 
   Thickshell_fished:
-    id:            6774
-    display_name:  Thickshell
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6774
+    display_name: Thickshell
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -322,7 +322,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -356,7 +355,7 @@ templates:
     species:       doomed
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 86
+    skill_list:    doomed
     attributes:
       combat:
         skill: axe
@@ -392,7 +391,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

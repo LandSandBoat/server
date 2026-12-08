@@ -22,6 +22,7 @@
 // Invariants LoadMOBList relies on, checked against West Ronfaure.
 
 #include "data/enums/mob_skill.h"
+#include "data/enums/mob_skill_list.h"
 #include "map/data/datasets/zones/mobs/dataset.h"
 #include "map/data/loader.h"
 
@@ -32,6 +33,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace
@@ -283,15 +285,41 @@ TEST_CASE("mobs: a template names skills or a skill list, never both", "[data][m
     constexpr auto both = R"(
 templates:
   Forest_Hare:
-    id:            1
-    species:       rabbit
-    skills:        [foot_kick_1]
-    skill_list_id: 206
+    id:         1
+    species:    rabbit
+    skills:     [foot_kick_1]
+    skill_list: rabbit
 spawns:
   17186822: { template: Forest_Hare }
 )";
 
     REQUIRE_THROWS_AS(MobsDataset::decode(both), std::runtime_error);
+}
+
+TEST_CASE("mobs: a template names its skill list", "[data][mob]")
+{
+    constexpr auto named = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    skill_list: rabbit
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    constexpr auto unknown = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    skill_list: not_a_skill_list
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    REQUIRE(MobsDataset::decode(named).Templates.at("Forest_Hare").SkillList == std::to_underlying(xi::MobSkillList::Rabbit));
+    REQUIRE_THROWS(MobsDataset::decode(unknown));
 }
 
 TEST_CASE("mobs: a skills list naming nothing or a skill twice is rejected", "[data][mob]")

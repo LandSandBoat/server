@@ -7,7 +7,7 @@ templates:
     display_name:  Crossbones
     species:       skeleton
     spell_list_id: 21
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -32,10 +32,10 @@ templates:
       steal: bone_chip
 
   Crossbones_war:
-    id:            844
-    display_name:  Crossbones
-    species:       skeleton
-    skill_list_id: 227
+    id:           844
+    display_name: Crossbones
+    species:      skeleton
+    skill_list:   skeleton
     attributes:
       combat:
         skill: axe
@@ -59,10 +59,10 @@ templates:
       steal: bone_chip
 
   Ocean_Crab:
-    id:            2934
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         2934
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -88,10 +88,10 @@ templates:
       steal: chunk_of_rock_salt
 
   Ocean_Pugil:
-    id:            2937
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         2937
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -116,7 +116,7 @@ templates:
     id:            3127
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -147,10 +147,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Pirate_Pugil:
-    id:            3138
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3138
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -172,9 +172,9 @@ templates:
         handful_of_fish_scales:  0
 
   Sea_Crab:
-    id:            3520
-    species:       crab
-    skill_list_id: 77
+    id:         3520
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -198,9 +198,9 @@ templates:
       steal: chunk_of_rock_salt
 
   Sea_Monk:
-    id:            3523
-    species:       sea_monk
-    skill_list_id: 218
+    id:         3523
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -225,11 +225,11 @@ templates:
         seashell: 0
 
   Sea_Monk_fished:
-    id:            6791
-    display_name:  Sea_Monk
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6791
+    display_name: Sea_Monk
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -254,9 +254,9 @@ templates:
         seashell: 0
 
   Sea_Pugil:
-    id:            3524
-    species:       pugil
-    skill_list_id: 197
+    id:         3524
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -279,11 +279,11 @@ templates:
         handful_of_fish_scales:  0
 
   Sea_Pugil_fished:
-    id:            6790
-    display_name:  Sea_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6790
+    display_name: Sea_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -311,7 +311,7 @@ templates:
     id:            3605
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -338,7 +338,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_axe

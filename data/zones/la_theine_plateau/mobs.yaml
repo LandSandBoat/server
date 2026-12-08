@@ -3,9 +3,9 @@
 templates:
 
   Acro_Bat:
-    id:            41
-    species:       bat
-    skill_list_id: 46
+    id:         41
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -33,7 +33,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -63,9 +62,9 @@ templates:
           item:   wind_cluster
 
   Akbaba_LTP:
-    id:            77
-    species:       bird
-    skill_list_id: 55
+    id:         77
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -93,9 +92,9 @@ templates:
         bird_egg:     0
 
   Battering_Ram:
-    id:            362
-    species:       ram
-    skill_list_id: 208
+    id:         362
+    species:    ram
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -140,11 +139,11 @@ templates:
         ram_horn: 0
 
   Bloodtear_Baldurf:
-    id:            462
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
-    title:         the_hornsplitter
+    id:         462
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
+    title:      the_hornsplitter
     attributes:
       combat:
         skill: scythe
@@ -188,10 +187,10 @@ templates:
           item:   ram_skin
 
   Chesma:
-    id:            7018
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 161
+    id:         7018
+    species:    coeurl
+    type:       [notorious]
+    skill_list: coeurl_cop
     attributes:
       combat:
         skill: dagger
@@ -214,10 +213,10 @@ templates:
     content: wotg
 
   Coral_Crab:
-    id:            794
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         794
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -249,7 +248,7 @@ templates:
     species:       tiger
     type:          [notorious]
     spell_list_id: 442
-    skill_list_id: 242
+    skill_list:    tiger
     attributes:
       combat:
         skill: dagger
@@ -391,9 +390,9 @@ templates:
     content: wotg
 
   Gale_Bats:
-    id:            1450
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1450
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -420,7 +419,7 @@ templates:
     id:            1514
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -450,11 +449,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Giant_Pugil_fished:
-    id:            6766
-    display_name:  Giant_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6766
+    display_name: Giant_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -476,9 +475,9 @@ templates:
         handful_of_fish_scales:  0
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -513,10 +512,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Archaeologist:
-    id:            1636
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1636
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -575,9 +574,9 @@ templates:
       steal: gold_beastcoin
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -609,10 +608,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_far:
-    id:            6658
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6658
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -643,9 +642,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Fisher:
-    id:            1659
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1659
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -684,9 +683,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -723,7 +722,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -759,7 +758,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -799,9 +798,9 @@ templates:
         goblin_mushpot:            0
 
   Grass_Funguar:
-    id:            1791
-    species:       funguar
-    skill_list_id: 116
+    id:         1791
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -828,9 +827,9 @@ templates:
         agaricus_mushroom: 0
 
   Grenade:
-    id:            1812
-    species:       bomb
-    skill_list_id: 56
+    id:         1812
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -857,9 +856,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Huge_Wasp:
-    id:            2003
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         2003
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -888,10 +887,10 @@ templates:
       steal: pot_of_honey
 
   Ironhorn_Baldurno:
-    id:            6826
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
+    id:         6826
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: staff
@@ -907,10 +906,10 @@ templates:
         type: [scripted]
 
   Lumbering_Lambert:
-    id:            2449
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
+    id:         2449
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -953,9 +952,9 @@ templates:
       steal: clump_of_sheep_wool
 
   Mad_Sheep:
-    id:            2473
-    species:       sheep
-    skill_list_id: 226
+    id:         2473
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -984,10 +983,10 @@ templates:
         sheep_tooth: 50
 
   Nihniknoovi:
-    id:            2880
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         2880
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -1011,9 +1010,9 @@ templates:
           item:   van_pendant
 
   Orcish_Fodder:
-    id:            3013
-    species:       orc
-    skill_list_id: 189
+    id:         3013
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1039,9 +1038,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grappler:
-    id:            3016
-    species:       orc
-    skill_list_id: 189
+    id:         3016
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1066,9 +1065,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1096,7 +1095,7 @@ templates:
     id:            3022
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1128,7 +1127,7 @@ templates:
     id:            3023
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1153,9 +1152,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonechucker:
-    id:            3033
-    species:       orc
-    skill_list_id: 189
+    id:         3033
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1180,10 +1179,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Otherworldly_Rimester:
-    id:            6827
-    species:       ghost
-    type:          [notorious]
-    skill_list_id: 121
+    id:         6827
+    species:    ghost
+    type:       [notorious]
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1204,7 +1203,7 @@ templates:
     id:            3148
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1224,9 +1223,9 @@ templates:
           item:   pinch_of_stygian_ash
 
   Plague_Bats:
-    id:            3152
-    species:       flock_bat
-    skill_list_id: 47
+    id:         3152
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1252,9 +1251,9 @@ templates:
         bat_wing: 0
 
   Poison_Bat:
-    id:            3163
-    species:       bat
-    skill_list_id: 46
+    id:         3163
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1281,10 +1280,10 @@ templates:
         bat_wing: 0
 
   Poison_Funguar_LTP:
-    id:            3164
-    display_name:  Poison_Funguar
-    species:       funguar
-    skill_list_id: 116
+    id:           3164
+    display_name: Poison_Funguar
+    species:      funguar
+    skill_list:   funguar
     attributes:
       combat:
         skill: club
@@ -1313,9 +1312,9 @@ templates:
         agaricus_mushroom: 0
 
   Poltergeist:
-    id:            3170
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         3170
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1332,10 +1331,10 @@ templates:
         respawn: 300
 
   Prickly_Sheep:
-    id:            7016
-    species:       sheep
-    type:          [notorious]
-    skill_list_id: 226
+    id:         7016
+    species:    sheep
+    type:       [notorious]
+    skill_list: sheep
     attributes:
       combat:
         skill: axe
@@ -1353,10 +1352,10 @@ templates:
     content: wotg
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1381,11 +1380,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1413,7 +1412,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1450,7 +1449,7 @@ templates:
     id:            3646
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1476,9 +1475,9 @@ templates:
         bone_chip: 0
 
   Skeleton_Warrior:
-    id:            3647
-    species:       skeleton
-    skill_list_id: 227
+    id:         3647
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1503,10 +1502,10 @@ templates:
         bone_chip: 0
 
   Slumbering_Samwell:
-    id:            5422
-    species:       sheep
-    type:          [notorious]
-    skill_list_id: 398
+    id:         5422
+    species:    sheep
+    type:       [notorious]
+    skill_list: slumbering_samwell
     attributes:
       combat:
         skill: scythe
@@ -1531,10 +1530,10 @@ templates:
     content: wotg
 
   Stachysaurus:
-    id:            5167
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 257
+    id:         5167
+    species:    wivre
+    type:       [notorious]
+    skill_list: wivre
     attributes:
       combat:
         skill: axe
@@ -1551,9 +1550,9 @@ templates:
         type: [scripted]
 
   Steppe_Hare:
-    id:            3771
-    species:       rabbit
-    skill_list_id: 206
+    id:         3771
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -1582,10 +1581,10 @@ templates:
         slice_of_hare_meat: 0
 
   Strolling_Sapling_LTP_KH:
-    id:            3895
-    display_name:  Strolling_Sapling
-    species:       sapling
-    skill_list_id: 216
+    id:           3895
+    display_name: Strolling_Sapling
+    species:      sapling
+    skill_list:   sapling
     attributes:
       combat:
         skill: scythe
@@ -1613,10 +1612,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Tammuz:
-    id:            7019
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
+    id:         7019
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: axe
@@ -1641,9 +1640,9 @@ templates:
     content: wotg
 
   Thickshell:
-    id:            3896
-    species:       crab
-    skill_list_id: 77
+    id:         3896
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1672,11 +1671,11 @@ templates:
         crab_shell:              0
 
   Thickshell_fished:
-    id:            6774
-    display_name:  Thickshell
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6774
+    display_name: Thickshell
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1707,10 +1706,10 @@ templates:
         crab_shell:              0
 
   Tumbling_Truffle:
-    id:            4049
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         4049
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1741,10 +1740,10 @@ templates:
       steal: sleepshroom
 
   Void_Hare:
-    id:            7017
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         7017
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: axe
@@ -1763,7 +1762,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1793,9 +1791,9 @@ templates:
           item:   water_cluster
 
   Wolf_Zombie:
-    id:            4359
-    species:       hound
-    skill_list_id: 143
+    id:         4359
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1826,7 +1824,7 @@ templates:
     species:       zilant
     type:          [notorious]
     spell_list_id: 454
-    skill_list_id: 470
+    skill_list:    yilbegan
     title:         yilbegan_hideflayer
     attributes:
       combat:
@@ -1974,10 +1972,10 @@ templates:
     content: wotg
 
   Zagh:
-    id:            4488
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         4488
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: sword

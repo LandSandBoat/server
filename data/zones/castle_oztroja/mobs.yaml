@@ -3,9 +3,9 @@
 templates:
 
   Bastion_Bats:
-    id:            355
-    species:       flock_bat
-    skill_list_id: 47
+    id:         355
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -30,9 +30,9 @@ templates:
         bat_wing: 0
 
   Bulwark_Bat:
-    id:            582
-    species:       bat
-    skill_list_id: 46
+    id:         582
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -60,9 +60,9 @@ templates:
         bat_wing: 0
 
   Cutter:
-    id:            872
-    species:       crab
-    skill_list_id: 77
+    id:         872
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -99,7 +99,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -134,7 +133,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -164,10 +162,10 @@ templates:
           item:   fire_cluster
 
   Huu_Xalmo_the_Savage:
-    id:            2016
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         2016
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -199,7 +197,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: club
@@ -225,9 +223,9 @@ templates:
     content: wotg
 
   Meat_Maggot:
-    id:            2602
-    species:       crawler
-    skill_list_id: 79
+    id:         2602
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -254,10 +252,10 @@ templates:
         crawler_egg:             0
 
   Mee_Deggi_the_Punisher:
-    id:            2607
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         2607
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -287,10 +285,10 @@ templates:
       steal: beastcoin
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -319,10 +317,10 @@ templates:
           item:   oztroja_coffer_key
 
   Moo_Ouzi_the_Swiftblade:
-    id:            2737
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         2737
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -351,10 +349,10 @@ templates:
             demonic_sword:    10
 
   Odontotyrannus:
-    id:            2944
-    species:       pugil
-    type:          [notorious, fished]
-    skill_list_id: 197
+    id:         2944
+    species:    pugil
+    type:       [notorious, fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -374,9 +372,9 @@ templates:
           item:   odontotyrannus
 
   Ooze:
-    id:            2987
-    species:       slime
-    skill_list_id: 229
+    id:         2987
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -409,7 +407,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -441,7 +439,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 306
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: katana
@@ -470,7 +468,7 @@ templates:
     species:       manifest
     type:          [notorious]
     spell_list_id: 30
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     title:         deity_debunker
     attributes:
       combat:
@@ -543,7 +541,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -572,7 +570,7 @@ templates:
     id:            4404
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -609,7 +607,7 @@ templates:
     id:            4407
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -651,7 +649,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 30
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: club
@@ -689,7 +687,7 @@ templates:
     id:            4410
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -724,7 +722,7 @@ templates:
     id:            4412
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -768,7 +766,7 @@ templates:
     id:            4413
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -813,7 +811,7 @@ templates:
     id:            4416
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -845,9 +843,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Flagellant:
-    id:            4418
-    species:       yagudo
-    skill_list_id: 270
+    id:         4418
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -886,7 +884,7 @@ templates:
     id:            4423
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -920,7 +918,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: club
@@ -959,9 +957,9 @@ templates:
       steal: beastcoin
 
   Yagudo_Inquisitor:
-    id:            4427
-    species:       yagudo
-    skill_list_id: 270
+    id:         4427
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -995,9 +993,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Interrogator:
-    id:            4428
-    species:       yagudo
-    skill_list_id: 270
+    id:         4428
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1036,7 +1034,7 @@ templates:
     id:            4431
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1071,7 +1069,7 @@ templates:
     id:            4434
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1091,7 +1089,7 @@ templates:
     id:            4437
     species:       yagudo
     spell_list_id: 30
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: great_axe
@@ -1128,9 +1126,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Parasite:
-    id:            4438
-    species:       leech
-    skill_list_id: 172
+    id:         4438
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1163,7 +1161,7 @@ templates:
     id:            5494
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1212,7 +1210,7 @@ templates:
     id:            4444
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -1257,7 +1255,7 @@ templates:
     id:            4445
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1291,9 +1289,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Sentinel:
-    id:            4450
-    species:       yagudo
-    skill_list_id: 270
+    id:         4450
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1328,10 +1326,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Templar:
-    id:            4455
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 270
+    id:         4455
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1359,7 +1357,7 @@ templates:
     id:            4456
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1393,9 +1391,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Votary:
-    id:            4459
-    species:       yagudo
-    skill_list_id: 270
+    id:         4459
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1430,9 +1428,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Zealot:
-    id:            4461
-    species:       yagudo
-    skill_list_id: 270
+    id:         4461
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1469,10 +1467,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudos_Avatar:
-    id:            4453
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         4453
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1491,7 +1489,6 @@ templates:
     id:            4454
     species:       air_elemental
     spell_list_id: 21
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff

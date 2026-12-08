@@ -3,10 +3,10 @@
 templates:
 
   Alpine_Rabbit:
-    id:            4789
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         4789
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -25,9 +25,9 @@ templates:
         hp: 20000
 
   Ashen_Tiger:
-    id:            4809
-    species:       tiger
-    skill_list_id: 242
+    id:         4809
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -48,7 +48,7 @@ templates:
     species:       wivre
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2045
+    skill_list:    nihhus
     attributes:
       combat:
         skill: axe
@@ -65,9 +65,9 @@ templates:
         type: [scripted]
 
   Bedraggled_Lucerewe:
-    id:            4803
-    species:       lucerewe
-    skill_list_id: 226
+    id:         4803
+    species:    lucerewe
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -84,10 +84,10 @@ templates:
         respawn: 960
 
   Calydontis:
-    id:            6938
-    species:       raaz
-    type:          [notorious]
-    skill_list_id: 458
+    id:         6938
+    species:    raaz
+    type:       [notorious]
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -103,10 +103,10 @@ templates:
         type: [scripted]
 
   Cherti:
-    id:            6939
-    species:       ovim
-    type:          [notorious]
-    skill_list_id: 208
+    id:         6939
+    species:    ovim
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -125,9 +125,9 @@ templates:
         type: [scripted]
 
   Chilblain_Snoll:
-    id:            4794
-    species:       snoll
-    skill_list_id: 232
+    id:         4794
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -147,9 +147,9 @@ templates:
         hp: 20000
 
   Cicatricose_Raaz:
-    id:            4807
-    species:       raaz
-    skill_list_id: 458
+    id:         4807
+    species:    raaz
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -161,10 +161,10 @@ templates:
         respawn: 960
 
   Contumacious_Ovim:
-    id:            4784
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
+    id:         4784
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -183,9 +183,9 @@ templates:
         hp: 20000
 
   Cyanotic_Raptor:
-    id:            4801
-    species:       raptor
-    skill_list_id: 210
+    id:         4801
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: sword
@@ -203,10 +203,10 @@ templates:
         respawn: 960
 
   Famished_Raaz:
-    id:            4785
-    species:       raaz
-    type:          [notorious]
-    skill_list_id: 458
+    id:         4785
+    species:    raaz
+    type:       [notorious]
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -222,10 +222,10 @@ templates:
         hp: 20000
 
   Frostfang_Tiger:
-    id:            4783
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         4783
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -245,9 +245,9 @@ templates:
         hp: 20000
 
   Gnarring_Yztarg:
-    id:            4808
-    species:       yztarg
-    skill_list_id: 459
+    id:         4808
+    species:    yztarg
+    skill_list: yztarg
     attributes:
       combat:
         skill: scythe
@@ -267,9 +267,9 @@ templates:
         respawn: 960
 
   Graupel_Formation:
-    id:            4805
-    species:       unclassified
-    skill_list_id: 349
+    id:         4805
+    species:    unclassified
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -287,9 +287,9 @@ templates:
         respawn: 960
 
   Hailstone:
-    id:            4806
-    species:       snoll
-    skill_list_id: 232
+    id:         4806
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -327,10 +327,10 @@ templates:
         hp: 20000
 
   Incensed_Lucerewe:
-    id:            4787
-    species:       sheep
-    type:          [notorious]
-    skill_list_id: 226
+    id:         4787
+    species:    sheep
+    type:       [notorious]
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -350,10 +350,10 @@ templates:
         hp: 20000
 
   Kumhau:
-    id:            4799
-    species:       cehuetzi
-    type:          [notorious]
-    skill_list_id: 457
+    id:         4799
+    species:    cehuetzi
+    type:       [notorious]
+    skill_list: kumhau
     attributes:
       combat:
         skill: scythe
@@ -372,10 +372,10 @@ templates:
         mp: 5000
 
   Mirka:
-    id:            6940
-    species:       yztarg
-    type:          [notorious]
-    skill_list_id: 459
+    id:         6940
+    species:    yztarg
+    type:       [notorious]
+    skill_list: yztarg
     attributes:
       combat:
         skill: scythe
@@ -393,10 +393,10 @@ templates:
         type: [scripted]
 
   Pungent_Ovim:
-    id:            4782
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 208
+    id:         4782
+    species:    ram
+    type:       [notorious]
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -415,10 +415,10 @@ templates:
         hp: 20000
 
   Raptor_Nightstalker:
-    id:            4792
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 210
+    id:         4792
+    species:    raptor
+    type:       [notorious]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: sword
@@ -438,9 +438,9 @@ templates:
         hp: 20000
 
   Shaggy_Ovim:
-    id:            4804
-    species:       ovim
-    skill_list_id: 208
+    id:         4804
+    species:    ovim
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -458,10 +458,10 @@ templates:
         respawn: 960
 
   Shaggy_Ovim_Small:
-    id:            7283
-    display_name:  Shaggy_Ovim
-    species:       ovim
-    skill_list_id: 208
+    id:           7283
+    display_name: Shaggy_Ovim
+    species:      ovim
+    skill_list:   ram
     attributes:
       combat:
         skill: scythe
@@ -478,10 +478,10 @@ templates:
         respawn: 960
 
   Sharptusk_Raaz:
-    id:            4791
-    species:       raaz
-    type:          [notorious]
-    skill_list_id: 458
+    id:         4791
+    species:    raaz
+    type:       [notorious]
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -500,7 +500,7 @@ templates:
     id:            6699
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -517,9 +517,9 @@ templates:
         mp: 5000
 
   Slobbering_Ruszor:
-    id:            4812
-    species:       ruszor
-    skill_list_id: 211
+    id:         4812
+    species:    ruszor
+    skill_list: ruszor
     attributes:
       render:
         look:
@@ -534,10 +534,10 @@ templates:
         mp: 5000
 
   Snowpaw_Rabbit:
-    id:            4788
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         4788
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -555,9 +555,9 @@ templates:
         hp: 20000
 
   Snowpelt_Rabbit:
-    id:            4800
-    species:       rabbit
-    skill_list_id: 206
+    id:         4800
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -574,9 +574,9 @@ templates:
         respawn: 960
 
   Sprightly_Leafkin:
-    id:            4810
-    species:       leafkin
-    skill_list_id: 455
+    id:         4810
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -592,10 +592,10 @@ templates:
         respawn: 960
 
   Territorial_Lucerewe:
-    id:            4790
-    species:       sheep
-    type:          [notorious]
-    skill_list_id: 226
+    id:         4790
+    species:    sheep
+    type:       [notorious]
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -615,10 +615,10 @@ templates:
         hp: 20000
 
   Umberwood_Tiger:
-    id:            4793
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         4793
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -638,9 +638,9 @@ templates:
         hp: 20000
 
   Wailing_Umbril:
-    id:            4802
-    species:       umbril
-    skill_list_id: 468
+    id:         4802
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff

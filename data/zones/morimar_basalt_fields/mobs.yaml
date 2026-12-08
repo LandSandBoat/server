@@ -3,9 +3,9 @@
 templates:
 
   Acerbic_Jagil:
-    id:            4951
-    species:       pugil
-    skill_list_id: 709
+    id:         4951
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -21,9 +21,9 @@ templates:
         respawn: 300
 
   Achuka:
-    id:            4677
-    species:       gabbrath
-    skill_list_id: 461
+    id:         4677
+    species:    gabbrath
+    skill_list: achuka
     attributes:
       combat:
         skill: scythe
@@ -42,9 +42,9 @@ templates:
         mp: 5000
 
   Alpine_Eft:
-    id:            4776
-    species:       eft
-    skill_list_id: 98
+    id:         4776
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -61,9 +61,9 @@ templates:
         hp: 20000
 
   Animosiraptor:
-    id:            5099
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         5099
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -81,9 +81,9 @@ templates:
         respawn: 300
 
   Anthousai:
-    id:            4952
-    species:       ameretat
-    skill_list_id: 186
+    id:         4952
+    species:    ameretat
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -102,9 +102,9 @@ templates:
         respawn: 300
 
   Basalt_Lizard:
-    id:            4777
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         4777
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -140,9 +140,9 @@ templates:
         type: [scripted]
 
   Befuddled_Twitherym:
-    id:            4954
-    species:       twitherym
-    skill_list_id: 338
+    id:         4954
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -160,9 +160,9 @@ templates:
         respawn: 300
 
   Bumbling_Leafkin:
-    id:            4780
-    species:       leafkin
-    skill_list_id: 455
+    id:         4780
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -182,7 +182,6 @@ templates:
     species:       fire_elemental
     type:          [notorious]
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -197,10 +196,10 @@ templates:
         type: [scripted]
 
   Deranged_Ameretat:
-    id:            6931
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 186
+    id:         6931
+    species:    morbol
+    type:       [notorious]
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -218,9 +217,8 @@ templates:
         type: [scripted]
 
   Emberflash_Matamata:
-    id:            4781
-    species:       matamata
-    skill_list_id: 275
+    id:      4781
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -243,7 +241,7 @@ templates:
     id:            4859
     species:       eruca
     spell_list_id: 21
-    skill_list_id: 107
+    skill_list:    eruca_1
     attributes:
       combat:
         skill: staff
@@ -259,9 +257,9 @@ templates:
         respawn: 300
 
   Frosty_Twitherym:
-    id:            5100
-    species:       twitherym
-    skill_list_id: 338
+    id:         5100
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -278,9 +276,9 @@ templates:
         respawn: 300
 
   Grimy_Boulders:
-    id:            4865
-    species:       rocks
-    skill_list_id: 349
+    id:         4865
+    species:    rocks
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -301,7 +299,6 @@ templates:
     id:            5105
     species:       gefyrst
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -323,7 +320,7 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: staff
@@ -342,9 +339,9 @@ templates:
         type: [scripted]
 
   Lavawalker_Raptor:
-    id:            4953
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         4953
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -363,9 +360,9 @@ templates:
         respawn: 300
 
   Maca_Maca:
-    id:            5102
-    species:       korrigan
-    skill_list_id: 178
+    id:         5102
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -381,9 +378,9 @@ templates:
         respawn: 300
 
   Mafic_Spider:
-    id:            4858
-    species:       spider
-    skill_list_id: 236
+    id:         4858
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: sword
@@ -400,10 +397,9 @@ templates:
         respawn: 300
 
   Matamata:
-    id:            4778
-    species:       matamata
-    type:          [notorious]
-    skill_list_id: 275
+    id:      4778
+    species: matamata
+    type:    [notorious]
     attributes:
       combat:
         skill: great_axe
@@ -439,9 +435,9 @@ templates:
         type: [scripted]
 
   Mountain_Peiste:
-    id:            4956
-    species:       peiste
-    skill_list_id: 192
+    id:         4956
+    species:    peiste
+    skill_list: peiste
     attributes:
       combat:
         skill: dagger
@@ -457,9 +453,9 @@ templates:
         respawn: 300
 
   Outlands_Peiste:
-    id:            4866
-    species:       peiste
-    skill_list_id: 192
+    id:         4866
+    species:    peiste
+    skill_list: peiste
     attributes:
       combat:
         skill: scythe
@@ -480,9 +476,9 @@ templates:
         hp: 20000
 
   Perdurable_Raptor:
-    id:            4868
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         4868
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -503,9 +499,9 @@ templates:
         hp: 20000
 
   Petrous_Lizard:
-    id:            4955
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         4955
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -522,9 +518,9 @@ templates:
         respawn: 300
 
   Qohanyk:
-    id:            5103
-    species:       ameretat
-    skill_list_id: 186
+    id:         5103
+    species:    ameretat
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -542,10 +538,10 @@ templates:
         respawn: 300
 
   Shimmering_Tarichuk:
-    id:            6927
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 98
+    id:         6927
+    species:    eft
+    type:       [notorious]
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -564,9 +560,8 @@ templates:
         type: [scripted]
 
   Sinewy_Matamata:
-    id:            5104
-    species:       matamata
-    skill_list_id: 275
+    id:      5104
+    species: matamata
     attributes:
       combat:
         skill: great_axe
@@ -583,9 +578,9 @@ templates:
         respawn: 300
 
   Snaggletooth_Raptor:
-    id:            4775
-    species:       ruby_raptors
-    skill_list_id: 210
+    id:         4775
+    species:    ruby_raptors
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -606,9 +601,9 @@ templates:
         hp: 20000
 
   Snowcap_Umbril:
-    id:            4958
-    species:       umbril
-    skill_list_id: 468
+    id:         4958
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -630,10 +625,10 @@ templates:
         mp: 999
 
   Steam_Spout:
-    id:            4959
-    species:       unclassified
-    type:          [notorious]
-    skill_list_id: 349
+    id:         4959
+    species:    unclassified
+    type:       [notorious]
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -651,9 +646,9 @@ templates:
         respawn: 300
 
   Tephra_Lizard:
-    id:            5101
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         5101
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -669,9 +664,9 @@ templates:
         respawn: 300
 
   Tundra_Eft:
-    id:            4957
-    species:       eft
-    skill_list_id: 98
+    id:         4957
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -685,10 +680,10 @@ templates:
         respawn: 300
 
   Tutewehiwehi:
-    id:            6928
-    species:       peiste
-    type:          [notorious]
-    skill_list_id: 803
+    id:         6928
+    species:    peiste
+    type:       [notorious]
+    skill_list: kukulkan
     attributes:
       combat:
         skill: dagger
@@ -708,7 +703,7 @@ templates:
     id:            4779
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -726,7 +721,6 @@ templates:
     id:            4867
     species:       matamata
     spell_list_id: 4
-    skill_list_id: 275
     attributes:
       combat:
         skill: great_axe
@@ -749,9 +743,9 @@ templates:
         hp: 20000
 
   Volcanic_Wivre:
-    id:            4960
-    species:       unusual_wivre
-    skill_list_id: 257
+    id:         4960
+    species:    unusual_wivre
+    skill_list: wivre
     attributes:
       combat:
         skill: axe
@@ -768,10 +762,10 @@ templates:
         respawn: 300
 
   Wivre_Cragdweller:
-    id:            6926
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 257
+    id:         6926
+    species:    wivre
+    type:       [notorious]
+    skill_list: wivre
     attributes:
       combat:
         skill: axe

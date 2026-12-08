@@ -3,9 +3,9 @@
 templates:
 
   Bark_Tarantula:
-    id:            344
-    species:       spider
-    skill_list_id: 236
+    id:         344
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -32,9 +32,9 @@ templates:
         spider_web:              0
 
   Darter:
-    id:            920
-    species:       fly
-    skill_list_id: 113
+    id:         920
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -57,11 +57,11 @@ templates:
         insect_wing: 0
 
   Demonic_Pugil_fished:
-    id:            6783
-    display_name:  Demonic_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6783
+    display_name: Demonic_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -83,9 +83,9 @@ templates:
         handful_of_fish_scales:  0
 
   Demonic_Rose:
-    id:            978
-    species:       morbol
-    skill_list_id: 186
+    id:         978
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -116,11 +116,11 @@ templates:
       steal: malboro_vine
 
   Fafnir:
-    id:            1280
-    species:       black_wyrm
-    type:          [notorious]
-    skill_list_id: 260
-    title:         fafnir_slayer
+    id:         1280
+    species:    black_wyrm
+    type:       [notorious]
+    skill_list: fafnir_wyrm
+    title:      fafnir_slayer
     attributes:
       combat:
         skill: scythe
@@ -179,11 +179,11 @@ templates:
             earthen_abjuration_hands:  23
 
   Nidhogg:
-    id:            2840
-    species:       black_wyrm
-    type:          [notorious]
-    skill_list_id: 263
-    title:         nidhogg_slayer
+    id:         2840
+    species:    black_wyrm
+    type:       [notorious]
+    skill_list: nidhogg_wyrm
+    title:      nidhogg_slayer
     attributes:
       combat:
         skill: scythe

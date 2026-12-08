@@ -3,10 +3,10 @@
 templates:
 
   Gurfurlur_the_Menacing:
-    id:            7596
-    species:       general
-    type:          [battlefield]
-    skill_list_id: 326
+    id:         7596
+    species:    general
+    type:       [battlefield]
+    skill_list: troll_gurfurlur
     attributes:
       combat:
         skill:    hand_to_hand
@@ -35,7 +35,7 @@ templates:
     species:       heavy_troll
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: dagger
@@ -60,7 +60,7 @@ templates:
     species:       flan
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -90,7 +90,6 @@ templates:
     species:       tarutaru
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 153
     attributes:
       jobs: [blm, blm]
       render:
@@ -142,7 +141,7 @@ templates:
     species:       flan
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: scythe
@@ -160,10 +159,10 @@ templates:
         type: [scripted]
 
   Shamarhaan:
-    id:            3582
-    species:       elvaan
-    type:          [battlefield]
-    skill_list_id: 146
+    id:         3582
+    species:    elvaan
+    type:       [battlefield]
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand
@@ -222,7 +221,7 @@ templates:
     species:       automaton
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 363
+    skill_list:    automaton_harlequin
     attributes:
       combat:
         skill: axe
@@ -245,10 +244,10 @@ templates:
         mp: 1300
 
   Watch_Wamoura:
-    id:            4307
-    species:       wamouracampa
-    type:          [battlefield]
-    skill_list_id: 254
+    id:         4307
+    species:    wamouracampa
+    type:       [battlefield]
+    skill_list: wamouracampa_strech
     attributes:
       speed:           20
       animation_speed: 24
@@ -273,10 +272,10 @@ templates:
         hp: 7200
 
   Woodtroll_Elite_Guard:
-    id:            7595
-    species:       light_troll
-    type:          [battlefield]
-    skill_list_id: 246
+    id:         7595
+    species:    light_troll
+    type:       [battlefield]
+    skill_list: troll
     attributes:
       combat:
         skill: axe

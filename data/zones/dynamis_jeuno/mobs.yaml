@@ -3,10 +3,10 @@
 templates:
 
   Anvilix_Sootwrists:
-    id:            194
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         194
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -50,7 +50,7 @@ templates:
     species:       goblin_statue
     type:          [notorious]
     spell_list_id: 47
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -99,10 +99,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Bandrix_Rockjaw:
-    id:            336
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         336
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -143,10 +143,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Blazox_Boneybod:
-    id:            449
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         449
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -187,10 +187,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Bootrix_Jaggedelbow:
-    id:            505
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         505
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -236,7 +236,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -281,7 +281,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: great_sword
@@ -326,7 +326,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -371,7 +371,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -416,7 +416,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -461,7 +461,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -506,7 +506,7 @@ templates:
     species:       slime
     type:          [called]
     spell_list_id: 54
-    skill_list_id: 229
+    skill_list:    slime_2
     attributes:
       combat:
         skill: scythe
@@ -538,7 +538,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -583,7 +583,7 @@ templates:
     species:       goblin_statue
     type:          [notorious]
     spell_list_id: 47
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -634,7 +634,7 @@ templates:
     id:            1707
     species:       goblin_statue
     spell_list_id: 20
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -674,7 +674,7 @@ templates:
     species:       goblin_statue
     type:          [notorious]
     spell_list_id: 40
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -707,7 +707,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -752,7 +752,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -797,7 +797,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -842,7 +842,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -883,10 +883,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Karashix_Swollenskull:
-    id:            2191
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2191
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: great_katana
@@ -927,10 +927,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kikklix_Longlegs:
-    id:            2225
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2225
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -970,10 +970,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Lurklox_Dhalmelneck:
-    id:            2453
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2453
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -1014,10 +1014,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Mobpix_Mucousmouth:
-    id:            2711
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2711
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -1062,7 +1062,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -1107,7 +1107,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -1148,10 +1148,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Prowlox_Barrelbelly:
-    id:            3213
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3213
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -1196,7 +1196,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1237,10 +1237,10 @@ templates:
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
   Rutrix_Hamgams:
-    id:            3419
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3419
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -1281,10 +1281,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Scourquix_Scaleskin:
-    id:            2846
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2846
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1325,10 +1325,10 @@ templates:
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
   Scourquixs_Wyvern:
-    id:            3778
-    species:       blue_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         3778
+    species:    blue_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -1353,7 +1353,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1398,7 +1398,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1440,10 +1440,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Smeltix_Thickhide:
-    id:            3676
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3676
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: great_sword
@@ -1487,7 +1487,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -1528,10 +1528,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Sparkspox_Sweatbrow:
-    id:            3718
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3718
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -1575,7 +1575,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1616,10 +1616,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Trailblix_Goatmug:
-    id:            3985
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3985
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -1664,7 +1664,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1709,7 +1709,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1753,7 +1753,7 @@ templates:
     id:            4133
     species:       dynamis_goblin
     spell_list_id: 20
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -1793,7 +1793,7 @@ templates:
     display_name:  Vanguard_Alchemist
     species:       dynamis_goblin
     spell_list_id: 20
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -1835,7 +1835,7 @@ templates:
     display_name:  Vanguard_Alchemist
     species:       dynamis_goblin
     spell_list_id: 20
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -1873,9 +1873,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ambusher:
-    id:            4134
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4134
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -1911,10 +1911,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ambusher_2:
-    id:            4134
-    display_name:  Vanguard_Ambusher
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4134
+    display_name: Vanguard_Ambusher
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -1952,10 +1952,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ambusher_Large:
-    id:            7249
-    display_name:  Vanguard_Ambusher
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7249
+    display_name: Vanguard_Ambusher
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -1996,7 +1996,7 @@ templates:
     id:            4136
     species:       dynamis_goblin
     spell_list_id: 4
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2038,7 +2038,7 @@ templates:
     display_name:  Vanguard_Armorer
     species:       dynamis_goblin
     spell_list_id: 4
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2082,7 +2082,7 @@ templates:
     display_name:  Vanguard_Armorer
     species:       dynamis_goblin
     spell_list_id: 4
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2120,9 +2120,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Dragontamer:
-    id:            4649
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4649
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2158,10 +2158,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Dragontamer_2:
-    id:            4649
-    display_name:  Vanguard_Dragontamer
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4649
+    display_name: Vanguard_Dragontamer
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2199,10 +2199,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Dragontamer_Large:
-    id:            7254
-    display_name:  Vanguard_Dragontamer
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7254
+    display_name: Vanguard_Dragontamer
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2241,7 +2241,7 @@ templates:
     id:            4147
     species:       dynamis_goblin
     spell_list_id: 3
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2283,7 +2283,7 @@ templates:
     display_name:  Vanguard_Enchanter
     species:       dynamis_goblin
     spell_list_id: 3
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2327,7 +2327,7 @@ templates:
     display_name:  Vanguard_Enchanter
     species:       dynamis_goblin
     spell_list_id: 3
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -2368,7 +2368,7 @@ templates:
     id:            4155
     species:       dynamis_goblin
     spell_list_id: 7
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2410,7 +2410,7 @@ templates:
     display_name:  Vanguard_Hitman
     species:       dynamis_goblin
     spell_list_id: 7
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2454,7 +2454,7 @@ templates:
     display_name:  Vanguard_Hitman
     species:       dynamis_goblin
     spell_list_id: 7
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2495,7 +2495,7 @@ templates:
     id:            4160
     species:       dynamis_goblin
     spell_list_id: 6
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2537,7 +2537,7 @@ templates:
     display_name:  Vanguard_Maestro
     species:       dynamis_goblin
     spell_list_id: 6
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2581,7 +2581,7 @@ templates:
     display_name:  Vanguard_Maestro
     species:       dynamis_goblin
     spell_list_id: 6
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2622,7 +2622,7 @@ templates:
     id:            4166
     species:       dynamis_goblin
     spell_list_id: 141
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -2662,7 +2662,7 @@ templates:
     display_name:  Vanguard_Necromancer
     species:       dynamis_goblin
     spell_list_id: 141
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -2704,7 +2704,7 @@ templates:
     display_name:  Vanguard_Necromancer
     species:       dynamis_goblin
     spell_list_id: 141
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -2742,9 +2742,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pathfinder:
-    id:            4170
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4170
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -2782,10 +2782,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pathfinder_2:
-    id:            4170
-    display_name:  Vanguard_Pathfinder
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4170
+    display_name: Vanguard_Pathfinder
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -2825,10 +2825,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pathfinder_Large:
-    id:            7257
-    display_name:  Vanguard_Pathfinder
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7257
+    display_name: Vanguard_Pathfinder
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -2866,9 +2866,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pitfighter:
-    id:            4173
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4173
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2904,10 +2904,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pitfighter_2:
-    id:            4173
-    display_name:  Vanguard_Pitfighter
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4173
+    display_name: Vanguard_Pitfighter
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2945,10 +2945,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Pitfighter_Large:
-    id:            7253
-    display_name:  Vanguard_Pitfighter
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7253
+    display_name: Vanguard_Pitfighter
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -2986,9 +2986,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ronin:
-    id:            4179
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4179
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3026,10 +3026,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ronin_2:
-    id:            4179
-    display_name:  Vanguard_Ronin
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4179
+    display_name: Vanguard_Ronin
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3069,10 +3069,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ronin_Large:
-    id:            7251
-    display_name:  Vanguard_Ronin
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7251
+    display_name: Vanguard_Ronin
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3113,7 +3113,7 @@ templates:
     id:            4182
     species:       dynamis_goblin
     spell_list_id: 21
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -3153,7 +3153,7 @@ templates:
     display_name:  Vanguard_Shaman
     species:       dynamis_goblin
     spell_list_id: 21
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -3195,7 +3195,7 @@ templates:
     display_name:  Vanguard_Shaman
     species:       dynamis_goblin
     spell_list_id: 21
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -3233,9 +3233,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Smithy:
-    id:            4184
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4184
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -3272,10 +3272,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Smithy_2:
-    id:            4184
-    display_name:  Vanguard_Smithy
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4184
+    display_name: Vanguard_Smithy
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -3314,10 +3314,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Smithy_Large:
-    id:            7243
-    display_name:  Vanguard_Smithy
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7243
+    display_name: Vanguard_Smithy
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -3357,7 +3357,7 @@ templates:
     id:            4192
     species:       dynamis_goblin
     spell_list_id: 5
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3399,7 +3399,7 @@ templates:
     display_name:  Vanguard_Tinkerer
     species:       dynamis_goblin
     spell_list_id: 5
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3443,7 +3443,7 @@ templates:
     display_name:  Vanguard_Tinkerer
     species:       dynamis_goblin
     spell_list_id: 5
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -3481,9 +3481,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Welldigger:
-    id:            4199
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4199
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -3521,10 +3521,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Welldigger_2:
-    id:            4199
-    display_name:  Vanguard_Welldigger
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           4199
+    display_name: Vanguard_Welldigger
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -3564,10 +3564,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Welldigger_Large:
-    id:            7245
-    display_name:  Vanguard_Welldigger
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:           7245
+    display_name: Vanguard_Welldigger
+    species:      dynamis_goblin
+    skill_list:   dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -3605,10 +3605,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguards_Avatar:
-    id:            4185
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         4185
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -3631,7 +3631,7 @@ templates:
     species:       slime
     type:          [called]
     spell_list_id: 54
-    skill_list_id: 229
+    skill_list:    slime_2
     attributes:
       combat:
         skill: scythe
@@ -3665,10 +3665,10 @@ templates:
         chr: a
 
   Vanguards_Wyvern:
-    id:            4190
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         4190
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -3691,10 +3691,10 @@ templates:
         mp: 1000
 
   Wasabix_Callusdigit:
-    id:            4303
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         4303
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -3739,7 +3739,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -3780,10 +3780,10 @@ templates:
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
   Wyrmwix_Snakespecs:
-    id:            4388
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         4388
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: sword

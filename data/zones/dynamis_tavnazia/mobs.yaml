@@ -3,9 +3,9 @@
 templates:
 
   Adamantking_Effigy:
-    id:            43
-    species:       quadav_statue
-    skill_list_id: 94
+    id:         43
+    species:    quadav_statue
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -41,7 +41,6 @@ templates:
     species:       diabolos
     type:          [notorious]
     spell_list_id: 108
-    skill_list_id: 35
     title:         nightmare_awakener
     attributes:
       combat:
@@ -77,7 +76,6 @@ templates:
     species:       diabolos
     type:          [notorious]
     spell_list_id: 107
-    skill_list_id: 35
     title:         nightmare_awakener
     attributes:
       combat:
@@ -113,7 +111,6 @@ templates:
     species:       diabolos
     type:          [notorious]
     spell_list_id: 106
-    skill_list_id: 35
     title:         nightmare_awakener
     attributes:
       combat:
@@ -270,11 +267,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Spade:
-    id:            1031
-    species:       diabolos
-    type:          [notorious]
-    skill_list_id: 35
-    title:         nightmare_awakener
+    id:      1031
+    species: diabolos
+    type:    [notorious]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: great_axe
@@ -308,7 +304,6 @@ templates:
     species:       diabolos
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 35
     attributes:
       combat:
         skill: scythe
@@ -347,10 +342,9 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diaboloss_Shard:
-    id:            1032
-    species:       diabolos
-    type:          [called]
-    skill_list_id: 35
+    id:      1032
+    species: diabolos
+    type:    [called]
     attributes:
       combat:
         skill: staff
@@ -391,10 +385,10 @@ templates:
         type: [scripted]
 
   Effigy_Prototype:
-    id:            1178
-    species:       quadav_statue
-    type:          [notorious]
-    skill_list_id: 94
+    id:         1178
+    species:    quadav_statue
+    type:       [notorious]
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -427,7 +421,7 @@ templates:
     id:            1707
     species:       goblin_statue
     spell_list_id: 20
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -464,7 +458,7 @@ templates:
     id:            2019
     species:       hydra_fomor
     spell_list_id: 6
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -496,9 +490,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Beastmaster:
-    id:            2020
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2020
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -533,7 +527,7 @@ templates:
     id:            2021
     species:       hydra_fomor
     spell_list_id: 21
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: staff
@@ -568,7 +562,7 @@ templates:
     id:            2022
     species:       hydra_fomor
     spell_list_id: 5
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: scythe
@@ -600,9 +594,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Dragoon:
-    id:            2023
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2023
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: polearm
@@ -634,9 +628,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Monk:
-    id:            2024
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2024
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -672,7 +666,7 @@ templates:
     id:            2025
     species:       hydra_fomor
     spell_list_id: 7
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: katana
@@ -707,7 +701,7 @@ templates:
     id:            2026
     species:       hydra_fomor
     spell_list_id: 4
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: great_sword
@@ -739,9 +733,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Ranger:
-    id:            2027
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2027
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -776,7 +770,7 @@ templates:
     id:            2028
     species:       hydra_fomor
     spell_list_id: 3
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -808,9 +802,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Samurai:
-    id:            2029
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2029
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_katana
@@ -845,7 +839,7 @@ templates:
     id:            2030
     species:       hydra_fomor
     spell_list_id: 141
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -877,9 +871,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Thief:
-    id:            2034
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2034
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: dagger
@@ -911,9 +905,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Warrior:
-    id:            2035
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2035
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_axe
@@ -947,7 +941,7 @@ templates:
     id:            2036
     species:       hydra_fomor
     spell_list_id: 20
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -979,10 +973,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydras_Avatar:
-    id:            2031
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         2031
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1007,7 +1001,7 @@ templates:
     species:       hound
     type:          [called]
     spell_list_id: 85
-    skill_list_id: 143
+    skill_list:    hound_2
     attributes:
       combat:
         skill: sword
@@ -1043,10 +1037,10 @@ templates:
         chr: a
 
   Hydras_Wyvern:
-    id:            2033
-    species:       blue_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         2033
+    species:    blue_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: polearm
@@ -1073,7 +1067,7 @@ templates:
     species:       yagudo_statue
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -1107,7 +1101,7 @@ templates:
     id:            2232
     species:       dynamis_kindred
     spell_list_id: 6
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: club
@@ -1141,9 +1135,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Beastmaster:
-    id:            2233
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2233
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1180,7 +1174,7 @@ templates:
     id:            2234
     species:       dynamis_kindred
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: staff
@@ -1218,7 +1212,7 @@ templates:
     id:            2235
     species:       dynamis_kindred
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: sword
@@ -1253,9 +1247,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Dragoon:
-    id:            2236
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2236
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -1289,9 +1283,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Monk:
-    id:            2237
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2237
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1328,7 +1322,7 @@ templates:
     id:            2238
     species:       dynamis_kindred
     spell_list_id: 7
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: scythe
@@ -1367,7 +1361,7 @@ templates:
     id:            2239
     species:       dynamis_kindred
     spell_list_id: 4
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: sword
@@ -1401,9 +1395,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Ranger:
-    id:            2240
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2240
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1440,7 +1434,7 @@ templates:
     id:            2241
     species:       dynamis_kindred
     spell_list_id: 3
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: club
@@ -1474,9 +1468,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Samurai:
-    id:            2242
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2242
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -1514,7 +1508,7 @@ templates:
     id:            2243
     species:       dynamis_kindred
     spell_list_id: 31
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: scythe
@@ -1549,9 +1543,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Thief:
-    id:            2248
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2248
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -1585,9 +1579,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Warrior:
-    id:            2249
-    species:       dynamis_kindred
-    skill_list_id: 358
+    id:         2249
+    species:    dynamis_kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1623,7 +1617,7 @@ templates:
     id:            2250
     species:       dynamis_kindred
     spell_list_id: 20
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: club
@@ -1657,10 +1651,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindreds_Avatar:
-    id:            2244
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         2244
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1679,10 +1673,10 @@ templates:
         mp: 1000
 
   Kindreds_Vouivre:
-    id:            2246
-    species:       wyvern
-    type:          [called]
-    skill_list_id: 267
+    id:         2246
+    species:    wyvern
+    type:       [called]
+    skill_list: guivre_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1709,10 +1703,10 @@ templates:
         chr: a
 
   Kindreds_Wyvern:
-    id:            2247
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         2247
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1738,7 +1732,7 @@ templates:
     id:            5122
     species:       yagudo_statue
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -1771,9 +1765,9 @@ templates:
           item:   tukuku_whiteshell
 
   Nightmare_Bugard:
-    id:            2843
-    species:       bugard
-    skill_list_id: 58
+    id:         2843
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: axe
@@ -1814,9 +1808,9 @@ templates:
       steal: one_byne_bill
 
   Nightmare_Cluster:
-    id:            2845
-    species:       cluster
-    skill_list_id: 68
+    id:         2845
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: axe
@@ -1857,9 +1851,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Nightmare_Hornet:
-    id:            2855
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         2855
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: great_axe
@@ -1898,9 +1892,9 @@ templates:
       steal: one_byne_bill
 
   Nightmare_Leech:
-    id:            2857
-    species:       leech
-    skill_list_id: 172
+    id:         2857
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1940,9 +1934,9 @@ templates:
       steal: tukuku_whiteshell
 
   Nightmare_Makara:
-    id:            2858
-    species:       pugil
-    skill_list_id: 197
+    id:         2858
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1980,9 +1974,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Nightmare_Taurus:
-    id:            2870
-    species:       taurus
-    skill_list_id: 240
+    id:         2870
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -2029,7 +2023,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -2072,7 +2066,7 @@ templates:
     species:       dynamis_ahriman
     type:          [notorious]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -2100,7 +2094,7 @@ templates:
     id:            3548
     species:       orc_statue
     spell_list_id: 21
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -2137,7 +2131,7 @@ templates:
     species:       goblin_statue
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -2173,7 +2167,7 @@ templates:
     species:       orc_statue
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -2208,7 +2202,7 @@ templates:
     species:       dynamis_ahriman
     type:          [notorious]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff

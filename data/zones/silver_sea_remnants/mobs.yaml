@@ -3,10 +3,9 @@
 templates:
 
   Acrolith:
-    id:            39
-    species:       acrolith
-    type:          [event]
-    skill_list_id: 1
+    id:      39
+    species: acrolith
+    type:    [event]
     attributes:
       combat:
         skill: scythe
@@ -26,9 +25,9 @@ templates:
         type: [scripted]
 
   Apkallu:
-    id:            197
-    species:       apkallu
-    skill_list_id: 27
+    id:         197
+    species:    apkallu
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -47,10 +46,10 @@ templates:
         type: [scripted]
 
   Archaic_Chariot:
-    id:            216
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         216
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -86,10 +85,10 @@ templates:
         type: [scripted]
 
   Archaic_Gear:
-    id:            218
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         218
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -112,11 +111,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gear_2:
-    id:            218
-    display_name:  Archaic_Gear
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           218
+    display_name: Archaic_Gear
+    species:      gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -135,10 +134,10 @@ templates:
         type: [scripted]
 
   Archaic_Gears:
-    id:            219
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         219
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -162,11 +161,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Gears_2:
-    id:            219
-    display_name:  Archaic_Gears
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:           219
+    display_name: Archaic_Gears
+    species:      triple_gear
+    type:         [notorious]
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -186,10 +185,10 @@ templates:
         type: [scripted]
 
   Archaic_Rampart:
-    id:            221
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:         221
+    species:    rampart
+    type:       [notorious]
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -212,11 +211,11 @@ templates:
           item:   piece_of_alexandrite
 
   Archaic_Rampart_2:
-    id:            221
-    display_name:  Archaic_Rampart
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:           221
+    display_name: Archaic_Rampart
+    species:      rampart
+    type:         [notorious]
+    skill_list:   rampart
     attributes:
       combat:
         skill: scythe
@@ -235,11 +234,11 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Crew_cor:
-    id:            5728
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:           5728
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: sword
@@ -259,11 +258,11 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Crew_mnk:
-    id:            5430
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:           5430
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -288,7 +287,7 @@ templates:
     species:       fomor
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -310,11 +309,11 @@ templates:
         mp: 9999
 
   Ashu_Talif_Crew_rng:
-    id:            263
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    skill_list_id: 115
+    id:           263
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: dagger
@@ -334,10 +333,10 @@ templates:
         type: [scripted]
 
   Citadel_Chelonian:
-    id:            732
-    species:       adamantoise
-    type:          [notorious]
-    skill_list_id: 2
+    id:         732
+    species:    adamantoise
+    type:       [notorious]
+    skill_list: adamantoise
     attributes:
       combat:
         skill: scythe
@@ -366,7 +365,7 @@ templates:
     id:            933
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -387,9 +386,9 @@ templates:
         type: [scripted]
 
   Deinonychus:
-    id:            962
-    species:       raptor
-    skill_list_id: 210
+    id:         962
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -410,7 +409,7 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -444,7 +443,7 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       speed:           250
       animation_speed:  64
@@ -470,7 +469,7 @@ templates:
     id:            1079
     species:       red_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -501,7 +500,7 @@ templates:
     id:            6533
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -523,7 +522,7 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -544,9 +543,9 @@ templates:
         type: [scripted]
 
   Garm:
-    id:            1471
-    species:       hound
-    skill_list_id: 143
+    id:         1471
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -565,7 +564,7 @@ templates:
     id:            6555
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -584,9 +583,9 @@ templates:
         type: [scripted]
 
   Guard_Skeleton_war_SSR:
-    id:            6556
-    species:       skeleton
-    skill_list_id: 227
+    id:         6556
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -604,10 +603,10 @@ templates:
         type: [scripted]
 
   Gyroscopic_Gear:
-    id:            1862
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         1862
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -634,10 +633,10 @@ templates:
           item:   freyas_gloves
 
   Gyroscopic_Gears:
-    id:            1863
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         1863
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: great_axe
@@ -665,10 +664,10 @@ templates:
           item:   deimoss_cuisses
 
   Hammerblow_Majanun:
-    id:            1887
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         1887
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -697,7 +696,7 @@ templates:
     id:            6507
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -717,7 +716,7 @@ templates:
     id:            1933
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: axe
@@ -740,7 +739,7 @@ templates:
     id:            2065
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -760,10 +759,10 @@ templates:
         type: [scripted]
 
   Long-Armed_Chariot:
-    id:            2431
-    species:       long_armed_chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         2431
+    species:    long_armed_chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -790,11 +789,11 @@ templates:
           one_of: [bodbs_cuffs, freyrs_jerkin, eas_brais, freyrs_mask, tsukikazu_sune-ate, phoboss_gauntlets]
 
   Long-Armed_Chariot_2:
-    id:            2431
-    display_name:  Long-Armed_Chariot
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:           2431
+    display_name: Long-Armed_Chariot
+    species:      chariot
+    type:         [notorious]
+    skill_list:   chariot
     attributes:
       combat:
         skill: great_axe
@@ -831,9 +830,9 @@ templates:
         type: [scripted]
 
   Night_Eft:
-    id:            2878
-    species:       eft
-    skill_list_id: 98
+    id:         2878
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -851,10 +850,10 @@ templates:
         type: [scripted]
 
   Orobon_AR:
-    id:            6722
-    display_name:  Orobon
-    species:       orobon
-    skill_list_id: 191
+    id:           6722
+    display_name: Orobon
+    species:      orobon
+    skill_list:   orobon
     attributes:
       combat:
         skill: scythe
@@ -874,7 +873,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -903,7 +902,7 @@ templates:
     id:            3215
     species:       soulflayer
     spell_list_id: 28
-    skill_list_id: 233
+    skill_list:    soulflayer
     attributes:
       combat:
         skill: scythe
@@ -922,9 +921,9 @@ templates:
         type: [scripted]
 
   Sand_Lizard:
-    id:            3456
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3456
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe

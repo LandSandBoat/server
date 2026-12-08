@@ -7,7 +7,7 @@ templates:
     species:       kindred
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -36,7 +36,7 @@ templates:
     species:       kindred
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -57,10 +57,10 @@ templates:
         base_damage_multiplier: 150
 
   Crimson_Grimoire:
-    id:            838
-    species:       grimoire
-    type:          [notorious, battlefield]
-    skill_list_id: 149
+    id:         838
+    species:    grimoire
+    type:       [notorious, battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -98,9 +98,9 @@ templates:
     allegiance: player
 
   Demons_Avatar:
-    id:            993
-    species:       carbuncle
-    skill_list_id: 34
+    id:         993
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -119,7 +119,6 @@ templates:
     id:            994
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -142,7 +141,7 @@ templates:
     species:       kindred
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -172,7 +171,7 @@ templates:
     species:       kindred
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -194,10 +193,10 @@ templates:
         base_damage_multiplier: 150
 
   Duke_Dantalian:
-    id:            1132
-    species:       kindred
-    type:          [battlefield]
-    skill_list_id: 358
+    id:         1132
+    species:    kindred
+    type:       [battlefield]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: great_sword
@@ -221,11 +220,11 @@ templates:
         base_damage_multiplier: 150
 
   Duke_Dantalian_2:
-    id:            1132
-    display_name:  Duke_Dantalian
-    species:       kindred
-    type:          [battlefield]
-    skill_list_id: 358
+    id:           1132
+    display_name: Duke_Dantalian
+    species:      kindred
+    type:         [battlefield]
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: great_sword
@@ -246,10 +245,10 @@ templates:
         base_damage_multiplier: 150
 
   Grand_Marquis_Chomiel:
-    id:            1788
-    species:       kindred
-    type:          [battlefield]
-    skill_list_id: 358
+    id:         1788
+    species:    kindred
+    type:       [battlefield]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -271,11 +270,11 @@ templates:
         base_damage_multiplier: 150
 
   Grand_Marquis_Chomiel_2:
-    id:            1788
-    display_name:  Grand_Marquis_Chomiel
-    species:       kindred
-    type:          [battlefield]
-    skill_list_id: 358
+    id:           1788
+    display_name: Grand_Marquis_Chomiel
+    species:      kindred
+    type:         [battlefield]
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: dagger
@@ -294,10 +293,10 @@ templates:
         base_damage_multiplier: 150
 
   Gunther:
-    id:            1850
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         1850
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -326,10 +325,9 @@ templates:
         type: [scripted]
 
   Henchman_Moogle:
-    id:            1931
-    species:       moogle
-    type:          [battlefield]
-    skill_list_id: 185
+    id:      1931
+    species: moogle
+    type:    [battlefield]
     attributes:
       combat:
         delay: 0
@@ -389,10 +387,9 @@ templates:
         type: [scripted]
 
   Riko_Kupenreich:
-    id:            3367
-    species:       moogle
-    type:          [battlefield]
-    skill_list_id: 185
+    id:      3367
+    species: moogle
+    type:    [battlefield]
     attributes:
       combat:
         delay: 0
@@ -414,7 +411,7 @@ templates:
     species:       shadow_lord
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2101
+    skill_list:    shadow_lord
     attributes:
       combat:
         skill: great_sword
@@ -440,7 +437,7 @@ templates:
     species:       shadow_lord
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2101
+    skill_list:    shadow_lord
     attributes:
       combat:
         skill: great_sword
@@ -459,11 +456,11 @@ templates:
         type: [scripted]
 
   Shadow_Lord_2:
-    id:            4593
-    display_name:  Shadow_Lord
-    species:       shadow_lord
-    type:          [notorious, battlefield]
-    skill_list_id: 2101
+    id:           4593
+    display_name: Shadow_Lord
+    species:      shadow_lord
+    type:         [notorious, battlefield]
+    skill_list:   shadow_lord
     attributes:
       combat:
         skill: great_sword
@@ -484,11 +481,11 @@ templates:
         hp: 4000
 
   Shadow_Lord_2_2:
-    id:            4593
-    display_name:  Shadow_Lord
-    species:       shadow_lord
-    type:          [notorious, battlefield]
-    skill_list_id: 2101
+    id:           4593
+    display_name: Shadow_Lord
+    species:      shadow_lord
+    type:         [notorious, battlefield]
+    skill_list:   shadow_lord
     attributes:
       combat:
         skill: great_sword
@@ -507,10 +504,10 @@ templates:
         type: [scripted]
 
   Shadow_of_Rage:
-    id:            3580
-    species:       galks
-    type:          [notorious, battlefield]
-    skill_list_id: 480
+    id:         3580
+    species:    galks
+    type:       [notorious, battlefield]
+    skill_list: zeid
     attributes:
       combat:
         skill: great_sword
@@ -554,10 +551,10 @@ templates:
         type: [scripted]
 
   Volker:
-    id:            4249
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 482
+    id:         4249
+    species:    humes
+    type:       [battlefield]
+    skill_list: volker
     attributes:
       combat:
         skill: sword
@@ -608,7 +605,7 @@ templates:
       - absorb_dex
       - absorb_vit
       - absorb_agi
-    skill_list_id: 480
+    skill_list: zeid
     attributes:
       combat:
         skill: great_sword

@@ -3,9 +3,9 @@
 templates:
 
   Clot:
-    id:            746
-    species:       clot
-    skill_list_id: 66
+    id:         746
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -28,9 +28,9 @@ templates:
         vial_of_slime_oil: 0
 
   Colossal_Calamari:
-    id:            769
-    species:       sea_monk
-    skill_list_id: 218
+    id:         769
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -55,10 +55,10 @@ templates:
         seashell: 0
 
   Cutter_Manaclipper:
-    id:            883
-    display_name:  Cutter
-    species:       crab
-    skill_list_id: 77
+    id:           883
+    display_name: Cutter
+    species:      crab
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -86,10 +86,10 @@ templates:
         crab_shell:              0
 
   Cyclopean_Conch:
-    id:            881
-    species:       uragnite
-    type:          [notorious, fished]
-    skill_list_id: 251
+    id:         881
+    species:    uragnite
+    type:       [notorious, fished]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -116,9 +116,9 @@ templates:
         uragnite_shell: 0
 
   Fatty_Pugil:
-    id:            1304
-    species:       pugil
-    skill_list_id: 197
+    id:         1304
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -143,11 +143,11 @@ templates:
         handful_of_fish_scales:  0
 
   Ghost_Crab_fished:
-    id:            1516
-    display_name:  Ghost_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           1516
+    display_name: Ghost_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -178,11 +178,11 @@ templates:
         crab_shell:              0
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -204,10 +204,10 @@ templates:
         handful_of_fish_scales:  0
 
   Harajnite:
-    id:            1891
-    species:       uragnite
-    type:          [notorious, fished]
-    skill_list_id: 251
+    id:         1891
+    species:    uragnite
+    type:       [notorious, fished]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -234,11 +234,11 @@ templates:
           item:   harajnite_shell
 
   Kraken_fished:
-    id:            6029
-    display_name:  Kraken
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6029
+    display_name: Kraken
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -263,9 +263,9 @@ templates:
         seashell: 0
 
   Uragnite:
-    id:            4106
-    species:       uragnite
-    skill_list_id: 251
+    id:         4106
+    species:    uragnite
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -295,7 +295,7 @@ templates:
     species:       uragnite
     type:          [notorious]
     spell_list_id: 498
-    skill_list_id: 251
+    skill_list:    uragnite
     attributes:
       combat:
         skill: scythe

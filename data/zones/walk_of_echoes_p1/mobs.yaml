@@ -1452,7 +1452,7 @@ templates:
     species:       alexander
     type:          [notorious, event]
     spell_list_id: 214
-    skill_list_id: 784
+    skill_list:    alexander
     attributes:
       combat:
         skill: club
@@ -2935,10 +2935,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -4601,7 +4601,6 @@ templates:
     species:       odin
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 41
     attributes:
       combat:
         skill: hand_to_hand
