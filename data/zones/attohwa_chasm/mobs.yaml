@@ -1699,8 +1699,14 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 768
-    title:         xolotl_xtrapolator
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+      - final_retribution
+      - gala_macabre
+    title: xolotl_xtrapolator
     attributes:
       combat:
         skill: staff

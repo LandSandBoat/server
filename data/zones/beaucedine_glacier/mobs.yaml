@@ -86,10 +86,11 @@ templates:
         ahriman_wing:            0
 
   Calcabrina:
-    id:            5313
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 395
+    id:      5313
+    species: doll
+    type:    [notorious]
+    skills:
+      - berserk_doll
     attributes:
       combat:
         skill: staff

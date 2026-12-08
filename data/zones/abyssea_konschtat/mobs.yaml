@@ -113,7 +113,10 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 167
-    skill_list_id: 789
+    skills:
+      - frenetic_rip # frentic rip
+      - grating_tantara # grating tantra
+      - stifling_tantara # stifling tantra
     attributes:
       combat:
         skill: scythe
@@ -196,7 +199,16 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 168
-    skill_list_id: 792
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
+      # - 2393 # ritual bind (mob skill 2393 is not defined)
     attributes:
       combat:
         skill: dagger
@@ -236,7 +248,8 @@ templates:
     species:       leech
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 793
+    skills:
+      - acid_mist
     attributes:
       combat:
         skill: scythe
@@ -258,10 +271,13 @@ templates:
           item:   graiai_earring
 
   Bombadeel:
-    id:            491
-    species:       goobbue
-    type:          [notorious]
-    skill_list_id: 794
+    id:      491
+    species: goobbue
+    type:    [notorious]
+    skills:
+      - blow
+      - beatdown
+      - uppercut
     attributes:
       combat:
         skill: great_axe
@@ -281,10 +297,13 @@ templates:
           item:   thiazis_belt
 
   Clingy_Clare:
-    id:            742
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 795
+    id:      742
+    species: morbol
+    type:    [notorious]
+    skills:
+      - vampiric_lash
+      - bad_breath_1
+      - sweet_breath
     attributes:
       combat:
         skill: great_axe
@@ -585,11 +604,16 @@ templates:
           item:   forbidden_key
 
   Eccentric_Eve:
-    id:            1171
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 796
-    title:         eccentricity_expunger
+    id:      1171
+    species: morbol
+    type:    [notorious]
+    skills:
+      - bad_breath_1
+      - drain_whip
+      - extremely_bad_breath_1
+      - thousand_spears # tainting breath
+      # - 2575 # thousand spears (mob skill 2575 is not defined)
+    title: eccentricity_expunger
     attributes:
       combat:
         skill: great_axe
@@ -887,10 +911,13 @@ templates:
         limule_pincer: 0
 
   Fear_Gorta:
-    id:            1312
-    species:       bhoot
-    type:          [notorious]
-    skill_list_id: 797
+    id:      1312
+    species: bhoot
+    type:    [notorious]
+    skills:
+      - wildfire # curse
+      - bane
+      - perdition
     attributes:
       combat:
         skill: club
@@ -911,11 +938,15 @@ templates:
           item:   hecates_crown
 
   Fistule:
-    id:            1348
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 798
-    title:         fistule_drainer
+    id:      1348
+    species: clot
+    type:    [notorious]
+    skills:
+      - cytokinesis # cytokinesis -- spawns 2 pulsules unless previous Pustules have been left alive at 1/6th of fistules HP (83%, 66%, 49%, 33%, 16%), regardless of TP.
+      - dissolve # dissolve -- When Guimauve or Bloodguzzler is brought into range, Fistule uses Dissolve and the lesser NM will be defeated making fistule targetable.
+      - mucus_spread_2551
+      - epoxy_spread_2552
+    title: fistule_drainer
     attributes:
       combat:
         skill: axe
@@ -971,7 +1002,9 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 169
-    skill_list_id: 799
+    skills:
+      - drill_branch
+      - entangle # entangle -- adds endrain effect when used
     attributes:
       combat:
         skill: staff
@@ -1197,10 +1230,12 @@ templates:
           item:   stone_of_vision
 
   Hexenpilz:
-    id:            1939
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 800
+    id:      1939
+    species: funguar
+    type:    [notorious]
+    skills:
+      - silence_gas_1
+      - dark_spore_1
     attributes:
       combat:
         skill: great_axe
@@ -1417,10 +1452,14 @@ templates:
         bag_of_tree_cuttings:  0
 
   Keratyrannos:
-    id:            2209
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 801
+    id:      2209
+    species: wivre
+    type:    [notorious]
+    skills:
+      - batterhorn_2099
+      - clobber_2100
+      - boiling_blood
+      - crippling_slam
     attributes:
       combat:
         skill: great_axe
@@ -1442,10 +1481,14 @@ templates:
           item:   odium_ring
 
   Khalamari:
-    id:            2217
-    species:       xzomit
-    type:          [notorious]
-    skill_list_id: 802
+    id:      2217
+    species: xzomit
+    type:    [notorious]
+    skills:
+      - dual_strike
+      - siphon_discharge # mantle pierce
+      - mantle_pierce # siphon discharge
+      - ink_cloud
     attributes:
       combat:
         skill: great_axe
@@ -1512,7 +1555,9 @@ templates:
     species:       slug
     type:          [notorious]
     spell_list_id: 171
-    skill_list_id: 804
+    skills:
+      - corrosive_ooze
+      - mucilaginous_ooze # (60 seconds of encumbrance)
     attributes:
       combat:
         skill: staff
@@ -2006,10 +2051,13 @@ templates:
         square_of_cotton_cloth: 0
 
   Raskovnik:
-    id:            3326
-    species:       rafflesia
-    type:          [notorious]
-    skill_list_id: 805
+    id:      3326
+    species: rafflesia
+    type:    [notorious]
+    skills:
+      - viscid_emission
+      # - bloody_caress
+      # - 2169 # Soothing Aroma (only after down to 50% hp) (mob skill 2169 is not defined)
     attributes:
       combat:
         skill: axe
@@ -2526,8 +2574,15 @@ templates:
     type:          [notorious]
     roam:          [stealth]
     spell_list_id: 174
-    skill_list_id: 807
-    title:         turul_grounder
+    skills:
+      - tail_lash
+      - bloody_beak
+      - feral_peck
+      - warped_wail
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind
+    title: turul_grounder
     attributes:
       combat:
         skill: staff

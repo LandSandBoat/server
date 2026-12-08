@@ -358,10 +358,16 @@ templates:
         hp: 3500
 
   Chahnameeds_Stomach:
-    id:            688
-    species:       doomed
-    type:          [notorious, battlefield]
-    skill_list_id: 861
+    id:      688
+    species: doomed
+    type:    [notorious, battlefield]
+    skills:
+      - whip_tongue
+      - acid_breath
+      - stinking_gas
+      - call_of_the_grave
+      - abyss_blast
+      - infernal_pestilence
     attributes:
       combat:
         skill: sword
@@ -769,10 +775,15 @@ templates:
         mp: 2000
 
   Gladiatorial_Weapon:
-    id:            1620
-    species:       evil_weapon
-    type:          [battlefield]
-    skill_list_id: 2062
+    id:      1620
+    species: evil_weapon
+    type:    [battlefield]
+    skills:
+      - smite_of_fury
+      - flurry_of_rage
+      - whispers_of_ire
+      - smite_of_rage
+      - whirl_of_rage
     attributes:
       combat:
         skill: sword
@@ -1430,10 +1441,13 @@ templates:
         hp: 1300
 
   Seed_Goblin:
-    id:            3530
-    species:       goblin
-    type:          [battlefield]
-    skill_list_id: 410
+    id:      3530
+    species: goblin
+    type:    [battlefield]
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - saucepan
     attributes:
       combat:
         skill: dagger
@@ -1453,10 +1467,17 @@ templates:
         type: [scripted]
 
   Seed_Orc:
-    id:            3532
-    species:       orc
-    type:          [battlefield]
-    skill_list_id: 407
+    id:      3532
+    species: orc
+    type:    [battlefield]
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - howl_766
+      - phantasmal_dance
     attributes:
       combat:
         skill: dagger
@@ -1479,7 +1500,13 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 408
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+      - thunderous_yowl
     attributes:
       combat:
         skill: dagger
@@ -1503,7 +1530,13 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 409
+    skills:
+      - feather_storm
+      - double_kick
+      - parry
+      - sweep
+      - howl_764
+      - feather_maelstrom
     attributes:
       combat:
         skill: dagger
@@ -1552,10 +1585,13 @@ templates:
         mp: 7500
 
   Son_of_Anansi:
-    id:            3701
-    species:       anansi
-    type:          [battlefield]
-    skill_list_id: 501
+    id:      3701
+    species: anansi
+    type:    [battlefield]
+    skills:
+      - sickle_slash_959
+      - acid_spray_960
+      - spider_web_961
     attributes:
       combat:
         skill: scythe

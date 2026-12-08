@@ -149,7 +149,12 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 555
-    skill_list_id: 76
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
     attributes:
       combat:
         skill: sword
@@ -944,10 +949,11 @@ templates:
         type: [scripted]
 
   Goaftrap:
-    id:            5877
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 346
+    id:      5877
+    species: flytrap
+    type:    [notorious]
+    skills:
+      - gloeosuccus
     attributes:
       combat:
         skill: polearm

@@ -1373,9 +1373,14 @@ templates:
         type: [scripted]
 
   Siren:
-    id:            6170
-    species:       garuda
-    skill_list_id: 1010
+    id:      6170
+    species: garuda
+    skills:
+      - lunatic_voice
+      - sonic_buffet
+      - entice
+      - hysteric_assault
+      - clarsach_call
     attributes:
       combat:
         skill: scythe

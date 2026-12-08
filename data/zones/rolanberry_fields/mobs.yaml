@@ -393,10 +393,11 @@ templates:
       steal: malboro_vine
 
   Eldritch_Edge:
-    id:            5729
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 238
+    id:      5729
+    species: evil_weapon
+    type:    [notorious]
+    skills:
+      - flurry_of_rage
     attributes:
       combat:
         skill: sword
@@ -1235,10 +1236,11 @@ templates:
     content: wotg
 
   Ravenous_Crawler:
-    id:            6025
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 163
+    id:      6025
+    species: crawler
+    type:    [notorious]
+    skills:
+      - sticky_thread
     attributes:
       combat:
         skill: club

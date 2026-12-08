@@ -107,11 +107,14 @@ templates:
         type: [scripted]
 
   Ramuh_Prime_TSTBL:
-    id:            7050
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 1178
+    id:           7050
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skills:
+      - shock_strike
+      - thunder_ii
+      - thunderspark
     attributes:
       combat:
         skill: staff

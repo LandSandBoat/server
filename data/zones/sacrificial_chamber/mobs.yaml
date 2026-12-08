@@ -54,10 +54,18 @@ templates:
         type: [scripted]
 
   Graviton:
-    id:            1798
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 282
+    id:      1798
+    species: tonberry
+    type:    [notorious, battlefield]
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
     attributes:
       combat:
         skill: dagger

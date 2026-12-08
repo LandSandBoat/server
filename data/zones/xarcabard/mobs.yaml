@@ -77,10 +77,11 @@ templates:
         base_damage_multiplier: 150
 
   Barbaric_Weapon:
-    id:            6027
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 417
+    id:      6027
+    species: evil_weapon
+    type:    [notorious]
+    skills:
+      - whirl_of_rage
     attributes:
       combat:
         skill: sword
@@ -596,10 +597,11 @@ templates:
         type: [scripted]
 
   Duke_Focalor:
-    id:            5423
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 399
+    id:      5423
+    species: kindred
+    type:    [notorious]
+    skills:
+      - soul_drain
     attributes:
       combat:
         skill: great_sword

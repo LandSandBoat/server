@@ -1012,9 +1012,14 @@ templates:
         insect_wing: 0
 
   Snaggletooth_Peapuk:
-    id:            4577
-    species:       peapuk
-    skill_list_id: 2006
+    id:      4577
+    species: peapuk
+    skills:
+      - crosswind
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - white_wind
     attributes:
       combat:
         skill: great_axe

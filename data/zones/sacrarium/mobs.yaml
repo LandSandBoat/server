@@ -1011,10 +1011,16 @@ templates:
         bone_chip: 0
 
   Lobais:
-    id:            2427
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 2099
+    id:      2427
+    species: fomor
+    type:    [notorious]
+    skills:
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
     attributes:
       combat:
         skill: staff

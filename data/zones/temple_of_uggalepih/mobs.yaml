@@ -894,10 +894,17 @@ templates:
       steal: mana_barrel
 
   Sozu_Rogberry:
-    id:            3712
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 244
+    id:      3712
+    species: tonberry
+    type:    [notorious]
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
     attributes:
       combat:
         skill: dagger

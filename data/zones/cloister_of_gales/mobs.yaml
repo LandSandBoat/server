@@ -148,11 +148,13 @@ templates:
         type: [scripted]
 
   Garuda_Prime_TSTBW:
-    id:            7049
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 1177
+    id:           7049
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skills:
+      - claw
+      - aero_ii
     attributes:
       combat:
         skill: great_axe

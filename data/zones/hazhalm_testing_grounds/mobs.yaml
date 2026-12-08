@@ -1037,10 +1037,12 @@ templates:
         hp: 105000
 
   Hazhalm_Bat:
-    id:            1905
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 2032
+    id:      1905
+    species: bat
+    type:    [notorious]
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
     attributes:
       combat:
         skill: axe
@@ -1222,10 +1224,14 @@ templates:
         hp: 95000
 
   Himinrjot:
-    id:            1957
-    species:       buffalo
-    type:          [notorious, battlefield]
-    skill_list_id: 2042
+    id:      1957
+    species: buffalo
+    type:    [notorious, battlefield]
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - rabid_dance
+      - lowing
     attributes:
       combat:
         skill: great_axe
@@ -1358,11 +1364,19 @@ templates:
         hp: 53000
 
   Hrungnir_clone:
-    id:            7086
-    display_name:  Hrungnir
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 2048
+    id:           7086
+    display_name: Hrungnir
+    species:      golem
+    type:         [notorious, battlefield]
+    skills:
+      - crystal_shield_2
+      - heavy_strike_2
+      - crystal_rain_2
+      - crystal_weapon_fire_2
+      - crystal_weapon_stone_2
+      - crystal_weapon_water_2
+      - crystal_weapon_wind_2
+      - thunder_break_2129
     attributes:
       combat:
         skill: club
@@ -1589,10 +1603,15 @@ templates:
           item:   page_from_balrahns_reflections
 
   Manticore-X:
-    id:            2555
-    species:       manticore
-    type:          [notorious]
-    skill_list_id: 2038
+    id:      2555
+    species: manticore
+    type:    [notorious]
+    skills:
+      - tail_swing_1
+      - tail_smash_1
+      - heat_breath_1
+      - great_sandstorm_1
+      - great_whirlwind_1
     attributes:
       combat:
         skill: scythe
@@ -1957,10 +1976,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Ormr:
-    id:            3054
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2034
+    id:      3054
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - chaos_blade
+      - voidsong_1
     attributes:
       combat:
         skill: staff
@@ -2549,10 +2572,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Utgarth_Bats:
-    id:            4110
-    species:       flock_bat
-    type:          [notorious]
-    skill_list_id: 2036
+    id:      4110
+    species: flock_bat
+    type:    [notorious]
+    skills:
+      - sonic_boom_1
+      - jet_stream_1
+      - slipstream_1
+      - turbulence_1
     attributes:
       combat:
         skill: axe
@@ -2808,7 +2835,9 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 528
-    skill_list_id: 2037
+    skills:
+      - death_ray
+      - hex_eye # Hex Ray
     attributes:
       combat:
         skill: staff
@@ -2904,10 +2933,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Wivre-X:
-    id:            4356
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 2035
+    id:      4356
+    species: wivre
+    type:    [notorious]
+    skills:
+      - batterhorn_2099
+      - demoralizing_roar
+      - boiling_blood
+      - granite_skin_2103
     attributes:
       combat:
         skill: axe

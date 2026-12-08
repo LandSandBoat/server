@@ -7,7 +7,8 @@ templates:
     species:       eft
     type:          [notorious]
     spell_list_id: 183
-    skill_list_id: 830
+    skills:
+      - toxic_spit
     attributes:
       combat:
         skill: staff
@@ -60,10 +61,16 @@ templates:
           item:   estoqueurs_collar
 
   Alectryon:
-    id:            4550
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 832
+    id:      4550
+    species: cockatrice
+    type:    [notorious]
+    skills:
+      - hammer_beak
+      - poison_pick
+      - sound_vacuum_cockatrice # Sound_Vacuum
+      - sound_blast
+      - baleful_gaze_cockatrice # baleful gaze
+      # - contamination
     attributes:
       combat:
         skill: great_axe
@@ -135,10 +142,14 @@ templates:
         hecteyes_eye: 0
 
   Bhumi:
-    id:            4538
-    species:       titan
-    type:          [notorious]
-    skill_list_id: 833
+    id:      4538
+    species: titan
+    type:    [notorious]
+    skills:
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
     attributes:
       combat:
         skill: great_axe
@@ -338,7 +349,11 @@ templates:
     species:       mandragora
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 835
+    skills:
+      - scream_1
+      - pedal_pirouette
+      # - 2387 # fatal scream (mob skill 2387 is not defined)
+      # - phaeosynthesis
     attributes:
       combat:
         skill: hand_to_hand
@@ -442,7 +457,9 @@ templates:
     species:       earth_wyrm
     type:          [notorious]
     spell_list_id: 186
-    skill_list_id: 837
+    skills:
+      - ocher_blast
+      - bai_wing
     attributes:
       combat:
         skill: great_axe
@@ -732,10 +749,14 @@ templates:
         limule_pincer: 0
 
   Gancanagh:
-    id:            4547
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 838
+    id:      4547
+    species: mandragora
+    type:    [notorious]
+    skills:
+      - pedal_pirouette
+      # - 2599 # tepal twist (mob skill 2599 is not defined)
+      # - 2600 # bloom fouette (mob skill 2600 is not defined)
+      # - petalback_spin
     attributes:
       combat:
         skill: hand_to_hand
@@ -763,8 +784,14 @@ templates:
     species:       sandworm
     type:          [notorious]
     spell_list_id: 187
-    skill_list_id: 839
-    title:         glavoid_stampeder
+    skills:
+      - dustvoid
+      - slaverous_gale
+      - aeolian_void
+      - extreme_purgation
+      - desiccation
+      # - 2605 # disgorge (mob skill 2605 is not defined)
+    title: glavoid_stampeder
     attributes:
       combat:
         skill: scythe
@@ -900,7 +927,9 @@ templates:
     species:       clionid
     type:          [notorious]
     spell_list_id: 201
-    skill_list_id: 852
+    skills:
+      - acrid_stream
+      - rime_spray
     attributes:
       combat:
         skill: dagger
@@ -928,10 +957,12 @@ templates:
           item:   sanguinet
 
   Hedetet:
-    id:            4548
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 840
+    id:      4548
+    species: scorpion
+    type:    [notorious]
+    skills:
+      - death_scissors
+      - hell_scissors
     attributes:
       combat:
         skill: great_axe
@@ -1007,8 +1038,15 @@ templates:
     species:       bishop
     type:          [notorious]
     spell_list_id: 153
-    skill_list_id: 841
-    title:         iratham_capturer
+    skills:
+      - diabolic_claw
+      - deathly_diminuendo
+      - hellish_crescendo
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - shadow_wreck
+    title: iratham_capturer
     attributes:
       combat:
         skill: staff
@@ -1076,7 +1114,12 @@ templates:
     species:       weeper
     type:          [notorious]
     spell_list_id: 188
-    skill_list_id: 842
+    skills:
+      - empty_cutter_1217
+      - vacuous_osculation
+      - hexagon_belt # hexegon belt
+      - auroral_drape
+      - memory_of_dark # memory of the dark
     attributes:
       combat:
         skill: staff
@@ -1111,7 +1154,9 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 196
-    skill_list_id: 843
+    skills:
+      # - 1047 # tortise song **modified removes 3 buffs** (mob skill 1047 is not defined)
+      - testudo_tremor # tetsudo tremor
     attributes:
       combat:
         skill: staff
@@ -1172,7 +1217,11 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 197
-    skill_list_id: 854
+    skills:
+      - spinal_cleave
+      - mangle
+      - animating_wail
+      - fortifying_wail
     attributes:
       combat:
         skill: dagger
@@ -1205,7 +1254,12 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 198
-    skill_list_id: 844
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+      - final_retribution # final retrobution
     attributes:
       combat:
         skill: staff
@@ -1238,10 +1292,16 @@ templates:
           item:   unkai_nodowa
 
   Minhocao:
-    id:            4560
-    species:       sandworm
-    type:          [notorious]
-    skill_list_id: 845
+    id:      4560
+    species: sandworm
+    type:    [notorious]
+    skills:
+      - slaverous_gale
+      - aeolian_void
+      - extreme_purgation
+      - desiccation
+      # - 2604 # gorge (mob skill 2604 is not defined)
+      # - 2605 # disgorge (mob skill 2605 is not defined)
     attributes:
       combat:
         skill: great_axe
@@ -1264,10 +1324,11 @@ templates:
           item:   sylvan_scarf
 
   Muscaliet:
-    id:            4552
-    species:       manticore
-    type:          [notorious]
-    skill_list_id: 846
+    id:      4552
+    species: manticore
+    type:    [notorious]
+    skills:
+      - heat_breath_1
     attributes:
       combat:
         skill: great_axe
@@ -1288,10 +1349,11 @@ templates:
           item:   lithe_boots
 
   Myrmecoleon:
-    id:            4564
-    species:       antlion
-    type:          [notorious]
-    skill_list_id: 847
+    id:      4564
+    species: antlion
+    type:    [notorious]
+    skills:
+      - gravitic_horn
     attributes:
       combat:
         skill: great_axe
@@ -1379,7 +1441,11 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 200
-    skill_list_id: 848
+    skills:
+      - death_ray
+      - hex_eye
+      # - petro_gaze
+      - catharsis # cartharsis
     attributes:
       combat:
         skill: staff
@@ -1500,10 +1566,14 @@ templates:
         type: [scripted]
 
   Tefenet:
-    id:            4551
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 849
+    id:      4551
+    species: coeurl
+    type:    [notorious]
+    skills:
+      - blaster
+      - chaotic_eye_1
+      # - 2209 # blink of peril (mob skill 2209 is not defined)
+      # - 2602 # mortal blast (mob skill 2602 is not defined)
     attributes:
       combat:
         skill: great_axe
@@ -1554,7 +1624,11 @@ templates:
     species:       flock_bat
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 850
+    skills:
+      - jet_stream_1
+      # - slipstream_1
+      # - knife_edge_circle
+      # - train_fall
     attributes:
       combat:
         skill: scythe
@@ -1618,7 +1692,9 @@ templates:
     species:       limule
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 851
+    skills:
+      - blazing_bound
+      - molting_burst
     attributes:
       combat:
         skill: dagger

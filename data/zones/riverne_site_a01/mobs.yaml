@@ -124,7 +124,11 @@ templates:
     species:       fly
     type:          [notorious]
     spell_list_id: 145
-    skill_list_id: 334
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: sword

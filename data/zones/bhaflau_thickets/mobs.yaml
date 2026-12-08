@@ -1415,10 +1415,16 @@ templates:
         colibri_beak:    0
 
   Lividroot_Amooshah:
-    id:            2423
-    species:       ameretat
-    type:          [notorious]
-    skill_list_id: 296
+    id:      2423
+    species: ameretat
+    type:    [notorious]
+    skills:
+      - impale_bind
+      - vampiric_lash
+      # - somersault_1
+      - bad_breath_1
+      - sweet_breath
+      # - extremely_bad_breath_1
     attributes:
       combat:
         skill: scythe

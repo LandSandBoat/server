@@ -27,6 +27,7 @@
 #include "data/datasets/ecosystems/dataset.h"
 #include "data/enums/allegiance.h"
 #include "data/enums/content.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/species.h"
@@ -71,9 +72,10 @@ struct MobTemplateData
     xi::MobType  Type{};
     xi::RoamFlag RoamFlags{};
     uint16       SpellList{};
-    uint16       SkillList{};
+    uint16       SkillList{}; // the zone loader fills this in for a template with its own Skills
 
-    std::vector<std::string> Spells; // TODO: Replace with Spell enums
+    std::vector<std::string>  Spells; // TODO: Replace with Spell enums
+    std::vector<xi::MobSkill> Skills;
 
     MobAttributesOverrides Attributes{}; // applied over the species chain
 

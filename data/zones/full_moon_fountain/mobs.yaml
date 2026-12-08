@@ -252,10 +252,15 @@ templates:
     allegiance: player
 
   Carbuncle_Prime:
-    id:            636
-    species:       carbuncle
-    type:          [notorious, battlefield]
-    skill_list_id: 2031
+    id:      636
+    species: carbuncle
+    type:    [notorious, battlefield]
+    skills:
+      - poison_nails # Waking the Beast, poison_nails
+      - shining_ruby # Waking the Beast, shining_ruby
+      - glittering_ruby # Waking the Beast, glittering_ruby
+      - meteorite # Waking the Beast, meteorite
+      - healing_ruby_ii # Waking the Beast, healing_ruby_ii
     attributes:
       combat:
         skill: scythe
@@ -276,10 +281,18 @@ templates:
         hp: 20000
 
   Fenrir_Prime:
-    id:            1322
-    species:       fenrir
-    type:          [notorious, battlefield]
-    skill_list_id: 36
+    id:      1322
+    species: fenrir
+    type:    [notorious, battlefield]
+    skills:
+      - moonlit_charge
+      - crescent_fang
+      - lunar_cry
+      - ecliptic_growl
+      - lunar_roar
+      - eclipse_bite
+      - ecliptic_howl
+      - howling_moon_1
     attributes:
       combat:
         skill: great_axe

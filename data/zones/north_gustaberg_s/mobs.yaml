@@ -441,10 +441,9 @@ templates:
         type: [scripted]
 
   Ankabut:
-    id:            5844
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 1007
+    id:      5844
+    species: spider
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe

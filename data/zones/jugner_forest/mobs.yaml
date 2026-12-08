@@ -2175,10 +2175,12 @@ templates:
     content: wotg
 
   Supplespine_Mujwuj:
-    id:            5768
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 1176
+    id:      5768
+    species: orc
+    type:    [notorious]
+    skills:
+      - battle_dance
+      - jump
     attributes:
       combat:
         skill: polearm

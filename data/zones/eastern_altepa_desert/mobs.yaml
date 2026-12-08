@@ -1664,10 +1664,11 @@ templates:
         handful_of_fish_scales:  0
 
   Nandi:
-    id:            5855
-    species:       dhalmel
-    type:          [notorious]
-    skill_list_id: 96
+    id:      5855
+    species: dhalmel
+    type:    [notorious]
+    skills:
+      - healing_breeze
     attributes:
       combat:
         skill: staff

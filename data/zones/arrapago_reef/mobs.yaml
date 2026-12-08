@@ -1717,10 +1717,14 @@ templates:
         lamian_kaman_-1: 0
 
   Lil_Apkallu:
-    id:            2417
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 294
+    id:      2417
+    species: apkallu
+    type:    [notorious]
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      # - frigid_shuffle
     attributes:
       combat:
         skill: hand_to_hand
@@ -3024,7 +3028,12 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 300
-    skill_list_id: 292
+    skills:
+      - hell_slash
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
     attributes:
       combat:
         skill: club
@@ -3095,7 +3104,14 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 303
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+      - unblest_jambiya
     attributes:
       combat:
         skill: axe

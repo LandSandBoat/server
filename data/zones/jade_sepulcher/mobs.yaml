@@ -353,10 +353,14 @@ templates:
         type: [scripted]
 
   Mocking_Colibri:
-    id:            2712
-    species:       colibri
-    type:          [notorious, battlefield]
-    skill_list_id: 412
+    id:      2712
+    species: colibri
+    type:    [notorious, battlefield]
+    skills:
+      - pecking_flurry
+      - snatch_morsel
+      - feather_tickle
+      - wisecrack
     attributes:
       combat:
         skill: dagger
@@ -378,10 +382,14 @@ templates:
         hp: 8000
 
   Phantom_Puk:
-    id:            3128
-    species:       puk
-    type:          [battlefield]
-    skill_list_id: 413
+    id:      3128
+    species: puk
+    type:    [battlefield]
+    skills:
+      - wind_shear
+      - obfuscate
+      - ill_wind
+      - white_wind
     attributes:
       combat:
         skill: scythe

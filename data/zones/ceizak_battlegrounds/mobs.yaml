@@ -560,7 +560,12 @@ templates:
     species:       gnat
     type:          [notorious]
     spell_list_id: 509
-    skill_list_id: 2022
+    skills:
+      - insipid_nip
+      - bombilation
+      - cimicine_discharge
+      - emetic_discharge
+      - booming_bombination
     attributes:
       combat:
         skill: sword

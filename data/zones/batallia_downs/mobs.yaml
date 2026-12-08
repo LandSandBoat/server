@@ -1265,10 +1265,11 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Prankster_Maverix:
-    id:            5758
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 10
+    id:      5758
+    species: evil_weapon
+    type:    [notorious]
+    skills:
+      - smite_of_rage
     attributes:
       combat:
         skill: sword
@@ -1369,10 +1370,12 @@ templates:
         black_tiger_hide: 0
 
   Skirling_Liger:
-    id:            5740
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 774
+    id:      5740
+    species: tiger
+    type:    [notorious]
+    skills:
+      - roar_1
+      - claw_cyclone_1
     attributes:
       combat:
         skill: scythe

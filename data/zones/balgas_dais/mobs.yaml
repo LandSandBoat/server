@@ -114,11 +114,15 @@ templates:
         mp: 1200
 
   Black_Dragon:
-    id:            435
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2070
-    title:         black_dragon_slayer
+    id:      435
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - chaos_blade
+      - lodesong_1
+    title: black_dragon_slayer
     attributes:
       combat:
         skill: staff
@@ -918,7 +922,9 @@ templates:
     species:       coeurl
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 469
+    skills:
+      - petrifactive_breath
+      - charged_whisker
     attributes:
       combat:
         skill: staff
@@ -1166,7 +1172,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 724
+    skills:
+      - absorbing_kiss # deep_kiss
     attributes:
       combat:
         skill: scythe
@@ -1215,7 +1222,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 723
+    skills:
+      - deep_kiss # absorbing_kiss
     attributes:
       combat:
         skill: scythe
@@ -1240,7 +1248,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 722
+    skills:
+      - random_kiss
     attributes:
       combat:
         skill: scythe
@@ -1449,10 +1458,15 @@ templates:
         type: [scripted]
 
   Wyrm:
-    id:            4385
-    species:       black_wyrm
-    type:          [notorious, battlefield]
-    skill_list_id: 262
+    id:      4385
+    species: black_wyrm
+    type:    [notorious, battlefield]
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1
+      - dragon_breath_1
+      - absolute_terror_1
+      - horrid_roar_1
     attributes:
       combat:
         skill:    scythe

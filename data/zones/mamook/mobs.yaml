@@ -514,7 +514,11 @@ templates:
     species:       blue_poroggo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 297
+    skills:
+      - magic_hammer
+      - water_bomb
+      - frog_cheer
+      - frog_chorus
     attributes:
       combat:
         skill: axe
@@ -588,10 +592,12 @@ templates:
         type: [scripted]
 
   Mamool_Ja:
-    id:            2505
-    species:       warrior
-    type:          [notorious]
-    skill_list_id: 2030
+    id:      2505
+    species: warrior
+    type:    [notorious]
+    skills:
+      - axe_throw
+      - rushing_slash_2 # Rajing Rush
     attributes:
       combat:
         skill: dagger

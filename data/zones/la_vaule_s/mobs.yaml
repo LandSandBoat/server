@@ -1046,10 +1046,11 @@ templates:
         type: [scripted]
 
   Draketrader_Zlodgodd:
-    id:            1108
-    species:       orc_s
-    type:          [notorious]
-    skill_list_id: 2005
+    id:      1108
+    species: orc_s
+    type:    [notorious]
+    skills:
+      - jump
     attributes:
       combat:
         skill: polearm
@@ -1406,10 +1407,14 @@ templates:
         type: [scripted]
 
   Galarhigg:
-    id:            1449
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 1156
+    id:      1449
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - vulture_1
+      - vulture_2
+      - vulture_3
+      - vulture_4
     attributes:
       combat:
         skill: great_axe

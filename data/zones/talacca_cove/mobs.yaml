@@ -3,10 +3,15 @@
 templates:
 
   Angler_Orobon:
-    id:            139
-    species:       orobon
-    type:          [battlefield]
-    skill_list_id: 415
+    id:      139
+    species: orobon
+    type:    [battlefield]
+    skills:
+      - hypnic_lamp
+      - seismic_tail
+      - seaspray
+      - leeching_current
+      - abominable_belch
     attributes:
       combat:
         skill: scythe
@@ -132,7 +137,11 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 414
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+      - bugle_call
     attributes:
       combat:
         skill: scythe
@@ -159,7 +168,10 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 423
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
     attributes:
       combat:
         skill: scythe
@@ -350,7 +362,12 @@ templates:
     species:       automaton
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 426
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      - arcuballista_automaton
+      - slapstick_automaton
+      - shield_bash_automaton
     attributes:
       combat:
         skill: axe

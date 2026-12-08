@@ -1046,10 +1046,12 @@ templates:
         hp: 1400
 
   Platoon_Scorpion:
-    id:            3157
-    species:       scorpion
-    type:          [battlefield]
-    skill_list_id: 769
+    id:      3157
+    species: scorpion
+    type:    [battlefield]
+    skills:
+      - wild_rage
+      - earth_pounder
     attributes:
       combat:
         skill: scythe
@@ -1233,10 +1235,14 @@ templates:
         hp: 35000
 
   The_Waughroon_Kid:
-    id:            3894
-    species:       goobbue
-    type:          [notorious, battlefield]
-    skill_list_id: 2063
+    id:      3894
+    species: goobbue
+    type:    [notorious, battlefield]
+    skills:
+      - blow
+      - beatdown
+      - uppercut
+      - blank_gaze
     attributes:
       combat:
         skill: hand_to_hand

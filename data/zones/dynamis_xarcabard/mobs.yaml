@@ -3771,9 +3771,13 @@ templates:
         mp: 1000
 
   Vanguard_Dragon:
-    id:            4145
-    species:       dragon
-    skill_list_id: 2078
+    id:      4145
+    species: dragon
+    skills:
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - petro_eyes
     attributes:
       combat:
         skill: staff
@@ -3841,10 +3845,15 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Yang:
-    id:            4464
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2079
+    id:      4464
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - poison_breath_dragon_1 # Poison Breath
+      - wind_breath
+      - body_slam
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -3874,10 +3883,15 @@ templates:
         chr: a
 
   Ying:
-    id:            4473
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2080
+    id:      4473
+    species: dragon
+    type:    [notorious]
+    skills:
+      - heavy_stomp
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
     attributes:
       combat:
         skill: staff

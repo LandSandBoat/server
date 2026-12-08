@@ -356,7 +356,8 @@ templates:
     species:       gnat
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 436
+    skills:
+      - emetic_discharge
     attributes:
       combat:
         skill: scythe
@@ -2179,10 +2180,11 @@ templates:
         scorpion_claw:  0
 
   Muq_Shabeel:
-    id:            2772
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 466
+    id:      2772
+    species: coeurl
+    type:    [notorious]
+    skills:
+      - petrifactive_breath
     attributes:
       combat:
         skill: great_axe

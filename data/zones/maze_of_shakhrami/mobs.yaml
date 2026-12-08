@@ -1024,10 +1024,11 @@ templates:
           item:   carbuncles_ruby
 
   Lesath:
-    id:            5894
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 370
+    id:      5894
+    species: scorpion
+    type:    [notorious]
+    skills:
+      - wild_rage
     attributes:
       combat:
         skill: scythe

@@ -147,10 +147,15 @@ templates:
     content: wotg
 
   Cheese_Hoarder_Gigiroon:
-    id:            705
-    species:       qiqirn
-    type:          [notorious]
-    skill_list_id: 288
+    id:      705
+    species: qiqirn
+    type:    [notorious]
+    skills:
+      - kibosh
+      - sandspray
+      - faze
+      - deadeye
+      - strap_cutter
     attributes:
       combat:
         skill: dagger

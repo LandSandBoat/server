@@ -1139,7 +1139,9 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 237
-    skill_list_id: 53
+    skills:
+      - mind_break_1
+      - magic_barrier_1
     attributes:
       combat:
         skill: staff

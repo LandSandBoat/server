@@ -84,11 +84,13 @@ templates:
         type: [scripted]
 
   Leviathan_Prime_TSTBW:
-    id:            7054
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 1182
+    id:           7054
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skills:
+      - barracuda_dive
+      - water_ii
     attributes:
       combat:
         skill: polearm

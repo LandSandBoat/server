@@ -372,10 +372,19 @@ templates:
         type: [scripted]
 
   Razon:
-    id:            3333
-    species:       cluster
-    type:          [battlefield]
-    skill_list_id: 69
+    id:      3333
+    species: cluster
+    type:    [battlefield]
+    skills:
+      - sling_bomb_1
+      - formation_attack_1
+      - refueling_1
+      - circle_of_flames_1
+      # - self_destruct_cluster_3
+      # - self_destruct_cluster_3_death
+      # - self_destruct_cluster_2
+      # - self_destruct_cluster_2_death
+      # - self_destruct_cluster_1_death
     attributes:
       combat:
         skill: axe

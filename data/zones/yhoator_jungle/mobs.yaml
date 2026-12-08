@@ -1106,10 +1106,11 @@ templates:
         type: [scripted]
 
   Powderer_Penny:
-    id:            5856
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 311
+    id:      5856
+    species: yellow_bee
+    type:    [notorious]
+    skills:
+      - pollen
     attributes:
       combat:
         skill: dagger

@@ -2142,7 +2142,8 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 14
-    skill_list_id: 283
+    skills:
+      - winter_breeze
     attributes:
       combat:
         skill: scythe
@@ -2270,7 +2271,9 @@ templates:
     species:       colibri
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 73
+    skills:
+      - pecking_flurry
+      - feather_tickle
     attributes:
       combat:
         skill: dagger

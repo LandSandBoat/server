@@ -195,10 +195,11 @@ templates:
           item:   dark_cluster
 
   Despot:
-    id:            1012
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 368
+    id:      1012
+    species: doll
+    type:    [notorious]
+    skills:
+      - panzerfaust
     attributes:
       combat:
         skill: great_axe

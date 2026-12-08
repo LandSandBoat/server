@@ -489,7 +489,10 @@ templates:
     species:       buffalo
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 424
+    skills:
+      - snort_1
+      - rabid_dance
+      - lowing
     attributes:
       combat:
         skill: staff
@@ -957,10 +960,12 @@ templates:
         type: [scripted]
 
   Magnotaur:
-    id:            5861
-    species:       taurus
-    type:          [notorious]
-    skill_list_id: 119
+    id:      5861
+    species: taurus
+    type:    [notorious]
+    skills:
+      - triclip_1
+      - back_swish_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -1177,9 +1182,13 @@ templates:
         bat_wing: 0
 
   Nival_Raptor:
-    id:            2892
-    species:       nival_raptor
-    skill_list_id: 377
+    id:      2892
+    species: nival_raptor
+    skills:
+      - ripper_fang
+      - frost_breath_1
+      - chomp_rush
+      - scythe_tail_1
     attributes:
       combat:
         skill: scythe
@@ -1607,10 +1616,11 @@ templates:
         slice_of_hare_meat: 0
 
   White_Coney:
-    id:            4333
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 1008
+    id:      4333
+    species: rabbit
+    type:    [notorious]
+    skills:
+      - wild_carrot_1 # only Wild Carrot
     attributes:
       combat:
         skill: scythe

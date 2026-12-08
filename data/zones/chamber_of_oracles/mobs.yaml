@@ -148,10 +148,17 @@ templates:
         type: [scripted]
 
   Chaos_Wyvern:
-    id:            695
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 1139
+    id:      695
+    species: wyvern
+    type:    [battlefield]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
     attributes:
       combat:
         skill: scythe
@@ -286,10 +293,17 @@ templates:
         type: [scripted]
 
   Lightning_Wyvern:
-    id:            2411
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 1138
+    id:      2411
+    species: wyvern
+    type:    [battlefield]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - thunder_breath
     attributes:
       combat:
         skill: scythe

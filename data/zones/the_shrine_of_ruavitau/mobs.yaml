@@ -273,7 +273,10 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 332
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
     attributes:
       combat:
         skill: scythe
@@ -428,11 +431,12 @@ templates:
           item:   earth_cluster
 
   Faust:
-    id:            1306
-    species:       doll
-    type:          [notorious]
-    roam:          [scripted]
-    skill_list_id: 367
+    id:      1306
+    species: doll
+    type:    [notorious]
+    roam:    [scripted]
+    skills:
+      - typhoon
     attributes:
       combat:
         skill: great_axe
@@ -522,7 +526,12 @@ templates:
     species:       legendary_adamantoise
     type:          [notorious]
     spell_list_id: 24
-    skill_list_id: 330
+    skills:
+      - head_butt_turtle_1
+      - tortoise_stomp_1
+      - harden_shell_1
+      - earth_breath_1
+      - aqua_breath_1
     attributes:
       combat:
         skill: scythe
@@ -851,7 +860,13 @@ templates:
     species:       legendary_wyvern
     type:          [notorious]
     spell_list_id: 25
-    skill_list_id: 331
+    skills:
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
     attributes:
       combat:
         skill: scythe
@@ -904,7 +919,12 @@ templates:
     species:       legendary_roc
     type:          [notorious]
     spell_list_id: 27
-    skill_list_id: 333
+    skills:
+      - blind_vortex
+      - giga_scream
+      - dread_dive
+      - feather_barrier
+      - stormwind_403
     attributes:
       combat:
         skill: sword
@@ -966,7 +986,8 @@ templates:
     species:       golem
     type:          [notorious]
     spell_list_id: 494
-    skill_list_id: 422
+    skills:
+      - heavy_strike_ulli # Heavy Strike
     attributes:
       combat:
         skill: club

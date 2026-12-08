@@ -138,11 +138,13 @@ templates:
         type: [scripted]
 
   Shiva_Prime_TSTBI:
-    id:            7051
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 1179
+    id:           7051
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skills:
+      - axe_kick
+      - blizzard_ii
     attributes:
       combat:
         skill: great_axe

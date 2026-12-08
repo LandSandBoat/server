@@ -184,7 +184,9 @@ templates:
     id:            503
     species:       moblin
     spell_list_id: 564
-    skill_list_id: 2067
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
     attributes:
       combat:
         skill: axe
@@ -251,7 +253,9 @@ templates:
     id:            708
     species:       moblin
     spell_list_id: 565
-    skill_list_id: 2068
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
     attributes:
       combat:
         skill: sword
@@ -637,9 +641,12 @@ templates:
         handful_of_wyvern_scales: 0
 
   Spell_Spitter_Spilospok:
-    id:            3725
-    species:       moblin
-    skill_list_id: 2066
+    id:      3725
+    species: moblin
+    skills:
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
     attributes:
       combat:
         skill: katana

@@ -64,7 +64,11 @@ templates:
     species:       amphiptere
     type:          [notorious]
     spell_list_id: 231
-    skill_list_id: 884
+    skills:
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind # calamitouis_wind
+      - vermilion_wind # vermillion_wind
     attributes:
       combat:
         skill: club
@@ -124,10 +128,14 @@ templates:
         chunk_of_orobon_meat: 0
 
   Asanbosam:
-    id:            256
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 885
+    id:      256
+    species: bat
+    type:    [notorious]
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1 # suibsonics
+      - marrow_drain_1
     attributes:
       combat:
         skill: great_axe
@@ -352,10 +360,13 @@ templates:
         insect_wing: 0
 
   Cep-Kamuy:
-    id:            678
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 888
+    id:      678
+    species: orobon
+    type:    [notorious]
+    skills:
+      - hypnic_lamp # seismec_tail
+      - seismic_tail # hypnic_lamp
+      - leeching_current
     attributes:
       combat:
         skill: great_axe
@@ -781,10 +792,14 @@ templates:
         bird_egg:     0
 
   Funereal_Apkallu:
-    id:            1437
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 891
+    id:      1437
+    species: apkallu
+    type:    [notorious]
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      - wing_whirl
     attributes:
       combat:
         skill: hand_to_hand
@@ -876,10 +891,14 @@ templates:
         bat_wing: 0
 
   Gukumatz:
-    id:            1842
-    species:       peiste
-    type:          [notorious]
-    skill_list_id: 892
+    id:      1842
+    species: peiste
+    type:    [notorious]
+    skills:
+      - aqua_fortis
+      - regurgitation
+      - delta_thrust
+      - grim_glower
     attributes:
       combat:
         skill: great_axe
@@ -911,7 +930,10 @@ templates:
     species:       red_poroggo
     type:          [notorious]
     spell_list_id: 233
-    skill_list_id: 893
+    skills:
+      - water_bomb
+      - frog_cheer
+      - providence
     attributes:
       combat:
         skill: staff
@@ -965,10 +987,12 @@ templates:
         type: [scripted]
 
   Ironclad_Observer:
-    id:            2093
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 894
+    id:      2093
+    species: iron_giant
+    type:    [notorious]
+    skills:
+      - auger_smash
+      - area_bombardment
     attributes:
       combat:
         skill: dagger
@@ -990,10 +1014,19 @@ templates:
           item:   quint_spear
 
   Ironclad_Pulverizer:
-    id:            2094
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 895
+    id:      2094
+    species: iron_giant
+    type:    [notorious]
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - incinerator
+      - arm_cannon
+      - ballistic_kick
+      - scapula_beam
+      - eradicator
+      - auger_smash
+      - area_bombardment
     attributes:
       combat:
         skill: club
@@ -1021,10 +1054,12 @@ templates:
           item:   coin_of_wieldance
 
   Ironclad_Severer:
-    id:            2095
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 896
+    id:      2095
+    species: iron_giant
+    type:    [notorious]
+    skills:
+      - ballistic_kick
+      - scapula_beam
     attributes:
       combat:
         skill: great_sword
@@ -1055,10 +1090,14 @@ templates:
           item:   jewel_of_wieldance
 
   Jala:
-    id:            2139
-    species:       leviathan
-    type:          [notorious]
-    skill_list_id: 897
+    id:      2139
+    species: leviathan
+    type:    [notorious]
+    skills:
+      - water_iv
+      - spinning_dive
+      - grand_fall
+      - tidal_wave_1
     attributes:
       combat:
         skill: polearm
@@ -1097,8 +1136,14 @@ templates:
     species:       knight
     type:          [notorious]
     spell_list_id: 157
-    skill_list_id: 899
-    title:         kutharei_unhorser
+    skills:
+      - diabolic_claw
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      # - 2636 # Banneret_Charge (mob skill 2636 is not defined)
+    title: kutharei_unhorser
     attributes:
       combat:
         skill: dagger
@@ -1166,10 +1211,12 @@ templates:
         slice_of_hare_meat: 0
 
   Manohra:
-    id:            2553
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 900
+    id:      2553
+    species: bird
+    type:    [notorious]
+    skills:
+      - helldive_1
+      - damnation_dive_2
     attributes:
       combat:
         skill: great_axe
@@ -1239,10 +1286,13 @@ templates:
         type: [scripted]
 
   Minax_Bugard:
-    id:            2666
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 901
+    id:      2666
+    species: bugard
+    type:    [notorious]
+    skills:
+      - tusk
+      - heavy_bellow
+      # - 2643 # tyrant_tusk (mob skill 2643 is not defined)
     attributes:
       combat:
         skill: great_axe
@@ -1289,10 +1339,13 @@ templates:
         type: [scripted]
 
   Nehebkau:
-    id:            2819
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 902
+    id:      2819
+    species: raptor
+    type:    [notorious]
+    skills:
+      - foul_breath_1
+      - frost_breath_1
+      - thunderbolt_raptor # thunderbolt_breath
     attributes:
       combat:
         skill: dagger
@@ -1319,10 +1372,13 @@ templates:
           one_of: [unkai_seal_legs, raiders_seal_legs, creed_seal_legs, estoqueurs_seal_legs]
 
   Nonno:
-    id:            2905
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 903
+    id:      2905
+    species: mandragora
+    type:    [notorious]
+    skills:
+      - head_butt_1
+      - dream_flower_1
+      - scream_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -1349,10 +1405,11 @@ templates:
           one_of: [goetia_seal_legs, bale_seal_legs, iga_seal_legs, cirque_seal_legs]
 
   Npfundlwa:
-    id:            2918
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 904
+    id:      2918
+    species: rabbit
+    type:    [notorious]
+    skills:
+      - dust_cloud_1
     attributes:
       combat:
         skill: great_axe
@@ -1647,10 +1704,12 @@ templates:
         spider_web:              0
 
   Sirrush:
-    id:            3635
-    species:       ash_lizard
-    type:          [notorious]
-    skill_list_id: 905
+    id:      3635
+    species: ash_lizard
+    type:    [notorious]
+    skills:
+      - fireball_1
+      - snowball
     attributes:
       combat:
         skill: great_axe
@@ -1712,7 +1771,10 @@ templates:
     species:       bugard
     type:          [notorious]
     spell_list_id: 235
-    skill_list_id: 906
+    skills:
+      - awful_eye
+      - heavy_bellow
+      # - 2643 # tyrant_tusk (mob skill 2643 is not defined)
     attributes:
       combat:
         skill: staff

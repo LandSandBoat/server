@@ -808,10 +808,11 @@ templates:
           item:   rogetsurin
 
   Highlander_Lizard:
-    id:            5545
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 438
+    id:      5545
+    species: hill_lizard
+    type:    [notorious]
+    skills:
+      - plague_breath_1
     attributes:
       combat:
         skill:    scythe

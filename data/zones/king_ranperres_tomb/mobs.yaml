@@ -815,10 +815,12 @@ templates:
         bat_wing: 0
 
   Gwyllgi:
-    id:            5769
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 22
+    id:      5769
+    species: hound
+    type:    [notorious]
+    skills:
+      - poison_breath_hound
+      - methane_breath
     attributes:
       combat:
         skill: sword

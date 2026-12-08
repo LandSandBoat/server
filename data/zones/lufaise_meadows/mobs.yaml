@@ -636,10 +636,11 @@ templates:
         type: [scripted]
 
   Flockbock:
-    id:            4689
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 2000
+    id:      4689
+    species: ram
+    type:    [notorious]
+    skills:
+      - petribreath
     attributes:
       combat:
         skill: scythe

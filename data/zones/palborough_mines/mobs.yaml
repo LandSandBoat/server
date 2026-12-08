@@ -712,10 +712,11 @@ templates:
         slice_of_hare_meat: 0
 
   QuVho_Deathhurler:
-    id:            5420
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 397
+    id:      5420
+    species: quadav
+    type:    [notorious]
+    skills:
+      - ore_toss
     attributes:
       combat:
         skill: dagger

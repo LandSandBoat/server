@@ -880,10 +880,11 @@ templates:
         type: [scripted]
 
   Killer_Jonny:
-    id:            5889
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 362
+    id:      5889
+    species: cockatrice
+    type:    [notorious]
+    skills:
+      - sound_vacuum_cockatrice # sound_vacuum
     attributes:
       combat:
         skill: club
@@ -1146,10 +1147,12 @@ templates:
         handful_of_fish_scales:  0
 
   Tegmine:
-    id:            5425
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 400
+    id:      5425
+    species: crab
+    type:    [notorious]
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
     attributes:
       combat:
         skill: great_sword
@@ -1252,10 +1255,11 @@ templates:
         raptor_skin: 0
 
   Zmey_Gorynych:
-    id:            6835
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 2001
+    id:      6835
+    species: raptor
+    type:    [notorious]
+    skills:
+      - scythe_tail_1
     attributes:
       combat:
         skill: scythe

@@ -3,10 +3,11 @@
 templates:
 
   Aqrabuamelu:
-    id:            4705
-    species:       great_scorpion
-    type:          [notorious]
-    skill_list_id: 402
+    id:      4705
+    species: great_scorpion
+    type:    [notorious]
+    skills:
+      - cold_breath
     attributes:
       combat:
         skill: great_axe

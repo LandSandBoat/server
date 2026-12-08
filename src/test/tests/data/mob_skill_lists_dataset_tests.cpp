@@ -74,5 +74,5 @@ TEST_CASE("mob_skill_lists: reads the lists in data/mob_skill_lists.yaml", "[dat
     CHECK(jugHare.Skills.empty());
     CHECK(jugHare.Abilities == std::vector<uint16>{ 672, 673, 674, 735 });
 
-    CHECK(findList(lists, xi::MobSkillList::Ankabut).Skills.empty());
+    CHECK(findList(lists, xi::MobSkillList::NmCorpselights).Skills.empty());
 }

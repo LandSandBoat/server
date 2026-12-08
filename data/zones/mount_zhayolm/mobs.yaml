@@ -7,7 +7,11 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 298
+    skills:
+      # - 256 # mob skill 256 is not defined
+      - wind_breath
+      - body_slam
+      - heavy_stomp
     attributes:
       combat:
         skill: staff
@@ -141,10 +145,16 @@ templates:
         type: [scripted]
 
   Brass_Borer:
-    id:            524
-    species:       wamouracampa
-    type:          [notorious]
-    skill_list_id: 289
+    id:      524
+    species: wamouracampa
+    type:    [notorious]
+    skills:
+      - amber_scutum
+      - vitriolic_spray
+      - thermal_pulse
+      - cannonball
+      - heat_barrier
+      - vitriolic_shower
     attributes:
       combat:
         skill: scythe
@@ -262,10 +272,15 @@ templates:
     content: wotg
 
   Claret:
-    id:            738
-    species:       scum
-    type:          [notorious]
-    skill_list_id: 290
+    id:      738
+    species: scum
+    type:    [notorious]
+    skills:
+      - fluid_spread
+      - digest
+      - mucus_spread # Mucous_Spread
+      - epoxy_spread
+      - fluid_toss_claret
     attributes:
       combat:
         skill: great_axe
@@ -515,10 +530,11 @@ templates:
           item:   hanzo_tekko
 
   Fahrafahr_the_Bloodied:
-    id:            6750
-    species:       destroyer
-    type:          [notorious]
-    skill_list_id: 1198
+    id:      6750
+    species: destroyer
+    type:    [notorious]
+    skills:
+      - drop_hammer
     attributes:
       combat:
         skill: great_axe
@@ -933,10 +949,12 @@ templates:
         jadagna_-1: 0
 
   Ignamoth:
-    id:            5843
-    species:       wamoura
-    type:          [notorious]
-    skill_list_id: 1006
+    id:      5843
+    species: wamoura
+    type:    [notorious]
+    skills:
+      - erratic_flutter
+      - fire_break
     attributes:
       combat:
         skill: scythe
@@ -967,7 +985,11 @@ templates:
     species:       plated_troll
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 308
+    skills:
+      - rock_smash
+      - diamondhide
+      - enervation
+      - quake_stomp
     attributes:
       combat:
         skill: dagger
@@ -1191,7 +1213,13 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 139
-    skill_list_id: 314
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      - gates_of_hades
     attributes:
       combat:
         skill: dagger

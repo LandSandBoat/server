@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <limits>
 #include <variant>
 
 #include "packets/char_status.h"
@@ -104,8 +105,9 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, xi::data::MobSkillListData>         g_MobSkillLists;  // Mob skill lists from data/mob_skill_lists.yaml
-xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
+HashMap<uint16, xi::data::MobSkillListData>         g_MobSkillLists;        // Mob skill lists from data/mob_skill_lists.yaml, then templates with their own skills
+uint16                                              g_NextMobSkillListId{}; // ID for the next template list, above every list in the file
+xi::data::AnimationLocks                            g_AnimationLocks;       // Caster lock per animation, for mob skills resolved when they finish
 
 auto findMobSkillList(const uint16 listId) -> const xi::data::MobSkillListData&
 {
@@ -298,6 +300,7 @@ void LoadMobSkillsList()
     {
         const auto listId = std::to_underlying(list.Id);
         g_MobSkillLists.emplace(listId, std::move(list));
+        g_NextMobSkillListId = std::max<uint16>(g_NextMobSkillListId, listId + 1);
     }
 }
 
@@ -537,6 +540,24 @@ auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 auto GetMobSkillListAbilities(const uint16 listId) -> const std::vector<uint16>&
 {
     return findMobSkillList(listId).Abilities;
+}
+
+// Gives a template's own skills a list ID, so the SKILL_LIST mob mod can point at them.
+// Only the main thread may call this: the main thread also reads the lists.
+auto AddMobSkillList(std::vector<xi::MobSkill> skills) -> uint16
+{
+    if (g_NextMobSkillListId == std::numeric_limits<uint16>::max())
+    {
+        ShowCritical("AddMobSkillList: no mob skill list IDs are left");
+        std::exit(-1);
+    }
+
+    const auto listId = g_NextMobSkillListId++;
+    g_MobSkillLists.emplace(listId, xi::data::MobSkillListData{
+                                        .Id     = static_cast<xi::MobSkillList>(listId),
+                                        .Skills = std::move(skills),
+                                    });
+    return listId;
 }
 
 auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>

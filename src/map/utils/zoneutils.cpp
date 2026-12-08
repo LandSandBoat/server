@@ -26,6 +26,7 @@
 #include "ai/ai_container.h"
 #include "aman.h"
 #include "battlefield.h"
+#include "battleutils.h"
 #include "campaign_system.h"
 #include "common/logging.h"
 #include "common/synchronized.h"
@@ -994,6 +995,23 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
     for (const auto& [zoneId, records] : std::views::zip(zonesIdsToLoad, parsed))
     {
         luautils::PopulateIDLookupsByZone(zoneId, { records.Npcs, records.Mobs });
+    }
+
+    // A template with its own skills gets a list ID here, on the main thread, before the workers insert its mobs.
+    for (auto& records : parsed)
+    {
+        if (!records.Mobs)
+        {
+            continue;
+        }
+
+        for (auto& [name, mobTemplate] : records.Mobs->Templates)
+        {
+            if (!mobTemplate.Skills.empty())
+            {
+                mobTemplate.SkillList = battleutils::AddMobSkillList(mobTemplate.Skills);
+            }
+        }
     }
 
     // Regions come first: a spawn joins one by name, so they have to exist before mobs load.

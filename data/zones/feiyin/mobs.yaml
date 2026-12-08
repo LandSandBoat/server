@@ -655,10 +655,11 @@ templates:
         respawn: 300
 
   Mind_Hoarder:
-    id:            5765
-    species:       magic_pot
-    type:          [notorious]
-    skill_list_id: 2016
+    id:      5765
+    species: magic_pot
+    type:    [notorious]
+    skills:
+      - mind_drain
     attributes:
       combat:
         skill: scythe

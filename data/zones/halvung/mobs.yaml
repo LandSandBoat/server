@@ -237,10 +237,11 @@ templates:
         type: [scripted]
 
   Copper_Borer:
-    id:            5209
-    species:       wamouracampa
-    type:          [notorious]
-    skill_list_id: 2002
+    id:      5209
+    species: wamouracampa
+    type:    [notorious]
+    skills:
+      - thermal_pulse
     attributes:
       combat:
         skill: scythe

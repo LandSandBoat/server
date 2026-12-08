@@ -198,10 +198,11 @@ templates:
         bugbear_mask: 0
 
   Bugbear_Muscleman:
-    id:            563
-    species:       bugbear
-    type:          [notorious]
-    skill_list_id: 1169
+    id:      563
+    species: bugbear
+    type:    [notorious]
+    skills:
+      - earth_shock
     attributes:
       combat:
         skill: hand_to_hand

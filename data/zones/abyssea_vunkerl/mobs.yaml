@@ -35,10 +35,12 @@ templates:
         demon_horn:  0
 
   Armillaria:
-    id:            245
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 908
+    id:      245
+    species: funguar
+    type:    [notorious]
+    skills:
+      - silence_gas_1
+      - dark_spore_1
     attributes:
       combat:
         skill: club
@@ -65,10 +67,13 @@ templates:
           one_of: [ravagers_seal_feet, lancers_seal_feet, raiders_seal_feet, charis_seal_feet]
 
   Ayravata:
-    id:            308
-    species:       marid
-    type:          [notorious]
-    skill_list_id: 909
+    id:      308
+    species: marid
+    type:    [notorious]
+    skills:
+      - barrier_tusk
+      - onrush # silence gas
+      - voracious_trunk
     attributes:
       combat:
         skill: great_axe
@@ -170,7 +175,11 @@ templates:
     species:       taurus
     type:          [notorious]
     spell_list_id: 245
-    skill_list_id: 910
+    skills:
+      - apocalyptic_ray
+      # - 2389 # Lethal Triclip (mob skill 2389 is not defined)
+      # - 2533 # Lithic Ray (mob skill 2533 is not defined)
+      # - 2640 # Ruinous Scythe (mob skill 2640 is not defined)
     attributes:
       combat:
         skill: staff
@@ -216,7 +225,9 @@ templates:
     species:       djinn
     type:          [notorious]
     spell_list_id: 246
-    skill_list_id: 911
+    skills:
+      - dark_wave
+      # - 2220 # Tartarean_Storm (mob skill 2220 is not defined)
     attributes:
       combat:
         skill: staff
@@ -391,10 +402,13 @@ templates:
         type: [scripted]
 
   Div-e_Sepid:
-    id:            1053
-    species:       imp
-    type:          [notorious]
-    skill_list_id: 912
+    id:      1053
+    species: imp
+    type:    [notorious]
+    skills:
+      # - bugle_call
+      - grating_tantara
+      - stifling_tantara
     attributes:
       combat:
         skill: great_axe
@@ -435,7 +449,13 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 247
-    skill_list_id: 929
+    skills:
+      - hellsnap
+      - hellclap
+      - cackle
+      - necrobane
+      - necropurge
+      - bilgestorm
     attributes:
       combat:
         skill: staff
@@ -487,7 +507,10 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 248
-    skill_list_id: 913
+    skills:
+      - hellclap
+      - cackle
+      - bilgestorm
     attributes:
       combat:
         skill: staff
@@ -650,7 +673,11 @@ templates:
     species:       ramuh
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 914
+    skills:
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
+      - judgment_bolt_1
     attributes:
       combat:
         skill: staff
@@ -730,7 +757,11 @@ templates:
     species:       opo_opo
     type:          [notorious]
     spell_list_id: 249
-    skill_list_id: 916
+    skills:
+      - spinning_claw
+      - claw_storm
+      - magic_fruit
+      # - vacant_gaze
     attributes:
       combat:
         skill: staff
@@ -806,7 +837,9 @@ templates:
     species:       pugil
     type:          [notorious]
     spell_list_id: 250
-    skill_list_id: 917
+    skills:
+      - aqua_ball
+      - recoil_dive_1
     attributes:
       combat:
         skill: axe
@@ -862,7 +895,8 @@ templates:
     species:       sea_monk
     type:          [notorious]
     spell_list_id: 251
-    skill_list_id: 919
+    skills:
+      - maelstrom_1
     attributes:
       combat:
         skill: staff
@@ -971,7 +1005,11 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 252
-    skill_list_id: 920
+    skills:
+      - mind_blast
+      # - immortal_mind # Immortal Shield
+      # - immortal_shield # Immortal_Mind
+      # - reprobation
     attributes:
       combat:
         skill: staff
@@ -1000,7 +1038,10 @@ templates:
     species:       monoceros
     type:          [notorious]
     spell_list_id: 257
-    skill_list_id: 921
+    skills:
+      - lightning_spear
+      - damsel_memento
+      - rampant_stance
     attributes:
       combat:
         skill: staff
@@ -1058,10 +1099,12 @@ templates:
           item:   jewel_of_ardor
 
   Khalkotaur:
-    id:            2218
-    species:       taurus
-    type:          [notorious]
-    skill_list_id: 922
+    id:      2218
+    species: taurus
+    type:    [notorious]
+    skills:
+      - mow_1
+      - apocalyptic_ray
     attributes:
       combat:
         skill: hand_to_hand
@@ -1096,7 +1139,10 @@ templates:
     species:       vampyr
     type:          [notorious]
     spell_list_id: 253
-    skill_list_id: 923
+    skills:
+      - decollation
+      - heliovoid
+      - wings_of_gehenna
     attributes:
       combat:
         skill: staff
@@ -1307,10 +1353,13 @@ templates:
         type: [scripted]
 
   Quasimodo:
-    id:            3278
-    species:       gargouille
-    type:          [notorious]
-    skill_list_id: 925
+    id:      3278
+    species: gargouille
+    type:    [notorious]
+    skills:
+      - terror_eye
+      - bloody_claw
+      # - shadow_burst
     attributes:
       combat:
         skill: great_axe
@@ -1340,7 +1389,13 @@ templates:
     species:       tiger
     type:          [notorious]
     spell_list_id: 255
-    skill_list_id: 926
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      # - crossthrash_1
+      # - predatory_glare_2
+      # - disorienting_waul
     attributes:
       combat:
         skill: staff
@@ -1497,8 +1552,11 @@ templates:
     species:       ruszor
     type:          [notorious]
     spell_list_id: 256
-    skill_list_id: 927
-    title:         sedna_tuskbreaker
+    skills:
+      - aqua_blast
+      - hydro_wave
+      # - hydro_wave # Hydro Blast not in Topaz/Custom skill list http://ffxi.gamerescape.com/wiki/Hydro_Blast
+    title: sedna_tuskbreaker
     attributes:
       combat:
         skill: staff
@@ -1534,10 +1592,14 @@ templates:
           item:   card_of_ardor
 
   Seps:
-    id:            3547
-    species:       puk
-    type:          [notorious]
-    skill_list_id: 928
+    id:      3547
+    species: puk
+    type:    [notorious]
+    skills:
+      - wind_shear
+      - obfuscate
+      - ill_wind
+      # - 2644 # Somnial Durance (mob skill 2644 is not defined)
     attributes:
       combat:
         skill: great_axe

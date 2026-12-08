@@ -914,10 +914,14 @@ templates:
       steal: ordelle_bronzepiece
 
   Fire_Pukis:
-    id:            1344
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2074
+    id:      1344
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -3504,10 +3508,14 @@ templates:
       steal: one_byne_bill
 
   Petro_Pukis:
-    id:            3122
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2077
+    id:      3122
+    species: dragon
+    type:    [notorious]
+    skills:
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
     attributes:
       combat:
         skill: staff
@@ -3579,10 +3587,14 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Poison_Pukis:
-    id:            3167
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2075
+    id:      3167
+    species: dragon
+    type:    [notorious]
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -7234,10 +7246,14 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Wind_Pukis:
-    id:            4351
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2076
+    id:      4351
+    species: dragon
+    type:    [notorious]
+    skills:
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff

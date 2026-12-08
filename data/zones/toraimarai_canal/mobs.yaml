@@ -714,10 +714,11 @@ templates:
         bat_wing: 0
 
   Konjac:
-    id:            5552
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 111
+    id:      5552
+    species: slime
+    type:    [notorious]
+    skills:
+      - digest
     attributes:
       combat:
         skill: scythe

@@ -1158,10 +1158,11 @@ templates:
     content: asa
 
   Huwasi:
-    id:            4572
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 420
+    id:      4572
+    species: golem
+    type:    [notorious]
+    skills:
+      - crystal_rain_1
     attributes:
       combat:
         skill: club

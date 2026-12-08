@@ -757,10 +757,16 @@ templates:
         type: [scripted]
 
   Lady_Lilith:
-    id:            2316
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 473
+    id:      2316
+    species: humes
+    type:    [notorious, battlefield]
+    skills:
+      - dark_thorn
+      - petaline_tempest
+      - durance_whip
+      - subjugating_slash
+      - fatal_allure
+      - moonlight_veil
     attributes:
       combat:
         skill: dagger

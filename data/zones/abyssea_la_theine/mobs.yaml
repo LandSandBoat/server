@@ -3,10 +3,13 @@
 templates:
 
   Adamastor:
-    id:            47
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 809
+    id:      47
+    species: gigas
+    type:    [notorious]
+    skills:
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed # power attack
     attributes:
       combat:
         skill: club
@@ -28,10 +31,14 @@ templates:
           item:   nifty_mantle
 
   Akash:
-    id:            76
-    species:       carbuncle
-    type:          [notorious]
-    skill_list_id: 808
+    id:      76
+    species: carbuncle
+    type:    [notorious]
+    skills:
+      - poison_nails
+      - shining_ruby
+      - glittering_ruby
+      - meteorite
     attributes:
       combat:
         skill: great_axe
@@ -84,7 +91,9 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 176
-    skill_list_id: 810
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
     attributes:
       combat:
         skill: staff
@@ -208,11 +217,19 @@ templates:
         bunch_of_pamamas: 0
 
   Briareus:
-    id:            530
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 811
-    title:         briareus_feller
+    id:      530
+    species: gigas
+    type:    [notorious]
+    skills:
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_armed_1 # power attack weapon
+      - trebuchet_2
+      # - 2253 # Meikyo Shisui (mob skill 2253 is not defined)
+      - mercurial_strike
+      - mercurial_strike_2577
+      - colossal_slam
+    title: briareus_feller
     attributes:
       combat:
         skill: great_katana
@@ -350,10 +367,13 @@ templates:
           item:   teutates_subligar
 
   Chasmic_Hornet:
-    id:            699
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 814
+    id:      699
+    species: yellow_bee
+    type:    [notorious]
+    skills:
+      - pollen
+      # - frenzy_pollen
+      # - 2608 # terminal sting (mob skill 2608 is not defined)
     attributes:
       combat:
         skill: hand_to_hand
@@ -475,10 +495,13 @@ templates:
         square_of_wool_cloth: 0
 
   Dozing_Dorian:
-    id:            1095
-    species:       karakul
-    type:          [notorious]
-    skill_list_id: 815
+    id:      1095
+    species: karakul
+    type:    [notorious]
+    skills:
+      - sheep_charge_1
+      - rage_2
+      - feeble_bleat
     attributes:
       combat:
         skill: great_axe
@@ -875,10 +898,13 @@ templates:
         limule_pincer: 0
 
   Grandgousier:
-    id:            1785
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 816
+    id:      1785
+    species: gigas
+    type:    [notorious]
+    skills:
+      - catapult
+      - lightning_roar
+      - trebuchet_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -973,10 +999,17 @@ templates:
         square_of_wool_cloth: 0
 
   Hadhayosh:
-    id:            1872
-    species:       elasmoth
-    type:          [notorious]
-    skill_list_id: 817
+    id:      1872
+    species: elasmoth
+    type:    [notorious]
+    skills:
+      - wild_horn
+      - thunderbolt_behemoth # thunderbolt
+      - flame_armor
+      - howl_behemoth
+      # - 2390 # accursed armor (mob skill 2390 is not defined)
+      - amnesic_blast
+      - ecliptic_meteor
     attributes:
       combat:
         skill: great_axe
@@ -1143,10 +1176,15 @@ templates:
           item:   tyrfing
 
   Keesha_Poppo:
-    id:            2204
-    species:       opo_opo
-    type:          [notorious]
-    skill_list_id: 818
+    id:      2204
+    species: opo_opo
+    type:    [notorious]
+    # NOTE: "Meteor" is spell not skill (verified via youtube video) and is cast at 20% and 5% (via script, not spell-List)
+    skills:
+      - spinning_claw
+      - claw_storm
+      - magic_fruit
+      # - vacant_gaze
     attributes:
       combat:
         skill: sword
@@ -1200,10 +1238,12 @@ templates:
           item:   sharpeye_mantle
 
   Lugarhoo:
-    id:            2446
-    species:       gnole
-    type:          [notorious]
-    skill_list_id: 819
+    id:      2446
+    species: gnole
+    type:    [notorious]
+    skills:
+      - fevered_pitch
+      - call_of_the_moon_up # call of the moon
     attributes:
       combat:
         skill: hand_to_hand
@@ -1258,10 +1298,13 @@ templates:
         gnole_claw: 0
 
   Mangy-tailed_Marvin:
-    id:            2549
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 820
+    id:      2549
+    species: rabbit
+    type:    [notorious]
+    skills:
+      - foot_kick_1
+      - whirl_claws_1
+      - wild_carrot_1
     attributes:
       combat:
         skill: dagger
@@ -1319,7 +1362,8 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 180
-    skill_list_id: 821
+    skills:
+      - full_force_blow
     attributes:
       combat:
         skill: staff
@@ -1350,10 +1394,12 @@ templates:
           item:   aoidos_belt
 
   Megantereon:
-    id:            2611
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 822
+    id:      2611
+    species: tiger
+    type:    [notorious]
+    skills:
+      - roar_1
+      # - disorienting_waul
     attributes:
       combat:
         skill: great_axe
@@ -1402,10 +1448,14 @@ templates:
           item:   mavi_scarf
 
   Nguruvilu:
-    id:            2836
-    species:       puk
-    type:          [notorious]
-    skill_list_id: 823
+    id:      2836
+    species: puk
+    type:    [notorious]
+    skills:
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - ill_wind
     attributes:
       combat:
         skill: great_axe
@@ -1433,7 +1483,14 @@ templates:
     species:       yovra
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 824
+    skills:
+      - vitriolic_barrage
+      - primal_drill
+      - concussive_oscillation
+      - ion_shower
+      # - torrential_torment
+      - asthenic_fog
+      # - fluorescence # flourescence
     attributes:
       combat:
         skill: sword
@@ -1469,10 +1526,12 @@ templates:
           item:   yovra_organ
 
   Pantagruel:
-    id:            3091
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 825
+    id:      3091
+    species: gigas
+    type:    [notorious]
+    skills:
+      - ice_roar_1
+      # - 2367 # moribund hack (mob skill 2367 is not defined)
     attributes:
       combat:
         skill: hand_to_hand
@@ -1533,10 +1592,11 @@ templates:
         agaricus_mushroom: 0
 
   Piasa:
-    id:            3134
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 826
+    id:      3134
+    species: bird
+    type:    [notorious]
+    skills:
+      - damnation_dive_ghrah
     attributes:
       combat:
         skill: great_axe
@@ -1620,7 +1680,9 @@ templates:
     species:       green_poroggo
     type:          [notorious]
     spell_list_id: 182
-    skill_list_id: 827
+    skills:
+      - frog_song
+      - water_bomb
     attributes:
       combat:
         skill: staff
@@ -1842,7 +1904,11 @@ templates:
     species:       funguar
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 828
+    skills:
+      - frogkick_1
+      - queasyshroom_1 # queazyshroom
+      - numbshroom_1
+      # - agaricus
     attributes:
       combat:
         skill: scythe
@@ -1865,10 +1931,12 @@ templates:
           item:   cognizant_belt
 
   Trudging_Thomas:
-    id:            4043
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 829
+    id:      4043
+    species: ram
+    type:    [notorious]
+    skills:
+      # - 0 # Doom Bleat missing from mob_skills.sql in Topaz -- Doom Bleat which is roughly 50% HP down. HP down effect can be erased (mob skill 0 is not defined)
+      - ram_charge
     attributes:
       combat:
         skill: great_axe

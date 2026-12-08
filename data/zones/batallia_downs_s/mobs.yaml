@@ -494,10 +494,11 @@ templates:
         type: [scripted]
 
   Chaneque:
-    id:            5546
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 496
+    id:      5546
+    species: mandragora
+    type:    [notorious]
+    skills:
+      - pedal_pirouette
     attributes:
       combat:
         skill: hand_to_hand

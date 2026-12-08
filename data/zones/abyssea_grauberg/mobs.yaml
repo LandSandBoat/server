@@ -27,10 +27,14 @@ templates:
         type: [scripted]
 
   Alfard:
-    id:            83
-    species:       alfard
-    type:          [notorious]
-    skill_list_id: 976
+    id:      83
+    species: alfard
+    type:    [notorious]
+    skills:
+      - pyric_blast
+      - polar_blast
+      - serpentine_tail
+      - nerve_gas
     attributes:
       combat:
         skill: great_axe
@@ -100,7 +104,10 @@ templates:
     species:       chariot
     type:          [notorious]
     spell_list_id: 281
-    skill_list_id: 978
+    skills:
+      - inertia_stream
+      - discharge
+      - discoid # PW_Discoid
     attributes:
       combat:
         skill: staff
@@ -148,7 +155,12 @@ templates:
     species:       black_wyrm
     type:          [notorious]
     spell_list_id: 282
-    skill_list_id: 979
+    skills:
+      - cyclone_wing_1
+      - spike_flail_6
+      - sable_breath_1
+      # - 2696 # Baleful_Roar (mob skill 2696 is not defined)
+      # - 2697 # Infinite_Terror (mob skill 2697 is not defined)
     attributes:
       combat:
         skill: staff
@@ -314,10 +326,15 @@ templates:
         type: [scripted]
 
   Deelgeed:
-    id:            950
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 982
+    id:      950
+    species: bugard
+    type:    [notorious]
+    skills:
+      - tail_roll
+      - scutum
+      - awful_eye
+      # - 2643 # Tyrant_Tusk (mob skill 2643 is not defined)
+      # - 2695 # Torment_Tusk (mob skill 2695 is not defined)
     attributes:
       combat:
         skill: great_axe
@@ -404,7 +421,12 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 284
-    skill_list_id: 983
+    skills:
+      - frypan_1
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
+      - goblin_rush_2
     attributes:
       combat:
         skill: sword
@@ -453,7 +475,10 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 285
-    skill_list_id: 984
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+      # - 2694 # Cyclonic_Blight (mob skill 2694 is not defined)
     attributes:
       combat:
         skill: staff
@@ -490,10 +515,18 @@ templates:
           item:   jewel_of_ardor
 
   Gamayun:
-    id:            1455
-    species:       garuda
-    type:          [notorious]
-    skill_list_id: 37
+    id:      1455
+    species: garuda
+    type:    [notorious]
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
     attributes:
       combat:
         skill: great_axe
@@ -740,10 +773,15 @@ templates:
           one_of: [ravagers_seal_hands, raiders_seal_hands, lancers_seal_hands, charis_seal_hands]
 
   Ironclad_Sunderer:
-    id:            2097
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 986
+    id:      2097
+    species: iron_giant
+    type:    [notorious]
+    skills:
+      - turbine_cyclone
+      - seismic_impact
+      - incinerator
+      - arm_cannon
+      - scapula_beam
     attributes:
       combat:
         skill: great_sword
@@ -770,10 +808,14 @@ templates:
           one_of: [creed_seal_body, ferine_seal_body, sylvan_seal_body, charis_seal_body]
 
   Jaculus:
-    id:            2122
-    species:       puk
-    type:          [notorious]
-    skill_list_id: 987
+    id:      2122
+    species: puk
+    type:    [notorious]
+    skills:
+      - crosswind
+      - wind_shear
+      - zephyr_mantle
+      - ill_wind
     attributes:
       combat:
         skill: dagger
@@ -837,7 +879,10 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 287
-    skill_list_id: 988
+    skills:
+      - zephyr_arrow
+      - lethe_arrows
+      - cyclonic_torrent
     attributes:
       combat:
         skill: dagger
@@ -897,10 +942,11 @@ templates:
           item:   acinaces
 
   Melo_Melo:
-    id:            2613
-    species:       uragnite
-    type:          [notorious]
-    skill_list_id: 989
+    id:      2613
+    species: uragnite
+    type:    [notorious]
+    skills:
+      - venom_shell_2
     attributes:
       combat:
         skill: great_axe
@@ -935,7 +981,17 @@ templates:
     species:       ajattara
     type:          [notorious]
     spell_list_id: 288
-    skill_list_id: 990
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      # - blizzard_breath
+      # - thunder_breath
+      - chaos_breath
+      # - 2222 # Hurricane_Breath (mob skill 2222 is not defined)
     attributes:
       combat:
         skill: staff
@@ -996,10 +1052,15 @@ templates:
         respawn: 300
 
   Ningishzida:
-    id:            2887
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 991
+    id:      2887
+    species: hydra
+    type:    [notorious]
+    skills:
+      - pyric_bulwark
+      - polar_bulwark
+      - barofield
+      - trembling
+      - serpentine_tail
     attributes:
       combat:
         skill: great_axe
@@ -1141,8 +1202,12 @@ templates:
     species:       bishop
     type:          [notorious]
     spell_list_id: 163
-    skill_list_id: 992
-    title:         raja_regicide
+    skills:
+      - stygian_cyclone
+      - stygian_sphere
+      - malign_invocation
+      - royal_decree
+    title: raja_regicide
     attributes:
       combat:
         skill: staff
@@ -1440,7 +1505,8 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 291
-    skill_list_id: 995
+    skills:
+      - autumn_breeze
     attributes:
       combat:
         skill: staff

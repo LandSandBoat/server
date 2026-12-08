@@ -1712,10 +1712,13 @@ templates:
           item:   taurus_wing
 
   Graoully:
-    id:            1790
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2085
+    id:      1790
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - voidsong_1
+      - nullsong
     attributes:
       combat:
         skill: staff
@@ -3151,9 +3154,13 @@ templates:
         type: [scripted]
 
   Shadowsoul_Devourer:
-    id:            3572
-    species:       dahak
-    skill_list_id: 2086
+    id:      3572
+    species: dahak
+    skills:
+      - flame_breath
+      - body_slam
+      - thornsong_1
+      - nullsong
     attributes:
       combat:
         skill: staff

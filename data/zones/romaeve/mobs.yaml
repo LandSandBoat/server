@@ -350,10 +350,11 @@ templates:
         magic_pot_shard: 0
 
   Martinet:
-    id:            5426
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 401
+    id:      5426
+    species: doll
+    type:    [notorious]
+    skills:
+      - blitzstrahl
     attributes:
       combat:
         skill: staff
@@ -531,10 +532,11 @@ templates:
         golem_shard:          0
 
   Nargun:
-    id:            5842
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 1005
+    id:      5842
+    species: golem
+    type:    [notorious]
+    skills:
+      - thunder_break_1
     attributes:
       combat:
         skill: club

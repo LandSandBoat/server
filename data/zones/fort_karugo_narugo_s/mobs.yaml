@@ -1005,10 +1005,11 @@ templates:
           item:   earth_cluster
 
   Emela-ntouka:
-    id:            4706
-    species:       ash_lizard
-    type:          [notorious]
-    skill_list_id: 1199
+    id:      4706
+    species: ash_lizard
+    type:    [notorious]
+    skills:
+      - blockhead_1
     attributes:
       combat:
         skill: scythe
@@ -1620,10 +1621,16 @@ templates:
         type: [scripted]
 
   Kirtimukha:
-    id:            2268
-    species:       rafflesia
-    type:          [notorious]
-    skill_list_id: 806
+    id:      2268
+    species: rafflesia
+    type:    [notorious]
+    skills:
+      - seedspray
+      - viscid_emission
+      - rotten_stench
+      - floral_bouquet
+      # - bloody_caress
+      # - 2169 # Soothing Aroma (mob skill 2169 is not defined)
     attributes:
       combat:
         skill: scythe

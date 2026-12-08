@@ -71,10 +71,11 @@ templates:
         type: [scripted]
 
   Bashe:
-    id:            6583
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 1142
+    id:      6583
+    species: hill_lizard
+    type:    [notorious]
+    skills:
+      - baleful_gaze_lizard # Baleful Gaze
     attributes:
       combat:
         skill: scythe

@@ -121,11 +121,19 @@ templates:
         vial_of_bird_blood:     0
 
   Bloodsucker_NM:
-    id:            5138
-    display_name:  Bloodsucker
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 369
+    id:           5138
+    display_name: Bloodsucker
+    species:      leech
+    type:         [notorious]
+    skills:
+      - suction
+      - acid_mist
+      - sand_breath
+      - drainkiss
+      - regeneration
+      - tp_drainkiss
+      - mp_drainkiss
+      - brain_drain
     attributes:
       combat:
         skill: scythe

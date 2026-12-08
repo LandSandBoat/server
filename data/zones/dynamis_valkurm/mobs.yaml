@@ -190,10 +190,15 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Fairy_Ring:
-    id:            1281
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 2009
+    id:      1281
+    species: funguar
+    type:    [notorious]
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - silence_gas_1
+      - dark_spore_1
+      - frogkick_2
     attributes:
       combat:
         skill: club

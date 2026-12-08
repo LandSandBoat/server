@@ -531,10 +531,14 @@ templates:
         type: [scripted]
 
   Hraun_Dragon:
-    id:            5176
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2087
+    id:      5176
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - petro_eyes
+      - voidsong_1
     attributes:
       combat:
         skill: staff

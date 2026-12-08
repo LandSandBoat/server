@@ -109,10 +109,14 @@ templates:
     allegiance: player
 
   Khimaira_13:
-    id:            2221
-    species:       khimaira
-    type:          [battlefield]
-    skill_list_id: 779
+    id:      2221
+    species: khimaira
+    type:    [battlefield]
+    skills:
+      - tenebrous_mist # TP is reset to 0.
+      - thunderstrike # AoE DMG + Stun. Removes Utsusemi.
+      - tourbillion # AoE DMG + Knockback. Removes Utsusemi.
+      - dreadstorm # AoE DMG + terrorize. Removes Utsusemi.
     attributes:
       combat:
         skill: scythe
@@ -182,7 +186,12 @@ templates:
     species:       flan
     type:          [notorious, battlefield]
     spell_list_id: 507
-    skill_list_id: 416
+    skills:
+      - amplification
+      - boiling_point
+      - xenoglossia
+      - amorphic_spikes
+      - amorphic_scythe
     attributes:
       combat:
         skill: staff

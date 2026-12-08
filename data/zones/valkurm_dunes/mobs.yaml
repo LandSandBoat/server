@@ -89,7 +89,12 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 75
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
     attributes:
       combat:
         skill: great_sword
@@ -1422,10 +1427,11 @@ templates:
           item:   revival_tree_root
 
   Metal_Shears:
-    id:            5738
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 773
+    id:      5738
+    species: crab
+    type:    [notorious]
+    skills:
+      - metallic_body_1
     attributes:
       combat:
         skill: great_sword

@@ -111,11 +111,13 @@ templates:
         type: [scripted]
 
   Ifrit_Prime_TSTBF:
-    id:            7052
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 1180
+    id:           7052
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skills:
+      - punch
+      - fire_ii
     attributes:
       combat:
         skill: axe

@@ -449,10 +449,12 @@ templates:
         hp: 3990
 
   Dragonian_Berzerker:
-    id:            1100
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2072
+    id:      1100
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - body_slam
+      - heavy_stomp
     attributes:
       combat:
         skill: staff
@@ -477,7 +479,10 @@ templates:
     species:       dragon
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 2073
+    skills:
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
     attributes:
       combat:
         skill: staff
@@ -545,10 +550,13 @@ templates:
         type: [scripted]
 
   Evil_Oscar:
-    id:            1265
-    species:       morbol
-    type:          [notorious, battlefield]
-    skill_list_id: 1157
+    id:      1265
+    species: morbol
+    type:    [notorious, battlefield]
+    skills:
+      - impale_bind # Impale (Bind effect)
+      - vampiric_lash
+      - sweet_breath
     attributes:
       combat:
         skill: scythe
@@ -574,10 +582,13 @@ templates:
         base_damage_multiplier: 150
 
   Fighting_Sheep:
-    id:            1337
-    species:       sheep
-    type:          [notorious, battlefield]
-    skill_list_id: 702
+    id:      1337
+    species: sheep
+    type:    [notorious, battlefield]
+    skills:
+      - lamb_chop_1
+      - rage_1
+      - sheep_song_1
     attributes:
       speed: 60
       combat:
@@ -602,10 +613,15 @@ templates:
         hp: 5400
 
   Gerjis:
-    id:            1500
-    species:       tiger
-    type:          [notorious, battlefield]
-    skill_list_id: 497
+    id:      1500
+    species: tiger
+    type:    [notorious, battlefield]
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      - gerjis_grip
+      # - crossthrash_2
     attributes:
       combat:
         skill: scythe
@@ -679,10 +695,11 @@ templates:
         type: [scripted]
 
   Houndfly:
-    id:            1993
-    species:       fly
-    type:          [battlefield]
-    skill_list_id: 374
+    id:      1993
+    species: fly
+    type:    [battlefield]
+    skills:
+      - venom_1
     attributes:
       combat:
         skill: polearm

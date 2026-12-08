@@ -362,10 +362,11 @@ templates:
           item:   kung_fu_shoes
 
   Calchas:
-    id:            5862
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 934
+    id:      5862
+    species: scorpion
+    type:    [notorious]
+    skills:
+      - venom_storm_1
     attributes:
       combat:
         skill: scythe
@@ -427,10 +428,11 @@ templates:
           item:   sprig_of_papaka_grass
 
   Dahu:
-    id:            6849
-    species:       manticore
-    type:          [notorious]
-    skill_list_id: 419
+    id:      6849
+    species: manticore
+    type:    [notorious]
+    skills:
+      - great_sandstorm_1
     attributes:
       combat:
         skill: scythe
@@ -993,11 +995,14 @@ templates:
         type: [scripted]
 
   King_Vinegarroon:
-    id:            2262
-    species:       great_scorpion
-    type:          [notorious]
-    skill_list_id: 274
-    title:         vinegar_evaporator
+    id:      2262
+    species: great_scorpion
+    type:    [notorious]
+    skills:
+      - wild_rage
+      - venom_storm_1
+      - earthbreaker_1
+    title: vinegar_evaporator
     attributes:
       combat:
         skill:    scythe
@@ -1126,10 +1131,11 @@ templates:
         giant_bird_feather: 0
 
   Picolaton:
-    id:            6850
-    species:       roc
-    type:          [notorious]
-    skill_list_id: 418
+    id:      6850
+    species: roc
+    type:    [notorious]
+    skills:
+      - stormwind_403
     attributes:
       combat:
         skill: club

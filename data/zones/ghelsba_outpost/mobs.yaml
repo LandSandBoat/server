@@ -78,7 +78,11 @@ templates:
     species:       bat
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2014
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1
+      - marrow_drain_1
     attributes:
       combat:
         skill: scythe
@@ -99,10 +103,17 @@ templates:
         hp: 1000
 
   Cyranuce_M_Cutauleon:
-    id:            884
-    species:       wyvern
-    type:          [notorious, battlefield, event]
-    skill_list_id: 498
+    id:      884
+    species: wyvern
+    type:    [notorious, battlefield, event]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
     attributes:
       combat:
         skill: scythe
@@ -797,10 +808,14 @@ templates:
       steal: beastcoin
 
   Toadbolster:
-    id:            3935
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 160
+    id:      3935
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - silence_gas_1
     attributes:
       combat:
         skill: club
@@ -822,10 +837,14 @@ templates:
         hp: 1400
 
   Toadcushion:
-    id:            3936
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 157
+    id:      3936
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - dark_spore_1
     attributes:
       combat:
         skill: club
@@ -847,10 +866,14 @@ templates:
         hp: 1400
 
   Toadpillow:
-    id:            3937
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 159
+    id:      3937
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - frogkick_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
     attributes:
       combat:
         skill: club
@@ -872,10 +895,14 @@ templates:
         hp: 1400
 
   Toadsquab:
-    id:            3938
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 158
+    id:      3938
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - spore_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
     attributes:
       combat:
         skill: club

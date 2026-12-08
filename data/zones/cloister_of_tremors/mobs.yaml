@@ -145,11 +145,13 @@ templates:
         hp: 8000
 
   Titan_Prime_TSTBE:
-    id:            7053
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 1181
+    id:           7053
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skills:
+      - rock_throw
+      - stone_ii
     attributes:
       combat:
         skill: great_axe

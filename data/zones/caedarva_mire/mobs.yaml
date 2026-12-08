@@ -734,10 +734,12 @@ templates:
           item:   timeworn_talisman
 
   Experimental_Lamia:
-    id:            1272
-    species:       experimental
-    type:          [notorious]
-    skill_list_id: 310
+    id:      1272
+    species: experimental
+    type:    [notorious]
+    skills:
+      - hysteric_barrage
+      - tail_slap
     attributes:
       combat:
         skill: club
@@ -2076,10 +2078,18 @@ templates:
         respawn: 300
 
   Tyger:
-    id:            4063
-    species:       khimaira
-    type:          [notorious]
-    skill_list_id: 315
+    id:      4063
+    species: khimaira
+    type:    [notorious]
+    skills:
+      # - mighty_strikes_1
+      - tenebrous_mist
+      - thunderstrike
+      - tourbillion
+      - dreadstorm
+      - fossilizing_breath
+      - plague_swipe
+      - fulmination
     attributes:
       combat:
         skill: scythe
@@ -2179,7 +2189,10 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 301
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
     attributes:
       combat:
         skill: scythe
@@ -2289,7 +2302,10 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 166
+    skills:
+      - frenetic_rip
+      - grating_tantara
+      - stifling_tantara
     attributes:
       combat:
         skill: scythe

@@ -402,10 +402,11 @@ templates:
         type: [scripted]
 
   Big_Bang:
-    id:            5876
-    species:       djinn
-    type:          [notorious]
-    skill_list_id: 304
+    id:      5876
+    species: djinn
+    type:    [notorious]
+    skills:
+      - penumbral_impact
     attributes:
       combat:
         skill: club
@@ -3693,10 +3694,12 @@ templates:
         type: [scripted]
 
   Warabouc:
-    id:            5172
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 148
+    id:      5172
+    species: bugard
+    type:    [notorious]
+    skills:
+      - tusk
+      - bone_crunch
     attributes:
       combat:
         skill: sword

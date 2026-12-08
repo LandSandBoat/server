@@ -999,10 +999,11 @@ templates:
         type: [scripted]
 
   Gharial:
-    id:            5863
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 2004
+    id:      5863
+    species: wivre
+    type:    [notorious]
+    skills:
+      - demoralizing_roar
     attributes:
       combat:
         skill: axe
@@ -1056,7 +1057,15 @@ templates:
     species:       sage
     type:          [notorious]
     spell_list_id: 296
-    skill_list_id: 305
+    skills:
+      - rushing_drub
+      - forceful_blow_2
+      - somersault_kick_2
+      - firespit_blue_mamoolja
+      - warm_up_2
+      # - stave_toss_1
+      # - 1926 # mob skill 1926 is not defined
+      - stave_toss
     attributes:
       combat:
         skill: axe
@@ -1462,10 +1471,16 @@ templates:
         type: [scripted]
 
   Iriz_Ima:
-    id:            2090
-    species:       marid
-    type:          [notorious]
-    skill_list_id: 295
+    id:      2090
+    species: marid
+    type:    [notorious]
+    skills:
+      - barrier_tusk
+      - onrush
+      - stampede
+      - flailing_trunk
+      - voracious_trunk
+      - proboscis_shower
     attributes:
       combat:
         skill: scythe
@@ -2801,10 +2816,18 @@ templates:
         type: [scripted]
 
   Tinnin:
-    id:            3922
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 313
+    id:      3922
+    species: hydra
+    type:    [notorious]
+    skills:
+      - pyric_blast
+      - pyric_bulwark
+      - polar_blast
+      - polar_bulwark
+      - barofield
+      - trembling
+      - serpentine_tail
+      - nerve_gas
     attributes:
       combat:
         skill: scythe
@@ -3258,10 +3281,15 @@ templates:
         type: [scripted]
 
   Vulpangue:
-    id:            4265
-    species:       puk
-    type:          [notorious]
-    skill_list_id: 286
+    id:      4265
+    species: puk
+    type:    [notorious]
+    skills:
+      - crosswind
+      - obfuscate
+      - zephyr_mantle
+      - white_wind
+      - wind_shear_znm
     attributes:
       combat:
         skill: scythe

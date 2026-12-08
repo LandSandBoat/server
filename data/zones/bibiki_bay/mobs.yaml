@@ -1314,10 +1314,11 @@ templates:
           item:   shall_shell
 
   Shankha:
-    id:            5875
-    species:       uragnite
-    type:          [notorious]
-    skill_list_id: 264
+    id:      5875
+    species: uragnite
+    type:    [notorious]
+    skills:
+      - painful_whip_2
     attributes:
       combat:
         skill: scythe
