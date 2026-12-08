@@ -7,8 +7,6 @@ local ID = zones[xi.zone.ULEGUERAND_RANGE]
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
-    -- Set to move every 5 vana minutes as observed on retail
-    GetNPCByID(ID.npc.RABBIT_FOOTPRINT):addPeriodicTrigger(0, 5, 0)
 end
 
 zoneObject.onConquestUpdate = function(zone, updatetype, influence, owner, ranking, isConquestAlliance)
