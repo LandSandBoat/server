@@ -17,7 +17,7 @@ entity.onMobDisengage = function(mob)
 end
 
 entity.onMobDespawn = function(mob)
-    -- Track death time for 10-second respawn
+    -- Track death time for 2-second respawn
     mob:setLocalVar('deathTime', GetSystemTime())
 end
 

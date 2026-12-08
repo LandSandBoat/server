@@ -3485,20 +3485,22 @@ mob_skills:
     id:         545
     name:       somnolence
     animation:  1126
-    ready_time: 3000
+    ready_time: 2000
     range:      10
 
   noctoshield_1:
-    id:        546
-    name:      noctoshield
-    animation: 916
-    target:    [self]
+    id:         546
+    name:       noctoshield
+    animation:  916
+    ready_time: 1000
+    target:     [self]
 
   ultimate_terror_1:
-    id:        547
-    name:      ultimate_terror
-    animation: 917
-    range:     10
+    id:         547
+    name:       ultimate_terror
+    animation:  917
+    ready_time: 1000
+    range:      10
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
@@ -3557,10 +3559,11 @@ mob_skills:
     target:     [self]
 
   dream_shroud_1:
-    id:        556
-    name:      dream_shroud
-    animation: 1127
-    target:    [self]
+    id:         556
+    name:       dream_shroud
+    animation:  1127
+    ready_time: 2000
+    target:     [self]
 
   level_5_petrify_1:
     id:         557
@@ -3573,10 +3576,11 @@ mob_skills:
       sphere:  {origin: caster, radius: 15}
 
   nightmare_1:
-    id:        558
-    name:      nightmare
-    animation: 918
-    range:     15
+    id:         558
+    name:       nightmare
+    animation:  918
+    ready_time: 3000
+    range:      15
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 20}
@@ -3732,10 +3736,11 @@ mob_skills:
     animation: 325
 
   cacodemonia_1:
-    id:        582
-    name:      cacodemonia
-    animation: 1128
-    range:     10
+    id:         582
+    name:       cacodemonia
+    animation:  1128
+    ready_time: 2000
+    range:      10
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
@@ -3924,7 +3929,7 @@ mob_skills:
     id:         610
     name:       nether_blast
     animation:  1129
-    ready_time: 3000
+    ready_time: 1000
     range:      15
 
   ore_toss:
