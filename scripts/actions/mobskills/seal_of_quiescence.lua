@@ -11,7 +11,7 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     skill:setMsg(xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.SILENCE, 30, 0, 75))
 
-    return xi.effect.MUTE
+    return xi.effect.SILENCE
 end
 
 return mobskillObject
