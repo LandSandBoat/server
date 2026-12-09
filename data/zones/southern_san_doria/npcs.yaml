@@ -2527,7 +2527,7 @@ npcs:
   17719425:
     script:       Dahjal
     display_name: Dahjal
-    at:           [177.985, -8.800, 177.646, 96]
+    at:           [-22.448, 1, -16.007, 73]
     render:
       look:
         type:  standard
