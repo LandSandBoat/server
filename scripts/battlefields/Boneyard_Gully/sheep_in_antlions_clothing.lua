@@ -61,7 +61,8 @@ content.groups =
 }
 
 -- Possible Swift, Armored, and Shrewd Hunter Antlion spawn positions as well as possible Sandpit locations for Tuchulcha.
-local antlionPositions =
+-- Tuchulcha.lua reads this table when he burrows.
+content.antlionPositions =
 {
     [1] =
     {
@@ -110,8 +111,8 @@ local antlionPositions =
 }
 
 function content:setupBattlefield(battlefield)
-    local area = battlefield:getArea()
-    local positions = antlionPositions[area]
+    local area      = battlefield:getArea()
+    local positions = content.antlionPositions[area]
     if not positions then
         return
     end
