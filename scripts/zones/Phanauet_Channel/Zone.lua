@@ -46,6 +46,17 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
+    -- Put ashore anyone who logs in after their ride ended.
+    -- A player with no saved leg never finished boarding and stays.
+    -- The arrival is also event 0, so flag this one.
+    local departure = GetVoyageDeparture(xi.zone.PHANAUET_CHANNEL)
+    local boarded   = player:getCharVar('[transport]departure')
+    if departure and boarded ~= 0 and departure ~= boarded then
+        player:setLocalVar('[barge]putAshore', 1)
+
+        return { 0, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+    end
+
     xi.barge.onZoneIn(player)
 
     if
@@ -118,7 +129,12 @@ end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 0 then
-        player:setPos(0, 0, 0, 0, xi.zone.CARPENTERS_LANDING)
+        -- Put ashore at login. No arrival cutscene.
+        if player:getLocalVar('[barge]putAshore') == 1 then
+            xi.barge.putAshore(player)
+        else
+            player:setPos(0, 0, 0, 0, xi.zone.CARPENTERS_LANDING)
+        end
     end
 end
 

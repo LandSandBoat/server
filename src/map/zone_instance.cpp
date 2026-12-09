@@ -158,13 +158,13 @@ void CZoneInstance::TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std:
     }
 }
 
-void CZoneInstance::DisembarkAll()
+void CZoneInstance::DisembarkAll(const std::string_view transport)
 {
     TracyZoneScoped;
 
     for (const auto& PInstance : m_InstanceList)
     {
-        PInstance->DisembarkAll();
+        PInstance->DisembarkAll(transport);
     }
 }
 

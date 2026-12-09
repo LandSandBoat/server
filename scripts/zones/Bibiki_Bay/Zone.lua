@@ -4,6 +4,13 @@
 ---@type TZone
 local zoneObject = {}
 
+-- Dock spot for each Manaclipper boarding area.
+local docks =
+{
+    [1] = {  489.763, -3.003,  708.851, 191 }, -- Sunset Docks
+    [2] = { -393.358, -3.000, -387.582, 193 }, -- Purgonorgo Isle
+}
+
 zoneObject.onInitialize = function(zone)
     zone:registerCuboidTriggerArea(1,  474, -10,  667,  511, 10,  708) -- Manaclipper while docked at Sunset Docks
     zone:registerCuboidTriggerArea(2, -410, -10, -385, -371, 10, -343) -- Manaclipper while docked at Purgonorgo Isle
@@ -22,6 +29,17 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
 
         return cs
+    end
+
+    -- Logged out on the docked Manaclipper. Move them to the dock.
+    -- Capture needed. Assumed the same as the Mhaura capture.
+    local zone = player:getZone()
+    local pos  = player:getPos()
+    for area, dock in pairs(docks) do
+        if zone and zone:isPointInTriggerArea(area, pos) then
+            player:setPos(dock[1], dock[2], dock[3], dock[4])
+            break
+        end
     end
 
     return -1

@@ -72,6 +72,8 @@ public:
     void skipToNextVanaDay() const;
     void skipVanaDays(uint32 days) const;
     void setRegionOwner(xi::Region region, xi::Nation nation) const;
+    void disembarkAll(xi::ZoneId zoneId, const std::string& transport) const;
+    void transportDepart(xi::ZoneId zoneId, uint16 boundary, xi::ZoneId prevZoneId, const std::string& transport) const;
     void setSeed(uint64 seed) const;
     auto getSetting(const std::string& key) const -> sol::object;
     void setSetting(const std::string& key, const sol::object& value);

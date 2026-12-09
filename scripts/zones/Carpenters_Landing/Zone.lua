@@ -6,6 +6,14 @@ local func = require('scripts/zones/Carpenters_Landing/globals')
 ---@type TZone
 local zoneObject = {}
 
+-- Dock spot for each barge boarding area.
+local docks =
+{
+    [1] = { -302.415, -1.982,  505.614,  96 }, -- North landing
+    [2] = {  230.785, -1.986, -530.009, 129 }, -- South landing
+    [3] = { -136.983, -2.000,   60.653,  96 }, -- Central landing
+}
+
 zoneObject.onInitialize = function(zone)
     zone:registerCuboidTriggerArea(1, -313.76, -15.0,  503.71, -270.63, 2.2,  531.71, -0.7854) -- Barge at north landing
     zone:registerCuboidTriggerArea(2,  232.38, -15.0, -552.54,  260.38, 2.2, -509.42)          -- Barge at south landing
@@ -30,6 +38,17 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
 
         player:setPos(6.509, -9.163, -819.333, 239)
+    end
+
+    -- Logged out on the docked barge. Move them to the landing.
+    -- Capture needed. Assumed the same as the Mhaura capture.
+    local zone = player:getZone()
+    local pos  = player:getPos()
+    for area, dock in pairs(docks) do
+        if zone and zone:isPointInTriggerArea(area, pos) then
+            player:setPos(dock[1], dock[2], dock[3], dock[4])
+            break
+        end
     end
 
     return -1

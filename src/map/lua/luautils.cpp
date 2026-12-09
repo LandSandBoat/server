@@ -108,6 +108,7 @@
 #include "status_effect_container.h"
 #include "trade_container.h"
 #include "transports/elevator_handler.h"
+#include "transports/ship_handler.h"
 #include "weapon_skill.h"
 #include "zone.h"
 #include "zone_entities.h"
@@ -379,6 +380,7 @@ void init(IPP mapIPP, bool isRunningInCI)
     lua.set_function("SetTimeOffset", &luautils::SetTimeOffset);
     lua.set_function("RunElevator", &luautils::StartElevator);
     lua.set_function("GetElevatorState", &luautils::GetElevatorState);
+    lua.set_function("GetVoyageDeparture", &luautils::GetVoyageDeparture);
     lua.set_function("GetServerVariable", &luautils::GetServerVariable);
     lua.set_function("SetServerVariable", &luautils::SetServerVariable);
     lua.set_function("GetVolatileServerVariable", &luautils::GetVolatileServerVariable);
@@ -5472,6 +5474,13 @@ auto GetElevatorState(const xi::Elevator elevatorID) -> int16
     }
 
     return -1;
+}
+
+auto GetVoyageDeparture(const xi::ZoneId zoneId) -> Maybe<uint32>
+{
+    TracyZoneScoped;
+
+    return ShipHandler::getInstance()->departureAt(zoneutils::GetZone(zoneId), earth_time::vanadiel_timestamp());
 }
 
 auto GetServerVariable(const std::string& name) -> int32

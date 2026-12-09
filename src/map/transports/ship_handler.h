@@ -38,7 +38,8 @@ public:
     void InitializeShips();
     void tick();
 
-    auto voyageAt(const CZone* PZone, uint32 now) const -> const Voyage*; // leg carrying riders through the zone right now, if any
+    auto voyageAt(const CZone* PZone, uint32 now) const -> const Voyage*;    // leg carrying riders through the zone right now, if any
+    auto departureAt(const CZone* PZone, uint32 now) const -> Maybe<uint32>; // when that leg left port, 0 between legs, nothing if no leg crosses the zone
 
 protected:
     ShipHandler() = default;

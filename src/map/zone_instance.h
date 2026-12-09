@@ -63,7 +63,7 @@ public:
     void FindPartyForMob(CBaseEntity* PEntity) override; // looking for a party for the monster
 
     void TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport) override; // ship/boat is leaving, passengers need to be collected
-    void DisembarkAll() override;                                                                      // the voyage zone is between runs, put whoever is still aboard ashore
+    void DisembarkAll(std::string_view transport) override;                                            // the voyage zone is between runs, put whoever is still aboard ashore
 
     void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&) override; // send a global package within the zone
 

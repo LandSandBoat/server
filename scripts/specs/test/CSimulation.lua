@@ -34,6 +34,24 @@ end
 function CSimulation:setRegionOwner(regionId, nationId)
 end
 
+---Puts everyone in a voyage zone ashore.
+---The ship handler doesn't tick in tests.
+---@param zoneId xi.zone
+---@param transport string Run name passed to onTransportEvent
+---@return nil
+function CSimulation:disembarkAll(zoneId, transport)
+end
+
+---Collects everyone in a port's boarding area as the ship leaves.
+---The ship handler doesn't tick in tests.
+---@param zoneId xi.zone
+---@param boundary integer Boarding trigger area id
+---@param prevZoneId xi.zone
+---@param transport string Run name passed to onTransportEvent
+---@return nil
+function CSimulation:transportDepart(zoneId, boundary, prevZoneId, transport)
+end
+
 ---Set the random seed for the simulation's RNG
 ---@param seed integer
 ---@return nil

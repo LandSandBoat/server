@@ -31,6 +31,14 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
+    -- Put ashore anyone who logs in after their voyage ended.
+    -- A player with no saved leg never finished boarding and stays.
+    local departure = GetVoyageDeparture(xi.zone.SILVER_SEA_ROUTE_TO_AL_ZAHBI)
+    local boarded   = player:getCharVar('[transport]departure')
+    if departure and boarded ~= 0 and departure ~= boarded then
+        return { 1027, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+    end
+
     -- Early return: Apkallu doesn't exist.
     local almightyapkallu = GetMobByID(ID.mob.ALMIGHTY_APKALLU)
     if not almightyapkallu then
@@ -78,6 +86,10 @@ end
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 1028 then
         player:setPos(0, 0, 0, 0, xi.zone.AHT_URHGAN_WHITEGATE)
+
+    -- Put ashore at login. No arrival cutscene.
+    elseif csid == 1027 then
+        player:setPos(12.149, 1.999, 142.202, 62, xi.zone.AHT_URHGAN_WHITEGATE)
     end
 end
 

@@ -36,6 +36,13 @@ end
 function CZone:registerSphericalTriggerArea(triggerAreaID, xPos, yPos, zPos, radius)
 end
 
+---@nodiscard
+---@param triggerAreaId integer
+---@param position table
+---@return boolean
+function CZone:isPointInTriggerArea(triggerAreaId, position)
+end
+
 ---@deprecated
 ---@return nil
 function CZone:levelRestriction()

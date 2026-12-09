@@ -29,6 +29,13 @@ zoneObject.onZoneIn = function(player, prevZone)
         player:setPos(-4.000, -3.000, 14.000, 66)
     end
 
+    -- Logged out on the docked airship. Move them off the berth.
+    -- Capture needed. Assumed the same as the Port Jeuno capture.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(512, player:getPos()) then
+        player:setPos(-4.077, -2.500, 13.358, 53)
+    end
+
     return cs
 end
 

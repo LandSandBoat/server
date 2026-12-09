@@ -389,6 +389,15 @@ xi.barge.onZoneIn = function(player, prevZone)
     return -1
 end
 
+-- Lands the player at the dock their barge was bound for.
+xi.barge.putAshore = function(player)
+    local bargeDestinationData = dockEventData[player:getCharVar('[barge]destinationDockId')] or dockEventData[destinations.CENTRAL_LANDING]
+    local arrivalPos           = bargeDestinationData.arrivalPos
+
+    player:setCharVar('[barge]destinationDockId', 0)
+    player:setPos(arrivalPos.x, arrivalPos.y, arrivalPos.z, arrivalPos.rotation, xi.zone.CARPENTERS_LANDING)
+end
+
 xi.barge.onTransportEvent = function(player, zoneId, transportName)
     local aboard   = player:getLocalVar('[barge]aboard')
     local destData = nil

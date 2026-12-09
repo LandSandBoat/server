@@ -53,6 +53,12 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
     end
 
+    -- Logged out on the docked ferry. Move them to the dock.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(493, player:getPos()) then
+        player:setPos(8.112, -1.362, 5.239, 70)
+    end
+
     return cs
 end
 

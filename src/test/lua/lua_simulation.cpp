@@ -329,6 +329,44 @@ void CLuaSimulation::skipVanaDays(const uint32 days) const
 }
 
 /************************************************************************
+ *  Function: disembarkAll()
+ *  Purpose : Puts everyone in a voyage zone ashore.
+ *  Example : sim:disembarkAll(xi.zone.KAZHAM_JEUNO_AIRSHIP, 'jeuno_kazham_airship')
+ *  Notes   : The ship handler doesn't tick in tests.
+ ************************************************************************/
+
+void CLuaSimulation::disembarkAll(const xi::ZoneId zoneId, const std::string& transport) const
+{
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        TestError("Zone {} is not loaded.", zoneId);
+        return;
+    }
+
+    PZone->DisembarkAll(transport);
+}
+
+/************************************************************************
+ *  Function: transportDepart()
+ *  Purpose : Collects everyone in a port's boarding area as the ship leaves.
+ *  Example : sim:transportDepart(xi.zone.MHAURA, 493, xi.zone.SHIP_BOUND_FOR_SELBINA, '')
+ *  Notes   : The ship handler doesn't tick in tests.
+ ************************************************************************/
+
+void CLuaSimulation::transportDepart(const xi::ZoneId zoneId, const uint16 boundary, const xi::ZoneId prevZoneId, const std::string& transport) const
+{
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        TestError("Zone {} is not loaded.", zoneId);
+        return;
+    }
+
+    PZone->TransportDepart(boundary, prevZoneId, transport);
+}
+
+/************************************************************************
  *  Function: setRegionOwner()
  *  Purpose : Sets a specific region to be controlled by given nation.
  *  Example : sim:setRegionOwner(xi.region.XXX, xi.nation.YYY)
@@ -782,6 +820,8 @@ void CLuaSimulation::Register()
     SOL_REGISTER("skipToNextVanaDay", CLuaSimulation::skipToNextVanaDay);
     SOL_REGISTER("skipVanaDays", CLuaSimulation::skipVanaDays);
     SOL_REGISTER("setRegionOwner", CLuaSimulation::setRegionOwner);
+    SOL_REGISTER("disembarkAll", CLuaSimulation::disembarkAll);
+    SOL_REGISTER("transportDepart", CLuaSimulation::transportDepart);
     SOL_REGISTER("setSeed", CLuaSimulation::setSeed);
     SOL_REGISTER("getSetting", CLuaSimulation::getSetting);
     SOL_REGISTER("setSetting", CLuaSimulation::setSetting);

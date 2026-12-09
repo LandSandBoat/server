@@ -12,6 +12,15 @@ local berths =
     [xi.zone.KAZHAM_JEUNO_AIRSHIP   ] = { keyItem = xi.keyItem.AIRSHIP_PASS_FOR_KAZHAM, board = 10013, ashore = 10017 },
 }
 
+-- Dock spot for each airship berth.
+local docks =
+{
+    [474] = { -87.742, 11.999,  116.953, 128 }, -- Capture needed. Assumed the same as the Windurst berth capture.
+    [475] = { -50.250, 11.999, -116.557,   0 }, -- Capture needed. Assumed the same as the Windurst berth capture.
+    [476] = {  13.481, 11.999, -116.780,   0 },
+    [477] = { -24.242, 11.999,  116.923, 128 }, -- Capture needed. Assumed the same as the Windurst berth capture.
+}
+
 zoneObject.onInitialize = function(zone)
     xi.rentalChocobo.initZone(zone)
     zone:registerCuboidTriggerArea(474, -84.1, 7.1,  113.1, -51.9, 12.9,  141.2) -- San d'Oria airship berth
@@ -52,6 +61,16 @@ zoneObject.onZoneIn = function(player, prevZone)
         elseif prevZone == xi.zone.KAZHAM_JEUNO_AIRSHIP then
             player:setPos(-24.000, 12.000, 116.000, 128)
             return { 10021, -1, arrivalFlags }
+        end
+    end
+
+    -- Logged out on a docked airship. Move them off the berth.
+    local zone = player:getZone()
+    local pos  = player:getPos()
+    for area, dock in pairs(docks) do
+        if zone and zone:isPointInTriggerArea(area, pos) then
+            player:setPos(dock[1], dock[2], dock[3], dock[4])
+            break
         end
     end
 

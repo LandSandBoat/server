@@ -31,6 +31,14 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
+    -- Put ashore anyone who logs in after their voyage ended.
+    -- A player with no saved leg never finished boarding and stays.
+    local departure = GetVoyageDeparture(xi.zone.SILVER_SEA_ROUTE_TO_NASHMAU)
+    local boarded   = player:getCharVar('[transport]departure')
+    if departure and boarded ~= 0 and departure ~= boarded then
+        return { 1027, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+    end
+
     -- Early return: Proteus doesn't exist.
     local proteus = GetMobByID(ID.mob.PROTEUS)
     if not proteus then
@@ -78,6 +86,10 @@ end
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 1028 then
         player:setPos(0, 0, 0, 0, xi.zone.NASHMAU)
+
+    -- Put ashore at login. No arrival cutscene.
+    elseif csid == 1027 then
+        player:setPos(12.460, 1.999, -101.277, 194, xi.zone.NASHMAU)
     end
 end
 
