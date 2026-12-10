@@ -41,6 +41,14 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
+    -- Put ashore anyone who logs in after their ride ended.
+    -- A player with no saved leg never finished boarding and stays.
+    local departure = GetVoyageDeparture(xi.zone.MANACLIPPER)
+    local boarded   = player:getCharVar('[transport]departure')
+    if departure and boarded ~= 0 and departure ~= boarded then
+        return { 0, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+    end
+
     xi.manaclipper.onZoneIn(player)
 
     if
@@ -87,6 +95,11 @@ end
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 100 then
         player:setPos(0, 0, 0, 0, xi.zone.BIBIKI_BAY)
+
+    -- Put ashore at login. Always Sunset Docks, no arrival cutscene.
+    elseif csid == 0 then
+        player:setCharVar('[manaclipper]arrivalEventId', 0)
+        player:setPos(489.696, -3.003, 711.842, 207, xi.zone.BIBIKI_BAY)
     end
 end
 

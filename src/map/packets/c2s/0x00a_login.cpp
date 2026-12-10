@@ -32,6 +32,7 @@
 #include "packets/s2c/0x04f_equip_clear.h"
 #include "packets/s2c/0x050_equip_list.h"
 #include "packets/s2c/0x051_grap_list.h"
+#include "transports/ship_handler.h"
 #include "utils/charutils.h"
 #include "utils/gardenutils.h"
 #include "utils/zoneutils.h"
@@ -119,6 +120,16 @@ void GP_CLI_COMMAND_LOGIN::process(MapSession* PSession, CCharEntity* PChar) con
         if (auto* PHost = PChar->moghouse().host(); PHost != nullptr && PHost != PChar)
         {
             PHost->moghouse().addVisitor(PChar);
+        }
+
+        // Save the leg a rider boards, for when they log back in.
+        if (PChar->arrivedByZoning)
+        {
+            const auto maybeDeparture = ShipHandler::getInstance()->departureAt(PChar->loc.zone, earth_time::vanadiel_timestamp());
+            if (maybeDeparture.has_value())
+            {
+                PChar->setCharVar("[transport]departure", static_cast<int32>(*maybeDeparture));
+            }
         }
 
         luautils::OnZoneIn(PChar);

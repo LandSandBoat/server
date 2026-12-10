@@ -4,6 +4,13 @@
 ---@type TZone
 local zoneObject = {}
 
+-- Dock spot for each boat boarding area.
+local docks =
+{
+    [569] = { -11.692, 1.999, -142.151, 80 }, -- Mhaura boat
+    [570] = {  11.944, 1.999,  141.769, 62 }, -- Nashmau boat
+}
+
 zoneObject.onInitialize = function(zone)
     zone:registerCuboidTriggerArea(1,   57, -1.0,  -70,   62,  1.0,  -65) -- Sets Mark for 'Got It All' Quest cutscene.
     zone:registerCuboidTriggerArea(2,  -96, -7.0,  121,  -64, -5.0,  137) -- Sets Mark for 'Vanishing Act' Quest cutscene.
@@ -37,6 +44,17 @@ zoneObject.onZoneIn = function(player, prevZone)
         then
             player:setPos(11, 2, 142, 64)
             return { 204, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+        end
+    end
+
+    -- Logged out on a docked boat. Move them to the dock.
+    -- Capture needed. Assumed the same as the Mhaura capture.
+    local zone = player:getZone()
+    local pos  = player:getPos()
+    for area, dock in pairs(docks) do
+        if zone and zone:isPointInTriggerArea(area, pos) then
+            player:setPos(dock[1], dock[2], dock[3], dock[4])
+            break
         end
     end
 

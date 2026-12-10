@@ -166,6 +166,7 @@ void ShipHandler::registerVoyage(const xi::data::TransportData& entry)
 
         voyages_.emplace_back(Voyage{
             .zone          = PCrossing,
+            .name          = entry.Name,
             .offset        = entry.Offset,
             .every         = entry.Every,
             .disembarkFrom = entry.Disembark,
@@ -225,20 +226,26 @@ void ShipHandler::tick()
                                               {
                                                   return leg.zone == voyage.zone && leg.carrying(now);
                                               });
-        if (!busy)
-        {
-            voyage.zone->DisembarkAll();
-        }
-
         // Remember scheduled ends even when a tick skips the entire interval between runs.
-        auto latestCompletedAt = voyage.latestCompletedAt(now);
+        // The leg that ended last has the riders still aboard.
+        auto        latestCompletedAt = voyage.latestCompletedAt(now);
+        const auto* ended             = &voyage;
         for (const auto& leg : voyages_)
         {
             if (leg.zone == voyage.zone)
             {
                 const auto completedAt = leg.latestCompletedAt(now);
-                latestCompletedAt      = std::max(latestCompletedAt, completedAt);
+                if (completedAt > latestCompletedAt)
+                {
+                    latestCompletedAt = completedAt;
+                    ended             = &leg;
+                }
             }
+        }
+
+        if (!busy)
+        {
+            voyage.zone->DisembarkAll(ended->name);
         }
 
         if (voyageEndStates_[voyage.zone].update(latestCompletedAt, busy))
@@ -262,4 +269,19 @@ auto ShipHandler::voyageAt(const CZone* PZone, const uint32 now) const -> const 
     }
 
     return &*found;
+}
+
+auto ShipHandler::departureAt(const CZone* PZone, const uint32 now) const -> Maybe<uint32>
+{
+    if (!std::ranges::contains(voyages_, PZone, &Voyage::zone))
+    {
+        return std::nullopt;
+    }
+
+    if (const auto* voyage = voyageAt(PZone, now))
+    {
+        return voyage->departedAt(now);
+    }
+
+    return 0;
 }

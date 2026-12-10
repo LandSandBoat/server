@@ -43,6 +43,13 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
     end
 
+    -- Logged out on the docked ferry. Move them to the dock.
+    -- Capture needed. Assumed the same as the Mhaura capture.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(485, player:getPos()) then
+        player:setPos(18.096, -1.388, -57.028, 0)
+    end
+
     return cs
 end
 

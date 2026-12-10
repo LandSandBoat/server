@@ -118,6 +118,21 @@ void CLuaZone::registerSphericalTriggerArea(uint32 triggerAreaID, float xPos, fl
 }
 
 /************************************************************************
+ *  Function: isPointInTriggerArea()
+ *  Purpose : Returns true if the position is inside the trigger area with this id
+ *  Example : zone:isPointInTriggerArea(493, player:getPos())
+ ************************************************************************/
+
+auto CLuaZone::isPointInTriggerArea(const uint32 triggerAreaId, const sol::table& position) -> bool
+{
+    return m_pLuaZone->isPointInTriggerArea(
+        triggerAreaId,
+        position["x"].get_or<float>(0),
+        position["y"].get_or<float>(0),
+        position["z"].get_or<float>(0));
+}
+
+/************************************************************************
  *                                                                       *
  *  Setting the level limit for the zone                                 *
  *                                                                       *
@@ -404,6 +419,7 @@ void CLuaZone::Register()
     SOL_REGISTER("registerCuboidTriggerArea", CLuaZone::registerCuboidTriggerArea);
     SOL_REGISTER("registerCylindricalTriggerArea", CLuaZone::registerCylindricalTriggerArea);
     SOL_REGISTER("registerSphericalTriggerArea", CLuaZone::registerSphericalTriggerArea);
+    SOL_REGISTER("isPointInTriggerArea", CLuaZone::isPointInTriggerArea);
 
     SOL_REGISTER("levelRestriction", CLuaZone::levelRestriction);
     SOL_REGISTER("getPlayers", CLuaZone::getPlayers);

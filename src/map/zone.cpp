@@ -698,6 +698,15 @@ void CZone::InsertTriggerArea(std::unique_ptr<ITriggerArea>&& triggerArea)
     }
 }
 
+auto CZone::isPointInTriggerArea(const uint32 triggerAreaId, const float x, const float y, const float z) const -> bool
+{
+    return std::ranges::any_of(m_triggerAreaList,
+                               [&](const auto& triggerArea)
+                               {
+                                   return triggerArea->getTriggerAreaID() == triggerAreaId && triggerArea->isPointInside(x, y, z);
+                               });
+}
+
 /************************************************************************
  *                                                                       *
  *  We are looking for a monster for a party. For monsters grouped       *
@@ -722,9 +731,9 @@ void CZone::TransportDepart(const uint16 boundary, const xi::ZoneId prevZoneId, 
     m_zoneEntities->TransportDepart(boundary, prevZoneId, transport);
 }
 
-void CZone::DisembarkAll()
+void CZone::DisembarkAll(const std::string_view transport)
 {
-    m_zoneEntities->DisembarkAll();
+    m_zoneEntities->DisembarkAll(transport);
 }
 
 void CZone::updateCharLevelRestriction(CCharEntity* PChar)

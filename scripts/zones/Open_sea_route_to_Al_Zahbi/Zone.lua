@@ -29,6 +29,14 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
+    -- Put ashore anyone who logs in after their voyage ended.
+    -- A player with no saved leg never finished boarding and stays.
+    local departure = GetVoyageDeparture(xi.zone.OPEN_SEA_ROUTE_TO_AL_ZAHBI)
+    local boarded   = player:getCharVar('[transport]departure')
+    if departure and boarded ~= 0 and departure ~= boarded then
+        return { 1027, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
+    end
+
     if
         player:getXPos() == 0 and
         player:getYPos() == 0 and
@@ -63,6 +71,10 @@ end
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 1028 then
         player:setPos(0, 0, 0, 0, xi.zone.AHT_URHGAN_WHITEGATE)
+
+    -- Put ashore at login. No arrival cutscene.
+    elseif csid == 1027 then
+        player:setPos(-11.974, 1.999, -142.464, 80, xi.zone.AHT_URHGAN_WHITEGATE)
     end
 end
 

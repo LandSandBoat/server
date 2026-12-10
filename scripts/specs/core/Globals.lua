@@ -426,6 +426,12 @@ function GetElevatorState(id)
 end
 
 ---@nodiscard
+---@param zoneId xi.zone
+---@return integer?
+function GetVoyageDeparture(zoneId)
+end
+
+---@nodiscard
 ---@param name string
 ---@return integer
 function GetServerVariable(name)

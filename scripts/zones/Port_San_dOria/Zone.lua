@@ -23,6 +23,13 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
     end
 
+    -- Logged out on the docked airship. Move them off the berth.
+    -- Capture needed. Assumed the same as the Port Jeuno capture.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(369, player:getPos()) then
+        player:setPos(-0.351, -0.436, 44.011, 128)
+    end
+
     return xi.moghouse.onMoghouseZoneEvent(player, prevZone)
 end
 

@@ -53,6 +53,7 @@ public:
     void registerCuboidTriggerArea(uint32 triggerAreaID, float xMin, float yMin, float zMin, float xMax, float yMax, float zMax, sol::optional<float> rotation);
     void registerCylindricalTriggerArea(uint32 triggerAreaID, float xPos, float zPos, float radius);
     void registerSphericalTriggerArea(uint32 triggerAreaID, float xPos, float yPos, float zPos, float radius);
+    auto isPointInTriggerArea(uint32 triggerAreaId, const sol::table& position) -> bool;
 
     auto levelRestriction() -> sol::object;
     auto getPlayers() -> sol::table;
