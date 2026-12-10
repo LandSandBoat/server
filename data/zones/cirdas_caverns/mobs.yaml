@@ -1166,10 +1166,6 @@ spawns:
     template: Pallid_Funguar
     region:   s_52
     level:    [102, 106]
-  17883192:
-    template: Invidious_Lizard
-    region:   c_56
-    level:    [102, 106]
   17883193:
     template: Invidious_Lizard
     region:   c_56
@@ -1183,15 +1179,15 @@ spawns:
     region:   c_56
     level:    [102, 106]
   17883196:
-    template: Tunnel_Lizard
-    region:   c_60
+    template: Invidious_Lizard
+    region:   c_56
     level:    [102, 106]
   17883197:
     template: Tunnel_Lizard
     region:   c_60
     level:    [102, 106]
   17883198:
-    template: Invidious_Lizard
+    template: Tunnel_Lizard
     region:   c_60
     level:    [102, 106]
   17883199:
@@ -1199,15 +1195,15 @@ spawns:
     region:   c_60
     level:    [102, 106]
   17883200:
+    template: Invidious_Lizard
+    region:   c_60
+    level:    [102, 106]
+  17883201:
     template: Pallid_Funguar
     region:   w_64
     level:    [102, 106]
-  17883201:
-    template: Foreboding_Funguar
-    region:   w_64
-    level:    [102, 106]
   17883202:
-    template: Flatus_Acuex
+    template: Foreboding_Funguar
     region:   w_64
     level:    [102, 106]
   17883203:
@@ -1215,15 +1211,15 @@ spawns:
     region:   w_64
     level:    [102, 106]
   17883204:
-    template: Pallid_Funguar
-    region:   c_68
+    template: Flatus_Acuex
+    region:   w_64
     level:    [102, 106]
   17883205:
     template: Pallid_Funguar
     region:   c_68
     level:    [102, 106]
   17883206:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   c_68
     level:    [102, 106]
   17883207:
@@ -1231,7 +1227,7 @@ spawns:
     region:   c_68
     level:    [102, 106]
   17883208:
-    template: Flatus_Acuex
+    template: Foreboding_Funguar
     region:   c_68
     level:    [102, 106]
   17883209:
@@ -1239,15 +1235,15 @@ spawns:
     region:   c_68
     level:    [102, 106]
   17883210:
-    template: Pallid_Funguar
-    region:   w_74
+    template: Flatus_Acuex
+    region:   c_68
     level:    [102, 106]
   17883211:
     template: Pallid_Funguar
     region:   w_74
     level:    [102, 106]
   17883212:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   w_74
     level:    [102, 106]
   17883213:
@@ -1255,7 +1251,7 @@ spawns:
     region:   w_74
     level:    [102, 106]
   17883214:
-    template: Flatus_Acuex
+    template: Foreboding_Funguar
     region:   w_74
     level:    [102, 106]
   17883215:
@@ -1263,15 +1259,15 @@ spawns:
     region:   w_74
     level:    [102, 106]
   17883216:
-    template: Tunnel_Lizard
-    region:   c_80
+    template: Flatus_Acuex
+    region:   w_74
     level:    [102, 106]
   17883217:
     template: Tunnel_Lizard
     region:   c_80
     level:    [102, 106]
   17883218:
-    template: Invidious_Lizard
+    template: Tunnel_Lizard
     region:   c_80
     level:    [102, 106]
   17883219:
@@ -1279,16 +1275,16 @@ spawns:
     region:   c_80
     level:    [102, 106]
   17883220:
-    template: Asperous_Marolith
-    region:   c_84
+    template: Invidious_Lizard
+    region:   c_80
     level:    [102, 106]
   17883221:
     template: Asperous_Marolith
     region:   c_84
     level:    [102, 106]
   17883222:
-    template: Tunnel_Lizard
-    region:   c_86
+    template: Asperous_Marolith
+    region:   c_84
     level:    [102, 106]
   17883223:
     template: Tunnel_Lizard
@@ -1303,20 +1299,16 @@ spawns:
     region:   c_86
     level:    [102, 106]
   17883226:
-    template: Pallid_Funguar
-    region:   n_90
-    level:    [102, 106]
-  17883227:
-    template: Pallid_Funguar
-    region:   n_90
+    template: Tunnel_Lizard
+    region:   c_86
     level:    [102, 106]
   17883228:
     template: Pallid_Funguar
-    region:   n_92
+    region:   n_90
     level:    [102, 106]
   17883229:
     template: Pallid_Funguar
-    region:   n_92
+    region:   n_90
     level:    [102, 106]
   17883230:
     template: Pallid_Funguar
@@ -1327,12 +1319,12 @@ spawns:
     region:   n_92
     level:    [102, 106]
   17883232:
-    template: Crepuscular_Worm
-    region:   nw_96
+    template: Pallid_Funguar
+    region:   n_92
     level:    [102, 106]
   17883233:
-    template: Crepuscular_Worm
-    region:   nw_96
+    template: Pallid_Funguar
+    region:   n_92
     level:    [102, 106]
   17883234:
     template: Crepuscular_Worm
@@ -1343,64 +1335,64 @@ spawns:
     region:   nw_96
     level:    [102, 106]
   17883236:
-    template: Livid_Umbril
-    region:   n_100
+    template: Crepuscular_Worm
+    region:   nw_96
     level:    [102, 106]
   17883237:
+    template: Crepuscular_Worm
+    region:   nw_96
+    level:    [102, 106]
+  17883238:
     template: Livid_Umbril
     region:   n_100
     level:    [102, 106]
-  17883238:
-    template: Flatus_Acuex
-    region:   nw_102
-    level:    [102, 106]
   17883239:
-    template: Flatus_Acuex
-    region:   nw_102
+    template: Livid_Umbril
+    region:   n_100
     level:    [102, 106]
   17883240:
     template: Flatus_Acuex
     region:   nw_102
     level:    [102, 106]
   17883241:
-    template: Subterrane_Spider
-    region:   n_105
+    template: Flatus_Acuex
+    region:   nw_102
     level:    [102, 106]
   17883242:
-    template: Subterrane_Spider
-    region:   n_105
+    template: Flatus_Acuex
+    region:   nw_102
     level:    [102, 106]
   17883243:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_105
     level:    [102, 106]
   17883244:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_105
     level:    [102, 106]
   17883245:
-    template: Subterrane_Spider
-    region:   nw_109
+    template: Speckled_Spider
+    region:   n_105
     level:    [102, 106]
   17883246:
-    template: Subterrane_Spider
-    region:   nw_109
+    template: Speckled_Spider
+    region:   n_105
     level:    [102, 106]
   17883247:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   nw_109
     level:    [102, 106]
   17883248:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   nw_109
     level:    [102, 106]
   17883249:
-    template: Tenebrous_Obdella
-    region:   nw_113
+    template: Speckled_Spider
+    region:   nw_109
     level:    [102, 106]
   17883250:
-    template: Tenebrous_Obdella
-    region:   nw_113
+    template: Speckled_Spider
+    region:   nw_109
     level:    [102, 106]
   17883251:
     template: Tenebrous_Obdella
@@ -1411,52 +1403,52 @@ spawns:
     region:   nw_113
     level:    [102, 106]
   17883253:
-    template: Subterrane_Spider
-    region:   n_117
+    template: Tenebrous_Obdella
+    region:   nw_113
     level:    [102, 106]
   17883254:
-    template: Subterrane_Spider
-    region:   n_117
+    template: Tenebrous_Obdella
+    region:   nw_113
     level:    [102, 106]
   17883255:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_117
     level:    [102, 106]
   17883256:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_117
     level:    [102, 106]
   17883257:
-    template: Flatus_Acuex
+    template: Speckled_Spider
     region:   n_117
     level:    [102, 106]
   17883258:
-    template: Subterrane_Spider
-    region:   n_122
+    template: Speckled_Spider
+    region:   n_117
     level:    [102, 106]
   17883259:
-    template: Subterrane_Spider
-    region:   n_122
+    template: Flatus_Acuex
+    region:   n_117
     level:    [102, 106]
   17883260:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_122
     level:    [102, 106]
   17883261:
-    template: Speckled_Spider
+    template: Subterrane_Spider
     region:   n_122
     level:    [102, 106]
   17883262:
-    template: Flatus_Acuex
+    template: Speckled_Spider
     region:   n_122
     level:    [102, 106]
   17883263:
-    template: Subterrane_Spider
-    region:   n_127
+    template: Speckled_Spider
+    region:   n_122
     level:    [102, 106]
   17883264:
-    template: Subterrane_Spider
-    region:   n_127
+    template: Flatus_Acuex
+    region:   n_122
     level:    [102, 106]
   17883265:
     template: Subterrane_Spider
@@ -1467,43 +1459,43 @@ spawns:
     region:   n_127
     level:    [102, 106]
   17883267:
-    template: Pallid_Funguar
-    region:   n_131
+    template: Subterrane_Spider
+    region:   n_127
     level:    [102, 106]
   17883268:
-    template: Pallid_Funguar
-    region:   n_131
+    template: Subterrane_Spider
+    region:   n_127
     level:    [102, 106]
   17883269:
-    template: Tenebrous_Obdella
+    template: Pallid_Funguar
     region:   n_131
     level:    [102, 106]
   17883270:
-    template: Tenebrous_Obdella
+    template: Pallid_Funguar
     region:   n_131
     level:    [102, 106]
   17883271:
-    template: Crepuscular_Worm
+    template: Tenebrous_Obdella
     region:   n_131
     level:    [102, 106]
   17883272:
-    template: Crepuscular_Worm
+    template: Tenebrous_Obdella
     region:   n_131
     level:    [102, 106]
   17883273:
-    template: Pallid_Funguar
-    region:   n_137
+    template: Crepuscular_Worm
+    region:   n_131
     level:    [102, 106]
   17883274:
-    template: Pallid_Funguar
-    region:   n_137
+    template: Crepuscular_Worm
+    region:   n_131
     level:    [102, 106]
   17883275:
-    template: Crepuscular_Worm
+    template: Pallid_Funguar
     region:   n_137
     level:    [102, 106]
   17883276:
-    template: Crepuscular_Worm
+    template: Pallid_Funguar
     region:   n_137
     level:    [102, 106]
   17883277:
@@ -1515,72 +1507,72 @@ spawns:
     region:   n_137
     level:    [102, 106]
   17883279:
-    template: Asperous_Marolith
-    region:   n_143
+    template: Crepuscular_Worm
+    region:   n_137
     level:    [102, 106]
   17883280:
+    template: Crepuscular_Worm
+    region:   n_137
+    level:    [102, 106]
+  17883281:
     template: Asperous_Marolith
     region:   n_143
     level:    [102, 106]
-  17883281:
-    template: Flatus_Acuex
-    region:   n_145
-    level:    [102, 106]
   17883282:
-    template: Flatus_Acuex
-    region:   n_145
+    template: Asperous_Marolith
+    region:   n_143
     level:    [102, 106]
   17883283:
-    template: Livid_Umbril
+    template: Flatus_Acuex
     region:   n_145
     level:    [102, 106]
   17883284:
-    template: Livid_Umbril
+    template: Flatus_Acuex
     region:   n_145
     level:    [102, 106]
   17883285:
-    template: Flatus_Acuex
-    region:   n_149
+    template: Livid_Umbril
+    region:   n_145
     level:    [102, 106]
   17883286:
-    template: Flatus_Acuex
-    region:   n_149
+    template: Livid_Umbril
+    region:   n_145
     level:    [102, 106]
   17883287:
-    template: Livid_Umbril
+    template: Flatus_Acuex
     region:   n_149
     level:    [102, 106]
   17883288:
-    template: Livid_Umbril
+    template: Flatus_Acuex
     region:   n_149
     level:    [102, 106]
   17883289:
-    template: Flatus_Acuex
-    region:   n_153
+    template: Livid_Umbril
+    region:   n_149
     level:    [102, 106]
   17883290:
-    template: Flatus_Acuex
-    region:   n_153
+    template: Livid_Umbril
+    region:   n_149
     level:    [102, 106]
   17883291:
     template: Flatus_Acuex
     region:   n_153
     level:    [102, 106]
   17883292:
-    template: Pallid_Funguar
-    region:   n_156
+    template: Flatus_Acuex
+    region:   n_153
     level:    [102, 106]
   17883293:
+    template: Flatus_Acuex
+    region:   n_153
+    level:    [102, 106]
+  17883294:
     template: Pallid_Funguar
     region:   n_156
     level:    [102, 106]
-  17883294:
-    template: Tenebrous_Obdella
-    region:   ne_158
-    level:    [102, 106]
   17883295:
-    template: Tenebrous_Obdella
-    region:   ne_158
+    template: Pallid_Funguar
+    region:   n_156
     level:    [102, 106]
   17883296:
     template: Tenebrous_Obdella
@@ -1591,12 +1583,12 @@ spawns:
     region:   ne_158
     level:    [102, 106]
   17883298:
-    template: Flatus_Acuex
-    region:   ne_162
+    template: Tenebrous_Obdella
+    region:   ne_158
     level:    [102, 106]
   17883299:
-    template: Flatus_Acuex
-    region:   ne_162
+    template: Tenebrous_Obdella
+    region:   ne_158
     level:    [102, 106]
   17883300:
     template: Flatus_Acuex
@@ -1607,12 +1599,12 @@ spawns:
     region:   ne_162
     level:    [102, 106]
   17883302:
-    template: Pallid_Funguar
-    region:   ne_166
+    template: Flatus_Acuex
+    region:   ne_162
     level:    [102, 106]
   17883303:
-    template: Pallid_Funguar
-    region:   ne_166
+    template: Flatus_Acuex
+    region:   ne_162
     level:    [102, 106]
   17883304:
     template: Pallid_Funguar
@@ -1623,19 +1615,19 @@ spawns:
     region:   ne_166
     level:    [102, 106]
   17883306:
-    template: Flatus_Acuex
-    region:   ne_170
+    template: Pallid_Funguar
+    region:   ne_166
     level:    [102, 106]
   17883307:
-    template: Flatus_Acuex
-    region:   ne_170
+    template: Pallid_Funguar
+    region:   ne_166
     level:    [102, 106]
   17883308:
-    template: Fuliginous_Mandragora
+    template: Flatus_Acuex
     region:   ne_170
     level:    [102, 106]
   17883309:
-    template: Fuliginous_Mandragora
+    template: Flatus_Acuex
     region:   ne_170
     level:    [102, 106]
   17883310:
@@ -1643,40 +1635,40 @@ spawns:
     region:   ne_170
     level:    [102, 106]
   17883311:
-    template: Foreboding_Funguar
+    template: Fuliginous_Mandragora
     region:   ne_170
     level:    [102, 106]
   17883312:
     template: Fuliginous_Mandragora
-    region:   ne_176
+    region:   ne_170
     level:    [102, 106]
   17883313:
-    template: Fuliginous_Mandragora
-    region:   ne_176
+    template: Foreboding_Funguar
+    region:   ne_170
     level:    [102, 106]
   17883314:
     template: Fuliginous_Mandragora
     region:   ne_176
     level:    [102, 106]
   17883315:
-    template: Flatus_Acuex
+    template: Fuliginous_Mandragora
     region:   ne_176
     level:    [102, 106]
   17883316:
-    template: Flatus_Acuex
+    template: Fuliginous_Mandragora
     region:   ne_176
     level:    [102, 106]
   17883317:
-    template: Foreboding_Funguar
+    template: Flatus_Acuex
     region:   ne_176
     level:    [102, 106]
   17883318:
-    template: Igneous_Clot
-    region:   ne_182
+    template: Flatus_Acuex
+    region:   ne_176
     level:    [102, 106]
   17883319:
-    template: Igneous_Clot
-    region:   ne_182
+    template: Foreboding_Funguar
+    region:   ne_176
     level:    [102, 106]
   17883320:
     template: Igneous_Clot
@@ -1687,20 +1679,20 @@ spawns:
     region:   ne_182
     level:    [102, 106]
   17883322:
-    template: Pallid_Funguar
-    region:   ne_186
+    template: Igneous_Clot
+    region:   ne_182
     level:    [102, 106]
   17883323:
+    template: Igneous_Clot
+    region:   ne_182
+    level:    [102, 106]
+  17883324:
     template: Pallid_Funguar
     region:   ne_186
     level:    [102, 106]
-  17883324:
-    template: Fuliginous_Mandragora
-    region:   ne_188
-    level:    [102, 106]
   17883325:
-    template: Fuliginous_Mandragora
-    region:   ne_188
+    template: Pallid_Funguar
+    region:   ne_186
     level:    [102, 106]
   17883326:
     template: Fuliginous_Mandragora
@@ -1711,20 +1703,20 @@ spawns:
     region:   ne_188
     level:    [102, 106]
   17883328:
-    template: Asperous_Marolith
-    region:   ne_192
+    template: Fuliginous_Mandragora
+    region:   ne_188
     level:    [102, 106]
   17883329:
+    template: Fuliginous_Mandragora
+    region:   ne_188
+    level:    [102, 106]
+  17883330:
     template: Asperous_Marolith
     region:   ne_192
     level:    [102, 106]
-  17883330:
-    template: Igneous_Clot
-    region:   e_194
-    level:    [102, 106]
   17883331:
-    template: Igneous_Clot
-    region:   e_194
+    template: Asperous_Marolith
+    region:   ne_192
     level:    [102, 106]
   17883332:
     template: Igneous_Clot
@@ -1735,28 +1727,28 @@ spawns:
     region:   e_194
     level:    [102, 106]
   17883334:
-    template: Pallid_Funguar
-    region:   e_198
+    template: Igneous_Clot
+    region:   e_194
     level:    [102, 106]
   17883335:
-    template: Pallid_Funguar
-    region:   e_198
+    template: Igneous_Clot
+    region:   e_194
     level:    [102, 106]
   17883336:
-    template: Flatus_Acuex
+    template: Pallid_Funguar
     region:   e_198
     level:    [102, 106]
   17883337:
-    template: Flatus_Acuex
+    template: Pallid_Funguar
     region:   e_198
     level:    [102, 106]
   17883338:
     template: Flatus_Acuex
-    region:   e_202
+    region:   e_198
     level:    [102, 106]
   17883339:
     template: Flatus_Acuex
-    region:   e_202
+    region:   e_198
     level:    [102, 106]
   17883340:
     template: Flatus_Acuex
@@ -1767,28 +1759,28 @@ spawns:
     region:   e_202
     level:    [102, 106]
   17883342:
-    template: Asperous_Marolith
-    region:   e_206
+    template: Flatus_Acuex
+    region:   e_202
     level:    [102, 106]
   17883343:
-    template: Asperous_Marolith
-    region:   e_206
+    template: Flatus_Acuex
+    region:   e_202
     level:    [102, 106]
   17883344:
-    template: Flatus_Acuex
+    template: Asperous_Marolith
     region:   e_206
     level:    [102, 106]
   17883345:
-    template: Flatus_Acuex
+    template: Asperous_Marolith
     region:   e_206
     level:    [102, 106]
   17883346:
-    template: Tenebrous_Obdella
-    region:   e_210
+    template: Flatus_Acuex
+    region:   e_206
     level:    [102, 106]
   17883347:
-    template: Tenebrous_Obdella
-    region:   e_210
+    template: Flatus_Acuex
+    region:   e_206
     level:    [102, 106]
   17883348:
     template: Tenebrous_Obdella
@@ -1799,88 +1791,88 @@ spawns:
     region:   e_210
     level:    [102, 106]
   17883350:
-    template: Livid_Umbril
-    region:   e_214
+    template: Tenebrous_Obdella
+    region:   e_210
     level:    [102, 106]
   17883351:
+    template: Tenebrous_Obdella
+    region:   e_210
+    level:    [102, 106]
+  17883352:
     template: Livid_Umbril
     region:   e_214
     level:    [102, 106]
-  17883352:
-    template: Pallid_Funguar
-    region:   e_216
-    level:    [102, 106]
   17883353:
-    template: Pallid_Funguar
-    region:   e_216
+    template: Livid_Umbril
+    region:   e_214
     level:    [102, 106]
   17883354:
     template: Pallid_Funguar
     region:   e_216
     level:    [102, 106]
   17883355:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   e_216
     level:    [102, 106]
   17883356:
     template: Pallid_Funguar
-    region:   e_220
+    region:   e_216
     level:    [102, 106]
   17883357:
-    template: Pallid_Funguar
-    region:   e_220
+    template: Foreboding_Funguar
+    region:   e_216
     level:    [102, 106]
   17883358:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   e_220
     level:    [102, 106]
   17883359:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   e_220
     level:    [102, 106]
   17883360:
-    template: Pallid_Funguar
-    region:   e_224
+    template: Foreboding_Funguar
+    region:   e_220
     level:    [102, 106]
   17883361:
     template: Foreboding_Funguar
-    region:   e_224
+    region:   e_220
     level:    [102, 106]
   17883362:
-    template: Foreboding_Funguar
+    template: Pallid_Funguar
     region:   e_224
     level:    [102, 106]
   17883363:
-    template: Pallid_Funguar
-    region:   c_227
+    template: Foreboding_Funguar
+    region:   e_224
     level:    [102, 106]
   17883364:
-    template: Pallid_Funguar
-    region:   c_227
+    template: Foreboding_Funguar
+    region:   e_224
     level:    [102, 106]
   17883365:
-    template: Livid_Umbril
+    template: Pallid_Funguar
     region:   c_227
     level:    [102, 106]
   17883366:
-    template: Livid_Umbril
+    template: Pallid_Funguar
     region:   c_227
     level:    [102, 106]
   17883367:
-    template: Flatus_Acuex
+    template: Livid_Umbril
     region:   c_227
     level:    [102, 106]
   17883368:
-    template: Flatus_Acuex
+    template: Livid_Umbril
     region:   c_227
     level:    [102, 106]
   17883369:
-    template: Invidious_Lizard
-    region:   c_233
+    template: Flatus_Acuex
+    region:   c_227
     level:    [102, 106]
   17883370:
-    template: Invidious_Lizard
-    region:   c_233
+    template: Flatus_Acuex
+    region:   c_227
     level:    [102, 106]
   17883371:
     template: Invidious_Lizard
@@ -1891,52 +1883,52 @@ spawns:
     region:   c_233
     level:    [102, 106]
   17883373:
-    template: Tenebrous_Obdella
-    region:   n_237
+    template: Invidious_Lizard
+    region:   c_233
     level:    [102, 106]
   17883374:
-    template: Tenebrous_Obdella
-    region:   n_237
+    template: Invidious_Lizard
+    region:   c_233
     level:    [102, 106]
   17883375:
     template: Tenebrous_Obdella
     region:   n_237
     level:    [102, 106]
   17883376:
-    template: Fuliginous_Mandragora
-    region:   ne_240
+    template: Tenebrous_Obdella
+    region:   n_237
     level:    [102, 106]
   17883377:
-    template: Fuliginous_Mandragora
-    region:   ne_240
+    template: Tenebrous_Obdella
+    region:   n_237
     level:    [102, 106]
   17883378:
     template: Fuliginous_Mandragora
     region:   ne_240
     level:    [102, 106]
   17883379:
-    template: Tenebrous_Obdella
+    template: Fuliginous_Mandragora
     region:   ne_240
     level:    [102, 106]
   17883380:
-    template: Tenebrous_Obdella
+    template: Fuliginous_Mandragora
     region:   ne_240
     level:    [102, 106]
   17883381:
-    template: Livid_Umbril
-    at:       [299.140, 19.089, 212.917, 193]
+    template: Tenebrous_Obdella
+    region:   ne_240
     level:    [102, 106]
   17883382:
-    template: Livid_Umbril
-    at:       [298.520, 19.011, 212.022, 38]
+    template: Tenebrous_Obdella
+    region:   ne_240
     level:    [102, 106]
   17883383:
     template: Livid_Umbril
-    region:   e_247
+    at:       [299.140, 19.089, 212.917, 193]
     level:    [102, 106]
   17883384:
     template: Livid_Umbril
-    region:   e_247
+    at:       [298.520, 19.011, 212.022, 38]
     level:    [102, 106]
   17883385:
     template: Livid_Umbril
@@ -1944,83 +1936,83 @@ spawns:
     level:    [102, 106]
   17883386:
     template: Livid_Umbril
-    region:   e_250
+    region:   e_247
     level:    [102, 106]
   17883387:
     template: Livid_Umbril
-    region:   e_250
+    region:   e_247
     level:    [102, 106]
   17883388:
     template: Livid_Umbril
     region:   e_250
     level:    [102, 106]
   17883389:
-    template: Putrid_Acuex
-    region:   c_253
-    level:    [104, 109]
+    template: Livid_Umbril
+    region:   e_250
+    level:    [102, 106]
   17883390:
-    template: Putrid_Acuex
-    region:   c_253
-    level:    [104, 109]
+    template: Livid_Umbril
+    region:   e_250
+    level:    [102, 106]
   17883391:
     template: Putrid_Acuex
     region:   c_253
     level:    [104, 109]
   17883392:
-    template: Moist_Funguar
+    template: Putrid_Acuex
     region:   c_253
     level:    [104, 109]
   17883393:
-    template: Moist_Funguar
+    template: Putrid_Acuex
     region:   c_253
     level:    [104, 109]
   17883394:
-    template: Bloodmoon_Umbril
-    region:   c_258
-    level:    [106, 109]
+    template: Moist_Funguar
+    region:   c_253
+    level:    [104, 109]
   17883395:
+    template: Moist_Funguar
+    region:   c_253
+    level:    [104, 109]
+  17883396:
     template: Bloodmoon_Umbril
     region:   c_258
     level:    [106, 109]
-  17883396:
-    template: Moist_Funguar
-    region:   c_258
-    level:    [104, 109]
   17883397:
-    template: Moist_Funguar
+    template: Bloodmoon_Umbril
     region:   c_258
-    level:    [104, 109]
+    level:    [106, 109]
   17883398:
     template: Moist_Funguar
     region:   c_258
     level:    [104, 109]
   17883399:
-    template: Balas_Bats
-    region:   se_263
-    level:    [102, 106]
+    template: Moist_Funguar
+    region:   c_258
+    level:    [104, 109]
   17883400:
+    template: Moist_Funguar
+    region:   c_258
+    level:    [104, 109]
+  17883401:
     template: Balas_Bats
     region:   se_263
-    level:    [102, 106]
-  17883401:
-    template: Crepuscular_Worm
-    region:   e_265
     level:    [102, 106]
   17883402:
-    template: Crepuscular_Worm
-    region:   e_265
+    template: Balas_Bats
+    region:   se_263
     level:    [102, 106]
   17883403:
     template: Crepuscular_Worm
     region:   e_265
     level:    [102, 106]
   17883404:
-    template: Grossular_Bat
-    region:   se_268
+    template: Crepuscular_Worm
+    region:   e_265
     level:    [102, 106]
   17883405:
-    template: Grossular_Bat
-    region:   se_268
+    template: Crepuscular_Worm
+    region:   e_265
     level:    [102, 106]
   17883406:
     template: Grossular_Bat
@@ -2028,31 +2020,31 @@ spawns:
     level:    [102, 106]
   17883407:
     template: Grossular_Bat
-    region:   se_271
+    region:   se_268
     level:    [102, 106]
   17883408:
     template: Grossular_Bat
-    region:   se_271
+    region:   se_268
     level:    [102, 106]
   17883409:
-    template: Flatus_Acuex
-    region:   se_273
+    template: Grossular_Bat
+    region:   se_271
     level:    [102, 106]
   17883410:
-    template: Flatus_Acuex
-    region:   se_273
+    template: Grossular_Bat
+    region:   se_271
     level:    [102, 106]
   17883411:
     template: Flatus_Acuex
     region:   se_273
     level:    [102, 106]
   17883412:
-    template: Crepuscular_Worm
-    region:   e_276
+    template: Flatus_Acuex
+    region:   se_273
     level:    [102, 106]
   17883413:
-    template: Crepuscular_Worm
-    region:   e_276
+    template: Flatus_Acuex
+    region:   se_273
     level:    [102, 106]
   17883414:
     template: Crepuscular_Worm
@@ -2063,28 +2055,28 @@ spawns:
     region:   e_276
     level:    [102, 106]
   17883416:
-    template: Livid_Umbril
-    region:   s_280
+    template: Crepuscular_Worm
+    region:   e_276
     level:    [102, 106]
   17883417:
-    template: Livid_Umbril
-    region:   s_280
+    template: Crepuscular_Worm
+    region:   e_276
     level:    [102, 106]
   17883418:
     template: Livid_Umbril
-    region:   s_282
+    region:   s_280
     level:    [102, 106]
   17883419:
     template: Livid_Umbril
-    region:   s_282
+    region:   s_280
     level:    [102, 106]
   17883420:
-    template: Tenebrous_Obdella
-    region:   s_284
+    template: Livid_Umbril
+    region:   s_282
     level:    [102, 106]
   17883421:
-    template: Tenebrous_Obdella
-    region:   s_284
+    template: Livid_Umbril
+    region:   s_282
     level:    [102, 106]
   17883422:
     template: Tenebrous_Obdella
@@ -2092,103 +2084,103 @@ spawns:
     level:    [102, 106]
   17883423:
     template: Tenebrous_Obdella
-    at:       [27.159, 24.726, -226.940, 223]
+    region:   s_284
     level:    [102, 106]
   17883424:
     template: Tenebrous_Obdella
-    at:       [28.170, 24.377, -226.540, 236]
+    region:   s_284
     level:    [102, 106]
   17883425:
+    template: Tenebrous_Obdella
+    at:       [27.159, 24.726, -226.940, 223]
+    level:    [102, 106]
+  17883426:
+    template: Tenebrous_Obdella
+    at:       [28.170, 24.377, -226.540, 236]
+    level:    [102, 106]
+  17883427:
     template: Pallid_Funguar
     at:       [17.406, 23.593, -171.300, 79]
     level:    [102, 106]
-  17883426:
+  17883428:
     template: Flatus_Acuex
     at:       [11.256, 26.047, -176.990, 229]
     level:    [102, 106]
-  17883427:
+  17883429:
     template: Tenebrous_Obdella
     at:       [-54.810, 29.959, -237.270, 31]
     level:    [102, 106]
-  17883428:
-    template: Tenebrous_Obdella
-    region:   s_292
-    level:    [102, 106]
-  17883429:
-    template: Tenebrous_Obdella
-    region:   s_292
-    level:    [102, 106]
   17883430:
     template: Tenebrous_Obdella
-    region:   sw_294
+    region:   s_292
     level:    [102, 106]
   17883431:
     template: Tenebrous_Obdella
-    region:   sw_294
+    region:   s_292
     level:    [102, 106]
   17883432:
     template: Tenebrous_Obdella
     region:   sw_294
     level:    [102, 106]
   17883433:
-    template: Pallid_Funguar
-    region:   w_297
+    template: Tenebrous_Obdella
+    region:   sw_294
     level:    [102, 106]
   17883434:
+    template: Tenebrous_Obdella
+    region:   sw_294
+    level:    [102, 106]
+  17883435:
     template: Pallid_Funguar
     region:   w_297
     level:    [102, 106]
-  17883435:
-    template: Crepuscular_Worm
-    region:   c_299
-    level:    [102, 106]
   17883436:
-    template: Crepuscular_Worm
-    region:   c_299
+    template: Pallid_Funguar
+    region:   w_297
     level:    [102, 106]
   17883437:
-    template: Tenebrous_Obdella
-    region:   c_301
+    template: Crepuscular_Worm
+    region:   c_299
     level:    [102, 106]
   17883438:
-    template: Tenebrous_Obdella
-    region:   c_301
+    template: Crepuscular_Worm
+    region:   c_299
     level:    [102, 106]
   17883439:
     template: Tenebrous_Obdella
     region:   c_301
     level:    [102, 106]
   17883440:
-    template: Flatus_Acuex
-    region:   c_304
+    template: Tenebrous_Obdella
+    region:   c_301
     level:    [102, 106]
   17883441:
-    template: Flatus_Acuex
-    region:   c_304
+    template: Tenebrous_Obdella
+    region:   c_301
     level:    [102, 106]
   17883442:
     template: Flatus_Acuex
     region:   c_304
     level:    [102, 106]
   17883443:
-    template: Pallid_Funguar
-    region:   n_307
+    template: Flatus_Acuex
+    region:   c_304
     level:    [102, 106]
   17883444:
     template: Flatus_Acuex
-    region:   n_307
+    region:   c_304
     level:    [102, 106]
   17883445:
-    template: Flatus_Acuex
+    template: Pallid_Funguar
     region:   n_307
     level:    [102, 106]
   17883446:
-    template: Tenebrous_Obdella
-    region:   n_310
+    template: Flatus_Acuex
+    region:   n_307
     level:    [102, 106]
   17883447:
-    template: Tenebrous_Obdella
-    region:   n_310
+    template: Flatus_Acuex
+    region:   n_307
     level:    [102, 106]
   17883448:
     template: Tenebrous_Obdella
@@ -2196,111 +2188,111 @@ spawns:
     level:    [102, 106]
   17883449:
     template: Tenebrous_Obdella
-    region:   n_313
+    region:   n_310
     level:    [102, 106]
   17883450:
     template: Tenebrous_Obdella
-    region:   n_313
+    region:   n_310
     level:    [102, 106]
   17883451:
     template: Tenebrous_Obdella
     region:   n_313
     level:    [102, 106]
   17883452:
-    template: Foreboding_Funguar
-    region:   nw_316
+    template: Tenebrous_Obdella
+    region:   n_313
     level:    [102, 106]
   17883453:
-    template: Crepuscular_Worm
-    region:   nw_316
+    template: Tenebrous_Obdella
+    region:   n_313
     level:    [102, 106]
   17883454:
-    template: Crepuscular_Worm
-    region:   n_318
+    template: Foreboding_Funguar
+    region:   nw_316
     level:    [102, 106]
   17883455:
     template: Crepuscular_Worm
-    region:   n_318
+    region:   nw_316
     level:    [102, 106]
   17883456:
-    template: Foreboding_Funguar
-    region:   n_320
+    template: Crepuscular_Worm
+    region:   n_318
     level:    [102, 106]
   17883457:
-    template: Foreboding_Funguar
-    region:   n_320
+    template: Crepuscular_Worm
+    region:   n_318
     level:    [102, 106]
   17883458:
     template: Foreboding_Funguar
-    region:   n_322
+    region:   n_320
     level:    [102, 106]
   17883459:
     template: Foreboding_Funguar
-    region:   n_322
+    region:   n_320
     level:    [102, 106]
   17883460:
     template: Foreboding_Funguar
-    region:   n_324
+    region:   n_322
     level:    [102, 106]
   17883461:
-    template: Flatus_Acuex
-    region:   n_324
+    template: Foreboding_Funguar
+    region:   n_322
     level:    [102, 106]
   17883462:
-    template: Livid_Umbril
-    region:   n_326
+    template: Foreboding_Funguar
+    region:   n_324
     level:    [102, 106]
   17883463:
-    template: Livid_Umbril
-    region:   n_326
+    template: Flatus_Acuex
+    region:   n_324
     level:    [102, 106]
   17883464:
     template: Livid_Umbril
-    region:   n_328
+    region:   n_326
     level:    [102, 106]
   17883465:
-    template: Flatus_Acuex
-    region:   n_328
+    template: Livid_Umbril
+    region:   n_326
     level:    [102, 106]
   17883466:
-    template: Flatus_Acuex
+    template: Livid_Umbril
     region:   n_328
     level:    [102, 106]
   17883467:
+    template: Flatus_Acuex
+    region:   n_328
+    level:    [102, 106]
+  17883468:
+    template: Flatus_Acuex
+    region:   n_328
+    level:    [102, 106]
+  17883469:
     template: Livid_Umbril
     region:   n_331
     level:    [102, 106]
-  17883468:
-    template: Fuliginous_Mandragora
-    region:   n_331
-    level:    [102, 106]
-  17883469:
-    template: Fuliginous_Mandragora
-    region:   n_331
-    level:    [102, 106]
   17883470:
+    template: Fuliginous_Mandragora
+    region:   n_331
+    level:    [102, 106]
+  17883471:
+    template: Fuliginous_Mandragora
+    region:   n_331
+    level:    [102, 106]
+  17883472:
     template: Pallid_Funguar
     at:       [180.610, 19.271, 398.359, 58]
     level:    [102, 106]
-  17883471:
+  17883473:
     template: Foreboding_Funguar
     at:       [241.920, 20.090, 381.367, 252]
     level:    [102, 106]
-  17883472:
-    template: Foreboding_Funguar
-    region:   ne_336
-    level:    [102, 106]
-  17883473:
-    template: Foreboding_Funguar
-    region:   ne_336
-    level:    [102, 106]
   17883474:
-    template: Crepuscular_Worm
-    region:   ne_338
+    template: Foreboding_Funguar
+    region:   ne_336
     level:    [102, 106]
   17883475:
-    template: Crepuscular_Worm
-    region:   ne_338
+    template: Foreboding_Funguar
+    region:   ne_336
     level:    [102, 106]
   17883476:
     template: Crepuscular_Worm
@@ -2311,12 +2303,12 @@ spawns:
     region:   ne_338
     level:    [102, 106]
   17883478:
-    template: Livid_Umbril
-    region:   ne_342
+    template: Crepuscular_Worm
+    region:   ne_338
     level:    [102, 106]
   17883479:
-    template: Livid_Umbril
-    region:   ne_342
+    template: Crepuscular_Worm
+    region:   ne_338
     level:    [102, 106]
   17883480:
     template: Livid_Umbril
@@ -2327,20 +2319,20 @@ spawns:
     region:   ne_342
     level:    [102, 106]
   17883482:
+    template: Livid_Umbril
+    region:   ne_342
+    level:    [102, 106]
+  17883483:
+    template: Livid_Umbril
+    region:   ne_342
+    level:    [102, 106]
+  17883484:
     template: Pallid_Funguar
     at:       [476.220, 29.343, 259.450, 135]
     level:    [102, 106]
-  17883483:
+  17883485:
     template: Pallid_Funguar
     at:       [485.700, 29.045, 258.023, 124]
-    level:    [102, 106]
-  17883484:
-    template: Tenebrous_Obdella
-    region:   e_348
-    level:    [102, 106]
-  17883485:
-    template: Tenebrous_Obdella
-    region:   e_348
     level:    [102, 106]
   17883486:
     template: Tenebrous_Obdella
@@ -2348,395 +2340,395 @@ spawns:
     level:    [102, 106]
   17883487:
     template: Tenebrous_Obdella
-    region:   ne_351
+    region:   e_348
     level:    [102, 106]
   17883488:
-    template: Flatus_Acuex
-    region:   ne_351
+    template: Tenebrous_Obdella
+    region:   e_348
     level:    [102, 106]
   17883489:
-    template: Flatus_Acuex
-    region:   e_353
+    template: Tenebrous_Obdella
+    region:   ne_351
     level:    [102, 106]
   17883490:
     template: Flatus_Acuex
-    region:   e_353
+    region:   ne_351
     level:    [102, 106]
   17883491:
     template: Flatus_Acuex
     region:   e_353
     level:    [102, 106]
   17883492:
-    template: Tenebrous_Obdella
-    region:   ne_356
+    template: Flatus_Acuex
+    region:   e_353
     level:    [102, 106]
   17883493:
-    template: Tenebrous_Obdella
-    region:   ne_356
+    template: Flatus_Acuex
+    region:   e_353
     level:    [102, 106]
   17883494:
     template: Tenebrous_Obdella
     region:   ne_356
     level:    [102, 106]
   17883495:
-    template: Foreboding_Funguar
-    region:   ne_359
+    template: Tenebrous_Obdella
+    region:   ne_356
     level:    [102, 106]
   17883496:
+    template: Tenebrous_Obdella
+    region:   ne_356
+    level:    [102, 106]
+  17883497:
     template: Foreboding_Funguar
     region:   ne_359
     level:    [102, 106]
-  17883497:
-    template: Tenebrous_Obdella
-    region:   ne_361
-    level:    [102, 106]
   17883498:
-    template: Tenebrous_Obdella
-    region:   ne_361
+    template: Foreboding_Funguar
+    region:   ne_359
     level:    [102, 106]
   17883499:
-    template: Crepuscular_Worm
-    region:   e_363
+    template: Tenebrous_Obdella
+    region:   ne_361
     level:    [102, 106]
   17883500:
-    template: Crepuscular_Worm
-    region:   e_363
+    template: Tenebrous_Obdella
+    region:   ne_361
     level:    [102, 106]
   17883501:
     template: Crepuscular_Worm
-    region:   e_365
+    region:   e_363
     level:    [102, 106]
   17883502:
     template: Crepuscular_Worm
-    region:   e_365
+    region:   e_363
     level:    [102, 106]
   17883503:
     template: Crepuscular_Worm
-    region:   e_367
+    region:   e_365
     level:    [102, 106]
   17883504:
     template: Crepuscular_Worm
-    region:   e_367
+    region:   e_365
     level:    [102, 106]
   17883505:
     template: Crepuscular_Worm
     region:   e_367
     level:    [102, 106]
   17883506:
-    template: Tenebrous_Obdella
-    region:   e_370
+    template: Crepuscular_Worm
+    region:   e_367
     level:    [102, 106]
   17883507:
-    template: Tenebrous_Obdella
-    region:   e_370
+    template: Crepuscular_Worm
+    region:   e_367
     level:    [102, 106]
   17883508:
     template: Tenebrous_Obdella
     region:   e_370
     level:    [102, 106]
   17883509:
-    template: Foreboding_Funguar
-    region:   e_373
+    template: Tenebrous_Obdella
+    region:   e_370
     level:    [102, 106]
   17883510:
-    template: Foreboding_Funguar
-    at:       [276.600, 30.506, -23.260, 132]
+    template: Tenebrous_Obdella
+    region:   e_370
     level:    [102, 106]
   17883511:
     template: Foreboding_Funguar
-    at:       [254.790, 30.375, -2.064, 80]
+    region:   e_373
     level:    [102, 106]
   17883512:
+    template: Foreboding_Funguar
+    at:       [276.600, 30.506, -23.260, 132]
+    level:    [102, 106]
+  17883513:
+    template: Foreboding_Funguar
+    at:       [254.790, 30.375, -2.064, 80]
+    level:    [102, 106]
+  17883514:
     template: Crepuscular_Worm
     at:       [418.580, 27.857, -66.119, 43]
     level:    [102, 106]
-  17883513:
+  17883515:
     template: Crepuscular_Worm
     at:       [407.040, 28.548, -60.367, 253]
     level:    [102, 106]
-  17883514:
+  17883516:
     template: Livid_Umbril
     at:       [541.460, 30.301, 39.717, 138]
     level:    [102, 106]
-  17883515:
+  17883517:
     template: Livid_Umbril
     at:       [536.280, 29.187, 17.261, 65]
     level:    [102, 106]
-  17883516:
+  17883518:
     template: Flatus_Acuex
     at:       [0.836, 19.736, -21.603, 249]
     level:    [102, 106]
-  17883517:
+  17883519:
     template: Flatus_Acuex
     at:       [-6.709, 21.452, -23.086, 240]
     level:    [102, 106]
-  17883518:
-    template: Pallid_Funguar
-    region:   c_382
-    level:    [102, 106]
-  17883519:
-    template: Pallid_Funguar
-    region:   c_382
-    level:    [102, 106]
   17883520:
-    template: Subterrane_Spider
-    region:   n_384
+    template: Pallid_Funguar
+    region:   c_382
     level:    [102, 106]
   17883521:
-    template: Speckled_Spider
-    region:   n_384
+    template: Pallid_Funguar
+    region:   c_382
     level:    [102, 106]
   17883522:
     template: Subterrane_Spider
-    region:   c_386
+    region:   n_384
     level:    [102, 106]
   17883523:
     template: Speckled_Spider
-    region:   c_386
+    region:   n_384
     level:    [102, 106]
   17883524:
+    template: Subterrane_Spider
+    region:   c_386
+    level:    [102, 106]
+  17883525:
+    template: Speckled_Spider
+    region:   c_386
+    level:    [102, 106]
+  17883526:
     template: Crepuscular_Worm
     at:       [299.540, 28.131, 313.302, 211]
     level:    [102, 106]
-  17883525:
+  17883527:
     template: Crepuscular_Worm
     at:       [285.970, 21.100, 300.003, 109]
     level:    [102, 106]
-  17883526:
-    template: Pallid_Funguar
-    region:   ne_390
-    level:    [102, 106]
-  17883527:
-    template: Pallid_Funguar
-    region:   ne_390
-    level:    [102, 106]
   17883528:
+    template: Pallid_Funguar
+    region:   ne_390
+    level:    [102, 106]
+  17883529:
+    template: Pallid_Funguar
+    region:   ne_390
+    level:    [102, 106]
+  17883530:
     template: Pallid_Funguar
     at:       [301.910, 18.106, 173.914, 50]
     level:    [102, 106]
-  17883529:
+  17883531:
     template: Balas_Bats
     region:   c_393
     level:    [102, 106]
-  17883530:
+  17883532:
     template: Balas_Bats
     at:       [258.220, 26.805, -71.092, 172]
     level:    [102, 106]
-  17883531:
-    template: Moist_Funguar
-    region:   c_395
-    level:    [104, 109]
-  17883532:
-    template: Moist_Funguar
-    region:   c_395
-    level:    [104, 109]
   17883533:
     template: Moist_Funguar
     region:   c_395
     level:    [104, 109]
   17883534:
-    template: Putrid_Acuex
-    region:   c_398
+    template: Moist_Funguar
+    region:   c_395
     level:    [104, 109]
   17883535:
+    template: Moist_Funguar
+    region:   c_395
+    level:    [104, 109]
+  17883536:
     template: Putrid_Acuex
     region:   c_398
     level:    [104, 109]
-  17883536:
+  17883537:
+    template: Putrid_Acuex
+    region:   c_398
+    level:    [104, 109]
+  17883538:
     template: Bloodmoon_Umbril
     at:       [211.890, 14.545, 136.524, 164]
     level:    [106, 109]
-  17883537:
+  17883539:
     template: Bloodmoon_Umbril
     at:       [204.460, 10.897, 139.977, 146]
     level:    [106, 109]
-  17883538:
+  17883540:
     template: Pungent_Fungus
     at:       [414.630, 28.976, -189.390, 41]
     level:    [1, 1]
-  17883539:
+  17883541:
     template: Pungent_Fungus
     at:       [375.280, 28.739, -219.710, 93]
     level:    [1, 1]
-  17883540:
+  17883542:
     template: Pungent_Fungus
     at:       [284.240, 29.500, -192.030, 4]
     level:    [1, 1]
-  17883541:
+  17883543:
     template: Pungent_Fungus
     at:       [303.480, 29.302, -269.760, 111]
     level:    [1, 1]
-  17883542:
+  17883544:
     template: Pungent_Fungus
     at:       [193.950, 29.391, -193.830, 100]
     level:    [1, 1]
-  17883543:
+  17883545:
     template: Pungent_Fungus
     at:       [172.220, 29.638, -138.760, 3]
     level:    [1, 1]
-  17883544:
+  17883546:
     template: Pungent_Fungus
     at:       [47.838, 19.500, -1.607, 83]
     level:    [1, 1]
-  17883545:
+  17883547:
     template: Pungent_Fungus
     at:       [89.012, 19.440, 2.466, 62]
     level:    [1, 1]
-  17883546:
+  17883548:
     template: Pungent_Fungus
     at:       [122.150, 20.097, -53.845, 125]
     level:    [1, 1]
-  17883547:
+  17883549:
     template: Pungent_Fungus
     at:       [122.930, 9.901, 123.103, 99]
     level:    [1, 1]
-  17883548:
+  17883550:
     template: Pungent_Fungus
     at:       [64.905, 29.166, -306.530, 82]
     level:    [1, 1]
-  17883549:
+  17883551:
     template: Pungent_Fungus
     at:       [-42.860, 29.389, -317.950, 1]
     level:    [1, 1]
-  17883550:
+  17883552:
     template: Pungent_Fungus
     at:       [-259.100, 27.927, -228.950, 126]
     level:    [1, 1]
-  17883551:
+  17883553:
     template: Pungent_Fungus
     at:       [-209.600, 29.500, -191.020, 27]
     level:    [1, 1]
-  17883552:
+  17883554:
     template: Pungent_Fungus
     at:       [-158.200, 29.372, -126.010, 97]
     level:    [1, 1]
-  17883553:
+  17883555:
     template: Pungent_Fungus
     at:       [-192.200, 29.941, -39.025, 107]
     level:    [1, 1]
-  17883554:
+  17883556:
     template: Pungent_Fungus
     at:       [-129.000, 29.656, -37.736, 91]
     level:    [1, 1]
-  17883555:
+  17883557:
     template: Pungent_Fungus
     at:       [-79.060, 19.697, 33.209, 117]
     level:    [1, 1]
-  17883556:
+  17883558:
     template: Pungent_Fungus
     at:       [5.503, 19.583, 73.632, 88]
     level:    [1, 1]
-  17883557:
+  17883559:
     template: Pungent_Fungus
     at:       [-198.500, 29.500, 113.473, 74]
     level:    [1, 1]
-  17883558:
+  17883560:
     template: Pungent_Fungus
     at:       [-68.400, 28.180, 224.865, 87]
     level:    [1, 1]
-  17883559:
+  17883561:
     template: Pungent_Fungus
     at:       [-178.600, 30.562, 434.661, 85]
     level:    [1, 1]
-  17883560:
+  17883562:
     template: Pungent_Fungus
     at:       [-230.400, 28.950, 395.605, 36]
     level:    [1, 1]
-  17883561:
+  17883563:
     template: Pungent_Fungus
     at:       [-210.100, 29.464, 362.097, 100]
     level:    [1, 1]
-  17883562:
+  17883564:
     template: Pungent_Fungus
     at:       [-137.300, 29.246, 346.321, 121]
     level:    [1, 1]
-  17883563:
+  17883565:
     template: Pungent_Fungus
     at:       [-54.890, 29.396, 331.115, 101]
     level:    [1, 1]
-  17883564:
+  17883566:
     template: Pungent_Fungus
     at:       [-35.010, 29.295, 327.222, 91]
     level:    [1, 1]
-  17883565:
+  17883567:
     template: Pungent_Fungus
     at:       [36.986, 29.131, 309.118, 99]
     level:    [1, 1]
-  17883566:
+  17883568:
     template: Pungent_Fungus
     at:       [105.260, 29.871, 362.447, 1]
     level:    [1, 1]
-  17883567:
+  17883569:
     template: Pungent_Fungus
     at:       [110.350, 20.396, 298.003, 65]
     level:    [1, 1]
-  17883568:
+  17883570:
     template: Pungent_Fungus
     at:       [-51.770, 29.336, 454.069, 52]
     level:    [1, 1]
-  17883569:
+  17883571:
     template: Pungent_Fungus
     at:       [101.090, 27.972, 461.916, 41]
     level:    [1, 1]
-  17883570:
+  17883572:
     template: Pungent_Fungus
     at:       [139.740, 9.418, 411.485, 5]
     level:    [1, 1]
-  17883571:
+  17883573:
     template: Pungent_Fungus
     at:       [462.640, 29.849, 350.654, 79]
     level:    [1, 1]
-  17883572:
+  17883574:
     template: Pungent_Fungus
     at:       [435.840, 29.500, 269.049, 121]
     level:    [1, 1]
-  17883573:
+  17883575:
     template: Pungent_Fungus
     at:       [502.100, 29.687, 302.786, 50]
     level:    [1, 1]
-  17883574:
+  17883576:
     template: Pungent_Fungus
     at:       [419.060, 28.687, 183.751, 114]
     level:    [1, 1]
-  17883575:
+  17883577:
     template: Pungent_Fungus
     at:       [348.610, 29.500, 191.438, 46]
     level:    [1, 1]
-  17883576:
+  17883578:
     template: Pungent_Fungus
     at:       [388.380, 19.398, 117.720, 76]
     level:    [1, 1]
-  17883577:
+  17883579:
     template: Pungent_Fungus
     at:       [354.320, 19.681, 84.813, 97]
     level:    [1, 1]
-  17883578:
+  17883580:
     template: Pungent_Fungus
     at:       [278.090, 19.937, 71.557, 69]
     level:    [1, 1]
-  17883579:
+  17883581:
     template: Pungent_Fungus
     at:       [298.740, 29.343, 514.044, 68]
     level:    [1, 1]
-  17883580:
+  17883582:
     template: Pungent_Fungus
     at:       [519.930, 29.392, -27.569, 125]
     level:    [1, 1]
-  17883581:
+  17883583:
     template: Pungent_Fungus
     at:       [254.310, 30.177, 0.521, 91]
     level:    [1, 1]
-  17883582:
+  17883584:
     template: Banespore
     at:       [49.000, 19.812, -115.000, 36]
-    level:    [104, 106]
-  17883583:
-    template: Acuex
-    region:   c_447
-    level:    [104, 106]
-  17883584:
-    template: Acuex
-    region:   c_447
     level:    [104, 106]
   17883585:
     template: Acuex
@@ -2755,16 +2747,16 @@ spawns:
     region:   c_447
     level:    [104, 106]
   17883589:
-    template: Banespore
-    at:       [200.000, 19.500, 360.000, 46]
+    template: Acuex
+    region:   c_447
     level:    [104, 106]
   17883590:
     template: Acuex
-    region:   ne_454
+    region:   c_447
     level:    [104, 106]
   17883591:
-    template: Acuex
-    region:   ne_454
+    template: Banespore
+    at:       [200.000, 19.500, 360.000, 46]
     level:    [104, 106]
   17883592:
     template: Acuex
@@ -2783,16 +2775,16 @@ spawns:
     region:   ne_454
     level:    [104, 106]
   17883596:
-    template: Banespore
-    at:       [20.000, 20.500, 240.000, 38]
+    template: Acuex
+    region:   ne_454
     level:    [104, 106]
   17883597:
     template: Acuex
-    region:   n_461
+    region:   ne_454
     level:    [104, 106]
   17883598:
-    template: Acuex
-    region:   n_461
+    template: Banespore
+    at:       [20.000, 20.500, 240.000, 38]
     level:    [104, 106]
   17883599:
     template: Acuex
@@ -2811,16 +2803,16 @@ spawns:
     region:   n_461
     level:    [104, 106]
   17883603:
-    template: Banespore
-    at:       [200.000, 20.500, -21.000, 96]
+    template: Acuex
+    region:   n_461
     level:    [104, 106]
   17883604:
     template: Acuex
-    region:   e_468
+    region:   n_461
     level:    [104, 106]
   17883605:
-    template: Acuex
-    region:   e_468
+    template: Banespore
+    at:       [200.000, 20.500, -21.000, 96]
     level:    [104, 106]
   17883606:
     template: Acuex
@@ -2839,575 +2831,583 @@ spawns:
     region:   e_468
     level:    [104, 106]
   17883610:
+    template: Acuex
+    region:   e_468
+    level:    [104, 106]
+  17883611:
+    template: Acuex
+    region:   e_468
+    level:    [104, 106]
+  17883612:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [-120.000, 18.500, 22.000, 69]
     level:    [104, 106]
-  17883611:
+  17883613:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [-120.000, 18.500, 18.000, 104]
     level:    [104, 106]
-  17883612:
+  17883614:
     template: Sordid_Lizard
     at:       [-109.200, 18.872, 19.498, 119]
     level:    [104, 106]
-  17883613:
+  17883615:
     template: Acuex
     at:       [-110.500, 18.964, 20.046, 40]
     level:    [104, 106]
-  17883614:
+  17883616:
     template: Sordid_Lizard
     at:       [-127.400, 17.302, 23.493, 247]
     level:    [104, 106]
-  17883615:
+  17883617:
     template: Acuex
     at:       [-133.900, 15.482, 25.066, 106]
     level:    [104, 106]
-  17883616:
+  17883618:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [440.000, 18.500, 142.000, 106]
     level:    [104, 106]
-  17883617:
+  17883619:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [440.000, 18.500, 138.000, 89]
     level:    [104, 106]
-  17883618:
+  17883620:
     template: Molten_Clot
     at:       [429.510, 19.340, 138.104, 226]
     level:    [107, 108]
-  17883619:
+  17883621:
     template: Acuex
     at:       [427.540, 19.516, 137.656, 63]
     level:    [104, 106]
-  17883620:
+  17883622:
     template: Umbril_Shadewarrior
     at:       [451.500, 15.892, 136.011, 155]
     level:    [102, 103]
-  17883621:
+  17883623:
     template: Umbril_Shadewarrior
     at:       [447.700, 16.871, 136.789, 125]
     level:    [102, 103]
-  17883622:
+  17883624:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [98.000, 18.500, -40.000, 31]
     level:    [104, 106]
-  17883623:
+  17883625:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [102.000, 18.500, -40.000, 29]
     level:    [104, 106]
-  17883624:
+  17883626:
     template: Putrid_Funguar
     at:       [100.930, 19.125, -31.945, 196]
     level:    [104, 106]
-  17883625:
+  17883627:
     template: Putrid_Funguar
     at:       [100.610, 19.160, -33.819, 25]
     level:    [104, 106]
-  17883626:
+  17883628:
     template: Pyre_Bat
     at:       [99.324, 18.728, -53.701, 111]
     level:    [104, 106]
-  17883627:
+  17883629:
     template: Pyre_Bat
     at:       [99.102, 18.777, -53.214, 83]
     level:    [104, 106]
-  17883628:
+  17883630:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [-62.000, 18.500, 160.000, 8]
     level:    [104, 106]
-  17883629:
+  17883631:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [-58.000, 18.500, 160.000, 38]
     level:    [104, 106]
-  17883630:
+  17883632:
     template: Oregorger_Worm
     at:       [-60.330, 19.577, 166.522, 11]
     level:    [104, 106]
-  17883631:
+  17883633:
     template: Acuex
     at:       [-61.470, 19.535, 166.925, 116]
     level:    [104, 106]
-  17883632:
+  17883634:
     template: Oregorger_Worm
     at:       [-56.400, 19.170, 150.182, 7]
     level:    [104, 106]
-  17883633:
+  17883635:
     template: Acuex
     at:       [-61.080, 19.023, 150.869, 113]
     level:    [104, 106]
-  17883634:
+  17883636:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [160.000, 18.500, 302.000, 84]
     level:    [104, 106]
-  17883635:
+  17883637:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [160.000, 18.500, 298.000, 76]
     level:    [104, 106]
-  17883636:
+  17883638:
     template: Tooth_Cave_Tarantula
     at:       [172.600, 19.475, 298.601, 57]
     level:    [104, 106]
-  17883637:
+  17883639:
     template: Acuex
     at:       [172.690, 18.892, 300.467, 208]
     level:    [104, 106]
-  17883638:
+  17883640:
     template: Tormented_Obdella
     at:       [151.060, 19.313, 299.268, 191]
     level:    [104, 106]
-  17883639:
+  17883641:
     template: Acuex
     at:       [153.560, 19.819, 300.236, 205]
     level:    [104, 106]
-  17883640:
+  17883642:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [218.000, 18.500, 40.000, 13]
     level:    [104, 106]
-  17883641:
+  17883643:
     template: Knotted_Root_CC
     script:   Knotted_Root
     at:       [222.000, 18.500, 40.000, 91]
     level:    [104, 106]
-  17883642:
+  17883644:
     template: Slag_Mandragora
     at:       [217.790, 19.139, 48.347, 74]
     level:    [104, 106]
-  17883643:
+  17883645:
     template: Acuex
     at:       [222.160, 19.559, 53.288, 240]
     level:    [104, 106]
-  17883644:
+  17883646:
     template: Frightful_Funguar
     at:       [216.780, 19.548, 27.118, 111]
     level:    [104, 106]
-  17883645:
+  17883647:
     template: Frightful_Funguar
     at:       [219.600, 18.846, 25.964, 16]
     level:    [104, 106]
-  17883646:
+  17883648:
     template: Ancestral_Rage
     at:       [453.803, 9.135, 102.766, 42]
-  17883647:
+  17883649:
     template: Wetscale_Toad
     region:   sw_511
     level:    [125, 126]
-  17883648:
+  17883650:
     template: Plodding_Funguar
     region:   sw_512
     level:    [125, 126]
-  17883649:
+  17883651:
     template: Plodding_Funguar
     at:       [-437.000, 29.465, -563.380, 8]
     level:    [125, 126]
-  17883650:
+  17883652:
     template: Plodding_Funguar
     at:       [-461.200, 29.496, -543.320, 14]
     level:    [125, 126]
-  17883651:
+  17883653:
     template: Fulvous_Bats
     at:       [-495.200, 29.381, -535.960, 143]
     level:    [125, 126]
-  17883652:
+  17883654:
     template: Wetscale_Toad
     at:       [-419.600, 29.343, -525.750, 198]
     level:    [125, 126]
-  17883653:
+  17883655:
     template: Wetscale_Toad
     at:       [-422.500, 29.389, -536.120, 82]
     level:    [125, 126]
-  17883654:
+  17883656:
     template: Moldmouth_Attercop
     at:       [-352.000, 29.503, -554.710, 14]
     level:    [125, 126]
-  17883655:
+  17883657:
     template: Moldmouth_Attercop
     at:       [-367.800, 29.326, -557.580, 170]
     level:    [125, 126]
-  17883656:
+  17883658:
     template: Wetscale_Toad
     at:       [-380.800, 29.329, -509.480, 187]
     level:    [125, 126]
-  17883657:
+  17883659:
     template: Wetscale_Toad
     at:       [-381.000, 29.327, -509.590, 187]
     level:    [125, 126]
-  17883658:
+  17883660:
     template: Moldmouth_Attercop
     at:       [-341.000, 29.336, -543.920, 236]
     level:    [125, 126]
-  17883659:
+  17883661:
     template: Moldmouth_Attercop
     at:       [-326.800, 29.402, -539.390, 252]
     level:    [125, 126]
-  17883660:
+  17883662:
     template: Moldmouth_Attercop
     at:       [-306.300, 28.035, -539.660, 110]
     level:    [125, 126]
-  17883661:
+  17883663:
     template: Moldmouth_Attercop
     at:       [-301.700, 28.937, -525.180, 189]
     level:    [125, 126]
-  17883662:
+  17883664:
     template: Moldmouth_Attercop
     at:       [-309.600, 29.398, -493.700, 44]
     level:    [125, 126]
-  17883663:
+  17883665:
     template: Pungent_Fungus
     at:       [-545.800, 29.743, -509.080, 36]
     level:    [1, 1]
-  17883664:
+  17883666:
     template: Pungent_Fungus
     at:       [-561.900, 29.520, -509.740, 74]
     level:    [1, 1]
-  17883665:
+  17883667:
     template: Pungent_Fungus
     at:       [-542.200, 30.340, -523.520, 8]
     level:    [1, 1]
-  17883666:
+  17883668:
     template: Pungent_Fungus
     at:       [-556.400, 29.156, -517.240, 35]
     level:    [1, 1]
-  17883667:
+  17883669:
     template: Pungent_Fungus
     at:       [-564.400, 29.327, -523.550, 60]
     level:    [1, 1]
-  17883668:
+  17883670:
     template: Pungent_Fungus
     at:       [-549.400, 29.572, -530.770, 83]
     level:    [1, 1]
-  17883669:
+  17883671:
     template: Pungent_Fungus
     at:       [-573.100, 29.719, -541.680, 9]
     level:    [1, 1]
-  17883670:
+  17883672:
     template: Pungent_Fungus
     at:       [-553.900, 29.552, -546.940, 76]
     level:    [1, 1]
-  17883671:
+  17883673:
     template: Pungent_Fungus
     at:       [-561.800, 30.165, -549.330, 50]
     level:    [1, 1]
-  17883672:
+  17883674:
     template: Pungent_Fungus
     at:       [-541.200, 29.287, -546.330, 113]
     level:    [1, 1]
-  17883673:
+  17883675:
     template: Plodding_Funguar
     at:       [-514.600, 29.375, -527.940, 163]
     level:    [125, 126]
-  17883674:
+  17883676:
     template: Fulvous_Bats
     at:       [-511.200, 29.372, -527.910, 219]
     level:    [125, 126]
-  17883675:
+  17883677:
     template: Plodding_Funguar
     region:   sw_539
     level:    [125, 126]
-  17883676:
-    template: Snippy_Rafflesia
-    region:   sw_540
-    level:    [125, 126]
-  17883677:
-    template: Snippy_Rafflesia
-    region:   sw_540
-    level:    [125, 126]
   17883678:
     template: Snippy_Rafflesia
-    region:   sw_542
+    region:   sw_540
     level:    [125, 126]
   17883679:
     template: Snippy_Rafflesia
-    region:   sw_543
+    region:   sw_540
     level:    [125, 126]
   17883680:
     template: Snippy_Rafflesia
-    region:   sw_544
+    region:   sw_542
     level:    [125, 126]
   17883681:
-    script: Vemosia
+    template: Snippy_Rafflesia
+    region:   sw_543
+    level:    [125, 126]
   17883682:
+    template: Snippy_Rafflesia
+    region:   sw_544
+    level:    [125, 126]
+  17883683:
+    script: Vemosia
+  17883684:
     template: Pungent_Fungus
     at:       [-575.200, 29.354, -463.180, 24]
     level:    [1, 1]
-  17883683:
+  17883685:
     template: Pungent_Fungus
     at:       [-573.600, 29.249, -508.450, 7]
     level:    [1, 1]
-  17883684:
+  17883686:
     template: Pungent_Fungus
     at:       [-575.500, 28.705, -479.700, 81]
     level:    [1, 1]
-  17883685:
+  17883687:
     template: Pungent_Fungus
     at:       [-569.200, 29.174, -455.160, 39]
     level:    [1, 1]
-  17883686:
+  17883688:
     template: Coagulum_Acuex
     at:       [-577.500, 29.513, -490.410, 49]
     level:    [125, 126]
-  17883687:
+  17883689:
     template: Coagulum_Acuex
     at:       [-575.000, 29.360, -459.070, 83]
     level:    [125, 126]
-  17883688:
+  17883690:
     template: Fulvous_Bats
     at:       [-493.600, 29.469, -500.850, 239]
     level:    [125, 126]
-  17883689:
+  17883691:
     template: Fulvous_Bats
     at:       [-486.300, 29.413, -499.610, 249]
     level:    [125, 126]
-  17883690:
-    template: Plodding_Funguar
-    region:   sw_554
-    level:    [125, 126]
-  17883691:
-    template: Wetscale_Toad
-    region:   sw_554
-    level:    [125, 126]
   17883692:
     template: Plodding_Funguar
-    region:   sw_556
+    region:   sw_554
     level:    [125, 126]
   17883693:
     template: Wetscale_Toad
-    region:   sw_556
+    region:   sw_554
     level:    [125, 126]
   17883694:
     template: Plodding_Funguar
-    at:       [-403.800, 29.485, -478.530, 166]
+    region:   sw_556
     level:    [125, 126]
   17883695:
+    template: Wetscale_Toad
+    region:   sw_556
+    level:    [125, 126]
+  17883696:
+    template: Plodding_Funguar
+    at:       [-403.800, 29.485, -478.530, 166]
+    level:    [125, 126]
+  17883697:
     template: Pungent_Fungus
     at:       [-346.400, 29.427, -462.530, 88]
     level:    [1, 1]
-  17883696:
+  17883698:
     template: Pungent_Fungus
     at:       [-358.800, 29.216, -456.800, 45]
     level:    [1, 1]
-  17883697:
+  17883699:
     template: Snippy_Rafflesia
     at:       [-364.400, 29.377, -460.870, 127]
     level:    [125, 126]
-  17883698:
+  17883700:
     template: Fulvous_Bats
     region:   sw_562
     level:    [125, 126]
-  17883699:
+  17883701:
     template: Fulvous_Bats
     region:   sw_563
     level:    [125, 126]
-  17883700:
+  17883702:
     template: Obstinate_Clot
     region:   sw_564
     level:    [125, 126]
-  17883701:
+  17883703:
     template: Obstinate_Clot
     at:       [-485.300, 29.455, -436.820, 48]
     level:    [125, 126]
-  17883702:
+  17883704:
     template: Fulvous_Bats
     at:       [-488.900, 29.517, -444.180, 87]
     level:    [125, 126]
-  17883703:
+  17883705:
     template: Pungent_Fungus
     at:       [-539.400, 29.375, -456.510, 118]
     level:    [1, 1]
-  17883704:
+  17883706:
     template: Pungent_Fungus
     at:       [-530.500, 28.982, -460.550, 101]
     level:    [1, 1]
-  17883705:
+  17883707:
     template: Fulvous_Bats
     at:       [-499.200, 29.454, -426.590, 148]
     level:    [125, 126]
-  17883706:
+  17883708:
     template: Obstinate_Clot
     at:       [-498.800, 29.451, -426.600, 148]
     level:    [125, 126]
-  17883707:
+  17883709:
     template: Obstinate_Clot
     at:       [-516.800, 29.363, -421.600, 1]
     level:    [125, 126]
-  17883708:
+  17883710:
     template: Pungent_Fungus
     at:       [-322.200, 29.361, -478.480, 100]
     level:    [1, 1]
-  17883709:
+  17883711:
     template: Pungent_Fungus
     at:       [-330.400, 29.702, -457.300, 121]
     level:    [1, 1]
-  17883710:
+  17883712:
     template: Pungent_Fungus
     at:       [-327.200, 29.559, -435.050, 93]
     level:    [1, 1]
-  17883711:
+  17883713:
     template: Pungent_Fungus
     at:       [-325.000, 29.577, -456.540, 115]
     level:    [1, 1]
-  17883712:
+  17883714:
     template: Pungent_Fungus
     at:       [-323.500, 30.381, -464.540, 127]
     level:    [1, 1]
-  17883713:
+  17883715:
     template: Pungent_Fungus
     at:       [-323.900, 29.187, -477.690, 113]
     level:    [1, 1]
-  17883714:
-    template: Drearyeyed_Bat
-    region:   sw_578
-    level:    [125, 126]
-  17883715:
-    template: Drearyeyed_Bat
-    region:   sw_578
-    level:    [125, 126]
   17883716:
     template: Drearyeyed_Bat
-    region:   sw_580
+    region:   sw_578
     level:    [125, 126]
   17883717:
     template: Drearyeyed_Bat
-    region:   sw_581
+    region:   sw_578
     level:    [125, 126]
   17883718:
-    template: Coagulum_Acuex
-    region:   sw_582
+    template: Drearyeyed_Bat
+    region:   sw_580
     level:    [125, 126]
   17883719:
-    template: Coagulum_Acuex
-    at:       [-329.100, 29.125, -480.890, 63]
+    template: Drearyeyed_Bat
+    region:   sw_581
     level:    [125, 126]
   17883720:
-    template: Snippy_Rafflesia
+    template: Coagulum_Acuex
     region:   sw_582
     level:    [125, 126]
   17883721:
+    template: Coagulum_Acuex
+    at:       [-329.100, 29.125, -480.890, 63]
+    level:    [125, 126]
+  17883722:
+    template: Snippy_Rafflesia
+    region:   sw_582
+    level:    [125, 126]
+  17883723:
     template: Snippy_Rafflesia
     at:       [-325.300, 29.139, -477.070, 222]
     level:    [125, 126]
-  17883722:
+  17883724:
     template: Pungent_Fungus
     at:       [-565.100, 29.233, -451.920, 49]
     level:    [1, 1]
-  17883723:
+  17883725:
     template: Pungent_Fungus
     at:       [-555.400, 29.349, -451.330, 123]
     level:    [1, 1]
-  17883724:
+  17883726:
     template: Pungent_Fungus
     at:       [-555.300, 29.500, -438.350, 106]
     level:    [1, 1]
-  17883725:
+  17883727:
     template: Pungent_Fungus
     at:       [-573.800, 29.145, -420.500, 46]
     level:    [1, 1]
-  17883726:
+  17883728:
     template: Pungent_Fungus
     at:       [-549.500, 29.718, -436.320, 13]
     level:    [1, 1]
-  17883727:
+  17883729:
     template: Pungent_Fungus
     at:       [-567.500, 29.877, -439.310, 78]
     level:    [1, 1]
-  17883728:
+  17883730:
     template: Coagulum_Acuex
     region:   sw_592
     level:    [125, 126]
-  17883729:
+  17883731:
     template: Obstinate_Clot
     at:       [-556.900, 30.313, -419.350, 165]
     level:    [125, 126]
-  17883730:
+  17883732:
     template: Obstinate_Clot
     at:       [-559.000, 29.746, -409.230, 48]
     level:    [125, 126]
-  17883731:
+  17883733:
     template: Shadowshiver_Umbril
     at:       [-554.300, 29.472, -397.440, 15]
     level:    [126, 127]
-  17883732:
+  17883734:
     template: Shadowshiver_Umbril
     at:       [-550.700, 29.433, -396.610, 185]
     level:    [126, 127]
-  17883733:
+  17883735:
     template: Obstinate_Clot
     at:       [-548.000, 29.270, -401.970, 12]
     level:    [125, 126]
-  17883734:
+  17883736:
     template: Coagulum_Acuex
     at:       [-559.000, 29.427, -440.270, 228]
     level:    [125, 126]
-  17883735:
+  17883737:
     template: Coagulum_Acuex
     at:       [-566.000, 29.840, -432.110, 12]
     level:    [125, 126]
-  17883736:
+  17883738:
     template: Coagulum_Acuex
     at:       [-567.100, 29.476, -450.730, 219]
     level:    [125, 126]
-  17883737:
+  17883739:
     template: Shadowshiver_Umbril
     at:       [-473.800, 29.322, -365.230, 111]
     level:    [126, 127]
-  17883738:
-    template: Dullahan_generic
-    script:   Imposing_Dullahan
-    region:   sw_602
-    level:    [127, 127]
-  17883739:
-    template: Dullahan_generic
-    script:   Imposing_Dullahan
-    region:   sw_602
-    level:    [127, 127]
   17883740:
+    template: Dullahan_generic
+    script:   Imposing_Dullahan
+    region:   sw_602
+    level:    [127, 127]
+  17883741:
+    template: Dullahan_generic
+    script:   Imposing_Dullahan
+    region:   sw_602
+    level:    [127, 127]
+  17883742:
     template: Shadowshiver_Umbril
     at:       [-443.600, 29.531, -360.790, 215]
     level:    [126, 127]
-  17883741:
+  17883743:
     template: Dullahan_generic
     script:   Imposing_Dullahan
     region:   sw_605
     level:    [127, 127]
-  17883742:
+  17883744:
     template: Dullahan_generic
     script:   Imposing_Dullahan
     region:   sw_606
     level:    [127, 127]
-  17883743:
+  17883745:
     template: Hefty_Marolith
     region:   sw_606
     level:    [127, 128]
-  17883744:
+  17883746:
     template: Drearyeyed_Bat
     at:       [-390.800, 30.472, -418.490, 149]
     level:    [125, 126]
-  17883745:
+  17883747:
     template: Shadowshiver_Umbril
     at:       [-413.400, 28.858, -417.510, 108]
     level:    [126, 127]
-  17883746:
+  17883748:
     template: Shadowshiver_Umbril
     at:       [-406.300, 29.600, -415.350, 139]
     level:    [126, 127]
-  17883747:
+  17883749:
     template: Drearyeyed_Bat
     at:       [-398.900, 30.708, -418.140, 110]
     level:    [125, 126]
-  17883748:
+  17883750:
     template: Drearyeyed_Bat
     at:       [-419.000, 29.496, -401.860, 63]
     level:    [125, 126]
-  17883749:
+  17883751:
     template: Shadowshiver_Umbril
     at:       [-498.000, 29.363, -373.160, 105]
     level:    [126, 127]

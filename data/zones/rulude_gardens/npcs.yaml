@@ -3795,7 +3795,7 @@ npcs:
       name_prefix:    32
       moving:          1
 
-  17772787:
+  17772789:
     script: Lunar_Rabbit
     at:     [27.000, 0.000, -18.500]
     render:
@@ -3807,7 +3807,7 @@ npcs:
       name_prefix:    32
       moving:          1
 
-  17772788:
+  17772790:
     script: blank
     render:
       look:
@@ -3817,7 +3817,7 @@ npcs:
       name_vis:      112
       name_prefix:    32
 
-  17772789:
+  17772791:
     script:       Mandragora_Assistant
     display_name: Mandragora Assistant
     at:           [-54.000, 11.150, -28.000, 128]
@@ -3833,7 +3833,7 @@ npcs:
     widescan: true
     content:  tvr
 
-  17772790:
+  17772792:
     script: blank
     at:     [-54.000, 12.000, -28.000, 136]
     render:
@@ -3845,7 +3845,7 @@ npcs:
       name_prefix:    34
     status: normal
 
-  17772791:
+  17772793:
     script: blank
     render:
       look:
@@ -3854,7 +3854,7 @@ npcs:
       entity_flags: 2051
     status: cutscene_only
 
-  17772792:
+  17772794:
     script: blank
     render:
       look:
@@ -3870,26 +3870,6 @@ npcs:
         sub:   28672
       entity_flags: 2075
       name_prefix:    32
-    status: cutscene_only
-
-  17772793:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-      entity_flags:  2051
-      moving:       32768
-    status: cutscene_only
-
-  17772794:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-      entity_flags:  2051
-      moving:       32768
     status: cutscene_only
 
   17772795:
@@ -3933,6 +3913,26 @@ npcs:
     status: cutscene_only
 
   17772799:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+      entity_flags:  2051
+      moving:       32768
+    status: cutscene_only
+
+  17772800:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+      entity_flags:  2051
+      moving:       32768
+    status: cutscene_only
+
+  17772801:
     at: [-4.062, 9.000, -36.000, 64]
     render:
       look:
@@ -3943,7 +3943,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772800:
+  17772802:
     at: [4.062, 9.000, -36.000, 192]
     render:
       look:
@@ -3954,7 +3954,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772801:
+  17772803:
     at: [2.708, 9.000, -35.220]
     render:
       look:
@@ -3965,7 +3965,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772802:
+  17772804:
     at: [1.354, 9.000, -36.000]
     render:
       look:
@@ -3976,7 +3976,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772803:
+  17772805:
     at: [0.000, 9.000, -35.220]
     render:
       look:
@@ -3987,7 +3987,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772804:
+  17772806:
     at: [-1.354, 9.000, -36.000]
     render:
       look:
@@ -3998,7 +3998,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772805:
+  17772807:
     at: [-2.708, 9.000, -35.220]
     render:
       look:
@@ -4009,7 +4009,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772806:
+  17772808:
     at: [-2.708, 9.000, -36.780]
     render:
       look:
@@ -4020,7 +4020,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772807:
+  17772809:
     at: [0.000, 9.000, -36.780]
     render:
       look:
@@ -4031,7 +4031,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772808:
+  17772810:
     at: [2.708, 9.000, -36.780]
     render:
       look:
@@ -4042,7 +4042,7 @@ npcs:
       name_prefix:  2
     status: cutscene_only
 
-  17772809:
+  17772811:
     script: blank
     at:     [3.083, 8.500, -34.720, 192]
     render:
@@ -4054,7 +4054,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772810:
+  17772812:
     script: blank
     at:     [2.833, 8.500, -34.720, 192]
     render:
@@ -4066,7 +4066,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772811:
+  17772813:
     script: blank
     at:     [2.583, 8.500, -34.720, 192]
     render:
@@ -4078,7 +4078,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772812:
+  17772814:
     script: blank
     at:     [1.729, 8.500, -35.500, 192]
     render:
@@ -4090,7 +4090,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772813:
+  17772815:
     script: blank
     at:     [1.479, 8.500, -35.500, 192]
     render:
@@ -4102,7 +4102,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772814:
+  17772816:
     script: blank
     at:     [1.229, 8.500, -35.500, 192]
     render:
@@ -4114,7 +4114,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772815:
+  17772817:
     script: blank
     at:     [0.375, 8.500, -34.720, 192]
     render:
@@ -4126,7 +4126,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772816:
+  17772818:
     script: blank
     at:     [0.125, 8.500, -34.720, 192]
     render:
@@ -4138,7 +4138,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772817:
+  17772819:
     script: blank
     at:     [-0.125, 8.500, -34.720, 192]
     render:
@@ -4150,7 +4150,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772818:
+  17772820:
     script: blank
     at:     [-0.979, 8.500, -35.500, 192]
     render:
@@ -4162,7 +4162,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772819:
+  17772821:
     script: blank
     at:     [-1.229, 8.500, -35.500, 192]
     render:
@@ -4174,7 +4174,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772820:
+  17772822:
     script: blank
     at:     [-1.479, 8.500, -35.500, 192]
     render:
@@ -4186,7 +4186,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772821:
+  17772823:
     script: blank
     at:     [-2.333, 8.500, -34.720, 192]
     render:
@@ -4198,7 +4198,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772822:
+  17772824:
     script: blank
     at:     [-2.583, 8.500, -34.720, 192]
     render:
@@ -4210,7 +4210,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772823:
+  17772825:
     script: blank
     at:     [-2.833, 8.500, -34.720, 192]
     render:
@@ -4222,7 +4222,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772824:
+  17772826:
     script: blank
     at:     [-2.333, 8.500, -36.280, 192]
     render:
@@ -4234,7 +4234,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772825:
+  17772827:
     script: blank
     at:     [-2.583, 8.500, -36.280, 192]
     render:
@@ -4246,7 +4246,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772826:
+  17772828:
     script: blank
     at:     [-2.833, 8.500, -36.280, 192]
     render:
@@ -4258,7 +4258,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772827:
+  17772829:
     script: blank
     at:     [0.375, 8.500, -36.280, 192]
     render:
@@ -4270,7 +4270,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772828:
+  17772830:
     script: blank
     at:     [0.125, 8.500, -36.280, 192]
     render:
@@ -4282,7 +4282,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772829:
+  17772831:
     script: blank
     at:     [-0.125, 8.500, -36.280, 192]
     render:
@@ -4294,7 +4294,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772830:
+  17772832:
     script: blank
     at:     [3.083, 8.500, -36.280, 192]
     render:
@@ -4306,7 +4306,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772831:
+  17772833:
     script: blank
     at:     [2.833, 8.500, -36.280, 192]
     render:
@@ -4318,7 +4318,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772832:
+  17772834:
     script: blank
     at:     [2.583, 8.500, -36.280, 192]
     render:
@@ -4330,7 +4330,7 @@ npcs:
       moving:       32768
     status: cutscene_only
 
-  17772833:
+  17772835:
     script:       Artisan_Moogle
     display_name: Artisan Moogle
     at:           [52.109, 9.000, -50.085, 128]
@@ -4345,7 +4345,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772834:
+  17772836:
     script: blank
     render:
       look:
@@ -4353,7 +4353,7 @@ npcs:
         model: 52
       entity_flags: 2051
 
-  17772835:
+  17772837:
     script: blank
     render:
       look:
@@ -4371,7 +4371,7 @@ npcs:
       name_prefix:  32
     status: cutscene_only
 
-  17772836:
+  17772838:
     script:       Fabien
     display_name: Fabien
     at:           [2.282, 0.000, -65.316, 191]
@@ -4394,7 +4394,7 @@ npcs:
     widescan: true
     content:  abyssea
 
-  17772837:
+  17772839:
     script:       Vincent
     display_name: Vincent
     at:           [4.043, 0.000, -65.351, 190]
@@ -4417,7 +4417,7 @@ npcs:
     widescan: true
     content:  abyssea
 
-  17772838:
+  17772840:
     script:       Voidwatch_Purveyor
     display_name: Voidwatch Purveyor
     at:           [9.000, 0.000, -80.500, 192]
@@ -4438,22 +4438,6 @@ npcs:
     widescan: true
     content:  abyssea
 
-  17772839:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-      entity_flags: 2051
-
-  17772840:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-      entity_flags: 2051
-
   17772841:
     script: blank
     render:
@@ -4463,6 +4447,22 @@ npcs:
       entity_flags: 2051
 
   17772842:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+      entity_flags: 2051
+
+  17772843:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+      entity_flags: 2051
+
+  17772844:
     script:       qm
     display_name: ???
     render:
@@ -4473,7 +4473,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17772843:
+  17772845:
     script:       Anastase
     display_name: Anastase
     at:           [-36.977, 0.000, -38.532, 34]
@@ -4496,7 +4496,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772844:
+  17772846:
     script:       Proto-Waypoint
     display_name: Proto-Waypoint
     at:           [-37.819, 0.000, -39.911, 14]
@@ -4511,7 +4511,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772845:
+  17772847:
     script:       HomePoint#1
     display_name: 'Home Point #1'
     at:           [-6.000, 3.000, 0.000, 192]
@@ -4524,7 +4524,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772846:
+  17772848:
     script:       HomePoint#2
     display_name: 'Home Point #2'
     at:           [53.000, 9.000, -57.000, 64]
@@ -4537,7 +4537,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772847:
+  17772849:
     script:       HomePoint#3
     display_name: 'Home Point #3'
     at:           [-67.000, 6.000, -25.000, 192]
@@ -4550,7 +4550,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772848:
+  17772850:
     script:       HomePoint#4
     display_name: 'Home Point #4'
     render:
@@ -4560,7 +4560,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772849:
+  17772851:
     script:       HomePoint#5
     display_name: 'Home Point #5'
     render:
@@ -4570,7 +4570,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772850:
+  17772852:
     script:       Achieve_Master
     display_name: Achieve Master
     render:
@@ -4582,14 +4582,14 @@ npcs:
     widescan:        true
     content:         soa
 
-  17772851:
+  17772853:
     script: NPC[133]
     render:
       look:
         type:  standard
         model: 50
 
-  17772852:
+  17772854:
     script:       Jamal
     display_name: Jamal
     at:           [3.779, 2.000, 140.932, 128]
@@ -4613,7 +4613,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772853:
+  17772855:
     script:       Marjory
     display_name: Marjory
     at:           [-3.900, 2.000, 139.000]
@@ -4637,7 +4637,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772854:
+  17772856:
     script:       Syndella
     display_name: Syndella
     at:           [3.800, 2.000, 137.000, 128]
@@ -4660,7 +4660,7 @@ npcs:
     widescan: true
     content:  trust_quests
 
-  17772855:
+  17772857:
     script:       Survival_Guide
     display_name: Survival Guide
     at:           [43.000, 10.000, -69.000, 128]
@@ -4675,7 +4675,7 @@ npcs:
     widescan: true
     content:  survival_guide
 
-  17772856:
+  17772858:
     script:       Unity_Master
     display_name: Unity Master
     render:
@@ -4686,7 +4686,7 @@ npcs:
       name_vis:       96
     content: soa
 
-  17772857:
+  17772859:
     script:       Resume_Point
     display_name: Resume Point
     at:           [-33.496, 2.002, 65.441, 204]
@@ -4702,7 +4702,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17772858:
+  17772860:
     script:       Iroha
     display_name: ???
     render:
@@ -4712,7 +4712,7 @@ npcs:
       entity_flags: 27
       name_prefix:  32
 
-  17772859:
+  17772861:
     script:       Iroha
     display_name: Iroha
     render:
@@ -4724,7 +4724,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772860:
+  17772862:
     script:       Tenzen
     display_name: Tenzen
     render:
@@ -4736,7 +4736,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772861:
+  17772863:
     script:       Kagero
     display_name: Kagero
     render:
@@ -4756,7 +4756,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772862:
+  17772864:
     script:       qm7
     display_name: ???
     render:
@@ -4767,7 +4767,7 @@ npcs:
       name_prefix:  32
     status: cutscene_only
 
-  17772863:
+  17772865:
     script: blank
     at:     [2.824, 2.000, 31.027]
     render:
@@ -4778,7 +4778,7 @@ npcs:
       name_prefix:  32
     status: cutscene_only
 
-  17772864:
+  17772866:
     script:       Mystic_Retriever
     display_name: Mystic Retriever
     at:           [2.824, 2.000, 31.027, 14]
@@ -4794,7 +4794,7 @@ npcs:
     widescan: true
     content:  rov
 
-  17772865:
+  17772867:
     script:       Aurix
     display_name: ???
     at:           [-53.500, 4.902, 7.231, 64]
@@ -4808,7 +4808,7 @@ npcs:
       moving:       14
     status: normal
 
-  17772866:
+  17772868:
     script:       Aurix
     display_name: Aurix
     render:
@@ -4819,7 +4819,7 @@ npcs:
       name_prefix:    32
     widescan: true
 
-  17772867:
+  17772869:
     script: Enigmatic_Footprints
     at:     [-67.000, 12.000, -32.000]
     render:
@@ -4830,7 +4830,7 @@ npcs:
       moving:   32769
     content: tvr
 
-  17772868:
+  17772870:
     script:       Enigmatic_Footprints
     display_name: 'Enigmatic Footprints #1'
     at:           [-67.000, 12.000, -32.000, 192]
@@ -4844,7 +4844,7 @@ npcs:
     status:  normal
     content: tvr
 
-  17772869:
+  17772871:
     script:       Enigmatic_Footprints_#2
     display_name: 'Enigmatic Footprints #2'
     at:           [-73.000, 6.000, -27.000, 192]
@@ -4859,7 +4859,7 @@ npcs:
     widescan: true
     content:  tvr
 
-  17772870:
+  17772872:
     script:       Layer_Reserve
     display_name: Layer Reserve
     render:
@@ -4870,7 +4870,7 @@ npcs:
       moving:     1
     widescan: true
 
-  17772871:
+  17772873:
     script: blank
     render:
       look:
@@ -4879,7 +4879,7 @@ npcs:
       entity_flags: 2051
       name_vis:      112
 
-  17772872:
+  17772874:
     script:       Shami
     display_name: Shami
     render:
@@ -4891,7 +4891,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772873:
+  17772875:
     script:       Shemo
     display_name: Shemo
     render:
@@ -4903,7 +4903,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772874:
+  17772876:
     script:       Mumor
     display_name: Mumor
     render:
@@ -4923,7 +4923,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772875:
+  17772877:
     script:       Maat
     display_name: Maat
     render:
@@ -4935,7 +4935,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17772876:
+  17772878:
     at: [9.876, 3.099, 118.473, 175]
     render:
       look:

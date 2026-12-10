@@ -541,6 +541,8 @@ INSERT INTO `item_furnishing` VALUES (3754,'kagami_mochi',8,540,@ELEM_LIGHT,6,@F
 INSERT INTO `item_furnishing` VALUES (3755,'prismatic_chest',1,0,@ELEM_DARK,1,@FURN_PLACE_ON_TABLE,2,2,60);  -- TODO: Moglification: A.M.A.N. Trove does not yet exist
 INSERT INTO `item_furnishing` VALUES (3756,'sachertorte',1,518,@ELEM_LIGHT,1,@FURN_PLACE_ON_TABLE,1,1,20);
 INSERT INTO `item_furnishing` VALUES (3758,'scientists_board',4,0,@ELEM_EARTH,0,@FURN_PLACE_FLOOR,6,2,240); -- TODO: moghancement and aura unknown
+INSERT INTO `item_furnishing` VALUES (3761,'starlight_picture_frame',1,0,@ELEM_LIGHT,0,@FURN_PLACE_ON_TABLE,2,1,60); -- TODO: moghancement, aura
+INSERT INTO `item_furnishing` VALUES (3762,'measuring_box',1,0,@ELEM_EARTH,0,@FURN_PLACE_ON_TABLE,1,1,20); -- TODO: moghancement, aura
 
 /*
   `itemid` smallint(5) unsigned NOT NULL,

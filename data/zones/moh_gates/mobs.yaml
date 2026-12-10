@@ -869,10 +869,6 @@ spawns:
     template: Crestfallen_Baelfyr
     at:       [229.180, 39.215, -206.200, 155]
     level:    [127, 128]
-  17879062:
-    template: Repugnant_Twitherym
-    region:   se_22
-    level:    [101, 105]
   17879063:
     template: Repugnant_Twitherym
     region:   se_22
@@ -886,12 +882,12 @@ spawns:
     region:   se_22
     level:    [101, 105]
   17879066:
+    template: Repugnant_Twitherym
+    region:   se_22
+    level:    [101, 105]
+  17879067:
     template: Gleeful_Ungeweder
     region:   se_22
-    level:    [102, 110]
-  17879067:
-    template: Thirsting_Obdella
-    region:   se_27
     level:    [102, 110]
   17879068:
     template: Thirsting_Obdella
@@ -906,8 +902,8 @@ spawns:
     region:   se_27
     level:    [102, 110]
   17879071:
-    template: Blustering_Twitherym
-    region:   se_31
+    template: Thirsting_Obdella
+    region:   se_27
     level:    [102, 110]
   17879072:
     template: Blustering_Twitherym
@@ -923,7 +919,7 @@ spawns:
     level:    [102, 110]
   17879075:
     template: Blustering_Twitherym
-    region:   se_35
+    region:   se_31
     level:    [102, 110]
   17879076:
     template: Blustering_Twitherym
@@ -934,8 +930,8 @@ spawns:
     region:   se_35
     level:    [102, 110]
   17879078:
-    template: Highwing_Chapuli
-    region:   se_38
+    template: Blustering_Twitherym
+    region:   se_35
     level:    [102, 110]
   17879079:
     template: Highwing_Chapuli
@@ -954,13 +950,13 @@ spawns:
     region:   se_38
     level:    [102, 110]
   17879083:
+    template: Highwing_Chapuli
+    region:   se_38
+    level:    [102, 110]
+  17879084:
     template: Consecrated_Baelfyr
     at:       [354.440, 30.312, -341.010, 255]
     level:    [103, 108]
-  17879084:
-    template: Conflagrant_Eruca
-    region:   se_44
-    level:    [101, 110]
   17879085:
     template: Conflagrant_Eruca
     region:   se_44
@@ -971,7 +967,7 @@ spawns:
     level:    [101, 110]
   17879087:
     template: Conflagrant_Eruca
-    region:   e_47
+    region:   se_44
     level:    [101, 110]
   17879088:
     template: Conflagrant_Eruca
@@ -982,13 +978,13 @@ spawns:
     region:   e_47
     level:    [101, 110]
   17879090:
+    template: Conflagrant_Eruca
+    region:   e_47
+    level:    [101, 110]
+  17879091:
     template: Erupting_Geyser
     at:       [183.500, 19.250, 31.363, 126]
     level:    [1, 1]
-  17879091:
-    template: Erythemic_Eft
-    region:   e_51
-    level:    [101, 110]
   17879092:
     template: Erythemic_Eft
     region:   e_51
@@ -1010,25 +1006,25 @@ spawns:
     region:   e_51
     level:    [101, 110]
   17879097:
+    template: Erythemic_Eft
+    region:   e_51
+    level:    [101, 110]
+  17879098:
     template: Crestfallen_Baelfyr
     at:       [155.750, 20.388, 61.122, 234]
     level:    [127, 128]
-  17879098:
-    template: Disturbed_Matamata
-    region:   e_58
-    level:    [101, 110]
   17879099:
     template: Disturbed_Matamata
     region:   e_58
     level:    [101, 110]
   17879100:
+    template: Disturbed_Matamata
+    region:   e_58
+    level:    [101, 110]
+  17879101:
     template: Erupting_Geyser
     at:       [266.320, 29.753, -103.120, 98]
     level:    [1, 1]
-  17879101:
-    template: Pepper_Hare
-    region:   e_61
-    level:    [101, 110]
   17879102:
     template: Pepper_Hare
     region:   e_61
@@ -1038,9 +1034,9 @@ spawns:
     region:   e_61
     level:    [101, 110]
   17879104:
-    template: Repugnant_Twitherym
-    region:   c_64
-    level:    [101, 105]
+    template: Pepper_Hare
+    region:   e_61
+    level:    [101, 110]
   17879105:
     template: Repugnant_Twitherym
     region:   c_64
@@ -1054,31 +1050,25 @@ spawns:
     region:   c_64
     level:    [101, 105]
   17879108:
+    template: Repugnant_Twitherym
+    region:   c_64
+    level:    [101, 105]
+  17879109:
     template: Gleeful_Ungeweder
     region:   c_64
     level:    [102, 110]
-  17879109:
+  17879110:
     template: Erupting_Geyser
     at:       [69.345, 19.500, 5.074]
     level:    [1, 1]
-  17879110:
-    template: Disturbed_Matamata
-    region:   s_70
-    level:    [101, 110]
   17879111:
     template: Disturbed_Matamata
     region:   s_70
     level:    [101, 110]
   17879112:
-    template: Ruby_Raptor_Small
-    script:   Ruby_Raptor
+    template: Disturbed_Matamata
     region:   s_70
-    level:    [101, 103]
-  17879113:
-    template: Ruby_Raptor_Small
-    script:   Ruby_Raptor
-    region:   s_70
-    level:    [101, 103]
+    level:    [101, 110]
   17879114:
     template: Ruby_Raptor_Small
     script:   Ruby_Raptor
@@ -1090,61 +1080,63 @@ spawns:
     region:   s_70
     level:    [101, 103]
   17879116:
+    template: Ruby_Raptor_Small
+    script:   Ruby_Raptor
+    region:   s_70
+    level:    [101, 103]
+  17879117:
+    template: Ruby_Raptor_Small
+    script:   Ruby_Raptor
+    region:   s_70
+    level:    [101, 103]
+  17879118:
     template: Crestfallen_Baelfyr
     at:       [54.354, 29.981, -84.471, 162]
     level:    [127, 128]
-  17879117:
+  17879119:
     template: Erupting_Geyser
     at:       [44.626, 29.145, -84.045, 115]
     level:    [1, 1]
-  17879118:
-    template: Scoriaceous_Clot
-    region:   s_78
-    level:    [101, 110]
-  17879119:
-    template: Scoriaceous_Clot
-    region:   s_78
-    level:    [101, 110]
   17879120:
-    template: Nachtschatten
+    template: Scoriaceous_Clot
     region:   s_78
     level:    [101, 110]
   17879121:
-    template: Nachtschatten
+    template: Scoriaceous_Clot
     region:   s_78
     level:    [101, 110]
   17879122:
+    template: Nachtschatten
+    region:   s_78
+    level:    [101, 110]
+  17879123:
+    template: Nachtschatten
+    region:   s_78
+    level:    [101, 110]
+  17879124:
     template: Pungent_Fungus
     at:       [121.740, 30.287, -261.160, 26]
     level:    [1, 1]
-  17879123:
-    template: Scoriaceous_Clot
-    region:   s_83
-    level:    [101, 110]
-  17879124:
-    template: Scoriaceous_Clot
-    region:   s_83
-    level:    [101, 110]
   17879125:
-    template: Nachtschatten
+    template: Scoriaceous_Clot
     region:   s_83
     level:    [101, 110]
   17879126:
-    template: Nachtschatten
+    template: Scoriaceous_Clot
     region:   s_83
     level:    [101, 110]
   17879127:
+    template: Nachtschatten
+    region:   s_83
+    level:    [101, 110]
+  17879128:
+    template: Nachtschatten
+    region:   s_83
+    level:    [101, 110]
+  17879129:
     template: Pungent_Fungus
     at:       [104.620, 30.183, -284.860, 37]
     level:    [1, 1]
-  17879128:
-    template: Ferocious_Funguar
-    region:   s_88
-    level:    [101, 110]
-  17879129:
-    template: Ferocious_Funguar
-    region:   s_88
-    level:    [101, 110]
   17879130:
     template: Ferocious_Funguar
     region:   s_88
@@ -1154,17 +1146,17 @@ spawns:
     region:   s_88
     level:    [101, 110]
   17879132:
+    template: Ferocious_Funguar
+    region:   s_88
+    level:    [101, 110]
+  17879133:
+    template: Ferocious_Funguar
+    region:   s_88
+    level:    [101, 110]
+  17879134:
     template: Pungent_Fungus
     at:       [58.254, 29.048, -372.240, 93]
     level:    [1, 1]
-  17879133:
-    template: Ferocious_Funguar
-    region:   s_93
-    level:    [101, 110]
-  17879134:
-    template: Ferocious_Funguar
-    region:   s_93
-    level:    [101, 110]
   17879135:
     template: Ferocious_Funguar
     region:   s_93
@@ -1174,21 +1166,21 @@ spawns:
     region:   s_93
     level:    [101, 110]
   17879137:
+    template: Ferocious_Funguar
+    region:   s_93
+    level:    [101, 110]
+  17879138:
+    template: Ferocious_Funguar
+    region:   s_93
+    level:    [101, 110]
+  17879139:
     template: Gleeful_Ungeweder
     region:   s_93
     level:    [102, 110]
-  17879138:
+  17879140:
     template: Pungent_Fungus
     at:       [63.689, 30.370, -363.930, 67]
     level:    [1, 1]
-  17879139:
-    template: Cave_Panopt
-    region:   se_99
-    level:    [101, 110]
-  17879140:
-    template: Cave_Panopt
-    region:   se_99
-    level:    [101, 110]
   17879141:
     template: Cave_Panopt
     region:   se_99
@@ -1198,17 +1190,17 @@ spawns:
     region:   se_99
     level:    [101, 110]
   17879143:
+    template: Cave_Panopt
+    region:   se_99
+    level:    [101, 110]
+  17879144:
+    template: Cave_Panopt
+    region:   se_99
+    level:    [101, 110]
+  17879145:
     template: Pungent_Fungus
     at:       [173.390, 30.447, -379.950, 68]
     level:    [1, 1]
-  17879144:
-    template: Repugnant_Twitherym
-    region:   se_104
-    level:    [101, 105]
-  17879145:
-    template: Repugnant_Twitherym
-    region:   se_104
-    level:    [101, 105]
   17879146:
     template: Repugnant_Twitherym
     region:   se_104
@@ -1218,545 +1210,545 @@ spawns:
     region:   se_104
     level:    [101, 105]
   17879148:
-    template: Scoriaceous_Clot
-    region:   s_108
-    level:    [101, 110]
+    template: Repugnant_Twitherym
+    region:   se_104
+    level:    [101, 105]
   17879149:
-    template: Scoriaceous_Clot
-    region:   s_108
-    level:    [101, 110]
+    template: Repugnant_Twitherym
+    region:   se_104
+    level:    [101, 105]
   17879150:
     template: Scoriaceous_Clot
     region:   s_108
     level:    [101, 110]
   17879151:
+    template: Scoriaceous_Clot
+    region:   s_108
+    level:    [101, 110]
+  17879152:
+    template: Scoriaceous_Clot
+    region:   s_108
+    level:    [101, 110]
+  17879153:
     template: Pungent_Fungus
     at:       [-49.580, 28.427, -334.360, 40]
     level:    [1, 1]
-  17879152:
-    template: Writhing_Obdella
-    region:   se_112
-    level:    [101, 110]
-  17879153:
-    template: Writhing_Obdella
-    region:   se_112
-    level:    [101, 110]
   17879154:
     template: Writhing_Obdella
     region:   se_112
     level:    [101, 110]
   17879155:
-    template: Ruby_Raptor_Small
-    script:   Ruby_Raptor
-    region:   e_115
-    level:    [101, 103]
+    template: Writhing_Obdella
+    region:   se_112
+    level:    [101, 110]
   17879156:
+    template: Writhing_Obdella
+    region:   se_112
+    level:    [101, 110]
+  17879157:
     template: Ruby_Raptor_Small
     script:   Ruby_Raptor
     region:   e_115
     level:    [101, 103]
-  17879157:
-    template: Nachtschatten
-    region:   s_117
-    level:    [101, 110]
   17879158:
-    template: Nachtschatten
-    region:   s_117
-    level:    [101, 110]
+    template: Ruby_Raptor_Small
+    script:   Ruby_Raptor
+    region:   e_115
+    level:    [101, 103]
   17879159:
     template: Nachtschatten
     region:   s_117
     level:    [101, 110]
   17879160:
-    template: Cthonic_Chapuli_MG
-    script:   Cthonic_Chapuli
-    region:   se_120
-    level:    [101, 105]
+    template: Nachtschatten
+    region:   s_117
+    level:    [101, 110]
   17879161:
+    template: Nachtschatten
+    region:   s_117
+    level:    [101, 110]
+  17879162:
     template: Cthonic_Chapuli_MG
     script:   Cthonic_Chapuli
     region:   se_120
     level:    [101, 105]
-  17879162:
-    template: Ferocious_Funguar
-    region:   s_122
-    level:    [101, 110]
   17879163:
-    template: Ferocious_Funguar
-    region:   s_122
-    level:    [101, 110]
+    template: Cthonic_Chapuli_MG
+    script:   Cthonic_Chapuli
+    region:   se_120
+    level:    [101, 105]
   17879164:
     template: Ferocious_Funguar
     region:   s_122
     level:    [101, 110]
   17879165:
+    template: Ferocious_Funguar
+    region:   s_122
+    level:    [101, 110]
+  17879166:
+    template: Ferocious_Funguar
+    region:   s_122
+    level:    [101, 110]
+  17879167:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [240.000, 18.500, -57.500, 119]
     level:    [102, 110]
-  17879166:
+  17879168:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [240.000, 18.500, -60.000, 80]
     level:    [102, 110]
-  17879167:
+  17879169:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [240.000, 18.500, -62.500, 72]
     level:    [102, 110]
-  17879168:
-    template: Ruby_Raptor
-    region:   e_128
-    level:    [101, 103]
-  17879169:
-    template: Ruby_Raptor
-    region:   e_128
-    level:    [101, 103]
   17879170:
-    template: Skittish_Matamata
+    template: Ruby_Raptor
     region:   e_128
-    level:    [102, 110]
+    level:    [101, 103]
   17879171:
     template: Ruby_Raptor
-    region:   e_131
+    region:   e_128
     level:    [101, 103]
   17879172:
+    template: Skittish_Matamata
+    region:   e_128
+    level:    [102, 110]
+  17879173:
     template: Ruby_Raptor
     region:   e_131
     level:    [101, 103]
-  17879173:
+  17879174:
+    template: Ruby_Raptor
+    region:   e_131
+    level:    [101, 103]
+  17879175:
     template: Skittish_Matamata
     region:   e_131
-    level:    [102, 110]
-  17879174:
-    template: Knotted_Root_SG_MG
-    script:   Knotted_Root
-    at:       [102.500, 28.500, -160.000, 50]
-    level:    [102, 110]
-  17879175:
-    template: Knotted_Root_SG_MG
-    script:   Knotted_Root
-    at:       [100.000, 28.500, -160.000, 13]
     level:    [102, 110]
   17879176:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
-    at:       [97.500, 28.500, -160.000, 37]
+    at:       [102.500, 28.500, -160.000, 50]
     level:    [102, 110]
   17879177:
+    template: Knotted_Root_SG_MG
+    script:   Knotted_Root
+    at:       [100.000, 28.500, -160.000, 13]
+    level:    [102, 110]
+  17879178:
+    template: Knotted_Root_SG_MG
+    script:   Knotted_Root
+    at:       [97.500, 28.500, -160.000, 37]
+    level:    [102, 110]
+  17879179:
     template: Scoriaceous_Clot
     at:       [99.580, 29.628, -161.980, 119]
     level:    [101, 110]
-  17879178:
+  17879180:
     template: Scoriaceous_Clot
     at:       [99.247, 29.804, -163.270, 141]
     level:    [101, 110]
-  17879179:
+  17879181:
     template: Skittish_Matamata
     at:       [96.454, 29.141, -158.350, 57]
     level:    [102, 110]
-  17879180:
-    template: Scoriaceous_Clot
-    region:   s_140
-    level:    [101, 110]
-  17879181:
-    template: Scoriaceous_Clot
-    region:   s_140
-    level:    [101, 110]
   17879182:
+    template: Scoriaceous_Clot
+    region:   s_140
+    level:    [101, 110]
+  17879183:
+    template: Scoriaceous_Clot
+    region:   s_140
+    level:    [101, 110]
+  17879184:
     template: Skittish_Matamata
     region:   s_140
     level:    [102, 110]
-  17879183:
+  17879185:
     template: Staumarth
     at:       [396.500, 29.520, -167.240, 6]
     level:    [103, 108]
-  17879184:
-    template: Liquidbone_Leech
-    region:   nw_144
-    level:    [120, 124]
-  17879185:
-    template: Rank_Eft
-    region:   nw_144
-    level:    [120, 124]
   17879186:
     template: Liquidbone_Leech
-    region:   nw_146
+    region:   nw_144
     level:    [120, 124]
   17879187:
     template: Rank_Eft
-    region:   nw_147
+    region:   nw_144
     level:    [120, 124]
   17879188:
-    template: Rank_Eft
-    region:   nw_147
+    template: Liquidbone_Leech
+    region:   nw_146
     level:    [120, 124]
   17879189:
-    template: Liquidbone_Leech
-    region:   nw_149
+    template: Rank_Eft
+    region:   nw_147
     level:    [120, 124]
   17879190:
     template: Rank_Eft
-    region:   nw_150
+    region:   nw_147
     level:    [120, 124]
   17879191:
     template: Liquidbone_Leech
-    region:   nw_151
+    region:   nw_149
     level:    [120, 124]
   17879192:
+    template: Rank_Eft
+    region:   nw_150
+    level:    [120, 124]
+  17879193:
+    template: Liquidbone_Leech
+    region:   nw_151
+    level:    [120, 124]
+  17879194:
     template: Liquidbone_Leech
     region:   nw_152
     level:    [120, 124]
-  17879193:
+  17879195:
     template: Rank_Eft
     region:   nw_153
     level:    [120, 124]
-  17879194:
+  17879196:
     template: Rank_Eft
     region:   nw_154
     level:    [120, 124]
-  17879195:
+  17879197:
     template: Steelclaw_Raptor
     at:       [-451.900, 39.561, 343.579, 243]
     level:    [120, 124]
-  17879196:
-    template: Steelclaw_Raptor
-    region:   nw_156
-    level:    [120, 124]
-  17879197:
-    template: Steelclaw_Raptor
-    region:   nw_156
-    level:    [120, 124]
   17879198:
-    template: Praying_Chapuli
-    region:   nw_158
+    template: Steelclaw_Raptor
+    region:   nw_156
     level:    [120, 124]
   17879199:
-    template: Praying_Chapuli
-    region:   nw_159
+    template: Steelclaw_Raptor
+    region:   nw_156
     level:    [120, 124]
   17879200:
     template: Praying_Chapuli
-    at:       [-391.900, 39.470, 405.179, 32]
+    region:   nw_158
     level:    [120, 124]
   17879201:
     template: Praying_Chapuli
-    at:       [-392.200, 39.402, 404.114, 9]
+    region:   nw_159
     level:    [120, 124]
   17879202:
     template: Praying_Chapuli
-    region:   nw_162
+    at:       [-391.900, 39.470, 405.179, 32]
     level:    [120, 124]
   17879203:
     template: Praying_Chapuli
-    at:       [-371.500, 39.439, 381.679, 134]
+    at:       [-392.200, 39.402, 404.114, 9]
     level:    [120, 124]
   17879204:
-    template: Groundstomp_Matamata
-    region:   nw_164
+    template: Praying_Chapuli
+    region:   nw_162
     level:    [120, 124]
   17879205:
-    template: Groundstomp_Matamata
-    at:       [-311.100, 49.736, 425.509, 243]
+    template: Praying_Chapuli
+    at:       [-371.500, 39.439, 381.679, 134]
     level:    [120, 124]
   17879206:
     template: Groundstomp_Matamata
-    region:   nw_166
+    region:   nw_164
     level:    [120, 124]
   17879207:
     template: Groundstomp_Matamata
-    region:   nw_166
+    at:       [-311.100, 49.736, 425.509, 243]
     level:    [120, 124]
   17879208:
     template: Groundstomp_Matamata
-    at:       [-303.100, 50.244, 431.170, 83]
+    region:   nw_166
     level:    [120, 124]
   17879209:
+    template: Groundstomp_Matamata
+    region:   nw_166
+    level:    [120, 124]
+  17879210:
+    template: Groundstomp_Matamata
+    at:       [-303.100, 50.244, 431.170, 83]
+    level:    [120, 124]
+  17879211:
     template: Erupting_Geyser
     at:       [-284.500, 49.735, 419.936, 5]
     level:    [1, 1]
-  17879210:
+  17879212:
     template: Incandescent_Baelfyr
     at:       [-227.000, 48.894, 418.927, 191]
     level:    [125, 126]
-  17879211:
+  17879213:
     template: Incandescent_Baelfyr
     at:       [-238.700, 50.727, 421.161, 226]
     level:    [125, 126]
-  17879212:
+  17879214:
     template: Incandescent_Baelfyr
     at:       [-250.000, 49.601, 416.076, 71]
     level:    [125, 126]
-  17879213:
+  17879215:
     template: Erupting_Geyser
     at:       [-238.900, 50.805, 421.589, 86]
     level:    [1, 1]
-  17879214:
+  17879216:
     template: Erupting_Geyser
     at:       [-226.000, 47.936, 415.153, 4]
     level:    [1, 1]
-  17879215:
+  17879217:
     template: Erupting_Geyser
     at:       [-249.600, 49.512, 415.675, 109]
     level:    [1, 1]
-  17879216:
+  17879218:
     template: Groundstomp_Matamata
     region:   nw_176
     level:    [120, 124]
-  17879217:
+  17879219:
     template: Erupting_Geyser
     at:       [-196.000, 59.500, 461.411, 115]
     level:    [1, 1]
-  17879218:
+  17879220:
     template: Murkmoan_Umbril
     region:   n_178
     level:    [120, 124]
-  17879219:
-    template: Murkmoan_Umbril
-    region:   n_179
-    level:    [120, 124]
-  17879220:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
-    region:   n_179
-    level:    [120, 124]
   17879221:
     template: Murkmoan_Umbril
-    region:   n_181
+    region:   n_179
     level:    [120, 124]
   17879222:
     template: Dullahan_generic
     script:   Somatophylax_Dullahan
-    region:   n_181
+    region:   n_179
     level:    [120, 124]
   17879223:
+    template: Murkmoan_Umbril
+    region:   n_181
+    level:    [120, 124]
+  17879224:
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   n_181
+    level:    [120, 124]
+  17879225:
     template: Erupting_Geyser
     region:   n_183
     level:    [1, 1]
-  17879224:
+  17879226:
     template: Erupting_Geyser
     region:   n_184
     level:    [1, 1]
-  17879225:
+  17879227:
     template: Murkmoan_Umbril
     region:   n_185
     level:    [120, 124]
-  17879226:
-    template: Murkmoan_Umbril
-    region:   n_186
-    level:    [120, 124]
-  17879227:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
-    region:   n_187
-    level:    [120, 124]
   17879228:
     template: Murkmoan_Umbril
-    region:   n_188
+    region:   n_186
     level:    [120, 124]
   17879229:
     template: Dullahan_generic
     script:   Somatophylax_Dullahan
-    region:   n_188
+    region:   n_187
     level:    [120, 124]
   17879230:
     template: Murkmoan_Umbril
-    region:   n_184
+    region:   n_188
     level:    [120, 124]
   17879231:
-    template: Murkmoan_Umbril
-    region:   n_183
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   n_188
     level:    [120, 124]
   17879232:
     template: Murkmoan_Umbril
-    region:   n_183
+    region:   n_184
     level:    [120, 124]
   17879233:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
+    template: Murkmoan_Umbril
     region:   n_183
     level:    [120, 124]
   17879234:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
+    template: Murkmoan_Umbril
     region:   n_183
     level:    [120, 124]
   17879235:
-    template: Murkmoan_Umbril
-    at:       [-163.400, 60.027, 420.372, 127]
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   n_183
     level:    [120, 124]
   17879236:
     template: Dullahan_generic
     script:   Somatophylax_Dullahan
-    region:   nw_196
+    region:   n_183
     level:    [120, 124]
   17879237:
     template: Murkmoan_Umbril
-    region:   nw_197
+    at:       [-163.400, 60.027, 420.372, 127]
     level:    [120, 124]
   17879238:
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   nw_196
+    level:    [120, 124]
+  17879239:
     template: Murkmoan_Umbril
     region:   nw_197
     level:    [120, 124]
-  17879239:
+  17879240:
+    template: Murkmoan_Umbril
+    region:   nw_197
+    level:    [120, 124]
+  17879241:
     template: Erupting_Geyser
     at:       [-133.500, 59.672, 415.221, 100]
     level:    [1, 1]
-  17879240:
+  17879242:
     template: Murkmoan_Umbril
     region:   n_200
     level:    [120, 124]
-  17879241:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
-    region:   n_200
-    level:    [120, 124]
-  17879242:
-    template: Dullahan_generic
-    script:   Somatophylax_Dullahan
-    region:   n_200
-    level:    [120, 124]
   17879243:
-    template: Splotched_Acuex
-    region:   n_203
-    level:    [121, 123]
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   n_200
+    level:    [120, 124]
   17879244:
-    template: Splotched_Acuex
-    region:   n_203
-    level:    [121, 123]
+    template: Dullahan_generic
+    script:   Somatophylax_Dullahan
+    region:   n_200
+    level:    [120, 124]
   17879245:
     template: Splotched_Acuex
-    region:   n_205
+    region:   n_203
     level:    [121, 123]
   17879246:
     template: Splotched_Acuex
-    region:   n_205
+    region:   n_203
     level:    [121, 123]
   17879247:
     template: Splotched_Acuex
-    region:   n_207
+    region:   n_205
     level:    [121, 123]
   17879248:
     template: Splotched_Acuex
-    region:   n_208
+    region:   n_205
     level:    [121, 123]
   17879249:
-    template: Steelclaw_Raptor
-    region:   nw_209
-    level:    [120, 124]
+    template: Splotched_Acuex
+    region:   n_207
+    level:    [121, 123]
   17879250:
-    template: Steelclaw_Raptor
-    region:   nw_209
-    level:    [120, 124]
+    template: Splotched_Acuex
+    region:   n_208
+    level:    [121, 123]
   17879251:
-    template: Groundstomp_Matamata
+    template: Steelclaw_Raptor
     region:   nw_209
     level:    [120, 124]
   17879252:
+    template: Steelclaw_Raptor
+    region:   nw_209
+    level:    [120, 124]
+  17879253:
+    template: Groundstomp_Matamata
+    region:   nw_209
+    level:    [120, 124]
+  17879254:
     template: Groundstomp_Matamata
     at:       [-219.100, 58.965, 349.203, 124]
     level:    [120, 124]
-  17879253:
+  17879255:
     template: Steelclaw_Raptor
     at:       [-219.100, 58.292, 364.544, 47]
     level:    [120, 124]
-  17879254:
+  17879256:
     template: Gelatinous_Clot
     region:   nw_214
     level:    [120, 124]
-  17879255:
+  17879257:
     template: Gelatinous_Clot
     at:       [-273.400, 49.442, 353.507, 169]
     level:    [120, 124]
-  17879256:
+  17879258:
     template: Gelatinous_Clot
     region:   nw_216
     level:    [120, 124]
-  17879257:
+  17879259:
     template: Gelatinous_Clot
     region:   nw_217
     level:    [120, 124]
-  17879258:
+  17879260:
     template: Gelatinous_Clot
     region:   nw_218
     level:    [120, 124]
-  17879259:
+  17879261:
     template: Gelatinous_Clot
     region:   nw_219
     level:    [120, 124]
-  17879260:
-    template: Liquidbone_Leech
-    region:   nw_220
-    level:    [120, 124]
-  17879261:
-    template: Liquidbone_Leech
-    region:   nw_220
-    level:    [120, 124]
   17879262:
-    template: Groundstomp_Matamata
-    region:   nw_222
+    template: Liquidbone_Leech
+    region:   nw_220
     level:    [120, 124]
   17879263:
-    template: Groundstomp_Matamata
-    region:   nw_223
+    template: Liquidbone_Leech
+    region:   nw_220
     level:    [120, 124]
   17879264:
     template: Groundstomp_Matamata
-    region:   nw_224
+    region:   nw_222
     level:    [120, 124]
   17879265:
     template: Groundstomp_Matamata
-    region:   nw_224
+    region:   nw_223
     level:    [120, 124]
   17879266:
     template: Groundstomp_Matamata
-    region:   nw_226
+    region:   nw_224
     level:    [120, 124]
   17879267:
-    script: Stinkskin
-    level:  [126, 126]
+    template: Groundstomp_Matamata
+    region:   nw_224
+    level:    [120, 124]
   17879268:
-    template: Liquidbone_Leech
-    region:   nw_228
+    template: Groundstomp_Matamata
+    region:   nw_226
     level:    [120, 124]
   17879269:
-    template: Steelclaw_Raptor
-    region:   nw_229
-    level:    [120, 124]
+    script: Stinkskin
+    level:  [126, 126]
   17879270:
-    template: Steelclaw_Raptor
+    template: Liquidbone_Leech
     region:   nw_228
     level:    [120, 124]
   17879271:
-    template: Rank_Eft
-    region:   nw_228
+    template: Steelclaw_Raptor
+    region:   nw_229
     level:    [120, 124]
   17879272:
-    template: Liquidbone_Leech
-    region:   nw_232
+    template: Steelclaw_Raptor
+    region:   nw_228
     level:    [120, 124]
   17879273:
     template: Rank_Eft
-    region:   nw_232
+    region:   nw_228
     level:    [120, 124]
   17879274:
-    template: Apex_Matamata
-    region:   se_234
-    level:    [124, 127]
+    template: Liquidbone_Leech
+    region:   nw_232
+    level:    [120, 124]
   17879275:
-    template: Apex_Matamata
-    region:   se_234
-    level:    [124, 127]
+    template: Rank_Eft
+    region:   nw_232
+    level:    [120, 124]
   17879276:
     template: Apex_Matamata
     region:   se_234
     level:    [124, 127]
   17879277:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   se_234
     level:    [124, 127]
   17879278:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   se_234
     level:    [124, 127]
   17879279:
@@ -1764,23 +1756,23 @@ spawns:
     region:   se_234
     level:    [124, 127]
   17879280:
-    template: Apex_Matamata
-    region:   e_240
+    template: Apex_Raptor
+    region:   se_234
     level:    [124, 127]
   17879281:
-    template: Apex_Matamata
-    region:   e_240
+    template: Apex_Raptor
+    region:   se_234
     level:    [124, 127]
   17879282:
     template: Apex_Matamata
     region:   e_240
     level:    [124, 127]
   17879283:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   e_240
     level:    [124, 127]
   17879284:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   e_240
     level:    [124, 127]
   17879285:
@@ -1788,23 +1780,23 @@ spawns:
     region:   e_240
     level:    [124, 127]
   17879286:
-    template: Apex_Matamata
-    region:   e_246
+    template: Apex_Raptor
+    region:   e_240
     level:    [124, 127]
   17879287:
-    template: Apex_Matamata
-    region:   e_246
+    template: Apex_Raptor
+    region:   e_240
     level:    [124, 127]
   17879288:
     template: Apex_Matamata
     region:   e_246
     level:    [124, 127]
   17879289:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   e_246
     level:    [124, 127]
   17879290:
-    template: Apex_Raptor
+    template: Apex_Matamata
     region:   e_246
     level:    [124, 127]
   17879291:
@@ -1816,17 +1808,17 @@ spawns:
     region:   e_246
     level:    [124, 127]
   17879293:
+    template: Apex_Raptor
+    region:   e_246
+    level:    [124, 127]
+  17879294:
+    template: Apex_Raptor
+    region:   e_246
+    level:    [124, 127]
+  17879295:
     template: Erupting_Geyser
     at:       [294.110, 29.733, -134.910, 106]
     level:    [1, 1]
-  17879294:
-    template: Apex_Eft
-    region:   se_254
-    level:    [124, 127]
-  17879295:
-    template: Apex_Eft
-    region:   se_254
-    level:    [124, 127]
   17879296:
     template: Apex_Eft
     region:   se_254
@@ -1853,11 +1845,11 @@ spawns:
     level:    [124, 127]
   17879302:
     template: Apex_Eft
-    region:   se_262
+    region:   se_254
     level:    [124, 127]
   17879303:
     template: Apex_Eft
-    region:   se_262
+    region:   se_254
     level:    [124, 127]
   17879304:
     template: Apex_Eft
@@ -1885,11 +1877,11 @@ spawns:
     level:    [124, 127]
   17879310:
     template: Apex_Eft
-    region:   se_270
+    region:   se_262
     level:    [124, 127]
   17879311:
     template: Apex_Eft
-    region:   se_270
+    region:   se_262
     level:    [124, 127]
   17879312:
     template: Apex_Eft
@@ -1900,12 +1892,12 @@ spawns:
     region:   se_270
     level:    [124, 127]
   17879314:
-    template: Apex_Eruca
-    region:   e_274
+    template: Apex_Eft
+    region:   se_270
     level:    [124, 127]
   17879315:
-    template: Apex_Eruca
-    region:   e_274
+    template: Apex_Eft
+    region:   se_270
     level:    [124, 127]
   17879316:
     template: Apex_Eruca
@@ -1921,11 +1913,11 @@ spawns:
     level:    [124, 127]
   17879319:
     template: Apex_Eruca
-    region:   e_279
+    region:   e_274
     level:    [124, 127]
   17879320:
     template: Apex_Eruca
-    region:   e_279
+    region:   e_274
     level:    [124, 127]
   17879321:
     template: Apex_Eruca
@@ -1936,6 +1928,14 @@ spawns:
     region:   e_279
     level:    [124, 127]
   17879323:
+    template: Apex_Eruca
+    region:   e_279
+    level:    [124, 127]
+  17879324:
+    template: Apex_Eruca
+    region:   e_279
+    level:    [124, 127]
+  17879325:
     template: Apex_Eruca
     region:   e_279
     level:    [124, 127]

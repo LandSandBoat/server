@@ -1032,10 +1032,6 @@ spawns:
     template: Unyielding_Tarichuk
     region:   n_37
     level:    [121, 123]
-  17891367:
-    template: Spumous_Slug
-    region:   n_39
-    level:    [121, 123]
   17891368:
     template: Spumous_Slug
     region:   n_39
@@ -1045,8 +1041,8 @@ spawns:
     region:   n_39
     level:    [121, 123]
   17891370:
-    template: Septic_Acuex
-    region:   n_42
+    template: Spumous_Slug
+    region:   n_39
     level:    [121, 123]
   17891371:
     template: Septic_Acuex
@@ -1057,101 +1053,97 @@ spawns:
     region:   n_42
     level:    [121, 123]
   17891373:
-    template: Firth_Umbril
-    region:   n_45
+    template: Septic_Acuex
+    region:   n_42
     level:    [121, 123]
   17891374:
     template: Firth_Umbril
     region:   n_45
     level:    [121, 123]
   17891375:
-    template: Blightdella
-    region:   n_47
-    level:    [121, 123]
-  17891376:
-    template: Blightdella
-    region:   n_47
+    template: Firth_Umbril
+    region:   n_45
     level:    [121, 123]
   17891377:
+    template: Blightdella
+    region:   n_47
+    level:    [121, 123]
+  17891378:
+    template: Blightdella
+    region:   n_47
+    level:    [121, 123]
+  17891379:
     template: Pungent_Fungus
     at:       [-73.980, -19.480, 405.440, 96]
     level:    [1, 1]
-  17891378:
+  17891380:
     template: Pungent_Fungus
     at:       [-68.990, -20.160, 388.058, 93]
     level:    [1, 1]
-  17891379:
-    template: Leafdancer_Twitherym
-    region:   n_51
-    level:    [121, 123]
-  17891380:
-    template: Leafdancer_Twitherym
-    region:   n_51
-    level:    [121, 123]
   17891381:
     template: Leafdancer_Twitherym
     region:   n_51
     level:    [121, 123]
   17891382:
-    template: Duskprowlers
-    region:   nw_54
+    template: Leafdancer_Twitherym
+    region:   n_51
     level:    [121, 123]
   17891383:
+    template: Leafdancer_Twitherym
+    region:   n_51
+    level:    [121, 123]
+  17891384:
     template: Duskprowlers
     region:   nw_54
     level:    [121, 123]
-  17891384:
-    template: Velkk_Reaver
-    region:   nw_54
-    level:    [105, 110]
   17891385:
-    template: Velkk_Reaver
+    template: Duskprowlers
     region:   nw_54
-    level:    [105, 110]
+    level:    [121, 123]
   17891386:
     template: Velkk_Reaver
     region:   nw_54
     level:    [105, 110]
   17891387:
-    template: Firth_Umbril
-    region:   nw_59
-    level:    [121, 123]
+    template: Velkk_Reaver
+    region:   nw_54
+    level:    [105, 110]
   17891388:
-    template: Firth_Umbril
-    region:   nw_59
-    level:    [121, 123]
+    template: Velkk_Reaver
+    region:   nw_54
+    level:    [105, 110]
   17891389:
     template: Firth_Umbril
     region:   nw_59
     level:    [121, 123]
   17891390:
-    template: Velkk_Stormcaller
-    region:   nw_62
-    level:    [105, 110]
+    template: Firth_Umbril
+    region:   nw_59
+    level:    [121, 123]
   17891391:
-    template: Velkk_Stormcaller
-    region:   nw_62
-    level:    [105, 110]
+    template: Firth_Umbril
+    region:   nw_59
+    level:    [121, 123]
   17891392:
     template: Velkk_Stormcaller
     region:   nw_62
     level:    [105, 110]
   17891393:
+    template: Velkk_Stormcaller
+    region:   nw_62
+    level:    [105, 110]
+  17891394:
+    template: Velkk_Stormcaller
+    region:   nw_62
+    level:    [105, 110]
+  17891395:
     template: Unyielding_Tarichuk
     at:       [-360.200, -29.440, 182.100, 82]
     level:    [121, 123]
-  17891394:
+  17891396:
     template: Unyielding_Tarichuk
     at:       [-362.800, -29.870, 178.085, 109]
     level:    [121, 123]
-  17891395:
-    template: Velkk_Berserker
-    region:   nw_67
-    level:    [105, 110]
-  17891396:
-    template: Velkk_Berserker
-    region:   nw_67
-    level:    [105, 110]
   17891397:
     template: Velkk_Berserker
     region:   nw_67
@@ -1161,17 +1153,17 @@ spawns:
     region:   nw_67
     level:    [105, 110]
   17891399:
+    template: Velkk_Berserker
+    region:   nw_67
+    level:    [105, 110]
+  17891400:
+    template: Velkk_Berserker
+    region:   nw_67
+    level:    [105, 110]
+  17891401:
     template: Spinescent_Protuberance
     at:       [-391.700, -39.320, 270.716, 102]
     level:    [1, 1]
-  17891400:
-    template: Velkk_Magus
-    region:   nw_72
-    level:    [105, 110]
-  17891401:
-    template: Velkk_Magus
-    region:   nw_72
-    level:    [105, 110]
   17891402:
     template: Velkk_Magus
     region:   nw_72
@@ -1181,17 +1173,17 @@ spawns:
     region:   nw_72
     level:    [105, 110]
   17891404:
+    template: Velkk_Magus
+    region:   nw_72
+    level:    [105, 110]
+  17891405:
+    template: Velkk_Magus
+    region:   nw_72
+    level:    [105, 110]
+  17891406:
     template: Spinescent_Protuberance
     at:       [-452.300, -39.230, 255.337, 45]
     level:    [1, 1]
-  17891405:
-    template: Velkk_Reaver
-    region:   nw_77
-    level:    [105, 110]
-  17891406:
-    template: Velkk_Reaver
-    region:   nw_77
-    level:    [105, 110]
   17891407:
     template: Velkk_Reaver
     region:   nw_77
@@ -1201,17 +1193,17 @@ spawns:
     region:   nw_77
     level:    [105, 110]
   17891409:
+    template: Velkk_Reaver
+    region:   nw_77
+    level:    [105, 110]
+  17891410:
+    template: Velkk_Reaver
+    region:   nw_77
+    level:    [105, 110]
+  17891411:
     template: Spinescent_Protuberance
     at:       [-498.000, -40.890, 163.214, 110]
     level:    [1, 1]
-  17891410:
-    template: Velkk_Stormcaller
-    region:   w_82
-    level:    [105, 110]
-  17891411:
-    template: Velkk_Stormcaller
-    region:   w_82
-    level:    [105, 110]
   17891412:
     template: Velkk_Stormcaller
     region:   w_82
@@ -1221,547 +1213,547 @@ spawns:
     region:   w_82
     level:    [105, 110]
   17891414:
+    template: Velkk_Stormcaller
+    region:   w_82
+    level:    [105, 110]
+  17891415:
+    template: Velkk_Stormcaller
+    region:   w_82
+    level:    [105, 110]
+  17891416:
     template: Spinescent_Protuberance
     at:       [-463.800, -40.100, 128.972, 117]
     level:    [1, 1]
-  17891415:
+  17891417:
     template: Unyielding_Tarichuk
     at:       [-457.000, -39.630, 77.559, 59]
     level:    [121, 123]
-  17891416:
+  17891418:
     template: Unyielding_Tarichuk
     at:       [-457.100, -39.770, 75.029, 217]
     level:    [121, 123]
-  17891417:
-    template: Velkk_Reaver
-    region:   w_89
-    level:    [105, 110]
-  17891418:
-    template: Velkk_Reaver
-    region:   w_89
-    level:    [105, 110]
   17891419:
-    template: Velkk_Berserker
+    template: Velkk_Reaver
     region:   w_89
     level:    [105, 110]
   17891420:
-    template: Velkk_Berserker
+    template: Velkk_Reaver
     region:   w_89
     level:    [105, 110]
   17891421:
-    template: Velkk_Magus
-    region:   w_93
+    template: Velkk_Berserker
+    region:   w_89
     level:    [105, 110]
   17891422:
-    template: Velkk_Magus
-    region:   w_93
+    template: Velkk_Berserker
+    region:   w_89
     level:    [105, 110]
   17891423:
-    template: Velkk_Stormcaller
+    template: Velkk_Magus
     region:   w_93
     level:    [105, 110]
   17891424:
-    template: Velkk_Stormcaller
+    template: Velkk_Magus
     region:   w_93
     level:    [105, 110]
   17891425:
+    template: Velkk_Stormcaller
+    region:   w_93
+    level:    [105, 110]
+  17891426:
+    template: Velkk_Stormcaller
+    region:   w_93
+    level:    [105, 110]
+  17891427:
     template: Spinescent_Protuberance
     at:       [-180.200, -20.540, 173.401, 126]
     level:    [1, 1]
-  17891426:
+  17891428:
     template: Spinescent_Protuberance
     at:       [-177.300, -19.890, 185.203, 93]
     level:    [1, 1]
-  17891427:
+  17891429:
     template: Pungent_Fungus
     at:       [-122.400, -19.300, 418.286, 71]
     level:    [1, 1]
-  17891428:
+  17891430:
     template: Pungent_Fungus
     at:       [-119.200, -19.190, 418.026, 7]
     level:    [1, 1]
-  17891429:
-    template: Blightdella
-    region:   n_101
-    level:    [121, 123]
-  17891430:
-    template: Blightdella
-    region:   n_101
-    level:    [121, 123]
   17891431:
-    template: Spumous_Slug
-    region:   n_103
+    template: Blightdella
+    region:   n_101
     level:    [121, 123]
   17891432:
+    template: Blightdella
+    region:   n_101
+    level:    [121, 123]
+  17891433:
     template: Spumous_Slug
     region:   n_103
     level:    [121, 123]
-  17891433:
+  17891434:
+    template: Spumous_Slug
+    region:   n_103
+    level:    [121, 123]
+  17891435:
     template: Pungent_Fungus
     at:       [13.390, -20.010, 474.759, 27]
     level:    [1, 1]
-  17891434:
+  17891436:
     template: Pungent_Fungus
     at:       [12.005, -20.870, 464.596, 46]
     level:    [1, 1]
-  17891435:
-    template: Void_Worm
-    region:   nw_107
-    level:    [121, 123]
-  17891436:
-    template: Void_Worm
-    region:   nw_107
-    level:    [121, 123]
   17891437:
+    template: Void_Worm
+    region:   nw_107
+    level:    [121, 123]
+  17891438:
+    template: Void_Worm
+    region:   nw_107
+    level:    [121, 123]
+  17891439:
     template: Spinescent_Protuberance
     at:       [-261.600, -28.470, 246.427, 115]
     level:    [1, 1]
-  17891438:
+  17891440:
     template: Spinescent_Protuberance
     at:       [-259.300, -29.790, 243.386, 123]
     level:    [1, 1]
-  17891439:
+  17891441:
     template: Spinescent_Protuberance
     at:       [-327.800, -37.850, 301.585, 110]
     level:    [1, 1]
-  17891440:
+  17891442:
     template: Spinescent_Protuberance
     at:       [-332.200, -35.580, 297.579, 84]
     level:    [1, 1]
-  17891441:
-    template: Twilight_Bat
-    region:   nw_113
-    level:    [121, 123]
-  17891442:
-    template: Twilight_Bat
-    region:   nw_113
-    level:    [121, 123]
   17891443:
-    template: Leafdancer_Twitherym
-    region:   w_115
+    template: Twilight_Bat
+    region:   nw_113
     level:    [121, 123]
   17891444:
+    template: Twilight_Bat
+    region:   nw_113
+    level:    [121, 123]
+  17891445:
     template: Leafdancer_Twitherym
     region:   w_115
     level:    [121, 123]
-  17891445:
-    template: Slinking_Slug
-    region:   se_117
-    level:    [121, 123]
   17891446:
-    template: Slinking_Slug
-    region:   se_117
+    template: Leafdancer_Twitherym
+    region:   w_115
     level:    [121, 123]
   17891447:
+    template: Slinking_Slug
+    region:   se_117
+    level:    [121, 123]
+  17891448:
+    template: Slinking_Slug
+    region:   se_117
+    level:    [121, 123]
+  17891449:
     template: Bloodspattered_Fly
     region:   se_119
     level:    [120, 123]
-  17891448:
-    template: Midnight_Worm
-    region:   se_120
-    level:    [120, 123]
-  17891449:
-    template: Midnight_Worm
-    region:   se_120
-    level:    [120, 123]
   17891450:
-    template: Bloodspattered_Fly
-    region:   se_122
+    template: Midnight_Worm
+    region:   se_120
     level:    [120, 123]
   17891451:
     template: Midnight_Worm
-    region:   se_122
+    region:   se_120
     level:    [120, 123]
   17891452:
+    template: Bloodspattered_Fly
+    region:   se_122
+    level:    [120, 123]
+  17891453:
+    template: Midnight_Worm
+    region:   se_122
+    level:    [120, 123]
+  17891454:
     template: Midnight_Worm
     at:       [369.330, -20.400, -219.250, 231]
     level:    [120, 123]
-  17891453:
+  17891455:
     template: Bloodspattered_Fly
     region:   se_125
     level:    [120, 123]
-  17891454:
+  17891456:
     template: Rancidclaw_Crab
     at:       [444.070, -9.043, -287.750, 89]
     level:    [120, 123]
-  17891455:
+  17891457:
     template: Rancidclaw_Crab
     at:       [447.070, -9.085, -284.640, 119]
     level:    [120, 123]
-  17891456:
+  17891458:
     template: Irascible_Tarichuk
     region:   se_128
     level:    [120, 123]
-  17891457:
+  17891459:
     template: Irascible_Tarichuk
     region:   se_129
     level:    [120, 123]
-  17891458:
+  17891460:
     template: Rancidclaw_Crab
     region:   se_129
     level:    [120, 123]
-  17891459:
+  17891461:
     template: Rancidclaw_Crab
     region:   se_131
     level:    [120, 123]
-  17891460:
+  17891462:
     template: Surly_Craklaw
     region:   se_132
     level:    [123, 125]
-  17891461:
+  17891463:
     template: Surly_Craklaw
     region:   se_133
     level:    [123, 125]
-  17891462:
+  17891464:
     template: Rancidclaw_Crab
     at:       [413.450, -10.530, -302.040, 180]
     level:    [120, 123]
-  17891463:
-    template: Midnight_Worm
-    region:   se_135
-    level:    [120, 123]
-  17891464:
-    template: Midnight_Worm
-    region:   se_135
-    level:    [120, 123]
   17891465:
+    template: Midnight_Worm
+    region:   se_135
+    level:    [120, 123]
+  17891466:
+    template: Midnight_Worm
+    region:   se_135
+    level:    [120, 123]
+  17891467:
     template: Midnight_Worm
     region:   se_137
     level:    [120, 123]
-  17891466:
+  17891468:
     template: Bloodspattered_Fly
     at:       [402.000, -19.800, -222.150, 1]
     level:    [120, 123]
-  17891467:
+  17891469:
     template: Surly_Craklaw
     region:   se_139
     level:    [123, 125]
-  17891468:
+  17891470:
     template: Surly_Craklaw
     at:       [184.630, -9.421, -320.730, 201]
     level:    [123, 125]
-  17891469:
+  17891471:
     template: Surly_Craklaw
     region:   s_141
     level:    [123, 125]
-  17891470:
+  17891472:
     template: Slinking_Slug
     region:   se_142
     level:    [121, 123]
-  17891471:
+  17891473:
     template: Slinking_Slug
     at:       [247.030, -11.820, -346.900, 242]
     level:    [121, 123]
-  17891472:
+  17891474:
     template: Slinking_Slug
     at:       [249.710, -10.060, -336.100, 132]
     level:    [121, 123]
-  17891473:
+  17891475:
     template: Slinking_Slug
     at:       [253.990, -9.642, -336.870, 9]
     level:    [121, 123]
-  17891474:
+  17891476:
     template: Slinking_Slug
     at:       [253.980, -20.500, -257.550, 117]
     level:    [121, 123]
-  17891475:
+  17891477:
     template: Slinking_Slug
     at:       [257.960, -20.340, -256.720, 248]
     level:    [121, 123]
-  17891476:
+  17891478:
     template: Irascible_Tarichuk
     region:   se_148
     level:    [120, 123]
-  17891477:
+  17891479:
     template: Bloodspattered_Fly
     region:   se_149
     level:    [120, 123]
-  17891478:
+  17891480:
     template: Irascible_Tarichuk
     region:   se_149
     level:    [120, 123]
-  17891479:
+  17891481:
     template: Irascible_Tarichuk
     region:   se_151
     level:    [120, 123]
-  17891480:
+  17891482:
     template: Bloodspattered_Fly
     region:   se_152
     level:    [120, 123]
-  17891481:
+  17891483:
     template: Rancidclaw_Crab
     region:   se_153
     level:    [120, 123]
-  17891482:
+  17891484:
     template: Irascible_Tarichuk
     region:   se_154
     level:    [120, 123]
-  17891483:
+  17891485:
     template: Rancidclaw_Crab
     at:       [324.610, -9.043, -366.500, 98]
     level:    [120, 123]
-  17891484:
+  17891486:
     template: Rancidclaw_Crab
     at:       [322.990, -9.067, -368.730, 202]
     level:    [120, 123]
-  17891485:
+  17891487:
     template: Bloodspattered_Fly
     region:   se_154
     level:    [120, 123]
-  17891486:
+  17891488:
     template: Irascible_Tarichuk
     region:   se_158
     level:    [120, 123]
-  17891487:
+  17891489:
     template: Slinking_Slug
     region:   se_159
     level:    [121, 123]
-  17891488:
+  17891490:
     template: Slinking_Slug
     at:       [400.470, -1.873, -371.040, 255]
     level:    [121, 123]
-  17891489:
+  17891491:
     template: Slinking_Slug
     at:       [389.690, -0.713, -376.850, 150]
     level:    [121, 123]
-  17891490:
+  17891492:
     template: Slinking_Slug
     at:       [409.540, 0.040, -383.320, 108]
     level:    [121, 123]
-  17891491:
+  17891493:
     template: Surly_Craklaw
     region:   se_163
     level:    [123, 125]
-  17891492:
+  17891494:
     template: Slinking_Slug
     at:       [350.310, -10.500, -347.650, 209]
     level:    [121, 123]
-  17891493:
+  17891495:
     template: Slinking_Slug
     at:       [350.530, -10.480, -347.860, 210]
     level:    [121, 123]
-  17891494:
+  17891496:
     template: Slinking_Slug
     at:       [347.320, -10.520, -354.360, 69]
     level:    [121, 123]
-  17891495:
+  17891497:
     template: Fleshrending_Obdella
     region:   se_167
     level:    [120, 123]
-  17891496:
+  17891498:
     template: Fleshrending_Obdella
     at:       [240.270, 0.045, -426.600, 252]
     level:    [120, 123]
-  17891497:
+  17891499:
     template: Peevish_Acuex
     at:       [240.800, -1.863, -411.230, 127]
     level:    [120, 123]
-  17891498:
+  17891500:
     template: Peevish_Acuex
     at:       [219.690, -0.591, -422.350, 104]
     level:    [120, 123]
-  17891499:
+  17891501:
     template: Midnight_Worm
     at:       [268.930, -6.084, -384.390, 104]
     level:    [120, 123]
-  17891500:
+  17891502:
     template: Midnight_Worm
     at:       [261.080, -0.570, -406.590, 76]
     level:    [120, 123]
-  17891501:
+  17891503:
     template: Rancidclaw_Crab
     region:   se_173
     level:    [120, 123]
-  17891502:
+  17891504:
     template: Rancidclaw_Crab
     at:       [484.880, 0.893, -447.900, 208]
     level:    [120, 123]
-  17891503:
+  17891505:
     template: Rancidclaw_Crab
     at:       [484.810, 0.892, -447.790, 209]
     level:    [120, 123]
-  17891504:
+  17891506:
     script: Dreadpincer
-  17891505:
+  17891507:
     template: Dwende
     region:   se_177
     level:    [125, 125]
-  17891506:
+  17891508:
     template: Bloodspattered_Fly
     at:       [534.600, -1.649, -412.920, 219]
     level:    [120, 123]
-  17891507:
+  17891509:
     template: Bloodspattered_Fly
     at:       [550.610, -1.029, -421.960, 210]
     level:    [120, 123]
-  17891508:
+  17891510:
     template: Surly_Craklaw
     at:       [432.670, 0.340, -516.700, 92]
     level:    [123, 125]
-  17891509:
+  17891511:
     template: Surly_Craklaw
     region:   se_181
     level:    [123, 125]
-  17891510:
+  17891512:
     template: Peevish_Acuex
     at:       [399.150, 0.253, -494.570, 175]
     level:    [120, 123]
-  17891511:
+  17891513:
     template: Peevish_Acuex
     at:       [398.180, 0.557, -497.270, 12]
     level:    [120, 123]
-  17891512:
+  17891514:
     template: Peevish_Acuex
     at:       [378.360, 0.002, -492.950, 152]
     level:    [120, 123]
-  17891513:
+  17891515:
     template: Fleshrending_Obdella
     at:       [401.970, -1.865, -490.290, 134]
     level:    [120, 123]
-  17891514:
+  17891516:
     template: Fleshrending_Obdella
     at:       [389.710, -1.804, -492.940, 131]
     level:    [120, 123]
-  17891515:
+  17891517:
     template: Fleshrending_Obdella
     at:       [392.840, -2.016, -508.340, 136]
     level:    [120, 123]
-  17891516:
+  17891518:
     template: Peevish_Acuex
     at:       [387.170, -1.751, -504.250, 55]
     level:    [120, 123]
-  17891517:
+  17891519:
     template: Surly_Craklaw
     at:       [454.780, -0.020, -416.180, 23]
     level:    [123, 125]
-  17891518:
+  17891520:
     template: Bloodspattered_Fly
     at:       [495.480, -0.790, -424.860, 106]
     level:    [120, 123]
-  17891519:
+  17891521:
     template: Bloodspattered_Fly
     at:       [515.750, -0.472, -421.260, 255]
     level:    [120, 123]
-  17891520:
+  17891522:
     template: Fleshrending_Obdella
     region:   se_192
     level:    [120, 123]
-  17891521:
+  17891523:
     template: Dwende
     region:   se_193
     level:    [125, 125]
-  17891522:
+  17891524:
     template: Bloodspattered_Fly
     region:   s_194
     level:    [120, 123]
-  17891523:
+  17891525:
     template: Dwende
     at:       [181.000, 0.712, -481.260, 28]
     level:    [125, 125]
-  17891524:
+  17891526:
     template: Bloodspattered_Fly
     region:   s_196
     level:    [120, 123]
-  17891525:
+  17891527:
     template: Bloodspattered_Fly
     region:   s_194
     level:    [120, 123]
-  17891526:
+  17891528:
     template: Fleshrending_Obdella
     at:       [224.250, -0.324, -460.380, 130]
     level:    [120, 123]
-  17891527:
+  17891529:
     template: Fleshrending_Obdella
     at:       [219.440, -0.569, -458.280, 149]
     level:    [120, 123]
-  17891528:
-    template: Fetid_Umbril
-    region:   se_200
-    level:    [120, 123]
-  17891529:
-    template: Fetid_Umbril
-    region:   se_200
-    level:    [120, 123]
   17891530:
-    template: Dullahan_generic
-    script:   Plagueborn_Dullahan
-    region:   se_202
+    template: Fetid_Umbril
+    region:   se_200
     level:    [120, 123]
   17891531:
     template: Fetid_Umbril
-    region:   se_202
+    region:   se_200
     level:    [120, 123]
   17891532:
     template: Dullahan_generic
     script:   Plagueborn_Dullahan
-    region:   se_204
+    region:   se_202
     level:    [120, 123]
   17891533:
     template: Fetid_Umbril
-    region:   se_205
+    region:   se_202
     level:    [120, 123]
   17891534:
     template: Dullahan_generic
     script:   Plagueborn_Dullahan
-    region:   se_206
+    region:   se_204
     level:    [120, 123]
   17891535:
     template: Fetid_Umbril
-    region:   se_206
+    region:   se_205
     level:    [120, 123]
   17891536:
+    template: Dullahan_generic
+    script:   Plagueborn_Dullahan
+    region:   se_206
+    level:    [120, 123]
+  17891537:
+    template: Fetid_Umbril
+    region:   se_206
+    level:    [120, 123]
+  17891538:
     template: Fetid_Umbril
     region:   se_208
     level:    [120, 123]
-  17891537:
+  17891539:
     template: Dullahan_generic
     script:   Plagueborn_Dullahan
     region:   se_209
     level:    [120, 123]
-  17891538:
+  17891540:
     template: Dullahan_generic
     script:   Plagueborn_Dullahan
     region:   se_210
     level:    [120, 123]
-  17891539:
+  17891541:
     template: Fetid_Umbril
     region:   se_210
     level:    [120, 123]
-  17891540:
+  17891542:
     template: Surly_Craklaw
     at:       [325.780, -0.123, -445.810, 96]
     level:    [123, 125]
-  17891541:
+  17891543:
     template: Surly_Craklaw
     at:       [312.360, 0.493, -437.540, 143]
     level:    [123, 125]
-  17891542:
+  17891544:
     template: Surly_Craklaw
     at:       [310.670, 0.424, -442.230, 71]
     level:    [123, 125]
-  17891543:
+  17891545:
     template: Apex_Jagil
     region:   c_18
     level:    [128, 130]
-  17891544:
-    template: Apex_Bats
-    region:   c_18
-    level:    [128, 130]
-  17891545:
-    template: Apex_Craklaw
-    region:   c_18
-    level:    [128, 130]
   17891546:
-    template: Apex_Crab
+    template: Apex_Bats
     region:   c_18
     level:    [128, 130]
   17891547:
-    template: Apex_Bats
-    region:   c_219
+    template: Apex_Craklaw
+    region:   c_18
     level:    [128, 130]
   17891548:
-    template: Apex_Bats
-    region:   c_219
+    template: Apex_Crab
+    region:   c_18
     level:    [128, 130]
   17891549:
     template: Apex_Bats
@@ -1780,12 +1772,12 @@ spawns:
     region:   c_219
     level:    [128, 130]
   17891553:
-    template: Apex_Jagil
-    region:   c_225
+    template: Apex_Bats
+    region:   c_219
     level:    [128, 130]
   17891554:
-    template: Apex_Jagil
-    region:   c_225
+    template: Apex_Bats
+    region:   c_219
     level:    [128, 130]
   17891555:
     template: Apex_Jagil
@@ -1800,11 +1792,11 @@ spawns:
     region:   c_225
     level:    [128, 130]
   17891558:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   c_225
     level:    [128, 130]
   17891559:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   c_225
     level:    [128, 130]
   17891560:
@@ -1820,12 +1812,12 @@ spawns:
     region:   c_225
     level:    [128, 130]
   17891563:
-    template: Apex_Jagil
-    region:   c_235
+    template: Apex_Crab
+    region:   c_225
     level:    [128, 130]
   17891564:
-    template: Apex_Jagil
-    region:   c_235
+    template: Apex_Crab
+    region:   c_225
     level:    [128, 130]
   17891565:
     template: Apex_Jagil
@@ -1840,11 +1832,11 @@ spawns:
     region:   c_235
     level:    [128, 130]
   17891568:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   c_235
     level:    [128, 130]
   17891569:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   c_235
     level:    [128, 130]
   17891570:
@@ -1860,12 +1852,12 @@ spawns:
     region:   c_235
     level:    [128, 130]
   17891573:
-    template: Apex_Bats
-    region:   c_245
+    template: Apex_Crab
+    region:   c_235
     level:    [128, 130]
   17891574:
-    template: Apex_Bats
-    region:   c_245
+    template: Apex_Crab
+    region:   c_235
     level:    [128, 130]
   17891575:
     template: Apex_Bats
@@ -1880,11 +1872,11 @@ spawns:
     region:   c_245
     level:    [128, 130]
   17891578:
-    template: Apex_Crab
+    template: Apex_Bats
     region:   c_245
     level:    [128, 130]
   17891579:
-    template: Apex_Crab
+    template: Apex_Bats
     region:   c_245
     level:    [128, 130]
   17891580:
@@ -1900,12 +1892,12 @@ spawns:
     region:   c_245
     level:    [128, 130]
   17891583:
-    template: Apex_Bats
-    region:   c_255
+    template: Apex_Crab
+    region:   c_245
     level:    [128, 130]
   17891584:
-    template: Apex_Bats
-    region:   c_255
+    template: Apex_Crab
+    region:   c_245
     level:    [128, 130]
   17891585:
     template: Apex_Bats
@@ -1920,11 +1912,11 @@ spawns:
     region:   c_255
     level:    [128, 130]
   17891588:
-    template: Apex_Crab
+    template: Apex_Bats
     region:   c_255
     level:    [128, 130]
   17891589:
-    template: Apex_Crab
+    template: Apex_Bats
     region:   c_255
     level:    [128, 130]
   17891590:
@@ -1940,12 +1932,12 @@ spawns:
     region:   c_255
     level:    [128, 130]
   17891593:
-    template: Apex_Bats
-    region:   w_265
+    template: Apex_Crab
+    region:   c_255
     level:    [128, 130]
   17891594:
-    template: Apex_Bats
-    region:   w_265
+    template: Apex_Crab
+    region:   c_255
     level:    [128, 130]
   17891595:
     template: Apex_Bats
@@ -1956,20 +1948,20 @@ spawns:
     region:   w_265
     level:    [128, 130]
   17891597:
-    template: Apex_Craklaw
+    template: Apex_Bats
     region:   w_265
     level:    [128, 130]
   17891598:
-    template: Apex_Craklaw
+    template: Apex_Bats
     region:   w_265
     level:    [128, 130]
   17891599:
     template: Apex_Craklaw
-    region:   w_271
+    region:   w_265
     level:    [128, 130]
   17891600:
     template: Apex_Craklaw
-    region:   w_271
+    region:   w_265
     level:    [128, 130]
   17891601:
     template: Apex_Craklaw
@@ -1985,11 +1977,11 @@ spawns:
     level:    [128, 130]
   17891604:
     template: Apex_Craklaw
-    region:   w_276
+    region:   w_271
     level:    [128, 130]
   17891605:
     template: Apex_Craklaw
-    region:   w_276
+    region:   w_271
     level:    [128, 130]
   17891606:
     template: Apex_Craklaw
@@ -2008,12 +2000,12 @@ spawns:
     region:   w_276
     level:    [128, 130]
   17891610:
-    template: Apex_Bats
-    region:   c_282
+    template: Apex_Craklaw
+    region:   w_276
     level:    [128, 130]
   17891611:
-    template: Apex_Bats
-    region:   c_282
+    template: Apex_Craklaw
+    region:   w_276
     level:    [128, 130]
   17891612:
     template: Apex_Bats
@@ -2032,12 +2024,12 @@ spawns:
     region:   c_282
     level:    [128, 130]
   17891616:
-    template: Apex_Jagil
-    region:   w_288
+    template: Apex_Bats
+    region:   c_282
     level:    [128, 130]
   17891617:
-    template: Apex_Jagil
-    region:   w_288
+    template: Apex_Bats
+    region:   c_282
     level:    [128, 130]
   17891618:
     template: Apex_Jagil
@@ -2048,11 +2040,11 @@ spawns:
     region:   w_288
     level:    [128, 130]
   17891620:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   w_288
     level:    [128, 130]
   17891621:
-    template: Apex_Crab
+    template: Apex_Jagil
     region:   w_288
     level:    [128, 130]
   17891622:
@@ -2065,11 +2057,11 @@ spawns:
     level:    [128, 130]
   17891624:
     template: Apex_Crab
-    region:   w_296
+    region:   w_288
     level:    [128, 130]
   17891625:
     template: Apex_Crab
-    region:   w_296
+    region:   w_288
     level:    [128, 130]
   17891626:
     template: Apex_Crab
@@ -2080,6 +2072,14 @@ spawns:
     region:   w_296
     level:    [128, 130]
   17891628:
+    template: Apex_Crab
+    region:   w_296
+    level:    [128, 130]
+  17891629:
+    template: Apex_Crab
+    region:   w_296
+    level:    [128, 130]
+  17891630:
     template: Apex_Crab
     region:   w_296
     level:    [128, 130]

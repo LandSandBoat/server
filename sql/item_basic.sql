@@ -1081,6 +1081,7 @@ INSERT INTO `item_basic` VALUES (1062,0,'oldton_chest_key','oldton_chest_key','�
 INSERT INTO `item_basic` VALUES (1063,0,'newton_coffer_key','ntn._coffer_key','新市街の宝のカギ',@GENERAL_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANTRADENPC | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE | @FLAG_NO_RARE_CHECK,@NONE,0);
 INSERT INTO `item_basic` VALUES (1064,0,'psoxja_chest_key','pso._chest_key','ソ・ジヤの箱のカギ',@GENERAL_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANTRADENPC | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE | @FLAG_NO_RARE_CHECK,@NONE,0);
 INSERT INTO `item_basic` VALUES (1065,0,'orvail_box_key','orvail_box_key','蜘騎士の古箱のカギ',@GENERAL_TYPE,1,@FLAG_NOAUCTION | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);  -- TODO: Verify NPC sale price
+INSERT INTO `item_basic` VALUES (1066,0,'orvail_chest_key','orvail_chest_key','蜘騎士の箱のカギ',@GENERAL_TYPE,1,@FLAG_NOAUCTION | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);  -- TODO: Verify NPC sale price
 INSERT INTO `item_basic` VALUES (1088,0,'piece_of_ancient_papyrus','ancient_papyrus','古代魔法のパピルス',@GENERAL_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (1089,0,'clump_of_exoray_mold','exoray_mold','エクソレイの粘菌',@GENERAL_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (1090,0,'chunk_of_bomb_coal','bomb_coal','ボムの炭',@GENERAL_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
@@ -3732,6 +3733,8 @@ INSERT INTO `item_basic` VALUES (3754,0,'kagami_mochi','kagami_mochi','鏡餅',@
 INSERT INTO `item_basic` VALUES (3755,0,'prismatic_chest','prismatic_chest','レインボーチェスト',@FURNISHING_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX,@NONE,0);
 INSERT INTO `item_basic` VALUES (3756,0,'sachertorte','sachertorte','ザッハトルテ',@FURNISHING_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (3758,0,'scientists_board','scientists_board','サイエンスボード',@FURNISHING_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (3761,0,'starlight_picture_frame','starlight_picture_frame','卓上絵画【星芒祭】',@FURNISHING_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (3762,0,'measuring_box','measuring_box','升',@FURNISHING_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (3840,0,'pulse_cell_mx','pulse_cell_mx','パルス管【Mx】',@GENERAL_TYPE,12,@FLAG_MYSTERY_BOX | @FLAG_NOSALE,@MISC,0);
 INSERT INTO `item_basic` VALUES (3841,0,'pulse_cell_an','pulse_cell_an','パルス管【An】',@GENERAL_TYPE,12,@FLAG_MYSTERY_BOX | @FLAG_NOSALE,@MISC,0);
 INSERT INTO `item_basic` VALUES (3842,0,'pulse_cell_fa','pulse_cell_fa','パルス管【Fa】',@GENERAL_TYPE,12,@FLAG_MYSTERY_BOX | @FLAG_NOSALE,@MISC,0);
@@ -16516,6 +16519,7 @@ INSERT INTO `item_basic` VALUES (18831,0,'crooners_cithara','crooners_cithara','
 INSERT INTO `item_basic` VALUES (18832,0,'apollos_flute','apollos_flute','アポロフルート',@WEAPON_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (18833,0,'cantabanks_horn','cantabanks_horn','カンタバンクホルン',@WEAPON_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (18834,0,'vihuela','vihuela','ビウエラ',@WEAPON_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CANEQUIP | @FLAG_RARE,@INSTRUMENTS,7375);
+INSERT INTO `item_basic` VALUES (18835,0,'starlight_harp','starlight_harp','スターライトハープ',@WEAPON_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (18839,0,'daurdabla','daurdabla','ダウルダヴラ',@WEAPON_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (18840,0,'gjallarhorn_99_ii','gjallarhorn','ギャッラルホルン',@WEAPON_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (18841,0,'templar_mace','templar_mace','テンプラーメイス',@WEAPON_TYPE,1,@FLAG_MYSTERY_BOX | @FLAG_CANEQUIP | @FLAG_RARE,@CLUB,2940);
@@ -20581,21 +20585,41 @@ INSERT INTO `item_basic` VALUES (24309,0,'ruwa_breastplate','ruwa_breastplate','
 INSERT INTO `item_basic` VALUES (24310,0,'ruwa_gauntlets','ruwa_gauntlets','ルーワガントレ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24311,0,'ruwa_hose','ruwa_hose','ルーワホーズ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24312,0,'ruwa_leggings','ruwa_leggings','ルーワレギンス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24313,0,'nero_armet','nero_armet','ネロアーメット',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24314,0,'nero_breastplate','nero_breastplate','ネロブレスト',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24315,0,'nero_gauntlets','nero_gauntlets','ネロガントレ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24316,0,'nero_hose','nero_hose','ネロホーズ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24317,0,'nero_leggings','nero_leggings','ネロレギンス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24318,0,'olorun_mask','olorun_mask','オロルンマスク',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24319,0,'olorun_harness','olorun_harness','オロルンハーネス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24320,0,'olorun_gloves','olorun_gloves','オロルングローブ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24321,0,'olorun_brais','olorun_brais','オロルンブレー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24322,0,'olorun_boots','olorun_boots','オロルンブーツ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24323,0,'caligo_mask','caligo_mask','カリゴマスク',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24324,0,'caligo_harness','caligo_harness','カリゴハーネス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24325,0,'caligo_gloves','caligo_gloves','カリゴグローブ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24326,0,'caligo_brais','caligo_brais','カリゴブレー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24327,0,'caligo_boots','caligo_boots','カリゴブーツ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24328,0,'nzame_visor','nzame_visor','ンザメバイザー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24329,0,'nzame_jerkin','nzame_jerkin','ンザメジャーキン',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24330,0,'nzame_bracers','nzame_bracers','ンザメブレーサー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24331,0,'nzame_braccae','nzame_braccae','ンザメブラッカエ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24332,0,'nzame_socks','nzame_socks','ンザメソックス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24333,0,'rayless_visor','rayless_visor','レイレスバイザー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24334,0,'rayless_jerkin','rayless_jerkin','レイレスジャーキン',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24335,0,'rayless_bracers','rayless_bracers','レイレスブレーサー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24336,0,'rayless_braccae','rayless_braccae','レイレスブラッカエ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24337,0,'rayless_socks','rayless_socks','レイレスソックス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24338,0,'egbesu_beret','egbesu_beret','エグベスベレー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24339,0,'egbesu_frock','egbesu_frock','エグベスフロック',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24340,0,'egbesu_mitts','egbesu_mitts','エグベスミトン',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24341,0,'egbesu_slops','egbesu_slops','エグベススロップス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (24342,0,'egbesu_clogs','egbesu_clogs','エグベスクロッグ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24343,0,'slate_beret','slate_beret','スレートベレー',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24344,0,'slate_frock','slate_frock','スレートフロック',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24345,0,'slate_mitts','slate_mitts','スレートミトン',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24346,0,'slate_slops','slate_slops','スレートスロップス',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
+INSERT INTO `item_basic` VALUES (24347,0,'slate_clogs','slate_clogs','スレートクロッグ',@EQUIPMENT_TYPE,1,@FLAG_CAN_SEND_ACCT | @FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (25414,0,'elite_royal_collar','elite_royal_collar','上級近衛騎士カラー',@EQUIPMENT_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (25415,0,'republican_platinum_medal','rep._plat._medal','共和プラチナ章',@EQUIPMENT_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
 INSERT INTO `item_basic` VALUES (25416,0,'sibyl_scarf','sibyl_scarf','シビルスカーフ',@EQUIPMENT_TYPE,1,@FLAG_NOAUCTION | @FLAG_CANEQUIP | @FLAG_NOSALE | @FLAG_NODELIVERY | @FLAG_EX | @FLAG_RARE,@NONE,0);
@@ -23690,8 +23714,21 @@ INSERT INTO `item_basic` VALUES (29425,0,'piece_of_celestite_accuracy','celestit
 INSERT INTO `item_basic` VALUES (29426,0,'piece_of_celestite_evasion','celestite_evasion','回避のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29427,0,'piece_of_celestite_attack','celestite_attack','攻撃のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);       -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29428,0,'piece_of_celestite_defense','celestite_defense','防御のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
-INSERT INTO `item_basic` VALUES (29429,0,'piece_of_celestite_magic_atk.','celestite_m._atk.','魔攻のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
-INSERT INTO `item_basic` VALUES (29430,0,'piece_of_celestite_magic_def.','celestite_m._def.','魔防のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29429,0,'piece_of_celestite_magic_attack','celestite_m._atk.','魔攻のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29430,0,'piece_of_celestite_magic_defense','celestite_m._def.','魔防のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29431,0,'piece_of_celestite_regen','celestite_regen','再生のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);         -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29432,0,'piece_of_celestite_refresh','celestite_refresh','休息のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29433,0,'piece_of_celestite_casting','celestite_casting','速唱のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29434,0,'piece_of_celestite_store_tp','celestite_store_tp','蓄技のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);   -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29437,0,'piece_of_celestite_counter','celestite_counter','反撃のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29438,0,'piece_of_celestite_inhibit','celestite_inhibit','解脱のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29439,0,'piece_of_celestite_velocity','celestite_velocity','速攻のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);   -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29442,0,'piece_of_celestite_grit','celestite_grit','耐性のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);           -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29443,0,'piece_of_celestite_stalwart','celestite_stalwart','鉄壁のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);   -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29447,0,'piece_of_celestite_sustain','celestite_sustain','続唱のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29450,0,'piece_of_celestite_fervor','celestite_fervor','敵視のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);       -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29451,0,'piece_of_celestite_conceal','celestite_conceal','潜伏のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29452,0,'piece_of_celestite_might','celestite_might','強撃のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);         -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29695,0,'mangled_mess','mangled_mess','？？？',@GENERAL_TYPE,1,@FLAG_NOAUCTION | @FLAG_NOSALE | @FLAG_NODELIVERY,@NONE,0);
 INSERT INTO `item_basic` VALUES (65535,0,'gil','gil','ギル',@CURRENCY_TYPE,0,0,@NONE,0);
 /*!40000 ALTER TABLE `item_basic` ENABLE KEYS */;
