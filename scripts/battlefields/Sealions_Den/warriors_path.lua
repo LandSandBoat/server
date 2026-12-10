@@ -21,7 +21,7 @@ local content = BattlefieldMission:new({
     mission       = xi.mission.id.cop.THE_WARRIORS_PATH,
     requiredVar   = 'Mission[6][748]Status',
     requiredValue = 1,
-
+    grantXP       = 1000,
     title = xi.title.UNQUENCHABLE_LIGHT,
 })
 
