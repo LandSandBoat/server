@@ -23714,8 +23714,8 @@ INSERT INTO `item_basic` VALUES (29425,0,'piece_of_celestite_accuracy','celestit
 INSERT INTO `item_basic` VALUES (29426,0,'piece_of_celestite_evasion','celestite_evasion','回避のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29427,0,'piece_of_celestite_attack','celestite_attack','攻撃のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);       -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29428,0,'piece_of_celestite_defense','celestite_defense','防御のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
-INSERT INTO `item_basic` VALUES (29429,0,'piece_of_celestite_magic_atk.','celestite_m._atk.','魔攻のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
-INSERT INTO `item_basic` VALUES (29430,0,'piece_of_celestite_magic_def.','celestite_m._def.','魔防のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29429,0,'piece_of_celestite_magic_attack','celestite_m._atk.','魔攻のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
+INSERT INTO `item_basic` VALUES (29430,0,'piece_of_celestite_magic_defense','celestite_m._def.','魔防のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);  -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29431,0,'piece_of_celestite_regen','celestite_regen','再生のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);         -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29432,0,'piece_of_celestite_refresh','celestite_refresh','休息のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
 INSERT INTO `item_basic` VALUES (29433,0,'piece_of_celestite_casting','celestite_casting','速唱のセレスタイト',@TRUST_EQUIPMENT_TYPE,1,0,@NONE,0);     -- TODO: Verify AH category, Verify NPC sale price
