@@ -3781,9 +3781,10 @@ mob_skills:
       sphere:  {origin: caster, radius: 30}
 
   mortal_ray_minotaur:
-    id:        589
-    animation: 855
-    range:      15
+    id:          589
+    animation:   855
+    ready_time: 2000
+    range:        15
 
   goblin_rush:
     id:         590
