@@ -2455,6 +2455,7 @@ INSERT INTO `item_weapon` VALUES (18831,'crooners_cithara',41,0,0,0,0,0,1,240,0,
 INSERT INTO `item_weapon` VALUES (18832,'apollos_flute',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18833,'cantabanks_horn',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18834,'vihuela',41,0,0,0,0,0,1,240,0,0);
+INSERT INTO `item_weapon` VALUES (18835,'starlight_harp',41,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18839,'daurdabla',41,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18840,'gjallarhorn',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18841,'templar_mace',11,0,0,0,0,3,1,267,29,0);

@@ -8545,6 +8545,7 @@ INSERT INTO `item_equipment` VALUES (18831,'crooners_cithara',85,0,512,81,0,0,4,
 INSERT INTO `item_equipment` VALUES (18832,'apollos_flute',83,0,512,64,0,0,4,0,0,0);
 INSERT INTO `item_equipment` VALUES (18833,'cantabanks_horn',82,0,512,68,0,0,4,0,0,0);
 INSERT INTO `item_equipment` VALUES (18834,'vihuela',81,0,512,78,0,0,4,0,0,0);
+INSERT INTO `item_equipment` VALUES (18835,'starlight_harp',1,0,4194303,0,0,0,4,0,0,0);  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (18839,'daurdabla',99,0,512,110,0,0,4,0,0,0);
 INSERT INTO `item_equipment` VALUES (18840,'gjallarhorn',99,0,512,105,0,0,4,0,0,0);
 INSERT INTO `item_equipment` VALUES (18841,'templar_mace',71,0,68,105,0,0,3,0,0,0);
@@ -12610,21 +12611,41 @@ INSERT INTO `item_equipment` VALUES (24309,'ruwa_breastplate',99,119,10433,0,0,0
 INSERT INTO `item_equipment` VALUES (24310,'ruwa_gauntlets',99,119,10433,0,0,0,64,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24311,'ruwa_hose',99,119,10433,0,0,0,128,0,0,0);                      -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24312,'ruwa_leggings',99,119,10433,0,0,0,256,0,0,0);                  -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24313,'nero_armet',99,119,10433,0,0,0,16,0,0,0);                      -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24314,'nero_breastplate',99,119,10433,0,0,0,32,0,0,0);                -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24315,'nero_gauntlets',99,119,10433,0,0,0,64,0,0,0);                  -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24316,'nero_hose',99,119,10433,0,0,0,128,0,0,0);                      -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24317,'nero_leggings',99,119,10433,0,0,0,256,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24318,'olorun_mask',99,119,2494754,0,0,0,16,0,0,0);                   -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24319,'olorun_harness',99,119,2494754,0,0,0,32,0,0,0);                -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24320,'olorun_gloves',99,119,2494754,0,0,0,64,0,0,0);                 -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24321,'olorun_brais',99,119,2494754,0,0,0,128,0,0,0);                 -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24322,'olorun_boots',99,119,2494754,0,0,0,256,0,0,0);                 -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24323,'caligo_mask',99,119,2494754,0,0,0,16,0,0,0);                   -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24324,'caligo_harness',99,119,2494754,0,0,0,32,0,0,0);                -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24325,'caligo_gloves',99,119,2494754,0,0,0,64,0,0,0);                 -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24326,'caligo_brais',99,119,2494754,0,0,0,128,0,0,0);                 -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24327,'caligo_boots',99,119,2494754,0,0,0,256,0,0,0);                 -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24328,'nzame_visor',99,119,66560,0,0,0,16,0,0,0);                     -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24329,'nzame_jerkin',99,119,66560,0,0,0,32,0,0,0);                    -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24330,'nzame_bracers',99,119,66560,0,0,0,64,0,0,0);                   -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24331,'nzame_braccae',99,119,66560,0,0,0,128,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24332,'nzame_socks',99,119,66560,0,0,0,256,0,0,0);                    -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24333,'rayless_visor',99,119,66560,0,0,0,16,0,0,0);                   -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24334,'rayless_jerkin',99,119,66560,0,0,0,32,0,0,0);                  -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24335,'rayless_bracers',99,119,66560,0,0,0,64,0,0,0);                 -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24336,'rayless_braccae',99,119,66560,0,0,0,128,0,0,0);                -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24337,'rayless_socks',99,119,66560,0,0,0,256,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24338,'egbesu_beret',99,119,1622556,0,0,0,16,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24339,'egbesu_frock',99,119,1622556,0,0,0,32,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24340,'egbesu_mitts',99,119,1622556,0,0,0,64,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24341,'egbesu_slops',99,119,1622556,0,0,0,128,0,0,0);                 -- TODO: MId
 INSERT INTO `item_equipment` VALUES (24342,'egbesu_clogs',99,119,1622556,0,0,0,256,0,0,0);                 -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24343,'slate_beret',99,119,1622556,0,0,0,16,0,0,0);                   -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24344,'slate_frock',99,119,1622556,0,0,0,32,0,0,0);                   -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24345,'slate_mitts',99,119,1622556,0,0,0,64,0,0,0);                   -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24346,'slate_slops',99,119,1622556,0,0,0,128,0,0,0);                  -- TODO: MId
+INSERT INTO `item_equipment` VALUES (24347,'slate_clogs',99,119,1622556,0,0,0,256,0,0,0);                  -- TODO: MId
 INSERT INTO `item_equipment` VALUES (25414,'elite_royal_collar',99,0,4194303,0,0,0,512,0,0,0);
 INSERT INTO `item_equipment` VALUES (25415,'rep._plat._medal',99,0,4194303,0,0,0,512,0,0,0);
 INSERT INTO `item_equipment` VALUES (25416,'sibyl_scarf',99,0,4194303,0,0,0,512,0,0,0);
