@@ -30,7 +30,7 @@ local content = InstanceAssault:new(
     entranceParams   =
     {
         instanceID   = xi.assault.instance.GOLDEN_SALVAGE,
-        entryEvent   = { 219, 41, -4, 0, 60, 4, 1 },
+        entryEvent   = { 219, 41, -4, 0, 60, xi.assault.assaultArea.ILRUSI_ATOLL, 1 },
         confirmEvent = { 219, 4 },
         memberEvent  = { 222, 4 },
     },
