@@ -481,24 +481,20 @@ spawns:
     template: Spoutdrenched_Toad
     region:   w_31
     level:    [99, 107]
-  17834021:
+  17834022:
     template: Chalybeous_Slime
     region:   w_37
     level:    [99, 107]
-  17834022:
+  17834023:
     template: Flavescent_Slime
     region:   w_37
-    level:    [99, 107]
-  17834023:
-    template: Baleful_Tarichuk
-    region:   w_39
     level:    [99, 107]
   17834024:
     template: Baleful_Tarichuk
     region:   w_39
     level:    [99, 107]
   17834025:
-    template: Unrelenting_Eft
+    template: Baleful_Tarichuk
     region:   w_39
     level:    [99, 107]
   17834026:
@@ -514,44 +510,44 @@ spawns:
     region:   w_39
     level:    [99, 107]
   17834029:
-    template: Stillwater_Funguar
-    region:   w_45
+    template: Unrelenting_Eft
+    region:   w_39
     level:    [99, 107]
   17834030:
     template: Stillwater_Funguar
     region:   w_45
     level:    [99, 107]
   17834031:
-    template: Spoutdrenched_Toad
+    template: Stillwater_Funguar
     region:   w_45
     level:    [99, 107]
   17834032:
-    template: Stillwater_Funguar
-    region:   w_48
+    template: Spoutdrenched_Toad
+    region:   w_45
     level:    [99, 107]
   17834033:
     template: Stillwater_Funguar
     region:   w_48
     level:    [99, 107]
   17834034:
-    template: Chalybeous_Slime
-    region:   nw_50
+    template: Stillwater_Funguar
+    region:   w_48
     level:    [99, 107]
   17834035:
-    template: Flavescent_Slime
+    template: Chalybeous_Slime
     region:   nw_50
     level:    [99, 107]
   17834036:
+    template: Flavescent_Slime
+    region:   nw_50
+    level:    [99, 107]
+  17834037:
     template: Chalybeous_Slime
     region:   nw_52
     level:    [99, 107]
-  17834037:
+  17834038:
     template: Flavescent_Slime
     region:   nw_52
-    level:    [99, 107]
-  17834038:
-    template: Pewter_Diremite
-    region:   nw_54
     level:    [99, 107]
   17834039:
     template: Pewter_Diremite
@@ -559,7 +555,7 @@ spawns:
     level:    [99, 107]
   17834040:
     template: Pewter_Diremite
-    region:   nw_56
+    region:   nw_54
     level:    [99, 107]
   17834041:
     template: Pewter_Diremite
@@ -567,34 +563,34 @@ spawns:
     level:    [99, 107]
   17834042:
     template: Pewter_Diremite
-    region:   nw_58
+    region:   nw_56
     level:    [99, 107]
   17834043:
     template: Pewter_Diremite
     region:   nw_58
     level:    [99, 107]
   17834044:
+    template: Pewter_Diremite
+    region:   nw_58
+    level:    [99, 107]
+  17834045:
     template: Chalybeous_Slime
     region:   n_60
     level:    [99, 107]
-  17834045:
+  17834046:
     template: Flavescent_Slime
     region:   n_60
-    level:    [99, 107]
-  17834046:
-    template: Depthswalker_Crab
-    region:   n_62
     level:    [99, 107]
   17834047:
     template: Depthswalker_Crab
     region:   n_62
     level:    [99, 107]
   17834048:
-    template: Barnacle_Crab
-    region:   n_64
+    template: Depthswalker_Crab
+    region:   n_62
     level:    [99, 107]
   17834049:
-    template: Depthswalker_Crab
+    template: Barnacle_Crab
     region:   n_64
     level:    [99, 107]
   17834050:
@@ -602,23 +598,23 @@ spawns:
     region:   n_64
     level:    [99, 107]
   17834051:
-    template: Barnacle_Crab
+    template: Depthswalker_Crab
     region:   n_64
     level:    [99, 107]
   17834052:
-    template: Depthswalker_Crab
-    region:   n_68
+    template: Barnacle_Crab
+    region:   n_64
     level:    [99, 107]
   17834053:
     template: Depthswalker_Crab
     region:   n_68
     level:    [99, 107]
   17834054:
-    template: Barnacle_Crab
-    region:   n_70
+    template: Depthswalker_Crab
+    region:   n_68
     level:    [99, 107]
   17834055:
-    template: Depthswalker_Crab
+    template: Barnacle_Crab
     region:   n_70
     level:    [99, 107]
   17834056:
@@ -626,36 +622,36 @@ spawns:
     region:   n_70
     level:    [99, 107]
   17834057:
+    template: Depthswalker_Crab
+    region:   n_70
+    level:    [99, 107]
+  17834058:
     template: Barnacle_Crab
     region:   n_73
     level:    [99, 107]
-  17834058:
+  17834059:
     template: Weatherworn_Leech
     region:   n_74
     level:    [99, 107]
-  17834059:
+  17834060:
     template: Duskjaw_Obdella
     region:   n_74
-    level:    [99, 107]
-  17834060:
-    template: Skittering_Spider
-    region:   ne_76
     level:    [99, 107]
   17834061:
     template: Skittering_Spider
     region:   ne_76
     level:    [99, 107]
   17834062:
+    template: Skittering_Spider
+    region:   ne_76
+    level:    [99, 107]
+  17834063:
     template: Weatherworn_Leech
     region:   ne_78
     level:    [99, 107]
-  17834063:
+  17834064:
     template: Duskjaw_Obdella
     region:   ne_78
-    level:    [99, 107]
-  17834064:
-    template: Skittering_Spider
-    region:   ne_80
     level:    [99, 107]
   17834065:
     template: Skittering_Spider
@@ -670,7 +666,7 @@ spawns:
     region:   ne_80
     level:    [99, 107]
   17834068:
-    template: New_Moon_Bats
+    template: Skittering_Spider
     region:   ne_80
     level:    [99, 107]
   17834069:
@@ -678,48 +674,44 @@ spawns:
     region:   ne_80
     level:    [99, 107]
   17834070:
-    template: Duskbringer_Bat
-    region:   ne_86
-    level:    [99, 107]
-  17834071:
-    template: Duskbringer_Bat
-    region:   ne_86
+    template: New_Moon_Bats
+    region:   ne_80
     level:    [99, 107]
   17834072:
-    template: New_Moon_Bats
+    template: Duskbringer_Bat
     region:   ne_86
     level:    [99, 107]
   17834073:
     template: Duskbringer_Bat
-    region:   ne_89
+    region:   ne_86
     level:    [99, 107]
   17834074:
-    template: Duskbringer_Bat
-    region:   ne_89
+    template: New_Moon_Bats
+    region:   ne_86
     level:    [99, 107]
   17834075:
-    template: New_Moon_Bats
+    template: Duskbringer_Bat
     region:   ne_89
     level:    [99, 107]
   17834076:
     template: Duskbringer_Bat
-    region:   ne_92
+    region:   ne_89
     level:    [99, 107]
   17834077:
+    template: New_Moon_Bats
+    region:   ne_89
+    level:    [99, 107]
+  17834078:
     template: Duskbringer_Bat
     region:   ne_92
     level:    [99, 107]
-  17834078:
-    template: New_Moon_Bats
+  17834079:
+    template: Duskbringer_Bat
     region:   ne_92
     level:    [99, 107]
-  17834079:
-    template: Skittering_Spider
-    region:   ne_95
-    level:    [99, 107]
   17834080:
-    template: Skittering_Spider
-    region:   ne_95
+    template: New_Moon_Bats
+    region:   ne_92
     level:    [99, 107]
   17834081:
     template: Skittering_Spider
@@ -727,225 +719,233 @@ spawns:
     level:    [99, 107]
   17834082:
     template: Skittering_Spider
-    region:   e_98
+    region:   ne_95
     level:    [99, 107]
   17834083:
     template: Skittering_Spider
-    region:   e_98
+    region:   ne_95
     level:    [99, 107]
   17834084:
     template: Skittering_Spider
     region:   e_98
     level:    [99, 107]
   17834085:
+    template: Skittering_Spider
+    region:   e_98
+    level:    [99, 107]
+  17834086:
+    template: Skittering_Spider
+    region:   e_98
+    level:    [99, 107]
+  17834087:
     template: Weatherworn_Leech
     region:   e_101
     level:    [99, 107]
-  17834086:
+  17834088:
     template: Duskjaw_Obdella
     region:   e_101
     level:    [99, 107]
-  17834087:
+  17834089:
     template: Duskbringer_Bat
     region:   e_103
     level:    [99, 107]
-  17834088:
-    template: New_Moon_Bats
-    region:   e_103
-    level:    [99, 107]
-  17834089:
-    template: New_Moon_Bats
-    region:   e_103
-    level:    [99, 107]
   17834090:
-    template: Plantpassage_Slug
-    region:   e_106
+    template: New_Moon_Bats
+    region:   e_103
     level:    [99, 107]
   17834091:
+    template: New_Moon_Bats
+    region:   e_103
+    level:    [99, 107]
+  17834092:
     template: Plantpassage_Slug
     region:   e_106
     level:    [99, 107]
-  17834092:
-    template: Duskjaw_Obdella
-    region:   e_108
-    level:    [99, 107]
   17834093:
-    template: Duskjaw_Obdella
-    region:   e_108
+    template: Plantpassage_Slug
+    region:   e_106
     level:    [99, 107]
   17834094:
     template: Duskjaw_Obdella
     region:   e_108
     level:    [99, 107]
   17834095:
-    template: Plantpassage_Slug
+    template: Duskjaw_Obdella
     region:   e_108
     level:    [99, 107]
   17834096:
-    template: Plantpassage_Slug
+    template: Duskjaw_Obdella
     region:   e_108
     level:    [99, 107]
   17834097:
-    template: Duskjaw_Obdella
-    region:   se_113
+    template: Plantpassage_Slug
+    region:   e_108
     level:    [99, 107]
   17834098:
-    template: Duskjaw_Obdella
-    region:   se_113
+    template: Plantpassage_Slug
+    region:   e_108
     level:    [99, 107]
   17834099:
     template: Duskjaw_Obdella
     region:   se_113
     level:    [99, 107]
   17834100:
-    template: Plantpassage_Slug
+    template: Duskjaw_Obdella
     region:   se_113
     level:    [99, 107]
   17834101:
-    template: Plantpassage_Slug
+    template: Duskjaw_Obdella
     region:   se_113
     level:    [99, 107]
   17834102:
-    template: Duskjaw_Obdella
-    region:   se_118
+    template: Plantpassage_Slug
+    region:   se_113
     level:    [99, 107]
   17834103:
+    template: Plantpassage_Slug
+    region:   se_113
+    level:    [99, 107]
+  17834104:
     template: Duskjaw_Obdella
     region:   se_118
     level:    [99, 107]
-  17834104:
-    template: Weatherworn_Leech
-    region:   se_120
-    level:    [99, 107]
   17834105:
-    template: Weatherworn_Leech
-    region:   se_120
+    template: Duskjaw_Obdella
+    region:   se_118
     level:    [99, 107]
   17834106:
-    template: Plantpassage_Slug
-    region:   se_122
+    template: Weatherworn_Leech
+    region:   se_120
     level:    [99, 107]
   17834107:
+    template: Weatherworn_Leech
+    region:   se_120
+    level:    [99, 107]
+  17834108:
     template: Plantpassage_Slug
     region:   se_122
     level:    [99, 107]
-  17834108:
-    template: Waterway_Pugil
-    region:   se_124
-    level:    [99, 107]
   17834109:
-    template: Waterway_Pugil
-    region:   se_124
+    template: Plantpassage_Slug
+    region:   se_122
     level:    [99, 107]
   17834110:
     template: Waterway_Pugil
     region:   se_124
     level:    [99, 107]
   17834111:
-    template: New_Moon_Bats
+    template: Waterway_Pugil
     region:   se_124
     level:    [99, 107]
   17834112:
-    template: New_Moon_Bats
+    template: Waterway_Pugil
     region:   se_124
     level:    [99, 107]
   17834113:
-    template: Waterway_Pugil
-    at:       [-538.000, -6.267, -299.760, 127]
+    template: New_Moon_Bats
+    region:   se_124
     level:    [99, 107]
   17834114:
-    template: Waterway_Pugil
-    at:       [-459.100, -6.267, -218.460, 62]
+    template: New_Moon_Bats
+    region:   se_124
     level:    [99, 107]
   17834115:
     template: Waterway_Pugil
-    at:       [-533.300, -6.267, -139.430, 129]
+    at:       [-538.000, -6.267, -299.760, 127]
     level:    [99, 107]
   17834116:
+    template: Waterway_Pugil
+    at:       [-459.100, -6.267, -218.460, 62]
+    level:    [99, 107]
+  17834117:
+    template: Waterway_Pugil
+    at:       [-533.300, -6.267, -139.430, 129]
+    level:    [99, 107]
+  17834118:
     template: Unrelenting_Eft
     at:       [-540.200, -6.267, 20.571]
     level:    [99, 107]
-  17834117:
+  17834119:
     template: Unrelenting_Eft
     at:       [-453.500, -6.267, -59.120, 128]
     level:    [99, 107]
-  17834118:
+  17834120:
     template: Baleful_Tarichuk
     at:       [-499.700, -6.267, 67.327, 64]
     level:    [99, 107]
-  17834119:
+  17834121:
     template: Pewter_Diremite
     at:       [-453.200, -6.267, 21.011, 128]
     level:    [99, 107]
-  17834120:
+  17834122:
     template: Pewter_Diremite
     at:       [-420.000, -6.267, 65.251, 191]
     level:    [99, 107]
-  17834121:
+  17834123:
     template: Pewter_Diremite
     at:       [-453.700, -6.267, 101.011, 128]
     level:    [99, 107]
-  17834122:
+  17834124:
     template: Pewter_Diremite
     at:       [-544.600, -6.267, 100.711, 129]
     level:    [99, 107]
-  17834123:
+  17834125:
     template: Chalybeous_Slime
     at:       [-309.500, -6.267, 20.700, 128]
     level:    [99, 107]
-  17834124:
+  17834126:
     template: Depthswalker_Crab
     region:   n_140
     level:    [99, 107]
-  17834125:
+  17834127:
     template: Depthswalker_Crab
     at:       [-65.240, -6.267, 20.434, 126]
     level:    [99, 107]
-  17834126:
+  17834128:
     template: Weatherworn_Leech
     at:       [20.204, -6.267, 20.406, 127]
     level:    [99, 107]
-  17834127:
+  17834129:
     template: New_Moon_Bats
     at:       [139.110, -6.267, 57.444, 191]
     level:    [99, 107]
-  17834128:
+  17834130:
     template: Duskbringer_Bat
     region:   ne_144
     level:    [99, 107]
-  17834129:
+  17834131:
     template: Duskbringer_Bat
     region:   ne_145
     level:    [99, 107]
-  17834130:
+  17834132:
     template: New_Moon_Bats
     at:       [219.140, -6.267, 58.649, 191]
     level:    [99, 107]
-  17834131:
+  17834133:
     template: New_Moon_Bats
     at:       [299.130, -6.267, 66.174, 64]
     level:    [99, 107]
-  17834132:
+  17834134:
     template: Skittering_Spider
     at:       [252.840, -6.267, 19.233]
     level:    [99, 107]
-  17834133:
+  17834135:
     template: Skittering_Spider
     at:       [299.480, -6.267, -21.764, 191]
     level:    [99, 107]
-  17834134:
+  17834136:
     template: Depthswalker_Crab
     at:       [266.160, -6.267, -60.772, 128]
     level:    [99, 107]
-  17834135:
+  17834137:
     template: Duskbringer_Bat
     at:       [175.630, -6.267, -60.914, 127]
     level:    [99, 107]
-  17834136:
+  17834138:
     template: Plantpassage_Slug
     at:       [180.080, -6.267, -229.790, 64]
     level:    [99, 107]
-  17834137:
+  17834139:
     template: Awoken_Hakenmann
     at:       [307.000, -6.270, 107.000, 86]
     level:    [119, 119]

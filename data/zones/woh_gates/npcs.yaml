@@ -2,112 +2,112 @@
 
 npcs:
 
-  17895788:
+  17895790:
     script: NPC[16c]
     render:
       look:
         type:  standard
         model: 50
 
-  17895789:
+  17895791:
     script: NPC[16d]
     render:
       look:
         type:  standard
         model: 50
 
-  17895790:
+  17895792:
     script: NPC[16e]
     render:
       look:
         type:  standard
         model: 50
 
-  17895791:
+  17895793:
     script: NPC[16f]
     render:
       look:
         type:  standard
         model: 50
 
-  17895792:
+  17895794:
     script: NPC[170]
     render:
       look:
         type:  standard
         model: 50
 
-  17895793:
+  17895795:
     script: NPC[171]
     render:
       look:
         type:  standard
         model: 50
 
-  17895794:
+  17895796:
     script: NPC[172]
     render:
       look:
         type:  standard
         model: 50
 
-  17895795:
+  17895797:
     script: NPC[173]
     render:
       look:
         type:  standard
         model: 50
 
-  17895796:
+  17895798:
     script: NPC[174]
     render:
       look:
         type:  standard
         model: 50
 
-  17895797:
+  17895799:
     script: NPC[175]
     render:
       look:
         type:  standard
         model: 50
 
-  17895798:
+  17895800:
     script: NPC[176]
     render:
       look:
         type:  standard
         model: 50
 
-  17895799:
+  17895801:
     script: NPC[177]
     render:
       look:
         type:  standard
         model: 50
 
-  17895800:
+  17895802:
     script: NPC[178]
     render:
       look:
         type:  standard
         model: 50
 
-  17895801:
+  17895803:
     script: NPC[179]
     render:
       look:
         type:  standard
         model: 50
 
-  17895802:
+  17895804:
     script: NPC[17a]
     render:
       look:
         type:  standard
         model: 50
 
-  17895803:
+  17895805:
     script:       JGL_BUILD_MASTER_0
     display_name: JGL_BUILD_MASTER_0
     render:
@@ -117,7 +117,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895804:
+  17895806:
     script:       JGL_BUILD_MASTER_1
     display_name: JGL_BUILD_MASTER_1
     render:
@@ -127,7 +127,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895805:
+  17895807:
     script:       JGL_BUILD_MASTER_2
     display_name: JGL_BUILD_MASTER_2
     render:
@@ -137,7 +137,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895806:
+  17895808:
     script:       JGL_BUILD_MASTER_3
     display_name: JGL_BUILD_MASTER_3
     render:
@@ -147,7 +147,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895807:
+  17895809:
     script:       JGL_BUILD_MASTER_4
     display_name: JGL_BUILD_MASTER_4
     render:
@@ -157,7 +157,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895808:
+  17895810:
     script:       JGL_BUILD_MASTER_5
     display_name: JGL_BUILD_MASTER_5
     render:
@@ -167,7 +167,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17895809:
+  17895811:
     script: NPC[181]
     render:
       look:
@@ -178,7 +178,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895810:
+  17895812:
     script: NPC[182]
     render:
       look:
@@ -189,7 +189,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895811:
+  17895813:
     script: NPC[183]
     render:
       look:
@@ -200,7 +200,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895812:
+  17895814:
     script: NPC[184]
     render:
       look:
@@ -211,7 +211,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895813:
+  17895815:
     script: NPC[185]
     render:
       look:
@@ -222,7 +222,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895814:
+  17895816:
     script: NPC[186]
     render:
       look:
@@ -233,7 +233,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895815:
+  17895817:
     script: NPC[187]
     render:
       look:
@@ -244,7 +244,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895816:
+  17895818:
     script: NPC[188]
     render:
       look:
@@ -255,7 +255,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895817:
+  17895819:
     script: NPC[189]
     render:
       look:
@@ -266,7 +266,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895818:
+  17895820:
     script: NPC[18a]
     render:
       look:
@@ -277,7 +277,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895819:
+  17895821:
     script: NPC[18b]
     render:
       look:
@@ -288,7 +288,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895820:
+  17895822:
     script: NPC[18c]
     render:
       look:
@@ -299,7 +299,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895821:
+  17895823:
     script: NPC[18d]
     render:
       look:
@@ -310,7 +310,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895822:
+  17895824:
     script: NPC[18e]
     render:
       look:
@@ -321,7 +321,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895823:
+  17895825:
     script: NPC[18f]
     render:
       look:
@@ -332,7 +332,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895824:
+  17895826:
     script: NPC[190]
     render:
       look:
@@ -343,7 +343,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895825:
+  17895827:
     script: NPC[191]
     render:
       look:
@@ -354,7 +354,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895826:
+  17895828:
     script: NPC[192]
     render:
       look:
@@ -365,7 +365,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895827:
+  17895829:
     script: NPC[193]
     render:
       look:
@@ -376,7 +376,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895828:
+  17895830:
     script: NPC[194]
     render:
       look:
@@ -387,7 +387,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895829:
+  17895831:
     script: NPC[195]
     render:
       look:
@@ -398,7 +398,7 @@ npcs:
       name_prefix:    34
       moving:          1
 
-  17895830:
+  17895832:
     script: NPC[196]
     render:
       look:
@@ -410,7 +410,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895831:
+  17895833:
     script: NPC[197]
     render:
       look:
@@ -422,7 +422,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895832:
+  17895834:
     script: NPC[198]
     render:
       look:
@@ -434,7 +434,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895833:
+  17895835:
     script: NPC[199]
     render:
       look:
@@ -446,7 +446,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895834:
+  17895836:
     script: NPC[19a]
     render:
       look:
@@ -458,7 +458,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895835:
+  17895837:
     script: NPC[19b]
     render:
       look:
@@ -470,7 +470,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895836:
+  17895838:
     script: NPC[19c]
     render:
       look:
@@ -482,7 +482,7 @@ npcs:
       name_prefix:     34
       moving:           1
 
-  17895837:
+  17895839:
     script:       Mining_Point
     display_name: Mining Point
     at:           [384.357, 19.155, 122.367]
@@ -493,7 +493,7 @@ npcs:
       moving: 32775
     widescan: true
 
-  17895838:
+  17895840:
     script:       Mining_Point
     display_name: Mining Point
     at:           [323.971, 18.115, 144.876]
@@ -505,7 +505,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895839:
+  17895841:
     script:       Mining_Point
     display_name: Mining Point
     at:           [432.578, 9.501, 222.742]
@@ -517,7 +517,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895840:
+  17895842:
     script:       Mining_Point
     display_name: Mining Point
     at:           [384.357, 19.155, 122.367]
@@ -529,7 +529,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895841:
+  17895843:
     script:       Mining_Point
     display_name: Mining Point
     at:           [262.311, 29.879, 289.203]
@@ -541,7 +541,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895842:
+  17895844:
     script:       Mining_Point
     display_name: Mining Point
     at:           [110.449, 29.218, 423.997]
@@ -552,32 +552,6 @@ npcs:
       moving: 32774
     status:   normal
     widescan: true
-
-  17895843:
-    script:       Soul_Pyre
-    display_name: Soul Pyre
-    render:
-      look:
-        type:  standard
-        model: 1382
-      name_vis: 112
-      moving:     6
-    status:   normal
-    widescan: true
-    content:  soa
-
-  17895844:
-    script:       Soul_Pyre
-    display_name: Soul Pyre
-    render:
-      look:
-        type:  standard
-        model: 1382
-      entity_flags: 2051
-      name_vis:      120
-      moving:          7
-    widescan: true
-    content:  soa
 
   17895845:
     script:       Soul_Pyre
@@ -599,9 +573,9 @@ npcs:
       look:
         type:  standard
         model: 1382
-      name_vis: 112
-      moving:     8
-    status:   normal
+      entity_flags: 2051
+      name_vis:      120
+      moving:          7
     widescan: true
     content:  soa
 
@@ -613,7 +587,7 @@ npcs:
         type:  standard
         model: 1382
       name_vis: 112
-      moving:     7
+      moving:     6
     status:   normal
     widescan: true
     content:  soa
@@ -626,19 +600,45 @@ npcs:
         type:  standard
         model: 1382
       name_vis: 112
-      moving:     7
+      moving:     8
     status:   normal
     widescan: true
     content:  soa
 
   17895849:
+    script:       Soul_Pyre
+    display_name: Soul Pyre
+    render:
+      look:
+        type:  standard
+        model: 1382
+      name_vis: 112
+      moving:     7
+    status:   normal
+    widescan: true
+    content:  soa
+
+  17895850:
+    script:       Soul_Pyre
+    display_name: Soul Pyre
+    render:
+      look:
+        type:  standard
+        model: 1382
+      name_vis: 112
+      moving:     7
+    status:   normal
+    widescan: true
+    content:  soa
+
+  17895851:
     script: NPC[1a9]
     render:
       look:
         type:  standard
         model: 50
 
-  17895850:
+  17895852:
     script:       Achieve_Master
     display_name: Achieve Master
     render:
@@ -647,14 +647,14 @@ npcs:
         model: 50
     content: soa
 
-  17895851:
+  17895853:
     script: NPC[1ab]
     render:
       look:
         type:  standard
         model: 50
 
-  17895852:
+  17895854:
     script:       Unity_Master
     display_name: Unity Master
     render:
@@ -665,7 +665,7 @@ npcs:
       name_vis:       96
     content: soa
 
-  17895853:
+  17895855:
     script:       qm
     display_name: ???
     at:           [-401.000, 39.500, -520.000]
@@ -677,7 +677,7 @@ npcs:
     status:  normal
     content: soa
 
-  17895855:
+  17895859:
     script: NPC[1af]
     render:
       look:
@@ -685,7 +685,7 @@ npcs:
         model: 50
       entity_flags: 1
 
-  17895856:
+  17895860:
     script: NPC[1b0]
     render:
       look:
@@ -696,7 +696,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17895857:
+  17895861:
     script: NPC[1b1]
     render:
       look:
@@ -704,14 +704,14 @@ npcs:
         model: 50
       name_vis: 4
 
-  17895858:
+  17895862:
     script: NPC[1b2]
     render:
       look:
         type:  standard
         model: 50
 
-  17895859:
+  17895863:
     script: _7l0
     at:     [280.000, 28.500, 100.000]
     render:
@@ -723,7 +723,7 @@ npcs:
       moving:       1
     status: normal
 
-  17895860:
+  17895864:
     script: _7l1
     at:     [280.000, 27.000, 100.000]
     render:
@@ -734,7 +734,7 @@ npcs:
       animation:    close_door
       moving:       1
 
-  17895861:
+  17895865:
     script: _7l2
     at:     [280.000, 28.500, 260.000]
     render:
@@ -746,7 +746,7 @@ npcs:
       moving:       1
     status: normal
 
-  17895862:
+  17895866:
     script: _7l3
     at:     [280.000, 27.000, 260.000]
     render:
@@ -757,7 +757,7 @@ npcs:
       animation:    close_door
       moving:       1
 
-  17895863:
+  17895867:
     script:       Ergon_Locus
     display_name: Ergon Locus
     at:           [196.000, 30.850, -18.000]
@@ -771,7 +771,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17895864:
+  17895868:
     script:       Ergon_Locus
     display_name: Ergon Locus
     at:           [257.000, 20.000, 467.000]
@@ -785,7 +785,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17895865:
+  17895869:
     script:       Ergon_Locus
     display_name: Ergon Locus
     render:
@@ -796,7 +796,7 @@ npcs:
       moving:   32769
     widescan: true
 
-  17895866:
+  17895870:
     script:       Ergon_Locus
     display_name: Ergon Locus
     render:
@@ -807,7 +807,7 @@ npcs:
       moving:   32769
     widescan: true
 
-  17895867:
+  17895871:
     script:       Lost_Article
     display_name: Lost Article
     at:           [187.908, 29.977, 291.435]
@@ -824,63 +824,19 @@ npcs:
     widescan:        true
     content:         soa
 
-  17895868:
+  17895872:
     script: NPC[1bc]
     render:
       look:
         type:  standard
         model: 50
 
-  17895869:
+  17895873:
     script: NPC[1bd]
     render:
       look:
         type:  standard
         model: 50
-
-  17895870:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-    speed:           40
-    animation_speed: 40
-    content:         soa
-
-  17895871:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-    speed:           40
-    animation_speed: 40
-    content:         soa
-
-  17895872:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-    speed:           40
-    animation_speed: 40
-    content:         soa
-
-  17895873:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-    speed:           40
-    animation_speed: 40
-    content:         soa
 
   17895874:
     script:       Moogle
@@ -927,6 +883,50 @@ npcs:
     content:         soa
 
   17895878:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 82
+    speed:           40
+    animation_speed: 40
+    content:         soa
+
+  17895879:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 82
+    speed:           40
+    animation_speed: 40
+    content:         soa
+
+  17895880:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 82
+    speed:           40
+    animation_speed: 40
+    content:         soa
+
+  17895881:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 82
+    speed:           40
+    animation_speed: 40
+    content:         soa
+
+  17895882:
     script: blank
     render:
       look:
@@ -935,7 +935,7 @@ npcs:
       entity_flags: 2051
       moving:          1
 
-  17895879:
+  17895883:
     script:       Scalable_Area
     display_name: Scalable Area
     at:           [222.802, 29.603, -14.813]
@@ -950,7 +950,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17895880:
+  17895884:
     script:       Scalable_Area
     display_name: Scalable Area
     at:           [225.149, 39.878, -14.945]
@@ -965,7 +965,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17895881:
+  17895885:
     script:       Liseran_Door_Entrance
     display_name: 'Liseran Door: Entrance'
     at:           [-89.079, 28.533, 195.294]
@@ -978,7 +978,7 @@ npcs:
     status:  normal
     content: soa
 
-  17895882:
+  17895886:
     script:       Dummy
     display_name: Dummy
     render:
@@ -988,7 +988,7 @@ npcs:
       entity_flags: 2051
     widescan: true
 
-  17895883:
+  17895887:
     script:       Arciela
     display_name: Arciela
     render:
@@ -1003,40 +1003,8 @@ npcs:
     widescan: true
     content:  soa
 
-  17895884:
-    script: Darrcuiln
-    render:
-      look:
-        type:  standard
-        model: 52
-    status: cutscene_only
-
-  17895885:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-    status: cutscene_only
-
-  17895886:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-    status: cutscene_only
-
-  17895887:
-    script: blank
-    render:
-      look:
-        type:  standard
-        model: 52
-    status: cutscene_only
-
   17895888:
-    script: blank
+    script: Darrcuiln
     render:
       look:
         type:  standard
@@ -1080,11 +1048,43 @@ npcs:
     render:
       look:
         type:  standard
+        model: 52
+    status: cutscene_only
+
+  17895894:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+    status: cutscene_only
+
+  17895895:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+    status: cutscene_only
+
+  17895896:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 52
+    status: cutscene_only
+
+  17895897:
+    script: blank
+    render:
+      look:
+        type:  standard
         model: 524
       entity_flags: 2075
       name_prefix:    32
 
-  17895894:
+  17895898:
     script:       Large_Animal_Track
     display_name: Large Animal Track
     at:           [462.116, 10.380, 172.504]
@@ -1097,7 +1097,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895895:
+  17895899:
     script:       qm1
     display_name: ???
     render:
@@ -1106,7 +1106,7 @@ npcs:
         model: 52
       entity_flags: 2051
 
-  17895896:
+  17895900:
     script: blank
     render:
       look:
@@ -1114,7 +1114,7 @@ npcs:
         model: 52
       entity_flags: 2051
 
-  17895897:
+  17895901:
     script: blank
     render:
       look:
@@ -1122,7 +1122,7 @@ npcs:
         model: 52
       entity_flags: 2051
 
-  17895898:
+  17895902:
     script:       qm
     display_name: ???
     at:           [103.900, 40.499, 213.963]
@@ -1134,7 +1134,7 @@ npcs:
     status:  normal
     content: soa
 
-  17895899:
+  17895903:
     script:       Ramblix
     display_name: Ramblix
     at:           [468.899, 5.594, 146.954, 59]
@@ -1147,7 +1147,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17895900:
+  17895904:
     script:       Goblin_Footprint
     display_name: Goblin Footprint
     at:           [468.899, 5.594, 146.954, 59]
@@ -1159,7 +1159,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17895901:
+  17895905:
     script:       Darkened_Crevice
     display_name: Darkened Crevice
     at:           [185.752, 27.311, 240.720]
@@ -1172,7 +1172,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17895902:
+  17895906:
     script: blank
     render:
       look:
@@ -1181,7 +1181,7 @@ npcs:
       entity_flags: 2051
       name_vis:       40
 
-  17895903:
+  17895907:
     script:       qm
     display_name: ???
     at:           [-258.300, 29.811, -218.600]
@@ -1194,7 +1194,7 @@ npcs:
     status:  normal
     content: soa
 
-  17895904:
+  17895908:
     script:       qm
     display_name: ???
     at:           [-298.400, 49.880, -458.300]
@@ -1207,7 +1207,7 @@ npcs:
     status:  normal
     content: soa
 
-  17895905:
+  17895909:
     script:       qm2
     display_name: ???
     render:
@@ -1217,7 +1217,7 @@ npcs:
       name_vis:    32
       moving:   32768
 
-  17895906:
+  17895910:
     script:       qm3
     display_name: ???
     render:
@@ -1227,7 +1227,7 @@ npcs:
       name_vis:    32
       moving:   32768
 
-  17895907:
+  17895911:
     script:       qm4
     display_name: ???
     render:

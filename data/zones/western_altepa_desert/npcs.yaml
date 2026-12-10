@@ -451,68 +451,28 @@ npcs:
     animation_speed: 40
     widescan:        true
 
-  17289712:
-    script:       Mirthful_Ixion
-    display_name: Mirthful Ixion
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17289713:
-    script:       Elated_Ixion
-    display_name: Elated Ixion
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17289714:
-    script:       Euphoric_Ixion
-    display_name: Euphoric Ixion
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17289715:
-    script:       Exultant_Ixion
-    display_name: Exultant Ixion
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17289716:
+  17289717:
     script: NPC[1f4]
     render:
       look:
         type:  standard
         model: 50
 
-  17289717:
+  17289718:
     script: NPC[1f5]
     render:
       look:
         type:  standard
         model: 50
 
-  17289718:
+  17289719:
     script: NPC[1f6]
     render:
       look:
         type:  standard
         model: 50
 
-  17289719:
+  17289720:
     script:       qm1
     display_name: ???
     at:           [-659.294, 0.237, -338.234]
@@ -523,14 +483,14 @@ npcs:
       moving: 1
     status: normal
 
-  17289720:
+  17289721:
     script: NPC[1f8]
     render:
       look:
         type:  standard
         model: 50
 
-  17289721:
+  17289722:
     script:       Peculiar_Footprints
     display_name: Peculiar Footprints
     at:           [-19.000, 0.600, 170.000]
@@ -545,16 +505,6 @@ npcs:
     status:   normal
     widescan: true
     content:  tvr
-
-  17289722:
-    script:       Treasure_Casket
-    display_name: Treasure Casket
-    render:
-      look:
-        type:  standard
-        model: 965
-      animation_sub: 4
-      name_vis:      4
 
   17289723:
     script:       Treasure_Casket
@@ -707,6 +657,16 @@ npcs:
       name_vis:      4
 
   17289738:
+    script:       Treasure_Casket
+    display_name: Treasure Casket
+    render:
+      look:
+        type:  standard
+        model: 965
+      animation_sub: 4
+      name_vis:      4
+
+  17289739:
     script:       Treasure_Coffer
     display_name: Treasure Coffer
     render:
@@ -717,7 +677,7 @@ npcs:
       name_vis:      4
       moving:        1
 
-  17289739:
+  17289740:
     script:       Achieve_Master
     display_name: Achieve Master
     render:
@@ -726,14 +686,14 @@ npcs:
         model: 50
     content: soa
 
-  17289740:
+  17289741:
     script: NPC[20c]
     render:
       look:
         type:  standard
         model: 50
 
-  17289741:
+  17289742:
     script:       Unity_Master
     display_name: Unity Master
     render:
@@ -744,7 +704,7 @@ npcs:
       name_vis:       96
     content: soa
 
-  17289743:
+  17289744:
     script: NPC[20f]
     at:     [0.000, -0.500, 0.000]
     render:
@@ -753,7 +713,7 @@ npcs:
         model: 50
       entity_flags: 1
 
-  17289744:
+  17289745:
     script: NPC[210]
     at:     [0.000, -0.500, 0.000]
     render:
@@ -765,7 +725,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289745:
+  17289746:
     script: NPC[211]
     render:
       look:
@@ -773,7 +733,7 @@ npcs:
         model: 50
       name_vis: 4
 
-  17289746:
+  17289747:
     script: blank
     render:
       look:
@@ -781,7 +741,7 @@ npcs:
         model: 50
       entity_flags: 2051
 
-  17289747:
+  17289748:
     script:       _3h0
     display_name: Altepa Gate
     at:           [-20.000, 9.305, 137.445]
@@ -794,7 +754,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289748:
+  17289749:
     script: _3h1
     at:     [-12.731, 8.198, 114.008]
     render:
@@ -806,7 +766,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289749:
+  17289750:
     script: _3h2
     at:     [-12.702, 8.198, 98.025]
     render:
@@ -818,7 +778,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289750:
+  17289751:
     script: _3h3
     at:     [-27.264, 8.198, 97.978]
     render:
@@ -830,7 +790,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289751:
+  17289752:
     script: _3h4
     at:     [-27.271, 8.198, 113.982]
     render:
@@ -842,7 +802,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289752:
+  17289753:
     script:       _3h5
     display_name: Ruby Column
     at:           [60.004, 8.497, -107.998]
@@ -855,7 +815,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289753:
+  17289754:
     script:       _3h6
     display_name: Topaz Column
     at:           [-260.000, 8.500, -348.006]
@@ -868,7 +828,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289754:
+  17289755:
     script:       _3h7
     display_name: Emerald Column
     at:           [-771.999, 0.498, -459.999]
@@ -881,7 +841,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289755:
+  17289756:
     script:       _3h8
     display_name: Sapphire Column
     at:           [-499.998, 8.500, 227.999]
@@ -894,7 +854,7 @@ npcs:
       moving:       1
     status: normal
 
-  17289756:
+  17289757:
     script:       EFFECTER
     display_name: EFFECTER
     at:           [0.000, -50.392, 0.000, 60]
@@ -907,7 +867,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17289757:
+  17289758:
     script:       Carbuncle
     display_name: Carbuncle
     at:           [0.000, -50.392, 0.000, 60]
@@ -921,7 +881,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289758:
+  17289759:
     script:       Talking_Doll
     display_name: Talking Doll
     at:           [-252.162, -5.319, -307.011, 113]
@@ -934,7 +894,7 @@ npcs:
     animation_speed: 40
     widescan:        true
 
-  17289759:
+  17289760:
     script:       Dreamrose
     display_name: Dreamrose
     at:           [-262.403, -10.155, 49.164, 205]
@@ -946,7 +906,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17289760:
+  17289761:
     script:       qm2
     display_name: ???
     at:           [-328.479, 0.068, -112.932, 245]
@@ -957,23 +917,12 @@ npcs:
       moving: 1
     status: normal
 
-  17289761:
+  17289762:
     script: NPC[221]
     render:
       look:
         type:  standard
         model: 50
-
-  17289762:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-      entity_flags: 4194307
-    speed:           40
-    animation_speed: 40
 
   17289763:
     script:       Moogle
@@ -1053,6 +1002,17 @@ npcs:
     animation_speed: 40
 
   17289770:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 82
+      entity_flags: 4194307
+    speed:           40
+    animation_speed: 40
+
+  17289771:
     script: blank
     render:
       look:
@@ -1061,7 +1021,7 @@ npcs:
       entity_flags: 2051
       moving:          1
 
-  17289771:
+  17289772:
     script:       Cermet_Headstone
     display_name: Cermet Headstone
     at:           [-112.269, 9.983, -220.492, 77]
@@ -1073,7 +1033,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17289772:
+  17289773:
     script:       Peddlestox
     display_name: Peddlestox
     at:           [512.374, 0.017, 10.570, 207]
@@ -1086,7 +1046,7 @@ npcs:
       moving:       22
     widescan: true
 
-  17289773:
+  17289774:
     script:       Casket
     display_name: Casket
     render:
@@ -1099,7 +1059,7 @@ npcs:
     animation_speed: 40
     widescan:        true
 
-  17289774:
+  17289775:
     script:       Casket
     display_name: Casket
     render:
@@ -1112,7 +1072,7 @@ npcs:
     animation_speed: 40
     widescan:        true
 
-  17289775:
+  17289776:
     script:       qm3
     display_name: ???
     status:       normal
@@ -1126,7 +1086,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289776:
+  17289777:
     script:       qm4
     display_name: ???
     status:       normal
@@ -1140,7 +1100,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289777:
+  17289778:
     script:       qm5
     display_name: ???
     status:       normal
@@ -1154,7 +1114,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289778:
+  17289779:
     script:       qm6
     display_name: ???
     status:       normal
@@ -1168,7 +1128,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289779:
+  17289780:
     script:       qm7
     display_name: ???
     status:       normal
@@ -1182,7 +1142,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289780:
+  17289781:
     script:       qm8
     display_name: ???
     status:       normal
@@ -1196,7 +1156,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289781:
+  17289782:
     script:       qm9
     display_name: ???
     status:       normal
@@ -1210,7 +1170,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289782:
+  17289783:
     script:       qm10
     display_name: ???
     status:       normal
@@ -1224,7 +1184,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289783:
+  17289784:
     script: relic
     at:     [-152.197, -16.722, 20.337, 2]
     render:
@@ -1234,7 +1194,7 @@ npcs:
       moving: 1
     status: normal
 
-  17289784:
+  17289785:
     script:       Capacucu
     display_name: Capacucu
     render:
@@ -1254,7 +1214,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289785:
+  17289786:
     script:       Putori-Tutori
     display_name: Putori-Tutori
     render:
@@ -1274,7 +1234,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289786:
+  17289787:
     script:       Kilhwch
     display_name: Kilhwch
     render:
@@ -1294,7 +1254,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289787:
+  17289788:
     script:       Mieuseloir
     display_name: Mieuseloir
     render:
@@ -1314,7 +1274,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289788:
+  17289789:
     script:       Lhu_Mhakaracca
     display_name: Lhu Mhakaracca
     render:
@@ -1334,7 +1294,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289789:
+  17289790:
     script:       Xonia
     display_name: Xonia
     render:
@@ -1354,7 +1314,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289790:
+  17289791:
     script:       Fonove
     display_name: Fonove
     render:
@@ -1374,7 +1334,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289791:
+  17289792:
     script:       Dzhau_Yaam
     display_name: Dzhau Yaam
     render:
@@ -1394,7 +1354,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289792:
+  17289793:
     script:       Kupalu-Harupalu
     display_name: Kupalu-Harupalu
     render:
@@ -1414,7 +1374,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289793:
+  17289794:
     script:       Noillurie
     display_name: Noillurie
     render:
@@ -1434,7 +1394,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289794:
+  17289795:
     script:       Umon-Paumon
     display_name: Umon-Paumon
     render:
@@ -1454,7 +1414,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289795:
+  17289796:
     script:       Ghebben
     display_name: Ghebben
     render:
@@ -1474,7 +1434,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289796:
+  17289797:
     script:       Elrica
     display_name: Elrica
     render:
@@ -1494,7 +1454,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289797:
+  17289798:
     script:       Terounalivet
     display_name: Terounalivet
     render:
@@ -1514,7 +1474,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289798:
+  17289799:
     script:       qm11
     display_name: ???
     render:
@@ -1525,7 +1485,7 @@ npcs:
     speed:           40
     animation_speed: 40
 
-  17289799:
+  17289800:
     script:       Ramblix
     display_name: Ramblix
     at:           [662.782, 12.015, -95.573, 247]
@@ -1538,7 +1498,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17289800:
+  17289801:
     script:       Goblin_Footprint
     display_name: Goblin Footprint
     at:           [662.782, 12.015, -95.573, 247]
@@ -1549,7 +1509,7 @@ npcs:
       moving: 1
     status: normal
 
-  17289801:
+  17289802:
     script:       Field_Manual
     display_name: Field Manual
     at:           [446.106, -1.824, 353.842, 189]
@@ -1563,7 +1523,7 @@ npcs:
     widescan: true
     content:  field_manuals
 
-  17289802:
+  17289803:
     script:       Field_Manual
     display_name: Field Manual
     at:           [-216.138, -11.805, 102.130, 41]
@@ -1577,7 +1537,7 @@ npcs:
     widescan: true
     content:  field_manuals
 
-  17289803:
+  17289804:
     script:       Field_Manual
     display_name: Field Manual
     at:           [-113.032, -2.101, -474.046, 65]
@@ -1591,7 +1551,7 @@ npcs:
     widescan: true
     content:  field_manuals
 
-  17289804:
+  17289805:
     script:       Field_Parchment
     display_name: Field Parchment
     at:           [44.000, -0.500, -240.000, 128]
@@ -1604,7 +1564,7 @@ npcs:
     widescan: true
     content:  field_manuals
 
-  17289805:
+  17289806:
     script:       Ethereal_Junction
     display_name: Ethereal Junction
     at:           [-394.340, -0.330, -517.910]
@@ -1619,7 +1579,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17289806:
+  17289807:
     script:       Ethereal_Junction
     display_name: Ethereal Junction
     at:           [-519.220, 0.000, -79.730]
@@ -1634,7 +1594,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17289807:
+  17289808:
     script:       Ethereal_Junction
     display_name: Ethereal Junction
     at:           [148.510, 0.390, 251.420]
@@ -1649,7 +1609,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17289808:
+  17289809:
     script:       Mogball-Local
     display_name: Mogball-Local
     render:
@@ -1659,7 +1619,7 @@ npcs:
       moving: 1
     widescan: true
 
-  17289809:
+  17289810:
     script:       Mog-Tablet
     display_name: Mog-Tablet
     render:
@@ -1668,7 +1628,7 @@ npcs:
         model: 50
     widescan: true
 
-  17289810:
+  17289811:
     script:       Planar_Rift
     display_name: Planar Rift
     at:           [554.000, 0.700, 260.000]
@@ -1684,7 +1644,7 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289811:
+  17289812:
     script:       Planar_Rift
     display_name: Planar Rift
     at:           [-228.000, -1.000, -498.000]
@@ -1700,7 +1660,7 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289812:
+  17289813:
     script:       Planar_Rift
     display_name: Planar Rift
     at:           [-170.000, 0.000, 327.000]
@@ -1716,7 +1676,7 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289813:
+  17289814:
     script:       Riftworn_Pyxis
     display_name: Riftworn Pyxis
     at:           [554.100, 0.700, 260.000]
@@ -1731,7 +1691,7 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289814:
+  17289815:
     script:       Riftworn_Pyxis
     display_name: Riftworn Pyxis
     at:           [-227.900, -1.000, -498.000]
@@ -1746,7 +1706,7 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289815:
+  17289816:
     script:       Riftworn_Pyxis
     display_name: Riftworn Pyxis
     at:           [-169.900, 0.000, 327.000]
@@ -1761,15 +1721,6 @@ npcs:
     widescan: true
     content:  voidwatch
 
-  17289816:
-    script:       Summoner
-    display_name: Summoner
-    render:
-      look:
-        type:  standard
-        model: 50
-    widescan: true
-
   17289817:
     script:       Summoner
     display_name: Summoner
@@ -1780,6 +1731,15 @@ npcs:
     widescan: true
 
   17289818:
+    script:       Summoner
+    display_name: Summoner
+    render:
+      look:
+        type:  standard
+        model: 50
+    widescan: true
+
+  17289819:
     script: Fireworks
     at:     [437.103, -12.259, 387.515, 233]
     render:
@@ -1790,7 +1750,7 @@ npcs:
       name_prefix:     32
       moving:       32769
 
-  17289819:
+  17289820:
     script:       Survival_Guide
     display_name: Survival Guide
     at:           [420.000, -3.290, 11.000, 32]
