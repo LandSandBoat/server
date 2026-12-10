@@ -26,7 +26,7 @@ local content = InstanceAssault:new(
     entranceParams   =
     {
         instanceID   = xi.assault.instance.IMPERIAL_AGENT_RESCUE,
-        entryEvent   = { 505, 11, -4, 0, 60, 0, 1 },
+        entryEvent   = { 505, 11, -4, 0, 60, xi.assault.assaultArea.MAMOOL_JA_TRAINING_GROUNDS, 1 },
         confirmEvent = { 505, 4 },
         memberEvent  = { 511, 0 },
     },

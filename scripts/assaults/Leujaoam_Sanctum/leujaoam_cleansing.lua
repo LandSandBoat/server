@@ -25,7 +25,7 @@ local content = InstanceAssault:new(
     entranceParams   =
     {
         instanceID   = xi.assault.instance.LEUJAOAM_CLEANSING,
-        entryEvent   = { 140, 1, -4, 0, 50, 0, 1 },
+        entryEvent   = { 140, 1, -4, 0, 50, xi.assault.assaultArea.LEUJAOAM_SANCTUM, 1 },
         confirmEvent = { 140, 4 },
         memberEvent  = { 147, 0 },
     },
