@@ -18,10 +18,19 @@ entity.onTrigger = function(player, npc)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    if csid == 221 and player:getZPos() < -28.750 then -- This means they have crossed. Option returned is always 0.
-        player:addKeyItem(xi.keyItem.FERRY_TICKET)
-        player:delGil(100)
+    -- Past this line they have crossed. Option returned is always 0.
+    if
+        csid ~= 221 or
+        player:getZPos() >= -28.750
+    then
+        return
     end
+
+    if not player:delGil(100) then
+        return
+    end
+
+    player:addKeyItem(xi.keyItem.FERRY_TICKET)
 end
 
 return entity

@@ -83,8 +83,11 @@ entity.onEventFinish = function(player, csid, option, npc)
     if csid == 144 and option == 1 then                     -- Gullible's Travels: First CS
         player:addQuest(xi.questLog.OUTLANDS, xi.quest.id.outlands.GULLIBLES_TRAVELS)
     elseif csid == 146 then                                  -- Gullible's Travels: Final CS
+        if not player:delGil(player:getCharVar('MAGRIFFON_GIL_REQUEST')) then
+            return
+        end
+
         player:confirmTrade()
-        player:delGil(player:getCharVar('MAGRIFFON_GIL_REQUEST'))
         player:setCharVar('MAGRIFFON_GIL_REQUEST', 0)
         player:addFame(xi.fameArea.WINDURST, 30)
         player:setTitle(xi.title.GULLIBLES_TRAVELS)
@@ -93,8 +96,11 @@ entity.onEventFinish = function(player, csid, option, npc)
     elseif csid == 148 and option == 1 then                  -- Even More Guillible's Travels First CS
         player:addQuest(xi.questLog.OUTLANDS, xi.quest.id.outlands.EVEN_MORE_GULLIBLES_TRAVELS)
     elseif csid == 150 then                                  -- Even More Guillible's Travels Second CS
+        if not player:delGil(35000) then
+            return
+        end
+
         player:confirmTrade()
-        player:delGil(35000)
         player:setCharVar('EVEN_MORE_GULLIBLES_PROGRESS', 1)
         player:setTitle(xi.title.EVEN_MORE_GULLIBLES_TRAVELS)
         npcUtil.giveKeyItem(player, xi.keyItem.TREASURE_MAP)

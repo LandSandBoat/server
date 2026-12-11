@@ -49,12 +49,17 @@ mission.sections =
             onEventFinish =
             {
                 [10117] = function(player, csid, option, npc)
-                    if option == 2 then
-                        -- Paid to skip ahead, handle this manually
-                        mission:complete(player)
-                        player:delGil(1000000)
-                        npcUtil.giveKeyItem(player, xi.keyItem.ADOULINIAN_CHARTER_PERMIT)
+                    if option ~= 2 then
+                        return
                     end
+
+                    if not player:delGil(1000000) then
+                        return
+                    end
+
+                    -- Paid to skip ahead, handle this manually
+                    mission:complete(player)
+                    npcUtil.giveKeyItem(player, xi.keyItem.ADOULINIAN_CHARTER_PERMIT)
                 end,
             }
         },
