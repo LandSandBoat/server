@@ -60,6 +60,7 @@ When a status effect is gained twice on a player. It can do one or more of the f
 #include "latent_effect_container.h"
 #include "monstrosity.h"
 #include "notoriety_container.h"
+#include "party.h"
 #include "status_effect_container.h"
 
 #include "enums/msg_std.h"
@@ -145,6 +146,16 @@ auto GetEffectName(uint16 effect) -> std::string
 
 namespace
 {
+
+// These effects block Level Sync or start the countdown if it's already active on this map process.
+constexpr std::initializer_list<xi::StatusEffect> levelSyncRestrictions = {
+    xi::StatusEffect::LevelRestriction,
+    xi::StatusEffect::SjRestriction,
+    xi::StatusEffect::Confrontation,
+    xi::StatusEffect::Battlefield,
+    xi::StatusEffect::AlliedTags,
+    xi::StatusEffect::Besieged,
+};
 
 auto isSortedByStartTime(uint16 effectId) -> bool
 {
@@ -540,6 +551,11 @@ auto CStatusEffectContainer::AddStatusEffect(std::unique_ptr<CStatusEffect> PSta
         {
             PChar->setPersist(CharPersist::Effects);
 
+            if (PChar->PParty && PChar->PParty->GetSyncTarget() && HasStatusEffect(xi::StatusEffect::LevelSync) && std::ranges::contains(levelSyncRestrictions, PStatusEffect->GetStatusID()))
+            {
+                PChar->PParty->SetSyncTarget("", MsgStd::LevelSyncDeactivateForStatus);
+            }
+
             if (PStatusEffect->GetIcon() != 0)
             {
                 UpdateStatusIcons();
@@ -868,6 +884,33 @@ void CStatusEffectContainer::DelStatusEffectsByFlag(xi::StatusEffectFlag flag, E
 
             RemoveStatusEffect(PStatusEffect.get(), notice);
         }
+    }
+}
+
+auto CStatusEffectContainer::HasLevelSyncRestriction() -> bool
+{
+    return HasStatusEffect(levelSyncRestrictions);
+}
+
+void CStatusEffectContainer::DelStatusEffectsForLevelSync()
+{
+    TracyZoneScoped;
+
+    for (const auto& PEffect : m_StatusEffectSet)
+    {
+        if (!PEffect->HasEffectFlag(xi::StatusEffectFlag::OnLevelSync))
+        {
+            continue;
+        }
+
+        // Sneak, Invisible and Deodorize from items stay.
+        if ((PEffect->GetSourceType() == EffectSourceType::SOURCE_USED_ITEM || PEffect->GetSourceType() == EffectSourceType::SOURCE_EQUIPPED_ITEM) &&
+            (PEffect->GetStatusID() == xi::StatusEffect::Sneak || PEffect->GetStatusID() == xi::StatusEffect::Invisible || PEffect->GetStatusID() == xi::StatusEffect::Deodorize))
+        {
+            continue;
+        }
+
+        RemoveStatusEffect(PEffect.get());
     }
 }
 

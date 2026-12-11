@@ -33,6 +33,7 @@
 #include "utils/blueutils.h"
 #include "utils/charutils.h"
 #include "utils/jailutils.h"
+#include "utils/petutils.h"
 #include "utils/zoneutils.h"
 
 #include "packets/c2s/0x077_group_change2.h"
@@ -42,8 +43,44 @@
 #include "packets/s2c/0x029_battle_message.h"
 #include "packets/s2c/0x076_group_effects.h"
 #include "packets/s2c/0x0ac_command_data.h"
+#include "packets/s2c/0x0b4_config.h"
 #include "packets/s2c/0x0c8_group_tbl.h"
 #include "packets/s2c/0x0dd_group_list.h"
+
+namespace
+{
+
+void ApplyLevelSync(CCharEntity* PChar, uint8 syncLevel)
+{
+    // Level Sync clears buffs even if the player's level stays the same.
+    // https://www.playonline.com/pcd/verup/ff11/detail/3654/detail.html
+    // https://www.playonline.com/pcd/verup/ff11us/detail/3661/detail.html
+    PChar->StatusEffectContainer->DelStatusEffectsForLevelSync();
+    petutils::DespawnPetAboveLevelSync(PChar, syncLevel);
+
+    // Pets that stay lose their buffs too, so buffs from higher levels can't carry into the sync.
+    if (PChar->PPet)
+    {
+        PChar->PPet->StatusEffectContainer->DelStatusEffectsForLevelSync();
+    }
+
+    // Level Sync turns /anon off.
+    // https://www.playonline.com/pcd/verup/ff11/detail/3654/detail.html
+    // https://www.playonline.com/pcd/verup/ff11us/detail/3661/detail.html
+    if (PChar->isAnon())
+    {
+        PChar->playerConfig.AnonymityFlg = false;
+        PChar->pushPacket<GP_SERV_COMMAND_CONFIG>(PChar);
+        PChar->pushPacket<CCharStatusPacket>(PChar);
+        charutils::SavePlayerSettings(PChar);
+    }
+
+    PChar->health.tp = 0;
+    PChar->updatemask |= UPDATE_HP;
+    PChar->StatusEffectContainer->AddStatusEffectSilent(xi::StatusEffect::LevelSync, static_cast<uint16>(xi::StatusEffect::LevelSync), syncLevel, 0s, 0s);
+}
+
+} // namespace
 
 // should have brace-or-equal initializers when MSVC supports it
 struct CParty::partyInfo_t
@@ -668,18 +705,7 @@ void CParty::AddMember(CBattleEntity* PEntity)
         PChar->PTreasurePool->updatePool(PChar);
 
         // Apply level sync if the party is level synced
-        if (m_PSyncTarget != nullptr)
-        {
-            if (PChar->getZone() == m_PSyncTarget->getZone())
-            {
-                PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, m_PSyncTarget->GetMLevel(), MsgStd::LevelSyncActivated);
-                PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Dispelable | xi::StatusEffectFlag::OnZone);
-                PChar->health.tp = 0;
-                PChar->updatemask |= UPDATE_HP;
-                PChar->StatusEffectContainer->AddStatusEffectSilent(xi::StatusEffect::LevelSync, static_cast<uint16>(xi::StatusEffect::LevelSync), m_PSyncTarget->GetMLevel(), 0s, 0s);
-                PChar->loc.zone->PushPacket(PChar, CHAR_INRANGE, std::make_unique<CCharSyncPacket>(PChar, CharSyncRecipient::Others));
-            }
-        }
+        SyncMember(PChar);
 
         // You lose all your summoned trusts upon joining a party
         PChar->ClearTrusts();
@@ -1093,6 +1119,33 @@ void CParty::SetLeader(const std::string& MemberName)
     }
 }
 
+void CParty::SyncMember(CCharEntity* PChar)
+{
+    // A party reload should never clear buffs or TP again for players who are already synced.
+    if (!m_PSyncTarget || PChar->getZone() != m_PSyncTarget->getZone() || PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::LevelSync))
+    {
+        return;
+    }
+
+    const auto* sync = m_PSyncTarget->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelSync);
+    // Level Sync has a duration only during the cancellation countdown.
+    if (!sync || sync->GetDuration() != 0s)
+    {
+        return;
+    }
+
+    if (PChar->StatusEffectContainer->HasLevelSyncRestriction())
+    {
+        SetSyncTarget("", MsgStd::LevelSyncDeactivateForStatus);
+        return;
+    }
+
+    const auto syncLevel = m_PSyncTarget->GetMLevel();
+    PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, syncLevel, MsgStd::LevelSyncActivated);
+    ApplyLevelSync(PChar, syncLevel);
+    PChar->loc.zone->PushPacket(PChar, CHAR_INRANGE, std::make_unique<CCharSyncPacket>(PChar, CharSyncRecipient::Others));
+}
+
 void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
 {
     CBattleEntity* PEntity = GetMemberByName(MemberName);
@@ -1102,9 +1155,25 @@ void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
         if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PChar && GetLeader() != nullptr)
         {
             // enable level sync
+            // The client greys out anonymous players in the Level Sync menu.
+            if (PChar->isAnon())
+            {
+                return;
+            }
+
             if (PChar->GetMLevel() < 10)
             {
                 static_cast<CCharEntity*>(GetLeader())->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(static_cast<CCharEntity*>(GetLeader()), static_cast<CCharEntity*>(GetLeader()), 0, 10, MsgStd::LevelSyncDesigneeBelowMin);
+                return;
+            }
+            // A designee who can't gain EXP until their limit break quest is done can't be synced to.
+            // At level 75 and up, players with a full EXP bar can still earn limit points.
+            // https://www.playonline.com/pcd/verup/ff11/detail/3654/detail.html
+            // https://www.playonline.com/pcd/verup/ff11us/detail/3661/detail.html
+            else if (PChar->jobs.job[static_cast<uint8>(PChar->GetMJob())] < 75 && PChar->jobs.job[static_cast<uint8>(PChar->GetMJob())] >= PChar->jobs.genkai &&
+                     PChar->jobs.exp[static_cast<uint8>(PChar->GetMJob())] >= charutils::GetExpNEXTLevelForChar(PChar, PChar->jobs.job[static_cast<uint8>(PChar->GetMJob())]) - 1)
+            {
+                static_cast<CCharEntity*>(GetLeader())->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(static_cast<CCharEntity*>(GetLeader()), static_cast<CCharEntity*>(GetLeader()), 0, 0, MsgStd::LevelSyncIneligibleForExp);
                 return;
             }
             else if (PChar->getZone() != GetLeader()->getZone())
@@ -1116,7 +1185,7 @@ void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
             {
                 for (auto& member : members)
                 {
-                    if (member->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::LevelRestriction, xi::StatusEffect::LevelSync, xi::StatusEffect::SjRestriction, xi::StatusEffect::Confrontation, xi::StatusEffect::Battlefield }))
+                    if (member->StatusEffectContainer->HasLevelSyncRestriction() || member->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::LevelSync))
                     {
                         static_cast<CCharEntity*>(GetLeader())->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(static_cast<CCharEntity*>(GetLeader()), static_cast<CCharEntity*>(GetLeader()), 0, 0, MsgStd::LevelSyncPreventedByStatus);
                         return;
@@ -1134,10 +1203,7 @@ void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
                     if (member->status != xi::Status::Disappear && member->getZone() == PChar->getZone())
                     {
                         member->pushPacket<GP_SERV_COMMAND_MESSAGE>(PChar->GetMLevel(), 0, 0, 0, message);
-                        member->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Dispelable | xi::StatusEffectFlag::OnZone);
-                        member->health.tp = 0;
-                        member->updatemask |= UPDATE_HP;
-                        member->StatusEffectContainer->AddStatusEffectSilent(xi::StatusEffect::LevelSync, static_cast<uint16>(xi::StatusEffect::LevelSync), PChar->GetMLevel(), 0s, 0s);
+                        ApplyLevelSync(member, PChar->GetMLevel());
                         member->loc.zone->PushPacket(member, CHAR_INRANGE, std::make_unique<CCharSyncPacket>(member, CharSyncRecipient::Others));
                     }
                 }
@@ -1151,7 +1217,7 @@ void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
                                  PChar->id);
             }
         }
-        else
+        else if (MemberName.empty())
         {
             if (m_PSyncTarget != nullptr)
             {
@@ -1181,6 +1247,11 @@ void CParty::SetSyncTarget(const std::string& MemberName, MsgStd message)
                              PARTY_SYNC,
                              m_PartyID,
                              PARTY_SYNC);
+        }
+        // A party member who isn't found here is on another map process, so they're in another area.
+        else if (auto* PLeader = GetLeader())
+        {
+            static_cast<CCharEntity*>(PLeader)->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(static_cast<CCharEntity*>(PLeader), static_cast<CCharEntity*>(PLeader), 0, 0, MsgStd::LevelSyncDesigneeInOtherArea);
         }
     }
 }
@@ -1274,6 +1345,7 @@ void CParty::RefreshSync()
     if (syncLevel < 10)
     {
         SetSyncTarget("", MsgStd::LevelSyncRemoveLowLevel);
+        return;
     }
     for (auto& i : members)
     {
@@ -1295,10 +1367,20 @@ void CParty::RefreshSync()
         }
 
         CStatusEffect* syncEffect = member->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelSync);
-        if (syncEffect != nullptr)
+        if (!syncEffect || syncEffect->GetDuration() != 0s)
         {
-            syncEffect->SetPower(syncLevel);
+            continue;
         }
+
+        // Charmed pets stay when the sync level goes up.
+        // https://www.playonline.com/pcd/verup/ff11/detail/3891/detail.html
+        // https://www.playonline.com/pcd/verup/ff11us/detail/3893/detail.html
+        if (syncLevel < syncEffect->GetPower())
+        {
+            petutils::DespawnPetAboveLevelSync(member, syncLevel);
+        }
+
+        syncEffect->SetPower(syncLevel);
 
         // Members below the sync keep their level but must track the new cap or their own next level up stays capped at the old one
         member->m_LevelRestriction = syncLevel;

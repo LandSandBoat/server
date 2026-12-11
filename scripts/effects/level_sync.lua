@@ -30,7 +30,9 @@ effectObject.onEffectTick = function(target, effect)
 end
 
 effectObject.onEffectLose = function(target, effect)
-    target:levelRestriction(0)
+    local restriction = target:getStatusEffect(xi.effect.LEVEL_RESTRICTION)
+    local cap         = restriction and restriction:getPower() or 0
+    target:levelRestriction(cap)
     target:disableLevelSync()
 end
 
