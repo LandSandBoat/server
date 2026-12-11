@@ -1809,8 +1809,8 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
         if (!noDespawn && PMob->GetDespawnTime() == timer::time_point::min() && !PMob->PAI->PathFind->NearValidPosition(PMob->loc.p))
         {
             PMob->SetDespawnTime(200ms);
+            co_return;
         }
-        co_return;
     }
 
     if (PFollowTarget != nullptr && m_followType == FollowType::Roam)
