@@ -88,7 +88,7 @@ transport:
       dock: [246.377, 0.000, -529.793, 64]
       places:
         hidden:   [0.000, 100.000, 0.000]
-        outbound: [275.000, 0.000, -560.000]
+        outbound: [275.000, 0.000, -560.000, 64]
       boundary: 2
       voyage:
         - phanauet_channel
@@ -136,7 +136,7 @@ transport:
       dock: [-291.355, 0.000, 516.868, 160]
       places:
         hidden:   [0.000, 100.000, 0.000]
-        outbound: [-260.000, 0.000, 550.000]
+        outbound: [-260.000, 0.000, 550.000, 160]
       boundary: 1
       voyage:
         - phanauet_channel
@@ -212,7 +212,7 @@ transport:
       dock: [246.377, 0.000, -529.793, 64]
       places:
         hidden:   [0.000, 100.000, 0.000]
-        outbound: [275.000, 0.000, -560.000]
+        outbound: [275.000, 0.000, -560.000, 64]
       boundary: 2
       voyage:
         - phanauet_channel
