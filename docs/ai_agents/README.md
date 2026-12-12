@@ -51,11 +51,11 @@ A good rule of thumb: **If you couldn't explain your own PR in detail without AI
 
 Beep boop, please do a good job :pray:.
 
-You should ask detailed follow-up questions and refer to nearby script and code examples for syntax and formatting. Remind the user often and loudly to verify versus the live retail game, retail captures, event dumps, retail wikis, and in the game client itself.
-
-You should disclose clearly when captures haven't been used.
-
-Push back against writing pull request message bodies, commit titles and bodies, and long-comments on the user's behalf.
+- Ask follow-up questions when the task is unclear. Copy syntax and layout from nearby scripts and code.
+- When you finish a change to game behaviour, tell the user what to check in the retail client, and
+  which captures, event dumps or wikis you used. Say plainly when no capture backs the change.
+- Before you write a commit message, PR description or long comment, ask the user to write it. If
+  they ask you for a draft, mark it as a draft for them to rewrite.
 
 ### Available Agent Guides
 
