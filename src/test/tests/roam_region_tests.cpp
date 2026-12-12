@@ -157,6 +157,34 @@ TEST_CASE("RoamRegion measures how far outside a position is", "[roam_region]")
     CHECK(region.contains(region.closestPoint(inHole).x, region.closestPoint(inHole).z));
 }
 
+TEST_CASE("RoamRegion knows a position well above or below its surface", "[roam_region]")
+{
+    // the surface slopes from y 0 on the west wall to y 40 on the east wall, so it sits at y 20 down the middle
+    const RoamRegion::Ring outer{ { 0.0f, 0.0f, 0.0f }, { 100.0f, 40.0f, 0.0f }, { 100.0f, 40.0f, 100.0f }, { 0.0f, 0.0f, 100.0f } };
+    const RoamRegion       region(outer, {});
+
+    // on the slope, and 14 yalms off it either way
+    CHECK_FALSE(region.isOffRegionSurface({ 50.0f, 20.0f, 50.0f, 0, 0 }));
+    CHECK_FALSE(region.isOffRegionSurface({ 50.0f, 34.0f, 50.0f, 0, 0 }));
+    CHECK_FALSE(region.isOffRegionSurface({ 50.0f, 6.0f, 50.0f, 0, 0 }));
+
+    // 16 yalms below or above the slope
+    CHECK(region.isOffRegionSurface({ 50.0f, 36.0f, 50.0f, 0, 0 }));
+    CHECK(region.isOffRegionSurface({ 50.0f, 4.0f, 50.0f, 0, 0 }));
+
+    // one height is on the surface at the east end and far off it at the west end
+    CHECK_FALSE(region.isOffRegionSurface({ 95.0f, 38.0f, 50.0f, 0, 0 }));
+    CHECK(region.isOffRegionSurface({ 5.0f, 38.0f, 50.0f, 0, 0 }));
+
+    // outside the outline never counts as off the surface
+    CHECK_FALSE(region.isOffRegionSurface({ 150.0f, 200.0f, 50.0f, 0, 0 }));
+
+    // nor does a hole, even at a height that is off the solid surface beside it
+    const auto holed = squareWithHole();
+    CHECK(holed.isOffRegionSurface({ 20.0f, 50.0f, 50.0f, 0, 0 }));
+    CHECK_FALSE(holed.isOffRegionSurface({ 50.0f, 50.0f, 50.0f, 0, 0 }));
+}
+
 TEST_CASE("RoamRegion samples land inside the region", "[roam_region]")
 {
     const auto region = squareWithHole();

@@ -61,6 +61,9 @@ public:
     // how far outside the region `position` is in the XZ plane, or zero when it is inside
     auto distanceOutside(const position_t& position) const -> float;
 
+    // whether `position` is inside the outline but well above or below the region's surface
+    auto isOffRegionSurface(const position_t& position) const -> bool;
+
 private:
     struct Triangle
     {
