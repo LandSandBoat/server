@@ -1737,6 +1737,7 @@ templates:
         hitbox:         8
       behaviors:
         aggressive: true
+        links:      true # Calls Cactrot Rapido over. Sabotender.lua turns off its own linking.
       spawn:
         respawn: 300
     loot:
