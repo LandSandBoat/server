@@ -8,6 +8,7 @@ require('scripts/quests/flyers_for_regine')
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     xi.server.setExplorerMoogles(ID.npc.EXPLORER_MOOGLE)
 
     zone:registerCuboidTriggerArea(1, -7, -3, 110, 7, -1, 155)

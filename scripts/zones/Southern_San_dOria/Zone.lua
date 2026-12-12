@@ -7,6 +7,7 @@ require('scripts/quests/flyers_for_regine')
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     zone:registerCuboidTriggerArea(1, -292, -10, 90 , -258, 10, 105)
     quests.ffr.initZone(zone) -- register trigger areas 2 through 6
     xi.events.harvestFestival.applyHalloweenNpcCostumes(zone:getID())
