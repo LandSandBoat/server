@@ -3,10 +3,15 @@
 templates:
 
   Angler_Orobon:
-    id:            139
-    species:       orobon
-    type:          [battlefield]
-    skill_list_id: 415
+    id:      139
+    species: orobon
+    type:    [battlefield]
+    skills:
+      - hypnic_lamp
+      - seismic_tail
+      - seaspray
+      - leeching_current
+      - abominable_belch
     attributes:
       combat:
         skill: scythe
@@ -27,10 +32,10 @@ templates:
         hp: 12800
 
   Arrapago_Leech:
-    id:            255
-    species:       leech
-    type:          [fished, battlefield]
-    skill_list_id: 172
+    id:         255
+    species:    leech
+    type:       [fished, battlefield]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -51,7 +56,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield, event]
     spell_list_id: 7
-    skill_list_id: 777
+    skill_list:    gessho_i
     attributes:
       combat:
         skill: dagger
@@ -76,7 +81,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield, event]
     spell_list_id: 7
-    skill_list_id: 777
+    skill_list:    gessho_i
     attributes:
       combat:
         skill: dagger
@@ -98,10 +103,10 @@ templates:
         hp: 2000
 
   Giant_Orobon:
-    id:            1534
-    species:       orobon
-    type:          [fished, battlefield]
-    skill_list_id: 191
+    id:         1534
+    species:    orobon
+    type:       [fished, battlefield]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -132,7 +137,11 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 414
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
+      - bugle_call
     attributes:
       combat:
         skill: scythe
@@ -159,7 +168,10 @@ templates:
     species:       imp
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 423
+    skills:
+      - abrasive_tantara
+      - deafening_tantara
+      - frenetic_rip
     attributes:
       combat:
         skill: scythe
@@ -181,11 +193,11 @@ templates:
         hp: 1400
 
   Lahama_fished:
-    id:            4813
-    display_name:  Lahama
-    species:       sea_monk
-    type:          [fished, battlefield]
-    skill_list_id: 218
+    id:           4813
+    display_name: Lahama
+    species:      sea_monk
+    type:         [fished, battlefield]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -207,7 +219,7 @@ templates:
     species:       lamiae
     type:          [battlefield]
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: staff
@@ -225,11 +237,11 @@ templates:
         type: [scripted]
 
   Lamia_Exon_COR:
-    id:            7593
-    display_name:  Lamia_Exon
-    species:       lamiae
-    type:          [battlefield]
-    skill_list_id: 171
+    id:           7593
+    display_name: Lamia_Exon
+    species:      lamiae
+    type:         [battlefield]
+    skill_list:   lamiae
     attributes:
       combat:
         skill: sword
@@ -247,10 +259,10 @@ templates:
         type: [scripted]
 
   Llamhigyn_Y_Dwr:
-    id:            2426
-    species:       doomed
-    type:          [fished, battlefield]
-    skill_list_id: 86
+    id:         2426
+    species:    doomed
+    type:       [fished, battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -278,10 +290,10 @@ templates:
         undead_skin: 0
 
   Medusa:
-    id:            7591
-    species:       medusa
-    type:          [battlefield]
-    skill_list_id: 725
+    id:         7591
+    species:    medusa
+    type:       [battlefield]
+    skill_list: medusa
     attributes:
       combat:
         skill:    katana
@@ -306,10 +318,10 @@ templates:
         type: [scripted]
 
   Qultada:
-    id:            3292
-    species:       elvaan
-    type:          [battlefield]
-    skill_list_id: 146
+    id:         3292
+    species:    elvaan
+    type:       [battlefield]
+    skill_list: gowam
     attributes:
       combat:
         skill: sword
@@ -328,10 +340,10 @@ templates:
         hp: 1925
 
   Talacca_Clot:
-    id:            3840
-    species:       clot
-    type:          [fished, battlefield]
-    skill_list_id: 66
+    id:         3840
+    species:    clot
+    type:       [fished, battlefield]
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -350,7 +362,12 @@ templates:
     species:       automaton
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 426
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      - arcuballista_automaton
+      - slapstick_automaton
+      - shield_bash_automaton
     attributes:
       combat:
         skill: axe
@@ -374,11 +391,10 @@ templates:
         mp: 13200
 
   Valkeng_Large:
-    id:            7288
-    display_name:  Valkeng
-    species:       automaton
-    type:          [notorious, battlefield]
-    skill_list_id: 28
+    id:           7288
+    display_name: Valkeng
+    species:      automaton
+    type:         [notorious, battlefield]
     attributes:
       combat:
         skill: axe
@@ -398,10 +414,10 @@ templates:
         type: [scripted]
 
   Wootzshell_fished:
-    id:            6370
-    species:       crab
-    type:          [fished, battlefield]
-    skill_list_id: 77
+    id:         6370
+    species:    crab
+    type:       [fished, battlefield]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword

@@ -9,7 +9,6 @@ templates:
     type:          [battlefield]
     roam:          [scripted]
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -72,11 +71,11 @@ templates:
         hp: 4000
 
   Garuda_Prime_TBW:
-    id:            4647
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 324
+    id:           4647
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skill_list:   avatar_garuda_tbw
     attributes:
       combat:
         skill: great_axe
@@ -111,11 +110,11 @@ templates:
         hp: 8000
 
   Garuda_Prime_TBW_2:
-    id:            4647
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 324
+    id:           4647
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skill_list:   avatar_garuda_tbw
     attributes:
       combat:
         skill: great_axe
@@ -148,11 +147,13 @@ templates:
         type: [scripted]
 
   Garuda_Prime_TSTBW:
-    id:            7049
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 1177
+    id:           7049
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skills:
+      - claw
+      - aero_ii
     attributes:
       combat:
         skill: great_axe
@@ -185,11 +186,11 @@ templates:
         hp: 700
 
   Garuda_Prime_WTB:
-    id:            1473
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 2026
+    id:           1473
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skill_list:   avatar_garuda_wtb
     attributes:
       combat:
         skill: great_axe
@@ -228,7 +229,7 @@ templates:
     species:       manticore
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 179
+    skill_list:    manticore
     attributes:
       combat:
         skill: scythe

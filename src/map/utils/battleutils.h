@@ -118,6 +118,9 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*;
 
 auto GetWeaponSkills(uint8 skill) -> const std::list<CWeaponSkill*>&;
 auto GetMobSkillList(uint16 listId) -> const std::vector<xi::MobSkill>&;
+// Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
+auto GetMobSkillListAbilities(uint16 listId) -> const std::vector<uint16>&;
+auto AddMobSkillList(std::vector<xi::MobSkill> skills) -> uint16;
 auto GetAnimationLock(ActionCategory category, uint16 animation) -> Maybe<timer::duration>;
 
 void FreeWeaponSkillsList();

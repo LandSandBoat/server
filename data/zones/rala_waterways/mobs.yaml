@@ -7,7 +7,7 @@ templates:
     species:       orobon
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 191
+    skill_list:    orobon
     attributes:
       combat:
         skill: scythe
@@ -25,9 +25,9 @@ templates:
         type: [scripted]
 
   Baleful_Tarichuk:
-    id:            5041
-    species:       eft
-    skill_list_id: 98
+    id:         5041
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -47,7 +47,7 @@ templates:
     species:       carrier_crab
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 77
+    skill_list:    crab_3
     attributes:
       combat:
         skill: great_sword
@@ -66,9 +66,9 @@ templates:
         respawn: 300
 
   Chalybeous_Slime:
-    id:            5043
-    species:       slime
-    skill_list_id: 229
+    id:         5043
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -84,9 +84,9 @@ templates:
         respawn: 300
 
   Depthswalker_Crab:
-    id:            5046
-    species:       crab
-    skill_list_id: 77
+    id:         5046
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -102,9 +102,9 @@ templates:
         respawn: 300
 
   Duskbringer_Bat:
-    id:            5052
-    species:       bat
-    skill_list_id: 46
+    id:         5052
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -122,9 +122,9 @@ templates:
         respawn: 300
 
   Duskjaw_Obdella:
-    id:            5049
-    species:       leech
-    skill_list_id: 172
+    id:         5049
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -142,9 +142,9 @@ templates:
         respawn: 300
 
   Flavescent_Slime:
-    id:            5044
-    species:       clot
-    skill_list_id: 66
+    id:         5044
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -160,9 +160,9 @@ templates:
         respawn: 300
 
   New_Moon_Bats:
-    id:            5051
-    species:       flock_bat
-    skill_list_id: 47
+    id:         5051
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -181,9 +181,9 @@ templates:
         respawn: 300
 
   Pewter_Diremite:
-    id:            5045
-    species:       diremite
-    skill_list_id: 81
+    id:         5045
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -201,9 +201,9 @@ templates:
         respawn: 300
 
   Plantpassage_Slug:
-    id:            5053
-    species:       slug
-    skill_list_id: 231
+    id:         5053
+    species:    slug
+    skill_list: slug
     attributes:
       combat:
         skill: scythe
@@ -241,9 +241,9 @@ templates:
         respawn: 300
 
   Skittering_Spider:
-    id:            5050
-    species:       spider
-    skill_list_id: 236
+    id:         5050
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: sword
@@ -274,9 +274,9 @@ templates:
         respawn: 300
 
   Stillwater_Funguar:
-    id:            5040
-    species:       funguar
-    skill_list_id: 116
+    id:         5040
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -292,9 +292,9 @@ templates:
         respawn: 300
 
   Unrelenting_Eft:
-    id:            5042
-    species:       eft
-    skill_list_id: 98
+    id:         5042
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -308,9 +308,9 @@ templates:
         respawn: 300
 
   Waterway_Pugil:
-    id:            5039
-    species:       pugil
-    skill_list_id: 197
+    id:         5039
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -326,9 +326,9 @@ templates:
         respawn: 300
 
   Weatherworn_Leech:
-    id:            5048
-    species:       leech
-    skill_list_id: 172
+    id:         5048
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe

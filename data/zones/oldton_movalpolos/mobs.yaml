@@ -3,10 +3,10 @@
 templates:
 
   Amoebic_Nodule:
-    id:            111
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:         111
+    species:    slime
+    type:       [fished]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -30,9 +30,9 @@ templates:
         vial_of_slime_oil: 0
 
   Ancient_Bomb:
-    id:            121
-    species:       bomb
-    skill_list_id: 499
+    id:         121
+    species:    bomb
+    skill_list: bomb_cop
     attributes:
       combat:
         skill: club
@@ -64,10 +64,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Blind_Crab:
-    id:            451
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         451
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -95,10 +95,10 @@ templates:
         crab_shell:              0
 
   Bugallug:
-    id:            556
-    species:       bugbear
-    type:          [notorious]
-    skill_list_id: 59
+    id:         556
+    species:    bugbear
+    type:       [notorious]
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -123,9 +123,9 @@ templates:
         base_damage_multiplier: 166
 
   Bugbear_Bondman:
-    id:            560
-    species:       bugbear
-    skill_list_id: 59
+    id:         560
+    species:    bugbear
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -160,10 +160,10 @@ templates:
         bugbear_mask: 0
 
   Bugbear_Bondman_noroam:
-    id:            560
-    species:       bugbear
-    roam:          [scripted]
-    skill_list_id: 59
+    id:         560
+    species:    bugbear
+    roam:       [scripted]
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -198,10 +198,11 @@ templates:
         bugbear_mask: 0
 
   Bugbear_Muscleman:
-    id:            563
-    species:       bugbear
-    type:          [notorious]
-    skill_list_id: 1169
+    id:      563
+    species: bugbear
+    type:    [notorious]
+    skills:
+      - earth_shock
     attributes:
       combat:
         skill: hand_to_hand
@@ -230,10 +231,10 @@ templates:
     content: wotg
 
   Bugbear_Porterman:
-    id:            564
-    species:       bugbear
-    type:          [notorious]
-    skill_list_id: 59
+    id:         564
+    species:    bugbear
+    type:       [notorious]
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -254,9 +255,9 @@ templates:
         base_damage_multiplier: 166
 
   Bugbear_Servingman:
-    id:            565
-    species:       bugbear
-    skill_list_id: 59
+    id:         565
+    species:    bugbear
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -289,10 +290,10 @@ templates:
         bugbear_mask: 0
 
   Bugbear_Servingman_2:
-    id:            565
-    display_name:  Bugbear_Servingman
-    species:       bugbear
-    skill_list_id: 59
+    id:           565
+    display_name: Bugbear_Servingman
+    species:      bugbear
+    skill_list:   bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -325,11 +326,11 @@ templates:
         bugbear_mask: 0
 
   Bugbear_Strongman:
-    id:            566
-    species:       bugbear
-    type:          [notorious]
-    roam:          [scripted]
-    skill_list_id: 59
+    id:         566
+    species:    bugbear
+    type:       [notorious]
+    roam:       [scripted]
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -361,11 +362,11 @@ templates:
           item:   bugbear_mask
 
   Cutter_fished:
-    id:            5864
-    display_name:  Cutter
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           5864
+    display_name: Cutter
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -395,10 +396,10 @@ templates:
         crab_shell:              0
 
   Dark_Bats_Oldton_Movalpolos:
-    id:            7342
-    display_name:  Dark_Bats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7342
+    display_name: Dark_Bats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -432,7 +433,7 @@ templates:
     id:            1114
     species:       moblin
     spell_list_id: 5
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: dagger
@@ -455,7 +456,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -485,11 +485,11 @@ templates:
           item:   earth_cluster
 
   Ghost_Crab_fished:
-    id:            1516
-    display_name:  Ghost_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           1516
+    display_name: Ghost_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -520,9 +520,9 @@ templates:
         crab_shell:              0
 
   Goblin_Craftsman:
-    id:            1647
-    species:       goblin
-    skill_list_id: 133
+    id:         1647
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -552,9 +552,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Doorman:
-    id:            1650
-    species:       goblin
-    skill_list_id: 133
+    id:         1650
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -586,9 +586,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Freelance:
-    id:            1663
-    species:       goblin
-    skill_list_id: 133
+    id:         1663
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -622,9 +622,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gutterman:
-    id:            1673
-    species:       goblin
-    skill_list_id: 133
+    id:         1673
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -658,7 +658,7 @@ templates:
     id:            1674
     species:       goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -691,9 +691,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leadman:
-    id:            1682
-    species:       goblin
-    skill_list_id: 133
+    id:         1682
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -729,7 +729,7 @@ templates:
     id:            1691
     species:       goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: great_sword
@@ -768,7 +768,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -787,9 +787,9 @@ templates:
         type: [scripted]
 
   Goblin_Shovelman:
-    id:            1712
-    species:       goblin
-    skill_list_id: 133
+    id:         1712
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -822,9 +822,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tollman:
-    id:            1739
-    species:       goblin
-    skill_list_id: 133
+    id:         1739
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -863,7 +863,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 462
-    skill_list_id: 1172
+    skill_list:    goblin_nm
     attributes:
       combat:
         skill: sword
@@ -892,10 +892,10 @@ templates:
           item:   goblin_helm
 
   Goblins_Bat_Tier1_Oldton_Movalpo:
-    id:            7320
-    display_name:  Goblins_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7320
+    display_name: Goblins_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -913,10 +913,10 @@ templates:
         type: [scripted]
 
   Goblins_Bat_Tier2_Oldton_Movalpo:
-    id:            7321
-    display_name:  Goblins_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7321
+    display_name: Goblins_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -937,7 +937,7 @@ templates:
     id:            1816
     species:       moblin
     spell_list_id: 21
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: axe
@@ -960,7 +960,7 @@ templates:
     id:            2685
     species:       moblin
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -999,7 +999,7 @@ templates:
     id:            2687
     species:       moblin
     spell_list_id: 21
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: axe
@@ -1037,7 +1037,7 @@ templates:
     id:            2689
     species:       moblin
     spell_list_id: 21
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: katana
@@ -1074,7 +1074,7 @@ templates:
     display_name:  Moblin_Coalman
     species:       moblin
     spell_list_id: 21
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: katana
@@ -1110,7 +1110,7 @@ templates:
     id:            2694
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: sword
@@ -1147,7 +1147,7 @@ templates:
     display_name:  Moblin_Gasman
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: sword
@@ -1183,7 +1183,7 @@ templates:
     id:            2696
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: sword
@@ -1217,7 +1217,7 @@ templates:
     id:            2698
     species:       moblin
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -1251,7 +1251,7 @@ templates:
     id:            2699
     species:       moblin
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -1288,7 +1288,7 @@ templates:
     display_name:  Moblin_Pikeman
     species:       moblin
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -1321,9 +1321,9 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Ragman:
-    id:            2700
-    species:       moblin
-    skill_list_id: 184
+    id:         2700
+    species:    moblin
+    skill_list: moblin
     attributes:
       combat:
         skill: katana
@@ -1354,9 +1354,9 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Repairman:
-    id:            2701
-    species:       moblin
-    skill_list_id: 184
+    id:         2701
+    species:    moblin
+    skill_list: moblin
     attributes:
       combat:
         skill: dagger
@@ -1389,9 +1389,9 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Rodman:
-    id:            2703
-    species:       moblin
-    skill_list_id: 184
+    id:         2703
+    species:    moblin
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -1425,7 +1425,7 @@ templates:
     id:            2708
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_axe
@@ -1460,11 +1460,11 @@ templates:
         goblin_mushpot:            0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1492,10 +1492,10 @@ templates:
         crab_shell:              0
 
   Stirge_Oldton_Movalpolos:
-    id:            7330
-    display_name:  Stirge
-    species:       bat
-    skill_list_id: 224
+    id:           7330
+    display_name: Stirge
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -1528,7 +1528,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff

@@ -3,9 +3,9 @@
 templates:
 
   Battrap:
-    id:            371
-    species:       flytrap
-    skill_list_id: 114
+    id:         371
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -28,9 +28,9 @@ templates:
         flytrap_leaf: 0
 
   Beady_Beetle:
-    id:            382
-    species:       beetle
-    skill_list_id: 49
+    id:         382
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -58,9 +58,9 @@ templates:
         beetle_jaw:   0
 
   Birdtrap:
-    id:            421
-    species:       flytrap
-    skill_list_id: 114
+    id:         421
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -83,9 +83,9 @@ templates:
         flytrap_leaf: 0
 
   Bulldog_Bats:
-    id:            575
-    species:       flock_bat
-    skill_list_id: 2015
+    id:         575
+    species:    flock_bat
+    skill_list: bats_cop
     attributes:
       combat:
         skill: club
@@ -111,9 +111,9 @@ templates:
         bat_wing: 0
 
   Bullheaded_Grosvez:
-    id:            576
-    species:       orc
-    skill_list_id: 189
+    id:         576
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -134,11 +134,11 @@ templates:
         hp: 5000
 
   Clipper_fished:
-    id:            6765
-    display_name:  Clipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6765
+    display_name: Clipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -173,7 +173,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: staff
@@ -200,7 +200,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: staff
@@ -221,11 +221,11 @@ templates:
         hp: 4500
 
   Cryptonberry_Assassin_847:
-    id:            847
-    display_name:  Cryptonberry_Assassin
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 500
+    id:           847
+    display_name: Cryptonberry_Assassin
+    species:      tonberry
+    type:         [notorious]
+    skill_list:   cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -251,7 +251,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 500
+    skill_list:    cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -273,9 +273,9 @@ templates:
         hp: 5000
 
   Digger_Wasp:
-    id:            1036
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         1036
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -303,9 +303,9 @@ templates:
         pot_of_honey:  0
 
   Diving_Beetle:
-    id:            1065
-    species:       beetle
-    skill_list_id: 49
+    id:         1065
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -333,10 +333,10 @@ templates:
         beetle_jaw:   0
 
   Fishtrap:
-    id:            1347
-    species:       flytrap
-    type:          [fished]
-    skill_list_id: 114
+    id:         1347
+    species:    flytrap
+    type:       [fished]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -360,9 +360,9 @@ templates:
           item:   flytrap_leaf
 
   Flytrap:
-    id:            1375
-    species:       flytrap
-    skill_list_id: 114
+    id:         1375
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -385,9 +385,9 @@ templates:
         flytrap_leaf: 0
 
   Forest_Tiger:
-    id:            1406
-    species:       tiger
-    skill_list_id: 242
+    id:         1406
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -414,9 +414,9 @@ templates:
         black_tiger_hide: 0
 
   Fosse_Pugil:
-    id:            1409
-    species:       pugil
-    skill_list_id: 197
+    id:         1409
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -442,7 +442,7 @@ templates:
     id:            1518
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -470,9 +470,9 @@ templates:
         bone_chip: 0
 
   Ghoul_war:
-    id:            1517
-    species:       skeleton
-    skill_list_id: 227
+    id:         1517
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -499,9 +499,9 @@ templates:
         bone_chip: 0
 
   Glide_Bomb:
-    id:            1622
-    species:       bomb
-    skill_list_id: 499
+    id:         1622
+    species:    bomb
+    skill_list: bomb_cop
     attributes:
       combat:
         skill: club
@@ -528,11 +528,11 @@ templates:
         pinch_of_bomb_ash: 0
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -554,10 +554,10 @@ templates:
         handful_of_fish_scales:  0
 
   Hercules_Beetle:
-    id:            1934
-    species:       beetle
-    type:          [notorious]
-    skill_list_id: 49
+    id:         1934
+    species:    beetle
+    type:       [notorious]
+    skill_list: beetle
     attributes:
       combat:
         skill: sword
@@ -585,9 +585,9 @@ templates:
           item:   insect_wing
 
   Land_Pugil:
-    id:            2373
-    species:       pugil
-    skill_list_id: 197
+    id:         2373
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -610,9 +610,9 @@ templates:
         handful_of_fish_scales:  0
 
   Marsh_Funguar:
-    id:            5135
-    species:       funguar
-    skill_list_id: 116
+    id:         5135
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -646,7 +646,7 @@ templates:
     species:       funguar
     type:          [notorious]
     spell_list_id: 99
-    skill_list_id: 116
+    skill_list:    funguar
     attributes:
       combat:
         skill: axe
@@ -671,10 +671,10 @@ templates:
       steal: sleepshroom
 
   Orcfeltrap:
-    id:            6809
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 114
+    id:         6809
+    species:    flytrap
+    type:       [notorious]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -694,7 +694,7 @@ templates:
     id:            3004
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -719,9 +719,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Fighter:
-    id:            3009
-    species:       orc
-    skill_list_id: 189
+    id:         3009
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -745,9 +745,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -775,7 +775,7 @@ templates:
     id:            3023
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -803,7 +803,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -828,9 +828,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonechucker:
-    id:            3033
-    species:       orc
-    skill_list_id: 189
+    id:         3033
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -855,10 +855,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orctrap:
-    id:            3047
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 114
+    id:         3047
+    species:    flytrap
+    type:       [notorious]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -886,9 +886,9 @@ templates:
           item:   hojutsu_belt
 
   Overgrown_Ivy:
-    id:            3072
-    species:       morbol
-    skill_list_id: 186
+    id:         3072
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -911,10 +911,10 @@ templates:
         base_damage_multiplier: 150
 
   Para:
-    id:            3097
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         3097
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -934,10 +934,10 @@ templates:
         hp: 2800
 
   Poison_Funguar_Carpenters:
-    id:            3160
-    display_name:  Poison_Funguar
-    species:       funguar
-    skill_list_id: 116
+    id:           3160
+    display_name: Poison_Funguar
+    species:      funguar
+    skill_list:   funguar
     attributes:
       combat:
         skill: club
@@ -966,10 +966,10 @@ templates:
         agaricus_mushroom: 0
 
   Sabertooth_Tiger_CL_BD:
-    id:            3424
-    display_name:  Sabertooth_Tiger
-    species:       tiger
-    skill_list_id: 242
+    id:           3424
+    display_name: Sabertooth_Tiger
+    species:      tiger
+    skill_list:   tiger
     attributes:
       combat:
         skill: scythe
@@ -996,10 +996,10 @@ templates:
         black_tiger_hide: 0
 
   Shrieker_Carpenters_Landing:
-    id:            3614
-    display_name:  Shrieker
-    species:       funguar
-    skill_list_id: 116
+    id:           3614
+    display_name: Shrieker
+    species:      funguar
+    skill_list:   funguar
     attributes:
       combat:
         skill: club
@@ -1028,11 +1028,11 @@ templates:
         agaricus_mushroom: 0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1062,9 +1062,9 @@ templates:
         crab_shell:              0
 
   Specter_Bat:
-    id:            3724
-    species:       bat
-    skill_list_id: 224
+    id:         3724
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -1092,9 +1092,9 @@ templates:
         bat_wing: 0
 
   Spider_Wasp:
-    id:            3728
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         3728
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1123,9 +1123,9 @@ templates:
         pot_of_honey:  0
 
   Spinous_Pugil:
-    id:            3733
-    species:       pugil
-    skill_list_id: 197
+    id:         3733
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1150,10 +1150,10 @@ templates:
         handful_of_fish_scales:  0
 
   Spunkie_Carpenters_Landing:
-    id:            3747
-    display_name:  Spunkie_CL
-    species:       bomb
-    skill_list_id: 499
+    id:           3747
+    display_name: Spunkie_CL
+    species:      bomb
+    skill_list:   bomb_cop
     attributes:
       combat:
         skill: club
@@ -1179,9 +1179,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Stag_Beetle:
-    id:            3752
-    species:       beetle
-    skill_list_id: 49
+    id:         3752
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1209,10 +1209,10 @@ templates:
         beetle_jaw:   0
 
   Tempest_Tigon:
-    id:            4528
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         4528
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: great_axe
@@ -1242,7 +1242,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1272,10 +1271,10 @@ templates:
           item:   lightning_cluster
 
   Tonberrys_Avatar:
-    id:            3970
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         3970
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1296,7 +1295,6 @@ templates:
     species:       fire_elemental
     type:          [called]
     spell_list_id: 21
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -1316,10 +1314,10 @@ templates:
         type: [scripted]
 
   Triangle_Crab:
-    id:            3998
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3998
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1350,7 +1348,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1380,9 +1377,9 @@ templates:
           item:   water_cluster
 
   Wendigo_war:
-    id:            4319
-    species:       skeleton
-    skill_list_id: 227
+    id:         4319
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1412,7 +1409,7 @@ templates:
     id:            6570
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1440,10 +1437,10 @@ templates:
         bone_chip: 0
 
   Will-o-the-Wisp_Carpenters_Landi:
-    id:            7337
-    display_name:  Will-o-the-Wisp
-    species:       bomb
-    skill_list_id: 499
+    id:           7337
+    display_name: Will-o-the-Wisp
+    species:      bomb
+    skill_list:   bomb_cop
     attributes:
       combat:
         skill: club

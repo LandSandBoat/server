@@ -2910,10 +2910,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe

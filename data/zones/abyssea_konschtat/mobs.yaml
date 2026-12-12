@@ -3,9 +3,9 @@
 templates:
 
   Abxzomit:
-    id:            29
-    species:       xzomit
-    skill_list_id: 269
+    id:         29
+    species:    xzomit
+    skill_list: xzomit
     attributes:
       combat:
         skill: scythe
@@ -27,10 +27,10 @@ templates:
           item:   forbidden_key
 
   Alkonost:
-    id:            86
-    species:       hippogryph
-    type:          [notorious]
-    skill_list_id: 140
+    id:         86
+    species:    hippogryph
+    type:       [notorious]
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -64,7 +64,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 165
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -94,7 +94,7 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 166
-    skill_list_id: 234
+    skill_list:    soulflayer_nm
     attributes:
       combat:
         skill: staff
@@ -113,7 +113,10 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 167
-    skill_list_id: 789
+    skills:
+      - frenetic_rip # frentic rip
+      - grating_tantara # grating tantra
+      - stifling_tantara # stifling tantra
     attributes:
       combat:
         skill: scythe
@@ -147,10 +150,10 @@ templates:
           item:   goetia_chain
 
   Balaur:
-    id:            330
-    species:       wyvern
-    type:          [notorious]
-    skill_list_id: 790
+    id:         330
+    species:    wyvern
+    type:       [notorious]
+    skill_list: balaur_pre_50
     attributes:
       combat:
         skill: sword
@@ -196,7 +199,16 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 168
-    skill_list_id: 792
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
+      # - 2393 # ritual bind (mob skill 2393 is not defined)
     attributes:
       combat:
         skill: dagger
@@ -236,7 +248,8 @@ templates:
     species:       leech
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 793
+    skills:
+      - acid_mist
     attributes:
       combat:
         skill: scythe
@@ -258,10 +271,13 @@ templates:
           item:   graiai_earring
 
   Bombadeel:
-    id:            491
-    species:       goobbue
-    type:          [notorious]
-    skill_list_id: 794
+    id:      491
+    species: goobbue
+    type:    [notorious]
+    skills:
+      - blow
+      - beatdown
+      - uppercut
     attributes:
       combat:
         skill: great_axe
@@ -281,10 +297,13 @@ templates:
           item:   thiazis_belt
 
   Clingy_Clare:
-    id:            742
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 795
+    id:      742
+    species: morbol
+    type:    [notorious]
+    skills:
+      - vampiric_lash
+      - bad_breath_1
+      - sweet_breath
     attributes:
       combat:
         skill: great_axe
@@ -313,7 +332,7 @@ templates:
     id:            853
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -350,7 +369,7 @@ templates:
     display_name:  Cryptonberry_Occultist
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -385,7 +404,7 @@ templates:
     id:            902
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -417,7 +436,7 @@ templates:
     display_name:  Dapifer_Imp
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -447,7 +466,7 @@ templates:
     id:            951
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -482,7 +501,7 @@ templates:
     display_name:  Deep_Eye
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -516,7 +535,7 @@ templates:
     species:       gorger
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 137
+    skill_list:    gorger
     attributes:
       combat:
         skill: staff
@@ -538,7 +557,7 @@ templates:
     id:            1150
     species:       psychopomp
     spell_list_id: 21
-    skill_list_id: 91
+    skill_list:    pandemonium_lamp
     attributes:
       combat:
         skill: club
@@ -564,7 +583,7 @@ templates:
     display_name:  Dybbuk
     species:       corpselight
     spell_list_id: 21
-    skill_list_id: 91
+    skill_list:    pandemonium_lamp
     attributes:
       combat:
         skill: club
@@ -585,11 +604,16 @@ templates:
           item:   forbidden_key
 
   Eccentric_Eve:
-    id:            1171
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 796
-    title:         eccentricity_expunger
+    id:      1171
+    species: morbol
+    type:    [notorious]
+    skills:
+      - bad_breath_1
+      - drain_whip
+      - extremely_bad_breath_1
+      - thousand_spears # tainting breath
+      # - 2575 # thousand spears (mob skill 2575 is not defined)
+    title: eccentricity_expunger
     attributes:
       combat:
         skill: great_axe
@@ -630,7 +654,7 @@ templates:
     id:            1244
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -662,7 +686,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -694,7 +718,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -725,7 +749,7 @@ templates:
     display_name:  Ephemeral_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -756,7 +780,7 @@ templates:
     id:            1245
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -790,7 +814,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -824,7 +848,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -857,7 +881,7 @@ templates:
     display_name:  Ephemeral_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -887,10 +911,13 @@ templates:
         limule_pincer: 0
 
   Fear_Gorta:
-    id:            1312
-    species:       bhoot
-    type:          [notorious]
-    skill_list_id: 797
+    id:      1312
+    species: bhoot
+    type:    [notorious]
+    skills:
+      - wildfire # curse
+      - bane
+      - perdition
     attributes:
       combat:
         skill: club
@@ -911,11 +938,15 @@ templates:
           item:   hecates_crown
 
   Fistule:
-    id:            1348
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 798
-    title:         fistule_drainer
+    id:      1348
+    species: clot
+    type:    [notorious]
+    skills:
+      - cytokinesis # cytokinesis -- spawns 2 pulsules unless previous Pustules have been left alive at 1/6th of fistules HP (83%, 66%, 49%, 33%, 16%), regardless of TP.
+      - dissolve # dissolve -- When Guimauve or Bloodguzzler is brought into range, Fistule uses Dissolve and the lesser NM will be defeated making fistule targetable.
+      - mucus_spread_2551
+      - epoxy_spread_2552
+    title: fistule_drainer
     attributes:
       combat:
         skill: axe
@@ -971,7 +1002,9 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 169
-    skill_list_id: 799
+    skills:
+      - drill_branch
+      - entangle # entangle -- adds endrain effect when used
     attributes:
       combat:
         skill: staff
@@ -995,9 +1028,9 @@ templates:
           item:   iga_erimaki
 
   Gneiss_Leech:
-    id:            1630
-    species:       leech
-    skill_list_id: 172
+    id:         1630
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: club
@@ -1026,10 +1059,10 @@ templates:
         vial_of_bird_blood:     0
 
   Gneiss_Leech_Small:
-    id:            7121
-    display_name:  Gneiss_Leech
-    species:       leech
-    skill_list_id: 172
+    id:           7121
+    display_name: Gneiss_Leech
+    species:      leech
+    skill_list:   leech_1
     attributes:
       combat:
         skill: club
@@ -1060,7 +1093,7 @@ templates:
     id:            1840
     species:       flan
     spell_list_id: 170
-    skill_list_id: 299
+    skill_list:    dextrose
     attributes:
       combat:
         skill: club
@@ -1090,7 +1123,7 @@ templates:
     id:            1848
     species:       slug
     spell_list_id: 21
-    skill_list_id: 231
+    skill_list:    slug
     attributes:
       combat:
         skill: staff
@@ -1121,7 +1154,7 @@ templates:
     display_name:  Gunge_Slug
     species:       slug
     spell_list_id: 21
-    skill_list_id: 231
+    skill_list:    slug
     attributes:
       combat:
         skill: staff
@@ -1147,10 +1180,10 @@ templates:
         slug_eye: 0
 
   Hadal_Mirror:
-    id:            1868
-    species:       gorger
-    type:          [notorious]
-    skill_list_id: 137
+    id:         1868
+    species:    gorger
+    type:       [notorious]
+    skill_list: gorger
     attributes:
       combat:
         skill: sword
@@ -1172,7 +1205,7 @@ templates:
     species:       gorger
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 138
+    skill_list:    gorger_nm
     attributes:
       combat:
         skill: staff
@@ -1197,10 +1230,12 @@ templates:
           item:   stone_of_vision
 
   Hexenpilz:
-    id:            1939
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 800
+    id:      1939
+    species: funguar
+    type:    [notorious]
+    skills:
+      - silence_gas_1
+      - dark_spore_1
     attributes:
       combat:
         skill: great_axe
@@ -1223,9 +1258,9 @@ templates:
           item:   sunbeam_cape
 
   Highland_Rafflesia:
-    id:            1942
-    species:       rafflesia
-    skill_list_id: 207
+    id:         1942
+    species:    rafflesia
+    skill_list: rafflesia
     attributes:
       combat:
         skill: scythe
@@ -1256,10 +1291,10 @@ templates:
         rafflesia_petal: 0
 
   Highland_Rafflesia_Small:
-    id:            7118
-    display_name:  Highland_Rafflesia
-    species:       rafflesia
-    skill_list_id: 207
+    id:           7118
+    display_name: Highland_Rafflesia
+    species:      rafflesia
+    skill_list:   rafflesia
     attributes:
       combat:
         skill: scythe
@@ -1289,9 +1324,9 @@ templates:
         rafflesia_petal: 0
 
   Highland_Treant:
-    id:            1943
-    species:       treant
-    skill_list_id: 245
+    id:         1943
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: polearm
@@ -1326,10 +1361,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Highland_Treant_Small:
-    id:            7124
-    display_name:  Highland_Treant
-    species:       treant
-    skill_list_id: 245
+    id:           7124
+    display_name: Highland_Treant
+    species:      treant
+    skill_list:   treant
     attributes:
       combat:
         skill: polearm
@@ -1363,9 +1398,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Hoary_Ragwort:
-    id:            1967
-    species:       goobbue
-    skill_list_id: 136
+    id:         1967
+    species:    goobbue
+    skill_list: goobbue
     attributes:
       render:
         look:
@@ -1390,10 +1425,10 @@ templates:
         bag_of_tree_cuttings:  0
 
   Hoary_Ragwort_Small:
-    id:            7116
-    display_name:  Hoary_Ragwort
-    species:       goobbue
-    skill_list_id: 136
+    id:           7116
+    display_name: Hoary_Ragwort
+    species:      goobbue
+    skill_list:   goobbue
     attributes:
       render:
         look:
@@ -1417,10 +1452,14 @@ templates:
         bag_of_tree_cuttings:  0
 
   Keratyrannos:
-    id:            2209
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 801
+    id:      2209
+    species: wivre
+    type:    [notorious]
+    skills:
+      - batterhorn_2099
+      - clobber_2100
+      - boiling_blood
+      - crippling_slam
     attributes:
       combat:
         skill: great_axe
@@ -1442,10 +1481,14 @@ templates:
           item:   odium_ring
 
   Khalamari:
-    id:            2217
-    species:       xzomit
-    type:          [notorious]
-    skill_list_id: 802
+    id:      2217
+    species: xzomit
+    type:    [notorious]
+    skills:
+      - dual_strike
+      - siphon_discharge # mantle pierce
+      - mantle_pierce # siphon discharge
+      - ink_cloud
     attributes:
       combat:
         skill: great_axe
@@ -1468,11 +1511,11 @@ templates:
           item:   charis_necklace
 
   Kukulkan:
-    id:            2294
-    species:       peiste
-    type:          [notorious]
-    skill_list_id: 803
-    title:         kukulkan_defanger
+    id:         2294
+    species:    peiste
+    type:       [notorious]
+    skill_list: kukulkan
+    title:      kukulkan_defanger
     attributes:
       combat:
         skill: dagger
@@ -1512,7 +1555,9 @@ templates:
     species:       slug
     type:          [notorious]
     spell_list_id: 171
-    skill_list_id: 804
+    skills:
+      - corrosive_ooze
+      - mucilaginous_ooze # (60 seconds of encumbrance)
     attributes:
       combat:
         skill: staff
@@ -1539,7 +1584,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 164
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: axe
@@ -1561,7 +1606,7 @@ templates:
     id:            2404
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -1594,7 +1639,7 @@ templates:
     display_name:  Ley_Clionid
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: club
@@ -1625,7 +1670,7 @@ templates:
     id:            2409
     species:       flan
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: club
@@ -1655,7 +1700,7 @@ templates:
     display_name:  Licorice
     species:       flan
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: club
@@ -1680,10 +1725,10 @@ templates:
           item:   forbidden_key
 
   Meanderer:
-    id:            2601
-    species:       wanderer
-    type:          [notorious]
-    skill_list_id: 255
+    id:         2601
+    species:    wanderer
+    type:       [notorious]
+    skill_list: wanderer
     attributes:
       combat:
         skill: great_axe
@@ -1707,9 +1752,9 @@ templates:
           item:   forbidden_key
 
   Mesa_Wivre:
-    id:            2632
-    species:       wivre
-    skill_list_id: 257
+    id:         2632
+    species:    wivre
+    skill_list: wivre
     attributes:
       combat:
         skill: staff
@@ -1738,10 +1783,10 @@ templates:
         wivre_horn: 0
 
   Mesa_Wivre_Small:
-    id:            7119
-    display_name:  Mesa_Wivre
-    species:       wivre
-    skill_list_id: 257
+    id:           7119
+    display_name: Mesa_Wivre
+    species:      wivre
+    skill_list:   wivre
     attributes:
       combat:
         skill: staff
@@ -1769,9 +1814,9 @@ templates:
         wivre_horn: 0
 
   Morboling:
-    id:            2743
-    species:       morbol
-    skill_list_id: 186
+    id:         2743
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: club
@@ -1792,10 +1837,10 @@ templates:
           item:   tiny_morbol_vine
 
   Morboling_Small:
-    id:            7123
-    display_name:  Morboling
-    species:       morbol
-    skill_list_id: 186
+    id:           7123
+    display_name: Morboling
+    species:      morbol
+    skill_list:   morbol
     attributes:
       combat:
         skill: club
@@ -1815,10 +1860,10 @@ templates:
           item:   tiny_morbol_vine
 
   Pavan:
-    id:            3107
-    species:       garuda
-    type:          [notorious]
-    skill_list_id: 324
+    id:         3107
+    species:    garuda
+    type:       [notorious]
+    skill_list: avatar_garuda_tbw
     attributes:
       combat:
         skill: great_axe
@@ -1849,11 +1894,11 @@ templates:
         hp: 5500
 
   Pavan_Large:
-    id:            7104
-    display_name:  Pavan
-    species:       garuda
-    type:          [notorious]
-    skill_list_id: 324
+    id:           7104
+    display_name: Pavan
+    species:      garuda
+    type:         [notorious]
+    skill_list:   avatar_garuda_tbw
     attributes:
       combat:
         skill: great_axe
@@ -1884,11 +1929,11 @@ templates:
         hp: 5500
 
   Pavan_Small:
-    id:            7103
-    display_name:  Pavan
-    species:       garuda
-    type:          [notorious]
-    skill_list_id: 324
+    id:           7103
+    display_name: Pavan
+    species:      garuda
+    type:         [notorious]
+    skill_list:   avatar_garuda_tbw
     attributes:
       combat:
         skill: great_axe
@@ -1918,10 +1963,10 @@ templates:
         hp: 5500
 
   Pustule:
-    id:            3235
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 228
+    id:         3235
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_1
     attributes:
       combat:
         skill: club
@@ -1943,7 +1988,7 @@ templates:
     id:            3244
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: club
@@ -1977,7 +2022,7 @@ templates:
     display_name:  Qaitu
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: club
@@ -2006,10 +2051,13 @@ templates:
         square_of_cotton_cloth: 0
 
   Raskovnik:
-    id:            3326
-    species:       rafflesia
-    type:          [notorious]
-    skill_list_id: 805
+    id:      3326
+    species: rafflesia
+    type:    [notorious]
+    skills:
+      - viscid_emission
+      # - bloody_caress
+      # - 2169 # Soothing Aroma (only after down to 50% hp) (mob skill 2169 is not defined)
     attributes:
       combat:
         skill: axe
@@ -2038,9 +2086,9 @@ templates:
           item:   ferine_mantle
 
   Razorback:
-    id:            3334
-    species:       eft
-    skill_list_id: 98
+    id:         3334
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -2068,10 +2116,10 @@ templates:
         eft_skin:   0
 
   Razorback_Small:
-    id:            7115
-    display_name:  Razorback
-    species:       eft
-    skill_list_id: 98
+    id:           7115
+    display_name: Razorback
+    species:      eft
+    skill_list:   eft
     attributes:
       combat:
         skill: polearm
@@ -2098,10 +2146,10 @@ templates:
         eft_skin:   0
 
   Sarcophilus:
-    id:            3466
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 98
+    id:         3466
+    species:    eft
+    type:       [notorious]
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -2121,9 +2169,9 @@ templates:
           item:   bersail_cap
 
   Shadow_Funguar:
-    id:            3577
-    species:       funguar
-    skill_list_id: 116
+    id:         3577
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -2153,10 +2201,10 @@ templates:
         agaricus_mushroom: 0
 
   Shadow_Funguar_Small:
-    id:            7117
-    display_name:  Shadow_Funguar
-    species:       funguar
-    skill_list_id: 116
+    id:           7117
+    display_name: Shadow_Funguar
+    species:      funguar
+    skill_list:   funguar
     attributes:
       combat:
         skill: club
@@ -2185,9 +2233,9 @@ templates:
         agaricus_mushroom: 0
 
   Shadow_Lizard:
-    id:            3578
-    species:       ash_lizard
-    skill_list_id: 174
+    id:         3578
+    species:    ash_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -2212,10 +2260,10 @@ templates:
         lizard_egg:  0
 
   Shadow_Lizard_Small:
-    id:            7105
-    display_name:  Shadow_Lizard
-    species:       hill_lizard
-    skill_list_id: 174
+    id:           7105
+    display_name: Shadow_Lizard
+    species:      hill_lizard
+    skill_list:   lizard
     attributes:
       combat:
         skill: club
@@ -2243,7 +2291,6 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 172
-    skill_list_id: 853
     attributes:
       combat:
         skill: staff
@@ -2263,7 +2310,7 @@ templates:
     id:            3696
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: staff
@@ -2297,7 +2344,7 @@ templates:
     display_name:  Sods_Limule
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: staff
@@ -2346,9 +2393,9 @@ templates:
         hp: 60000
 
   Tonberry_Bedeviler:
-    id:            3948
-    species:       tonberry
-    skill_list_id: 243
+    id:         3948
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -2383,10 +2430,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Bedeviler_Small:
-    id:            7131
-    display_name:  Tonberry_Bedeviler
-    species:       tonberry
-    skill_list_id: 243
+    id:           7131
+    display_name: Tonberry_Bedeviler
+    species:      tonberry
+    skill_list:   tonberry
     attributes:
       combat:
         skill: dagger
@@ -2424,7 +2471,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 173
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: club
@@ -2455,9 +2502,9 @@ templates:
           item:   callers_sash
 
   Trotting_Sapling:
-    id:            4042
-    species:       sapling
-    skill_list_id: 216
+    id:         4042
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: staff
@@ -2488,10 +2535,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Trotting_Sapling_Small:
-    id:            7106
-    display_name:  Trotting_Sapling
-    species:       sapling
-    skill_list_id: 216
+    id:           7106
+    display_name: Trotting_Sapling
+    species:      sapling
+    skill_list:   sapling
     attributes:
       combat:
         skill: staff
@@ -2526,8 +2573,15 @@ templates:
     type:          [notorious]
     roam:          [stealth]
     spell_list_id: 174
-    skill_list_id: 807
-    title:         turul_grounder
+    skills:
+      - tail_lash
+      - bloody_beak
+      - feral_peck
+      - warped_wail
+      - reaving_wind
+      - storm_wing
+      - calamitous_wind
+    title: turul_grounder
     attributes:
       combat:
         skill: staff
@@ -2563,9 +2617,9 @@ templates:
           item:   jewel_of_vision
 
   Viridis_Wyvern:
-    id:            4236
-    species:       ajattara
-    skill_list_id: 266
+    id:         4236
+    species:    ajattara
+    skill_list: wyvern
     attributes:
       combat:
         skill: sword
@@ -2593,10 +2647,10 @@ templates:
         handful_of_wyvern_scales: 0
 
   Viridis_Wyvern_Small:
-    id:            7127
-    display_name:  Viridis_Wyvern
-    species:       ajattara
-    skill_list_id: 266
+    id:           7127
+    display_name: Viridis_Wyvern
+    species:      ajattara
+    skill_list:   wyvern
     attributes:
       combat:
         skill: sword
@@ -2623,9 +2677,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Ypotryll:
-    id:            4480
-    species:       bugard
-    skill_list_id: 58
+    id:         4480
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -2649,10 +2703,10 @@ templates:
         bugard_tusk: 0
 
   Ypotryll_Small:
-    id:            7125
-    display_name:  Ypotryll
-    species:       bugard
-    skill_list_id: 58
+    id:           7125
+    display_name: Ypotryll
+    species:      bugard
+    skill_list:   bugard
     attributes:
       combat:
         skill: sword

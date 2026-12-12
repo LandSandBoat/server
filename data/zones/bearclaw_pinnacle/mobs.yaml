@@ -3,10 +3,16 @@
 templates:
 
   Apis:
-    id:            196
-    species:       buffalo
-    type:          [battlefield]
-    skill_list_id: 1174
+    id:      196
+    species: buffalo
+    type:    [battlefield]
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - snort_1
+      - rabid_dance
+      - lowing
+      - mighty_snort
     attributes:
       combat:
         skill: great_axe
@@ -29,10 +35,10 @@ templates:
         hp: 13000
 
   Bearclaw_Leveret:
-    id:            383
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:         383
+    species:    rabbit
+    type:       [battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -54,10 +60,10 @@ templates:
         hp: 4500
 
   Bearclaw_Rabbit:
-    id:            384
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:         384
+    species:    rabbit
+    type:       [battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -82,7 +88,13 @@ templates:
     species:       taurus
     type:          [notorious, battlefield]
     spell_list_id: 203
-    skill_list_id: 317
+    skills:
+      - triclip_1
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - unblessed_armor
+      - apocalyptic_ray
     attributes:
       combat:
         skill: scythe
@@ -113,7 +125,13 @@ templates:
     species:       taurus
     type:          [notorious, battlefield]
     spell_list_id: 202
-    skill_list_id: 318
+    skills:
+      - triclip_1
+      - back_swish_1
+      - mow_1
+      - frightful_roar_1
+      - mortal_ray_1 # (TODO: change to Chthonian Ray when it is coded)
+      - unblessed_armor
     attributes:
       combat:
         skill: scythe
@@ -141,10 +159,14 @@ templates:
         mp: 10000
 
   Snoll_Tzar:
-    id:            3684
-    species:       snoll
-    type:          [notorious, battlefield]
-    skill_list_id: 1164
+    id:      3684
+    species: snoll
+    type:    [notorious, battlefield]
+    skills:
+      - berserk
+      - arctic_impact
+      - cold_wave_2
+      - hiemal_storm
     attributes:
       combat:
         skill: scythe
@@ -174,7 +196,7 @@ templates:
     species:       snoll
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 232
+    skill_list:    snoll
     attributes:
       combat:
         skill: scythe
@@ -197,11 +219,11 @@ templates:
         mp: 4000
 
   Snow_Devil_war:
-    id:            7100
-    display_name:  Snow_Devil
-    species:       snoll
-    type:          [battlefield]
-    skill_list_id: 232
+    id:           7100
+    display_name: Snow_Devil
+    species:      snoll
+    type:         [battlefield]
+    skill_list:   snoll
     attributes:
       combat:
         skill: scythe

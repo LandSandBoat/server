@@ -3,9 +3,9 @@
 templates:
 
   Akrab:
-    id:            78
-    species:       scorpion
-    skill_list_id: 217
+    id:         78
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -37,7 +37,12 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 258
-    skill_list_id: 930
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
     attributes:
       combat:
         skill: scythe
@@ -77,7 +82,7 @@ templates:
     species:       tiger
     type:          [notorious]
     spell_list_id: 259
-    skill_list_id: 242
+    skill_list:    tiger
     attributes:
       combat:
         skill: great_axe
@@ -108,7 +113,7 @@ templates:
     id:            229
     species:       limule
     spell_list_id: 21
-    skill_list_id: 173
+    skill_list:    limule
     attributes:
       combat:
         skill: club
@@ -136,9 +141,9 @@ templates:
         limule_pincer: 0
 
   Badlands_Crab:
-    id:            321
-    species:       crab
-    skill_list_id: 77
+    id:         321
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -189,9 +194,9 @@ templates:
         mp: 999
 
   Barrens_Treant:
-    id:            350
-    species:       winter_treant
-    skill_list_id: 245
+    id:         350
+    species:    winter_treant
+    skill_list: treant
     attributes:
       combat:
         skill: polearm
@@ -229,7 +234,9 @@ templates:
     species:       chariot
     type:          [notorious]
     spell_list_id: 260
-    skill_list_id: 932
+    skills:
+      - diffusion_ray
+      - inertia_stream
     attributes:
       combat:
         skill: staff
@@ -273,11 +280,18 @@ templates:
           item:   ferine_earring
 
   Bennu:
-    id:            391
-    species:       roc
-    type:          [notorious]
-    skill_list_id: 933
-    title:         bennu_deplumer
+    id:      391
+    species: roc
+    type:    [notorious]
+    skills:
+      - blind_vortex
+      - giga_scream # Triple_Attack
+      - dread_dive # Gliding_Spike
+      - feather_barrier
+      - blind_vortex_922
+      - giga_scream_1
+      # - dread_wind
+    title: bennu_deplumer
     attributes:
       combat:
         skill: great_axe
@@ -302,9 +316,9 @@ templates:
           item:   card_of_ardor
 
   Bonfire:
-    id:            499
-    species:       bomb
-    skill_list_id: 56
+    id:         499
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -332,10 +346,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Brulo:
-    id:            544
-    species:       ifrit
-    type:          [notorious]
-    skill_list_id: 38
+    id:         544
+    species:    ifrit
+    type:       [notorious]
+    skill_list: avatar_ifrit_misc
     attributes:
       combat:
         skill: great_axe
@@ -359,10 +373,10 @@ templates:
           item:   maleficus
 
   Bugul_Noz:
-    id:            570
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 871
+    id:         570
+    species:    mandragora
+    type:       [notorious]
+    skill_list: nightshade
     attributes:
       combat:
         skill: hand_to_hand
@@ -394,7 +408,6 @@ templates:
     id:            593
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -414,9 +427,9 @@ templates:
         mp: 999
 
   Camelopardalis:
-    id:            615
-    species:       dhalmel
-    skill_list_id: 80
+    id:         615
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -450,10 +463,15 @@ templates:
         giant_femur:           0
 
   Chickcharney:
-    id:            713
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 936
+    id:      713
+    species: cockatrice
+    type:    [notorious]
+    skills:
+      - hammer_beak
+      - poison_pick
+      - sound_vacuum_cockatrice # Sound_Vacuum
+      - baleful_gaze_cockatrice # Baleful_Gaze
+      # - contagion_transfer
     attributes:
       combat:
         skill: great_axe
@@ -483,7 +501,9 @@ templates:
     species:       sabotender
     type:          [notorious]
     spell_list_id: 261
-    skill_list_id: 937
+    skills:
+      - photosynthesis_1
+      # - 2704 # ???_Needles (mob skill 2704 is not defined)
     attributes:
       combat:
         skill: hand_to_hand
@@ -519,7 +539,7 @@ templates:
     id:            1005
     species:       clionid
     spell_list_id: 21
-    skill_list_id: 65
+    skill_list:    clionid
     attributes:
       combat:
         skill: staff
@@ -545,9 +565,9 @@ templates:
         clionid_wing: 0
 
   Desert_Puk:
-    id:            1008
-    species:       puk
-    skill_list_id: 198
+    id:         1008
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: sword
@@ -583,7 +603,12 @@ templates:
     species:       earth_wyrm
     type:          [notorious]
     spell_list_id: 262
-    skill_list_id: 938
+    skills:
+      - typhoon_wing
+      - geotic_breath
+      - absolute_terror_1305
+      - horrid_roar_3_1306
+      # - 2702 # Terra_Wing (mob skill 2702 is not defined)
     attributes:
       combat:
         skill: sword
@@ -615,9 +640,9 @@ templates:
           item:   coin_of_wieldance
 
   Dune_Cockatrice:
-    id:            1136
-    species:       cockatrice
-    skill_list_id: 70
+    id:         1136
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -647,9 +672,9 @@ templates:
         giant_bird_feather: 0
 
   Dune_Manticore:
-    id:            1137
-    species:       manticore
-    skill_list_id: 179
+    id:         1137
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         skill: axe
@@ -682,7 +707,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -703,10 +727,13 @@ templates:
         type: [scripted]
 
   Emperador_de_Altepa:
-    id:            1210
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 939
+    id:      1210
+    species: sabotender
+    type:    [notorious]
+    skills:
+      - thousand_needles_1
+      - two_thousand_needles_1
+      - four_thousand_needles_1
     attributes:
       combat:
         skill: great_axe
@@ -731,9 +758,9 @@ templates:
           one_of: [tantra_seal_body, estoqueurs_seal_body, aoidos_seal_body, mavi_seal_body]
 
   Ergdrake:
-    id:            1253
-    species:       wyvern
-    skill_list_id: 266
+    id:         1253
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: sword
@@ -758,9 +785,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Fear_Dearg:
-    id:            1311
-    species:       korrigan
-    skill_list_id: 178
+    id:         1311
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -792,7 +819,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -813,9 +839,9 @@ templates:
         type: [scripted]
 
   Gastornis:
-    id:            1476
-    species:       roc
-    skill_list_id: 125
+    id:         1476
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -862,10 +888,15 @@ templates:
         mp: 999
 
   Hazhdiha:
-    id:            1908
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 940
+    id:      1908
+    species: dragon
+    type:    [notorious]
+    skills:
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - voidsong_1
+      - thornsong_1
     attributes:
       combat:
         skill: great_axe
@@ -893,7 +924,12 @@ templates:
     species:       scorpion
     type:          [notorious]
     spell_list_id: 263
-    skill_list_id: 941
+    skills:
+      - death_scissors
+      - wild_rage
+      - sharp_strike
+      - venom_breath_1
+      # - hell_scissors
     attributes:
       combat:
         skill: great_axe
@@ -921,10 +957,10 @@ templates:
           item:   jewel_of_ardor
 
   Ironclad_Smiter:
-    id:            2096
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 942
+    id:         2096
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: ironclad_smiter
     attributes:
       combat:
         skill: club
@@ -952,10 +988,18 @@ templates:
           one_of: [bale_seal_body, unkai_seal_body, iga_seal_body, savants_seal_body]
 
   Koios:
-    id:            2278
-    species:       titan
-    type:          [notorious]
-    skill_list_id: 45
+    id:      2278
+    species: titan
+    type:    [notorious]
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
     attributes:
       combat:
         skill: great_axe
@@ -978,10 +1022,13 @@ templates:
           one_of: [ravagers_seal_body, ferine_seal_body, callers_seal_body, cirque_seal_body]
 
   Long-Barreled_Chariot:
-    id:            2432
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 943
+    id:      2432
+    species: chariot
+    type:    [notorious]
+    skills:
+      - inertia_stream
+      - discharge
+      - homing_missile # PW_Homing_missile
     attributes:
       combat:
         skill: great_axe
@@ -1022,9 +1069,9 @@ templates:
           item:   orison_earring
 
   Manigordo:
-    id:            2551
-    species:       tiger
-    skill_list_id: 242
+    id:         2551
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: sword
@@ -1053,9 +1100,9 @@ templates:
         smilodon_liver: 0
 
   Nannakola:
-    id:            2805
-    species:       ladybug
-    skill_list_id: 170
+    id:         2805
+    species:    ladybug
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: dagger
@@ -1084,7 +1131,7 @@ templates:
     id:            2930
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: club
@@ -1116,7 +1163,13 @@ templates:
     species:       orthrus
     type:          [notorious]
     spell_list_id: 265
-    skill_list_id: 944
+    skills:
+      - lava_spit
+      - sulfurous_breath
+      - scorching_lash
+      - ululation
+      - magma_hoplon
+      - gates_of_hades
     attributes:
       combat:
         skill: scythe
@@ -1153,7 +1206,7 @@ templates:
     species:       gagana
     type:          [notorious]
     spell_list_id: 266
-    skill_list_id: 125
+    skill_list:    giant_bird
     attributes:
       combat:
         skill: staff
@@ -1189,8 +1242,15 @@ templates:
     species:       bishop
     type:          [notorious]
     spell_list_id: 160
-    skill_list_id: 947
-    title:         rani_decrowner
+    skills:
+      - diabolic_claw
+      - stygian_cyclone
+      - afflicting_gaze
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      # - 2700 # Enthrall (mob skill 2700 is not defined)
+    title: rani_decrowner
     attributes:
       combat:
         skill: staff
@@ -1220,7 +1280,7 @@ templates:
     id:            3457
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: staff
@@ -1248,9 +1308,9 @@ templates:
         murex_spicule: 0
 
   Sand_Pugil:
-    id:            3458
-    species:       pugil
-    skill_list_id: 197
+    id:         3458
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1275,9 +1335,9 @@ templates:
         handful_of_fish_scales:  0
 
   Sand_Sweeper:
-    id:            3460
-    species:       doll
-    skill_list_id: 85
+    id:         3460
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -1309,7 +1369,12 @@ templates:
     species:       manticore
     type:          [notorious]
     spell_list_id: 267
-    skill_list_id: 948
+    skills:
+      - deadly_hold_1
+      - tail_swing_1
+      - tail_smash_1
+      - great_sandstorm_1
+      - great_whirlwind_1
     attributes:
       combat:
         skill: great_axe
@@ -1337,10 +1402,10 @@ templates:
           one_of: [bale_seal_hands, iga_seal_hands, cirque_seal_hands, goetia_seal_hands]
 
   Shaula:
-    id:            3589
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         3589
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: great_axe
@@ -1382,9 +1447,9 @@ templates:
         type: [scripted]
 
   Surveyor:
-    id:            3813
-    species:       spheroid
-    skill_list_id: 235
+    id:         3813
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: club
@@ -1401,10 +1466,12 @@ templates:
         respawn: 300
 
   Tablilla:
-    id:            3832
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 950
+    id:      3832
+    species: doll
+    type:    [notorious]
+    skills:
+      - typhoon
+      - gravity_field
     attributes:
       combat:
         skill: great_axe
@@ -1433,7 +1500,6 @@ templates:
     id:            4099
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -1456,7 +1522,8 @@ templates:
     species:       ladybug
     type:          [notorious]
     spell_list_id: 270
-    skill_list_id: 951
+    skills:
+      - spiral_burst # Spiral_Spin
     attributes:
       combat:
         skill: staff
@@ -1492,7 +1559,10 @@ templates:
     species:       puk
     type:          [notorious]
     spell_list_id: 271
-    skill_list_id: 952
+    skills:
+      - wind_shear
+      - ill_wind
+      - white_wind
     attributes:
       combat:
         skill: great_axe

@@ -3,11 +3,11 @@
 templates:
 
   Armored_Hunter:
-    id:            247
-    species:       antlion
-    type:          [notorious, battlefield]
-    roam:          [ambush]
-    skill_list_id: 26
+    id:         247
+    species:    antlion
+    type:       [notorious, battlefield]
+    roam:       [ambush]
+    skill_list: antlion
     attributes:
       combat:
         skill: great_axe
@@ -31,7 +31,7 @@ templates:
     species:       uragnite
     type:          [battlefield]
     spell_list_id: 433
-    skill_list_id: 251
+    skill_list:    uragnite
     attributes:
       combat:
         skill: scythe
@@ -54,10 +54,10 @@ templates:
         mp: 5000
 
   Cadaver_Warrior:
-    id:            598
-    species:       skeleton
-    type:          [battlefield]
-    skill_list_id: 227
+    id:         598
+    species:    skeleton
+    type:       [battlefield]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -78,7 +78,7 @@ templates:
     species:       skeleton
     type:          [battlefield]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -100,7 +100,7 @@ templates:
     species:       ghost
     type:          [battlefield]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -122,7 +122,7 @@ templates:
     species:       corse
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -151,7 +151,7 @@ templates:
     species:       uragnite
     type:          [battlefield]
     spell_list_id: 434
-    skill_list_id: 251
+    skill_list:    uragnite
     attributes:
       combat:
         skill: scythe
@@ -174,10 +174,10 @@ templates:
         mp: 2100
 
   Nepionic_Parata:
-    id:            2833
-    species:       uragnite
-    type:          [battlefield]
-    skill_list_id: 251
+    id:         2833
+    species:    uragnite
+    type:       [battlefield]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -198,10 +198,10 @@ templates:
         hp: 2500
 
   Parata:
-    id:            3099
-    species:       uragnite
-    type:          [battlefield]
-    skill_list_id: 251
+    id:         3099
+    species:    uragnite
+    type:       [battlefield]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -229,7 +229,7 @@ templates:
     type:          [notorious, battlefield]
     roam:          [scripted]
     spell_list_id: 133
-    skill_list_id: 98
+    skill_list:    eft
     attributes:
       combat:
         skill: staff
@@ -255,7 +255,7 @@ templates:
     species:       mithra
     type:          [notorious, battlefield]
     spell_list_id: 464
-    skill_list_id: 1165
+    skill_list:    shikaree_x
     attributes:
       combat:
         skill: dagger
@@ -282,7 +282,7 @@ templates:
     species:       mithra
     type:          [notorious, battlefield]
     spell_list_id: 464
-    skill_list_id: 1165
+    skill_list:    shikaree_x
     attributes:
       combat:
         skill: dagger
@@ -304,10 +304,10 @@ templates:
         mp: 4000
 
   Shikaree_Xs_Rabbit:
-    id:            3599
-    species:       rabbit
-    type:          [notorious, battlefield]
-    skill_list_id: 206
+    id:         3599
+    species:    rabbit
+    type:       [notorious, battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -325,11 +325,11 @@ templates:
         hp: 1000
 
   Shikaree_Xs_Rabbit_2:
-    id:            3599
-    display_name:  Shikaree_Xs_Rabbit
-    species:       rabbit
-    type:          [notorious, battlefield]
-    skill_list_id: 206
+    id:           3599
+    display_name: Shikaree_Xs_Rabbit
+    species:      rabbit
+    type:         [notorious, battlefield]
+    skill_list:   rabbit
     attributes:
       combat:
         skill: scythe
@@ -351,7 +351,7 @@ templates:
     species:       mithra
     type:          [battlefield]
     spell_list_id: 465
-    skill_list_id: 1166
+    skill_list:    shikaree_y
     attributes:
       combat:
         skill: scythe
@@ -379,7 +379,7 @@ templates:
     species:       mithra
     type:          [battlefield]
     spell_list_id: 465
-    skill_list_id: 1166
+    skill_list:    shikaree_y
     attributes:
       combat:
         skill: scythe
@@ -406,7 +406,7 @@ templates:
     species:       mithra
     type:          [notorious, battlefield]
     spell_list_id: 466
-    skill_list_id: 1167
+    skill_list:    shikaree_z
     attributes:
       combat:
         skill: polearm
@@ -434,7 +434,7 @@ templates:
     species:       mithra
     type:          [notorious, battlefield]
     spell_list_id: 466
-    skill_list_id: 1167
+    skill_list:    shikaree_z
     attributes:
       combat:
         skill: polearm
@@ -457,10 +457,10 @@ templates:
         mp: 4000
 
   Shikaree_Zs_Wyvern:
-    id:            3602
-    species:       blue_wyvern
-    type:          [notorious, battlefield]
-    skill_list_id: 714
+    id:         3602
+    species:    blue_wyvern
+    type:       [notorious, battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -480,11 +480,11 @@ templates:
         mp:  100
 
   Shikaree_Zs_Wyvern_2:
-    id:            3602
-    display_name:  Shikaree_Zs_Wyvern
-    species:       blue_wyvern
-    type:          [notorious, battlefield]
-    skill_list_id: 714
+    id:           3602
+    display_name: Shikaree_Zs_Wyvern
+    species:      blue_wyvern
+    type:         [notorious, battlefield]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -504,11 +504,11 @@ templates:
         mp:  100
 
   Shrewd_Hunter:
-    id:            3613
-    species:       antlion
-    type:          [notorious, battlefield]
-    roam:          [ambush]
-    skill_list_id: 26
+    id:         3613
+    species:    antlion
+    type:       [notorious, battlefield]
+    roam:       [ambush]
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -528,11 +528,11 @@ templates:
         hp: 5000
 
   Swift_Hunter:
-    id:            3827
-    species:       antlion
-    type:          [notorious, battlefield]
-    roam:          [ambush]
-    skill_list_id: 26
+    id:         3827
+    species:    antlion
+    type:       [notorious, battlefield]
+    roam:       [ambush]
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -553,11 +553,11 @@ templates:
         hp: 5000
 
   Tuchulcha:
-    id:            4046
-    species:       antlion
-    type:          [battlefield]
-    roam:          [ambush]
-    skill_list_id: 26
+    id:         4046
+    species:    antlion
+    type:       [battlefield]
+    roam:       [ambush]
+    skill_list: antlion
     attributes:
       combat:
         skill: great_axe

@@ -76,11 +76,11 @@ templates:
     allegiance: player
 
   Volker_Throne_V:
-    id:            3866
-    display_name:  Volker
-    species:       humes
-    type:          [notorious]
-    skill_list_id: 482
+    id:           3866
+    display_name: Volker
+    species:      humes
+    type:         [notorious]
+    skill_list:   volker
     attributes:
       combat:
         skill: sword

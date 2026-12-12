@@ -7,7 +7,7 @@ templates:
     species:       akoman
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -30,9 +30,9 @@ templates:
         mp: 9999
 
   Ancient_Bat_LDT_MoS:
-    id:            6450
-    species:       bat
-    skill_list_id: 46
+    id:         6450
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -60,7 +60,7 @@ templates:
     id:            6504
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -88,9 +88,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Chaos_Idol:
-    id:            694
-    species:       doll
-    skill_list_id: 85
+    id:         694
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -117,7 +117,7 @@ templates:
     species:       doll
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 85
+    skill_list:    doll_3
     attributes:
       combat:
         skill: staff
@@ -140,10 +140,10 @@ templates:
         mp: 10000
 
   Epialtes:
-    id:            1248
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         1248
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: great_axe
@@ -174,10 +174,10 @@ templates:
           item:   maple_shield
 
   Eurymedon:
-    id:            1261
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         1261
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -208,10 +208,10 @@ templates:
           item:   maple_shield
 
   Fomorian_Spear:
-    id:            1379
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         1379
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: polearm
@@ -229,9 +229,9 @@ templates:
         type: [scripted]
 
   Giant_Gatekeeper:
-    id:            1526
-    species:       gigas
-    skill_list_id: 126
+    id:         1526
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -255,9 +255,9 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Guard:
-    id:            1528
-    species:       gigas
-    skill_list_id: 127
+    id:         1528
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -283,9 +283,9 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Lobber:
-    id:            1531
-    species:       gigas
-    skill_list_id: 127
+    id:         1531
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -310,9 +310,9 @@ templates:
         square_of_wool_cloth: 0
 
   Giant_Sentry:
-    id:            1538
-    species:       gigas
-    skill_list_id: 126
+    id:         1538
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -337,9 +337,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Butcher:
-    id:            1554
-    species:       gigas
-    skill_list_id: 126
+    id:         1554
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -358,9 +358,9 @@ templates:
         respawn: 300
 
   Gigas_Hallwatcher:
-    id:            1564
-    species:       gigas
-    skill_list_id: 126
+    id:         1564
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -385,9 +385,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Punisher:
-    id:            1579
-    species:       gigas
-    skill_list_id: 127
+    id:         1579
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -414,9 +414,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Sculptor:
-    id:            1582
-    species:       gigas
-    skill_list_id: 126
+    id:         1582
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -442,9 +442,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigass_Bat:
-    id:            1589
-    species:       bat
-    skill_list_id: 46
+    id:         1589
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -462,9 +462,9 @@ templates:
         type: [scripted]
 
   Gigass_Bats:
-    id:            1590
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1590
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -486,7 +486,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -508,7 +508,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -559,9 +559,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -596,10 +596,10 @@ templates:
         goblin_mushpot:            0
 
   Hippolytos:
-    id:            1961
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 127
+    id:         1961
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -635,7 +635,7 @@ templates:
     id:            2058
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -656,7 +656,6 @@ templates:
     id:            2413
     species:       light_elemental
     spell_list_id: 19
-    skill_list_id: 104
     attributes:
       combat:
         skill: club
@@ -687,7 +686,7 @@ templates:
     id:            2480
     species:       magic_pot
     spell_list_id: 3
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -716,7 +715,7 @@ templates:
     id:            2483
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -749,7 +748,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -770,9 +769,9 @@ templates:
         type: [scripted]
 
   Seeker_Bats_LDT:
-    id:            6436
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6436
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -799,7 +798,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -833,7 +831,7 @@ templates:
     species:       doll
     type:          [notorious]
     spell_list_id: 131
-    skill_list_id: 85
+    skill_list:    doll_3
     attributes:
       combat:
         skill: staff

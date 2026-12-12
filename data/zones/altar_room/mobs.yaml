@@ -3,10 +3,10 @@
 templates:
 
   Duu_Masa_the_Onecut:
-    id:            1145
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         1145
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -31,9 +31,9 @@ templates:
         hp: 5000
 
   Fee_Jugu_the_Ramfist:
-    id:            1320
-    species:       yagudo
-    skill_list_id: 360
+    id:         1320
+    species:    yagudo
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -58,7 +58,7 @@ templates:
     id:            1762
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -83,7 +83,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -107,7 +107,7 @@ templates:
     id:            2309
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -132,7 +132,7 @@ templates:
     id:            3175
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -158,7 +158,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 30
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: club
@@ -181,10 +181,10 @@ templates:
         mp: 7000
 
   Yagudos_Avatar:
-    id:            4453
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         4453
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -206,7 +206,6 @@ templates:
     id:            4454
     species:       air_elemental
     spell_list_id: 21
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff

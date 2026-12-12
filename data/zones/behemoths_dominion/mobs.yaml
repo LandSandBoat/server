@@ -3,10 +3,10 @@
 templates:
 
   Ancient_Weapon:
-    id:            130
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         130
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -26,11 +26,11 @@ templates:
         hp: 7750
 
   Behemoth:
-    id:            387
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
-    title:         behemoths_bane
+    id:         387
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
+    title:      behemoths_bane
     attributes:
       combat:
         skill: great_axe
@@ -66,7 +66,7 @@ templates:
     id:            407
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -96,9 +96,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Demonic_Weapon:
-    id:            980
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         980
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -120,7 +120,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -144,9 +144,9 @@ templates:
         mp: 8500
 
   Greater_Gayla:
-    id:            1803
-    species:       bat
-    skill_list_id: 46
+    id:         1803
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -176,10 +176,10 @@ templates:
         bat_wing: 0
 
   Gudanna:
-    id:            1836
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
+    id:         1836
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
     attributes:
       combat:
         skill: axe
@@ -196,11 +196,11 @@ templates:
         type: [scripted]
 
   King_Behemoth:
-    id:            2255
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 479
-    title:         behemoth_dethroner
+    id:         2255
+    species:    behemoth
+    type:       [notorious]
+    skill_list: king_behemoth
+    title:      behemoth_dethroner
     attributes:
       combat:
         skill: great_axe
@@ -264,7 +264,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: club
@@ -285,9 +285,9 @@ templates:
         hp: 7300
 
   Lesser_Gaylas:
-    id:            2397
-    species:       flock_bat
-    skill_list_id: 47
+    id:         2397
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -319,7 +319,6 @@ templates:
     id:            2413
     species:       light_elemental
     spell_list_id: 19
-    skill_list_id: 104
     attributes:
       combat:
         skill: club
@@ -350,7 +349,7 @@ templates:
     id:            2442
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -379,9 +378,9 @@ templates:
         bone_chip: 0
 
   Lost_Soul_war:
-    id:            6558
-    species:       skeleton
-    skill_list_id: 227
+    id:         6558
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -409,9 +408,9 @@ templates:
         bone_chip: 0
 
   Master_Coeurl:
-    id:            2585
-    species:       coeurl
-    skill_list_id: 71
+    id:         2585
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -440,10 +439,10 @@ templates:
         slice_of_coeurl_meat: 0
 
   Moxnix_Nightgoggle:
-    id:            2767
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         2767
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -466,10 +465,10 @@ templates:
         hp: 8700
 
   Picklix_Longindex:
-    id:            3135
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         3135
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -496,7 +495,7 @@ templates:
     species:       bishop
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: staff
@@ -524,7 +523,7 @@ templates:
     species:       behemoth
     type:          [notorious]
     spell_list_id: 126
-    skill_list_id: 51
+    skill_list:    behemoth
     attributes:
       combat:
         skill:    great_axe
@@ -549,7 +548,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff

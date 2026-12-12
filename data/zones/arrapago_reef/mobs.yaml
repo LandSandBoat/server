@@ -22,9 +22,9 @@ templates:
           item:   archaic_mirror
 
   Arrapago_Apkallu:
-    id:            253
-    species:       apkallu
-    skill_list_id: 27
+    id:         253
+    species:    apkallu
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -54,10 +54,10 @@ templates:
         apkallu_egg:     0
 
   Arrapago_Leech:
-    id:            255
-    species:       leech
-    type:          [fished, battlefield]
-    skill_list_id: 172
+    id:         255
+    species:    leech
+    type:       [fished, battlefield]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -86,9 +86,9 @@ templates:
         vial_of_bird_blood:     0
 
   Ashakku:
-    id:            258
-    species:       leech
-    skill_list_id: 172
+    id:         258
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -117,10 +117,10 @@ templates:
         vial_of_bird_blood:     0
 
   Assassins_Apprentice:
-    id:            5199
-    species:       qutrub
-    type:          [notorious]
-    skill_list_id: 203
+    id:         5199
+    species:    qutrub
+    type:       [notorious]
+    skill_list: qutrub_1
     attributes:
       combat:
         skill: axe
@@ -144,7 +144,7 @@ templates:
     species:       morbol
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2044
+    skill_list:    morbol_toau
     attributes:
       combat:
         skill: scythe
@@ -166,7 +166,7 @@ templates:
     id:            404
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -196,7 +196,7 @@ templates:
     species:       draugar
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 88
+    skill_list:    bloody_bones_1
     attributes:
       combat:
         skill: sword
@@ -230,7 +230,7 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -251,10 +251,10 @@ templates:
         hp: 7500
 
   Chimera_Clot:
-    id:            721
-    species:       clot
-    type:          [fished]
-    skill_list_id: 66
+    id:         721
+    species:    clot
+    type:       [fished]
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -274,7 +274,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -308,7 +307,7 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -334,7 +333,7 @@ templates:
     display_name:  Draugar_Servant
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -361,10 +360,10 @@ templates:
         bone_chip: 0
 
   Draugar_Servant_drg:
-    id:            5196
-    display_name:  Draugar_Servant
-    species:       draugar
-    skill_list_id: 89
+    id:           5196
+    display_name: Draugar_Servant
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -395,7 +394,7 @@ templates:
     display_name:  Draugar_Servant
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -422,10 +421,10 @@ templates:
         bone_chip: 0
 
   Draugar_Servant_thf:
-    id:            5197
-    display_name:  Draugar_Servant
-    species:       draugar
-    skill_list_id: 89
+    id:           5197
+    display_name: Draugar_Servant
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -452,9 +451,9 @@ templates:
         bone_chip: 0
 
   Draugars_Wyvern:
-    id:            1112
-    species:       shadow_wyvern
-    skill_list_id: 714
+    id:         1112
+    species:    shadow_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -470,9 +469,9 @@ templates:
         type: [scripted]
 
   Dweomershell:
-    id:            5329
-    species:       crab
-    skill_list_id: 77
+    id:         5329
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -505,9 +504,9 @@ templates:
     content: abyssea
 
   Emperor_Apkallu:
-    id:            1211
-    species:       apkallu
-    skill_list_id: 27
+    id:         1211
+    species:    apkallu
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -536,10 +535,10 @@ templates:
         apkallu_egg:     0
 
   Ephramadian_Shade_cor:
-    id:            5205
-    display_name:  Ephramadian_Shade
-    species:       fomor
-    skill_list_id: 115
+    id:           5205
+    display_name: Ephramadian_Shade
+    species:      fomor
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: sword
@@ -562,10 +561,10 @@ templates:
           item:   timeworn_talisman
 
   Ephramadian_Shade_mnk:
-    id:            5203
-    display_name:  Ephramadian_Shade
-    species:       fomor
-    skill_list_id: 115
+    id:           5203
+    display_name: Ephramadian_Shade
+    species:      fomor
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -592,7 +591,7 @@ templates:
     display_name:  Ephramadian_Shade
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -615,10 +614,10 @@ templates:
           item:   timeworn_talisman
 
   Ephramadian_Shade_rng:
-    id:            5204
-    display_name:  Ephramadian_Shade
-    species:       fomor
-    skill_list_id: 115
+    id:           5204
+    display_name: Ephramadian_Shade
+    species:      fomor
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: dagger
@@ -641,10 +640,10 @@ templates:
           item:   timeworn_talisman
 
   Euryale:
-    id:            5892
-    species:       lamiae
-    type:          [notorious]
-    skill_list_id: 171
+    id:         5892
+    species:    lamiae
+    type:       [notorious]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -677,7 +676,7 @@ templates:
     id:            1285
     species:       fallen
     spell_list_id: 5
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -698,7 +697,7 @@ templates:
     id:            1286
     species:       fallen
     spell_list_id: 21
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: staff
@@ -716,9 +715,9 @@ templates:
         respawn: 960
 
   Fallen_Volunteer:
-    id:            1292
-    species:       fallen
-    skill_list_id: 115
+    id:         1292
+    species:    fallen
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -735,10 +734,10 @@ templates:
         respawn: 960
 
   Giant_Orobon:
-    id:            1534
-    species:       orobon
-    type:          [fished, battlefield]
-    skill_list_id: 191
+    id:         1534
+    species:    orobon
+    type:       [fished, battlefield]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -761,7 +760,7 @@ templates:
     id:            1933
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: axe
@@ -792,7 +791,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -822,9 +820,9 @@ templates:
           item:   ice_cluster
 
   Jnun_AR:
-    id:            2154
-    species:       doomed
-    skill_list_id: 86
+    id:         2154
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -851,9 +849,9 @@ templates:
         undead_skin: 0
 
   Lahama:
-    id:            2318
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2318
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -878,11 +876,11 @@ templates:
         seashell: 0
 
   Lahama_fished:
-    id:            4813
-    display_name:  Lahama
-    species:       sea_monk
-    type:          [fished, battlefield]
-    skill_list_id: 218
+    id:           4813
+    display_name: Lahama
+    species:      sea_monk
+    type:         [fished, battlefield]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -910,7 +908,7 @@ templates:
     id:            2324
     species:       lamiae
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -945,7 +943,7 @@ templates:
     id:            2328
     species:       lamiae
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: great_sword
@@ -979,9 +977,9 @@ templates:
         lamian_kaman_-1: 0
 
   Lamia_Dartist:
-    id:            2329
-    species:       lamiae
-    skill_list_id: 171
+    id:         2329
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1015,9 +1013,9 @@ templates:
         lamian_kaman_-1: 0
 
   Lamia_Deathdancer:
-    id:            2330
-    species:       lamiae
-    skill_list_id: 171
+    id:         2330
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1052,7 +1050,7 @@ templates:
     id:            2331
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1070,9 +1068,9 @@ templates:
         type: [scripted]
 
   Lamia_Fatedealer:
-    id:            2332
-    species:       lamiae
-    skill_list_id: 171
+    id:         2332
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1107,7 +1105,7 @@ templates:
     id:            2334
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1145,7 +1143,7 @@ templates:
     display_name:  Lamia_Idolater
     species:       qutrub
     spell_list_id: 21
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -1181,7 +1179,7 @@ templates:
     display_name:  Lamia_Idolater
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -1217,7 +1215,7 @@ templates:
     display_name:  Lamia_Necromancer
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1249,9 +1247,9 @@ templates:
         lamian_kaman_-1: 0
 
   Lamia_No11:
-    id:            2339
-    species:       lamiae
-    skill_list_id: 171
+    id:         2339
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1268,9 +1266,9 @@ templates:
         type: [scripted]
 
   Lamia_No18:
-    id:            2344
-    species:       lamiae
-    skill_list_id: 171
+    id:         2344
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1291,7 +1289,7 @@ templates:
     species:       lamiae
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1324,7 +1322,7 @@ templates:
     id:            2348
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1341,10 +1339,10 @@ templates:
         type: [scripted]
 
   Lamia_Palace_Guard_cor:
-    id:            6673
-    display_name:  Lamia_Palace_Guard
-    species:       lamiae
-    skill_list_id: 171
+    id:           6673
+    display_name: Lamia_Palace_Guard
+    species:      lamiae
+    skill_list:   lamiae
     attributes:
       combat:
         skill: axe
@@ -1365,10 +1363,10 @@ templates:
         type: [scripted]
 
   Lamia_Palace_Guard_rng:
-    id:            2354
-    display_name:  Lamia_Palace_Guard
-    species:       lamiae
-    skill_list_id: 171
+    id:           2354
+    display_name: Lamia_Palace_Guard
+    species:      lamiae
+    skill_list:   lamiae
     attributes:
       combat:
         skill: axe
@@ -1389,10 +1387,10 @@ templates:
         type: [scripted]
 
   Lamia_Toxophilite_AR:
-    id:            2361
-    display_name:  Lamia_Toxophilite
-    species:       lamiae
-    skill_list_id: 171
+    id:           2361
+    display_name: Lamia_Toxophilite
+    species:      lamiae
+    skill_list:   lamiae
     attributes:
       combat:
         skill: axe
@@ -1424,9 +1422,9 @@ templates:
         lamian_kaman_-1: 0
 
   Lamias_Avatar:
-    id:            2358
-    species:       carbuncle
-    skill_list_id: 34
+    id:         2358
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1447,7 +1445,6 @@ templates:
     id:            2359
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -1464,9 +1461,9 @@ templates:
         type: [scripted]
 
   Lamias_Skeleton:
-    id:            2360
-    species:       draugar
-    skill_list_id: 227
+    id:         2360
+    species:    draugar
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1484,9 +1481,9 @@ templates:
         hp: 4200
 
   Lamie_Bellydancer:
-    id:            2362
-    species:       lamiae
-    skill_list_id: 171
+    id:         2362
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: great_sword
@@ -1517,9 +1514,9 @@ templates:
         lamian_kaman_-1: 0
 
   Lamie_Deathdancer:
-    id:            2363
-    species:       lamiae
-    skill_list_id: 171
+    id:         2363
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1553,7 +1550,7 @@ templates:
     id:            2364
     species:       lamiae
     spell_list_id: 21
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1584,10 +1581,10 @@ templates:
         lamian_kaman_-1: 0
 
   Lamie_No7:
-    id:            2365
-    species:       lamiae
-    type:          [notorious]
-    skill_list_id: 171
+    id:         2365
+    species:    lamiae
+    type:       [notorious]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1619,10 +1616,10 @@ templates:
           item:   lamian_armlet
 
   Lamie_No8:
-    id:            2366
-    species:       lamiae
-    type:          [notorious]
-    skill_list_id: 171
+    id:         2366
+    species:    lamiae
+    type:       [notorious]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1654,10 +1651,10 @@ templates:
           item:   lamian_armlet
 
   Lamie_No9:
-    id:            2367
-    species:       lamiae
-    type:          [notorious]
-    skill_list_id: 171
+    id:         2367
+    species:    lamiae
+    type:       [notorious]
+    skill_list: lamiae
     attributes:
       combat:
         skill: great_sword
@@ -1684,9 +1681,9 @@ templates:
           item:   lamian_armlet
 
   Lamie_Toxophilite:
-    id:            2368
-    species:       lamiae
-    skill_list_id: 171
+    id:         2368
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1717,10 +1714,14 @@ templates:
         lamian_kaman_-1: 0
 
   Lil_Apkallu:
-    id:            2417
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 294
+    id:      2417
+    species: apkallu
+    type:    [notorious]
+    skills:
+      - yawn
+      - wing_slap
+      - beak_lunge
+      # - frigid_shuffle
     attributes:
       combat:
         skill: hand_to_hand
@@ -1750,10 +1751,10 @@ templates:
           item:   hakke_habaki
 
   Llamhigyn_Y_Dwr:
-    id:            2426
-    species:       doomed
-    type:          [fished, battlefield]
-    skill_list_id: 86
+    id:         2426
+    species:    doomed
+    type:       [fished, battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -1781,9 +1782,9 @@ templates:
         undead_skin: 0
 
   Mamool_Ja_Diver:
-    id:            6129
-    species:       blue_sahagin
-    skill_list_id: 213
+    id:         6129
+    species:    blue_sahagin
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -1803,11 +1804,11 @@ templates:
         type: [scripted]
 
   Medusa:
-    id:            2606
-    species:       medusa
-    type:          [notorious]
-    skill_list_id: 725
-    title:         gorgonstone_sunderer
+    id:         2606
+    species:    medusa
+    type:       [notorious]
+    skill_list: medusa
+    title:      gorgonstone_sunderer
     attributes:
       combat:
         skill:    katana
@@ -1861,7 +1862,7 @@ templates:
     id:            2617
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -1896,7 +1897,7 @@ templates:
     id:            2619
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -1930,9 +1931,9 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Icedancer:
-    id:            2620
-    species:       merrow
-    skill_list_id: 182
+    id:         2620
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: sword
@@ -1966,10 +1967,10 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Kabukidancer_2621:
-    id:            2621
-    display_name:  Merrow_Kabukidancer
-    species:       merrow
-    skill_list_id: 182
+    id:           2621
+    display_name: Merrow_Kabukidancer
+    species:      merrow
+    skill_list:   merrow
     attributes:
       combat:
         skill: axe
@@ -2003,10 +2004,10 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Kabukidancer_6128:
-    id:            6128
-    display_name:  Merrow_Kabukidancer
-    species:       merrow
-    skill_list_id: 182
+    id:           6128
+    display_name: Merrow_Kabukidancer
+    species:      merrow
+    skill_list:   merrow
     attributes:
       combat:
         skill: axe
@@ -2030,7 +2031,7 @@ templates:
     species:       merrow
     type:          [notorious]
     spell_list_id: 8
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -2076,7 +2077,7 @@ templates:
     id:            2627
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -2113,7 +2114,7 @@ templates:
     id:            2629
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -2145,9 +2146,9 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Typhoondancer:
-    id:            2630
-    species:       merrow
-    skill_list_id: 182
+    id:         2630
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -2179,10 +2180,10 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Typhoondancer_Large:
-    id:            7169
-    display_name:  Merrow_Typhoondancer
-    species:       merrow
-    skill_list_id: 182
+    id:           7169
+    display_name: Merrow_Typhoondancer
+    species:      merrow
+    skill_list:   merrow
     attributes:
       combat:
         skill: axe
@@ -2213,9 +2214,9 @@ templates:
         lamian_kaman_-1: 0
 
   Merrow_Wavedancer:
-    id:            2631
-    species:       merrow
-    skill_list_id: 182
+    id:         2631
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: sword
@@ -2246,9 +2247,9 @@ templates:
         lamian_kaman_-1: 0
 
   Naraka_Bat:
-    id:            5326
-    species:       bat
-    skill_list_id: 224
+    id:         5326
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -2278,9 +2279,9 @@ templates:
         bat_wing: 0
 
   Nipper:
-    id:            2890
-    species:       crab
-    skill_list_id: 77
+    id:         2890
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -2312,9 +2313,9 @@ templates:
         crab_shell:              0
 
   Nirgali:
-    id:            5327
-    species:       leech
-    skill_list_id: 172
+    id:         5327
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -2347,7 +2348,7 @@ templates:
     id:            2893
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -2382,7 +2383,7 @@ templates:
     id:            2894
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -2415,9 +2416,9 @@ templates:
         lamian_kaman_-1: 0
 
   Nix_Typhoondancer:
-    id:            2895
-    species:       merrow
-    skill_list_id: 182
+    id:         2895
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -2449,9 +2450,9 @@ templates:
         lamian_kaman_-1: 0
 
   Nix_Wavedancer:
-    id:            2896
-    species:       merrow
-    skill_list_id: 182
+    id:         2896
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: sword
@@ -2483,9 +2484,9 @@ templates:
         lamian_kaman_-1: 0
 
   Nostokulshedra:
-    id:            5328
-    species:       sea_monk
-    skill_list_id: 218
+    id:         5328
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -2512,10 +2513,9 @@ templates:
     content: rov
 
   Nuhn:
-    id:            2920
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 312
+    id:      2920
+    species: orobon
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -2546,9 +2546,9 @@ templates:
           one_of: [oninohocho, enkidus_mittens, oracles_pigaches]
 
   Ornery_Orobon:
-    id:            3057
-    species:       orobon
-    skill_list_id: 191
+    id:         3057
+    species:    orobon
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -2568,7 +2568,7 @@ templates:
     id:            3130
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -2594,10 +2594,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Purgatory_Bat_Arrapago:
-    id:            7327
-    display_name:  Purgatory_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7327
+    display_name: Purgatory_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -2648,9 +2648,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Trailer:
-    id:            3265
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3265
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -2693,9 +2693,9 @@ templates:
         qiqirn_sandbag: 0
 
   Qiqirn_Treasure_Hunter:
-    id:            3267
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3267
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -2739,7 +2739,7 @@ templates:
     id:            6127
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -2762,7 +2762,7 @@ templates:
     display_name:  Qutrub
     species:       qutrub
     spell_list_id: 21
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -2795,7 +2795,7 @@ templates:
     display_name:  Qutrub
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -2828,7 +2828,7 @@ templates:
     display_name:  Reserve_Draugar
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -2857,10 +2857,10 @@ templates:
         bone_chip: 0
 
   Reserve_Draugar_AR_drg:
-    id:            5194
-    display_name:  Reserve_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           5194
+    display_name: Reserve_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -2893,7 +2893,7 @@ templates:
     display_name:  Reserve_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -2922,10 +2922,10 @@ templates:
         bone_chip: 0
 
   Reserve_Draugar_AR_thf:
-    id:            5192
-    display_name:  Reserve_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           5192
+    display_name: Reserve_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -2958,7 +2958,7 @@ templates:
     display_name:  Seneschal_Imp
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -2990,7 +2990,7 @@ templates:
     id:            3704
     species:       soulflayer
     spell_list_id: 28
-    skill_list_id: 233
+    skill_list:    soulflayer
     attributes:
       combat:
         skill: axe
@@ -3024,7 +3024,12 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 300
-    skill_list_id: 292
+    skills:
+      - hell_slash
+      - horror_cloud
+      - black_cloud
+      - blood_saber
+      - malediction
     attributes:
       combat:
         skill: club
@@ -3056,10 +3061,10 @@ templates:
           item:   corsairs_belt
 
   Wootzshell_fished:
-    id:            6370
-    species:       crab
-    type:          [fished, battlefield]
-    skill_list_id: 77
+    id:         6370
+    species:    crab
+    type:       [fished, battlefield]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -3095,7 +3100,14 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 303
+    skills:
+      - spinal_cleave
+      - mangle
+      - leaping_cleave
+      - hex_palm
+      - animating_wail
+      - fortifying_wail
+      - unblest_jambiya
     attributes:
       combat:
         skill: axe

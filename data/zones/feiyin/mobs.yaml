@@ -7,7 +7,7 @@ templates:
     species:       shadow
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: axe
@@ -53,7 +53,7 @@ templates:
     species:       animated_weapons
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 14
+    skill_list:    animated_weapon_greatsword
     attributes:
       combat:
         skill: great_sword
@@ -87,7 +87,7 @@ templates:
     species:       shadow
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: great_sword
@@ -119,9 +119,9 @@ templates:
         type: [scripted]
 
   Balayang:
-    id:            6474
-    species:       bat
-    skill_list_id: 46
+    id:         6474
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -147,10 +147,10 @@ templates:
     content: abyssea
 
   Borealis_Shadow:
-    id:            6893
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         6893
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -181,9 +181,9 @@ templates:
         type: [scripted]
 
   Camazotz_FY:
-    id:            6453
-    species:       bat
-    skill_list_id: 46
+    id:         6453
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -213,11 +213,11 @@ templates:
         bat_wing: 0
 
   Capricious_Cassie:
-    id:            630
-    species:       scarce_morbol
-    type:          [notorious]
-    skill_list_id: 411
-    title:         cassienova
+    id:         630
+    species:    scarce_morbol
+    type:       [notorious]
+    skill_list: capricious_cassie
+    title:      cassienova
     attributes:
       combat:
         skill:    scythe
@@ -260,10 +260,10 @@ templates:
       steal: malboro_vine
 
   Carousing_Celine:
-    id:            6896
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 411
+    id:         6896
+    species:    morbol
+    type:       [notorious]
+    skill_list: capricious_cassie
     attributes:
       combat:
         skill: scythe
@@ -288,7 +288,7 @@ templates:
     id:            744
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -318,9 +318,9 @@ templates:
         magic_pot_shard: 0
 
   Colossus:
-    id:            770
-    species:       golem
-    skill_list_id: 135
+    id:         770
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -354,7 +354,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -379,7 +379,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -412,7 +411,7 @@ templates:
     id:            1120
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -442,9 +441,9 @@ templates:
         magic_pot_shard: 0
 
   Drone:
-    id:            1122
-    species:       doll
-    skill_list_id: 85
+    id:         1122
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -468,10 +467,10 @@ templates:
           item:   vial_of_mercury
 
   Eastern_Shadow:
-    id:            1164
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 223
+    id:         1164
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_3
     attributes:
       combat:
         skill: great_sword
@@ -511,11 +510,11 @@ templates:
           item:   valis_bow
 
   Goliath:
-    id:            1754
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 135
-    title:         goliath_killer
+    id:         1754
+    species:    golem
+    type:       [notorious]
+    skill_list: golem
+    title:      goliath_killer
     attributes:
       combat:
         skill: club
@@ -549,7 +548,7 @@ templates:
     id:            1921
     species:       evil_weapon
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -575,7 +574,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -605,10 +603,10 @@ templates:
           item:   ice_cluster
 
   Jenglot:
-    id:            5324
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 85
+    id:         5324
+    species:    doll
+    type:       [notorious]
+    skill_list: doll_3
     attributes:
       combat:
         skill: great_axe
@@ -635,9 +633,9 @@ templates:
     content: wotg
 
   Killing_Weapon:
-    id:            2231
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         2231
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -655,10 +653,11 @@ templates:
         respawn: 300
 
   Mind_Hoarder:
-    id:            5765
-    species:       magic_pot
-    type:          [notorious]
-    skill_list_id: 2016
+    id:      5765
+    species: magic_pot
+    type:    [notorious]
+    skills:
+      - mind_drain
     attributes:
       combat:
         skill: scythe
@@ -690,7 +689,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -716,10 +715,10 @@ templates:
           item:   antique_coin
 
   Northern_Shadow:
-    id:            2907
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 223
+    id:         2907
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_3
     attributes:
       combat:
         skill: dagger
@@ -758,10 +757,10 @@ templates:
           item:   executioner
 
   Occidentalis_Shadow:
-    id:            6895
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         6895
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -793,9 +792,9 @@ templates:
         type: [scripted]
 
   Ore_Golem:
-    id:            3051
-    species:       golem
-    skill_list_id: 135
+    id:         3051
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -826,10 +825,10 @@ templates:
         golem_shard:          0
 
   Orientalis_Shadow:
-    id:            6892
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         6892
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -864,7 +863,7 @@ templates:
     id:            3358
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -896,7 +895,7 @@ templates:
     id:            6598
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -929,7 +928,7 @@ templates:
     id:            5317
     species:       shadow
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: sword
@@ -956,9 +955,9 @@ templates:
           item:   revival_tree_root
 
   Shadow_rng:
-    id:            5319
-    species:       shadow
-    skill_list_id: 221
+    id:         5319
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -985,9 +984,9 @@ templates:
           item:   revival_tree_root
 
   Shadow_thf:
-    id:            5318
-    species:       shadow
-    skill_list_id: 221
+    id:         5318
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1014,9 +1013,9 @@ templates:
           item:   revival_tree_root
 
   Shadow_war:
-    id:            3561
-    species:       shadow
-    skill_list_id: 221
+    id:         3561
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1042,10 +1041,10 @@ templates:
           item:   revival_tree_root
 
   Sluagh:
-    id:            5323
-    species:       ghost
-    type:          [notorious]
-    skill_list_id: 121
+    id:         5323
+    species:    ghost
+    type:       [notorious]
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1075,7 +1074,7 @@ templates:
     species:       shadow
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 223
+    skill_list:    shadow_3
     attributes:
       combat:
         skill: great_sword
@@ -1118,7 +1117,7 @@ templates:
     id:            5320
     species:       shadow
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: sword
@@ -1150,9 +1149,9 @@ templates:
         revival_tree_root: 0
 
   Specter_rng:
-    id:            5322
-    species:       shadow
-    skill_list_id: 221
+    id:         5322
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1184,9 +1183,9 @@ templates:
         revival_tree_root: 0
 
   Specter_thf:
-    id:            5321
-    species:       shadow
-    skill_list_id: 221
+    id:         5321
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1218,9 +1217,9 @@ templates:
         revival_tree_root: 0
 
   Specter_war:
-    id:            3723
-    species:       shadow
-    skill_list_id: 221
+    id:         3723
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1251,9 +1250,9 @@ templates:
         revival_tree_root: 0
 
   Talos:
-    id:            3841
-    species:       doll
-    skill_list_id: 85
+    id:         3841
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -1277,10 +1276,10 @@ templates:
           item:   vial_of_mercury
 
   Undead_Bats_FY:
-    id:            4092
-    display_name:  Undead_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           4092
+    display_name: Undead_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1307,9 +1306,9 @@ templates:
         bat_wing: 0
 
   Underworld_Bats:
-    id:            4098
-    species:       flock_bat
-    skill_list_id: 47
+    id:         4098
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1344,7 +1343,7 @@ templates:
     id:            6512
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1375,9 +1374,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Vampire_Bat_FY:
-    id:            5132
-    species:       bat
-    skill_list_id: 46
+    id:         5132
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1408,7 +1407,7 @@ templates:
     id:            6513
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1440,10 +1439,10 @@ templates:
     content: abyssea
 
   Western_Shadow:
-    id:            4323
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 223
+    id:         4323
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_3
     attributes:
       combat:
         skill: great_katana

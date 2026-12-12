@@ -56,7 +56,7 @@ templates:
     species:       humes
     type:          [notorious]
     spell_list_id: 490
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -83,7 +83,7 @@ templates:
     species:       humes
     type:          [notorious]
     spell_list_id: 490
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -154,7 +154,7 @@ templates:
     species:       mammet
     type:          [notorious, battlefield]
     spell_list_id: 29
-    skill_list_id: 503
+    skill_list:    mammet
     attributes:
       combat:
         skill: great_sword
@@ -182,10 +182,10 @@ templates:
           item:   bottle_of_yellow_liquid
 
   Omega:
-    id:            2973
-    species:       omega
-    type:          [notorious, battlefield]
-    skill_list_id: 54
+    id:         2973
+    species:    omega
+    type:       [notorious, battlefield]
+    skill_list: omega
     attributes:
       combat:
         skill: great_axe
@@ -211,11 +211,11 @@ templates:
         hp: 15500
 
   Omega_2:
-    id:            2973
-    display_name:  Omega
-    species:       omega
-    type:          [notorious, battlefield]
-    skill_list_id: 54
+    id:           2973
+    display_name: Omega
+    species:      omega
+    type:         [notorious, battlefield]
+    skill_list:   omega
     attributes:
       combat:
         skill: great_axe
@@ -239,10 +239,10 @@ templates:
         type: [scripted]
 
   Tenzen:
-    id:            3875
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 149
+    id:         3875
+    species:    humes
+    type:       [notorious, battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_katana
@@ -265,11 +265,11 @@ templates:
         hp: 15000
 
   Tenzen_2:
-    id:            3875
-    display_name:  Tenzen
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 149
+    id:           3875
+    display_name: Tenzen
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   humanoid_hume
     attributes:
       combat:
         skill: great_katana
@@ -290,10 +290,10 @@ templates:
         type: [scripted]
 
   Ultima:
-    id:            4083
-    species:       ultima
-    type:          [notorious, battlefield]
-    skill_list_id: 728
+    id:         4083
+    species:    ultima
+    type:       [notorious, battlefield]
+    skill_list: ultima_phase1
     attributes:
       combat:
         skill: great_axe
@@ -318,11 +318,11 @@ templates:
         hp: 15500
 
   Ultima_2:
-    id:            4083
-    display_name:  Ultima
-    species:       ultima
-    type:          [notorious, battlefield]
-    skill_list_id: 728
+    id:           4083
+    display_name: Ultima
+    species:      ultima
+    type:         [notorious, battlefield]
+    skill_list:   ultima_phase1
     attributes:
       combat:
         skill: great_axe

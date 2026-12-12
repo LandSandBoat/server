@@ -33,9 +33,9 @@ end
 
 entity.onMobFight = function(mob, target)
     if mob:getHPP() <= 50 then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2021)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.TRANSCENDENT_SCORPION_LOW_50)
     else
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 2020)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.TRANSCENDENT_SCORPION)
     end
 end
 

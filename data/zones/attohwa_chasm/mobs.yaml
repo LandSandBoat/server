@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -41,7 +40,7 @@ templates:
     type:          [notorious]
     roam:          [ambush]
     spell_list_id: 1
-    skill_list_id: 357
+    skill_list:    ambush_antlion
     attributes:
       combat:
         skill: scythe
@@ -68,11 +67,11 @@ templates:
           item:   rostrum_pumps
 
   Ambusher_Antlion:
-    id:            104
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         104
+    species:    antlion
+    type:       [notorious]
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: great_axe
@@ -101,7 +100,7 @@ templates:
     id:            225
     species:       corse
     spell_list_id: 28
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: club
@@ -131,9 +130,9 @@ templates:
           item:   corse_robe
 
   Attohwa_Coeurl:
-    id:            281
-    species:       coeurl
-    skill_list_id: 161
+    id:         281
+    species:    coeurl
+    skill_list: coeurl_cop
     attributes:
       combat:
         skill: dagger
@@ -162,9 +161,9 @@ templates:
         slice_of_coeurl_meat: 0
 
   Bane_Lizard:
-    id:            337
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         337
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -194,10 +193,10 @@ templates:
         lizard_egg:  0
 
   Bifrons_Attohwa_Chasm:
-    id:            7339
-    display_name:  Bifrons
-    species:       bomb
-    skill_list_id: 499
+    id:           7339
+    display_name: Bifrons
+    species:      bomb
+    skill_list:   bomb_cop
     attributes:
       combat:
         skill: club
@@ -246,10 +245,10 @@ templates:
         type: [scripted]
 
   Burrow_Antlion:
-    id:            586
-    species:       antlion
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         586
+    species:    antlion
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: sword
@@ -278,10 +277,10 @@ templates:
         antlion_jaw: 0
 
   Cave_Antlion:
-    id:            662
-    species:       pitlion
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         662
+    species:    pitlion
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: sword
@@ -311,9 +310,9 @@ templates:
         antlion_jaw: 0
 
   Chasm_Lizard:
-    id:            702
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         702
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -347,7 +346,7 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -388,7 +387,7 @@ templates:
     id:            801
     species:       corse
     spell_list_id: 28
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: club
@@ -423,9 +422,9 @@ templates:
         bone_chip: 0
 
   Cutlass_Scorpion_AC:
-    id:            871
-    species:       scorpion
-    skill_list_id: 217
+    id:         871
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -455,9 +454,9 @@ templates:
         scorpion_claw:  0
 
   Doom_Scorpion:
-    id:            1084
-    species:       scorpion
-    skill_list_id: 217
+    id:         1084
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -488,7 +487,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -518,11 +516,11 @@ templates:
           item:   earth_cluster
 
   Executioner_Antlion:
-    id:            1269
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    skill_list_id: 26
+    id:         1269
+    species:    antlion
+    type:       [notorious]
+    roam:       [ambush]
+    skill_list: antlion
     attributes:
       combat:
         skill: sword
@@ -543,10 +541,10 @@ templates:
         hp: 7700
 
   Feeler_Antlion:
-    id:            1318
-    species:       antlion
-    type:          [notorious]
-    skill_list_id: 26
+    id:         1318
+    species:    antlion
+    type:       [notorious]
+    skill_list: antlion
     attributes:
       combat:
         skill: sword
@@ -569,7 +567,7 @@ templates:
     species:       dvergr
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -609,7 +607,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -641,9 +639,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Gallinipper_AC:
-    id:            1454
-    species:       fly
-    skill_list_id: 1153
+    id:         1454
+    species:    fly
+    skill_list: fly_cop
     attributes:
       combat:
         skill: polearm
@@ -669,9 +667,9 @@ templates:
         insect_wing: 0
 
   Goblin_Furrier:
-    id:            1665
-    species:       goblin
-    skill_list_id: 133
+    id:         1665
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -712,9 +710,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Pathfinder:
-    id:            1694
-    species:       goblin
-    skill_list_id: 133
+    id:         1694
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -747,9 +745,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Poacher:
-    id:            1701
-    species:       goblin
-    skill_list_id: 133
+    id:         1701
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -785,7 +783,7 @@ templates:
     id:            1705
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -824,9 +822,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Robber:
-    id:            1709
-    species:       goblin
-    skill_list_id: 133
+    id:         1709
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -862,7 +860,7 @@ templates:
     id:            1710
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -895,9 +893,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -927,9 +925,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Trader:
-    id:            1741
-    species:       goblin
-    skill_list_id: 133
+    id:         1741
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -962,9 +960,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Gallinipper:
-    id:            1726
-    species:       fly
-    skill_list_id: 1153
+    id:         1726
+    species:    fly
+    skill_list: fly_cop
     attributes:
       combat:
         skill: polearm
@@ -981,9 +979,9 @@ templates:
         type: [scripted]
 
   Goblins_Ogrefly:
-    id:            1729
-    species:       fly
-    skill_list_id: 1153
+    id:         1729
+    species:    fly
+    skill_list: fly_cop
     attributes:
       combat:
         skill: polearm
@@ -1003,7 +1001,7 @@ templates:
     id:            6388
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1032,9 +1030,9 @@ templates:
         hecteyes_eye: 0
 
   Hunter_Antlion:
-    id:            2010
-    species:       antlion
-    skill_list_id: 26
+    id:         2010
+    species:    antlion
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -1061,7 +1059,7 @@ templates:
     id:            2407
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1089,11 +1087,11 @@ templates:
         bone_chip: 0
 
   Lioumere:
-    id:            2421
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         2421
+    species:    antlion
+    type:       [notorious]
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: scythe
@@ -1116,9 +1114,9 @@ templates:
         hp: 4400
 
   Master_Coeurl:
-    id:            2585
-    species:       coeurl
-    skill_list_id: 71
+    id:         2585
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -1147,9 +1145,9 @@ templates:
         slice_of_coeurl_meat: 0
 
   Monarch_Ogrefly:
-    id:            2732
-    species:       fly
-    skill_list_id: 1153
+    id:         2732
+    species:    fly
+    skill_list: fly_cop
     attributes:
       combat:
         skill: polearm
@@ -1175,9 +1173,9 @@ templates:
         insect_wing: 0
 
   Mummy:
-    id:            2770
-    species:       skeleton
-    skill_list_id: 227
+    id:         2770
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1209,7 +1207,7 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -1236,10 +1234,10 @@ templates:
         base_damage_multiplier: 150
 
   Muuts_Hound_Warrior:
-    id:            5724
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         5724
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1261,7 +1259,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: polearm
@@ -1280,9 +1278,9 @@ templates:
         type: [scripted]
 
   Ogrefly:
-    id:            2953
-    species:       fly
-    skill_list_id: 1153
+    id:         2953
+    species:    fly
+    skill_list: fly_cop
     attributes:
       combat:
         skill: polearm
@@ -1308,10 +1306,10 @@ templates:
         insect_wing: 0
 
   Pit_Antlion:
-    id:            3141
-    species:       antlion
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         3141
+    species:    antlion
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: scythe
@@ -1340,9 +1338,9 @@ templates:
         antlion_jaw: 0
 
   Sand_Lizard:
-    id:            3456
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3456
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1372,10 +1370,10 @@ templates:
         lizard_egg:  0
 
   Sargas:
-    id:            5424
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         5424
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -1409,7 +1407,7 @@ templates:
     species:       coeurl
     type:          [notorious]
     spell_list_id: 137
-    skill_list_id: 494
+    skill_list:    sekhmet
     attributes:
       combat:
         skill: dagger
@@ -1444,7 +1442,7 @@ templates:
     species:       orange_wyrm
     type:          [notorious]
     spell_list_id: 78
-    skill_list_id: 393
+    skill_list:    tiamat_wyrm
     title:         tiamat_trouncer
     attributes:
       combat:
@@ -1490,7 +1488,7 @@ templates:
     id:            3943
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1520,9 +1518,9 @@ templates:
         bone_chip: 0
 
   Tomb_Warrior:
-    id:            3944
-    species:       skeleton
-    skill_list_id: 227
+    id:         3944
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1549,9 +1547,9 @@ templates:
         bone_chip: 0
 
   Tracer_Antlion:
-    id:            3982
-    species:       antlion
-    skill_list_id: 26
+    id:         3982
+    species:    antlion
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -1575,9 +1573,9 @@ templates:
         antlion_jaw: 0
 
   Tracker_Antlion:
-    id:            3983
-    species:       antlion
-    skill_list_id: 26
+    id:         3983
+    species:    antlion
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -1603,10 +1601,10 @@ templates:
         antlion_jaw: 0
 
   Trench_Antlion:
-    id:            3996
-    species:       antlion
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         3996
+    species:    antlion
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: scythe
@@ -1637,9 +1635,9 @@ templates:
         antlion_jaw: 0
 
   Tulwar_Scorpion:
-    id:            4048
-    species:       scorpion
-    skill_list_id: 217
+    id:         4048
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -1666,9 +1664,9 @@ templates:
         scorpion_claw:  0
 
   Will-o-the-Wykes:
-    id:            4346
-    species:       bomb
-    skill_list_id: 499
+    id:         4346
+    species:    bomb
+    skill_list: bomb_cop
     attributes:
       combat:
         skill: club
@@ -1699,8 +1697,14 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 768
-    title:         xolotl_xtrapolator
+    skills:
+      - memento_mori
+      - silence_seal
+      - envoutement
+      - danse_macabre
+      - final_retribution
+      - gala_macabre
+    title: xolotl_xtrapolator
     attributes:
       combat:
         skill: staff
@@ -1741,7 +1745,7 @@ templates:
     id:            4397
     species:       skeleton
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1762,9 +1766,9 @@ templates:
         hp: 4200
 
   Xolotls_Sacrifice:
-    id:            4398
-    species:       skeleton
-    skill_list_id: 227
+    id:         4398
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

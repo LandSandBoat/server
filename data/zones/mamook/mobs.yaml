@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -55,9 +54,9 @@ templates:
           item:   archaic_mirror
 
   Battle_Bugard:
-    id:            370
-    species:       bugard
-    skill_list_id: 58
+    id:         370
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -88,9 +87,9 @@ templates:
         bugard_tusk: 0
 
   Brei:
-    id:            527
-    species:       slime
-    skill_list_id: 229
+    id:         527
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -113,9 +112,9 @@ templates:
         vial_of_slime_oil: 0
 
   Carpophagous_Puk:
-    id:            647
-    species:       puk
-    skill_list_id: 198
+    id:         647
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -132,9 +131,9 @@ templates:
         type: [scripted]
 
   Carriage_Lizard:
-    id:            648
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         648
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -163,10 +162,10 @@ templates:
         lizard_egg:  0
 
   Chamrosh:
-    id:            691
-    species:       colibri
-    type:          [notorious]
-    skill_list_id: 287
+    id:         691
+    species:    colibri
+    type:       [notorious]
+    skill_list: chamrosh
     attributes:
       combat:
         skill: dagger
@@ -197,9 +196,9 @@ templates:
           item:   dragoons_earring
 
   Colibri:
-    id:            765
-    species:       colibri
-    skill_list_id: 72
+    id:         765
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -230,7 +229,7 @@ templates:
     species:       sage
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -263,7 +262,7 @@ templates:
     species:       sage
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -292,10 +291,10 @@ templates:
           item:   mamool_ja_collar
 
   Dragonscaled_Bugaal_Ja:
-    id:            1102
-    species:       warrior
-    type:          [notorious]
-    skill_list_id: 176
+    id:         1102
+    species:    warrior
+    type:       [notorious]
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -324,10 +323,10 @@ templates:
           item:   mamool_ja_helmet
 
   Firedance_Magmaal_Ja:
-    id:            4737
-    species:       knight_ja
-    type:          [notorious]
-    skill_list_id: 257
+    id:         4737
+    species:    knight_ja
+    type:       [notorious]
+    skill_list: wivre
     attributes:
       render:
         look:
@@ -344,9 +343,9 @@ templates:
     content: wotg
 
   Forbidding_Koheel_Ja:
-    id:            1400
-    species:       warrior
-    skill_list_id: 176
+    id:         1400
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -371,7 +370,7 @@ templates:
     species:       warrior
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 285
+    skill_list:    gulool
     title:         shining_scale_rifler
     attributes:
       combat:
@@ -426,7 +425,7 @@ templates:
     species:       warrior
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: hand_to_hand
@@ -460,7 +459,7 @@ templates:
     species:       warrior
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: hand_to_hand
@@ -483,9 +482,9 @@ templates:
         type: [scripted]
 
   Hunting_Raptor:
-    id:            2013
-    species:       green_raptor
-    skill_list_id: 210
+    id:         2013
+    species:    green_raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -514,7 +513,11 @@ templates:
     species:       blue_poroggo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 297
+    skills:
+      - magic_hammer
+      - water_bomb
+      - frog_cheer
+      - frog_chorus
     attributes:
       combat:
         skill: axe
@@ -542,10 +545,10 @@ templates:
           item:   paddock_trousers
 
   Mamook_Crab:
-    id:            2503
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         2503
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -570,10 +573,10 @@ templates:
         crab_shell:              0
 
   Mamook_Mush:
-    id:            2504
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:         2504
+    species:    slime
+    type:       [fished]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -588,10 +591,12 @@ templates:
         type: [scripted]
 
   Mamool_Ja:
-    id:            2505
-    species:       warrior
-    type:          [notorious]
-    skill_list_id: 2030
+    id:      2505
+    species: warrior
+    type:    [notorious]
+    skills:
+      - axe_throw
+      - rushing_slash_2 # Rajing Rush
     attributes:
       combat:
         skill: dagger
@@ -611,10 +616,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Bloodsucker:
-    id:            2506
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         2506
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -641,7 +646,7 @@ templates:
     display_name:  Mamool_Ja_Blusterer
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -672,9 +677,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Bounder:
-    id:            2508
-    species:       warrior
-    skill_list_id: 176
+    id:         2508
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -709,7 +714,7 @@ templates:
     id:            2511
     species:       sage
     spell_list_id: 20
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -733,7 +738,7 @@ templates:
     id:            2512
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -754,9 +759,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Diver:
-    id:            2513
-    species:       blue_sahagin
-    skill_list_id: 213
+    id:         2513
+    species:    blue_sahagin
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -792,7 +797,7 @@ templates:
     id:            2518
     species:       yellow_sahagin
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -828,7 +833,7 @@ templates:
     display_name:  Mamool_Ja_Infiltrator
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -860,10 +865,10 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Lurker_Mamook:
-    id:            209
-    display_name:  Mamool_Ja_Lurker
-    species:       warrior
-    skill_list_id: 176
+    id:           209
+    display_name: Mamool_Ja_Lurker
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: katana
@@ -900,7 +905,7 @@ templates:
     display_name:  Mamool_Ja_Mimer
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -936,7 +941,7 @@ templates:
     id:            2526
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -968,9 +973,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Palatine:
-    id:            2527
-    species:       warrior
-    skill_list_id: 176
+    id:         2527
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -994,7 +999,7 @@ templates:
     display_name:  Mamool_Ja_Philosopher
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1025,10 +1030,10 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Pikeman_Mamook:
-    id:            214
-    display_name:  Mamool_Ja_Pikeman
-    species:       warrior
-    skill_list_id: 176
+    id:           214
+    display_name: Mamool_Ja_Pikeman
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1062,7 +1067,7 @@ templates:
     id:            2533
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1097,7 +1102,7 @@ templates:
     id:            2534
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1129,9 +1134,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Spearman:
-    id:            2535
-    species:       warrior
-    skill_list_id: 176
+    id:         2535
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1163,10 +1168,10 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Stabler_Mamook:
-    id:            248
-    display_name:  Mamool_Ja_Stabler
-    species:       warrior
-    skill_list_id: 176
+    id:           248
+    display_name: Mamool_Ja_Stabler
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1199,9 +1204,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Strapper:
-    id:            2538
-    species:       warrior
-    skill_list_id: 176
+    id:         2538
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1236,7 +1241,7 @@ templates:
     id:            2543
     species:       sage
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -1259,7 +1264,7 @@ templates:
     id:            2545
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -1291,9 +1296,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Jas_Lizard:
-    id:            2539
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         2539
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1311,9 +1316,9 @@ templates:
         type: [scripted]
 
   Mamool_Jas_Raptor:
-    id:            2540
-    species:       raptor
-    skill_list_id: 210
+    id:         2540
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -1333,9 +1338,9 @@ templates:
         type: [scripted]
 
   Mamool_Jas_Wyvern:
-    id:            2541
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:         2541
+    species:    blue_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1354,10 +1359,10 @@ templates:
         type: [scripted]
 
   Mikilulu:
-    id:            2656
-    species:       toad
-    type:          [notorious]
-    skill_list_id: 196
+    id:         2656
+    species:    toad
+    type:       [notorious]
+    skill_list: poroggo
     attributes:
       combat:
         skill: scythe
@@ -1378,10 +1383,10 @@ templates:
         type: [scripted]
 
   Mikiluru:
-    id:            2657
-    species:       toad
-    type:          [notorious]
-    skill_list_id: 196
+    id:         2657
+    species:    toad
+    type:       [notorious]
+    skill_list: poroggo
     attributes:
       combat:
         skill: scythe
@@ -1402,10 +1407,10 @@ templates:
         type: [scripted]
 
   Mikirulu:
-    id:            2658
-    species:       toad
-    type:          [notorious]
-    skill_list_id: 196
+    id:         2658
+    species:    toad
+    type:       [notorious]
+    skill_list: poroggo
     attributes:
       combat:
         skill: scythe
@@ -1426,10 +1431,10 @@ templates:
         type: [scripted]
 
   Mikiruru:
-    id:            2659
-    species:       toad
-    type:          [notorious]
-    skill_list_id: 196
+    id:         2659
+    species:    toad
+    type:       [notorious]
+    skill_list: poroggo
     attributes:
       combat:
         skill: scythe
@@ -1450,10 +1455,10 @@ templates:
         type: [scripted]
 
   Nikilulu:
-    id:            2881
-    species:       toad
-    type:          [notorious]
-    skill_list_id: 196
+    id:         2881
+    species:    toad
+    type:       [notorious]
+    skill_list: poroggo
     attributes:
       combat:
         skill: scythe
@@ -1474,9 +1479,9 @@ templates:
         type: [scripted]
 
   Nipper_M:
-    id:            6363
-    species:       crab
-    skill_list_id: 77
+    id:         6363
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1512,7 +1517,7 @@ templates:
     id:            3177
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -1541,7 +1546,7 @@ templates:
     id:            3178
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -1560,9 +1565,9 @@ templates:
         type: [scripted]
 
   Predatory_Colibri:
-    id:            6756
-    species:       colibri
-    skill_list_id: 72
+    id:         6756
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -1580,9 +1585,9 @@ templates:
         type: [scripted]
 
   Puk_M:
-    id:            6604
-    species:       puk
-    skill_list_id: 1175
+    id:         6604
+    species:    puk
+    skill_list: puk_m
     attributes:
       combat:
         skill: scythe
@@ -1607,9 +1612,9 @@ templates:
           item:   vial_of_chimera_blood
 
   Qiqirn_Goldsmith:
-    id:            3254
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3254
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1670,9 +1675,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Poulterer:
-    id:            3263
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3263
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -1717,7 +1722,7 @@ templates:
     display_name:  Sagelord_Molaal_Ja
     species:       sage
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -1738,9 +1743,9 @@ templates:
         type: [scripted]
 
   Sea_Puk_M:
-    id:            6605
-    species:       puk
-    skill_list_id: 1175
+    id:         6605
+    species:    puk
+    skill_list: puk_m
     attributes:
       combat:
         skill: scythe
@@ -1774,7 +1779,7 @@ templates:
     id:            3560
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -1794,9 +1799,9 @@ templates:
         type: [scripted]
 
   Spinner:
-    id:            3732
-    species:       spider
-    skill_list_id: 236
+    id:         3732
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -1822,9 +1827,9 @@ templates:
         spider_web:              0
 
   Suhur_Mas:
-    id:            3807
-    species:       pugil
-    skill_list_id: 197
+    id:         3807
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1851,11 +1856,11 @@ templates:
         handful_of_fish_scales:  0
 
   Suhur_Mas_fished:
-    id:            6767
-    display_name:  Suhur_Mas
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6767
+    display_name: Suhur_Mas
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1877,10 +1882,10 @@ templates:
         handful_of_fish_scales:  0
 
   Tyrannobugard:
-    id:            4067
-    species:       bugard
-    type:          [called]
-    skill_list_id: 58
+    id:         4067
+    species:    bugard
+    type:       [called]
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -1898,10 +1903,10 @@ templates:
         type: [scripted]
 
   Venomfang:
-    id:            6754
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 210
+    id:         6754
+    species:    raptor
+    type:       [notorious]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -1925,7 +1930,7 @@ templates:
     species:       toad
     type:          [called]
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: scythe
@@ -1942,9 +1947,9 @@ templates:
         type: [scripted]
 
   Watch_Wyvern:
-    id:            4308
-    species:       wyvern
-    skill_list_id: 266
+    id:         4308
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -1970,9 +1975,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Yalungur:
-    id:            6755
-    species:       toucalibri
-    skill_list_id: 72
+    id:         6755
+    species:    toucalibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -1991,9 +1996,9 @@ templates:
         type: [scripted]
 
   Ziz:
-    id:            4508
-    species:       ziz
-    skill_list_id: 70
+    id:         4508
+    species:    ziz
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -2020,10 +2025,10 @@ templates:
         giant_bird_feather: 0
 
   Zizzy_Zillah:
-    id:            4509
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
+    id:         4509
+    species:    cockatrice
+    type:       [notorious]
+    skill_list: cockatrice
     attributes:
       combat:
         skill: axe

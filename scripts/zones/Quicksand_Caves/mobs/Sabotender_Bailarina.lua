@@ -18,7 +18,7 @@ entity.onMobFight = function(mob, target)
     end
 
     if lifePercent < 40 and phase == 0 then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 0)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.NONE)
         mob:setLocalVar('phase', 1)
     end
 

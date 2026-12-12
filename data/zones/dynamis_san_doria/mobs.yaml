@@ -7,7 +7,7 @@ templates:
     species:       orc_statue
     type:          [notorious]
     spell_list_id: 49
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -61,7 +61,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -88,7 +88,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -135,7 +135,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -178,10 +178,10 @@ templates:
           one_of: [argute_bracers, pantin_babouches, mirage_bazubands, commodore_trews]
 
   Djokvukks_Wyvern:
-    id:            6086
-    species:       blue_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         6086
+    species:    blue_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -206,7 +206,7 @@ templates:
     species:       hecteye
     type:          [called]
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -239,7 +239,7 @@ templates:
     species:       orc_statue
     type:          [notorious]
     spell_list_id: 49
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -292,7 +292,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -338,7 +338,7 @@ templates:
     id:            3548
     species:       orc_statue
     spell_list_id: 21
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -377,7 +377,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -404,7 +404,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 2105
+    skill_list:    dynamis_orc_drg_nm
     attributes:
       combat:
         skill: polearm
@@ -451,7 +451,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -497,7 +497,7 @@ templates:
     id:            4135
     species:       dynamis_orc
     spell_list_id: 20
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -539,7 +539,7 @@ templates:
     display_name:  Vanguard_Amputator
     species:       dynamis_orc
     spell_list_id: 20
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -580,7 +580,7 @@ templates:
     id:            4138
     species:       dynamis_orc
     spell_list_id: 7
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: katana
@@ -624,7 +624,7 @@ templates:
     display_name:  Vanguard_Backstabber
     species:       dynamis_orc
     spell_list_id: 7
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: katana
@@ -669,7 +669,7 @@ templates:
     id:            4140
     species:       dynamis_orc
     spell_list_id: 6
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -713,7 +713,7 @@ templates:
     display_name:  Vanguard_Bugler
     species:       dynamis_orc
     spell_list_id: 6
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -758,7 +758,7 @@ templates:
     id:            4144
     species:       dynamis_orc
     spell_list_id: 141
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -800,7 +800,7 @@ templates:
     display_name:  Vanguard_Dollmaster
     species:       dynamis_orc
     spell_list_id: 141
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -840,9 +840,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Footsoldier:
-    id:            4150
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4150
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -881,10 +881,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Footsoldier_2:
-    id:            4150
-    display_name:  Vanguard_Footsoldier
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4150
+    display_name: Vanguard_Footsoldier
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -915,9 +915,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Grappler:
-    id:            4151
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4151
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -956,10 +956,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Grappler_2:
-    id:            4151
-    display_name:  Vanguard_Grappler
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4151
+    display_name: Vanguard_Grappler
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1000,9 +1000,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Gutslasher:
-    id:            4152
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4152
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1042,10 +1042,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Gutslasher_2:
-    id:            4152
-    display_name:  Vanguard_Gutslasher
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4152
+    display_name: Vanguard_Gutslasher
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1087,9 +1087,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Hawker:
-    id:            4154
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4154
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1129,10 +1129,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Hawker_2:
-    id:            4154
-    display_name:  Vanguard_Hawker
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4154
+    display_name: Vanguard_Hawker
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1174,9 +1174,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Impaler:
-    id:            4156
-    species:       dynamis_orc
-    skill_list_id: 2103
+    id:         4156
+    species:    dynamis_orc
+    skill_list: dynamis_orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1217,10 +1217,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Impaler_2:
-    id:            4156
-    display_name:  Vanguard_Impaler
-    species:       dynamis_orc
-    skill_list_id: 2103
+    id:           4156
+    display_name: Vanguard_Impaler
+    species:      dynamis_orc
+    skill_list:   dynamis_orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1266,7 +1266,7 @@ templates:
     id:            4162
     species:       dynamis_orc
     spell_list_id: 21
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1308,7 +1308,7 @@ templates:
     display_name:  Vanguard_Mesmerizer
     species:       dynamis_orc
     spell_list_id: 21
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1351,7 +1351,7 @@ templates:
     id:            4165
     species:       dynamis_orc
     spell_list_id: 5
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1395,7 +1395,7 @@ templates:
     display_name:  Vanguard_Neckchopper
     species:       dynamis_orc
     spell_list_id: 5
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1437,9 +1437,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Pillager:
-    id:            4172
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4172
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: dagger
@@ -1479,10 +1479,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Pillager_2:
-    id:            4172
-    display_name:  Vanguard_Pillager
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4172
+    display_name: Vanguard_Pillager
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: dagger
@@ -1514,9 +1514,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Predator:
-    id:            4174
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4174
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1554,10 +1554,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Predator_2:
-    id:            4174
-    display_name:  Vanguard_Predator
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:           4174
+    display_name: Vanguard_Predator
+    species:      dynamis_orc
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1590,7 +1590,7 @@ templates:
     id:            4193
     species:       dynamis_orc
     spell_list_id: 4
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: polearm
@@ -1634,7 +1634,7 @@ templates:
     display_name:  Vanguard_Trooper
     species:       dynamis_orc
     spell_list_id: 4
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: polearm
@@ -1679,7 +1679,7 @@ templates:
     id:            4195
     species:       dynamis_orc
     spell_list_id: 3
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1723,7 +1723,7 @@ templates:
     display_name:  Vanguard_Vexer
     species:       dynamis_orc
     spell_list_id: 3
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1755,10 +1755,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguards_Avatar:
-    id:            4185
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         4185
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1780,7 +1780,7 @@ templates:
     species:       hecteye
     type:          [called]
     spell_list_id: 51
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -1814,10 +1814,10 @@ templates:
         chr: a
 
   Vanguards_Wyvern:
-    id:            4190
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         4190
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -1843,7 +1843,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: katana
@@ -1890,7 +1890,7 @@ templates:
     species:       orc_statue
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -1918,10 +1918,10 @@ templates:
         mp: 1000
 
   Wyrmgnasher_Bjakdek:
-    id:            4387
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2105
+    id:         4387
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_drg_nm
     attributes:
       combat:
         skill: polearm

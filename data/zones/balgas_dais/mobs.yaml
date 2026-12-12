@@ -3,10 +3,10 @@
 templates:
 
   Aa_Nawu_the_Thunderblade:
-    id:            15
-    species:       yagudo
-    type:          [battlefield]
-    skill_list_id: 360
+    id:         15
+    species:    yagudo
+    type:       [battlefield]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -28,11 +28,11 @@ templates:
         hp: 4200
 
   Aa_Nawu_the_Thunderblade_2:
-    id:            15
-    display_name:  Aa_Nawu_the_Thunderblade
-    species:       yagudo
-    type:          [battlefield]
-    skill_list_id: 360
+    id:           15
+    display_name: Aa_Nawu_the_Thunderblade
+    species:      yagudo
+    type:         [battlefield]
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -52,11 +52,11 @@ templates:
         type: [scripted]
 
   Atori-Tutori_qm:
-    id:            6642
-    display_name:  Atori-Tutori_???
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    skill_list_id: 1145
+    id:           6642
+    display_name: Atori-Tutori_???
+    species:      tarutaru
+    type:         [notorious, battlefield]
+    skill_list:   atori_tutori_qm
     attributes:
       combat:
         skill:    hand_to_hand
@@ -91,7 +91,7 @@ templates:
     species:       crawler
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 79
+    skill_list:    crawler
     attributes:
       combat:
         skill: club
@@ -114,11 +114,15 @@ templates:
         mp: 1200
 
   Black_Dragon:
-    id:            435
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2070
-    title:         black_dragon_slayer
+    id:      435
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - chaos_blade
+      - lodesong_1
+    title: black_dragon_slayer
     attributes:
       combat:
         skill: staff
@@ -138,10 +142,10 @@ templates:
         hp: 1250
 
   Buu_Xolo_the_Bloodfaced:
-    id:            588
-    species:       yagudo
-    type:          [notorious, battlefield]
-    skill_list_id: 360
+    id:         588
+    species:    yagudo
+    type:       [notorious, battlefield]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -168,7 +172,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 30
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -196,7 +200,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -229,7 +233,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -262,7 +266,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -290,7 +294,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -310,10 +314,10 @@ templates:
         type: [scripted]
 
   Domovoi:
-    id:            1078
-    species:       mandragora
-    type:          [battlefield]
-    skill_list_id: 178
+    id:         1078
+    species:    mandragora
+    type:       [battlefield]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -335,11 +339,11 @@ templates:
         hp: 2700
 
   Domovoi_2:
-    id:            1078
-    display_name:  Domovoi
-    species:       mandragora
-    type:          [battlefield]
-    skill_list_id: 178
+    id:           1078
+    display_name: Domovoi
+    species:      mandragora
+    type:         [battlefield]
+    skill_list:   mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -359,10 +363,10 @@ templates:
         type: [scripted]
 
   Dromiceiomimus:
-    id:            1121
-    species:       raptor
-    type:          [notorious, battlefield]
-    skill_list_id: 210
+    id:         1121
+    species:    raptor
+    type:       [notorious, battlefield]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -385,7 +389,7 @@ templates:
     species:       korrigan
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 178
+    skill_list:    mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -415,7 +419,7 @@ templates:
     species:       korrigan
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 178
+    skill_list:    mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -437,10 +441,10 @@ templates:
         base_damage_multiplier: 166
 
   Giant_Moa:
-    id:            1532
-    species:       cockatrice
-    type:          [notorious, battlefield]
-    skill_list_id: 70
+    id:         1532
+    species:    cockatrice
+    type:       [notorious, battlefield]
+    skill_list: cockatrice
     attributes:
       combat:
         skill: axe
@@ -466,7 +470,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -493,7 +497,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -517,7 +521,7 @@ templates:
     species:       treant
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 245
+    skill_list:    treant
     attributes:
       combat:
         skill: scythe
@@ -537,10 +541,10 @@ templates:
         mp: 5000
 
   Goga_Tlugvi:
-    id:            1747
-    species:       treant
-    type:          [battlefield]
-    skill_list_id: 245
+    id:         1747
+    species:    treant
+    type:       [battlefield]
+    skill_list: treant
     attributes:
       combat:
         skill: hand_to_hand
@@ -564,7 +568,7 @@ templates:
     species:       treant
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 245
+    skill_list:    treant
     attributes:
       combat:
         skill: scythe
@@ -588,7 +592,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -615,7 +619,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -640,7 +644,7 @@ templates:
     species:       batons
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -666,7 +670,7 @@ templates:
     species:       coins
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -692,7 +696,7 @@ templates:
     species:       cups
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -718,7 +722,7 @@ templates:
     species:       swords
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -740,10 +744,10 @@ templates:
         mp: 11000
 
   Kutkha:
-    id:            6870
-    species:       bird
-    type:          [notorious, battlefield]
-    skill_list_id: 55
+    id:         6870
+    species:    bird
+    type:       [notorious, battlefield]
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -763,10 +767,10 @@ templates:
         type: [scripted]
 
   Kutkhas_Get:
-    id:            6871
-    species:       bird
-    type:          [battlefield]
-    skill_list_id: 55
+    id:         6871
+    species:    bird
+    type:       [battlefield]
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -786,10 +790,10 @@ templates:
         type: [scripted]
 
   Large_Box:
-    id:            2376
-    species:       mimic
-    type:          [notorious, battlefield]
-    skill_list_id: 183
+    id:         2376
+    species:    mimic
+    type:       [notorious, battlefield]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -813,11 +817,11 @@ templates:
         hp: 3200
 
   Maat_mnk:
-    id:            2460
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           2460
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill:    hand_to_hand
@@ -839,11 +843,11 @@ templates:
         hp: 3500
 
   Maat_smn:
-    id:            5274
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           5274
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: staff
@@ -870,7 +874,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: club
@@ -892,10 +896,10 @@ templates:
         mp: 2000
 
   Maats_Avatar:
-    id:            2461
-    species:       carbuncle
-    type:          [notorious, called, battlefield]
-    skill_list_id: 34
+    id:         2461
+    species:    carbuncle
+    type:       [notorious, called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -918,7 +922,9 @@ templates:
     species:       coeurl
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 469
+    skills:
+      - petrifactive_breath
+      - charged_whisker
     attributes:
       combat:
         skill: staff
@@ -940,10 +946,10 @@ templates:
         mp: 8000
 
   Medium_Box:
-    id:            2605
-    species:       mimic
-    type:          [notorious, battlefield]
-    skill_list_id: 183
+    id:         2605
+    species:    mimic
+    type:       [notorious, battlefield]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -967,10 +973,10 @@ templates:
         hp: 3200
 
   Myrmidon_Apu-apu:
-    id:            2787
-    species:       opo_opo
-    type:          [battlefield]
-    skill_list_id: 188
+    id:         2787
+    species:    opo_opo
+    type:       [battlefield]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -990,10 +996,10 @@ templates:
         hp: 1200
 
   Myrmidon_Epa-epa:
-    id:            2788
-    species:       opo_opo
-    type:          [battlefield]
-    skill_list_id: 188
+    id:         2788
+    species:    opo_opo
+    type:       [battlefield]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1012,10 +1018,10 @@ templates:
         hp: 1200
 
   Myrmidon_Spo-spo:
-    id:            2789
-    species:       opo_opo
-    type:          [battlefield]
-    skill_list_id: 188
+    id:         2789
+    species:    opo_opo
+    type:       [battlefield]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1038,7 +1044,7 @@ templates:
     species:       dhalmel
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 80
+    skill_list:    dhalmel
     attributes:
       combat:
         skill: club
@@ -1062,10 +1068,10 @@ templates:
         mp: 1800
 
   Nenaunirs_Wife:
-    id:            2823
-    species:       dhalmel
-    type:          [battlefield]
-    skill_list_id: 80
+    id:         2823
+    species:    dhalmel
+    type:       [battlefield]
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -1087,7 +1093,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1111,10 +1117,10 @@ templates:
         mp:  310
 
   Opo-opo_Heir:
-    id:            2989
-    species:       opo_opo
-    type:          [battlefield]
-    skill_list_id: 188
+    id:         2989
+    species:    opo_opo
+    type:       [battlefield]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1139,7 +1145,7 @@ templates:
     species:       opo_opo
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 188
+    skill_list:    opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1166,7 +1172,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 724
+    skills:
+      - absorbing_kiss # deep_kiss
     attributes:
       combat:
         skill: scythe
@@ -1187,10 +1194,10 @@ templates:
         hp: 600
 
   Pha_Groxo_the_Aloof:
-    id:            6872
-    species:       yagudo
-    type:          [notorious, battlefield]
-    skill_list_id: 360
+    id:         6872
+    species:    yagudo
+    type:       [notorious, battlefield]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -1215,7 +1222,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 723
+    skills:
+      - deep_kiss # absorbing_kiss
     attributes:
       combat:
         skill: scythe
@@ -1240,7 +1248,8 @@ templates:
     species:       leech
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 722
+    skills:
+      - random_kiss
     attributes:
       combat:
         skill: scythe
@@ -1265,7 +1274,7 @@ templates:
     species:       batons
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1295,7 +1304,7 @@ templates:
     species:       cups
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1327,7 +1336,7 @@ templates:
     species:       ahriman
     type:          [notorious, battlefield]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -1348,10 +1357,10 @@ templates:
         hp: 575
 
   Small_Box:
-    id:            3675
-    species:       mimic
-    type:          [notorious, battlefield]
-    skill_list_id: 183
+    id:         3675
+    species:    mimic
+    type:       [notorious, battlefield]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -1378,7 +1387,7 @@ templates:
     species:       treant
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 245
+    skill_list:    treant
     attributes:
       combat:
         skill: scythe
@@ -1398,10 +1407,10 @@ templates:
         hp: 8000
 
   Voo_Tolu_the_Ghostfist:
-    id:            4254
-    species:       yagudo
-    type:          [battlefield]
-    skill_list_id: 360
+    id:         4254
+    species:    yagudo
+    type:       [battlefield]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -1424,11 +1433,11 @@ templates:
         hp: 3700
 
   Voo_Tolu_the_Ghostfist_2:
-    id:            4254
-    display_name:  Voo_Tolu_the_Ghostfist
-    species:       yagudo
-    type:          [battlefield]
-    skill_list_id: 360
+    id:           4254
+    display_name: Voo_Tolu_the_Ghostfist
+    species:      yagudo
+    type:         [battlefield]
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -1449,10 +1458,15 @@ templates:
         type: [scripted]
 
   Wyrm:
-    id:            4385
-    species:       black_wyrm
-    type:          [notorious, battlefield]
-    skill_list_id: 262
+    id:      4385
+    species: black_wyrm
+    type:    [notorious, battlefield]
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1
+      - dragon_breath_1
+      - absolute_terror_1
+      - horrid_roar_1
     attributes:
       combat:
         skill:    scythe
@@ -1480,7 +1494,7 @@ templates:
     species:       yagudo
     type:          [notorious, battlefield]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: katana
@@ -1500,10 +1514,10 @@ templates:
         type: [scripted]
 
   Yagudos_Avatar:
-    id:            4453
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         4453
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1522,7 +1536,6 @@ templates:
     id:            4454
     species:       air_elemental
     spell_list_id: 21
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -1545,7 +1558,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1572,7 +1585,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1592,10 +1605,10 @@ templates:
         type: [scripted]
 
   Zuu_Feya_the_Impassive:
-    id:            6873
-    species:       yagudo
-    type:          [notorious, battlefield]
-    skill_list_id: 360
+    id:         6873
+    species:    yagudo
+    type:       [notorious, battlefield]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -1620,7 +1633,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -1648,7 +1661,7 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe

@@ -329,7 +329,7 @@ xi.darkixion.roamingMods = function(mob)
     changeHornState(mob, xi.darkixion.hornState)
 
     -- ensure he's in initial state for beginning of fight
-    mob:setMobSkillAttack(39)
+    mob:setMobSkillAttack(xi.mobSkillList.IXION_MELEE)
     mob:setLocalVar('trampleCount', 0)
     mob:setBehavior(0)
     mob:setAutoAttackEnabled(true)

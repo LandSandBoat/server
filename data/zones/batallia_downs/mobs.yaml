@@ -3,10 +3,10 @@
 templates:
 
   Ahtu:
-    id:            66
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         66
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -37,7 +37,6 @@ templates:
     species:       air_elemental
     type:          [notorious]
     spell_list_id: 443
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -58,7 +57,7 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2051
+    skill_list:    freke
     attributes:
       combat:
         skill: scythe
@@ -87,9 +86,9 @@ templates:
         type: [scripted]
 
   Ba:
-    id:            316
-    species:       bird
-    skill_list_id: 55
+    id:         316
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -117,10 +116,10 @@ templates:
         bird_egg:     0
 
   Badshah:
-    id:            322
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         322
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -144,7 +143,6 @@ templates:
     species:       light_elemental
     type:          [notorious]
     spell_list_id: 446
-    skill_list_id: 104
     attributes:
       combat:
         skill: staff
@@ -163,10 +161,10 @@ templates:
     content: wotg
 
   Cherufe:
-    id:            5185
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 257
+    id:         5185
+    species:    wivre
+    type:       [notorious]
+    skill_list: wivre
     attributes:
       combat:
         skill: great_axe
@@ -185,9 +183,9 @@ templates:
         type: [scripted]
 
   Clipper:
-    id:            743
-    species:       crab
-    skill_list_id: 77
+    id:         743
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -215,11 +213,11 @@ templates:
         crab_shell:              0
 
   Cutter_fished:
-    id:            5864
-    display_name:  Cutter
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           5864
+    display_name: Cutter
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -253,7 +251,6 @@ templates:
     species:       dark_elemental
     type:          [notorious]
     spell_list_id: 445
-    skill_list_id: 100
     attributes:
       combat:
         skill: staff
@@ -273,7 +270,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -307,7 +303,6 @@ templates:
     species:       earth_elemental
     type:          [notorious]
     spell_list_id: 447
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -327,7 +322,7 @@ templates:
     id:            1266
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -353,9 +348,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Evil_Weapon:
-    id:            1267
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         1267
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -373,10 +368,10 @@ templates:
         respawn: 300
 
   Eyegouger:
-    id:            5852
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         5852
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -403,10 +398,10 @@ templates:
     content: wotg
 
   Goblin_Bounty_Hunter:
-    id:            1642
-    species:       armored_goblin
-    roam:          [scripted]
-    skill_list_id: 133
+    id:         1642
+    species:    armored_goblin
+    roam:       [scripted]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -437,10 +432,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_far:
-    id:            6658
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6658
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -471,9 +466,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Furrier:
-    id:            1665
-    species:       goblin
-    skill_list_id: 133
+    id:         1665
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -517,7 +512,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -553,7 +548,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -602,9 +597,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -637,9 +632,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Pathfinder:
-    id:            1694
-    species:       goblin
-    skill_list_id: 133
+    id:         1694
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -677,7 +672,7 @@ templates:
     id:            1710
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -710,9 +705,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -742,9 +737,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Dragonfly:
-    id:            1725
-    species:       fly
-    skill_list_id: 113
+    id:         1725
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -761,11 +756,11 @@ templates:
         type: [scripted]
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -790,7 +785,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -820,9 +814,9 @@ templates:
           item:   ice_cluster
 
   Ignis_Fatuus:
-    id:            2054
-    species:       bomb
-    skill_list_id: 56
+    id:         2054
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -848,11 +842,11 @@ templates:
         pinch_of_bomb_ash: 0
 
   Kraken_fished:
-    id:            6029
-    display_name:  Kraken
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6029
+    display_name: Kraken
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -883,7 +877,6 @@ templates:
     species:       water_elemental
     type:          [notorious]
     spell_list_id: 450
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -900,11 +893,11 @@ templates:
     content: wotg
 
   Land_Pugil_fished:
-    id:            6764
-    display_name:  Land_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6764
+    display_name: Land_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -929,10 +922,10 @@ templates:
         handful_of_fish_scales:  0
 
   Lanky_Lenglen:
-    id:            2375
-    species:       fly
-    type:          [notorious]
-    skill_list_id: 113
+    id:         2375
+    species:    fly
+    type:       [notorious]
+    skill_list: fly_1
     attributes:
       combat:
         skill: axe
@@ -955,7 +948,7 @@ templates:
     species:       beetle
     type:          [notorious]
     spell_list_id: 56
-    skill_list_id: 49
+    skill_list:    beetle
     attributes:
       combat:
         skill: scythe
@@ -1006,9 +999,9 @@ templates:
     content: tvr
 
   Mauthe_Doog_BD:
-    id:            2589
-    species:       hound
-    skill_list_id: 143
+    id:         2589
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1035,9 +1028,9 @@ templates:
         revival_tree_root: 0
 
   May_Fly:
-    id:            2597
-    species:       fly
-    skill_list_id: 113
+    id:         2597
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -1064,7 +1057,7 @@ templates:
     id:            2996
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1092,9 +1085,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Brawler:
-    id:            2998
-    species:       orc
-    skill_list_id: 189
+    id:         2998
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1126,7 +1119,7 @@ templates:
     id:            3004
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1151,9 +1144,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Fighter:
-    id:            3009
-    species:       orc
-    skill_list_id: 189
+    id:         3009
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1177,9 +1170,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Impaler:
-    id:            3020
-    species:       orc
-    skill_list_id: 713
+    id:         3020
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1207,9 +1200,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Nightraider:
-    id:            3024
-    species:       orc
-    skill_list_id: 189
+    id:         3024
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1240,7 +1233,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1265,10 +1258,11 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Prankster_Maverix:
-    id:            5758
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 10
+    id:      5758
+    species: evil_weapon
+    type:    [notorious]
+    skills:
+      - smite_of_rage
     attributes:
       combat:
         skill: sword
@@ -1299,7 +1293,6 @@ templates:
     species:       ice_elemental
     type:          [notorious]
     spell_list_id: 444
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -1322,7 +1315,6 @@ templates:
     species:       fire_elemental
     type:          [notorious]
     spell_list_id: 449
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -1339,10 +1331,10 @@ templates:
     content: wotg
 
   Sabertooth_Tiger_CL_BD:
-    id:            3424
-    display_name:  Sabertooth_Tiger
-    species:       tiger
-    skill_list_id: 242
+    id:           3424
+    display_name: Sabertooth_Tiger
+    species:      tiger
+    skill_list:   tiger
     attributes:
       combat:
         skill: scythe
@@ -1369,10 +1361,12 @@ templates:
         black_tiger_hide: 0
 
   Skirling_Liger:
-    id:            5740
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 774
+    id:      5740
+    species: tiger
+    type:    [notorious]
+    skills:
+      - roar_1
+      - claw_cyclone_1
     attributes:
       combat:
         skill: scythe
@@ -1401,7 +1395,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 451
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: staff
@@ -1430,11 +1424,11 @@ templates:
     content: wotg
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1464,9 +1458,9 @@ templates:
         crab_shell:              0
 
   Sobbing_Sapling:
-    id:            3694
-    species:       sapling
-    skill_list_id: 216
+    id:         3694
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1499,7 +1493,7 @@ templates:
     id:            3745
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1520,9 +1514,9 @@ templates:
           item:   pinch_of_stygian_ash
 
   Stalking_Sapling:
-    id:            3754
-    species:       sapling
-    skill_list_id: 216
+    id:         3754
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1550,10 +1544,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Sturmtiger:
-    id:            3800
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         3800
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1578,7 +1572,7 @@ templates:
     species:       gagana
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 125
+    skill_list:    giant_bird
     attributes:
       combat:
         skill: staff
@@ -1609,7 +1603,7 @@ templates:
     species:       gagana
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 125
+    skill_list:    giant_bird
     attributes:
       combat:
         skill: club
@@ -1640,7 +1634,6 @@ templates:
     species:       thunder_elemental
     type:          [notorious]
     spell_list_id: 448
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1657,10 +1650,10 @@ templates:
     content: wotg
 
   Tottering_Toby:
-    id:            3979
-    species:       sapling
-    type:          [notorious]
-    skill_list_id: 216
+    id:         3979
+    species:    sapling
+    type:       [notorious]
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1689,9 +1682,9 @@ templates:
       steal: bag_of_fruit_seeds
 
   Treant:
-    id:            3990
-    species:       treant
-    skill_list_id: 245
+    id:         3990
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1725,7 +1718,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 452
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: staff
@@ -1752,10 +1745,10 @@ templates:
     content: wotg
 
   Vegnix_Greenthumb:
-    id:            4215
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         4215
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1778,7 +1771,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 453
-    skill_list_id: 195
+    skill_list:    pixie
     title:         verthandi_ensnarer
     attributes:
       combat:
@@ -1928,10 +1921,10 @@ templates:
     content: wotg
 
   Weeping_Willow:
-    id:            4318
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         4318
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1953,7 +1946,7 @@ templates:
     id:            6570
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1981,9 +1974,9 @@ templates:
         bone_chip: 0
 
   Wight_war:
-    id:            4337
-    species:       skeleton
-    skill_list_id: 227
+    id:         4337
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -2014,7 +2007,7 @@ templates:
     species:       zilant
     type:          [notorious]
     spell_list_id: 454
-    skill_list_id: 470
+    skill_list:    yilbegan
     title:         yilbegan_hideflayer
     attributes:
       combat:

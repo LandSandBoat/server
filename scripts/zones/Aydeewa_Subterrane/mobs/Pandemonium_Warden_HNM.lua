@@ -24,22 +24,22 @@ local entity = {}
 ---@class phaseRow
 ---@field mobHP integer
 ---@field mobModelId integer
----@field mobSkillList integer
+---@field mobSkillList xi.mobSkillList
 ---@field mobSpecial string
 ---@field mobSpellList integer
 ---@field petModelId integer
----@field petSkillList integer
+---@field petSkillList xi.mobSkillList
 ---@field petSpellLists table<integer>
 local phaseRow = {}
 phaseRow.__index = phaseRow
 
 ---@param mobHP integer
 ---@param mobModelId integer
----@param mobSkillList integer
+---@param mobSkillList xi.mobSkillList
 ---@param mobSpecial string
 ---@param mobSpellList integer
 ---@param petModelId integer
----@param petSkillList integer
+---@param petSkillList xi.mobSkillList
 ---@param petSpellLists table<integer>
 ---@return phaseRow
 phaseRow.new = function(mobHP, mobModelId, mobSkillList, mobSpecial, mobSpellList, petModelId, petSkillList, petSpellLists)
@@ -55,18 +55,18 @@ phaseRow.new = function(mobHP, mobModelId, mobSkillList, mobSpecial, mobSpellLis
     return self
 end
 
--- Table of phase data, with LLS hints above so we can reliably know phaseTable[3].mobSkillList is an int, etc
+-- Table of phase data, with LLS hints above so we can reliably know phaseTable[3].mobSkillList is an xi.mobSkillList, etc
 local phaseTable = {
-    phaseRow.new(10000, 1825, 1000, 'MIGHTY_STRIKES',   0, 1820,  150, { 0 }),             -- Armed Chariot          pets: Archaic Gears (Melee only)
-    phaseRow.new(10000, 1824, 1001, 'MIGHTY_STRIKES',   0, 1820,  150, { 0 }),             -- Battle Chariot         pets: Archaic Gears (Melee only)
-    phaseRow.new(10000, 1822, 1002, 'MIGHTY_STRIKES',   0, 1820,  150, { 0 }),             -- Armored Chariot        pets: Archaic Gears (Melee only)
-    phaseRow.new(10000, 1823, 1003, 'MIGHTY_STRIKES',   0, 1820,  150, { 0 }),             -- Bowed Chariot          pets: Archaic Gears (Melee only)
-    phaseRow.new(15000, 1863,  285, 'MIJIN_GAKURE',   563, 1639,  176, { 560, 562, 563 }), -- Gulool Ja Ja           pets: Mamool Ja (some cast blm, some cast whm, some cast ninjutsu)
-    phaseRow.new(15000, 1865,  725, 'EES_LAMIA',        0, 1643,  171, { 0, 561 }),        -- Medusa                 pets: Lamiae (some cast rdm spells)
-    phaseRow.new(15000, 1867,  326, 'HUNDRED_FISTS',    0, 1682,  246, { 0, 0, 560 }),     -- Gurfurlur the Menacing pets: Trolls (some cast whm spells, but not half)
-    phaseRow.new(20000, 1805,  168, 'MIGHTY_STRIKES',   0, 1746,  198, { 0 }),             -- Khimaira               pets: Puks (Melee only)
-    phaseRow.new(20000, 1796,  164, 'MIGHTY_STRIKES',   0,  421, 2007, { 0 }),             -- Hydra                  pets: Dahaks (Melee only)
-    phaseRow.new(20000, 1793,   62, 'MIGHTY_STRIKES',   0,  281, 2039, { 0 }),             -- Cerberus               pets: Bombs (Melee only)
+    phaseRow.new(10000, 1825, xi.mobSkillList.CHARIOT_ARMED,   'MIGHTY_STRIKES',   0, 1820, xi.mobSkillList.GEARS3,    { 0 }),             -- Armed Chariot          pets: Archaic Gears (Melee only)
+    phaseRow.new(10000, 1824, xi.mobSkillList.CHARIOT_BATTLE,  'MIGHTY_STRIKES',   0, 1820, xi.mobSkillList.GEARS3,    { 0 }),             -- Battle Chariot         pets: Archaic Gears (Melee only)
+    phaseRow.new(10000, 1822, xi.mobSkillList.CHARIOT_ARMORED, 'MIGHTY_STRIKES',   0, 1820, xi.mobSkillList.GEARS3,    { 0 }),             -- Armored Chariot        pets: Archaic Gears (Melee only)
+    phaseRow.new(10000, 1823, xi.mobSkillList.CHARIOT_BOWED,   'MIGHTY_STRIKES',   0, 1820, xi.mobSkillList.GEARS3,    { 0 }),             -- Bowed Chariot          pets: Archaic Gears (Melee only)
+    phaseRow.new(15000, 1863, xi.mobSkillList.GULOOL,          'MIJIN_GAKURE',   563, 1639, xi.mobSkillList.MAMOOL_JA, { 560, 562, 563 }), -- Gulool Ja Ja           pets: Mamool Ja (some cast blm, some cast whm, some cast ninjutsu)
+    phaseRow.new(15000, 1865, xi.mobSkillList.MEDUSA,          'EES_LAMIA',        0, 1643, xi.mobSkillList.LAMIAE,    { 0, 561 }),        -- Medusa                 pets: Lamiae (some cast rdm spells)
+    phaseRow.new(15000, 1867, xi.mobSkillList.TROLL_GURFURLUR, 'HUNDRED_FISTS',    0, 1682, xi.mobSkillList.TROLL,     { 0, 0, 560 }),     -- Gurfurlur the Menacing pets: Trolls (some cast whm spells, but not half)
+    phaseRow.new(20000, 1805, xi.mobSkillList.KHIMAIRA,        'MIGHTY_STRIKES',   0, 1746, xi.mobSkillList.PUK,       { 0 }),             -- Khimaira               pets: Puks (Melee only)
+    phaseRow.new(20000, 1796, xi.mobSkillList.HYDRA,           'MIGHTY_STRIKES',   0,  421, xi.mobSkillList.DAHAK,     { 0 }),             -- Hydra                  pets: Dahaks (Melee only)
+    phaseRow.new(20000, 1793, xi.mobSkillList.CERBERUS,        'MIGHTY_STRIKES',   0,  281, xi.mobSkillList.LOGI,      { 0 }),             -- Cerberus               pets: Bombs (Melee only)
     -- Dvergr - pets: Miniature Dvergr All cast blm spells (not this mob, but listed here for completion's sake)
 }
 

@@ -8,16 +8,16 @@ local ID = zones[xi.zone.WAUGHROON_SHRINE]
 ---@type TMobEntity
 local entity = {}
 
--- [Tentacles] { Phase HP%, Delay, Regain, Base Damage Multiplier, Skill ID for Auto-Attack }
+-- [Tentacles] { Phase HP%, Delay, Regain, Base Damage Multiplier, Skill list for Auto-Attack }
 local tentacleTable =
 {
-    [0] = { 0,  600,   0,   0, 704 },
-    [1] = { 33, 700,  50, 450,   0 },
-    [2] = { 44, 560, 100, 300,   0 },
-    [3] = { 55, 360, 125, 250,   0 },
-    [4] = { 66, 280, 150, 200,   0 },
-    [5] = { 77, 140, 175, 150,   0 },
-    [6] = { 88,  70, 200, 100,   0 },
+    [0] = { 0,  600,   0,   0, xi.mobSkillList.FEE_SPECIAL_ATTACK },
+    [1] = { 33, 700,  50, 450, xi.mobSkillList.NONE               },
+    [2] = { 44, 560, 100, 300, xi.mobSkillList.NONE               },
+    [3] = { 55, 360, 125, 250, xi.mobSkillList.NONE               },
+    [4] = { 66, 280, 150, 200, xi.mobSkillList.NONE               },
+    [5] = { 77, 140, 175, 150, xi.mobSkillList.NONE               },
+    [6] = { 88,  70, 200, 100, xi.mobSkillList.NONE               },
 }
 
 local function setupPhase(mob, currentTentacles)

@@ -3,11 +3,11 @@
 templates:
 
   Acid_Grease_fished:
-    id:            6785
-    display_name:  Acid_Grease
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:           6785
+    display_name: Acid_Grease
+    species:      slime
+    type:         [fished]
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -30,10 +30,10 @@ templates:
         vial_of_slime_oil: 0
 
   Arioch:
-    id:            233
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         233
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: great_axe
@@ -59,9 +59,9 @@ templates:
           item:   vial_of_beastman_blood
 
   Blind_Bat:
-    id:            6475
-    species:       bat
-    skill_list_id: 46
+    id:         6475
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -88,10 +88,10 @@ templates:
     content: abyssea
 
   Bloodsucker_BO:
-    id:            6393
-    display_name:  Bloodsucker
-    species:       leech
-    skill_list_id: 172
+    id:           6393
+    display_name: Bloodsucker
+    species:      leech
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -121,11 +121,19 @@ templates:
         vial_of_bird_blood:     0
 
   Bloodsucker_NM:
-    id:            5138
-    display_name:  Bloodsucker
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 369
+    id:           5138
+    display_name: Bloodsucker
+    species:      leech
+    type:         [notorious]
+    skills:
+      - suction
+      - acid_mist
+      - sand_breath
+      - drainkiss
+      - regeneration
+      - tp_drainkiss
+      - mp_drainkiss
+      - brain_drain
     attributes:
       combat:
         skill: scythe
@@ -151,11 +159,11 @@ templates:
           item:   bloodbead_ring
 
   Bloodsucker_fished:
-    id:            6770
-    display_name:  Bloodsucker
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:           6770
+    display_name: Bloodsucker
+    species:      leech
+    type:         [fished]
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -184,10 +192,10 @@ templates:
         vial_of_bird_blood:     0
 
   Bodach:
-    id:            482
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         482
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -207,9 +215,9 @@ templates:
         hp: 7500
 
   Dabilla:
-    id:            6527
-    species:       hound
-    skill_list_id: 143
+    id:         6527
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -238,9 +246,9 @@ templates:
     content: abyssea
 
   Dark_Aspic:
-    id:            908
-    species:       slime
-    skill_list_id: 229
+    id:         908
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -267,10 +275,10 @@ templates:
         vial_of_slime_oil: 0
 
   Drexerion_the_Condemned:
-    id:            1118
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         1118
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: katana
@@ -309,9 +317,9 @@ templates:
           item:   flagellants_crossbow
 
   Funnel_Bats_BO:
-    id:            1440
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1440
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -343,9 +351,9 @@ templates:
         bat_wing: 0
 
   Garbage_Gel:
-    id:            6723
-    species:       slime
-    skill_list_id: 229
+    id:         6723
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -363,9 +371,9 @@ templates:
         type: [scripted]
 
   Garm_BO:
-    id:            6526
-    species:       hound
-    skill_list_id: 143
+    id:         6526
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -394,7 +402,7 @@ templates:
     id:            1505
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -426,7 +434,7 @@ templates:
     display_name:  Gespenst
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -457,7 +465,7 @@ templates:
     id:            1900
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -484,9 +492,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Hecatomb_Hound:
-    id:            1911
-    species:       hound
-    skill_list_id: 143
+    id:         1911
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -516,7 +524,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -544,10 +552,10 @@ templates:
           item:   square_of_taffeta_cloth
 
   Mousse_BO:
-    id:            2959
-    display_name:  Mousse
-    species:       slime
-    skill_list_id: 229
+    id:           2959
+    display_name: Mousse
+    species:      slime
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -574,11 +582,11 @@ templates:
         vial_of_slime_oil: 0
 
   Mousse_fished:
-    id:            6784
-    display_name:  Mousse
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:           6784
+    display_name: Mousse
+    species:      slime
+    type:         [fished]
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -605,7 +613,7 @@ templates:
     id:            6509
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -636,9 +644,9 @@ templates:
     content: abyssea
 
   Panna_Cotta:
-    id:            6411
-    species:       slime
-    skill_list_id: 229
+    id:         6411
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -669,7 +677,7 @@ templates:
     species:       shadow
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: sword
@@ -709,10 +717,10 @@ templates:
           item:   ascalon
 
   Sewer_Syrup:
-    id:            3557
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 229
+    id:         3557
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -743,10 +751,10 @@ templates:
             nothing:     5
 
   Shii:
-    id:            3597
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         3597
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -773,11 +781,11 @@ templates:
           item:   revival_tree_root
 
   Trion_Bostaunieux:
-    id:            6043
-    display_name:  Trion
-    species:       elvaan
-    type:          [notorious, battlefield]
-    skill_list_id: 483
+    id:           6043
+    display_name: Trion
+    species:      elvaan
+    type:         [notorious, battlefield]
+    skill_list:   trion
     attributes:
       combat:
         skill: sword
@@ -796,9 +804,9 @@ templates:
         type: [scripted]
 
   Werebat:
-    id:            4321
-    species:       bat
-    skill_list_id: 46
+    id:         4321
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -831,7 +839,7 @@ templates:
     id:            6582
     species:       vampyr
     spell_list_id: 293
-    skill_list_id: 309
+    skill_list:    nosferatu
     attributes:
       combat:
         skill: scythe

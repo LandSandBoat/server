@@ -6,7 +6,7 @@ templates:
     id:            5098
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -21,9 +21,9 @@ templates:
         respawn: 300
 
   Bellicose_Tarichuk:
-    id:            5097
-    species:       eft
-    skill_list_id: 98
+    id:         5097
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -50,9 +50,9 @@ templates:
         eft_skin:   0
 
   Blood_Toad:
-    id:            4898
-    species:       toad
-    skill_list_id: 196
+    id:         4898
+    species:    toad
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -95,9 +95,9 @@ templates:
         mp:  5000
 
   Careening_Twitherym:
-    id:            5007
-    species:       twitherym
-    skill_list_id: 338
+    id:         5007
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -112,10 +112,10 @@ templates:
         respawn: 300
 
   Cinder_Crab:
-    id:            4895
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         4895
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -137,10 +137,10 @@ templates:
         mp:  5000
 
   Craklaw_FdH:
-    id:            4886
-    species:       craklaw
-    type:          [notorious]
-    skill_list_id: 344
+    id:         4886
+    species:    craklaw
+    type:       [notorious]
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -167,10 +167,10 @@ templates:
         mp:  5000
 
   Cunning_Craklaw:
-    id:            6372
-    species:       craklaw
-    type:          [notorious]
-    skill_list_id: 344
+    id:         6372
+    species:    craklaw
+    type:       [notorious]
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -194,10 +194,10 @@ templates:
         type: [scripted]
 
   Delectable_Orobon:
-    id:            6915
-    species:       orobon
-    type:          [fished]
-    skill_list_id: 191
+    id:         6915
+    species:    orobon
+    type:       [fished]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -215,10 +215,10 @@ templates:
         type: [scripted]
 
   Divagating_Jagil:
-    id:            6917
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         6917
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: polearm
@@ -237,9 +237,9 @@ templates:
         type: [scripted]
 
   Epigean_Leafkin:
-    id:            4965
-    species:       leafkin
-    skill_list_id: 455
+    id:         4965
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -253,10 +253,10 @@ templates:
         respawn: 300
 
   Faded_Craklaw:
-    id:            6916
-    species:       craklaw
-    type:          [notorious]
-    skill_list_id: 344
+    id:         6916
+    species:    craklaw
+    type:       [notorious]
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -282,10 +282,10 @@ templates:
         type: [scripted]
 
   Famished_Jagil:
-    id:            6914
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         6914
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: polearm
@@ -302,9 +302,8 @@ templates:
         type: [scripted]
 
   Glutinous_Clot:
-    id:            4964
-    species:       clot
-    skill_list_id: 67
+    id:      4964
+    species: clot
     attributes:
       combat:
         skill: club
@@ -320,10 +319,10 @@ templates:
         respawn: 300
 
   Gurgling_Crab:
-    id:            6913
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         6913
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -341,9 +340,9 @@ templates:
         type: [scripted]
 
   Hoary_Craklaw:
-    id:            5095
-    species:       craklaw
-    skill_list_id: 344
+    id:         5095
+    species:    craklaw
+    skill_list: cracklaw
     attributes:
       combat:
         skill: staff
@@ -370,10 +369,10 @@ templates:
         craklaw_pincer: 0
 
   Insidio:
-    id:            6920
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 889
+    id:         6920
+    species:    orobon
+    type:       [notorious]
+    skill_list: cirein_croin_pre50
     attributes:
       combat:
         skill: great_axe
@@ -392,10 +391,10 @@ templates:
         type: [scripted]
 
   Krabakarpo:
-    id:            6919
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         6919
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -416,10 +415,10 @@ templates:
         type: [scripted]
 
   Nerrivik:
-    id:            6918
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 889
+    id:         6918
+    species:    orobon
+    type:       [notorious]
+    skill_list: cirein_croin_pre50
     attributes:
       combat:
         skill: great_axe
@@ -441,10 +440,9 @@ templates:
         type: [scripted]
 
   Numbing_Blossom:
-    id:            5013
-    species:       unclassified
-    type:          [notorious]
-    skill_list_id: 341
+    id:      5013
+    species: unclassified
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -463,9 +461,9 @@ templates:
         respawn: 300
 
   Perfidious_Crab:
-    id:            5096
-    species:       crab
-    skill_list_id: 77
+    id:         5096
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -496,9 +494,9 @@ templates:
         crab_shell:              0
 
   Phantasmagoric_Umbril:
-    id:            4970
-    species:       umbril
-    skill_list_id: 468
+    id:         4970
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -531,9 +529,9 @@ templates:
         jar_of_umbril_ooze: 0
 
   Primordial_Orobon:
-    id:            4973
-    species:       orobon
-    skill_list_id: 191
+    id:         4973
+    species:    orobon
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -560,9 +558,9 @@ templates:
         chunk_of_orobon_meat: 0
 
   Primrose_Jagil:
-    id:            4768
-    species:       pugil
-    skill_list_id: 709
+    id:         4768
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -582,10 +580,10 @@ templates:
         mp:  5000
 
   Pungent_Patricia:
-    id:            6921
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 186
+    id:         6921
+    species:    morbol
+    type:       [notorious]
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -621,9 +619,9 @@ templates:
         respawn: 300
 
   Scummy_Slug:
-    id:            4969
-    species:       slug
-    skill_list_id: 231
+    id:         4969
+    species:    slug
+    skill_list: slug
     attributes:
       combat:
         skill: scythe
@@ -669,9 +667,9 @@ templates:
         mp:  5000
 
   Shrouded_Obdella:
-    id:            4916
-    species:       leech
-    skill_list_id: 172
+    id:         4916
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -689,10 +687,9 @@ templates:
         respawn: 300
 
   Skinsipper_Chigoe:
-    id:            4971
-    species:       djigga
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      4971
+    species: djigga
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -718,9 +715,9 @@ templates:
           item:   zaffre_yggrete_rock
 
   Tchakka:
-    id:            4925
-    species:       rockfin
-    skill_list_id: 461
+    id:         4925
+    species:    rockfin
+    skill_list: achuka
     attributes:
       combat:
         skill: polearm
@@ -741,7 +738,6 @@ templates:
     id:            4972
     species:       gefyrst
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -760,9 +756,9 @@ templates:
         mp: 500
 
   Vampire_Leech:
-    id:            4966
-    species:       leech
-    skill_list_id: 172
+    id:         4966
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -788,9 +784,9 @@ templates:
         vial_of_bird_blood:     0
 
   Velkk_Destructeur:
-    id:            4968
-    species:       red_velkk
-    skill_list_id: 342
+    id:         4968
+    species:    red_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -820,7 +816,7 @@ templates:
     id:            4967
     species:       blue_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -848,9 +844,9 @@ templates:
         velkk_mask:     0
 
   Vorst_Gnat:
-    id:            4974
-    species:       midge
-    skill_list_id: 131
+    id:         4974
+    species:    midge
+    skill_list: gnat
     attributes:
       combat:
         skill: sword
@@ -875,10 +871,10 @@ templates:
         gnat_wing: 0
 
   Wetlands_Orobon:
-    id:            4894
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 191
+    id:         4894
+    species:    orobon
+    type:       [notorious]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -898,9 +894,9 @@ templates:
         mp:  5000
 
   Zoldeff_Jagil:
-    id:            5094
-    species:       pugil
-    skill_list_id: 709
+    id:         5094
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -930,10 +926,10 @@ templates:
         handful_of_fish_scales:  0
 
   Zoldeff_Jagil_Small:
-    id:            7260
-    display_name:  Zoldeff_Jagil
-    species:       pugil
-    skill_list_id: 709
+    id:           7260
+    display_name: Zoldeff_Jagil
+    species:      pugil
+    skill_list:   jagil
     attributes:
       combat:
         skill: scythe

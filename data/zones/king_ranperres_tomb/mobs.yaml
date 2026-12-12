@@ -7,7 +7,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -30,7 +30,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 147
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -60,7 +60,7 @@ templates:
     species:       animated_weapons
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 14
+    skill_list:    animated_weapon_greatsword
     attributes:
       combat:
         skill: great_sword
@@ -90,10 +90,10 @@ templates:
         type: [scripted]
 
   Barbastelle:
-    id:            4569
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 1186
+    id:         4569
+    species:    bat
+    type:       [notorious]
+    skill_list: barbastelle
     attributes:
       combat:
         skill: axe
@@ -124,7 +124,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -159,7 +159,7 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 497
-    skill_list_id: 245
+    skill_list:    treant
     title:         mon_cherry
     attributes:
       combat:
@@ -194,9 +194,9 @@ templates:
           one_of: [mahogany_log, rosewood_log]
 
   Cherry_Sapling:
-    id:            709
-    species:       sapling
-    skill_list_id: 216
+    id:         709
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -230,7 +230,7 @@ templates:
     species:       skeleton
     type:          [notorious, event]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -254,7 +254,7 @@ templates:
     species:       skeleton
     type:          [notorious, event]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -274,10 +274,10 @@ templates:
         hp: 6600
 
   Corrupted_Yorgos:
-    id:            799
-    species:       skeleton
-    type:          [notorious, event]
-    skill_list_id: 227
+    id:         799
+    species:    skeleton
+    type:       [notorious, event]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -300,7 +300,7 @@ templates:
     id:            857
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -333,9 +333,9 @@ templates:
       steal: square_of_cotton_cloth
 
   Ding_Bats:
-    id:            1038
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1038
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -363,7 +363,7 @@ templates:
     id:            1214
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -388,9 +388,9 @@ templates:
         bone_chip: 0
 
   Enchanted_Bones_war:
-    id:            6543
-    species:       skeleton
-    skill_list_id: 227
+    id:         6543
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -414,9 +414,9 @@ templates:
         bone_chip: 0
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -457,9 +457,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -500,7 +500,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -539,9 +539,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gruel:
-    id:            1670
-    species:       slime
-    skill_list_id: 229
+    id:         1670
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -568,7 +568,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -621,9 +621,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -660,9 +660,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -701,7 +701,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -743,7 +743,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -785,9 +785,9 @@ templates:
         goblin_mushpot:            0
 
   Grave_Bat:
-    id:            1796
-    species:       bat
-    skill_list_id: 46
+    id:         1796
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -815,10 +815,12 @@ templates:
         bat_wing: 0
 
   Gwyllgi:
-    id:            5769
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 22
+    id:      5769
+    species: hound
+    type:    [notorious]
+    skills:
+      - poison_breath_hound
+      - methane_breath
     attributes:
       combat:
         skill: sword
@@ -849,7 +851,7 @@ templates:
     species:       naraka
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 472
+    skill_list:    naraka
     attributes:
       combat:
         skill: great_katana
@@ -876,9 +878,9 @@ templates:
         mp: 9999
 
   Hati:
-    id:            1898
-    species:       hound
-    skill_list_id: 143
+    id:         1898
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -908,7 +910,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -927,9 +929,9 @@ templates:
         type: [scripted]
 
   Locus_Armet_Beetle:
-    id:            244
-    species:       beetle
-    skill_list_id: 49
+    id:         244
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -962,9 +964,9 @@ templates:
     content: rov
 
   Locus_Cutlass_Scorpion:
-    id:            6801
-    species:       scorpion
-    skill_list_id: 217
+    id:         6801
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -997,9 +999,9 @@ templates:
     content: rov
 
   Locus_Dire_Bat:
-    id:            6460
-    species:       bat
-    skill_list_id: 46
+    id:         6460
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1029,9 +1031,9 @@ templates:
     content: rov
 
   Locus_Hati:
-    id:            7058
-    species:       hound
-    skill_list_id: 143
+    id:         7058
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1063,7 +1065,7 @@ templates:
     id:            2388
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1093,7 +1095,7 @@ templates:
     id:            7059
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1133,9 +1135,9 @@ templates:
     content: rov
 
   Locus_Spartoi_Warrior:
-    id:            7060
-    species:       skeleton
-    skill_list_id: 227
+    id:         7060
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1168,7 +1170,7 @@ templates:
     display_name:  Thousand_Eyes_KRT
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -1200,7 +1202,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1235,10 +1237,10 @@ templates:
     content: rov
 
   Mouse_Bat_KRT:
-    id:            2763
-    display_name:  Mouse_Bat
-    species:       bat
-    skill_list_id: 46
+    id:           2763
+    display_name: Mouse_Bat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -1268,7 +1270,7 @@ templates:
     id:            6563
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1295,9 +1297,9 @@ templates:
         bone_chip: 0
 
   Nachzehrer_war:
-    id:            2797
-    species:       skeleton
-    skill_list_id: 227
+    id:         2797
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1323,10 +1325,10 @@ templates:
         bone_chip: 0
 
   Pey:
-    id:            3124
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         3124
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1344,9 +1346,9 @@ templates:
         type: [scripted]
 
   Plague_Bats:
-    id:            3152
-    species:       flock_bat
-    skill_list_id: 47
+    id:         3152
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1380,7 +1382,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1419,7 +1421,7 @@ templates:
     id:            3719
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1456,9 +1458,9 @@ templates:
         bone_chip: 0
 
   Spartoi_Warrior:
-    id:            3720
-    species:       skeleton
-    skill_list_id: 227
+    id:         3720
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1487,7 +1489,7 @@ templates:
     id:            3739
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1525,7 +1527,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1558,9 +1560,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Tomb_Bat:
-    id:            3942
-    species:       bat
-    skill_list_id: 46
+    id:         3942
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1595,7 +1597,7 @@ templates:
     species:       dark_wyrm
     type:          [notorious]
     spell_list_id: 57
-    skill_list_id: 391
+    skill_list:    vrtra_wyrm
     title:         vrtra_vanquisher
     attributes:
       combat:
@@ -1646,10 +1648,10 @@ templates:
           one_of: [damascus_ingot, divine_log, square_of_damascene_cloth, spool_of_malboro_fiber, behemoth_hide, vial_of_black_beetle_blood, piece_of_oxblood, lock_of_sirens_hair]
 
   Wind_Bats_KRT:
-    id:            4372
-    display_name:  Wind_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           4372
+    display_name: Wind_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club

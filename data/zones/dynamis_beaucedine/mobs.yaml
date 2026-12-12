@@ -3,9 +3,9 @@
 templates:
 
   Adamantking_Effigy:
-    id:            43
-    species:       quadav_statue
-    skill_list_id: 94
+    id:         43
+    species:    quadav_statue
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -41,10 +41,10 @@ templates:
           item:   one_byne_bill
 
   Adamantking_Image:
-    id:            5111
-    species:       quadav_statue
-    type:          [notorious]
-    skill_list_id: 94
+    id:         5111
+    species:    quadav_statue
+    type:       [notorious]
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -75,7 +75,7 @@ templates:
     species:       dynamis_ahriman
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 2110
+    skill_list:    dynamis_eye
     attributes:
       combat:
         skill: dagger
@@ -109,10 +109,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Arch_Angra_Mainyu:
-    id:            6093
-    species:       dynamis_ahriman
-    type:          [notorious]
-    skill_list_id: 2110
+    id:         6093
+    species:    dynamis_ahriman
+    type:       [notorious]
+    skill_list: dynamis_eye
     attributes:
       combat:
         skill: dagger
@@ -151,7 +151,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: staff
@@ -193,7 +193,7 @@ templates:
     id:            294
     species:       yagudo_statue
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -234,7 +234,7 @@ templates:
     species:       yagudo_statue
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -266,7 +266,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -315,7 +315,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -356,10 +356,10 @@ templates:
       steal: tukuku_whiteshell
 
   Bordox_Kittyback:
-    id:            508
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         508
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -402,7 +402,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -445,7 +445,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_sword
@@ -528,10 +528,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Cobraclaw_Buchzvotch:
-    id:            755
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         755
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -573,10 +573,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Dagourmarche:
-    id:            892
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         892
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       speed: 60
       combat:
@@ -604,10 +604,10 @@ templates:
           one_of: [attestation_of_bravery, attestation_of_fortitude, attestation_of_virtue]
 
   Dagourmarches_Avatar:
-    id:            1179
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         1179
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -625,10 +625,10 @@ templates:
         type: [scripted]
 
   Dagourmarches_Wyvern:
-    id:            893
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         893
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -651,7 +651,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -700,7 +700,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -741,10 +741,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Drakefeast_Wubmfub:
-    id:            1107
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2105
+    id:         1107
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_drg_nm
     attributes:
       combat:
         skill: polearm
@@ -785,10 +785,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Draklix_Scalecrust:
-    id:            1109
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         1109
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -827,10 +827,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Droprix_Granitepalms:
-    id:            1125
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1125
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: hand_to_hand
@@ -870,10 +870,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Elvaanlopper_Grokdok:
-    id:            1204
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         1204
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: dagger
@@ -914,10 +914,14 @@ templates:
       steal: ordelle_bronzepiece
 
   Fire_Pukis:
-    id:            1344
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2074
+    id:      1344
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -947,10 +951,10 @@ templates:
         chr: a
 
   Foo_Peku_the_Bloodcloak:
-    id:            1399
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         1399
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -994,7 +998,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: sword
@@ -1039,10 +1043,10 @@ templates:
       steal: one_byne_bill
 
   Galkarider_Retzpratz:
-    id:            1453
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         1453
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: katana
@@ -1087,7 +1091,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -1126,10 +1130,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   GoTyo_Magenapper:
-    id:            1784
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         1784
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: sword
@@ -1177,7 +1181,7 @@ templates:
     id:            1707
     species:       goblin_statue
     spell_list_id: 20
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -1219,7 +1223,7 @@ templates:
     species:       goblin_statue
     type:          [notorious]
     spell_list_id: 40
-    skill_list_id: 92
+    skill_list:    dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -1248,10 +1252,10 @@ templates:
         mp: 1000
 
   Goublefaupe:
-    id:            1774
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         1774
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       speed: 60
       combat:
@@ -1278,10 +1282,10 @@ templates:
           one_of: [attestation_of_glory, attestation_of_righteousness, attestation_of_force, attestation_of_invulnerability]
 
   GuKhu_Dukesniper:
-    id:            1857
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         1857
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_katana
@@ -1326,10 +1330,10 @@ templates:
       steal: one_byne_bill
 
   GuNha_Wallstormer:
-    id:            1858
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         1858
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -1373,10 +1377,10 @@ templates:
       steal: one_byne_bill
 
   Guu_Waji_the_Preacher:
-    id:            1853
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         1853
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -1419,7 +1423,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_katana
@@ -1464,7 +1468,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1546,10 +1550,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Humegutter_Adzjbadj:
-    id:            2005
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         2005
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: dagger
@@ -1592,7 +1596,7 @@ templates:
     id:            2019
     species:       hydra_fomor
     spell_list_id: 6
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -1627,7 +1631,7 @@ templates:
     id:            6486
     species:       dynamis_fomor
     spell_list_id: 6
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -1661,9 +1665,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Beastmaster:
-    id:            2020
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2020
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -1695,9 +1699,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Beastmaster_HI:
-    id:            6487
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6487
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -1734,7 +1738,7 @@ templates:
     id:            2021
     species:       hydra_fomor
     spell_list_id: 21
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: staff
@@ -1769,7 +1773,7 @@ templates:
     id:            6488
     species:       dynamis_fomor
     spell_list_id: 21
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: staff
@@ -1806,7 +1810,7 @@ templates:
     id:            2022
     species:       hydra_fomor
     spell_list_id: 5
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: scythe
@@ -1841,7 +1845,7 @@ templates:
     id:            6489
     species:       dynamis_fomor
     spell_list_id: 5
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: scythe
@@ -1875,9 +1879,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Dragoon:
-    id:            2023
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2023
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: polearm
@@ -1909,9 +1913,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Dragoon_HI:
-    id:            6490
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6490
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: polearm
@@ -1945,9 +1949,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Monk:
-    id:            2024
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2024
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -1980,9 +1984,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Monk_HI:
-    id:            6491
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6491
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -2020,7 +2024,7 @@ templates:
     id:            2025
     species:       hydra_fomor
     spell_list_id: 7
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: katana
@@ -2055,7 +2059,7 @@ templates:
     id:            6492
     species:       dynamis_fomor
     spell_list_id: 7
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: katana
@@ -2092,7 +2096,7 @@ templates:
     id:            2026
     species:       hydra_fomor
     spell_list_id: 4
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: great_sword
@@ -2127,7 +2131,7 @@ templates:
     id:            6493
     species:       dynamis_fomor
     spell_list_id: 4
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: great_sword
@@ -2161,9 +2165,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Ranger:
-    id:            2027
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2027
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -2195,9 +2199,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Ranger_HI:
-    id:            6494
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6494
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: axe
@@ -2234,7 +2238,7 @@ templates:
     id:            2028
     species:       hydra_fomor
     spell_list_id: 3
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -2269,7 +2273,7 @@ templates:
     id:            6495
     species:       dynamis_fomor
     spell_list_id: 3
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: sword
@@ -2303,9 +2307,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Samurai:
-    id:            2029
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2029
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_katana
@@ -2337,9 +2341,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Samurai_HI:
-    id:            6496
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6496
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_katana
@@ -2376,7 +2380,7 @@ templates:
     id:            2030
     species:       hydra_fomor
     spell_list_id: 141
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -2411,7 +2415,7 @@ templates:
     id:            6497
     species:       dynamis_fomor
     spell_list_id: 141
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -2445,9 +2449,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Thief:
-    id:            2034
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2034
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: dagger
@@ -2479,9 +2483,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Thief_HI:
-    id:            6498
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6498
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: dagger
@@ -2515,9 +2519,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Warrior:
-    id:            2035
-    species:       hydra_fomor
-    skill_list_id: 359
+    id:         2035
+    species:    hydra_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_axe
@@ -2548,9 +2552,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Warrior_HI:
-    id:            6499
-    species:       dynamis_fomor
-    skill_list_id: 359
+    id:         6499
+    species:    dynamis_fomor
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_axe
@@ -2586,7 +2590,7 @@ templates:
     id:            2036
     species:       hydra_fomor
     spell_list_id: 20
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -2621,7 +2625,7 @@ templates:
     id:            6500
     species:       dynamis_fomor
     spell_list_id: 20
-    skill_list_id: 359
+    skill_list:    fomor_2
     attributes:
       combat:
         skill: club
@@ -2655,10 +2659,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydras_Avatar:
-    id:            2031
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         2031
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -2683,7 +2687,7 @@ templates:
     species:       hound
     type:          [called]
     spell_list_id: 85
-    skill_list_id: 143
+    skill_list:    hound_2
     attributes:
       combat:
         skill: sword
@@ -2718,10 +2722,10 @@ templates:
         chr: a
 
   Hydras_Wyvern:
-    id:            2033
-    species:       blue_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         2033
+    species:    blue_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: polearm
@@ -2748,7 +2752,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_katana
@@ -2789,10 +2793,10 @@ templates:
       steal: ordelle_bronzepiece
 
   JiFhu_Infiltrator:
-    id:            2151
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         2151
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_katana
@@ -2837,10 +2841,10 @@ templates:
       steal: one_byne_bill
 
   JiKhu_Towercleaver:
-    id:            2153
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         2153
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_katana
@@ -2885,10 +2889,10 @@ templates:
       steal: one_byne_bill
 
   Knii_Hoqo_the_Bisector:
-    id:            2273
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         2273
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -2933,7 +2937,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -2978,7 +2982,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -3019,10 +3023,10 @@ templates:
       steal: tukuku_whiteshell
 
   Lockbuster_Zapdjipp:
-    id:            2429
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         2429
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: great_katana
@@ -3063,10 +3067,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Maa_Zaua_the_Wyrmkeeper:
-    id:            2466
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         2466
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -3109,7 +3113,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -3154,10 +3158,10 @@ templates:
       steal: one_byne_bill
 
   Mildaunegeux:
-    id:            2660
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         2660
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       speed: 60
       combat:
@@ -3185,10 +3189,10 @@ templates:
           one_of: [attestation_of_might, attestation_of_legerity, attestation_of_accuracy]
 
   Mithraslaver_Debhabob:
-    id:            2681
-    species:       dynamis_orc
-    type:          [notorious]
-    skill_list_id: 2104
+    id:         2681
+    species:    dynamis_orc
+    type:       [notorious]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: dagger
@@ -3229,10 +3233,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Moltenox_Stubthumbs:
-    id:            2728
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         2728
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -3274,7 +3278,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: club
@@ -3317,7 +3321,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword
@@ -3366,7 +3370,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: sword
@@ -3411,10 +3415,10 @@ templates:
       steal: one_byne_bill
 
   Nee_Huxa_the_Judgmental:
-    id:            2818
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         2818
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -3459,7 +3463,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: katana
@@ -3504,10 +3508,14 @@ templates:
       steal: one_byne_bill
 
   Petro_Pukis:
-    id:            3122
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2077
+    id:      3122
+    species: dragon
+    type:    [notorious]
+    skills:
+      - petro_eyes
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
     attributes:
       combat:
         skill: staff
@@ -3579,10 +3587,14 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Poison_Pukis:
-    id:            3167
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2075
+    id:      3167
+    species: dragon
+    type:    [notorious]
+    skills:
+      - poison_breath_dragon_1 # Poison Breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -3616,7 +3628,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -3658,10 +3670,10 @@ templates:
       steal: tukuku_whiteshell
 
   Quiebitiel:
-    id:            3289
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         3289
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       speed: 60
       combat:
@@ -3717,10 +3729,10 @@ templates:
         mp: 8000
 
   Routsix_Rubbertendon:
-    id:            3399
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3399
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: axe
@@ -3763,7 +3775,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: great_sword
@@ -3802,10 +3814,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Ryy_Qihi_the_Idolrobber:
-    id:            3423
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         3423
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -3849,7 +3861,7 @@ templates:
     id:            3548
     species:       orc_statue
     spell_list_id: 21
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -3886,10 +3898,10 @@ templates:
           item:   ordelle_bronzepiece
 
   Shisox_Widebrow:
-    id:            3606
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3606
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -3932,7 +3944,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: axe
@@ -3973,10 +3985,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Slinkix_Trufflesniff:
-    id:            3671
-    species:       dynamis_goblin
-    type:          [notorious]
-    skill_list_id: 373
+    id:         3671
+    species:    dynamis_goblin
+    type:       [notorious]
+    skill_list: dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -4015,10 +4027,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   SoGho_Adderhandler:
-    id:            3715
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         3715
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -4063,10 +4075,10 @@ templates:
       steal: one_byne_bill
 
   SoZho_Metalbender:
-    id:            3717
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:         3717
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -4111,10 +4123,10 @@ templates:
       steal: one_byne_bill
 
   Soo_Jopo_the_Fiendking:
-    id:            3702
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         3702
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -4159,7 +4171,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -4204,7 +4216,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -4247,7 +4259,7 @@ templates:
     species:       dynamis_quadav
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 705
+    skill_list:    dynamis_quadav_nm
     attributes:
       combat:
         skill: dagger
@@ -4292,10 +4304,10 @@ templates:
       steal: one_byne_bill
 
   Taquede:
-    id:            6094
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         6094
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       combat:
         skill: scythe
@@ -4336,10 +4348,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Taquedes_Wyvern:
-    id:            2169
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         2169
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: polearm
@@ -4367,7 +4379,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: axe
@@ -4412,7 +4424,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: sword
@@ -4455,7 +4467,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -4499,7 +4511,7 @@ templates:
     id:            4133
     species:       dynamis_goblin
     spell_list_id: 20
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -4533,9 +4545,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ambusher:
-    id:            4134
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4134
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -4572,7 +4584,7 @@ templates:
     id:            4135
     species:       dynamis_orc
     spell_list_id: 20
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -4613,7 +4625,7 @@ templates:
     id:            4136
     species:       dynamis_goblin
     spell_list_id: 4
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -4652,7 +4664,7 @@ templates:
     id:            4137
     species:       dynamis_yagudo
     spell_list_id: 7
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -4693,7 +4705,7 @@ templates:
     id:            4138
     species:       dynamis_orc
     spell_list_id: 7
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: katana
@@ -4733,9 +4745,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Beasttender:
-    id:            4139
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4139
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: axe
@@ -4777,7 +4789,7 @@ templates:
     id:            4140
     species:       dynamis_orc
     spell_list_id: 6
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -4820,7 +4832,7 @@ templates:
     id:            4141
     species:       dynamis_yagudo
     spell_list_id: 6
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -4861,7 +4873,7 @@ templates:
     id:            4142
     species:       dynamis_quadav
     spell_list_id: 20
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -4901,7 +4913,7 @@ templates:
     id:            4143
     species:       dynamis_quadav
     spell_list_id: 4
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -4943,7 +4955,7 @@ templates:
     id:            4144
     species:       dynamis_orc
     spell_list_id: 141
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: club
@@ -4981,9 +4993,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Dragontamer:
-    id:            4649
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4649
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -5019,9 +5031,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Drakekeeper:
-    id:            4146
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4146
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: sword
@@ -5062,7 +5074,7 @@ templates:
     id:            4147
     species:       dynamis_goblin
     spell_list_id: 3
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -5101,7 +5113,7 @@ templates:
     id:            4148
     species:       dynamis_yagudo
     spell_list_id: 4
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -5143,7 +5155,7 @@ templates:
     species:       dynamis_ahriman
     type:          [notorious]
     spell_list_id: 11
-    skill_list_id: 2110
+    skill_list:    dynamis_eye
     attributes:
       combat:
         skill: staff
@@ -5174,9 +5186,9 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Footsoldier:
-    id:            4150
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4150
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -5215,9 +5227,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Grappler:
-    id:            4151
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4151
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -5256,9 +5268,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Gutslasher:
-    id:            4152
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4152
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -5298,9 +5310,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Hatamoto:
-    id:            4153
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4153
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: scythe
@@ -5339,9 +5351,9 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Hawker:
-    id:            4154
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4154
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -5384,7 +5396,7 @@ templates:
     id:            4155
     species:       dynamis_goblin
     spell_list_id: 7
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -5420,9 +5432,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Impaler:
-    id:            4156
-    species:       dynamis_orc
-    skill_list_id: 2103
+    id:         4156
+    species:    dynamis_orc
+    skill_list: dynamis_orc_drg
     attributes:
       combat:
         skill: polearm
@@ -5466,7 +5478,7 @@ templates:
     id:            4157
     species:       dynamis_yagudo
     spell_list_id: 5
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -5507,7 +5519,7 @@ templates:
     id:            4158
     species:       dynamis_quadav
     spell_list_id: 7
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: great_axe
@@ -5546,9 +5558,9 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Liberator:
-    id:            4159
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4159
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -5589,7 +5601,7 @@ templates:
     id:            4160
     species:       dynamis_goblin
     spell_list_id: 6
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -5625,9 +5637,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Mason:
-    id:            4161
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4161
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -5667,7 +5679,7 @@ templates:
     id:            4162
     species:       dynamis_orc
     spell_list_id: 21
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -5705,9 +5717,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Militant:
-    id:            4163
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4163
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -5746,7 +5758,7 @@ templates:
     id:            4164
     species:       dynamis_quadav
     spell_list_id: 6
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -5788,7 +5800,7 @@ templates:
     id:            4165
     species:       dynamis_orc
     spell_list_id: 5
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -5831,7 +5843,7 @@ templates:
     id:            4166
     species:       dynamis_goblin
     spell_list_id: 141
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -5865,9 +5877,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Ogresoother:
-    id:            4167
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4167
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: axe
@@ -5908,7 +5920,7 @@ templates:
     id:            4168
     species:       dynamis_yagudo
     spell_list_id: 141
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -5945,9 +5957,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Partisan:
-    id:            4169
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4169
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: polearm
@@ -5985,9 +5997,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Pathfinder:
-    id:            4170
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4170
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -6023,9 +6035,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Persecutor:
-    id:            4171
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4171
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -6063,9 +6075,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Pillager:
-    id:            4172
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4172
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: dagger
@@ -6105,9 +6117,9 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Pitfighter:
-    id:            4173
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4173
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -6141,9 +6153,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Predator:
-    id:            4174
-    species:       dynamis_orc
-    skill_list_id: 2102
+    id:         4174
+    species:    dynamis_orc
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -6184,7 +6196,7 @@ templates:
     id:            4175
     species:       dynamis_yagudo
     spell_list_id: 21
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -6223,7 +6235,7 @@ templates:
     id:            4176
     species:       dynamis_yagudo
     spell_list_id: 20
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -6262,7 +6274,7 @@ templates:
     id:            4177
     species:       dynamis_quadav
     spell_list_id: 3
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -6301,9 +6313,9 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Purloiner:
-    id:            4178
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4178
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -6341,9 +6353,9 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Ronin:
-    id:            4179
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4179
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -6379,9 +6391,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Salvager:
-    id:            4180
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4180
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -6417,9 +6429,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Sentinel:
-    id:            4181
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4181
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -6459,7 +6471,7 @@ templates:
     id:            4182
     species:       dynamis_goblin
     spell_list_id: 21
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: club
@@ -6493,9 +6505,9 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Skirmisher:
-    id:            4183
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4183
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -6532,9 +6544,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Smithy:
-    id:            4184
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4184
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: axe
@@ -6572,7 +6584,7 @@ templates:
     id:            4191
     species:       dynamis_quadav
     spell_list_id: 21
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -6611,7 +6623,7 @@ templates:
     id:            4192
     species:       dynamis_goblin
     spell_list_id: 5
-    skill_list_id: 2108
+    skill_list:    dynamis_goblin
     attributes:
       combat:
         skill: sword
@@ -6650,7 +6662,7 @@ templates:
     id:            4193
     species:       dynamis_orc
     spell_list_id: 4
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: polearm
@@ -6693,7 +6705,7 @@ templates:
     id:            4194
     species:       dynamis_quadav
     spell_list_id: 141
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -6732,7 +6744,7 @@ templates:
     id:            4195
     species:       dynamis_orc
     spell_list_id: 3
-    skill_list_id: 2102
+    skill_list:    dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -6775,7 +6787,7 @@ templates:
     id:            4196
     species:       dynamis_quadav
     spell_list_id: 5
-    skill_list_id: 2107
+    skill_list:    dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -6814,9 +6826,9 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Vindicator:
-    id:            4197
-    species:       dynamis_quadav
-    skill_list_id: 2107
+    id:         4197
+    species:    dynamis_quadav
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: scythe
@@ -6857,7 +6869,7 @@ templates:
     id:            4198
     species:       dynamis_yagudo
     spell_list_id: 3
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -6895,9 +6907,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Welldigger:
-    id:            4199
-    species:       dynamis_goblin
-    skill_list_id: 2108
+    id:         4199
+    species:    dynamis_goblin
+    skill_list: dynamis_goblin
     attributes:
       combat:
         skill: dagger
@@ -6933,10 +6945,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguards_Avatar:
-    id:            4185
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         4185
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -6958,7 +6970,7 @@ templates:
     species:       bird
     type:          [called]
     spell_list_id: 52
-    skill_list_id: 55
+    skill_list:    bird
     attributes:
       combat:
         skill: dagger
@@ -6996,7 +7008,7 @@ templates:
     species:       hecteye
     type:          [called]
     spell_list_id: 51
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -7034,7 +7046,7 @@ templates:
     species:       scorpion
     type:          [called]
     spell_list_id: 53
-    skill_list_id: 217
+    skill_list:    scorpion
     attributes:
       combat:
         skill: sword
@@ -7070,7 +7082,7 @@ templates:
     species:       slime
     type:          [called]
     spell_list_id: 54
-    skill_list_id: 229
+    skill_list:    slime_2
     attributes:
       combat:
         skill: scythe
@@ -7103,10 +7115,10 @@ templates:
         chr: a
 
   Vanguards_Wyvern:
-    id:            4190
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         4190
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -7128,10 +7140,10 @@ templates:
         hp: 2400
 
   Velosareon:
-    id:            4219
-    species:       dynamis_fomor
-    type:          [notorious]
-    skill_list_id: 359
+    id:         4219
+    species:    dynamis_fomor
+    type:       [notorious]
+    skill_list: fomor_2
     attributes:
       speed: 60
       combat:
@@ -7163,7 +7175,7 @@ templates:
     species:       orc_statue
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -7195,7 +7207,7 @@ templates:
     species:       dynamis_goblin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 373
+    skill_list:    dynamis_goblin_nm
     attributes:
       combat:
         skill: dagger
@@ -7234,10 +7246,14 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Wind_Pukis:
-    id:            4351
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2076
+    id:      4351
+    species: dragon
+    type:    [notorious]
+    skills:
+      - wind_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
     attributes:
       combat:
         skill: staff
@@ -7271,7 +7287,7 @@ templates:
     species:       dynamis_orc
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 2104
+    skill_list:    dynamis_orc_nm
     attributes:
       combat:
         skill: great_axe
@@ -7312,10 +7328,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Xaa_Chau_the_Roctalon:
-    id:            4391
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         4391
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: club
@@ -7361,7 +7377,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: axe

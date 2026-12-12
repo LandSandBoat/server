@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -36,9 +35,9 @@ templates:
           item:   wind_cluster
 
   Aqueduct_Spider:
-    id:            4531
-    species:       spider
-    skill_list_id: 236
+    id:         4531
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -65,7 +64,7 @@ templates:
     species:       skeleton
     type:          [event]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -86,10 +85,10 @@ templates:
         hp: 300
 
   Azren_Kuguza:
-    id:            315
-    species:       skeleton
-    type:          [event]
-    skill_list_id: 227
+    id:         315
+    species:    skeleton
+    type:       [event]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -109,10 +108,10 @@ templates:
         hp: 300
 
   Balor:
-    id:            333
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 2098
+    id:         333
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_one_handed
     attributes:
       combat:
         skill: dagger
@@ -142,7 +141,7 @@ templates:
     display_name:  Blubber_Eyes_PX
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -173,7 +172,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2098
+    skill_list:    fomor_one_handed
     attributes:
       combat:
         skill: sword
@@ -202,7 +201,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -236,7 +234,7 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -275,7 +273,7 @@ templates:
     id:            1380
     species:       fomor
     spell_list_id: 6
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -303,9 +301,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Beastmaster:
-    id:            1381
-    species:       fomor
-    skill_list_id: 115
+    id:         1381
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: axe
@@ -336,7 +334,7 @@ templates:
     id:            1382
     species:       fomor
     spell_list_id: 21
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: club
@@ -367,7 +365,7 @@ templates:
     id:            1383
     species:       fomor
     spell_list_id: 5
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: scythe
@@ -395,9 +393,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Dragoon:
-    id:            1384
-    species:       fomor
-    skill_list_id: 115
+    id:         1384
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -425,9 +423,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Monk:
-    id:            1385
-    species:       fomor
-    skill_list_id: 115
+    id:         1385
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -459,7 +457,7 @@ templates:
     id:            1386
     species:       fomor
     spell_list_id: 7
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: katana
@@ -492,7 +490,7 @@ templates:
     id:            1387
     species:       fomor
     spell_list_id: 4
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -520,9 +518,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Ranger:
-    id:            1388
-    species:       fomor
-    skill_list_id: 115
+    id:         1388
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -554,10 +552,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Ranger_Large:
-    id:            7284
-    display_name:  Fomor_Ranger
-    species:       fomor
-    skill_list_id: 115
+    id:           7284
+    display_name: Fomor_Ranger
+    species:      fomor
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: dagger
@@ -593,7 +591,7 @@ templates:
     id:            1389
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -621,9 +619,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Samurai:
-    id:            1390
-    species:       fomor
-    skill_list_id: 115
+    id:         1390
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: great_katana
@@ -656,7 +654,7 @@ templates:
     id:            1391
     species:       fomor
     spell_list_id: 34
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: staff
@@ -684,9 +682,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Thief:
-    id:            1397
-    species:       fomor
-    skill_list_id: 115
+    id:         1397
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -717,9 +715,9 @@ templates:
           item:   sacrarium_chest_key
 
   Fomor_Warrior:
-    id:            1398
-    species:       fomor
-    skill_list_id: 115
+    id:         1398
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: great_axe
@@ -745,9 +743,9 @@ templates:
           item:   revival_tree_root
 
   Fomors_Avatar:
-    id:            1392
-    species:       carbuncle
-    skill_list_id: 34
+    id:         1392
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -762,10 +760,10 @@ templates:
         type: [scripted]
 
   Fomors_Bats_Sacrarium:
-    id:            7347
-    display_name:  Fomors_Bats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7347
+    display_name: Fomors_Bats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -787,7 +785,6 @@ templates:
     id:            1395
     species:       earth_elemental
     spell_list_id: 21
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -810,7 +807,6 @@ templates:
     display_name:  Fomors_Elemental
     species:       earth_elemental
     spell_list_id: 21
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -831,9 +827,9 @@ templates:
         hp: 790
 
   Fomors_Wyvern:
-    id:            1396
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:         1396
+    species:    blue_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -854,7 +850,7 @@ templates:
     id:            1481
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -883,10 +879,10 @@ templates:
         hecteyes_eye: 0
 
   Greater_Gaylas_Sacrarium:
-    id:            7346
-    display_name:  Greater_Gaylas
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7346
+    display_name: Greater_Gaylas
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -921,7 +917,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2098
+    skill_list:    fomor_one_handed
     attributes:
       combat:
         skill: sword
@@ -951,7 +947,7 @@ templates:
     species:       corse
     type:          [notorious, event]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: club
@@ -984,7 +980,7 @@ templates:
     id:            2407
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1011,10 +1007,16 @@ templates:
         bone_chip: 0
 
   Lobais:
-    id:            2427
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 2099
+    id:      2427
+    species: fomor
+    type:    [notorious]
+    skills:
+      - grim_halo
+      - netherspikes
+      - carnal_nightmare
+      - aegis_schism
+      - dancing_chains
+      - barbed_crescent
     attributes:
       combat:
         skill: staff
@@ -1040,10 +1042,10 @@ templates:
           item:   swift_belt
 
   Luaith:
-    id:            2444
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 2098
+    id:         2444
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_one_handed
     attributes:
       combat:
         skill: dagger
@@ -1069,10 +1071,10 @@ templates:
           item:   swift_belt
 
   Mariselles_Pupil:
-    id:            2566
-    species:       ghost
-    type:          [notorious]
-    skill_list_id: 121
+    id:         2566
+    species:    ghost
+    type:       [notorious]
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1094,9 +1096,9 @@ templates:
         hp: 1000
 
   Mummy:
-    id:            2770
-    species:       skeleton
-    skill_list_id: 227
+    id:         2770
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1124,7 +1126,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1148,9 +1150,9 @@ templates:
         mp: 5000
 
   Stegotaur_S:
-    id:            6638
-    species:       taurus
-    skill_list_id: 240
+    id:         6638
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -1181,9 +1183,9 @@ templates:
         demon_horn:  0
 
   Teratotaur:
-    id:            3880
-    species:       taurus
-    skill_list_id: 240
+    id:         3880
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -1218,7 +1220,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1251,7 +1252,7 @@ templates:
     id:            4112
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff

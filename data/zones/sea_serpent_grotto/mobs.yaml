@@ -7,7 +7,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -44,10 +44,10 @@ templates:
       steal: gold_beastcoin
 
   Bakunawa:
-    id:            6887
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         6887
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -69,11 +69,11 @@ templates:
         type: [scripted]
 
   Big_Jaw_fished:
-    id:            417
-    display_name:  Big_Jaw
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           417
+    display_name: Big_Jaw
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -95,10 +95,10 @@ templates:
         handful_of_fish_scales:  0
 
   Bigclaw_aggro:
-    id:            413
-    display_name:  Bigclaw
-    species:       crab
-    skill_list_id: 77
+    id:           413
+    display_name: Bigclaw
+    species:      crab
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -129,11 +129,11 @@ templates:
         crab_shell:              0
 
   Bigclaw_fished:
-    id:            1268
-    display_name:  Bigclaw
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           1268
+    display_name: Bigclaw
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -168,7 +168,7 @@ templates:
     display_name:  Blubber_Eyes_PX
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -197,9 +197,9 @@ templates:
         hecteyes_eye: 0
 
   Bog_Sahagin:
-    id:            488
-    species:       blue_sahagin
-    skill_list_id: 712
+    id:         488
+    species:    blue_sahagin
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -240,9 +240,9 @@ templates:
         coral_butterfly: 0
 
   Brook_Sahagin:
-    id:            541
-    species:       blue_sahagin
-    skill_list_id: 712
+    id:         541
+    species:    blue_sahagin
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -283,10 +283,10 @@ templates:
         coral_butterfly: 0
 
   Charybdis:
-    id:            698
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         698
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -321,7 +321,7 @@ templates:
     id:            752
     species:       yellow_sahagin
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -372,7 +372,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -406,9 +406,9 @@ templates:
       steal: gold_beastcoin
 
   Delta_Sahagin:
-    id:            965
-    species:       blue_sahagin
-    skill_list_id: 712
+    id:         965
+    species:    blue_sahagin
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -453,7 +453,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -495,9 +495,9 @@ templates:
           one_of: [scroll_of_herculean_etude, scroll_of_uncanny_etude, scroll_of_vital_etude, scroll_of_swift_etude, scroll_of_sage_etude, scroll_of_logical_etude, scroll_of_bewitching_etude]
 
   Devil_Manta:
-    id:            1018
-    species:       sea_monk
-    skill_list_id: 218
+    id:         1018
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -524,9 +524,9 @@ templates:
         seashell: 0
 
   Dire_Bat_UDT_TC_SSG:
-    id:            6456
-    species:       bat
-    skill_list_id: 46
+    id:         6456
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -561,7 +561,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -596,7 +596,7 @@ templates:
     id:            1511
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -631,9 +631,9 @@ templates:
         bone_chip: 0
 
   Ghast_war:
-    id:            6549
-    species:       skeleton
-    skill_list_id: 227
+    id:         6549
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -667,10 +667,10 @@ templates:
         bone_chip: 0
 
   Glyryvilu:
-    id:            1626
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         1626
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -690,9 +690,9 @@ templates:
         hp: 5750
 
   Greatclaw:
-    id:            1799
-    species:       crab
-    skill_list_id: 77
+    id:         1799
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -722,9 +722,9 @@ templates:
         crab_shell:              0
 
   Grotto_Pugil:
-    id:            1826
-    species:       pugil
-    skill_list_id: 197
+    id:         1826
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -751,9 +751,9 @@ templates:
         handful_of_fish_scales:  0
 
   Ironshell:
-    id:            2099
-    species:       crab
-    skill_list_id: 77
+    id:         2099
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -782,10 +782,10 @@ templates:
         crab_shell:              0
 
   Kanavid:
-    id:            6888
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         6888
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -808,7 +808,7 @@ templates:
     id:            2317
     species:       yellow_sahagin
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -852,7 +852,7 @@ templates:
     id:            2321
     species:       yellow_sahagin
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -884,9 +884,9 @@ templates:
         coral_butterfly: 0
 
   Marsh_Sahagin:
-    id:            2581
-    species:       blue_sahagin
-    skill_list_id: 213
+    id:         2581
+    species:    blue_sahagin
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -925,10 +925,10 @@ templates:
       steal: mythril_beastcoin
 
   Masan:
-    id:            2584
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         2584
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -959,10 +959,10 @@ templates:
           item:   vial_of_beastman_blood
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -994,7 +994,7 @@ templates:
     id:            6390
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -1023,10 +1023,10 @@ templates:
         hecteyes_eye: 0
 
   Mousse_SSG:
-    id:            2764
-    display_name:  Mousse
-    species:       slime
-    skill_list_id: 229
+    id:           2764
+    display_name: Mousse
+    species:      slime
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -1051,10 +1051,10 @@ templates:
         vial_of_slime_oil: 0
 
   Mouu_the_Waverider:
-    id:            2765
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 712
+    id:         2765
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -1093,7 +1093,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1124,9 +1124,9 @@ templates:
           item:   revival_tree_root
 
   Nightmare_Bats_NM_SSG:
-    id:            6432
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6432
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: axe
@@ -1162,7 +1162,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -1203,10 +1203,10 @@ templates:
           item:   minstrels_coat
 
   Ocean_Sahagin:
-    id:            2938
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 712
+    id:         2938
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -1237,9 +1237,9 @@ templates:
       steal: platinum_beastcoin
 
   Ooze:
-    id:            2987
-    species:       slime
-    skill_list_id: 229
+    id:         2987
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1266,10 +1266,10 @@ templates:
         vial_of_slime_oil: 0
 
   Pahh_the_Gullcaller:
-    id:            3084
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 712
+    id:         3084
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -1301,9 +1301,9 @@ templates:
           item:   quus
 
   Pond_Sahagin:
-    id:            3174
-    species:       blue_sahagin
-    skill_list_id: 213
+    id:         3174
+    species:    blue_sahagin
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -1335,10 +1335,10 @@ templates:
         coral_butterfly: 0
 
   Qull_the_Shellbuster:
-    id:            3291
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 213
+    id:         3291
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -1371,9 +1371,9 @@ templates:
           item:   quus
 
   Razorjaw_Pugil:
-    id:            3336
-    species:       pugil
-    skill_list_id: 197
+    id:         3336
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1403,7 +1403,7 @@ templates:
     id:            3369
     species:       yellow_sahagin
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -1441,7 +1441,7 @@ templates:
     id:            3374
     species:       yellow_sahagin
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -1476,9 +1476,9 @@ templates:
         coral_butterfly: 0
 
   Robber_Crab_SSG:
-    id:            6368
-    species:       crab
-    skill_list_id: 77
+    id:         6368
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1509,9 +1509,9 @@ templates:
         crab_shell:              0
 
   Rock_Crab:
-    id:            3377
-    species:       crab
-    skill_list_id: 77
+    id:         3377
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1543,11 +1543,11 @@ templates:
         crab_shell:              0
 
   Rock_Crab_fished:
-    id:            6777
-    display_name:  Rock_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6777
+    display_name: Rock_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1579,9 +1579,9 @@ templates:
         crab_shell:              0
 
   Royal_Leech:
-    id:            3406
-    species:       leech
-    skill_list_id: 172
+    id:         3406
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1610,9 +1610,9 @@ templates:
         vial_of_bird_blood:     0
 
   Sahagin_Parasite:
-    id:            3440
-    species:       leech
-    skill_list_id: 172
+    id:         3440
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1641,10 +1641,10 @@ templates:
         vial_of_bird_blood:     0
 
   Sahagins_Wyvern:
-    id:            3442
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         3442
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1660,9 +1660,9 @@ templates:
         type: [scripted]
 
   Sea_Bonze:
-    id:            3519
-    species:       sea_monk
-    skill_list_id: 218
+    id:         3519
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -1687,10 +1687,10 @@ templates:
         seashell: 0
 
   Sea_Hog:
-    id:            3521
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         3521
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1724,7 +1724,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -1750,9 +1750,9 @@ templates:
           item:   mermaid_tail
 
   Shore_Sahagin:
-    id:            3609
-    species:       blue_sahagin
-    skill_list_id: 213
+    id:         3609
+    species:    blue_sahagin
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -1787,7 +1787,7 @@ templates:
     id:            3743
     species:       yellow_sahagin
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -1819,11 +1819,11 @@ templates:
         coral_butterfly: 0
 
   Stygian_Pugil_fished:
-    id:            6768
-    display_name:  Stygian_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6768
+    display_name: Stygian_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1848,7 +1848,7 @@ templates:
     id:            3822
     species:       yellow_sahagin
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -1892,7 +1892,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1922,10 +1921,10 @@ templates:
           item:   lightning_cluster
 
   Undead_Bats_SSG:
-    id:            4406
-    display_name:  Undead_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           4406
+    display_name: Undead_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1954,9 +1953,9 @@ templates:
         bat_wing: 0
 
   Vampire_Bat:
-    id:            4127
-    species:       bat
-    skill_list_id: 46
+    id:         4127
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1986,10 +1985,10 @@ templates:
         bat_wing: 0
 
   Voll_the_Sharkfinned:
-    id:            4250
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 213
+    id:         4250
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -2026,7 +2025,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -2056,9 +2054,9 @@ templates:
           item:   water_cluster
 
   Water_Leaper:
-    id:            4311
-    species:       pugil
-    skill_list_id: 197
+    id:         4311
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -2078,10 +2076,10 @@ templates:
         hp: 10000
 
   Worr_the_Clawfisted:
-    id:            4377
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 213
+    id:         4377
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -2118,7 +2116,7 @@ templates:
     species:       blue_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -2156,7 +2154,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -2203,10 +2201,10 @@ templates:
       steal: gold_beastcoin
 
   Zuug_the_Shoreleaper:
-    id:            4525
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 712
+    id:         4525
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm

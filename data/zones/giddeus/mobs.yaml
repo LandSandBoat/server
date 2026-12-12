@@ -3,10 +3,10 @@
 templates:
 
   Digger_Wasp_aggro:
-    id:            6071
-    display_name:  Digger_Wasp
-    species:       yellow_bee
-    skill_list_id: 48
+    id:           6071
+    display_name: Digger_Wasp
+    species:      yellow_bee
+    skill_list:   bee
     attributes:
       combat:
         skill: dagger
@@ -44,7 +44,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -81,7 +81,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -120,7 +120,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -146,9 +146,9 @@ templates:
           item:   aspir_knife
 
   Giant_Pugil:
-    id:            1535
-    species:       pugil
-    skill_list_id: 197
+    id:         1535
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -173,9 +173,9 @@ templates:
         handful_of_fish_scales:  0
 
   Giddeus_Bee:
-    id:            1543
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         1543
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -206,9 +206,9 @@ templates:
         pot_of_honey:  0
 
   Giddeus_Pugil:
-    id:            1544
-    species:       pugil
-    skill_list_id: 197
+    id:         1544
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -236,7 +236,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -271,7 +271,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -299,11 +299,11 @@ templates:
             hunters_longbow: 15
 
   Land_Pugil_fished:
-    id:            6764
-    display_name:  Land_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6764
+    display_name: Land_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -328,10 +328,10 @@ templates:
         handful_of_fish_scales:  0
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -356,11 +356,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -384,11 +384,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pugil_fished:
-    id:            6773
-    display_name:  Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6773
+    display_name: Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -416,7 +416,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -450,7 +450,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -474,7 +474,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -508,7 +508,7 @@ templates:
     id:            4405
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -551,9 +551,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Initiate:
-    id:            4426
-    species:       yagudo
-    skill_list_id: 270
+    id:         4426
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -589,10 +589,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Lookout:
-    id:            7499
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 270
+    id:         7499
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -613,7 +613,7 @@ templates:
     id:            4432
     species:       yagudo
     spell_list_id: 30
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: great_axe
@@ -651,9 +651,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Persecutor:
-    id:            4439
-    species:       yagudo
-    skill_list_id: 270
+    id:         4439
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -696,7 +696,7 @@ templates:
     id:            4441
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -741,7 +741,7 @@ templates:
     id:            4444
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -790,7 +790,7 @@ templates:
     id:            4448
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -832,7 +832,7 @@ templates:
     id:            4456
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -870,9 +870,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Votary:
-    id:            4459
-    species:       yagudo
-    skill_list_id: 270
+    id:         4459
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -918,7 +918,6 @@ templates:
     id:            4454
     species:       air_elemental
     spell_list_id: 21
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -941,7 +940,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger

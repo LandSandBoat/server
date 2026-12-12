@@ -3,9 +3,9 @@
 templates:
 
   Acuex:
-    id:            5076
-    species:       acuex
-    skill_list_id: 345
+    id:         5076
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -29,7 +29,6 @@ templates:
     species:       byrgen
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -48,9 +47,9 @@ templates:
         type: [scripted]
 
   Asperous_Marolith:
-    id:            5073
-    species:       marolith
-    skill_list_id: 347
+    id:         5073
+    species:    marolith
+    skill_list: marolith
     attributes:
       combat:
         skill: club
@@ -69,9 +68,9 @@ templates:
         respawn: 300
 
   Balas_Bats:
-    id:            6443
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6443
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -115,10 +114,10 @@ templates:
         mp:  5000
 
   Bloodmoon_Umbril:
-    id:            6704
-    species:       umbril
-    type:          [notorious]
-    skill_list_id: 468
+    id:         6704
+    species:    umbril
+    type:       [notorious]
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -143,9 +142,9 @@ templates:
         respawn: 300
 
   Coagulum_Acuex:
-    id:            6383
-    species:       acuex
-    skill_list_id: 345
+    id:         6383
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -162,10 +161,9 @@ templates:
         respawn: 300
 
   Crepuscular_Worm:
-    id:            5067
-    species:       worm
-    roam:          [worm]
-    skill_list_id: 276
+    id:      5067
+    species: worm
+    roam:    [worm]
     attributes:
       combat:
         skill: great_axe
@@ -179,9 +177,9 @@ templates:
         respawn: 300
 
   Drearyeyed_Bat:
-    id:            6444
-    species:       bat
-    skill_list_id: 46
+    id:         6444
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -197,9 +195,9 @@ templates:
         respawn: 300
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -216,9 +214,9 @@ templates:
         respawn: 300
 
   Flatus_Acuex:
-    id:            5068
-    species:       acuex
-    skill_list_id: 345
+    id:         5068
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -235,9 +233,9 @@ templates:
         respawn: 300
 
   Foreboding_Funguar:
-    id:            5077
-    species:       funguar
-    skill_list_id: 116
+    id:         5077
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -254,10 +252,10 @@ templates:
         respawn: 300
 
   Frightful_Funguar:
-    id:            4753
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         4753
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -276,9 +274,9 @@ templates:
         hp: 12000
 
   Fuliginous_Mandragora:
-    id:            5074
-    species:       korrigan
-    skill_list_id: 178
+    id:         5074
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -295,10 +293,10 @@ templates:
         respawn: 300
 
   Fulvous_Bats:
-    id:            5476
-    species:       flock_bat
-    type:          [notorious]
-    skill_list_id: 47
+    id:         5476
+    species:    flock_bat
+    type:       [notorious]
+    skill_list: bats
     attributes:
       combat:
         skill: axe
@@ -316,9 +314,9 @@ templates:
         respawn: 300
 
   Grossular_Bat:
-    id:            5080
-    species:       bat
-    skill_list_id: 46
+    id:         5080
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -336,9 +334,9 @@ templates:
         respawn: 300
 
   Hefty_Marolith:
-    id:            6601
-    species:       marolith
-    skill_list_id: 347
+    id:         6601
+    species:    marolith
+    skill_list: marolith
     attributes:
       combat:
         skill: club
@@ -357,9 +355,9 @@ templates:
         respawn: 300
 
   Igneous_Clot:
-    id:            5075
-    species:       clot
-    skill_list_id: 66
+    id:         5075
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -375,9 +373,9 @@ templates:
         respawn: 300
 
   Invidious_Lizard:
-    id:            5070
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         5070
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -414,10 +412,10 @@ templates:
         hp: 20000
 
   Livid_Umbril:
-    id:            5066
-    species:       umbril
-    type:          [notorious]
-    skill_list_id: 337
+    id:         5066
+    species:    umbril
+    type:       [notorious]
+    skill_list: quadav_nm
     attributes:
       combat:
         skill: staff
@@ -442,9 +440,9 @@ templates:
         respawn: 300
 
   Moist_Funguar:
-    id:            4764
-    species:       funguar
-    skill_list_id: 116
+    id:         4764
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -465,9 +463,9 @@ templates:
         mp:  5000
 
   Moldmouth_Attercop:
-    id:            6338
-    species:       spider
-    skill_list_id: 236
+    id:         6338
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -484,10 +482,10 @@ templates:
         respawn: 300
 
   Molten_Clot:
-    id:            4761
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 66
+    id:         4761
+    species:    clot
+    type:       [notorious]
+    skill_list: clot
     attributes:
       combat:
         skill: club
@@ -524,9 +522,8 @@ templates:
         mp:  1000
 
   Obstinate_Clot:
-    id:            6807
-    species:       clot
-    skill_list_id: 67
+    id:      6807
+    species: clot
     attributes:
       combat:
         skill: club
@@ -546,7 +543,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -567,9 +564,9 @@ templates:
         hp: 12000
 
   Pallid_Funguar:
-    id:            5065
-    species:       funguar
-    skill_list_id: 116
+    id:         5065
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -586,10 +583,10 @@ templates:
         respawn: 300
 
   Plodding_Funguar:
-    id:            6806
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         6806
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -623,9 +620,9 @@ templates:
         respawn: 300
 
   Putrid_Acuex:
-    id:            4765
-    species:       acuex
-    skill_list_id: 345
+    id:         4765
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -645,10 +642,10 @@ templates:
         mp: 5000
 
   Putrid_Funguar:
-    id:            4759
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         4759
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -667,10 +664,10 @@ templates:
         hp: 10000
 
   Pyre_Bat:
-    id:            4758
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         4758
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -690,9 +687,9 @@ templates:
         hp: 10000
 
   Shadowshiver_Umbril:
-    id:            6700
-    species:       umbril
-    skill_list_id: 468
+    id:         6700
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -710,9 +707,9 @@ templates:
         respawn: 300
 
   Slag_Mandragora:
-    id:            4754
-    species:       korrigan
-    skill_list_id: 178
+    id:         4754
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -734,9 +731,9 @@ templates:
         hp: 12000
 
   Snippy_Rafflesia:
-    id:            5477
-    species:       rafflesia
-    skill_list_id: 207
+    id:         5477
+    species:    rafflesia
+    skill_list: rafflesia
     attributes:
       combat:
         skill: scythe
@@ -764,10 +761,10 @@ templates:
         rafflesia_petal: 0
 
   Sordid_Lizard:
-    id:            4762
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:         4762
+    species:    hill_lizard
+    type:       [notorious]
+    skill_list: lizard
     attributes:
       combat:
         skill: club
@@ -786,9 +783,9 @@ templates:
         hp: 20000
 
   Speckled_Spider:
-    id:            5072
-    species:       spider
-    skill_list_id: 236
+    id:         5072
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -806,9 +803,9 @@ templates:
         respawn: 300
 
   Subterrane_Spider:
-    id:            5071
-    species:       arachne
-    skill_list_id: 236
+    id:         5071
+    species:    arachne
+    skill_list: spider
     attributes:
       combat:
         skill: sword
@@ -825,9 +822,9 @@ templates:
         respawn: 300
 
   Tenebrous_Obdella:
-    id:            5078
-    species:       leech
-    skill_list_id: 172
+    id:         5078
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -845,9 +842,9 @@ templates:
         respawn: 300
 
   Tooth_Cave_Tarantula:
-    id:            4756
-    species:       spider
-    skill_list_id: 236
+    id:         4756
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -868,9 +865,9 @@ templates:
         hp: 12000
 
   Tormented_Obdella:
-    id:            4755
-    species:       leech
-    skill_list_id: 172
+    id:         4755
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -891,9 +888,9 @@ templates:
         hp: 12000
 
   Tunnel_Lizard:
-    id:            5069
-    species:       ash_lizard
-    skill_list_id: 174
+    id:         5069
+    species:    ash_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -909,9 +906,9 @@ templates:
         respawn: 300
 
   Umbril_Shadewarrior:
-    id:            4760
-    species:       umbril
-    skill_list_id: 468
+    id:         4760
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -934,9 +931,9 @@ templates:
         mp:  9999
 
   Wetscale_Toad:
-    id:            6379
-    species:       toad
-    skill_list_id: 196
+    id:         6379
+    species:    toad
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe

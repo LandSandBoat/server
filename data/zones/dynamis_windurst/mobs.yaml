@@ -7,7 +7,7 @@ templates:
     species:       yagudo_statue
     type:          [notorious]
     spell_list_id: 50
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -57,7 +57,7 @@ templates:
     id:            294
     species:       yagudo_statue
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -96,7 +96,7 @@ templates:
     species:       yagudo_statue
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -128,7 +128,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: club
@@ -175,7 +175,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -222,7 +222,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_sword
@@ -269,7 +269,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -296,7 +296,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -323,7 +323,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -370,7 +370,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -417,7 +417,7 @@ templates:
     species:       yagudo_statue
     type:          [notorious]
     spell_list_id: 50
-    skill_list_id: 95
+    skill_list:    dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -465,7 +465,7 @@ templates:
     id:            4137
     species:       dynamis_yagudo
     spell_list_id: 7
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -509,7 +509,7 @@ templates:
     display_name:  Vanguard_Assassin
     species:       dynamis_yagudo
     spell_list_id: 7
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -555,7 +555,7 @@ templates:
     display_name:  Vanguard_Assassin
     species:       dynamis_yagudo
     spell_list_id: 7
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -598,7 +598,7 @@ templates:
     id:            4141
     species:       dynamis_yagudo
     spell_list_id: 6
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -642,7 +642,7 @@ templates:
     display_name:  Vanguard_Chanter
     species:       dynamis_yagudo
     spell_list_id: 6
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -688,7 +688,7 @@ templates:
     display_name:  Vanguard_Chanter
     species:       dynamis_yagudo
     spell_list_id: 6
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -731,7 +731,7 @@ templates:
     id:            4148
     species:       dynamis_yagudo
     spell_list_id: 4
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -775,7 +775,7 @@ templates:
     display_name:  Vanguard_Exemplar
     species:       dynamis_yagudo
     spell_list_id: 4
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -821,7 +821,7 @@ templates:
     display_name:  Vanguard_Exemplar
     species:       dynamis_yagudo
     spell_list_id: 4
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -864,7 +864,7 @@ templates:
     id:            4157
     species:       dynamis_yagudo
     spell_list_id: 5
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -908,7 +908,7 @@ templates:
     display_name:  Vanguard_Inciter
     species:       dynamis_yagudo
     spell_list_id: 5
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -954,7 +954,7 @@ templates:
     display_name:  Vanguard_Inciter
     species:       dynamis_yagudo
     spell_list_id: 5
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -994,9 +994,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Liberator:
-    id:            4159
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4159
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1036,10 +1036,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Liberator_2:
-    id:            4159
-    display_name:  Vanguard_Liberator
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4159
+    display_name: Vanguard_Liberator
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1081,10 +1081,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Liberator_Large:
-    id:            7232
-    display_name:  Vanguard_Liberator
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7232
+    display_name: Vanguard_Liberator
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1124,9 +1124,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Ogresoother:
-    id:            4167
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4167
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: axe
@@ -1166,10 +1166,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Ogresoother_2:
-    id:            4167
-    display_name:  Vanguard_Ogresoother
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4167
+    display_name: Vanguard_Ogresoother
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: axe
@@ -1211,10 +1211,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Ogresoother_Large:
-    id:            7234
-    display_name:  Vanguard_Ogresoother
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7234
+    display_name: Vanguard_Ogresoother
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: axe
@@ -1257,7 +1257,7 @@ templates:
     id:            4168
     species:       dynamis_yagudo
     spell_list_id: 141
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1300,7 +1300,7 @@ templates:
     display_name:  Vanguard_Oracle
     species:       dynamis_yagudo
     spell_list_id: 141
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1345,7 +1345,7 @@ templates:
     display_name:  Vanguard_Oracle
     species:       dynamis_yagudo
     spell_list_id: 141
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1386,9 +1386,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Partisan:
-    id:            4169
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4169
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: polearm
@@ -1428,10 +1428,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Partisan_2:
-    id:            4169
-    display_name:  Vanguard_Partisan
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4169
+    display_name: Vanguard_Partisan
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: polearm
@@ -1473,10 +1473,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Partisan_Large:
-    id:            7239
-    display_name:  Vanguard_Partisan
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7239
+    display_name: Vanguard_Partisan
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: polearm
@@ -1516,9 +1516,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Persecutor:
-    id:            4171
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4171
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1558,10 +1558,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Persecutor_2:
-    id:            4171
-    display_name:  Vanguard_Persecutor
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4171
+    display_name: Vanguard_Persecutor
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1603,10 +1603,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Persecutor_Large:
-    id:            7242
-    display_name:  Vanguard_Persecutor
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7242
+    display_name: Vanguard_Persecutor
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1649,7 +1649,7 @@ templates:
     id:            4175
     species:       dynamis_yagudo
     spell_list_id: 21
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1691,7 +1691,7 @@ templates:
     display_name:  Vanguard_Prelate
     species:       dynamis_yagudo
     spell_list_id: 21
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1735,7 +1735,7 @@ templates:
     display_name:  Vanguard_Prelate
     species:       dynamis_yagudo
     spell_list_id: 21
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -1778,7 +1778,7 @@ templates:
     id:            4176
     species:       dynamis_yagudo
     spell_list_id: 20
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1820,7 +1820,7 @@ templates:
     display_name:  Vanguard_Priest
     species:       dynamis_yagudo
     spell_list_id: 20
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1864,7 +1864,7 @@ templates:
     display_name:  Vanguard_Priest
     species:       dynamis_yagudo
     spell_list_id: 20
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: club
@@ -1904,9 +1904,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Salvager:
-    id:            4180
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4180
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -1944,10 +1944,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Salvager_2:
-    id:            4180
-    display_name:  Vanguard_Salvager
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4180
+    display_name: Vanguard_Salvager
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -1987,10 +1987,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Salvager_Large:
-    id:            7240
-    display_name:  Vanguard_Salvager
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7240
+    display_name: Vanguard_Salvager
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: katana
@@ -2030,9 +2030,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Sentinel:
-    id:            4181
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4181
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -2071,10 +2071,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Sentinel_2:
-    id:            4181
-    display_name:  Vanguard_Sentinel
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4181
+    display_name: Vanguard_Sentinel
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -2115,10 +2115,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Sentinel_Large:
-    id:            7228
-    display_name:  Vanguard_Sentinel
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7228
+    display_name: Vanguard_Sentinel
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -2159,9 +2159,9 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Skirmisher:
-    id:            4183
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:         4183
+    species:    dynamis_yagudo
+    skill_list: dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -2200,10 +2200,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Skirmisher_2:
-    id:            4183
-    display_name:  Vanguard_Skirmisher
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           4183
+    display_name: Vanguard_Skirmisher
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -2244,10 +2244,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguard_Skirmisher_Large:
-    id:            7230
-    display_name:  Vanguard_Skirmisher
-    species:       dynamis_yagudo
-    skill_list_id: 2106
+    id:           7230
+    display_name: Vanguard_Skirmisher
+    species:      dynamis_yagudo
+    skill_list:   dynamis_yagudo
     attributes:
       combat:
         skill: great_katana
@@ -2289,7 +2289,7 @@ templates:
     id:            4198
     species:       dynamis_yagudo
     spell_list_id: 3
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -2333,7 +2333,7 @@ templates:
     display_name:  Vanguard_Visionary
     species:       dynamis_yagudo
     spell_list_id: 3
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -2379,7 +2379,7 @@ templates:
     display_name:  Vanguard_Visionary
     species:       dynamis_yagudo
     spell_list_id: 3
-    skill_list_id: 2106
+    skill_list:    dynamis_yagudo
     attributes:
       combat:
         skill: dagger
@@ -2419,10 +2419,10 @@ templates:
       steal: tukuku_whiteshell
 
   Vanguards_Avatar:
-    id:            4185
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         4185
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -2444,7 +2444,7 @@ templates:
     species:       bird
     type:          [called]
     spell_list_id: 52
-    skill_list_id: 55
+    skill_list:    bird
     attributes:
       combat:
         skill: dagger
@@ -2478,10 +2478,10 @@ templates:
         chr: a
 
   Vanguards_Wyvern:
-    id:            4190
-    species:       shadow_wyvern
-    type:          [called]
-    skill_list_id: 714
+    id:         4190
+    species:    shadow_wyvern
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -2503,10 +2503,10 @@ templates:
         hp: 2400
 
   Wuu_Qoho_the_Razorclaw:
-    id:            4384
-    species:       dynamis_yagudo
-    type:          [notorious]
-    skill_list_id: 710
+    id:         4384
+    species:    dynamis_yagudo
+    type:       [notorious]
+    skill_list: dynamis_yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -2554,7 +2554,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: katana
@@ -2601,7 +2601,7 @@ templates:
     species:       dynamis_yagudo
     type:          [notorious]
     spell_list_id: 141
-    skill_list_id: 710
+    skill_list:    dynamis_yagudo_nm
     attributes:
       combat:
         skill: club
@@ -2644,10 +2644,10 @@ templates:
           one_of: [mirage_charuqs, argute_loafers, pantin_dastanas, etoile_bangles]
 
   Xuu_Bhoqas_Avatar:
-    id:            5732
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         5732
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe

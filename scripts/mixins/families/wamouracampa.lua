@@ -15,7 +15,7 @@ g_mixins.families = g_mixins.families or {}
 local function curlUpRoaming(mob)
     mob:setAnimationSub(5) -- Curl
     mob:setLocalVar('formTimeRoam', GetSystemTime() + math.randomInt(43, 47))
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 1162) -- Set Curled Skill List. ('Cannonball' and 'Heat Barrier' only)
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.WAMOURACAMPA_CURL) -- Set Curled Skill List. ('Cannonball' and 'Heat Barrier' only)
     mob:addMod(xi.mod.DMGPHYS, -2500)
     mob:delMod(xi.mod.DMGMAGIC, -2500)
 end
@@ -23,21 +23,21 @@ end
 local function strechUpRoaming(mob)
     mob:setAnimationSub(4) -- Strech
     mob:setLocalVar('formTimeRoam', GetSystemTime() + math.randomInt(43, 47))
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 254) -- Set streched Skill List. (All TP moves except 'Cannonball')
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.WAMOURACAMPA_STRECH) -- Set streched Skill List. (All TP moves except 'Cannonball')
     mob:delMod(xi.mod.DMGPHYS, -2500)
     mob:addMod(xi.mod.DMGMAGIC, -2500)
 end
 
 local function curlUpEngaged(mob)
     mob:setAnimationSub(5) -- Curl
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 1162) -- Set Curled Skill List. ('Cannonball' and 'Heat Barrier' only)
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.WAMOURACAMPA_CURL) -- Set Curled Skill List. ('Cannonball' and 'Heat Barrier' only)
     mob:addMod(xi.mod.DMGPHYS, -2500)
     mob:delMod(xi.mod.DMGMAGIC, -2500)
 end
 
 local function strechUpEngaged(mob)
     mob:setAnimationSub(4) -- Strech
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 254) -- Set streched Skill List. (All TP moves except 'Cannonball')
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.WAMOURACAMPA_STRECH) -- Set streched Skill List. (All TP moves except 'Cannonball')
     mob:delMod(xi.mod.DMGPHYS, -2500)
     mob:addMod(xi.mod.DMGMAGIC, -2500)
 end
@@ -51,7 +51,7 @@ g_mixins.families.wamouracampa = function(wamouracampaMob)
     -- Set spawn.
     wamouracampaMob:addListener('SPAWN', 'WAMOURACAMPA_SPAWN', function(mob)
         mob:setAnimationSub(4)
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 254)
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.WAMOURACAMPA_STRECH)
         mob:addMod(xi.mod.DMGMAGIC, -2500)
         mob:setLocalVar('hitPoints', mob:getHP())
         mob:setLocalVar('formTimeRoam', GetSystemTime() + math.randomInt(30, 90))

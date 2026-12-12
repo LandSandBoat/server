@@ -7,7 +7,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: scythe
@@ -31,9 +31,9 @@ templates:
     content: wotg
 
   Balloon_OHR:
-    id:            6584
-    species:       bomb
-    skill_list_id: 56
+    id:         6584
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -61,9 +61,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Battue_Bats:
-    id:            372
-    species:       flock_bat
-    skill_list_id: 47
+    id:         372
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -85,9 +85,9 @@ templates:
         bat_wing: 0
 
   Black_Slime:
-    id:            439
-    species:       slime
-    skill_list_id: 229
+    id:         439
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -110,9 +110,9 @@ templates:
         vial_of_slime_oil: 0
 
   Blade_Bat:
-    id:            443
-    species:       bat
-    skill_list_id: 46
+    id:         443
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -137,10 +137,10 @@ templates:
         bat_wing: 0
 
   Bomb_King:
-    id:            495
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         495
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: axe
@@ -168,10 +168,10 @@ templates:
       steal: bomb_arm
 
   Combat_OH:
-    id:            644
-    display_name:  Combat
-    species:       bat
-    skill_list_id: 46
+    id:           644
+    display_name: Combat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -203,7 +203,7 @@ templates:
     species:       batons
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -223,9 +223,9 @@ templates:
         type: [scripted]
 
   Dancing_Weapon:
-    id:            900
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         900
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -243,10 +243,10 @@ templates:
         respawn: 300
 
   Desmodont:
-    id:            1011
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         1011
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: great_axe
@@ -271,10 +271,10 @@ templates:
     content: wotg
 
   Doppelganger_Dio:
-    id:            1089
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         1089
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -314,10 +314,10 @@ templates:
           item:   cruel_scythe
 
   Doppelganger_Gog:
-    id:            1090
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         1090
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -360,7 +360,7 @@ templates:
     id:            1183
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -387,7 +387,7 @@ templates:
     id:            1184
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -414,7 +414,7 @@ templates:
     id:            1185
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -441,7 +441,7 @@ templates:
     id:            1186
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -465,9 +465,9 @@ templates:
           item:   eight_of_swords_card
 
   Fetor_Bats:
-    id:            6429
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6429
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -494,7 +494,7 @@ templates:
     id:            1350
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -523,7 +523,7 @@ templates:
     id:            1351
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -552,7 +552,7 @@ templates:
     id:            1352
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -581,7 +581,7 @@ templates:
     id:            1353
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -610,7 +610,7 @@ templates:
     id:            1415
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -637,7 +637,7 @@ templates:
     id:            1416
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -664,7 +664,7 @@ templates:
     id:            1417
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -691,7 +691,7 @@ templates:
     id:            1418
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -715,10 +715,10 @@ templates:
           item:   four_of_swords_card
 
   Fuligo:
-    id:            6413
-    display_name:  Rotten_Jam
-    species:       slime
-    skill_list_id: 229
+    id:           6413
+    display_name: Rotten_Jam
+    species:      slime
+    skill_list:   slime_2
     attributes:
       combat:
         skill: scythe
@@ -745,7 +745,7 @@ templates:
     id:            1518
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -774,9 +774,9 @@ templates:
         bone_chip: 0
 
   Ghoul_war:
-    id:            1517
-    species:       skeleton
-    skill_list_id: 227
+    id:         1517
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -804,9 +804,9 @@ templates:
         bone_chip: 0
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -843,9 +843,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -879,9 +879,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -920,7 +920,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -958,7 +958,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -1004,7 +1004,7 @@ templates:
     species:       batons
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 2109
+    skill_list:    jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1031,7 +1031,7 @@ templates:
     species:       coins
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 2109
+    skill_list:    jack_cardian
     attributes:
       combat:
         skill: club
@@ -1058,7 +1058,7 @@ templates:
     species:       cups
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 2109
+    skill_list:    jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1085,7 +1085,7 @@ templates:
     species:       swords
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 2109
+    skill_list:    jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1108,10 +1108,10 @@ templates:
           item:   jack_of_swords_card
 
   Legalox_Heftyhind:
-    id:            5874
-    species:       armored_goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         5874
+    species:    armored_goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -1160,7 +1160,7 @@ templates:
     id:            2883
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1187,7 +1187,7 @@ templates:
     id:            2884
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1214,7 +1214,7 @@ templates:
     id:            2885
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1241,7 +1241,7 @@ templates:
     id:            2886
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1269,7 +1269,7 @@ templates:
     species:       coins
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1300,7 +1300,7 @@ templates:
     species:       swords
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1327,9 +1327,9 @@ templates:
           item:   queen_of_swords_card
 
   Rotten_Jam:
-    id:            3395
-    species:       slime
-    skill_list_id: 229
+    id:         3395
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1354,7 +1354,7 @@ templates:
     id:            3553
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1381,7 +1381,7 @@ templates:
     id:            3554
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1408,7 +1408,7 @@ templates:
     id:            3555
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1435,7 +1435,7 @@ templates:
     id:            3556
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1462,7 +1462,7 @@ templates:
     id:            3637
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1491,7 +1491,7 @@ templates:
     id:            3638
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1520,7 +1520,7 @@ templates:
     id:            3639
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1549,7 +1549,7 @@ templates:
     id:            3640
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1575,9 +1575,9 @@ templates:
           item:   six_of_swords_card
 
   Stink_Bats_OHR:
-    id:            6438
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6438
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1607,7 +1607,7 @@ templates:
     id:            3876
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1634,7 +1634,7 @@ templates:
     id:            3877
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1661,7 +1661,7 @@ templates:
     id:            3878
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1690,7 +1690,7 @@ templates:
     id:            3879
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1714,9 +1714,9 @@ templates:
           item:   ten_of_swords_card
 
   Thorn_Bat:
-    id:            6462
-    species:       bat
-    skill_list_id: 46
+    id:         6462
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1744,7 +1744,7 @@ templates:
     id:            3903
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1770,7 +1770,7 @@ templates:
     id:            3904
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1796,7 +1796,7 @@ templates:
     id:            3905
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1822,7 +1822,7 @@ templates:
     id:            3906
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1850,7 +1850,6 @@ templates:
     species:       thunder_elemental
     type:          [notorious]
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1880,7 +1879,7 @@ templates:
     id:            4059
     species:       batons
     spell_list_id: 21
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1905,7 +1904,7 @@ templates:
     id:            4060
     species:       coins
     spell_list_id: 3
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -1931,7 +1930,7 @@ templates:
     id:            4061
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -1957,7 +1956,7 @@ templates:
     id:            4062
     species:       swords
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff

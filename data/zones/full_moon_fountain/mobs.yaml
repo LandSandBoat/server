@@ -7,7 +7,7 @@ templates:
     species:       batons
     type:          [notorious, battlefield]
     spell_list_id: 556
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -35,7 +35,7 @@ templates:
     species:       batons
     type:          [notorious, battlefield]
     spell_list_id: 556
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -62,7 +62,7 @@ templates:
     species:       coins
     type:          [notorious, battlefield]
     spell_list_id: 557
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -90,7 +90,7 @@ templates:
     species:       coins
     type:          [notorious, battlefield]
     spell_list_id: 557
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: club
@@ -117,7 +117,7 @@ templates:
     species:       cups
     type:          [notorious, battlefield]
     spell_list_id: 558
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -145,7 +145,7 @@ templates:
     species:       cups
     type:          [notorious, battlefield]
     spell_list_id: 558
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -172,7 +172,7 @@ templates:
     species:       swords
     type:          [notorious, battlefield]
     spell_list_id: 559
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -200,7 +200,7 @@ templates:
     species:       swords
     type:          [notorious, battlefield]
     spell_list_id: 559
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -227,7 +227,7 @@ templates:
     species:       tarutaru
     type:          [battlefield]
     spell_list_id: 134
-    skill_list_id: 481
+    skill_list:    ajido_marujido
     attributes:
       combat:
         skill: club
@@ -252,10 +252,15 @@ templates:
     allegiance: player
 
   Carbuncle_Prime:
-    id:            636
-    species:       carbuncle
-    type:          [notorious, battlefield]
-    skill_list_id: 2031
+    id:      636
+    species: carbuncle
+    type:    [notorious, battlefield]
+    skills:
+      - poison_nails # Waking the Beast, poison_nails
+      - shining_ruby # Waking the Beast, shining_ruby
+      - glittering_ruby # Waking the Beast, glittering_ruby
+      - meteorite # Waking the Beast, meteorite
+      - healing_ruby_ii # Waking the Beast, healing_ruby_ii
     attributes:
       combat:
         skill: scythe
@@ -276,10 +281,18 @@ templates:
         hp: 20000
 
   Fenrir_Prime:
-    id:            1322
-    species:       fenrir
-    type:          [notorious, battlefield]
-    skill_list_id: 36
+    id:      1322
+    species: fenrir
+    type:    [notorious, battlefield]
+    skills:
+      - moonlit_charge
+      - crescent_fang
+      - lunar_cry
+      - ecliptic_growl
+      - lunar_roar
+      - eclipse_bite
+      - ecliptic_howl
+      - howling_moon_1
     attributes:
       combat:
         skill: great_axe
@@ -305,11 +318,11 @@ templates:
         mp: 12500
 
   Garuda_Prime_WTB:
-    id:            1473
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 2026
+    id:           1473
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skill_list:   avatar_garuda_wtb
     attributes:
       combat:
         skill: great_axe
@@ -344,11 +357,11 @@ templates:
         hp: 5000
 
   Ifrit_Prime_WTB:
-    id:            2050
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 2013
+    id:           2050
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ifrit_wtb
     attributes:
       combat:
         skill: axe
@@ -383,11 +396,11 @@ templates:
         hp: 5000
 
   Leviathan_Prime_WTB:
-    id:            2402
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 2028
+    id:           2402
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_wtb
     attributes:
       combat:
         skill: polearm
@@ -426,11 +439,11 @@ templates:
         hp: 5000
 
   Ramuh_Prime_WTB:
-    id:            3317
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 2027
+    id:           3317
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ramuh_wtb
     attributes:
       combat:
         skill: staff
@@ -467,11 +480,11 @@ templates:
         hp: 5000
 
   Shiva_Prime_WTB:
-    id:            3607
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 2025
+    id:           3607
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_wtb
     attributes:
       combat:
         skill: great_axe
@@ -509,10 +522,10 @@ templates:
         hp: 5000
 
   Tatzlwurm:
-    id:            3851
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 266
+    id:         3851
+    species:    wyvern
+    type:       [battlefield]
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -532,11 +545,11 @@ templates:
         hp: 5000
 
   Titan_Prime_WTB:
-    id:            3931
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 2029
+    id:           3931
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_titan_wtb
     attributes:
       combat:
         skill: great_axe
@@ -578,7 +591,7 @@ templates:
     species:       manticore
     type:          [battlefield]
     spell_list_id: 135
-    skill_list_id: 179
+    skill_list:    manticore
     attributes:
       combat:
         skill: scythe

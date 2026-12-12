@@ -7,7 +7,6 @@ templates:
     species:       dark_elemental
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -30,7 +29,6 @@ templates:
     species:       earth_elemental
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 101
     attributes:
       combat:
         skill: sword
@@ -53,7 +51,6 @@ templates:
     species:       ice_elemental
     type:          [notorious]
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -78,7 +75,6 @@ templates:
     species:       air_elemental
     type:          [notorious]
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -102,7 +98,6 @@ templates:
     id:            5809
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -122,7 +117,6 @@ templates:
     id:            5812
     species:       gefyrst
     spell_list_id: 3
-    skill_list_id: 103
     attributes:
       combat:
         skill: club
@@ -139,10 +133,10 @@ templates:
         mp: 9999
 
   Lofty_Adamantoise:
-    id:            5746
-    species:       adamantoise
-    type:          [notorious]
-    skill_list_id: 2
+    id:         5746
+    species:    adamantoise
+    type:       [notorious]
+    skill_list: adamantoise
     attributes:
       combat:
         skill:    scythe
@@ -167,10 +161,10 @@ templates:
         mp:  9999
 
   Lofty_Behemoth:
-    id:            5744
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
+    id:         5744
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
     attributes:
       combat:
         skill:    great_axe
@@ -194,10 +188,10 @@ templates:
         mp:  9999
 
   Lofty_Elasmoth:
-    id:            5747
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
+    id:         5747
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
     attributes:
       combat:
         skill: great_axe
@@ -219,7 +213,7 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: staff
@@ -245,7 +239,7 @@ templates:
     species:       harpeia
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -273,10 +267,10 @@ templates:
         mp:  9999
 
   Lofty_Wyrm:
-    id:            5745
-    species:       black_wyrm
-    type:          [notorious]
-    skill_list_id: 263
+    id:         5745
+    species:    black_wyrm
+    type:       [notorious]
+    skill_list: nidhogg_wyrm
     attributes:
       combat:
         skill: great_axe
@@ -297,10 +291,10 @@ templates:
         mp:  9999
 
   Lofty_Zilant:
-    id:            5748
-    species:       zilant
-    type:          [notorious]
-    skill_list_id: 470
+    id:         5748
+    species:    zilant
+    type:       [notorious]
+    skill_list: yilbegan
     attributes:
       combat:
         skill: scythe
@@ -323,10 +317,10 @@ templates:
         mp:  9999
 
   Mired_Alfard:
-    id:            5792
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 164
+    id:         5792
+    species:    hydra
+    type:       [notorious]
+    skill_list: hydra
     attributes:
       combat:
         skill: great_axe
@@ -364,10 +358,10 @@ templates:
         mp:  9999
 
   Mired_Cerberus:
-    id:            5791
-    species:       cerberus
-    type:          [notorious]
-    skill_list_id: 62
+    id:         5791
+    species:    cerberus
+    type:       [notorious]
+    skill_list: cerberus
     attributes:
       combat:
         skill:    scythe
@@ -400,10 +394,10 @@ templates:
         mp:  9999
 
   Mired_Hydra:
-    id:            5789
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 164
+    id:         5789
+    species:    hydra
+    type:       [notorious]
+    skill_list: hydra
     attributes:
       combat:
         skill:    scythe
@@ -444,10 +438,10 @@ templates:
         mp:  9999
 
   Mired_Khimaira:
-    id:            5790
-    species:       khimaira
-    type:          [notorious]
-    skill_list_id: 168
+    id:         5790
+    species:    khimaira
+    type:       [notorious]
+    skill_list: khimaira
     attributes:
       combat:
         skill:    scythe
@@ -470,10 +464,10 @@ templates:
         mp:  9999
 
   Mired_Khrysokhimaira:
-    id:            5793
-    species:       khimaira
-    type:          [notorious]
-    skill_list_id: 168
+    id:         5793
+    species:    khimaira
+    type:       [notorious]
+    skill_list: khimaira
     attributes:
       combat:
         skill: great_axe
@@ -496,7 +490,7 @@ templates:
     species:       green_mantid
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 340
+    skill_list:    mantis
     attributes:
       combat:
         skill: staff
@@ -520,7 +514,7 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 62
+    skill_list:    cerberus
     attributes:
       combat:
         skill: scythe
@@ -552,7 +546,7 @@ templates:
     species:       botulus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -598,7 +592,7 @@ templates:
     species:       gallu
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 467
+    skill_list:    gallu
     attributes:
       combat:
         skill: staff
@@ -621,7 +615,7 @@ templates:
     species:       harpeia
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -646,10 +640,10 @@ templates:
         mp:  9999
 
   Paramount_Ironclad:
-    id:            5778
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 350
+    id:         5778
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -672,7 +666,7 @@ templates:
     species:       red_mantid
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 340
+    skill_list:    mantis
     attributes:
       combat:
         skill: staff
@@ -692,10 +686,10 @@ templates:
         mp:  9999
 
   Paramount_Naraka:
-    id:            5781
-    species:       naraka
-    type:          [notorious]
-    skill_list_id: 472
+    id:         5781
+    species:    naraka
+    type:       [notorious]
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -723,7 +717,7 @@ templates:
     species:       corse
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -749,7 +743,7 @@ templates:
     species:       dvergr
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -789,7 +783,7 @@ templates:
     species:       dvergr
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -829,7 +823,7 @@ templates:
     species:       kumakatok
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -853,7 +847,7 @@ templates:
     species:       naraka
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 472
+    skill_list:    naraka
     attributes:
       combat:
         skill: great_katana
@@ -883,7 +877,7 @@ templates:
     species:       vampyr
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 309
+    skill_list:    nosferatu
     attributes:
       combat:
         skill: staff
@@ -905,7 +899,7 @@ templates:
     id:            5795
     species:       vampyr
     spell_list_id: 5
-    skill_list_id: 252
+    skill_list:    vampyr
     attributes:
       combat:
         skill: scythe
@@ -926,9 +920,9 @@ templates:
         mp:  9999
 
   Veiled_Alicorn:
-    id:            5803
-    species:       monoceros
-    skill_list_id: 39
+    id:         5803
+    species:    monoceros
+    skill_list: ixion_melee
     attributes:
       combat:
         skill: polearm
@@ -949,7 +943,7 @@ templates:
     type:          [notorious]
     roam:          [stealth]
     spell_list_id: 21
-    skill_list_id: 6
+    skill_list:    amphiptere
     attributes:
       combat:
         skill: staff
@@ -989,10 +983,10 @@ templates:
         mp:  9999
 
   Veiled_Ironclad:
-    id:            5782
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 350
+    id:         5782
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: iron_giant
     attributes:
       combat:
         skill: club
@@ -1008,10 +1002,10 @@ templates:
         mp:  9999
 
   Veiled_Ixion:
-    id:            5806
-    species:       monoceros
-    type:          [notorious]
-    skill_list_id: 39
+    id:         5806
+    species:    monoceros
+    type:       [notorious]
+    skill_list: ixion_melee
     attributes:
       combat:
         skill:    great_axe
@@ -1029,9 +1023,9 @@ templates:
         mp:  9999
 
   Veiled_Sandworm:
-    id:            5801
-    species:       sandworm
-    skill_list_id: 214
+    id:         5801
+    species:    sandworm
+    skill_list: sandworm_1
     attributes:
       combat:
         skill: scythe
@@ -1049,10 +1043,10 @@ templates:
         mp:  9999
 
   Veiled_Sanguiptere:
-    id:            5802
-    species:       amphiptere
-    type:          [notorious]
-    skill_list_id: 6
+    id:         5802
+    species:    amphiptere
+    type:       [notorious]
+    skill_list: amphiptere
     attributes:
       combat:
         skill: club

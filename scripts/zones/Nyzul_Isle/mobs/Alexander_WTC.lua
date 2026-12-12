@@ -75,8 +75,8 @@ entity.onMobFight = function(mob, target)
     -- ffxiclopedia: 'In addition to this, it's possible he'll use it several times again at low (5%?) HP.'
     -- Per same wiki, may use Perfect Defense as a regular skill at 10%..Assuming same % for both skills.
     local skillList = mob:getMobMod(xi.mobMod.SKILL_LIST)
-    if mob:getHPP() <= 10 and skillList == 784 then
-        mob:setMobMod(xi.mobMod.SKILL_LIST, 785) -- Alexander_LowHP
+    if mob:getHPP() <= 10 and skillList == xi.mobSkillList.ALEXANDER then
+        mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.ALEXANDER_LOW_HP)
     end
 
     local drawInTable =

@@ -8,7 +8,10 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 432
-    skill_list_id: 1144
+    skills:
+      - stellar_burst
+      - stellar_burst_1
+      - omega_javelin_1
     attributes:
       speed: 80
       combat:
@@ -59,7 +62,9 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 431
-    skill_list_id: 1143
+    skills:
+      - great_wheel_1
+      - light_blade_1
     attributes:
       combat:
         skill: sword
@@ -106,7 +111,7 @@ templates:
     species:       promathia
     type:          [notorious, battlefield]
     spell_list_id: 128
-    skill_list_id: 478
+    skill_list:    god_2
     attributes:
       combat:
         skill: sword
@@ -129,7 +134,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 129
-    skill_list_id: 476
+    skill_list:    prishe
     attributes:
       combat:
         skill: hand_to_hand
@@ -157,7 +162,16 @@ templates:
     species:       promathia
     type:          [notorious, battlefield]
     spell_list_id: 127
-    skill_list_id: 134
+    skills:
+      - chains_of_apathy
+      - chains_of_arrogance
+      - chains_of_cowardice
+      - chains_of_rage
+      - chains_of_envy
+      - malevolent_blessing_1
+      - pestilent_penance_1
+      - empty_salvation_1
+      - infernal_deliverance_1
     attributes:
       combat:
         skill: sword
@@ -189,7 +203,7 @@ templates:
     species:       promathia
     type:          [notorious, battlefield]
     spell_list_id: 128
-    skill_list_id: 478
+    skill_list:    god_2
     attributes:
       combat:
         skill: sword
@@ -216,11 +230,11 @@ templates:
         hp: 12000
 
   Selhteus:
-    id:            5417
-    display_name:  Selh'teus
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 477
+    id:           5417
+    display_name: Selh'teus
+    species:      humes
+    type:         [battlefield]
+    skill_list:   selhteus
     attributes:
       combat:
         skill: hand_to_hand

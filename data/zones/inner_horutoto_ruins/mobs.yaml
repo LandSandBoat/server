@@ -3,9 +3,9 @@
 templates:
 
   Balloon:
-    id:            332
-    species:       bomb
-    skill_list_id: 56
+    id:         332
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -32,9 +32,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Battle_Bat:
-    id:            369
-    species:       bat
-    skill_list_id: 46
+    id:         369
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -63,9 +63,9 @@ templates:
         bat_wing: 0
 
   Battue_Bats:
-    id:            372
-    species:       flock_bat
-    skill_list_id: 47
+    id:         372
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -87,10 +87,10 @@ templates:
         bat_wing: 0
 
   Blade_Bat_Inner_Horutoto:
-    id:            7355
-    display_name:  Blade_Bat
-    species:       bat
-    skill_list_id: 46
+    id:           7355
+    display_name: Blade_Bat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -115,9 +115,9 @@ templates:
         bat_wing: 0
 
   Blob:
-    id:            455
-    species:       slime
-    skill_list_id: 229
+    id:         455
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -140,9 +140,9 @@ templates:
         vial_of_slime_oil: 0
 
   Boggart:
-    id:            483
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         483
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -164,9 +164,9 @@ templates:
       steal: beastcoin
 
   Covin_Bat:
-    id:            6461
-    species:       bat
-    skill_list_id: 46
+    id:         6461
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -193,9 +193,9 @@ templates:
     content: abyssea
 
   Deathwatch_Beetle:
-    id:            6077
-    species:       beetle
-    skill_list_id: 49
+    id:         6077
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -226,9 +226,9 @@ templates:
     content: abyssea
 
   Goblin_Flesher:
-    id:            6667
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         6667
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -266,7 +266,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -308,7 +308,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -363,9 +363,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Lurcher:
-    id:            6654
-    species:       goblin
-    skill_list_id: 133
+    id:         6654
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -406,7 +406,7 @@ templates:
     id:            6663
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -442,9 +442,9 @@ templates:
     content: abyssea
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -483,9 +483,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -521,9 +521,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Trailblazer:
-    id:            6656
-    species:       goblin
-    skill_list_id: 133
+    id:         6656
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -564,7 +564,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -606,9 +606,9 @@ templates:
         goblin_mushpot:            0
 
   Magicked_Bones_club:
-    id:            2475
-    species:       skeleton
-    skill_list_id: 227
+    id:         2475
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -633,9 +633,9 @@ templates:
         bone_chip: 0
 
   Magicked_Bones_dagger:
-    id:            7072
-    species:       skeleton
-    skill_list_id: 227
+    id:         7072
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -664,7 +664,7 @@ templates:
     species:       slime
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 228
+    skill_list:    slime_1
     attributes:
       combat:
         skill: scythe
@@ -698,7 +698,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: club
@@ -727,7 +727,7 @@ templates:
     id:            6535
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -753,9 +753,9 @@ templates:
     content: abyssea
 
   Skinnymalinks:
-    id:            6530
-    species:       skeleton
-    skill_list_id: 227
+    id:         6530
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -786,7 +786,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 499
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -814,9 +814,9 @@ templates:
     content: wotg
 
   Troika_Bats:
-    id:            4915
-    species:       flock_bat
-    skill_list_id: 47
+    id:         4915
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -845,7 +845,7 @@ templates:
     id:            4320
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -874,9 +874,9 @@ templates:
         bone_chip: 0
 
   Wendigo_war:
-    id:            4319
-    species:       skeleton
-    skill_list_id: 227
+    id:         4319
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -902,9 +902,9 @@ templates:
         bone_chip: 0
 
   Will-o-the-Wisp:
-    id:            4345
-    species:       bomb
-    skill_list_id: 56
+    id:         4345
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club

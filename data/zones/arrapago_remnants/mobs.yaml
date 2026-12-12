@@ -3,10 +3,10 @@
 templates:
 
   Archaic_Chariot:
-    id:            216
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         216
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -64,10 +64,10 @@ templates:
           item:   freyas_ledelsens
 
   Archaic_Gear:
-    id:            218
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         218
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -106,10 +106,10 @@ templates:
           item:   hoshikazu_hachimaki
 
   Archaic_Gears:
-    id:            219
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         219
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: staff
@@ -149,10 +149,10 @@ templates:
           item:   hoshikazu_hachimaki
 
   Archaic_Rampart:
-    id:            221
-    species:       rampart
-    type:          [notorious]
-    skill_list_id: 209
+    id:         221
+    species:    rampart
+    type:       [notorious]
+    skill_list: rampart
     attributes:
       combat:
         skill: scythe
@@ -183,10 +183,10 @@ templates:
           item:   spissatus_cell
 
   Armored_Chariot:
-    id:            246
-    species:       shielded_chariot
-    type:          [notorious]
-    skill_list_id: 1002
+    id:         246
+    species:    shielded_chariot
+    type:       [notorious]
+    skill_list: chariot_armored
     attributes:
       combat:
         skill: great_axe
@@ -216,9 +216,9 @@ templates:
           one_of: [eas_doublet, bodbs_pigaches, eas_tiara, tsukikazu_gote, freyrs_trousers, phoboss_sabatons]
 
   Demonic_Pugil:
-    id:            976
-    species:       pugil
-    skill_list_id: 197
+    id:         976
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -235,9 +235,9 @@ templates:
         type: [scripted]
 
   Demonic_Rose:
-    id:            978
-    species:       morbol
-    skill_list_id: 186
+    id:         978
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -269,7 +269,7 @@ templates:
     species:       bhoot
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: staff
@@ -300,9 +300,9 @@ templates:
           item:   cotton_coin_purse
 
   Devil_Manta:
-    id:            1018
-    species:       sea_monk
-    skill_list_id: 218
+    id:         1018
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -325,9 +325,9 @@ templates:
           item:   cirrocumulus_cell
 
   Draugars_Wyvern:
-    id:            1112
-    species:       shadow_wyvern
-    skill_list_id: 714
+    id:         1112
+    species:    shadow_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -346,7 +346,7 @@ templates:
     id:            1505
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -375,10 +375,10 @@ templates:
           item:   virga_cell
 
   Goobbue_Wanderer:
-    id:            1761
-    species:       goobbue
-    type:          [notorious]
-    skill_list_id: 136
+    id:         1761
+    species:    goobbue
+    type:       [notorious]
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -400,9 +400,9 @@ templates:
           item:   fractus_cell
 
   Korrigan:
-    id:            2282
-    species:       korrigan
-    skill_list_id: 178
+    id:         2282
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -431,7 +431,7 @@ templates:
     id:            2328
     species:       lamiae
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: great_sword
@@ -457,9 +457,9 @@ templates:
           item:   spissatus_cell
 
   Lamia_Dartist:
-    id:            2329
-    species:       lamiae
-    skill_list_id: 171
+    id:         2329
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -487,9 +487,9 @@ templates:
           item:   opacus_cell
 
   Lamia_Fatedealer:
-    id:            2332
-    species:       lamiae
-    skill_list_id: 171
+    id:         2332
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -518,7 +518,7 @@ templates:
     id:            2334
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -547,7 +547,6 @@ templates:
     id:            2359
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -567,7 +566,7 @@ templates:
     id:            2619
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -593,9 +592,9 @@ templates:
           item:   praecipitatio_cell
 
   Merrow_Icedancer:
-    id:            2620
-    species:       merrow
-    skill_list_id: 182
+    id:         2620
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: sword
@@ -621,9 +620,9 @@ templates:
           item:   opacus_cell
 
   Merrow_Kabukidancer:
-    id:            2621
-    species:       merrow
-    skill_list_id: 182
+    id:         2621
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -652,7 +651,7 @@ templates:
     id:            2627
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -678,10 +677,10 @@ templates:
           item:   spissatus_cell
 
   Migrant_Russula:
-    id:            2653
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         2653
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -707,9 +706,9 @@ templates:
           item:   spissatus_cell
 
   Mourioche:
-    id:            2762
-    species:       mandragora
-    skill_list_id: 178
+    id:         2762
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -733,9 +732,9 @@ templates:
           item:   mediocris_cell
 
   Nipper:
-    id:            2890
-    species:       crab
-    skill_list_id: 77
+    id:         2890
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -759,10 +758,10 @@ templates:
           item:   congestus_cell
 
   Orobon_AR:
-    id:            6722
-    display_name:  Orobon
-    species:       orobon
-    skill_list_id: 191
+    id:           6722
+    display_name: Orobon
+    species:      orobon
+    skill_list:   orobon
     attributes:
       combat:
         skill: scythe
@@ -788,7 +787,7 @@ templates:
     species:       flan
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -821,7 +820,7 @@ templates:
     id:            3215
     species:       soulflayer
     spell_list_id: 28
-    skill_list_id: 233
+    skill_list:    soulflayer
     attributes:
       combat:
         skill: scythe
@@ -855,7 +854,7 @@ templates:
     id:            3246
     species:       qiqirn
     spell_list_id: 21
-    skill_list_id: 199
+    skill_list:    qiqirn
     attributes:
       combat:
         skill: katana
@@ -916,9 +915,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Treasure_Hunter:
-    id:            3267
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3267
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -962,7 +961,7 @@ templates:
     display_name:  Qutrub
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -990,7 +989,7 @@ templates:
     display_name:  Reserve_Draugar
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1022,10 +1021,10 @@ templates:
           item:   humilus_cell
 
   Reserve_Draugar_AR_drg:
-    id:            5194
-    display_name:  Reserve_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           5194
+    display_name: Reserve_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1061,7 +1060,7 @@ templates:
     display_name:  Reserve_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1093,10 +1092,10 @@ templates:
           item:   humilus_cell
 
   Reserve_Draugar_AR_thf:
-    id:            5192
-    display_name:  Reserve_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           5192
+    display_name: Reserve_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -1128,9 +1127,9 @@ templates:
           item:   humilus_cell
 
   Sabotender_Maestro:
-    id:            3431
-    species:       sabotender
-    skill_list_id: 212
+    id:         3431
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1155,9 +1154,9 @@ templates:
           item:   mediocris_cell
 
   Seasonal_Treant:
-    id:            3517
-    species:       treant
-    skill_list_id: 245
+    id:         3517
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1177,9 +1176,9 @@ templates:
           item:   fractus_cell
 
   Staggering_Sapling:
-    id:            3751
-    species:       sapling
-    skill_list_id: 216
+    id:         3751
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1203,7 +1202,7 @@ templates:
     id:            4233
     species:       imp
     spell_list_id: 21
-    skill_list_id: 233
+    skill_list:    soulflayer
     attributes:
       combat:
         skill: scythe

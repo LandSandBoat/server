@@ -3,9 +3,9 @@
 templates:
 
   7th_Cohors_Legionnaire:
-    id:            12
-    species:       humes
-    skill_list_id: 149
+    id:         12
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -46,7 +46,6 @@ templates:
     id:            208
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -75,7 +74,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -114,7 +113,7 @@ templates:
     species:       orcish_warmachine
     type:          [notorious]
     spell_list_id: 84
-    skill_list_id: 190
+    skill_list:    orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -152,9 +151,9 @@ templates:
         type: [scripted]
 
   Cobra_Mercenary:
-    id:            756
-    species:       mithra
-    skill_list_id: 151
+    id:         756
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -257,7 +256,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 483
+    skill_list:    trion
     attributes:
       combat:
         skill: sword
@@ -280,7 +279,7 @@ templates:
     species:       goblin_statue
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 93
+    skill_list:    dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -362,7 +361,7 @@ templates:
     species:       galks
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 146
+    skill_list:    gowam
     attributes:
       combat:
         skill: scythe
@@ -459,10 +458,10 @@ templates:
         type: [scripted]
 
   Giddy_Bomb:
-    id:            1545
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         1545
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: sword
@@ -497,10 +496,10 @@ templates:
         type: [scripted]
 
   Goblin_Reaver:
-    id:            1706
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1706
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -556,7 +555,6 @@ templates:
     id:            2103
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -619,7 +617,7 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 79
-    skill_list_id: 77
+    skill_list:    crab_3
     attributes:
       combat:
         skill: staff
@@ -655,9 +653,9 @@ templates:
           item:   velocious_belt
 
   Knight_Crab:
-    id:            2271
-    species:       crab
-    skill_list_id: 77
+    id:         2271
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -681,9 +679,9 @@ templates:
         type: [scripted]
 
   Lambton_Worm:
-    id:            2322
-    species:       sandworm
-    skill_list_id: 214
+    id:         2322
+    species:    sandworm
+    skill_list: sandworm_1
     attributes:
       combat:
         skill: scythe
@@ -774,7 +772,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 483
+    skill_list:    trion
     attributes:
       combat:
         skill: sword
@@ -936,7 +934,7 @@ templates:
     id:            2837
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -956,9 +954,9 @@ templates:
         type: [scripted]
 
   Nicolaus:
-    id:            2839
-    species:       humes
-    skill_list_id: 149
+    id:         2839
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -982,7 +980,6 @@ templates:
     id:            2909
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -1012,7 +1009,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1032,9 +1029,9 @@ templates:
         type: [scripted]
 
   Orcish_Carrier:
-    id:            2999
-    species:       orc
-    skill_list_id: 189
+    id:         2999
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1049,9 +1046,9 @@ templates:
         type: [scripted]
 
   Orcish_Gladiator_past:
-    id:            6282
-    species:       orc
-    skill_list_id: 189
+    id:         6282
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1071,9 +1068,9 @@ templates:
         type: [scripted]
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1092,9 +1089,9 @@ templates:
         type: [scripted]
 
   Orcish_Guard:
-    id:            3018
-    species:       orc
-    skill_list_id: 189
+    id:         3018
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1113,7 +1110,7 @@ templates:
     id:            5558
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1132,9 +1129,9 @@ templates:
         type: [scripted]
 
   Orcish_Officer:
-    id:            3025
-    species:       orc
-    skill_list_id: 189
+    id:         3025
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: polearm
@@ -1153,7 +1150,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1172,9 +1169,9 @@ templates:
         type: [scripted]
 
   Orcish_Stormer:
-    id:            3035
-    species:       orc
-    skill_list_id: 189
+    id:         3035
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: scythe
@@ -1191,7 +1188,7 @@ templates:
     id:            6284
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1210,9 +1207,9 @@ templates:
         type: [scripted]
 
   Orcish_Veteran_past:
-    id:            5154
-    species:       orc
-    skill_list_id: 189
+    id:         5154
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1249,9 +1246,8 @@ templates:
         type: [scripted]
 
   Pupil_Palliator_II:
-    id:            3229
-    species:       elvaan
-    skill_list_id: 145
+    id:      3229
+    species: elvaan
     attributes:
       render:
         look:
@@ -1327,9 +1323,9 @@ templates:
         type: [scripted]
 
   Romaa_Mihgo:
-    id:            3387
-    species:       mithra
-    skill_list_id: 151
+    id:         3387
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -1356,7 +1352,6 @@ templates:
     id:            3389
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -1377,9 +1372,8 @@ templates:
         type: [scripted]
 
   Royal_Garrison:
-    id:            3402
-    species:       elvaan
-    skill_list_id: 145
+    id:      3402
+    species: elvaan
     attributes:
       combat:
         delay: 0
@@ -1401,7 +1395,6 @@ templates:
     id:            3403
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -1426,9 +1419,8 @@ templates:
         type: [scripted]
 
   Royal_Infantry:
-    id:            3404
-    species:       elvaan
-    skill_list_id: 145
+    id:      3404
+    species: elvaan
     attributes:
       combat:
         delay: 0
@@ -1451,7 +1443,6 @@ templates:
     id:            3405
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -1480,7 +1471,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1527,9 +1518,9 @@ templates:
         type: [scripted]
 
   Sand_Pugil:
-    id:            3458
-    species:       pugil
-    skill_list_id: 197
+    id:         3458
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1549,9 +1540,8 @@ templates:
         mp: 9999
 
   Savage_Hound_Condottiere:
-    id:            3486
-    species:       elvaan
-    skill_list_id: 145
+    id:      3486
+    species: elvaan
     attributes:
       combat:
         skill: great_axe
@@ -1574,9 +1564,8 @@ templates:
         type: [scripted]
 
   Scarlet_Boar_Esquire:
-    id:            3495
-    species:       elvaan
-    skill_list_id: 145
+    id:      3495
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -1656,9 +1645,9 @@ templates:
         type: [scripted]
 
   Trained_Bat:
-    id:            3986
-    species:       bat
-    skill_list_id: 46
+    id:         3986
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1670,9 +1659,9 @@ templates:
         type: [scripted]
 
   Trained_Crab:
-    id:            3987
-    species:       crab
-    skill_list_id: 77
+    id:         3987
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1685,9 +1674,9 @@ templates:
         type: [scripted]
 
   Trained_Scorpion:
-    id:            3988
-    species:       scorpion
-    skill_list_id: 217
+    id:         3988
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -1721,10 +1710,10 @@ templates:
         type: [scripted]
 
   Volker:
-    id:            4249
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 482
+    id:         4249
+    species:    humes
+    type:       [battlefield]
+    skill_list: volker
     attributes:
       combat:
         skill: sword
@@ -1745,7 +1734,7 @@ templates:
     id:            6264
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1767,7 +1756,7 @@ templates:
     id:            4433
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -1786,10 +1775,10 @@ templates:
         type: [scripted]
 
   Young_Behemoth:
-    id:            4475
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
+    id:         4475
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
     attributes:
       combat:
         skill: great_axe
@@ -1806,9 +1795,9 @@ templates:
         type: [scripted]
 
   Zazarg:
-    id:            4493
-    species:       galks
-    skill_list_id: 146
+    id:         4493
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand

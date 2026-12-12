@@ -3,9 +3,9 @@
 templates:
 
   Alraune:
-    id:            97
-    species:       korrigan
-    skill_list_id: 178
+    id:         97
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -36,10 +36,10 @@ templates:
         ball_of_saruta_cotton:   0
 
   Apsaras:
-    id:            204
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         204
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -61,9 +61,9 @@ templates:
         handful_of_fish_scales:  0
 
   Bight_Rarab:
-    id:            4085
-    species:       rabbit
-    skill_list_id: 206
+    id:         4085
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -89,10 +89,10 @@ templates:
     content: abyssea
 
   Bismarck:
-    id:            4669
-    species:       pteraketo
-    type:          [notorious]
-    skill_list_id: 451
+    id:         4669
+    species:    pteraketo
+    type:       [notorious]
+    skill_list: pteraketos
     attributes:
       combat:
         skill: dagger
@@ -118,9 +118,9 @@ templates:
         mp: 9999
 
   Camelopard:
-    id:            5136
-    species:       dhalmel
-    skill_list_id: 80
+    id:         5136
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -150,9 +150,9 @@ templates:
     content: abyssea
 
   Catoblepas:
-    id:            660
-    species:       dhalmel
-    skill_list_id: 80
+    id:         660
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -183,9 +183,9 @@ templates:
         giant_femur:           0
 
   Coastal_Opo-opo:
-    id:            751
-    species:       opo_opo
-    skill_list_id: 188
+    id:         751
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -216,9 +216,9 @@ templates:
         bunch_of_pamamas: 0
 
   Coralline_Uragnite:
-    id:            793
-    species:       uragnite
-    skill_list_id: 251
+    id:         793
+    species:    uragnite
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -243,10 +243,10 @@ templates:
           item:   uragnite_shell
 
   Dalham:
-    id:            895
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         895
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -268,9 +268,9 @@ templates:
         hp: 14000
 
   Eft:
-    id:            1181
-    species:       eft
-    skill_list_id: 98
+    id:         1181
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -300,11 +300,11 @@ templates:
         eft_skin:   0
 
   Ghost_Crab_fished:
-    id:            1516
-    display_name:  Ghost_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           1516
+    display_name: Ghost_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -332,9 +332,9 @@ templates:
       steal: chunk_of_rock_salt
 
   Goblin_Pathfinder:
-    id:            1694
-    species:       goblin
-    skill_list_id: 133
+    id:         1694
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -372,7 +372,7 @@ templates:
     id:            1710
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -405,9 +405,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Rarab:
-    id:            1731
-    species:       rabbit
-    skill_list_id: 404
+    id:         1731
+    species:    rabbit
+    skill_list: cure_rabbit
     attributes:
       combat:
         skill: scythe
@@ -425,11 +425,11 @@ templates:
         type: [scripted]
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -446,10 +446,10 @@ templates:
         type: [scripted]
 
   Grindylow:
-    id:            1817
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         1817
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -479,7 +479,7 @@ templates:
     id:            1968
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -496,9 +496,9 @@ templates:
         respawn: 300
 
   Hobgoblin_Angler:
-    id:            1969
-    species:       goblin
-    skill_list_id: 133
+    id:         1969
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -514,9 +514,9 @@ templates:
         respawn: 300
 
   Hobgoblin_Animalier:
-    id:            1970
-    species:       goblin
-    skill_list_id: 133
+    id:         1970
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -547,9 +547,9 @@ templates:
         goblin_mushpot:            0
 
   Hobgoblin_Blagger:
-    id:            1973
-    species:       goblin
-    skill_list_id: 133
+    id:         1973
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -569,7 +569,7 @@ templates:
     id:            1975
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -600,9 +600,9 @@ templates:
         goblin_mushpot:            0
 
   Hobgoblin_Martialist:
-    id:            1976
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1976
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -635,7 +635,7 @@ templates:
     id:            1977
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -655,7 +655,7 @@ templates:
     id:            1981
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -684,9 +684,9 @@ templates:
         goblin_mushpot:            0
 
   Hobgoblin_Venerer:
-    id:            1982
-    species:       goblin
-    skill_list_id: 133
+    id:         1982
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -719,9 +719,9 @@ templates:
         goblin_mushpot:            0
 
   Hypnos_Eft:
-    id:            6172
-    species:       eft
-    skill_list_id: 98
+    id:         6172
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -750,10 +750,10 @@ templates:
     content: abyssea
 
   Ignis_Fatuus_Bibiki_Bay:
-    id:            7338
-    display_name:  Ignis_Fatuus
-    species:       bomb
-    skill_list_id: 499
+    id:           7338
+    display_name: Ignis_Fatuus
+    species:      bomb
+    skill_list:   bomb_cop
     attributes:
       combat:
         skill: club
@@ -780,10 +780,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Intuila:
-    id:            6810
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 98
+    id:         6810
+    species:    eft
+    type:       [notorious]
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -801,10 +801,10 @@ templates:
         type: [scripted]
 
   Intulo:
-    id:            2083
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 98
+    id:         2083
+    species:    eft
+    type:       [notorious]
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -836,9 +836,9 @@ templates:
       steal: lizard_egg
 
   Island_Rarab:
-    id:            2107
-    species:       onyx_rabbit
-    skill_list_id: 404
+    id:         2107
+    species:    onyx_rabbit
+    skill_list: cure_rabbit
     attributes:
       combat:
         skill: scythe
@@ -865,9 +865,9 @@ templates:
         slice_of_hare_meat: 0
 
   Jagil:
-    id:            2128
-    species:       pugil
-    skill_list_id: 709
+    id:         2128
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -892,9 +892,9 @@ templates:
         handful_of_fish_scales:  0
 
   Kraken:
-    id:            2286
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2286
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -921,11 +921,11 @@ templates:
         seashell: 0
 
   Kraken_fished:
-    id:            6029
-    display_name:  Kraken
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6029
+    display_name: Kraken
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -950,10 +950,10 @@ templates:
         seashell: 0
 
   Lancet_Jagil:
-    id:            2371
-    species:       pugil
-    type:          [notorious, fished]
-    skill_list_id: 709
+    id:         2371
+    species:    pugil
+    type:       [notorious, fished]
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -975,9 +975,9 @@ templates:
       steal: handful_of_fish_scales
 
   Locus_Bight_Rarab:
-    id:            7062
-    species:       rabbit
-    skill_list_id: 206
+    id:         7062
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -1008,9 +1008,9 @@ templates:
     content: rov
 
   Locus_Camelopard:
-    id:            7063
-    species:       dhalmel
-    skill_list_id: 80
+    id:         7063
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -1044,10 +1044,10 @@ templates:
     content: rov
 
   Locus_Fiddler_Crab:
-    id:            7357
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         7357
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1070,9 +1070,9 @@ templates:
     content: rov
 
   Locus_Ghost_Crab:
-    id:            7061
-    species:       crab
-    skill_list_id: 77
+    id:         7061
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1101,9 +1101,9 @@ templates:
     content: rov
 
   Locus_Hypnos_Eft:
-    id:            7064
-    species:       eft
-    skill_list_id: 98
+    id:         7064
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -1136,9 +1136,9 @@ templates:
     content: rov
 
   Marine_Dhalmel:
-    id:            2565
-    species:       dhalmel
-    skill_list_id: 80
+    id:         2565
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -1173,10 +1173,10 @@ templates:
         giant_femur:           0
 
   Peerifool:
-    id:            3111
-    species:       korrigan
-    type:          [notorious]
-    skill_list_id: 178
+    id:         3111
+    species:    korrigan
+    type:       [notorious]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1201,10 +1201,10 @@ templates:
         base_damage_multiplier: 166
 
   Primordial_Pugil:
-    id:            4733
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 197
+    id:         4733
+    species:    pugil
+    type:       [notorious]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1221,9 +1221,9 @@ templates:
         type: [scripted]
 
   Raven:
-    id:            3330
-    species:       bird
-    skill_list_id: 2089
+    id:         3330
+    species:    bird
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: dagger
@@ -1251,10 +1251,9 @@ templates:
         bird_egg:     0
 
   Rohemolipaud:
-    id:            3384
-    species:       elvaan
-    type:          [notorious]
-    skill_list_id: 145
+    id:      3384
+    species: elvaan
+    type:    [notorious]
     attributes:
       combat:
         skill: dagger
@@ -1283,10 +1282,10 @@ templates:
         type: [scripted]
 
   Serra:
-    id:            3551
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 709
+    id:         3551
+    species:    pugil
+    type:       [notorious]
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -1314,10 +1313,11 @@ templates:
           item:   shall_shell
 
   Shankha:
-    id:            5875
-    species:       uragnite
-    type:          [notorious]
-    skill_list_id: 264
+    id:      5875
+    species: uragnite
+    type:    [notorious]
+    skills:
+      - painful_whip_2
     attributes:
       combat:
         skill: scythe
@@ -1349,7 +1349,7 @@ templates:
     species:       uragnite
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 251
+    skill_list:    uragnite
     attributes:
       combat:
         skill: scythe
@@ -1380,7 +1380,6 @@ templates:
     species:       water_elemental
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1400,10 +1399,10 @@ templates:
         hp: 2300
 
   Splacknuck:
-    id:            5762
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 33
+    id:         5762
+    species:    eft
+    type:       [notorious]
+    skill_list: splacknuck
     attributes:
       combat:
         skill: polearm
@@ -1431,9 +1430,9 @@ templates:
     content: wotg
 
   Tartarus_Eft:
-    id:            3848
-    species:       eft
-    skill_list_id: 98
+    id:         3848
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -1463,9 +1462,9 @@ templates:
         eft_skin:   0
 
   Teine_Sith:
-    id:            3860
-    species:       bomb
-    skill_list_id: 499
+    id:         3860
+    species:    bomb
+    skill_list: bomb_cop
     attributes:
       combat:
         skill: club
@@ -1484,9 +1483,9 @@ templates:
         type:    [fog]
 
   Toucan:
-    id:            3980
-    species:       bird
-    skill_list_id: 2089
+    id:         3980
+    species:    bird
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: dagger
@@ -1510,9 +1509,9 @@ templates:
         bird_egg:     0
 
   Tragopan:
-    id:            3984
-    species:       bird
-    skill_list_id: 2089
+    id:         3984
+    species:    bird
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: dagger
@@ -1540,9 +1539,9 @@ templates:
         bird_egg:     0
 
   Tropical_Rarab:
-    id:            4040
-    species:       rabbit
-    skill_list_id: 404
+    id:         4040
+    species:    rabbit
+    skill_list: cure_rabbit
     attributes:
       combat:
         skill: scythe
@@ -1569,9 +1568,9 @@ templates:
         slice_of_hare_meat: 0
 
   Viscous_Clot:
-    id:            4240
-    species:       clot
-    skill_list_id: 66
+    id:         4240
+    species:    clot
+    skill_list: clot
     attributes:
       combat:
         skill: club

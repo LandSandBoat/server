@@ -7,7 +7,7 @@ templates:
     species:       knight
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -67,7 +67,7 @@ templates:
     species:       bishop
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: staff
@@ -92,7 +92,23 @@ templates:
     species:       provenance_watcher
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 462
+    skills:
+      - phason_beam
+      - prismatic_breath
+      - acicular_brand
+      - orogenesis
+      - phason_beam_2842
+      - diffractive_break
+      - euhedral_swat
+      - prismatic_breath_2852
+      - acicular_brand_2853
+      - orogenesis_2854
+      - diffractive_break_2856
+      - euhedral_swat_2857
+      - crystallite_shower
+      - graviton_crux
+      - crystal_bolide
+      - fragor_maximus
     attributes:
       combat:
         skill: axe
@@ -117,7 +133,7 @@ templates:
     species:       rook
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -159,7 +175,7 @@ templates:
     species:       pawn
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -201,7 +217,7 @@ templates:
     species:       king
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe
@@ -226,7 +242,7 @@ templates:
     species:       queen
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 450
+    skill_list:    caturae
     attributes:
       combat:
         skill: axe

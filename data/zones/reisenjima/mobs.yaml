@@ -3,9 +3,9 @@
 templates:
 
   Agitated_Chapuli:
-    id:            5368
-    species:       chapuli
-    skill_list_id: 339
+    id:         5368
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -21,9 +21,9 @@ templates:
         respawn: 180
 
   Albumen:
-    id:            5605
-    species:       adenium
-    skill_list_id: 178
+    id:         5605
+    species:    adenium
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -43,10 +43,10 @@ templates:
         type: [scripted]
 
   Albumens_Korrigan:
-    id:            5608
-    species:       korrigan
-    type:          [notorious]
-    skill_list_id: 178
+    id:         5608
+    species:    korrigan
+    type:       [notorious]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -67,10 +67,10 @@ templates:
         type: [scripted]
 
   Albumens_Lycopodium:
-    id:            5607
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 178
+    id:         5607
+    species:    mandragora
+    type:       [notorious]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -90,9 +90,9 @@ templates:
         type: [scripted]
 
   Albumens_Mandragora:
-    id:            5606
-    species:       mandragora
-    skill_list_id: 178
+    id:         5606
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -113,10 +113,10 @@ templates:
         type: [scripted]
 
   Albumens_Pachypodium:
-    id:            5615
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 178
+    id:         5615
+    species:    mandragora
+    type:       [notorious]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -136,10 +136,9 @@ templates:
         type: [scripted]
 
   Arboreal_Chigoe:
-    id:            5385
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      5385
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -159,10 +158,10 @@ templates:
         respawn: 180
 
   Ascended_Beetle:
-    id:            5564
-    species:       beetle
-    type:          [notorious]
-    skill_list_id: 49
+    id:         5564
+    species:    beetle
+    type:       [notorious]
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -181,10 +180,10 @@ templates:
         type: [scripted]
 
   Ascended_Chapuli:
-    id:            5560
-    species:       chapuli
-    type:          [notorious]
-    skill_list_id: 339
+    id:         5560
+    species:    chapuli
+    type:       [notorious]
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -201,11 +200,10 @@ templates:
         type: [scripted]
 
   Ascended_Chigoe:
-    id:            5573
-    species:       chigoe
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      5573
+    species: chigoe
+    type:    [notorious]
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -243,10 +241,10 @@ templates:
         type: [scripted]
 
   Ascended_Faaz:
-    id:            5575
-    species:       raaz
-    type:          [notorious]
-    skill_list_id: 458
+    id:         5575
+    species:    raaz
+    type:       [notorious]
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -263,7 +261,6 @@ templates:
     species:       gefyrst
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 103
     attributes:
       combat:
         skill: club
@@ -281,7 +278,7 @@ templates:
     species:       hippogryph
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 141
+    skill_list:    hippogryph_nm
     attributes:
       combat:
         skill: dagger
@@ -307,10 +304,10 @@ templates:
         type: [scripted]
 
   Ascended_Lucani:
-    id:            5566
-    species:       lucani
-    type:          [notorious]
-    skill_list_id: 170
+    id:         5566
+    species:    lucani
+    type:       [notorious]
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -342,10 +339,10 @@ templates:
         type: [scripted]
 
   Ascended_Luckybug:
-    id:            5565
-    species:       ladybug
-    type:          [notorious]
-    skill_list_id: 170
+    id:         5565
+    species:    ladybug
+    type:       [notorious]
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -376,10 +373,10 @@ templates:
         type: [scripted]
 
   Ascended_Mantis:
-    id:            5563
-    species:       green_mantid
-    type:          [notorious]
-    skill_list_id: 340
+    id:         5563
+    species:    green_mantid
+    type:       [notorious]
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -396,10 +393,10 @@ templates:
         type: [scripted]
 
   Ascended_Mosquito:
-    id:            5562
-    species:       mosquito
-    type:          [notorious]
-    skill_list_id: 48
+    id:         5562
+    species:    mosquito
+    type:       [notorious]
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -417,10 +414,10 @@ templates:
         type: [scripted]
 
   Ascended_Naraka:
-    id:            5570
-    species:       naraka
-    type:          [notorious]
-    skill_list_id: 227
+    id:         5570
+    species:    naraka
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -447,7 +444,7 @@ templates:
     species:       panopt
     type:          [notorious]
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -471,7 +468,7 @@ templates:
     species:       green_poroggo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: staff
@@ -489,10 +486,10 @@ templates:
         type: [scripted]
 
   Ascended_Porxie:
-    id:            5567
-    species:       porxie
-    type:          [notorious]
-    skill_list_id: 195
+    id:         5567
+    species:    porxie
+    type:       [notorious]
+    skill_list: pixie
     attributes:
       combat:
         skill: club
@@ -515,10 +512,10 @@ templates:
         type: [scripted]
 
   Ascended_Tiger:
-    id:            5569
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         5569
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -540,7 +537,6 @@ templates:
     species:       ungeweder
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -583,7 +579,7 @@ templates:
     species:       hydra
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 164
+    skill_list:    hydra
     attributes:
       combat:
         skill: scythe
@@ -623,10 +619,10 @@ templates:
         type: [scripted]
 
   Bashmu:
-    id:            5595
-    species:       hydra
-    type:          [notorious]
-    skill_list_id: 164
+    id:         5595
+    species:    hydra
+    type:       [notorious]
+    skill_list: hydra
     attributes:
       combat:
         skill:    scythe
@@ -672,7 +668,7 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: staff
@@ -696,7 +692,7 @@ templates:
     species:       amphiptere
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 6
+    skill_list:    amphiptere
     attributes:
       combat:
         skill: staff
@@ -716,10 +712,10 @@ templates:
         type: [scripted]
 
   Crom_Dubh:
-    id:            5579
-    species:       dullahan
-    type:          [notorious]
-    skill_list_id: 447
+    id:         5579
+    species:    dullahan
+    type:       [notorious]
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -743,10 +739,10 @@ templates:
         type: [scripted]
 
   Dazzling_Dolores:
-    id:            5582
-    species:       purbol
-    type:          [notorious]
-    skill_list_id: 186
+    id:         5582
+    species:    purbol
+    type:       [notorious]
+    skill_list: morbol
     attributes:
       combat:
         skill: great_axe
@@ -765,9 +761,9 @@ templates:
         type: [scripted]
 
   Devouring_Mosquito:
-    id:            5369
-    species:       mosquito
-    skill_list_id: 48
+    id:         5369
+    species:    mosquito
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -785,10 +781,10 @@ templates:
         respawn: 180
 
   Erinys:
-    id:            5611
-    species:       amphiptere
-    type:          [notorious]
-    skill_list_id: 6
+    id:         5611
+    species:    amphiptere
+    type:       [notorious]
+    skill_list: amphiptere
     attributes:
       combat:
         skill: club
@@ -809,10 +805,10 @@ templates:
         type: [scripted]
 
   Gajasimha:
-    id:            5591
-    species:       khimaira
-    type:          [notorious]
-    skill_list_id: 168
+    id:         5591
+    species:    khimaira
+    type:       [notorious]
+    skill_list: khimaira
     attributes:
       combat:
         skill: great_axe
@@ -831,9 +827,9 @@ templates:
         type: [scripted]
 
   Glowering_Ladybug:
-    id:            5387
-    species:       ladybug
-    skill_list_id: 170
+    id:         5387
+    species:    ladybug
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -851,10 +847,10 @@ templates:
         respawn: 180
 
   Golden_Kist:
-    id:            5580
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         5580
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -881,10 +877,10 @@ templates:
         type: [scripted]
 
   Heavenly_Veela:
-    id:            5578
-    species:       veela
-    type:          [notorious]
-    skill_list_id: 195
+    id:         5578
+    species:    veela
+    type:       [notorious]
+    skill_list: pixie
     attributes:
       resists:
         dmg_physical:
@@ -904,9 +900,9 @@ templates:
         type: [scripted]
 
   Ignoble_Skeleton:
-    id:            5384
-    species:       skeleton
-    skill_list_id: 227
+    id:         5384
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -926,9 +922,9 @@ templates:
         mp: 9999
 
   Indomitable_Faaz:
-    id:            5370
-    species:       raaz
-    skill_list_id: 458
+    id:         5370
+    species:    raaz
+    skill_list: raaz
     attributes:
       render:
         look:
@@ -941,10 +937,10 @@ templates:
         respawn: 180
 
   Ironside:
-    id:            5592
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 350
+    id:         5592
+    species:    iron_giant
+    type:       [notorious]
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -966,7 +962,7 @@ templates:
     id:            5383
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -989,7 +985,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -1009,9 +1005,9 @@ templates:
         type: [scripted]
 
   Lentic_Toad:
-    id:            5373
-    species:       toad
-    skill_list_id: 196
+    id:         5373
+    species:    toad
+    skill_list: poroggo
     attributes:
       combat:
         skill: dagger
@@ -1029,11 +1025,11 @@ templates:
         respawn: 180
 
   Lentic_Toad_fished:
-    id:            6943
-    display_name:  Lentic_Toad
-    species:       toad
-    type:          [fished]
-    skill_list_id: 196
+    id:           6943
+    display_name: Lentic_Toad
+    species:      toad
+    type:         [fished]
+    skill_list:   poroggo
     attributes:
       combat:
         skill: dagger
@@ -1051,9 +1047,9 @@ templates:
         type: [scripted]
 
   Lucani:
-    id:            5386
-    species:       lucani
-    skill_list_id: 170
+    id:         5386
+    species:    lucani
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -1080,7 +1076,7 @@ templates:
     id:            5377
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1101,10 +1097,10 @@ templates:
         mp: 9999
 
   Maju:
-    id:            6793
-    species:       peiste
-    type:          [notorious]
-    skill_list_id: 192
+    id:         6793
+    species:    peiste
+    type:       [notorious]
+    skill_list: peiste
     attributes:
       combat:
         skill: dagger
@@ -1126,7 +1122,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1145,10 +1141,10 @@ templates:
         type: [scripted]
 
   Neak:
-    id:            6794
-    species:       purple_dragon
-    type:          [notorious]
-    skill_list_id: 87
+    id:         6794
+    species:    purple_dragon
+    type:       [notorious]
+    skill_list: dragon
     attributes:
       combat:
         skill: staff
@@ -1169,7 +1165,7 @@ templates:
     id:            5367
     species:       panopt
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -1194,7 +1190,7 @@ templates:
     id:            5376
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: club
@@ -1220,7 +1216,7 @@ templates:
     species:       cerberus
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 62
+    skill_list:    cerberus
     attributes:
       combat:
         skill: scythe
@@ -1248,9 +1244,9 @@ templates:
         type: [scripted]
 
   Onychophora:
-    id:            5609
-    species:       sandworm
-    skill_list_id: 214
+    id:         5609
+    species:    sandworm
+    skill_list: sandworm_1
     attributes:
       combat:
         skill: scythe
@@ -1272,7 +1268,7 @@ templates:
     species:       sandworm
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 215
+    skill_list:    sandworm_2
     attributes:
       combat:
         skill: scythe
@@ -1291,10 +1287,10 @@ templates:
         type: [scripted]
 
   Oryx:
-    id:            6792
-    species:       monoceros
-    type:          [notorious]
-    skill_list_id: 39
+    id:         6792
+    species:    monoceros
+    type:       [notorious]
+    skill_list: ixion_melee
     attributes:
       combat:
         skill:    great_axe
@@ -1314,9 +1310,9 @@ templates:
         type: [scripted]
 
   Perfervid_Naraka:
-    id:            5378
-    species:       white_naraka
-    skill_list_id: 227
+    id:         5378
+    species:    white_naraka
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1336,9 +1332,9 @@ templates:
         mp: 9999
 
   Porxie:
-    id:            5379
-    species:       porxie
-    skill_list_id: 195
+    id:         5379
+    species:    porxie
+    skill_list: pixie
     attributes:
       combat:
         skill: club
@@ -1357,9 +1353,9 @@ templates:
         mp: 9999
 
   Quarrelsome_Hippogryph:
-    id:            5382
-    species:       hippogryph
-    skill_list_id: 140
+    id:         5382
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -1382,7 +1378,7 @@ templates:
     species:       black_wyrm
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 263
+    skill_list:    nidhogg_wyrm
     attributes:
       combat:
         skill: staff
@@ -1403,9 +1399,9 @@ templates:
         type: [scripted]
 
   Quetzalcoatls_Sibilus:
-    id:            5614
-    species:       peiste
-    skill_list_id: 192
+    id:         5614
+    species:    peiste
+    skill_list: peiste
     attributes:
       combat:
         skill: scythe
@@ -1424,9 +1420,9 @@ templates:
         type: [scripted]
 
   Rampaging_Beetle:
-    id:            5372
-    species:       beetle
-    skill_list_id: 49
+    id:         5372
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1446,10 +1442,10 @@ templates:
         type:    [at_night]
 
   Sabotender_Royal:
-    id:            5588
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         5588
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1468,10 +1464,10 @@ templates:
         type: [scripted]
 
   Sang_Buaya:
-    id:            5587
-    species:       abyssobugard
-    type:          [notorious]
-    skill_list_id: 58
+    id:         5587
+    species:    abyssobugard
+    type:       [notorious]
+    skill_list: bugard
     attributes:
       combat:
         skill: great_axe
@@ -1491,10 +1487,10 @@ templates:
         type: [scripted]
 
   Sarsaok:
-    id:            5593
-    species:       behemoth
-    type:          [notorious]
-    skill_list_id: 51
+    id:         5593
+    species:    behemoth
+    type:       [notorious]
+    skill_list: behemoth
     attributes:
       combat:
         skill: great_axe
@@ -1640,10 +1636,10 @@ templates:
         type: [scripted]
 
   Selkit:
-    id:            5586
-    species:       scolopendrid
-    type:          [notorious]
-    skill_list_id: 217
+    id:         5586
+    species:    scolopendrid
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: axe
@@ -1661,9 +1657,9 @@ templates:
         type: [scripted]
 
   Snaggletoothed_Tiger:
-    id:            5366
-    species:       tiger
-    skill_list_id: 242
+    id:         5366
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1685,7 +1681,7 @@ templates:
     species:       harpeia
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1713,7 +1709,7 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 234
+    skill_list:    soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -1756,7 +1752,7 @@ templates:
     species:       siren
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1780,9 +1776,9 @@ templates:
         type: [scripted]
 
   Territorial_Mantis:
-    id:            5371
-    species:       green_mantid
-    skill_list_id: 340
+    id:         5371
+    species:    green_mantid
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -1802,7 +1798,6 @@ templates:
     display_name:  Thunder_Elemental
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1829,7 +1824,7 @@ templates:
     species:       naraka
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 472
+    skill_list:    naraka
     attributes:
       combat:
         skill: great_katana
@@ -1854,10 +1849,10 @@ templates:
         type: [scripted]
 
   Vinipatas_Naraka_1:
-    id:            5603
-    species:       naraka
-    type:          [notorious]
-    skill_list_id: 472
+    id:         5603
+    species:    naraka
+    type:       [notorious]
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -1885,7 +1880,7 @@ templates:
     species:       naraka
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 472
+    skill_list:    naraka
     attributes:
       combat:
         skill: great_katana
@@ -1913,7 +1908,7 @@ templates:
     id:            5388
     species:       danaid
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1936,7 +1931,6 @@ templates:
     display_name:  Water_Elemental
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1962,7 +1956,7 @@ templates:
     id:            5375
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -1990,7 +1984,7 @@ templates:
     species:       green_poroggo
     type:          [fished]
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -2012,9 +2006,9 @@ templates:
         mp: 9999
 
   Yakshi:
-    id:            5596
-    species:       yggdreant
-    skill_list_id: 465
+    id:         5596
+    species:    yggdreant
+    skill_list: yumcax
     attributes:
       combat:
         skill: polearm
@@ -2032,10 +2026,10 @@ templates:
         type: [scripted]
 
   Zduhac:
-    id:            5589
-    species:       roc
-    type:          [notorious]
-    skill_list_id: 125
+    id:         5589
+    species:    roc
+    type:       [notorious]
+    skill_list: giant_bird
     attributes:
       combat:
         skill: great_axe
@@ -2055,7 +2049,7 @@ templates:
     species:       botulus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -2101,7 +2095,7 @@ templates:
     species:       botulus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -2150,7 +2144,7 @@ templates:
     species:       botulus
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -2199,7 +2193,7 @@ templates:
     species:       botulus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff

@@ -3,11 +3,11 @@
 templates:
 
   Brass_Quadav_TVR:
-    id:            6036
-    display_name:  Brass_Quadav
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:           6036
+    display_name: Brass_Quadav
+    species:      quadav
+    type:         [notorious]
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: sword
@@ -37,7 +37,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -69,9 +69,9 @@ templates:
     content: abyssea
 
   Colliery_Bat:
-    id:            6469
-    species:       bat
-    skill_list_id: 46
+    id:         6469
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -95,11 +95,11 @@ templates:
     content: abyssea
 
   Copper_Quadav_TVR:
-    id:            6037
-    display_name:  Copper_Quadav
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:           6037
+    display_name: Copper_Quadav
+    species:      quadav
+    type:         [notorious]
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: sword
@@ -125,9 +125,9 @@ templates:
         type: [scripted]
 
   Ding_Bats:
-    id:            1038
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1038
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -151,11 +151,11 @@ templates:
         bat_wing: 0
 
   DoBho_Venomtail:
-    id:            6079
-    display_name:  Do'Bho Venomtail
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:           6079
+    display_name: Do'Bho Venomtail
+    species:      orc
+    type:         [notorious]
+    skill_list:   orc
     attributes:
       combat:
         skill: sword
@@ -195,11 +195,11 @@ templates:
         type: [scripted]
 
   Old_Quadav_TVR:
-    id:            6038
-    display_name:  Old_Quadav
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:           6038
+    display_name: Old_Quadav
+    species:      quadav
+    type:         [notorious]
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: sword
@@ -225,9 +225,9 @@ templates:
         type: [scripted]
 
   River_Crab:
-    id:            3371
-    species:       crab
-    skill_list_id: 77
+    id:         3371
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -253,9 +253,9 @@ templates:
         crab_shell:              0
 
   Soot_Crab:
-    id:            6365
-    species:       crab
-    skill_list_id: 77
+    id:         6365
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -286,9 +286,9 @@ templates:
     content: abyssea
 
   Veindigger_Leech:
-    id:            6399
-    species:       leech
-    skill_list_id: 172
+    id:         6399
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe

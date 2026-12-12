@@ -7,7 +7,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -35,10 +35,10 @@ templates:
         mp: 10000
 
   Ancient_Goobbue:
-    id:            123
-    species:       goobbue
-    type:          [notorious]
-    skill_list_id: 136
+    id:         123
+    species:    goobbue
+    type:       [notorious]
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -71,10 +71,10 @@ templates:
           item:   daihannya
 
   Aquarius:
-    id:            206
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         206
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -106,10 +106,10 @@ templates:
             nothing:   10
 
   Ayapec:
-    id:            6876
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         6876
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -128,9 +128,9 @@ templates:
         type: [scripted]
 
   Bark_Spider:
-    id:            343
-    species:       spider
-    skill_list_id: 236
+    id:         343
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -158,9 +158,9 @@ templates:
         spider_web:              0
 
   Bark_Tarantula:
-    id:            344
-    species:       spider
-    skill_list_id: 236
+    id:         344
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -187,10 +187,10 @@ templates:
         spider_web:              0
 
   Beet_Leafhopper:
-    id:            386
-    species:       fly
-    type:          [notorious]
-    skill_list_id: 113
+    id:         386
+    species:    fly
+    type:       [notorious]
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -210,9 +210,9 @@ templates:
         hp: 11000
 
   Blood_Ball:
-    id:            469
-    species:       parasite
-    skill_list_id: 172
+    id:         469
+    species:    parasite
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -229,11 +229,11 @@ templates:
         respawn: 300
 
   Bouncing_Ball_fished:
-    id:            6782
-    display_name:  Bouncing_Ball
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:           6782
+    display_name: Bouncing_Ball
+    species:      leech
+    type:         [fished]
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -265,9 +265,9 @@ templates:
         vial_of_bird_blood:     0
 
   Boyahda_Sapling:
-    id:            515
-    species:       sapling
-    skill_list_id: 216
+    id:         515
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -295,9 +295,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Darter:
-    id:            920
-    species:       fly
-    skill_list_id: 113
+    id:         920
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -320,9 +320,9 @@ templates:
         insect_wing: 0
 
   Death_Cap:
-    id:            937
-    species:       funguar
-    skill_list_id: 116
+    id:         937
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -354,11 +354,11 @@ templates:
         agaricus_mushroom: 0
 
   Demonic_Pugil_fished:
-    id:            6783
-    display_name:  Demonic_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6783
+    display_name: Demonic_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -380,9 +380,9 @@ templates:
         handful_of_fish_scales:  0
 
   Demonic_Rose:
-    id:            978
-    species:       morbol
-    skill_list_id: 186
+    id:         978
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -413,9 +413,9 @@ templates:
       steal: malboro_vine
 
   Elder_Goobbue:
-    id:            1191
-    species:       goobbue
-    skill_list_id: 136
+    id:         1191
+    species:    goobbue
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -449,10 +449,10 @@ templates:
         bag_of_tree_cuttings:  0
 
   Ellyllon:
-    id:            1201
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         1201
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -482,11 +482,11 @@ templates:
           item:   reishi_mushroom
 
   Fafnir_Strange_Happenings:
-    id:            7358
-    display_name:  Fafnir
-    species:       black_wyrm
-    type:          [notorious]
-    skill_list_id: 260
+    id:           7358
+    display_name: Fafnir
+    species:      black_wyrm
+    type:         [notorious]
+    skill_list:   fafnir_wyrm
     attributes:
       combat:
         skill: scythe
@@ -511,10 +511,10 @@ templates:
     content: tvr
 
   Hidhaegg:
-    id:            6877
-    species:       black_wyrm
-    type:          [notorious]
-    skill_list_id: 263
+    id:         6877
+    species:    black_wyrm
+    type:       [notorious]
+    skill_list: nidhogg_wyrm
     attributes:
       combat:
         skill:    scythe
@@ -539,9 +539,9 @@ templates:
         type: [scripted]
 
   Knight_Crawler_BT:
-    id:            2272
-    species:       crawler
-    skill_list_id: 79
+    id:         2272
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -572,9 +572,9 @@ templates:
         crawler_egg:             0
 
   Korrigan:
-    id:            2282
-    species:       korrigan
-    skill_list_id: 178
+    id:         2282
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -607,10 +607,10 @@ templates:
         ball_of_saruta_cotton:   0
 
   Leshonki:
-    id:            2393
-    species:       sapling
-    type:          [notorious]
-    skill_list_id: 216
+    id:         2393
+    species:    sapling
+    type:       [notorious]
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -642,10 +642,10 @@ templates:
           item:   treant_bulb
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -678,7 +678,7 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 245
+    skill_list:    treant
     attributes:
       combat:
         skill: scythe
@@ -700,10 +700,10 @@ templates:
         mp: 9999
 
   Modrons_Druid:
-    id:            5160
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         5160
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -719,9 +719,9 @@ templates:
         type: [scripted]
 
   Morbol_Menace:
-    id:            2745
-    species:       morbol_menace
-    skill_list_id: 186
+    id:         2745
+    species:    morbol_menace
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -751,9 +751,9 @@ templates:
       steal: malboro_vine
 
   Moss_Eater:
-    id:            2754
-    species:       rabbit
-    skill_list_id: 206
+    id:         2754
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -781,9 +781,9 @@ templates:
         slice_of_hare_meat: 0
 
   Mourioche:
-    id:            2762
-    species:       mandragora
-    skill_list_id: 178
+    id:         2762
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -816,9 +816,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Mourning_Crawler:
-    id:            4578
-    species:       defoliator
-    skill_list_id: 79
+    id:         4578
+    species:    defoliator
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -852,9 +852,9 @@ templates:
     content: abyssea
 
   Old_Goobbue:
-    id:            2962
-    species:       goobbue
-    skill_list_id: 136
+    id:         2962
+    species:    goobbue
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -888,9 +888,9 @@ templates:
         bag_of_tree_cuttings:  0
 
   Processionaire:
-    id:            3200
-    species:       crawler
-    skill_list_id: 79
+    id:         3200
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -919,9 +919,9 @@ templates:
         crawler_egg:             0
 
   Robber_Crab:
-    id:            3375
-    species:       crab
-    skill_list_id: 77
+    id:         3375
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -953,11 +953,11 @@ templates:
         crab_shell:              0
 
   Scavenger_Crab_fished:
-    id:            6781
-    display_name:  Scavenger_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6781
+    display_name: Scavenger_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -987,9 +987,9 @@ templates:
       steal: chunk_of_rock_salt
 
   Skimmer:
-    id:            3649
-    species:       fly
-    skill_list_id: 113
+    id:         3649
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -1012,9 +1012,14 @@ templates:
         insect_wing: 0
 
   Snaggletooth_Peapuk:
-    id:            4577
-    species:       peapuk
-    skill_list_id: 2006
+    id:      4577
+    species: peapuk
+    skills:
+      - crosswind
+      - wind_shear
+      - obfuscate
+      - zephyr_mantle
+      - white_wind
     attributes:
       combat:
         skill: great_axe
@@ -1048,9 +1053,9 @@ templates:
     content: abyssea
 
   Steelshell:
-    id:            3768
-    species:       crab
-    skill_list_id: 77
+    id:         3768
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1080,10 +1085,10 @@ templates:
         crab_shell:              0
 
   Steelshell_2:
-    id:            3768
-    display_name:  Steelshell
-    species:       crab
-    skill_list_id: 77
+    id:           3768
+    display_name: Steelshell
+    species:      crab
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1113,11 +1118,11 @@ templates:
         crab_shell:              0
 
   Stygian_Pugil_fished:
-    id:            6768
-    display_name:  Stygian_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6768
+    display_name: Stygian_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1142,10 +1147,10 @@ templates:
         handful_of_fish_scales:  0
 
   Templar_Crawler:
-    id:            7026
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         7026
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1165,7 +1170,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -1195,10 +1199,10 @@ templates:
           item:   lightning_cluster
 
   Unut:
-    id:            4103
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         4103
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -1230,9 +1234,9 @@ templates:
           item:   luna_subligar
 
   Viseclaw:
-    id:            6369
-    species:       crab
-    skill_list_id: 77
+    id:         6369
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1267,11 +1271,11 @@ templates:
     content: abyssea
 
   Voluptuous_Vivian:
-    id:            4253
-    species:       morbol
-    type:          [notorious]
-    skill_list_id: 411
-    title:         the_vivisector
+    id:         4253
+    species:    morbol
+    type:       [notorious]
+    skill_list: capricious_cassie
+    title:      the_vivisector
     attributes:
       combat:
         skill: scythe
@@ -1310,7 +1314,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

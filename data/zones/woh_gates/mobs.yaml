@@ -3,9 +3,9 @@
 templates:
 
   Apex_Jagil:
-    id:            5393
-    species:       pugil
-    skill_list_id: 6
+    id:         5393
+    species:    pugil
+    skill_list: jagil
     attributes:
       render:
         look:
@@ -42,7 +42,6 @@ templates:
     id:            6697
     species:       gefyrst
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -59,9 +58,9 @@ templates:
         respawn: 600
 
   Bound_Twitherym:
-    id:            6339
-    species:       twitherym
-    skill_list_id: 338
+    id:         6339
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -79,9 +78,9 @@ templates:
         respawn: 300
 
   Calcined_Umbril:
-    id:            6703
-    species:       umbril
-    skill_list_id: 468
+    id:         6703
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -102,9 +101,9 @@ templates:
         mp: 9999
 
   Chrysoberyl_Jagil:
-    id:            6942
-    species:       pugil
-    skill_list_id: 197
+    id:         6942
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: polearm
@@ -133,10 +132,10 @@ templates:
         respawn: 600
 
   Cowll_Hippogryph:
-    id:            5475
-    species:       hippogryph
-    type:          [notorious]
-    skill_list_id: 140
+    id:         5475
+    species:    hippogryph
+    type:       [notorious]
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -161,9 +160,9 @@ templates:
         type: [scripted]
 
   Depthdiver_Bats:
-    id:            6442
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6442
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -183,9 +182,9 @@ templates:
         respawn: 600
 
   Draftrider_Bat:
-    id:            6477
-    species:       bat
-    skill_list_id: 46
+    id:         6477
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -202,9 +201,9 @@ templates:
         type: [scripted]
 
   Drusy_Twitherym:
-    id:            6340
-    species:       twitherym
-    skill_list_id: 338
+    id:         6340
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -223,9 +222,9 @@ templates:
         respawn: 600
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -242,9 +241,9 @@ templates:
         respawn: 300
 
   Grimfang_Bat:
-    id:            6476
-    species:       bat
-    skill_list_id: 46
+    id:         6476
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -281,9 +280,9 @@ templates:
         type: [scripted]
 
   Malodorous_Tarichuk:
-    id:            5640
-    species:       eft
-    skill_list_id: 98
+    id:         5640
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -303,7 +302,7 @@ templates:
     species:       morion
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -322,9 +321,9 @@ templates:
         respawn: 600
 
   Nesting_Hippogryph:
-    id:            6479
-    species:       hippogryph
-    skill_list_id: 140
+    id:         6479
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -342,9 +341,9 @@ templates:
         respawn: 300
 
   Pestiferous_Acuex:
-    id:            6381
-    species:       acuex
-    skill_list_id: 345
+    id:         6381
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -361,9 +360,9 @@ templates:
         respawn: 300
 
   Powdery_Snoll:
-    id:            6603
-    species:       snoll
-    skill_list_id: 232
+    id:         6603
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -381,10 +380,10 @@ templates:
         respawn: 600
 
   Schorl_Umbril:
-    id:            6706
-    species:       umbril
-    type:          [notorious]
-    skill_list_id: 468
+    id:         6706
+    species:    umbril
+    type:       [notorious]
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -409,9 +408,9 @@ templates:
         respawn: 300
 
   Serac_Rabbit:
-    id:            5358
-    species:       rabbit
-    skill_list_id: 206
+    id:         5358
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -429,9 +428,9 @@ templates:
         respawn: 600
 
   Slabspitter_Jagil:
-    id:            5756
-    species:       pugil
-    skill_list_id: 709
+    id:         5756
+    species:    pugil
+    skill_list: jagil
     attributes:
       combat:
         skill: scythe
@@ -447,9 +446,9 @@ templates:
         respawn: 300
 
   Soundsplitter_Bat:
-    id:            6478
-    species:       bat
-    skill_list_id: 46
+    id:         6478
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -484,10 +483,10 @@ templates:
         respawn: 600
 
   Stonesoftener_Acuex:
-    id:            6382
-    display_name:  Bloated_Acuex
-    species:       acuex
-    skill_list_id: 345
+    id:           6382
+    display_name: Bloated_Acuex
+    species:      acuex
+    skill_list:   bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -505,9 +504,9 @@ templates:
         type: [scripted]
 
   Talus_Tarichuk:
-    id:            6808
-    species:       eft
-    skill_list_id: 98
+    id:         6808
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -526,7 +525,6 @@ templates:
     id:            6698
     species:       gefyrst
     spell_list_id: 3
-    skill_list_id: 103
     attributes:
       combat:
         skill: club
@@ -547,9 +545,9 @@ templates:
         mp: 9999
 
   Velkk_Abyssal:
-    id:            5217
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         5217
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -572,7 +570,7 @@ templates:
     id:            5220
     species:       blue_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -597,7 +595,7 @@ templates:
     id:            5218
     species:       red_velkk
     spell_list_id: 20
-    skill_list_id: 342
+    skill_list:    velkk
     attributes:
       combat:
         skill: katana
@@ -619,9 +617,9 @@ templates:
         mp: 5000
 
   Velkk_Tearlicker:
-    id:            5219
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         5219
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -641,9 +639,9 @@ templates:
         respawn: 600
 
   Wheezing_Acuex:
-    id:            4752
-    species:       acuex
-    skill_list_id: 345
+    id:         4752
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe

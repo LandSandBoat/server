@@ -3,9 +3,9 @@
 templates:
 
   Balloon:
-    id:            332
-    species:       bomb
-    skill_list_id: 56
+    id:         332
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -31,10 +31,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Bolster:
-    id:            489
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         489
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -52,9 +52,9 @@ templates:
         type: [scripted]
 
   Bull_[Herd1]:
-    id:            579
-    species:       sheep
-    skill_list_id: 226
+    id:         579
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -67,9 +67,9 @@ templates:
         type: [scripted]
 
   Bull_[Herd2]:
-    id:            580
-    species:       sheep
-    skill_list_id: 226
+    id:         580
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -82,9 +82,9 @@ templates:
         type: [scripted]
 
   Bull_[Herd3]:
-    id:            581
-    species:       sheep
-    skill_list_id: 226
+    id:         581
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -97,9 +97,9 @@ templates:
         type: [scripted]
 
   Bumblebee:
-    id:            583
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         583
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -127,9 +127,9 @@ templates:
         pot_of_honey:  0
 
   Calf_[Herd1]:
-    id:            611
-    species:       sheep
-    skill_list_id: 226
+    id:         611
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -144,9 +144,9 @@ templates:
         type: [scripted]
 
   Calf_[Herd2]:
-    id:            612
-    species:       sheep
-    skill_list_id: 226
+    id:         612
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -160,9 +160,9 @@ templates:
         type: [scripted]
 
   Calf_[Herd3]:
-    id:            613
-    species:       sheep
-    skill_list_id: 226
+    id:         613
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -176,9 +176,9 @@ templates:
         type: [scripted]
 
   Carrion_Crow:
-    id:            650
-    species:       bird
-    skill_list_id: 55
+    id:         650
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -203,9 +203,9 @@ templates:
         bird_egg:     0
 
   Cow_[Herd1]:
-    id:            821
-    species:       sheep
-    skill_list_id: 226
+    id:         821
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -219,9 +219,9 @@ templates:
         type: [scripted]
 
   Cow_[Herd2]:
-    id:            822
-    species:       sheep
-    skill_list_id: 226
+    id:         822
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -235,9 +235,9 @@ templates:
         type: [scripted]
 
   Cow_[Herd3]:
-    id:            823
-    species:       sheep
-    skill_list_id: 226
+    id:         823
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         delay: 0
@@ -251,9 +251,9 @@ templates:
         type: [scripted]
 
   Crawler:
-    id:            831
-    species:       crawler
-    skill_list_id: 79
+    id:         831
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -306,10 +306,10 @@ templates:
     content: wotg
 
   Fighting_Pugil:
-    id:            1336
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         1336
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -333,9 +333,9 @@ templates:
         handful_of_fish_scales:  0
 
   Giant_Bee:
-    id:            1524
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         1524
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -365,10 +365,10 @@ templates:
         pot_of_honey:  0
 
   Goblin_Digger_near:
-    id:            1648
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           1648
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -402,9 +402,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Fisher:
-    id:            1659
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1659
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -443,9 +443,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -482,7 +482,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -526,7 +526,7 @@ templates:
     species:       swords
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 61
+    skill_list:    cardian
     attributes:
       combat:
         skill: staff
@@ -546,9 +546,9 @@ templates:
     allegiance: player
 
   Mad_Fox:
-    id:            2472
-    species:       hound
-    skill_list_id: 143
+    id:         2472
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -577,7 +577,7 @@ templates:
     id:            6562
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -602,9 +602,9 @@ templates:
         bone_chip: 0
 
   Magicked_Bones_club:
-    id:            2475
-    species:       skeleton
-    skill_list_id: 227
+    id:         2475
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -628,9 +628,9 @@ templates:
         bone_chip: 0
 
   Mandragora:
-    id:            2546
-    species:       mandragora
-    skill_list_id: 178
+    id:         2546
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -661,10 +661,10 @@ templates:
         ball_of_saruta_cotton:   0
 
   Mud_Pugil:
-    id:            2768
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         2768
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -688,10 +688,10 @@ templates:
         handful_of_fish_scales:  0
 
   Palm_Crab:
-    id:            3088
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3088
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -722,7 +722,7 @@ templates:
     id:            3148
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -742,10 +742,10 @@ templates:
           item:   pinch_of_stygian_ash
 
   Prickly_Pitriv:
-    id:            4851
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         4851
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -764,9 +764,9 @@ templates:
         type: [scripted]
 
   Pug_Pugil:
-    id:            3222
-    species:       pugil
-    skill_list_id: 197
+    id:         3222
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -788,11 +788,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -819,7 +819,7 @@ templates:
     id:            3241
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       render:
         look:
@@ -840,9 +840,9 @@ templates:
           one_of: [kingdom_stables_collar, republic_stables_medal, federation_stables_scarf]
 
   River_Crab:
-    id:            3371
-    species:       crab
-    skill_list_id: 77
+    id:         3371
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -870,10 +870,10 @@ templates:
         crab_shell:              0
 
   Rw_Nw_Prt_M_Hrw:
-    id:            4709
-    species:       grimoire
-    type:          [notorious]
-    skill_list_id: 149
+    id:         4709
+    species:    grimoire
+    type:       [notorious]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -895,10 +895,10 @@ templates:
         mp: 5000
 
   Savanna_Crab:
-    id:            3488
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3488
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -926,9 +926,9 @@ templates:
         crab_shell:              0
 
   Savanna_Rarab:
-    id:            3490
-    species:       rabbit
-    skill_list_id: 206
+    id:         3490
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -952,10 +952,10 @@ templates:
         slice_of_hare_meat: 0
 
   Sharp-Eared_Ropipi:
-    id:            3587
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 206
+    id:         3587
+    species:    rabbit
+    type:       [notorious]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -982,10 +982,10 @@ templates:
           item:   entrancing_ribbon
 
   Spiny_Spipi:
-    id:            3734
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         3734
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1016,9 +1016,9 @@ templates:
       steal: spool_of_silk_thread
 
   Tiny_Mandragora:
-    id:            3924
-    species:       mandragora
-    skill_list_id: 178
+    id:         3924
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1045,9 +1045,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Wraith_Bat:
-    id:            4381
-    species:       bat
-    skill_list_id: 46
+    id:         4381
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: axe
@@ -1063,7 +1063,7 @@ templates:
     id:            4405
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -1106,10 +1106,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Centurion:
-    id:            6167
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 270
+    id:         6167
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -1126,9 +1126,9 @@ templates:
         type: [scripted]
 
   Yagudo_Initiate:
-    id:            4426
-    species:       yagudo
-    skill_list_id: 270
+    id:         4426
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1169,7 +1169,7 @@ templates:
     id:            4448
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1208,10 +1208,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Underling:
-    id:            6168
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 270
+    id:         6168
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -1232,7 +1232,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword

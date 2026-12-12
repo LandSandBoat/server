@@ -3,9 +3,9 @@
 templates:
 
   Agloolik:
-    id:            62
-    species:       snoll
-    skill_list_id: 232
+    id:         62
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -26,9 +26,9 @@ templates:
           item:   snoll_arm
 
   Akselloak:
-    id:            79
-    species:       snoll
-    skill_list_id: 232
+    id:         79
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -49,10 +49,10 @@ templates:
           item:   snoll_arm
 
   Black_Coney:
-    id:            434
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 405
+    id:         434
+    species:    rabbit
+    type:       [notorious]
+    skill_list: snow_rabbit
     attributes:
       combat:
         skill: scythe
@@ -81,10 +81,10 @@ templates:
           item:   frost_turnip
 
   Bonnacon:
-    id:            500
-    species:       buffalo
-    type:          [notorious]
-    skill_list_id: 57
+    id:         500
+    species:    buffalo
+    type:       [notorious]
+    skill_list: buffalo
     attributes:
       combat:
         skill: axe
@@ -115,9 +115,9 @@ templates:
           item:   cure_clogs
 
   Brontotaur:
-    id:            537
-    species:       taurus
-    skill_list_id: 240
+    id:         537
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -146,9 +146,9 @@ templates:
           item:   taurus_wing
 
   Buffalo:
-    id:            553
-    species:       buffalo
-    skill_list_id: 57
+    id:         553
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: scythe
@@ -178,10 +178,10 @@ templates:
         slice_of_buffalo_meat: 0
 
   Camahueto:
-    id:            6813
-    species:       buffalo
-    type:          [notorious]
-    skill_list_id: 57
+    id:         6813
+    species:    buffalo
+    type:       [notorious]
+    skill_list: buffalo
     attributes:
       combat:
         skill: staff
@@ -199,9 +199,9 @@ templates:
         type: [scripted]
 
   Cwn_Annwn:
-    id:            875
-    species:       hound
-    skill_list_id: 143
+    id:         875
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -230,7 +230,6 @@ templates:
     id:            994
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -252,7 +251,7 @@ templates:
     id:            1083
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -284,7 +283,7 @@ templates:
     id:            1085
     species:       skeleton
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: polearm
@@ -318,7 +317,7 @@ templates:
     id:            1115
     species:       kindred
     spell_list_id: 21
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: sword
@@ -358,9 +357,9 @@ templates:
         demon_skull: 0
 
   Esbat:
-    id:            1257
-    species:       bat
-    skill_list_id: 224
+    id:         1257
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -393,7 +392,7 @@ templates:
     id:            1278
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -423,10 +422,10 @@ templates:
         ahriman_wing:            0
 
   Father_Frost:
-    id:            1303
-    species:       snoll
-    type:          [notorious]
-    skill_list_id: 232
+    id:         1303
+    species:    snoll
+    type:       [notorious]
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -456,7 +455,7 @@ templates:
     species:       snoll
     type:          [notorious]
     spell_list_id: 307
-    skill_list_id: 232
+    skill_list:    snoll
     attributes:
       combat:
         skill: scythe
@@ -489,7 +488,10 @@ templates:
     species:       buffalo
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 424
+    skills:
+      - snort_1
+      - rabid_dance
+      - lowing
     attributes:
       combat:
         skill: staff
@@ -515,9 +517,9 @@ templates:
           item:   toreadors_cape
 
   Giant_Buffalo:
-    id:            1525
-    species:       buffalo
-    skill_list_id: 57
+    id:         1525
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: staff
@@ -554,7 +556,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -586,9 +588,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Gore_Demon_UR:
-    id:            1767
-    species:       kindred
-    skill_list_id: 169
+    id:         1767
+    species:    kindred
+    skill_list: kindred_1
     attributes:
       combat:
         skill: sword
@@ -620,7 +622,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -650,10 +651,10 @@ templates:
           item:   ice_cluster
 
   Isarukitsck:
-    id:            6811
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 27
+    id:         6811
+    species:    apkallu
+    type:       [notorious]
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -679,7 +680,7 @@ templates:
     species:       blue_wyrm
     type:          [notorious]
     spell_list_id: 111
-    skill_list_id: 392
+    skill_list:    jormungand_wyrm
     title:         world_serpent_slayer
     attributes:
       combat:
@@ -731,7 +732,7 @@ templates:
     id:            2164
     species:       kindred
     spell_list_id: 5
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: scythe
@@ -766,7 +767,7 @@ templates:
     id:            6617
     species:       kindred
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: staff
@@ -802,7 +803,7 @@ templates:
     id:            6619
     species:       kindred
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: sword
@@ -835,7 +836,7 @@ templates:
     id:            6628
     species:       kindred
     spell_list_id: 31
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: scythe
@@ -868,9 +869,9 @@ templates:
         demon_skull: 0
 
   Kindred_Warrior_UR:
-    id:            6631
-    species:       kindred
-    skill_list_id: 358
+    id:         6631
+    species:    kindred
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -899,9 +900,9 @@ templates:
         demon_skull: 0
 
   King_Buffalo:
-    id:            2256
-    species:       buffalo
-    skill_list_id: 57
+    id:         2256
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: staff
@@ -934,10 +935,10 @@ templates:
         slice_of_buffalo_meat: 0
 
   Little_Wingman:
-    id:            6812
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 27
+    id:         6812
+    species:    apkallu
+    type:       [notorious]
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -957,10 +958,12 @@ templates:
         type: [scripted]
 
   Magnotaur:
-    id:            5861
-    species:       taurus
-    type:          [notorious]
-    skill_list_id: 119
+    id:      5861
+    species: taurus
+    type:    [notorious]
+    skills:
+      - triclip_1
+      - back_swish_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -996,7 +999,7 @@ templates:
     id:            2669
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 2091
+    skill_list:    hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1023,9 +1026,9 @@ templates:
         hecteyes_eye: 0
 
   Molech:
-    id:            2721
-    species:       taurus
-    skill_list_id: 240
+    id:         2721
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -1054,9 +1057,9 @@ templates:
           item:   taurus_wing
 
   Morozko:
-    id:            2750
-    species:       snoll
-    skill_list_id: 232
+    id:         2750
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1081,7 +1084,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1117,7 +1120,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 504
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1143,10 +1146,10 @@ templates:
           item:   chunk_of_zincite
 
   Nightmare_Bats_Uleguerand_Range:
-    id:            7353
-    display_name:  Nightmare_Bats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7353
+    display_name: Nightmare_Bats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: axe
@@ -1177,9 +1180,13 @@ templates:
         bat_wing: 0
 
   Nival_Raptor:
-    id:            2892
-    species:       nival_raptor
-    skill_list_id: 377
+    id:      2892
+    species: nival_raptor
+    skills:
+      - ripper_fang
+      - frost_breath_1
+      - chomp_rush
+      - scythe_tail_1
     attributes:
       combat:
         skill: scythe
@@ -1206,7 +1213,7 @@ templates:
     id:            3130
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1233,9 +1240,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Polar_Hare:
-    id:            3168
-    species:       alabaster_rabbit
-    skill_list_id: 405
+    id:         3168
+    species:    alabaster_rabbit
+    skill_list: snow_rabbit
     attributes:
       combat:
         skill: scythe
@@ -1267,7 +1274,7 @@ templates:
     id:            5325
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -1329,7 +1336,7 @@ templates:
     id:            3679
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -1359,9 +1366,9 @@ templates:
         ahriman_wing:            0
 
   Snoll:
-    id:            3683
-    species:       snoll
-    skill_list_id: 232
+    id:         3683
+    species:    snoll
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1384,10 +1391,10 @@ templates:
         snoll_arm: 0
 
   Snow_Maiden:
-    id:            3690
-    species:       snoll
-    type:          [notorious]
-    skill_list_id: 232
+    id:         3690
+    species:    snoll
+    type:       [notorious]
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -1415,7 +1422,7 @@ templates:
     id:            3749
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1447,7 +1454,7 @@ templates:
     id:            3801
     species:       kindred
     spell_list_id: 31
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -1479,10 +1486,10 @@ templates:
         demon_skull: 0
 
   Succubus_Bats_Uleguerand_Range:
-    id:            7351
-    display_name:  Succubus_Bats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7351
+    display_name: Succubus_Bats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -1513,9 +1520,9 @@ templates:
         bat_wing: 0
 
   Tyrannotaur:
-    id:            4068
-    species:       taurus
-    skill_list_id: 240
+    id:         4068
+    species:    taurus
+    skill_list: tauri
     attributes:
       combat:
         skill: hand_to_hand
@@ -1544,9 +1551,9 @@ templates:
           item:   taurus_wing
 
   Uleguerand_Tiger:
-    id:            4079
-    species:       tiger
-    skill_list_id: 242
+    id:         4079
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1576,9 +1583,9 @@ templates:
         black_tiger_hide: 0
 
   Variable_Hare:
-    id:            4204
-    species:       rabbit
-    skill_list_id: 405
+    id:         4204
+    species:    rabbit
+    skill_list: snow_rabbit
     attributes:
       combat:
         skill: scythe
@@ -1607,10 +1614,11 @@ templates:
         slice_of_hare_meat: 0
 
   White_Coney:
-    id:            4333
-    species:       rabbit
-    type:          [notorious]
-    skill_list_id: 1008
+    id:      4333
+    species: rabbit
+    type:    [notorious]
+    skills:
+      - wild_carrot_1 # only Wild Carrot
     attributes:
       combat:
         skill: scythe

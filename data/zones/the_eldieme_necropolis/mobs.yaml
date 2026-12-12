@@ -3,9 +3,9 @@
 templates:
 
   Anemone:
-    id:            136
-    species:       morbol
-    skill_list_id: 186
+    id:         136
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -37,9 +37,9 @@ templates:
       steal: malboro_vine
 
   Azer:
-    id:            310
-    species:       bomb
-    skill_list_id: 56
+    id:         310
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -67,7 +67,7 @@ templates:
     id:            473
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -103,7 +103,7 @@ templates:
     species:       hound
     type:          [notorious]
     spell_list_id: 104
-    skill_list_id: 143
+    skill_list:    hound_2
     attributes:
       combat:
         skill: sword
@@ -130,7 +130,7 @@ templates:
     id:            5410
     species:       shadow
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: sword
@@ -164,9 +164,9 @@ templates:
           item:   revival_tree_root
 
   Dark_Stalker_rng:
-    id:            5411
-    species:       shadow
-    skill_list_id: 221
+    id:         5411
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -198,9 +198,9 @@ templates:
           item:   revival_tree_root
 
   Dark_Stalker_thf:
-    id:            5412
-    species:       shadow
-    skill_list_id: 221
+    id:         5412
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -226,10 +226,10 @@ templates:
           item:   revival_tree_root
 
   Dark_Stalker_war:
-    id:            918
-    display_name:  Dark_Stalker
-    species:       shadow
-    skill_list_id: 221
+    id:           918
+    display_name: Dark_Stalker
+    species:      shadow
+    skill_list:   shadow_1
     attributes:
       combat:
         skill: sword
@@ -260,10 +260,10 @@ templates:
           item:   revival_tree_root
 
   Dog_Guardian:
-    id:            1075
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         1075
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -286,7 +286,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -319,7 +318,7 @@ templates:
     id:            6545
     species:       skeleton
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: polearm
@@ -352,9 +351,9 @@ templates:
         bone_chip: 0
 
   Gasha-1stform:
-    id:            5179
-    species:       skeleton
-    skill_list_id: 227
+    id:         5179
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -377,7 +376,7 @@ templates:
     id:            1481
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -409,7 +408,7 @@ templates:
     id:            6508
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -440,9 +439,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Hell_Hound:
-    id:            1926
-    species:       hound
-    skill_list_id: 143
+    id:         1926
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -471,7 +470,7 @@ templates:
     id:            6536
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -497,9 +496,9 @@ templates:
     content: abyssea
 
   Hellbound_Warrior:
-    id:            6531
-    species:       skeleton
-    skill_list_id: 227
+    id:         6531
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -520,7 +519,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -555,7 +553,6 @@ templates:
     species:       ice_elemental
     type:          [notorious]
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -584,7 +581,7 @@ templates:
     id:            5405
     species:       shadow
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: sword
@@ -618,9 +615,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Ka_rng:
-    id:            5406
-    species:       shadow
-    skill_list_id: 221
+    id:         5406
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -652,9 +649,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Ka_thf:
-    id:            5407
-    species:       shadow
-    skill_list_id: 221
+    id:         5407
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -686,9 +683,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Ka_war:
-    id:            2176
-    species:       shadow
-    skill_list_id: 221
+    id:         2176
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -722,7 +719,7 @@ templates:
     id:            2407
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -754,7 +751,7 @@ templates:
     id:            2408
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     title:         lich_banisher
     attributes:
       combat:
@@ -783,7 +780,7 @@ templates:
     id:            6560
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -808,9 +805,9 @@ templates:
         bone_chip: 0
 
   Lost_Soul_war_EN:
-    id:            6561
-    species:       skeleton
-    skill_list_id: 227
+    id:         6561
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -834,9 +831,9 @@ templates:
         bone_chip: 0
 
   Marchosias:
-    id:            2559
-    species:       hound
-    skill_list_id: 143
+    id:         2559
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -861,10 +858,10 @@ templates:
         revival_tree_root: 0
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -893,9 +890,9 @@ templates:
           item:   eldieme_coffer_key
 
   Mummy:
-    id:            2770
-    species:       skeleton
-    skill_list_id: 227
+    id:         2770
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -934,7 +931,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -952,9 +949,9 @@ templates:
         type: [scripted]
 
   Nekros_Hound:
-    id:            6171
-    species:       hound
-    skill_list_id: 143
+    id:         6171
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -981,10 +978,10 @@ templates:
     content: abyssea
 
   Owl_Guardian:
-    id:            3081
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         3081
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1004,9 +1001,9 @@ templates:
         hp: 5500
 
   Puroboros_EN_GC:
-    id:            6589
-    species:       bomb
-    skill_list_id: 56
+    id:         6589
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1034,7 +1031,7 @@ templates:
     id:            6511
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1065,7 +1062,7 @@ templates:
     id:            5400
     species:       shadow
     spell_list_id: 5
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: dagger
@@ -1096,9 +1093,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Shade_rng:
-    id:            5402
-    species:       shadow
-    skill_list_id: 221
+    id:         5402
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: dagger
@@ -1129,9 +1126,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Shade_thf:
-    id:            5401
-    species:       shadow
-    skill_list_id: 221
+    id:         5401
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: dagger
@@ -1164,9 +1161,9 @@ templates:
           item:   scroll_of_absorb-agi
 
   Shade_war:
-    id:            3559
-    species:       shadow
-    skill_list_id: 221
+    id:         3559
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: dagger
@@ -1196,11 +1193,11 @@ templates:
           item:   scroll_of_absorb-agi
 
   Skull_of_Envy:
-    id:            3654
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
-    title:         skullcrusher
+    id:         3654
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: axe
@@ -1226,11 +1223,11 @@ templates:
           item:   envy_spear
 
   Skull_of_Gluttony:
-    id:            3655
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
-    title:         skullcrusher
+    id:         3655
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: great_sword
@@ -1255,11 +1252,11 @@ templates:
           item:   gluttony_sword
 
   Skull_of_Greed:
-    id:            3656
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
-    title:         skullcrusher
+    id:         3656
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: great_sword
@@ -1285,11 +1282,11 @@ templates:
           item:   greed_scimitar
 
   Skull_of_Lust:
-    id:            3657
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
-    title:         skullcrusher
+    id:         3657
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: axe
@@ -1319,7 +1316,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     title:         skullcrusher
     attributes:
       combat:
@@ -1351,7 +1348,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     title:         skullcrusher
     attributes:
       combat:
@@ -1379,11 +1376,11 @@ templates:
           item:   sloth_wand
 
   Skull_of_Wrath:
-    id:            3660
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
-    title:         skullcrusher
+    id:         3660
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: dagger
@@ -1412,7 +1409,7 @@ templates:
     id:            5415
     species:       shadow
     spell_list_id: 21
-    skill_list_id: 221
+    skill_list:    shadow_1
     attributes:
       combat:
         skill: axe
@@ -1440,9 +1437,9 @@ templates:
           item:   revival_tree_root
 
   Spriggan_rng:
-    id:            5414
-    species:       shadow
-    skill_list_id: 221
+    id:         5414
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -1468,9 +1465,9 @@ templates:
           item:   revival_tree_root
 
   Spriggan_thf:
-    id:            5416
-    species:       shadow
-    skill_list_id: 221
+    id:         5416
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -1496,9 +1493,9 @@ templates:
           item:   revival_tree_root
 
   Spriggan_war:
-    id:            3741
-    species:       shadow
-    skill_list_id: 221
+    id:         3741
+    species:    shadow
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -1523,10 +1520,10 @@ templates:
           item:   revival_tree_root
 
   Sturm:
-    id:            3799
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         3799
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1546,9 +1543,9 @@ templates:
         hp: 14200
 
   Taifun:
-    id:            3834
-    species:       tiger
-    skill_list_id: 242
+    id:         3834
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1570,7 +1567,7 @@ templates:
     id:            3943
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1599,9 +1596,9 @@ templates:
         bone_chip: 0
 
   Tomb_Warrior:
-    id:            3944
-    species:       skeleton
-    skill_list_id: 227
+    id:         3944
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1627,9 +1624,9 @@ templates:
         bone_chip: 0
 
   Tomb_Wolf:
-    id:            3945
-    species:       hound
-    skill_list_id: 143
+    id:         3945
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1657,9 +1654,9 @@ templates:
         revival_tree_root: 0
 
   Trombe:
-    id:            4038
-    species:       tiger
-    skill_list_id: 242
+    id:         4038
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1681,7 +1678,7 @@ templates:
     id:            6512
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -1716,7 +1713,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe

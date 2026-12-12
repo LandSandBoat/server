@@ -3,10 +3,10 @@
 templates:
 
   Chariotbuster_Byakzak:
-    id:            697
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         697
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -31,9 +31,9 @@ templates:
           item:   auriga_xiphos
 
   Cheiroptera_FG:
-    id:            6454
-    species:       bat
-    skill_list_id: 46
+    id:         6454
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -60,11 +60,11 @@ templates:
         bat_wing: 0
 
   Giant_Pugil_fished:
-    id:            6766
-    display_name:  Giant_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6766
+    display_name: Giant_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -86,10 +86,10 @@ templates:
         handful_of_fish_scales:  0
 
   Hundredscar_Hajwaj:
-    id:            2009
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         2009
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -115,11 +115,11 @@ templates:
       steal: beastcoin
 
   Kegpaunch_Doshgnosh:
-    id:            5845
-    species:       orcish_warmachine
-    type:          [notorious]
-    roam:          [none0]
-    skill_list_id: 190
+    id:         5845
+    species:    orcish_warmachine
+    type:       [notorious]
+    roam:       [none0]
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -147,11 +147,11 @@ templates:
     content: wotg
 
   Land_Pugil_fished:
-    id:            6764
-    display_name:  Land_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6764
+    display_name: Land_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -179,7 +179,7 @@ templates:
     id:            3004
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -215,9 +215,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Fighter:
-    id:            3009
-    species:       orc
-    skill_list_id: 189
+    id:         3009
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -256,10 +256,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Fighter_2:
-    id:            3009
-    display_name:  Orcish_Fighter
-    species:       orc
-    skill_list_id: 189
+    id:           3009
+    display_name: Orcish_Fighter
+    species:      orc
+    skill_list:   orc
     attributes:
       combat:
         skill: dagger
@@ -298,9 +298,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Flamethrower:
-    id:            3012
-    species:       orcish_warmachine
-    skill_list_id: 190
+    id:         3012
+    species:    orcish_warmachine
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -318,9 +318,9 @@ templates:
         respawn: 480
 
   Orcish_Fodder:
-    id:            3013
-    species:       orc
-    skill_list_id: 189
+    id:         3013
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -354,9 +354,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grappler:
-    id:            3016
-    species:       orc
-    skill_list_id: 189
+    id:         3016
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -390,9 +390,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -429,7 +429,7 @@ templates:
     id:            3022
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -469,7 +469,7 @@ templates:
     id:            3023
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -503,10 +503,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Panzer:
-    id:            3028
-    species:       orcish_warmachine
-    type:          [notorious]
-    skill_list_id: 190
+    id:         3028
+    species:    orcish_warmachine
+    type:       [notorious]
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -529,7 +529,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -559,9 +559,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonechucker:
-    id:            3033
-    species:       orc
-    skill_list_id: 189
+    id:         3033
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -595,10 +595,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -623,11 +623,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -651,9 +651,9 @@ templates:
         handful_of_fish_scales:  0
 
   Sentry_Lizard:
-    id:            3545
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3545
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -680,10 +680,10 @@ templates:
         lizard_egg:  0
 
   Spectacled_Bats_FG:
-    id:            3721
-    display_name:  Spectacled_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3721
+    display_name: Spectacled_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club

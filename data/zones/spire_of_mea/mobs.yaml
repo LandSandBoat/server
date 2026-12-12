@@ -3,10 +3,10 @@
 templates:
 
   Delver:
-    id:            966
-    species:       craver
-    type:          [battlefield]
-    skill_list_id: 707
+    id:         966
+    species:    craver
+    type:       [battlefield]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm
@@ -30,10 +30,10 @@ templates:
         hp: 3800
 
   Envier:
-    id:            1237
-    species:       craver
-    type:          [battlefield]
-    skill_list_id: 707
+    id:         1237
+    species:    craver
+    type:       [battlefield]
+    skill_list: craver_nm
     attributes:
       combat:
         skill: polearm
@@ -55,10 +55,10 @@ templates:
         hp: 2200
 
   Seether:
-    id:            3539
-    species:       seether
-    type:          [battlefield]
-    skill_list_id: 220
+    id:         3539
+    species:    seether
+    type:       [battlefield]
+    skill_list: seether
     attributes:
       combat:
         skill: scythe

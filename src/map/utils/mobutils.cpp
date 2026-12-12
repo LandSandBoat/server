@@ -27,6 +27,7 @@
 #include "ai/ai_container.h"
 #include "battleutils.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill_list.h"
 #include "grades.h"
 #include "instance.h"
 #include "items/item_weapon.h"
@@ -1356,37 +1357,34 @@ void SetupRoaming(CMobEntity* PMob)
 
 void SetupPetSkills(CMobEntity* PMob)
 {
-    int16 skillListId = 0;
     // same mob can spawn as different species
     // can't set this from the database
-    switch (PMob->m_Species)
+    const auto skillList = [&]
     {
-        case 248: // ifrit
-            skillListId = 715;
-            break;
-        case 255: // titan
-            skillListId = 716;
-            break;
-        case 249: // levi
-            skillListId = 717;
-            break;
-        case 247: // garuda
-            skillListId = 718;
-            break;
-        case 253: // shiva
-            skillListId = 719;
-            break;
-        case 252: // ramuh
-            skillListId = 720;
-            break;
-        case 243: // carbuncle
-            skillListId = 721;
-            break;
-    }
+        switch (PMob->m_Species)
+        {
+            case 248: // ifrit
+                return xi::MobSkillList::MobAvatarIfrit;
+            case 255: // titan
+                return xi::MobSkillList::MobAvatarTitan;
+            case 249: // levi
+                return xi::MobSkillList::MobAvatarLevi;
+            case 247: // garuda
+                return xi::MobSkillList::MobAvatarGaruda;
+            case 253: // shiva
+                return xi::MobSkillList::MobAvatarShiva;
+            case 252: // ramuh
+                return xi::MobSkillList::MobAvatarRamuh;
+            case 243: // carbuncle
+                return xi::MobSkillList::MobAvatarCarbuncle;
+        }
 
-    if (skillListId != 0)
+        return xi::MobSkillList::None;
+    }();
+
+    if (skillList != xi::MobSkillList::None)
     {
-        PMob->setMobMod(xi::MobMod::SkillList, skillListId);
+        PMob->setMobMod(xi::MobMod::SkillList, std::to_underlying(skillList));
     }
 }
 

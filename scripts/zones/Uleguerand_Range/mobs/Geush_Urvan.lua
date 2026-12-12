@@ -20,7 +20,7 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setMobSkillAttack(225)
+    mob:setMobSkillAttack(xi.mobSkillList.GEUSH_URVAN_1)
     mob:setMobMod(xi.mobMod.NO_STANDBACK, 1)
     mob:setMod(xi.mod.ATT, 400)
     mob:setMod(xi.mod.REGAIN, 150)

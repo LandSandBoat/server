@@ -3,10 +3,9 @@
 templates:
 
   Acrolith:
-    id:            39
-    species:       acrolith
-    type:          [event]
-    skill_list_id: 1
+    id:      39
+    species: acrolith
+    type:    [event]
     attributes:
       combat:
         skill: scythe
@@ -26,9 +25,9 @@ templates:
         type: [scripted]
 
   Aht_Urhgan_Attercop:
-    id:            67
-    species:       spider
-    skill_list_id: 236
+    id:         67
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -58,7 +57,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -88,10 +86,10 @@ templates:
           item:   wind_cluster
 
   Akhty:
-    id:            7370
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 27
+    id:         7370
+    species:    apkallu
+    type:       [notorious]
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -112,9 +110,9 @@ templates:
         type: [scripted]
 
   Ameretat:
-    id:            106
-    species:       ameretat
-    skill_list_id: 2044
+    id:         106
+    species:    ameretat
+    skill_list: morbol_toau
     attributes:
       combat:
         skill: scythe
@@ -146,7 +144,7 @@ templates:
     id:            272
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -169,7 +167,7 @@ templates:
     display_name:  Assault_Bhoot
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -191,7 +189,7 @@ templates:
     display_name:  Assault_Draugar
     species:       draugar
     spell_list_id: 28
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -211,10 +209,10 @@ templates:
         type: [scripted]
 
   Assault_Draugar_drg:
-    id:            273
-    display_name:  Assault_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           273
+    display_name: Assault_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -239,7 +237,7 @@ templates:
     display_name:  Assault_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -259,10 +257,10 @@ templates:
         type: [scripted]
 
   Assault_Draugar_thf:
-    id:            6719
-    display_name:  Assault_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           6719
+    display_name: Assault_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -282,10 +280,10 @@ templates:
         type: [scripted]
 
   Azoth_Apsaras:
-    id:            313
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         313
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -302,11 +300,10 @@ templates:
         type: [scripted]
 
   Berried_Chigoe:
-    id:            393
-    species:       chigoe
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      393
+    species: chigoe
+    type:    [notorious]
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -332,10 +329,9 @@ templates:
           item:   philosophers_stone
 
   Chigoe:
-    id:            714
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      714
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -360,11 +356,10 @@ templates:
           item:   vial_of_demon_blood
 
   Chigoe_Small:
-    id:            7188
-    display_name:  Chigoe
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:           7188
+    display_name: Chigoe
+    species:      chigoe
+    roam:         [stealth]
     attributes:
       combat:
         skill: dagger
@@ -389,11 +384,10 @@ templates:
           item:   vial_of_demon_blood
 
   Chigoes_Nit:
-    id:            716
-    species:       chigoe
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      716
+    species: chigoe
+    type:    [notorious]
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -412,9 +406,9 @@ templates:
         type: [scripted]
 
   Colibri:
-    id:            765
-    species:       colibri
-    skill_list_id: 72
+    id:         765
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -441,9 +435,9 @@ templates:
         colibri_beak:    0
 
   Colorful_Treant:
-    id:            768
-    species:       treant
-    skill_list_id: 245
+    id:         768
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -470,7 +464,7 @@ templates:
     id:            910
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -491,9 +485,9 @@ templates:
         type: [scripted]
 
   Dark_Esquire:
-    id:            914
-    species:       kindred
-    skill_list_id: 169
+    id:         914
+    species:    kindred
+    skill_list: kindred_1
     attributes:
       combat:
         skill: sword
@@ -524,7 +518,6 @@ templates:
     type:          [notorious]
     roam:          [scripted]
     spell_list_id: 5
-    skill_list_id: 42
     attributes:
       combat:
         skill: sword
@@ -543,9 +536,9 @@ templates:
         type: [scripted]
 
   Date_Eruca:
-    id:            923
-    species:       eruca
-    skill_list_id: 107
+    id:         923
+    species:    eruca
+    skill_list: eruca_1
     attributes:
       combat:
         skill: club
@@ -574,10 +567,9 @@ templates:
         crawler_egg:             0
 
   Dea:
-    id:            930
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 306
+    id:      930
+    species: wivre
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -611,9 +603,9 @@ templates:
           one_of: [cletine, enkidus_subligar, oracles_pigaches]
 
   Draugars_Wyvern:
-    id:            1112
-    species:       shadow_wyvern
-    skill_list_id: 714
+    id:         1112
+    species:    shadow_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -629,10 +621,10 @@ templates:
         type: [scripted]
 
   Emergent_Elm:
-    id:            1208
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         1208
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -659,10 +651,10 @@ templates:
           item:   arborist_nails
 
   Expunger:
-    id:            1276
-    species:       doomed
-    type:          [event]
-    skill_list_id: 86
+    id:         1276
+    species:    doomed
+    type:       [event]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -682,11 +674,11 @@ templates:
         type: [scripted]
 
   Expunger_Small:
-    id:            7165
-    display_name:  Expunger
-    species:       doomed
-    type:          [event]
-    skill_list_id: 86
+    id:           7165
+    display_name: Expunger
+    species:      doomed
+    type:         [event]
+    skill_list:   doomed
     attributes:
       combat:
         skill: sword
@@ -705,9 +697,9 @@ templates:
         type: [scripted]
 
   Festering_Orobon:
-    id:            7366
-    species:       orobon
-    skill_list_id: 191
+    id:         7366
+    species:    orobon
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -727,7 +719,7 @@ templates:
     id:            6516
     species:       fomor
     spell_list_id: 6
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -747,9 +739,9 @@ templates:
         type:    [at_night]
 
   Fomor_Beastmaster_WW_BT:
-    id:            6518
-    species:       fomor
-    skill_list_id: 115
+    id:         6518
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: axe
@@ -772,7 +764,7 @@ templates:
     id:            6524
     species:       fomor
     spell_list_id: 4
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -792,9 +784,9 @@ templates:
         type:    [at_night]
 
   Fomor_Thief:
-    id:            4650
-    species:       fomor
-    skill_list_id: 115
+    id:         4650
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -814,10 +806,10 @@ templates:
         type:    [at_night]
 
   Fomors_Bats_Bhaflau_Thickets:
-    id:            7348
-    display_name:  Fomors_Bats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7348
+    display_name: Fomors_Bats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -839,7 +831,7 @@ templates:
     id:            1505
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -862,7 +854,7 @@ templates:
     display_name:  Gespenst
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -880,9 +872,9 @@ templates:
         type: [scripted]
 
   Grand_Marid:
-    id:            1787
-    species:       marid
-    skill_list_id: 180
+    id:         1787
+    species:    marid
+    skill_list: marid_1
     attributes:
       combat:
         skill: scythe
@@ -916,7 +908,7 @@ templates:
     species:       spider
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 236
+    skill_list:    spider
     attributes:
       combat:
         skill: scythe
@@ -948,7 +940,7 @@ templates:
     id:            1900
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -976,10 +968,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Ikatere:
-    id:            7368
-    species:       orobon
-    type:          [notorious]
-    skill_list_id: 191
+    id:         7368
+    species:    orobon
+    type:       [notorious]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -998,9 +990,9 @@ templates:
         type: [scripted]
 
   Incubus_Bats_BT:
-    id:            2073
-    species:       flock_bat
-    skill_list_id: 2015
+    id:         2073
+    species:    flock_bat
+    skill_list: bats_cop
     attributes:
       combat:
         skill: club
@@ -1032,10 +1024,10 @@ templates:
         bat_wing: 0
 
   Kissing_Leech:
-    id:            2269
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         2269
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1067,7 +1059,7 @@ templates:
     id:            2327
     species:       lamiae
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: great_sword
@@ -1091,7 +1083,7 @@ templates:
     display_name:  Lamia_Commandress
     species:       lamiae
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: great_sword
@@ -1113,7 +1105,7 @@ templates:
     id:            2336
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1133,9 +1125,9 @@ templates:
         type: [scripted]
 
   Lamia_Jaeger:
-    id:            2337
-    species:       lamiae
-    skill_list_id: 171
+    id:         2337
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1155,9 +1147,9 @@ templates:
         type: [scripted]
 
   Lamia_No15:
-    id:            2342
-    species:       lamiae
-    skill_list_id: 171
+    id:         2342
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1179,9 +1171,9 @@ templates:
         type: [scripted]
 
   Lamia_No2:
-    id:            2346
-    species:       lamiae
-    skill_list_id: 171
+    id:         2346
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1206,7 +1198,7 @@ templates:
     id:            2347
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1231,7 +1223,7 @@ templates:
     id:            2350
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -1253,9 +1245,9 @@ templates:
         type: [scripted]
 
   Lamia_No34:
-    id:            2351
-    species:       lamiae
-    skill_list_id: 171
+    id:         2351
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1281,7 +1273,7 @@ templates:
     species:       lamiae
     type:          [notorious]
     spell_list_id: 33
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: great_sword
@@ -1303,9 +1295,9 @@ templates:
         type: [scripted]
 
   Lamia_Rover:
-    id:            2356
-    species:       lamiae
-    skill_list_id: 171
+    id:         2356
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -1325,10 +1317,10 @@ templates:
         type: [scripted]
 
   Lamia_Rover_Small:
-    id:            7156
-    display_name:  Lamia_Rover
-    species:       lamiae
-    skill_list_id: 171
+    id:           7156
+    display_name: Lamia_Rover
+    species:      lamiae
+    skill_list:   lamiae
     attributes:
       combat:
         skill: axe
@@ -1347,9 +1339,9 @@ templates:
         type: [scripted]
 
   Lamias_Avatar:
-    id:            2358
-    species:       carbuncle
-    skill_list_id: 34
+    id:         2358
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1370,7 +1362,6 @@ templates:
     id:            2359
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -1387,9 +1378,9 @@ templates:
         type: [scripted]
 
   Lesser_Colibri:
-    id:            2396
-    species:       colibri
-    skill_list_id: 72
+    id:         2396
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -1415,10 +1406,16 @@ templates:
         colibri_beak:    0
 
   Lividroot_Amooshah:
-    id:            2423
-    species:       ameretat
-    type:          [notorious]
-    skill_list_id: 296
+    id:      2423
+    species: ameretat
+    type:    [notorious]
+    skills:
+      - impale_bind
+      - vampiric_lash
+      # - somersault_1
+      - bad_breath_1
+      - sweet_breath
+      # - extremely_bad_breath_1
     attributes:
       combat:
         skill: scythe
@@ -1449,9 +1446,9 @@ templates:
       steal: malboro_vine
 
   Locus_Colibri:
-    id:            1802
-    species:       colibri
-    skill_list_id: 72
+    id:         1802
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -1481,9 +1478,9 @@ templates:
     content: rov
 
   Locus_Wivre:
-    id:            4355
-    species:       wivre
-    skill_list_id: 257
+    id:         4355
+    species:    wivre
+    skill_list: wivre
     attributes:
       combat:
         skill: axe
@@ -1509,10 +1506,10 @@ templates:
     content: rov
 
   Mahishasura:
-    id:            5139
-    species:       marid
-    type:          [notorious]
-    skill_list_id: 371
+    id:         5139
+    species:    marid
+    type:       [notorious]
+    skill_list: marid_2
     attributes:
       combat:
         skill: scythe
@@ -1541,7 +1538,7 @@ templates:
     id:            2507
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1574,7 +1571,7 @@ templates:
     id:            2522
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -1605,9 +1602,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Lurker:
-    id:            2523
-    species:       warrior
-    skill_list_id: 176
+    id:         2523
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -1642,7 +1639,7 @@ templates:
     id:            2525
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1677,7 +1674,7 @@ templates:
     id:            2528
     species:       sage
     spell_list_id: 21
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1707,9 +1704,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Pikeman:
-    id:            2529
-    species:       warrior
-    skill_list_id: 176
+    id:         2529
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -1739,9 +1736,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Ja_Stabler:
-    id:            2537
-    species:       warrior
-    skill_list_id: 176
+    id:         2537
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1773,9 +1770,9 @@ templates:
         tariqah_-1: 0
 
   Mamool_Jas_Raptor:
-    id:            2540
-    species:       raptor
-    skill_list_id: 210
+    id:         2540
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -1795,9 +1792,9 @@ templates:
         type: [scripted]
 
   Mamool_Jas_Wyvern:
-    id:            2541
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:         2541
+    species:    blue_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1816,9 +1813,9 @@ templates:
         type: [scripted]
 
   Marid:
-    id:            2562
-    species:       marid
-    skill_list_id: 180
+    id:         2562
+    species:    marid
+    skill_list: marid_1
     attributes:
       combat:
         skill: scythe
@@ -1845,10 +1842,10 @@ templates:
         marid_hide: 0
 
   Medusa:
-    id:            2606
-    species:       medusa
-    type:          [notorious]
-    skill_list_id: 725
+    id:         2606
+    species:    medusa
+    type:       [notorious]
+    skill_list: medusa
     attributes:
       combat:
         skill:    katana
@@ -1891,11 +1888,11 @@ templates:
         type: [scripted]
 
   Medusa_Besieged:
-    id:            7166
-    display_name:  Medusa
-    species:       medusa
-    type:          [notorious]
-    skill_list_id: 725
+    id:           7166
+    display_name: Medusa
+    species:      medusa
+    type:         [notorious]
+    skill_list:   medusa
     attributes:
       combat:
         skill:    katana
@@ -1938,10 +1935,10 @@ templates:
         type: [scripted]
 
   Mercurial_Makara:
-    id:            2616
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         2616
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1969,7 +1966,7 @@ templates:
     id:            2618
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -1993,7 +1990,7 @@ templates:
     display_name:  Merrow_Cantatrice
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -2012,9 +2009,9 @@ templates:
         type: [scripted]
 
   Merrow_No11:
-    id:            2622
-    species:       merrow
-    skill_list_id: 182
+    id:         2622
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -2039,7 +2036,7 @@ templates:
     id:            2623
     species:       merrow
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -2064,7 +2061,7 @@ templates:
     id:            2626
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -2088,7 +2085,7 @@ templates:
     display_name:  Merrow_Seafarer
     species:       merrow
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -2107,9 +2104,9 @@ templates:
         type: [scripted]
 
   Merrow_Shiranuhi:
-    id:            2628
-    species:       merrow
-    skill_list_id: 182
+    id:         2628
+    species:    merrow
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -2129,10 +2126,10 @@ templates:
         type: [scripted]
 
   Merrow_Shiranuhi_Small:
-    id:            7159
-    display_name:  Merrow_Shiranuhi
-    species:       merrow
-    skill_list_id: 182
+    id:           7159
+    display_name: Merrow_Shiranuhi
+    species:      merrow
+    skill_list:   merrow
     attributes:
       combat:
         skill: axe
@@ -2151,10 +2148,10 @@ templates:
         type: [scripted]
 
   Nis_Puk:
-    id:            5140
-    species:       puk
-    type:          [notorious]
-    skill_list_id: 198
+    id:         5140
+    species:    puk
+    type:       [notorious]
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -2185,9 +2182,9 @@ templates:
     content: wotg
 
   Olden_Treant:
-    id:            2961
-    species:       treant
-    skill_list_id: 245
+    id:         2961
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -2222,11 +2219,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Plague_Chigoe:
-    id:            3153
-    species:       chigoe
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      3153
+    species: chigoe
+    type:    [notorious]
+    roam:    [stealth]
     attributes:
       combat:
         skill: club
@@ -2251,7 +2247,7 @@ templates:
     id:            3295
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -2275,7 +2271,7 @@ templates:
     display_name:  Qutrub_Extortionist
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list:    qutrub_1
     attributes:
       combat:
         skill: axe
@@ -2297,7 +2293,7 @@ templates:
     id:            3297
     species:       qutrub
     spell_list_id: 21
-    skill_list_id: 205
+    skill_list:    qutrub_3
     attributes:
       combat:
         skill: katana
@@ -2321,7 +2317,7 @@ templates:
     display_name:  Qutrub_Wastrel
     species:       qutrub
     spell_list_id: 21
-    skill_list_id: 205
+    skill_list:    qutrub_3
     attributes:
       combat:
         skill: katana
@@ -2340,9 +2336,9 @@ templates:
         type: [scripted]
 
   Red_Kisser:
-    id:            3343
-    species:       leech
-    skill_list_id: 172
+    id:         3343
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -2371,10 +2367,10 @@ templates:
         vial_of_bird_blood:     0
 
   Red_Osculator:
-    id:            3344
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         3344
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -2404,10 +2400,10 @@ templates:
         vial_of_bird_blood:     0
 
   Red_Smoocher:
-    id:            3346
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         3346
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -2437,10 +2433,10 @@ templates:
         vial_of_bird_blood:     0
 
   Restless_Apkallu:
-    id:            7371
-    species:       apkallu
-    type:          [notorious]
-    skill_list_id: 27
+    id:         7371
+    species:    apkallu
+    type:       [notorious]
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -2460,9 +2456,9 @@ templates:
         type: [scripted]
 
   Sea_Puk_BT:
-    id:            3525
-    species:       puk
-    skill_list_id: 198
+    id:         3525
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -2493,9 +2489,9 @@ templates:
         vial_of_chimera_blood: 0
 
   Skoffin:
-    id:            3652
-    species:       wyvern
-    skill_list_id: 266
+    id:         3652
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -2521,9 +2517,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Treant_Sapling_WW_BT:
-    id:            3991
-    species:       sapling
-    skill_list_id: 216
+    id:         3991
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -2555,7 +2551,7 @@ templates:
     id:            4027
     species:       light_troll
     spell_list_id: 3
-    skill_list_id: 246
+    skill_list:    troll
     attributes:
       combat:
         skill: great_sword
@@ -2590,7 +2586,7 @@ templates:
     id:            4029
     species:       heavy_troll
     spell_list_id: 4
-    skill_list_id: 247
+    skill_list:    armored_troll
     attributes:
       combat:
         skill: dagger
@@ -2622,9 +2618,9 @@ templates:
         jadagna_-1: 0
 
   Troll_Surveillant:
-    id:            4034
-    species:       light_troll
-    skill_list_id: 246
+    id:         4034
+    species:    light_troll
+    skill_list: troll
     attributes:
       combat:
         skill: hand_to_hand
@@ -2659,7 +2655,7 @@ templates:
     id:            4035
     species:       automaton
     spell_list_id: 567
-    skill_list_id: 363
+    skill_list:    automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -2678,9 +2674,9 @@ templates:
         type: [scripted]
 
   Wajaom_Tiger:
-    id:            4275
-    species:       tiger
-    skill_list_id: 242
+    id:         4275
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe

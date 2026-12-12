@@ -3,10 +3,10 @@
 templates:
 
   Adam:
-    id:            42
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         42
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: scythe
@@ -29,7 +29,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -55,7 +55,7 @@ templates:
     species:       spider
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 236
+    skill_list:    spider
     attributes:
       combat:
         skill: scythe
@@ -83,7 +83,7 @@ templates:
     species:       skeleton
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -107,10 +107,10 @@ templates:
         hp: 1400
 
   Ancient_Warrior:
-    id:            129
-    species:       skeleton
-    type:          [battlefield]
-    skill_list_id: 227
+    id:         129
+    species:    skeleton
+    type:       [battlefield]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -134,7 +134,7 @@ templates:
     species:       ghost
     type:          [notorious, battlefield]
     spell_list_id: 28
-    skill_list_id: 2065
+    skill_list:    celery
     attributes:
       combat:
         skill: staff
@@ -163,7 +163,7 @@ templates:
     species:       skeleton
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -187,11 +187,11 @@ templates:
         hp: 10700
 
   Atori-Tutori_qm:
-    id:            6642
-    display_name:  Atori-Tutori_???
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    skill_list_id: 1145
+    id:           6642
+    display_name: Atori-Tutori_???
+    species:      tarutaru
+    type:         [notorious, battlefield]
+    skill_list:   atori_tutori_qm
     attributes:
       combat:
         skill:    hand_to_hand
@@ -226,7 +226,7 @@ templates:
     species:       yellow_bee
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 2060
+    skill_list:    infernal_swarm
     attributes:
       combat:
         skill: club
@@ -249,10 +249,10 @@ templates:
         hp: 8000
 
   Capelthwaite:
-    id:            629
-    species:       hound
-    type:          [battlefield]
-    skill_list_id: 143
+    id:         629
+    species:    hound
+    type:       [battlefield]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -273,10 +273,10 @@ templates:
         hp: 1300
 
   Chahnameed:
-    id:            685
-    species:       doomed
-    type:          [notorious, battlefield]
-    skill_list_id: 86
+    id:         685
+    species:    doomed
+    type:       [notorious, battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -302,10 +302,10 @@ templates:
         hp: 23000
 
   Chahnameeds_Intestines:
-    id:            686
-    species:       doomed
-    type:          [notorious, battlefield]
-    skill_list_id: 86
+    id:         686
+    species:    doomed
+    type:       [notorious, battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -330,10 +330,10 @@ templates:
         hp: 3500
 
   Chahnameeds_Liver:
-    id:            687
-    species:       doomed
-    type:          [notorious, battlefield]
-    skill_list_id: 86
+    id:         687
+    species:    doomed
+    type:       [notorious, battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -358,10 +358,16 @@ templates:
         hp: 3500
 
   Chahnameeds_Stomach:
-    id:            688
-    species:       doomed
-    type:          [notorious, battlefield]
-    skill_list_id: 861
+    id:      688
+    species: doomed
+    type:    [notorious, battlefield]
+    skills:
+      - whip_tongue
+      - acid_breath
+      - stinking_gas
+      - call_of_the_grave
+      - abyss_blast
+      - infernal_pestilence
     attributes:
       combat:
         skill: sword
@@ -387,10 +393,10 @@ templates:
         hp: 11500
 
   Crabshaw:
-    id:            824
-    species:       crab
-    type:          [battlefield]
-    skill_list_id: 77
+    id:         824
+    species:    crab
+    type:       [battlefield]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -411,7 +417,7 @@ templates:
     species:       orcish_warmachine
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 190
+    skill_list:    orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -433,10 +439,10 @@ templates:
         hp: 8300
 
   Disfaurit_B_DAurphe:
-    id:            1050
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:         1050
+    species:    shadow
+    type:       [battlefield]
+    skill_list: brothers_daurphe
     attributes:
       combat:
         skill: hand_to_hand
@@ -458,11 +464,11 @@ templates:
         hp: 6200
 
   Disfaurit_B_DAurphe_2:
-    id:            1050
-    display_name:  Disfaurit_B_DAurphe
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:           1050
+    display_name: Disfaurit_B_DAurphe
+    species:      shadow
+    type:         [battlefield]
+    skill_list:   brothers_daurphe
     attributes:
       combat:
         skill: hand_to_hand
@@ -482,10 +488,10 @@ templates:
         type: [scripted]
 
   Doll_Factory:
-    id:            1076
-    species:       spheroid
-    type:          [notorious, battlefield]
-    skill_list_id: 85
+    id:         1076
+    species:    spheroid
+    type:       [notorious, battlefield]
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -505,10 +511,10 @@ templates:
         hp: 500
 
   Earth_Golem:
-    id:            1161
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 135
+    id:         1161
+    species:    golem
+    type:       [notorious, battlefield]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -536,7 +542,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -558,10 +564,10 @@ templates:
         mp: 10000
 
   Fire_Golem:
-    id:            1342
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 135
+    id:         1342
+    species:    golem
+    type:       [notorious, battlefield]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -589,7 +595,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -611,10 +617,10 @@ templates:
         mp: 10000
 
   Freybug:
-    id:            1424
-    species:       hound
-    type:          [battlefield]
-    skill_list_id: 143
+    id:         1424
+    species:    hound
+    type:       [battlefield]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -639,7 +645,7 @@ templates:
     species:       doll
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 85
+    skill_list:    doll_3
     attributes:
       combat:
         skill: staff
@@ -665,7 +671,7 @@ templates:
     species:       doll
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 85
+    skill_list:    doll_3
     attributes:
       combat:
         skill: staff
@@ -690,7 +696,7 @@ templates:
     species:       doll
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 85
+    skill_list:    doll_3
     attributes:
       combat:
         skill: staff
@@ -716,7 +722,7 @@ templates:
     species:       skeleton
     type:          [battlefield]
     spell_list_id: 305
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: staff
@@ -745,7 +751,7 @@ templates:
     species:       skeleton
     type:          [battlefield]
     spell_list_id: 304
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: staff
@@ -769,10 +775,15 @@ templates:
         mp: 2000
 
   Gladiatorial_Weapon:
-    id:            1620
-    species:       evil_weapon
-    type:          [battlefield]
-    skill_list_id: 2062
+    id:      1620
+    species: evil_weapon
+    type:    [battlefield]
+    skills:
+      - smite_of_fury
+      - flurry_of_rage
+      - whispers_of_ire
+      - smite_of_rage
+      - whirl_of_rage
     attributes:
       combat:
         skill: sword
@@ -795,10 +806,10 @@ templates:
         type: [scripted]
 
   Guytrash:
-    id:            1854
-    species:       hound
-    type:          [battlefield]
-    skill_list_id: 143
+    id:         1854
+    species:    hound
+    type:       [battlefield]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -819,10 +830,10 @@ templates:
         hp: 1350
 
   Hell_Fly:
-    id:            1925
-    species:       yellow_bee
-    type:          [notorious, battlefield]
-    skill_list_id: 2060
+    id:         1925
+    species:    yellow_bee
+    type:       [notorious, battlefield]
+    skill_list: infernal_swarm
     attributes:
       combat:
         skill: great_axe
@@ -847,7 +858,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -869,10 +880,10 @@ templates:
         mp: 10000
 
   Jeumouque_B_DAurphe:
-    id:            2147
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:         2147
+    species:    shadow
+    type:       [battlefield]
+    skill_list: brothers_daurphe
     attributes:
       combat:
         skill: katana
@@ -894,11 +905,11 @@ templates:
         hp: 6000
 
   Jeumouque_B_DAurphe_2:
-    id:            2147
-    display_name:  Jeumouque_B_DAurphe
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:           2147
+    display_name: Jeumouque_B_DAurphe
+    species:      shadow
+    type:         [battlefield]
+    skill_list:   brothers_daurphe
     attributes:
       combat:
         skill: katana
@@ -918,10 +929,10 @@ templates:
         type: [scripted]
 
   Laila:
-    id:            2319
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         2319
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -954,7 +965,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 6
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: dagger
@@ -980,7 +991,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: great_sword
@@ -1007,7 +1018,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: sword
@@ -1033,7 +1044,7 @@ templates:
     species:       shadow
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 898
+    skill_list:    brothers_daurphe
     attributes:
       combat:
         skill: club
@@ -1061,7 +1072,7 @@ templates:
     species:       shadow
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 898
+    skill_list:    brothers_daurphe
     attributes:
       combat:
         skill: club
@@ -1085,7 +1096,7 @@ templates:
     species:       ghost
     type:          [notorious, battlefield]
     spell_list_id: 28
-    skill_list_id: 2065
+    skill_list:    celery
     attributes:
       combat:
         skill: staff
@@ -1110,10 +1121,10 @@ templates:
         mp: 7500
 
   Nephiyl_Keepcollapser:
-    id:            2828
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 129
+    id:         2828
+    species:    gigas
+    type:       [notorious, battlefield]
+    skill_list: gigas_unarmed_ice
     attributes:
       combat:
         skill: hand_to_hand
@@ -1136,11 +1147,11 @@ templates:
         mp: 4200
 
   Nephiyl_Keepcollapser_2:
-    id:            2828
-    display_name:  Nephiyl_Keepcollapser
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 129
+    id:           2828
+    display_name: Nephiyl_Keepcollapser
+    species:      gigas
+    type:         [notorious, battlefield]
+    skill_list:   gigas_unarmed_ice
     attributes:
       combat:
         skill: hand_to_hand
@@ -1161,10 +1172,10 @@ templates:
         type: [scripted]
 
   Nephiyl_Moatfiller:
-    id:            2829
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:         2829
+    species:    gigas
+    type:       [notorious, battlefield]
+    skill_list: gigas_armed_ice
     attributes:
       combat:
         skill: axe
@@ -1186,11 +1197,11 @@ templates:
         hp: 4400
 
   Nephiyl_Moatfiller_2:
-    id:            2829
-    display_name:  Nephiyl_Moatfiller
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:           2829
+    display_name: Nephiyl_Moatfiller
+    species:      gigas
+    type:         [notorious, battlefield]
+    skill_list:   gigas_armed_ice
     attributes:
       combat:
         skill: axe
@@ -1210,10 +1221,10 @@ templates:
         type: [scripted]
 
   Nephiyl_Pinnacletosser:
-    id:            2830
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:         2830
+    species:    gigas
+    type:       [notorious, battlefield]
+    skill_list: gigas_armed_ice
     attributes:
       combat:
         skill: club
@@ -1235,11 +1246,11 @@ templates:
         hp: 4200
 
   Nephiyl_Pinnacletosser_2:
-    id:            2830
-    display_name:  Nephiyl_Pinnacletosser
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:           2830
+    display_name: Nephiyl_Pinnacletosser
+    species:      gigas
+    type:         [notorious, battlefield]
+    skill_list:   gigas_armed_ice
     attributes:
       combat:
         skill: club
@@ -1259,10 +1270,10 @@ templates:
         type: [scripted]
 
   Nephiyl_Rampartbreacher:
-    id:            2831
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:         2831
+    species:    gigas
+    type:       [notorious, battlefield]
+    skill_list: gigas_armed_ice
     attributes:
       combat:
         skill: axe
@@ -1283,11 +1294,11 @@ templates:
         hp: 4200
 
   Nephiyl_Rampartbreacher_2:
-    id:            2831
-    display_name:  Nephiyl_Rampartbreacher
-    species:       gigas
-    type:          [notorious, battlefield]
-    skill_list_id: 128
+    id:           2831
+    display_name: Nephiyl_Rampartbreacher
+    species:      gigas
+    type:         [notorious, battlefield]
+    skill_list:   gigas_armed_ice
     attributes:
       combat:
         skill: axe
@@ -1310,7 +1321,7 @@ templates:
     species:       ghost
     type:          [notorious, battlefield]
     spell_list_id: 28
-    skill_list_id: 2065
+    skill_list:    celery
     attributes:
       combat:
         skill: staff
@@ -1335,10 +1346,10 @@ templates:
         mp: 7500
 
   Rallbrog_of_Clan_Death:
-    id:            3315
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         3315
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1361,7 +1372,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1386,7 +1397,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1407,10 +1418,10 @@ templates:
         mp: 4000
 
   Rongeur_Dos:
-    id:            3390
-    species:       hound
-    type:          [battlefield]
-    skill_list_id: 143
+    id:         3390
+    species:    hound
+    type:       [battlefield]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1430,10 +1441,13 @@ templates:
         hp: 1300
 
   Seed_Goblin:
-    id:            3530
-    species:       goblin
-    type:          [battlefield]
-    skill_list_id: 410
+    id:      3530
+    species: goblin
+    type:    [battlefield]
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - saucepan
     attributes:
       combat:
         skill: dagger
@@ -1453,10 +1467,17 @@ templates:
         type: [scripted]
 
   Seed_Orc:
-    id:            3532
-    species:       orc
-    type:          [battlefield]
-    skill_list_id: 407
+    id:      3532
+    species: orc
+    type:    [battlefield]
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - howl_766
+      - phantasmal_dance
     attributes:
       combat:
         skill: dagger
@@ -1479,7 +1500,13 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 408
+    skills:
+      - ore_toss
+      - head_butt_quadav
+      - shell_bash
+      - shell_guard
+      - howl_762
+      - thunderous_yowl
     attributes:
       combat:
         skill: dagger
@@ -1503,7 +1530,13 @@ templates:
     species:       yagudo
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 409
+    skills:
+      - feather_storm
+      - double_kick
+      - parry
+      - sweep
+      - howl_764
+      - feather_maelstrom
     attributes:
       combat:
         skill: dagger
@@ -1527,7 +1560,7 @@ templates:
     species:       ghost
     type:          [notorious, battlefield]
     spell_list_id: 28
-    skill_list_id: 2065
+    skill_list:    celery
     attributes:
       combat:
         skill: staff
@@ -1552,10 +1585,13 @@ templates:
         mp: 7500
 
   Son_of_Anansi:
-    id:            3701
-    species:       anansi
-    type:          [battlefield]
-    skill_list_id: 501
+    id:      3701
+    species: anansi
+    type:    [battlefield]
+    skills:
+      - sickle_slash_959
+      - acid_spray_960
+      - spider_web_961
     attributes:
       combat:
         skill: scythe
@@ -1580,7 +1616,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1602,10 +1638,10 @@ templates:
         mp: 10000
 
   Trion:
-    id:            4006
-    species:       elvaan
-    type:          [battlefield]
-    skill_list_id: 483
+    id:         4006
+    species:    elvaan
+    type:       [battlefield]
+    skill_list: trion
     attributes:
       combat:
         skill: sword
@@ -1627,10 +1663,10 @@ templates:
     allegiance: player
 
   Vaicoliaux_B_DAurphe:
-    id:            4119
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:         4119
+    species:    shadow
+    type:       [battlefield]
+    skill_list: brothers_daurphe
     attributes:
       combat:
         skill: dagger
@@ -1651,11 +1687,11 @@ templates:
         hp: 6000
 
   Vaicoliaux_B_DAurphe_2:
-    id:            4119
-    display_name:  Vaicoliaux_B_DAurphe
-    species:       shadow
-    type:          [battlefield]
-    skill_list_id: 898
+    id:           4119
+    display_name: Vaicoliaux_B_DAurphe
+    species:      shadow
+    type:         [battlefield]
+    skill_list:   brothers_daurphe
     attributes:
       combat:
         skill: dagger
@@ -1674,10 +1710,10 @@ templates:
         type: [scripted]
 
   Vangknok_of_Clan_Death:
-    id:            4132
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 713
+    id:         4132
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1701,7 +1737,7 @@ templates:
     species:       kindred
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -1727,7 +1763,7 @@ templates:
     species:       warchief
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1750,10 +1786,10 @@ templates:
         mp: 6000
 
   Water_Golem:
-    id:            4310
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 135
+    id:         4310
+    species:    golem
+    type:       [notorious, battlefield]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -1781,7 +1817,7 @@ templates:
     species:       magic_pot
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1803,10 +1839,10 @@ templates:
         mp: 10000
 
   Wind_Golem:
-    id:            4350
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 135
+    id:         4350
+    species:    golem
+    type:       [notorious, battlefield]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -1830,10 +1866,10 @@ templates:
         base_damage_multiplier: 150
 
   Worgbut_of_Clan_Death:
-    id:            4374
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         4374
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1854,10 +1890,10 @@ templates:
         hp: 1600
 
   Yukvok_of_Clan_Death:
-    id:            4483
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         4483
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: axe

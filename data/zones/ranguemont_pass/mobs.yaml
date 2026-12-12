@@ -6,7 +6,7 @@ templates:
     id:            374
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -36,9 +36,9 @@ templates:
         ahriman_wing:            0
 
   Bilesucker:
-    id:            6459
-    species:       bat
-    skill_list_id: 46
+    id:         6459
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -64,10 +64,10 @@ templates:
     content: abyssea
 
   Blade_Bat_Ranguemont_Pass:
-    id:            8169
-    display_name:  Blade_Bat
-    species:       bat
-    skill_list_id: 46
+    id:           8169
+    display_name: Blade_Bat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -92,9 +92,9 @@ templates:
         bat_wing: 0
 
   Cave_Scorpion:
-    id:            666
-    species:       scorpion
-    skill_list_id: 217
+    id:         666
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -123,9 +123,9 @@ templates:
         scorpion_claw:  0
 
   Evil_Weapon:
-    id:            1267
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         1267
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -147,9 +147,9 @@ templates:
           item:   pinch_of_glittersand
 
   Giant_Scorpion:
-    id:            1537
-    species:       scorpion
-    skill_list_id: 217
+    id:         1537
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -178,10 +178,10 @@ templates:
         scorpion_claw:  0
 
   Gloom_Eye:
-    id:            5849
-    species:       ahriman
-    type:          [notorious]
-    skill_list_id: 50
+    id:         5849
+    species:    ahriman
+    type:       [notorious]
+    skill_list: gloom_eye
     attributes:
       combat:
         skill: club
@@ -207,9 +207,9 @@ templates:
     content: wotg
 
   Goblin_Artificer:
-    id:            6662
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         6662
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -244,9 +244,9 @@ templates:
     content: abyssea
 
   Goblin_Chaser:
-    id:            6668
-    species:       goblin
-    skill_list_id: 133
+    id:         6668
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -285,7 +285,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -325,7 +325,7 @@ templates:
     id:            6657
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -364,7 +364,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -415,9 +415,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -452,9 +452,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tanner:
-    id:            6655
-    species:       goblin
-    skill_list_id: 133
+    id:         6655
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -498,9 +498,9 @@ templates:
     content: abyssea
 
   Goblin_Thug:
-    id:            1737
-    species:       goblin
-    skill_list_id: 133
+    id:         1737
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -539,7 +539,7 @@ templates:
     id:            1744
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -581,9 +581,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bats:
-    id:            1721
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1721
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -603,11 +603,11 @@ templates:
     content: abyssea
 
   Harnessed_Smilodon_Ranguemont:
-    id:            6042
-    display_name:  Harnessed_Smilodon
-    species:       smilodon
-    type:          [notorious]
-    skill_list_id: 242
+    id:           6042
+    display_name: Harnessed_Smilodon
+    species:      smilodon
+    type:         [notorious]
+    skill_list:   tiger
     attributes:
       combat:
         skill: scythe
@@ -628,7 +628,7 @@ templates:
     id:            1912
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -661,7 +661,7 @@ templates:
     id:            6606
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -699,7 +699,7 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -723,9 +723,9 @@ templates:
     content: wotg
 
   Metallic_Slime:
-    id:            2633
-    species:       slime
-    skill_list_id: 229
+    id:         2633
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -746,7 +746,7 @@ templates:
     species:       slime
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 228
+    skill_list:    slime_1
     attributes:
       combat:
         skill: scythe
@@ -770,9 +770,9 @@ templates:
     content: wotg
 
   Oil_Slick_RP:
-    id:            6412
-    species:       slime
-    skill_list_id: 229
+    id:         6412
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -794,9 +794,9 @@ templates:
         vial_of_slime_oil: 0
 
   Ooze:
-    id:            2987
-    species:       slime
-    skill_list_id: 229
+    id:         2987
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -819,10 +819,10 @@ templates:
         vial_of_slime_oil: 0
 
   Seeker_Bats_KT_RP_Qufim:
-    id:            3642
-    display_name:  Seeker_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3642
+    display_name: Seeker_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -847,9 +847,9 @@ templates:
         bat_wing: 0
 
   Stirge:
-    id:            3776
-    species:       bat
-    skill_list_id: 46
+    id:         3776
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -881,7 +881,7 @@ templates:
     id:            3838
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -912,7 +912,7 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 81
-    skill_list_id: 139
+    skill_list:    hecteyes
     title:         bye_bye_taisai
     attributes:
       combat:
@@ -950,7 +950,7 @@ templates:
     species:       sea_monk
     type:          [notorious]
     spell_list_id: 83
-    skill_list_id: 218
+    skill_list:    sea_monk
     attributes:
       combat:
         skill: scythe
@@ -972,10 +972,10 @@ templates:
         mp: 2000
 
   Wind_Bats_RP:
-    id:            4349
-    display_name:  Wind_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           4349
+    display_name: Wind_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club

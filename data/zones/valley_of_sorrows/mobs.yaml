@@ -3,11 +3,11 @@
 templates:
 
   Adamantoise:
-    id:            44
-    species:       adamantoise
-    type:          [notorious]
-    skill_list_id: 2
-    title:         tortoise_torturer
+    id:         44
+    species:    adamantoise
+    type:       [notorious]
+    skill_list: adamantoise
+    title:      tortoise_torturer
     attributes:
       combat:
         skill: scythe
@@ -48,7 +48,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -78,11 +77,11 @@ templates:
           item:   wind_cluster
 
   Aspidochelone:
-    id:            268
-    species:       adamantoise
-    type:          [notorious]
-    skill_list_id: 2
-    title:         aspidochelone_sinker
+    id:         268
+    species:    adamantoise
+    type:       [notorious]
+    skill_list: adamantoise
+    title:      aspidochelone_sinker
     attributes:
       combat:
         skill: scythe
@@ -140,7 +139,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -170,9 +168,9 @@ templates:
           item:   fire_cluster
 
   Peryton:
-    id:            3120
-    species:       roc
-    skill_list_id: 125
+    id:         3120
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -196,9 +194,9 @@ templates:
         giant_bird_feather: 0
 
   Skahnowa:
-    id:            3643
-    species:       adamantoise
-    skill_list_id: 2
+    id:         3643
+    species:    adamantoise
+    skill_list: adamantoise
     attributes:
       combat:
         delay: 0
@@ -217,7 +215,7 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 185
-    skill_list_id: 836
+    skill_list:    chukwa
     attributes:
       combat:
         skill: great_axe
@@ -234,9 +232,9 @@ templates:
         type: [scripted]
 
   Valley_Manticore:
-    id:            4125
-    species:       manticore
-    skill_list_id: 179
+    id:         4125
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -265,9 +263,9 @@ templates:
         lock_of_manticore_hair: 0
 
   Velociraptor:
-    id:            4218
-    species:       raptor
-    skill_list_id: 210
+    id:         4218
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe

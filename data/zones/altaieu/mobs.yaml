@@ -7,7 +7,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 145
-    skill_list_id: 329
+    skill_list:    absolute_virtue
     title:         virtuous_saint
     attributes:
       combat:
@@ -51,7 +51,6 @@ templates:
     species:       dark_elemental
     type:          [called]
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: scythe
@@ -70,10 +69,10 @@ templates:
         type: [scripted]
 
   Aerns_Wynav:
-    id:            56
-    species:       wynav
-    type:          [called]
-    skill_list_id: 714
+    id:         56
+    species:    wynav
+    type:       [called]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -95,9 +94,9 @@ templates:
         hp: 1500
 
   Aerns_Xzomit:
-    id:            57
-    species:       xzomit
-    skill_list_id: 269
+    id:         57
+    species:    xzomit
+    skill_list: xzomit
     attributes:
       combat:
         skill: scythe
@@ -114,9 +113,9 @@ templates:
         type: [scripted]
 
   Aweuvhi:
-    id:            299
-    species:       euvhi
-    skill_list_id: 109
+    id:         299
+    species:    euvhi
+    skill_list: euvhi
     attributes:
       combat:
         skill: club
@@ -146,10 +145,10 @@ templates:
         sample_of_luminian_tissue: 0
 
   Jailer_of_Hope:
-    id:            2132
-    species:       phuabo
-    type:          [notorious]
-    skill_list_id: 194
+    id:         2132
+    species:    phuabo
+    type:       [notorious]
+    skill_list: phuabo
     attributes:
       combat:
         skill:    scythe
@@ -184,10 +183,10 @@ templates:
           item:   hope_torque
 
   Jailer_of_Justice:
-    id:            2133
-    species:       xzomit
-    type:          [notorious]
-    skill_list_id: 269
+    id:         2133
+    species:    xzomit
+    type:       [notorious]
+    skill_list: xzomit
     attributes:
       combat:
         skill:    scythe
@@ -221,10 +220,10 @@ templates:
           item:   justice_torque
 
   Jailer_of_Love:
-    id:            2134
-    species:       yovra
-    type:          [notorious]
-    skill_list_id: 271
+    id:         2134
+    species:    yovra
+    type:       [notorious]
+    skill_list: yovra
     attributes:
       combat:
         skill: scythe
@@ -258,10 +257,10 @@ templates:
           item:   love_torque
 
   Jailer_of_Prudence:
-    id:            2135
-    species:       hpemde
-    type:          [notorious]
-    skill_list_id: 144
+    id:         2135
+    species:    hpemde
+    type:       [notorious]
+    skill_list: hpemde
     attributes:
       combat:
         skill:    dagger
@@ -296,7 +295,7 @@ templates:
     id:            6206
     species:       aern
     spell_list_id: 21
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -331,7 +330,7 @@ templates:
     id:            6212
     species:       aern
     spell_list_id: 6
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -362,9 +361,9 @@ templates:
         aern_organ:                0
 
   Omaern_bst:
-    id:            6211
-    species:       aern
-    skill_list_id: 443
+    id:         6211
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -395,9 +394,9 @@ templates:
         aern_organ:                0
 
   Omaern_drg:
-    id:            6216
-    species:       aern
-    skill_list_id: 440
+    id:         6216
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -431,7 +430,7 @@ templates:
     id:            6210
     species:       aern
     spell_list_id: 5
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -464,9 +463,9 @@ templates:
         aern_organ:                0
 
   Omaern_mnk:
-    id:            6204
-    species:       aern
-    skill_list_id: 3
+    id:         6204
+    species:    aern
+    skill_list: aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -500,7 +499,7 @@ templates:
     id:            6215
     species:       aern
     spell_list_id: 7
-    skill_list_id: 3
+    skill_list:    aern
     attributes:
       combat:
         skill: katana
@@ -533,7 +532,7 @@ templates:
     id:            6209
     species:       aern
     spell_list_id: 4
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -569,7 +568,7 @@ templates:
     id:            6207
     species:       aern
     spell_list_id: 3
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -602,9 +601,9 @@ templates:
         aern_organ:                0
 
   Omaern_rng:
-    id:            6213
-    species:       aern
-    skill_list_id: 443
+    id:         6213
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -635,9 +634,9 @@ templates:
         aern_organ:                0
 
   Omaern_sam:
-    id:            6214
-    species:       aern
-    skill_list_id: 440
+    id:         6214
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -668,9 +667,9 @@ templates:
         aern_organ:                0
 
   Omaern_smn:
-    id:            6217
-    species:       aern
-    skill_list_id: 439
+    id:         6217
+    species:    aern
+    skill_list: aern_staff
     attributes:
       combat:
         skill: staff
@@ -703,9 +702,9 @@ templates:
         aern_organ:                0
 
   Omaern_thf:
-    id:            6208
-    species:       aern
-    skill_list_id: 442
+    id:         6208
+    species:    aern
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -737,9 +736,9 @@ templates:
         aern_organ:                0
 
   Omaern_war:
-    id:            6203
-    species:       aern
-    skill_list_id: 443
+    id:         6203
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -772,7 +771,7 @@ templates:
     id:            6205
     species:       aern
     spell_list_id: 20
-    skill_list_id: 439
+    skill_list:    aern_staff
     attributes:
       combat:
         skill: staff
@@ -805,9 +804,9 @@ templates:
         aern_organ:                0
 
   Omhpemde:
-    id:            2976
-    species:       hpemde
-    skill_list_id: 144
+    id:         2976
+    species:    hpemde
+    skill_list: hpemde
     attributes:
       combat:
         skill: polearm
@@ -843,10 +842,10 @@ templates:
         hpemde_organ:              0
 
   Omhpemde_nodive:
-    id:            7033
-    display_name:  Omhpemde
-    species:       hpemde
-    skill_list_id: 144
+    id:           7033
+    display_name: Omhpemde
+    species:      hpemde
+    skill_list:   hpemde
     attributes:
       combat:
         skill: polearm
@@ -881,10 +880,10 @@ templates:
         hpemde_organ:              0
 
   Omphuabo:
-    id:            2977
-    species:       phuabo
-    roam:          [stealth]
-    skill_list_id: 194
+    id:         2977
+    species:    phuabo
+    roam:       [stealth]
+    skill_list: phuabo
     attributes:
       combat:
         skill: scythe
@@ -919,10 +918,10 @@ templates:
         phuabo_organ:              0
 
   Omxzomit_2978:
-    id:            2978
-    display_name:  Omxzomit
-    species:       xzomit
-    skill_list_id: 269
+    id:           2978
+    display_name: Omxzomit
+    species:      xzomit
+    skill_list:   xzomit
     attributes:
       combat:
         skill: scythe
@@ -954,11 +953,11 @@ templates:
         xzomit_organ:              0
 
   Omxzomit_7094:
-    id:            7094
-    display_name:  Omxzomit
-    species:       xzomit
-    roam:          [scripted]
-    skill_list_id: 269
+    id:           7094
+    display_name: Omxzomit
+    species:      xzomit
+    roam:         [scripted]
+    skill_list:   xzomit
     attributes:
       combat:
         skill: scythe
@@ -990,11 +989,11 @@ templates:
         xzomit_organ:              0
 
   Omyovra:
-    id:            2979
-    species:       yovra
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 271
+    id:         2979
+    species:    yovra
+    type:       [notorious]
+    roam:       [stealth]
+    skill_list: yovra
     attributes:
       combat:
         skill: scythe
@@ -1030,10 +1029,10 @@ templates:
           one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
 
   Qnhpemde:
-    id:            3270
-    species:       hpemde
-    type:          [notorious]
-    skill_list_id: 144
+    id:         3270
+    species:    hpemde
+    type:       [notorious]
+    skill_list: hpemde
     attributes:
       combat:
         skill: polearm
@@ -1053,10 +1052,10 @@ templates:
         hp: 2500
 
   Qnxzomit:
-    id:            3271
-    species:       xzomit
-    type:          [notorious]
-    skill_list_id: 269
+    id:         3271
+    species:    xzomit
+    type:       [notorious]
+    skill_list: xzomit
     attributes:
       combat:
         skill: scythe
@@ -1079,7 +1078,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -1104,7 +1103,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1126,10 +1125,10 @@ templates:
         type: [scripted]
 
   Ruaern_mnk:
-    id:            5885
-    species:       aern
-    type:          [notorious]
-    skill_list_id: 443
+    id:         5885
+    species:    aern
+    type:       [notorious]
+    skill_list: aern_axe
     attributes:
       combat:
         skill: hand_to_hand
@@ -1155,7 +1154,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1181,7 +1180,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1203,10 +1202,10 @@ templates:
         type: [scripted]
 
   Ruaern_rng:
-    id:            5884
-    species:       aern
-    type:          [notorious]
-    skill_list_id: 443
+    id:         5884
+    species:    aern
+    type:       [notorious]
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -1228,10 +1227,10 @@ templates:
         type: [scripted]
 
   Ruaern_sam:
-    id:            5881
-    species:       aern
-    type:          [notorious]
-    skill_list_id: 440
+    id:         5881
+    species:    aern
+    type:       [notorious]
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -1253,10 +1252,10 @@ templates:
         type: [scripted]
 
   Ruaern_war:
-    id:            5880
-    species:       aern
-    type:          [notorious]
-    skill_list_id: 443
+    id:         5880
+    species:    aern
+    type:       [notorious]
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -1281,7 +1280,7 @@ templates:
     species:       aern
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 439
+    skill_list:    aern_staff
     attributes:
       combat:
         skill: staff
@@ -1303,10 +1302,10 @@ templates:
         type: [scripted]
 
   Ruphuabo:
-    id:            3422
-    species:       phuabo
-    type:          [notorious]
-    skill_list_id: 194
+    id:         3422
+    species:    phuabo
+    type:       [notorious]
+    skill_list: phuabo
     attributes:
       combat:
         skill: scythe
@@ -1333,7 +1332,7 @@ templates:
     id:            6191
     species:       aern
     spell_list_id: 21
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -1367,7 +1366,7 @@ templates:
     id:            6197
     species:       aern
     spell_list_id: 6
-    skill_list_id: 442
+    skill_list:    aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -1397,9 +1396,9 @@ templates:
         aern_organ:                0
 
   Ulaern_bst:
-    id:            6196
-    species:       aern
-    skill_list_id: 443
+    id:         6196
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -1429,9 +1428,9 @@ templates:
         aern_organ:                0
 
   Ulaern_drg:
-    id:            6201
-    species:       aern
-    skill_list_id: 440
+    id:         6201
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -1464,7 +1463,7 @@ templates:
     id:            6195
     species:       aern
     spell_list_id: 5
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1496,9 +1495,9 @@ templates:
         aern_organ:                0
 
   Ulaern_mnk:
-    id:            6189
-    species:       aern
-    skill_list_id: 3
+    id:         6189
+    species:    aern
+    skill_list: aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -1531,7 +1530,7 @@ templates:
     id:            6200
     species:       aern
     spell_list_id: 7
-    skill_list_id: 3
+    skill_list:    aern
     attributes:
       combat:
         skill: katana
@@ -1563,7 +1562,7 @@ templates:
     id:            6194
     species:       aern
     spell_list_id: 4
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1596,7 +1595,7 @@ templates:
     id:            6192
     species:       aern
     spell_list_id: 3
-    skill_list_id: 441
+    skill_list:    aern_sword
     attributes:
       combat:
         skill: sword
@@ -1628,9 +1627,9 @@ templates:
         aern_organ:                0
 
   Ulaern_rng:
-    id:            6198
-    species:       aern
-    skill_list_id: 443
+    id:         6198
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -1660,9 +1659,9 @@ templates:
         aern_organ:                0
 
   Ulaern_sam:
-    id:            6199
-    species:       aern
-    skill_list_id: 440
+    id:         6199
+    species:    aern
+    skill_list: aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -1692,9 +1691,9 @@ templates:
         aern_organ:                0
 
   Ulaern_smn:
-    id:            6202
-    species:       aern
-    skill_list_id: 439
+    id:         6202
+    species:    aern
+    skill_list: aern_staff
     attributes:
       combat:
         skill: staff
@@ -1726,9 +1725,9 @@ templates:
         aern_organ:                0
 
   Ulaern_thf:
-    id:            6193
-    species:       aern
-    skill_list_id: 442
+    id:         6193
+    species:    aern
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -1757,9 +1756,9 @@ templates:
         aern_organ:                0
 
   Ulaern_war:
-    id:            6188
-    species:       aern
-    skill_list_id: 443
+    id:         6188
+    species:    aern
+    skill_list: aern_axe
     attributes:
       combat:
         skill: axe
@@ -1791,7 +1790,7 @@ templates:
     id:            6190
     species:       aern
     spell_list_id: 20
-    skill_list_id: 439
+    skill_list:    aern_staff
     attributes:
       combat:
         skill: staff
@@ -1823,9 +1822,9 @@ templates:
         aern_organ:                0
 
   Ulhpemde:
-    id:            4086
-    species:       hpemde
-    skill_list_id: 144
+    id:         4086
+    species:    hpemde
+    skill_list: hpemde
     attributes:
       combat:
         skill: polearm
@@ -1860,10 +1859,10 @@ templates:
         hpemde_organ:              0
 
   Ulphuabo:
-    id:            4087
-    species:       phuabo
-    roam:          [stealth]
-    skill_list_id: 194
+    id:         4087
+    species:    phuabo
+    roam:       [stealth]
+    skill_list: phuabo
     attributes:
       combat:
         skill: scythe
@@ -1900,11 +1899,11 @@ templates:
         phuabo_organ:              0
 
   Ulxzomit_2615:
-    id:            2615
-    display_name:  Ulxzomit
-    species:       xzomit
-    roam:          [scripted]
-    skill_list_id: 269
+    id:           2615
+    display_name: Ulxzomit
+    species:      xzomit
+    roam:         [scripted]
+    skill_list:   xzomit
     attributes:
       combat:
         skill: scythe
@@ -1930,10 +1929,10 @@ templates:
           one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
 
   Ulxzomit_4088:
-    id:            4088
-    display_name:  Ulxzomit
-    species:       xzomit
-    skill_list_id: 269
+    id:           4088
+    display_name: Ulxzomit
+    species:      xzomit
+    skill_list:   xzomit
     attributes:
       combat:
         skill: scythe
@@ -1963,11 +1962,11 @@ templates:
         xzomit_organ:              0
 
   Ulyovra:
-    id:            4089
-    species:       yovra
-    type:          [notorious]
-    roam:          [stealth]
-    skill_list_id: 271
+    id:         4089
+    species:    yovra
+    type:       [notorious]
+    roam:       [stealth]
+    skill_list: yovra
     attributes:
       combat:
         skill: scythe

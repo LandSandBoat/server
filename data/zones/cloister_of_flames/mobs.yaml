@@ -9,7 +9,6 @@ templates:
     type:          [battlefield]
     roam:          [scripted]
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -61,11 +60,11 @@ templates:
         hp: 4000
 
   Ifrit_Prime_TBF:
-    id:            4645
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 322
+    id:           4645
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ifrit_tbf
     attributes:
       combat:
         skill: axe
@@ -87,11 +86,11 @@ templates:
         hp: 8000
 
   Ifrit_Prime_TBF_2:
-    id:            4645
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 322
+    id:           4645
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ifrit_tbf
     attributes:
       combat:
         skill: axe
@@ -111,11 +110,13 @@ templates:
         type: [scripted]
 
   Ifrit_Prime_TSTBF:
-    id:            7052
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 1180
+    id:           7052
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skills:
+      - punch
+      - fire_ii
     attributes:
       combat:
         skill: axe
@@ -136,11 +137,11 @@ templates:
         hp: 700
 
   Ifrit_Prime_WTB:
-    id:            2050
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 2013
+    id:           2050
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ifrit_wtb
     attributes:
       combat:
         skill: axe

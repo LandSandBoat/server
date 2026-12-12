@@ -3,10 +3,10 @@
 templates:
 
   Cogitator:
-    id:            760
-    species:       thinker
-    type:          [battlefield]
-    skill_list_id: 706
+    id:         760
+    species:    thinker
+    type:       [battlefield]
+    skill_list: thinker_nm
     attributes:
       combat:
         skill: scythe
@@ -28,10 +28,10 @@ templates:
         hp: 2500
 
   Weeper:
-    id:            4317
-    species:       weeper
-    type:          [battlefield]
-    skill_list_id: 256
+    id:         4317
+    species:    weeper
+    type:       [battlefield]
+    skill_list: weeper
     attributes:
       combat:
         skill: scythe
@@ -53,10 +53,10 @@ templates:
         hp: 300
 
   Wreaker:
-    id:            4382
-    species:       thinker
-    type:          [battlefield]
-    skill_list_id: 706
+    id:         4382
+    species:    thinker
+    type:       [battlefield]
+    skill_list: thinker_nm
     attributes:
       combat:
         skill: scythe

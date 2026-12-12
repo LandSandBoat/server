@@ -7,7 +7,7 @@ templates:
     species:       sage
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -28,10 +28,10 @@ templates:
         type: [scripted]
 
   Drakeweaver_Hageel_Ja:
-    id:            6690
-    species:       knight_ja
-    type:          [notorious]
-    skill_list_id: 780
+    id:         6690
+    species:    knight_ja
+    type:       [notorious]
+    skill_list: lancelord_gaheel_ja
     attributes:
       combat:
         skill: great_katana
@@ -53,10 +53,10 @@ templates:
         type: [scripted]
 
   Fistweaver_Mufaal_Ja:
-    id:            6691
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 213
+    id:         6691
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -82,7 +82,7 @@ templates:
     species:       sage
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: staff
@@ -107,7 +107,7 @@ templates:
     species:       two_headed
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 285
+    skill_list:    gulool
     attributes:
       combat:
         skill:    sword
@@ -130,10 +130,10 @@ templates:
         type: [scripted]
 
   Jasweem:
-    id:            2143
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         2143
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -161,7 +161,7 @@ templates:
     species:       knight_ja
     type:          [battlefield, event]
     spell_list_id: 4
-    skill_list_id: 780
+    skill_list:    lancelord_gaheel_ja
     attributes:
       combat:
         skill: great_katana
@@ -186,7 +186,7 @@ templates:
     species:       sage
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -207,10 +207,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Flamerearer:
-    id:            6959
-    species:       warrior
-    type:          [battlefield]
-    skill_list_id: 176
+    id:         6959
+    species:    warrior
+    type:       [battlefield]
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: polearm
@@ -235,7 +235,7 @@ templates:
     species:       sage
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -256,10 +256,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Palatine:
-    id:            7599
-    species:       warrior
-    type:          [battlefield]
-    skill_list_id: 176
+    id:         7599
+    species:    warrior
+    type:       [battlefield]
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -283,7 +283,7 @@ templates:
     species:       sage
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -304,10 +304,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Profligate:
-    id:            6957
-    species:       warrior
-    type:          [battlefield]
-    skill_list_id: 176
+    id:         6957
+    species:    warrior
+    type:       [battlefield]
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: katana
@@ -332,7 +332,7 @@ templates:
     species:       warrior
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -353,10 +353,14 @@ templates:
         type: [scripted]
 
   Mocking_Colibri:
-    id:            2712
-    species:       colibri
-    type:          [notorious, battlefield]
-    skill_list_id: 412
+    id:      2712
+    species: colibri
+    type:    [notorious, battlefield]
+    skills:
+      - pecking_flurry
+      - snatch_morsel
+      - feather_tickle
+      - wisecrack
     attributes:
       combat:
         skill: dagger
@@ -378,10 +382,14 @@ templates:
         hp: 8000
 
   Phantom_Puk:
-    id:            3128
-    species:       puk
-    type:          [battlefield]
-    skill_list_id: 413
+    id:      3128
+    species: puk
+    type:    [battlefield]
+    skills:
+      - wind_shear
+      - obfuscate
+      - ill_wind
+      - white_wind
     attributes:
       combat:
         skill: scythe
@@ -406,7 +414,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield, event]
     spell_list_id: 1
-    skill_list_id: 783
+    skill_list:    raubahn
     attributes:
       combat:
         skill: dagger
@@ -429,10 +437,10 @@ templates:
         mp: 4000
 
   Riftweaver_Pomaal_Ja:
-    id:            6689
-    species:       warrior
-    type:          [notorious]
-    skill_list_id: 176
+    id:         6689
+    species:    warrior
+    type:       [notorious]
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: sword
@@ -453,10 +461,10 @@ templates:
         type: [scripted]
 
   Scorched-snout_Wyvern:
-    id:            6960
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         6960
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -479,7 +487,7 @@ templates:
     species:       warrior
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -499,10 +507,10 @@ templates:
         type: [scripted]
 
   Tiyaash:
-    id:            3933
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         3933
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       render:
         look:
@@ -523,10 +531,10 @@ templates:
         type: [scripted]
 
   Wabjahl:
-    id:            4270
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         4270
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -553,7 +561,7 @@ templates:
     species:       sage
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: great_axe

@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -36,10 +35,10 @@ templates:
           item:   wind_cluster
 
   Anautogenous_Slug:
-    id:            119
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         119
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -71,7 +70,7 @@ templates:
     species:       golem
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2047
+    skill_list:    hrungnir
     attributes:
       combat:
         skill: club
@@ -90,10 +89,10 @@ templates:
         type: [scripted]
 
   Aydeewa_Crab:
-    id:            306
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         306
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -120,9 +119,9 @@ templates:
         crab_shell:              0
 
   Aydeewa_Diremite:
-    id:            307
-    species:       diremite
-    skill_list_id: 81
+    id:         307
+    species:    diremite
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -153,10 +152,10 @@ templates:
         spool_of_bloodthread:   0
 
   Bluestreak_Gyugyuroon:
-    id:            477
-    species:       qiqirn
-    type:          [notorious]
-    skill_list_id: 199
+    id:         477
+    species:    qiqirn
+    type:       [notorious]
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -188,10 +187,10 @@ templates:
       steal: qiqirn_sandbag
 
   Cave_Mold:
-    id:            664
-    species:       slime
-    type:          [fished]
-    skill_list_id: 229
+    id:         664
+    species:    slime
+    type:       [fished]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -208,10 +207,10 @@ templates:
         type: [scripted]
 
   Cave_Pugil:
-    id:            665
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         665
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -238,9 +237,9 @@ templates:
         handful_of_fish_scales:  0
 
   Cave_Tiger:
-    id:            667
-    species:       tiger
-    skill_list_id: 242
+    id:         667
+    species:    tiger
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -266,10 +265,9 @@ templates:
         black_tiger_hide: 0
 
   Chigre:
-    id:            717
-    species:       chigoe
-    type:          [notorious]
-    skill_list_id: 293
+    id:      717
+    species: chigoe
+    type:    [notorious]
     attributes:
       combat:
         skill: dagger
@@ -301,10 +299,10 @@ templates:
           item:   blood_ring
 
   Crystal_Eater:
-    id:            858
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         858
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -328,9 +326,9 @@ templates:
       steal: sleepshroom
 
   Defoliator:
-    id:            959
-    species:       crawler
-    skill_list_id: 79
+    id:         959
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -359,9 +357,9 @@ templates:
         crawler_egg:             0
 
   Deforester:
-    id:            5333
-    species:       crawler
-    skill_list_id: 79
+    id:         5333
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -391,10 +389,9 @@ templates:
     content: abyssea
 
   Fossorial_Flea:
-    id:            1411
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      1411
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -420,9 +417,9 @@ templates:
           item:   vial_of_demon_blood
 
   Great_Ameretat:
-    id:            1809
-    species:       ameretat
-    skill_list_id: 2044
+    id:         1809
+    species:    ameretat
+    skill_list: morbol_toau
     attributes:
       combat:
         skill: scythe
@@ -455,7 +452,7 @@ templates:
     species:       flytrap
     type:          [notorious]
     spell_list_id: 303
-    skill_list_id: 114
+    skill_list:    flytrap
     attributes:
       combat:
         skill: polearm
@@ -481,10 +478,10 @@ templates:
     content: wotg
 
   Missabikong:
-    id:            6131
-    species:       marolith
-    type:          [notorious]
-    skill_list_id: 347
+    id:         6131
+    species:    marolith
+    type:       [notorious]
+    skill_list: marolith
     attributes:
       combat:
         skill: club
@@ -509,7 +506,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -544,10 +541,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Morta:
-    id:            4668
-    species:       belladonna
-    type:          [notorious]
-    skill_list_id: 453
+    id:         4668
+    species:    belladonna
+    type:       [notorious]
+    skill_list: belladona
     attributes:
       combat:
         skill: dagger
@@ -581,9 +578,9 @@ templates:
         mp: 9999
 
   Mycohopper:
-    id:            2782
-    species:       funguar
-    skill_list_id: 116
+    id:         2782
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -615,9 +612,9 @@ templates:
         agaricus_mushroom: 0
 
   Mycoskulker:
-    id:            5334
-    species:       funguar
-    skill_list_id: 116
+    id:         5334
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -654,7 +651,7 @@ templates:
     species:       vampyr
     type:          [notorious]
     spell_list_id: 293
-    skill_list_id: 309
+    skill_list:    nosferatu
     attributes:
       combat:
         skill: scythe
@@ -689,10 +686,10 @@ templates:
           one_of: [labrys, aurum_gauntlets, enkidus_leggings]
 
   Nosferatu_Bats:
-    id:            2911
-    species:       flock_bat
-    type:          [notorious]
-    skill_list_id: 47
+    id:         2911
+    species:    flock_bat
+    type:       [notorious]
+    skill_list: bats
     attributes:
       combat:
         skill: axe
@@ -711,10 +708,10 @@ templates:
         type: [scripted]
 
   Nosferatu_Murk:
-    id:            2912
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         2912
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -732,10 +729,10 @@ templates:
         type: [scripted]
 
   Nosferatu_Wolf:
-    id:            2913
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         2913
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -757,7 +754,7 @@ templates:
     species:       corpselight
     type:          [notorious, called]
     spell_list_id: 560
-    skill_list_id: 91
+    skill_list:    pandemonium_lamp
     attributes:
       combat:
         skill: scythe
@@ -800,7 +797,7 @@ templates:
     species:       dvergr
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -869,7 +866,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -938,7 +935,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -1007,7 +1004,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -1076,7 +1073,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     title:         pandemonium_queller
     attributes:
       combat:
@@ -1146,7 +1143,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -1215,7 +1212,7 @@ templates:
     species:       warden
     type:          [notorious]
     spell_list_id: 560
-    skill_list_id: 316
+    skill_list:    pandemonium
     attributes:
       combat:
         skill: staff
@@ -1279,9 +1276,9 @@ templates:
           item:   dorje
 
   Phlebotomic_Slug:
-    id:            3131
-    species:       leech
-    skill_list_id: 172
+    id:         3131
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1310,9 +1307,9 @@ templates:
         vial_of_bird_blood:     0
 
   Puktrap:
-    id:            3224
-    species:       flytrap
-    skill_list_id: 114
+    id:         3224
+    species:    flytrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -1334,9 +1331,9 @@ templates:
         flytrap_leaf: 0
 
   Qiqirn_Archaeologist:
-    id:            3245
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3245
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -1379,9 +1376,9 @@ templates:
         qiqirn_sandbag: 0
 
   Qiqirn_Enterpriser:
-    id:            3252
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3252
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -1423,9 +1420,9 @@ templates:
         qiqirn_sandbag: 0
 
   Qiqirn_Lieuter:
-    id:            3256
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3256
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1485,9 +1482,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Mosstrooper:
-    id:            3261
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3261
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1528,10 +1525,10 @@ templates:
         qiqirn_sandbag: 0
 
   Ravishing_Rafflesia:
-    id:            5187
-    species:       rafflesia
-    type:          [notorious]
-    skill_list_id: 207
+    id:         5187
+    species:    rafflesia
+    type:       [notorious]
+    skill_list: rafflesia
     attributes:
       combat:
         skill: scythe
@@ -1555,7 +1552,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -1591,9 +1588,9 @@ templates:
     content: abyssea
 
   Slime_Mold:
-    id:            3670
-    species:       slime
-    skill_list_id: 229
+    id:         3670
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1616,9 +1613,9 @@ templates:
         vial_of_slime_oil: 0
 
   Treant_Sapling_AS_CM:
-    id:            6354
-    species:       sapling
-    skill_list_id: 216
+    id:         6354
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe

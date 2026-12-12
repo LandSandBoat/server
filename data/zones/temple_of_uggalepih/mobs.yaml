@@ -7,7 +7,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -31,7 +31,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -63,11 +63,11 @@ templates:
           item:   pinch_of_dried_mugwort
 
   Bloodsucker_fished:
-    id:            6770
-    display_name:  Bloodsucker
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:           6770
+    display_name: Bloodsucker
+    species:      leech
+    type:         [fished]
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -100,7 +100,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -130,11 +130,11 @@ templates:
           item:   cursed_key
 
   Bouncing_Ball_fished:
-    id:            6782
-    display_name:  Bouncing_Ball
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:           6782
+    display_name: Bouncing_Ball
+    species:      leech
+    type:         [fished]
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -162,9 +162,9 @@ templates:
         vial_of_bird_blood:     0
 
   Branding_Iron:
-    id:            522
-    species:       doll
-    skill_list_id: 85
+    id:         522
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -188,9 +188,9 @@ templates:
           item:   vial_of_mercury
 
   Clawberrys_Avatar:
-    id:            6730
-    species:       carbuncle
-    skill_list_id: 34
+    id:         6730
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -213,7 +213,6 @@ templates:
     species:       dark_elemental
     type:          [called]
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: scythe
@@ -232,10 +231,10 @@ templates:
         type: [scripted]
 
   Cleuvarion_M_Resoaix:
-    id:            740
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         740
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -268,9 +267,9 @@ templates:
         hp: 5300
 
   Cook_Fulberry:
-    id:            784
-    species:       tonberry
-    skill_list_id: 243
+    id:         784
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -292,7 +291,7 @@ templates:
     id:            785
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -311,10 +310,10 @@ templates:
         type: [scripted]
 
   Cook_Nalberry:
-    id:            786
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 243
+    id:         786
+    species:    tonberry
+    type:       [notorious]
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -337,7 +336,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: katana
@@ -360,7 +359,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -397,10 +396,10 @@ templates:
           item:   pinch_of_dried_mugwort
 
   Death_from_Above:
-    id:            939
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 48
+    id:         939
+    species:    yellow_bee
+    type:       [notorious]
+    skill_list: bee
     attributes:
       combat:
         skill: great_axe
@@ -435,7 +434,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -465,10 +463,10 @@ templates:
           item:   fire_cluster
 
   Flauros:
-    id:            1362
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 71
+    id:         1362
+    species:    coeurl
+    type:       [notorious]
+    skill_list: coeurl
     attributes:
       combat:
         skill: axe
@@ -500,10 +498,10 @@ templates:
           item:   coeurl_whisker
 
   Habetrot:
-    id:            1865
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         1865
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -534,7 +532,7 @@ templates:
     id:            1995
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -573,9 +571,9 @@ templates:
         magic_pot_shard: 0
 
   Iron_Maiden:
-    id:            2101
-    species:       doll
-    skill_list_id: 85
+    id:         2101
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -603,10 +601,10 @@ templates:
         doll_shard: 0
 
   Manipulator:
-    id:            2552
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 85
+    id:         2552
+    species:    doll
+    type:       [notorious]
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -638,10 +636,10 @@ templates:
       steal: doll_gizmo
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -692,9 +690,9 @@ templates:
         type: [scripted]
 
   Neiths_Bobbin:
-    id:            6727
-    species:       spider
-    skill_list_id: 236
+    id:         6727
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -712,10 +710,10 @@ templates:
         type: [scripted]
 
   Nio-A:
-    id:            2888
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 85
+    id:         2888
+    species:    doll
+    type:       [notorious]
+    skill_list: doll_3
     attributes:
       combat:
         skill: axe
@@ -735,10 +733,10 @@ templates:
         hp: 6700
 
   Nio-Hum:
-    id:            2889
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 85
+    id:         2889
+    species:    doll
+    type:       [notorious]
+    skill_list: doll_3
     attributes:
       combat:
         skill: axe
@@ -758,10 +756,10 @@ templates:
         hp: 6700
 
   Rompaulion_S_Citalle:
-    id:            3388
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         3388
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: katana
@@ -796,9 +794,9 @@ templates:
         hp: 5000
 
   Rumble_Crawler:
-    id:            3415
-    species:       crawler
-    skill_list_id: 79
+    id:         3415
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -826,10 +824,10 @@ templates:
         crawler_egg:             0
 
   Rumble_Crawler_2:
-    id:            3415
-    display_name:  Rumble_Crawler
-    species:       crawler
-    skill_list_id: 79
+    id:           3415
+    display_name: Rumble_Crawler
+    species:      crawler
+    skill_list:   crawler
     attributes:
       combat:
         skill: club
@@ -861,7 +859,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -894,10 +892,17 @@ templates:
       steal: mana_barrel
 
   Sozu_Rogberry:
-    id:            3712
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 244
+    id:      3712
+    species: tonberry
+    type:    [notorious]
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
     attributes:
       combat:
         skill: dagger
@@ -933,7 +938,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -977,7 +982,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -999,9 +1004,9 @@ templates:
         mp: 6300
 
   Temple_Bee:
-    id:            3871
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         3871
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1037,10 +1042,10 @@ templates:
         pot_of_honey:  0
 
   Temple_Guardian:
-    id:            3872
-    species:       doll
-    type:          [event]
-    skill_list_id: 85
+    id:         3872
+    species:    doll
+    type:       [event]
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -1062,9 +1067,9 @@ templates:
         doll_shard: 0
 
   Temple_Opo-opo:
-    id:            3874
-    species:       opo_opo
-    skill_list_id: 188
+    id:         3874
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1098,7 +1103,7 @@ templates:
     id:            3952
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1143,7 +1148,7 @@ templates:
     id:            3955
     species:       tonberry
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1182,7 +1187,7 @@ templates:
     id:            3957
     species:       tonberry
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1222,7 +1227,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_katana
@@ -1260,7 +1265,7 @@ templates:
     id:            3963
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1298,9 +1303,9 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Pursuer:
-    id:            3965
-    species:       tonberry
-    skill_list_id: 243
+    id:         3965
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1339,7 +1344,7 @@ templates:
     id:            3968
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1385,9 +1390,9 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Stalker:
-    id:            3969
-    species:       tonberry
-    skill_list_id: 243
+    id:         3969
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1419,10 +1424,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberrys_Avatar:
-    id:            3970
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         3970
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1443,7 +1448,6 @@ templates:
     species:       fire_elemental
     type:          [called]
     spell_list_id: 21
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -1463,9 +1467,9 @@ templates:
         type: [scripted]
 
   Torama:
-    id:            3976
-    species:       coeurl
-    skill_list_id: 71
+    id:         3976
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -1494,10 +1498,10 @@ templates:
         slice_of_coeurl_meat: 0
 
   Trompe_LOeil:
-    id:            4039
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 135
+    id:         4039
+    species:    golem
+    type:       [notorious]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -1519,10 +1523,10 @@ templates:
         base_damage_multiplier: 150
 
   Uggalepih_Leech:
-    id:            4076
-    species:       leech
-    type:          [fished]
-    skill_list_id: 172
+    id:         4076
+    species:    leech
+    type:       [fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1552,7 +1556,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1582,9 +1585,9 @@ templates:
           item:   water_cluster
 
   Wespe_TU:
-    id:            5142
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         5142
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1618,9 +1621,9 @@ templates:
         pot_of_honey:  0
 
   Yallery_Brown:
-    id:            4463
-    species:       sapling
-    skill_list_id: 216
+    id:         4463
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe

@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -35,9 +34,9 @@ templates:
           item:   wind_cluster
 
   Aura_Butler:
-    id:            286
-    species:       doll
-    skill_list_id: 85
+    id:         286
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -61,9 +60,9 @@ templates:
           item:   vial_of_mercury
 
   Aura_Gear:
-    id:            287
-    species:       doll
-    skill_list_id: 85
+    id:         287
+    species:    doll
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -90,7 +89,7 @@ templates:
     id:            288
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -127,9 +126,9 @@ templates:
         magic_pot_shard: 0
 
   Aura_Sculpture:
-    id:            6595
-    species:       golem
-    skill_list_id: 135
+    id:         6595
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -163,9 +162,9 @@ templates:
     content: abyssea
 
   Aura_Statue:
-    id:            289
-    species:       golem
-    skill_list_id: 135
+    id:         289
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -202,7 +201,7 @@ templates:
     id:            290
     species:       evil_weapon
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -246,7 +245,7 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 279
+    skill_list:    byakko
     attributes:
       combat:
         skill: scythe
@@ -273,7 +272,10 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 332
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
     attributes:
       combat:
         skill: scythe
@@ -300,7 +302,6 @@ templates:
     id:            593
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -324,7 +325,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -353,9 +353,9 @@ templates:
           item:   dark_cluster
 
   Decorative_Weapon:
-    id:            946
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         946
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -373,9 +373,9 @@ templates:
         respawn: 300
 
   Defender:
-    id:            955
-    species:       spheroid
-    skill_list_id: 235
+    id:         955
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: scythe
@@ -399,7 +399,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -428,11 +427,12 @@ templates:
           item:   earth_cluster
 
   Faust:
-    id:            1306
-    species:       doll
-    type:          [notorious]
-    roam:          [scripted]
-    skill_list_id: 367
+    id:      1306
+    species: doll
+    type:    [notorious]
+    roam:    [scripted]
+    skills:
+      - typhoon
     attributes:
       combat:
         skill: great_axe
@@ -468,7 +468,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -522,7 +521,12 @@ templates:
     species:       legendary_adamantoise
     type:          [notorious]
     spell_list_id: 24
-    skill_list_id: 330
+    skills:
+      - head_butt_turtle_1
+      - tortoise_stomp_1
+      - harden_shell_1
+      - earth_breath_1
+      - aqua_breath_1
     attributes:
       combat:
         skill: scythe
@@ -551,7 +555,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -584,7 +587,7 @@ templates:
     species:       legendary_manticore
     type:          [notorious]
     spell_list_id: 23
-    skill_list_id: 281
+    skill_list:    kirin
     title:         kirin_captivator
     attributes:
       combat:
@@ -641,10 +644,10 @@ templates:
             wyrmal_abjuration_legs:   30
 
   Kirins_Avatar:
-    id:            2266
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:         2266
+    species:    carbuncle
+    type:       [called]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -667,7 +670,7 @@ templates:
     species:       spheroid
     type:          [notorious]
     spell_list_id: 41
-    skill_list_id: 235
+    skill_list:    spheroid
     attributes:
       combat:
         skill: scythe
@@ -701,7 +704,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -741,7 +744,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -769,7 +772,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -797,7 +800,7 @@ templates:
     species:       legendary_manticore
     type:          [notorious]
     spell_list_id: 23
-    skill_list_id: 281
+    skill_list:    kirin
     attributes:
       combat:
         skill: scythe
@@ -823,7 +826,7 @@ templates:
     species:       legendary_wyvern
     type:          [notorious]
     spell_list_id: 25
-    skill_list_id: 278
+    skill_list:    seiryu
     attributes:
       combat:
         skill: scythe
@@ -851,7 +854,13 @@ templates:
     species:       legendary_wyvern
     type:          [notorious]
     spell_list_id: 25
-    skill_list_id: 331
+    skills:
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - radiant_breath
     attributes:
       combat:
         skill: scythe
@@ -876,11 +885,11 @@ templates:
         mp: 11000
 
   Slave_Globe:
-    id:            3667
-    species:       spheroid
-    type:          [notorious]
-    roam:          [scripted]
-    skill_list_id: 235
+    id:         3667
+    species:    spheroid
+    type:       [notorious]
+    roam:       [scripted]
+    skill_list: spheroid
     attributes:
       combat:
         skill: scythe
@@ -904,7 +913,12 @@ templates:
     species:       legendary_roc
     type:          [notorious]
     spell_list_id: 27
-    skill_list_id: 333
+    skills:
+      - blind_vortex
+      - giga_scream
+      - dread_dive
+      - feather_barrier
+      - stormwind_403
     attributes:
       combat:
         skill: sword
@@ -933,7 +947,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -966,7 +979,8 @@ templates:
     species:       golem
     type:          [notorious]
     spell_list_id: 494
-    skill_list_id: 422
+    skills:
+      - heavy_strike_ulli # Heavy Strike
     attributes:
       combat:
         skill: club
@@ -1004,7 +1018,6 @@ templates:
     id:            4099
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -1025,7 +1038,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1058,7 +1070,7 @@ templates:
     species:       adamantoise
     type:          [notorious]
     spell_list_id: 24
-    skill_list_id: 277
+    skill_list:    genbu
     attributes:
       combat:
         skill: scythe
@@ -1095,7 +1107,7 @@ templates:
     species:       legendary_roc
     type:          [notorious]
     spell_list_id: 27
-    skill_list_id: 280
+    skill_list:    suzaku
     attributes:
       combat:
         skill: sword

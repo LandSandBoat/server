@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -40,7 +39,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -66,7 +65,7 @@ templates:
     species:       bahamut
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 726
+    skill_list:    bahamut
     attributes:
       combat:
         skill: scythe
@@ -95,7 +94,7 @@ templates:
     species:       bahamut
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 726
+    skill_list:    bahamut
     title:         wyrm_astonisher
     attributes:
       combat:
@@ -149,9 +148,9 @@ templates:
             divine_log:          25
 
   Blazedrake:
-    id:            4530
-    species:       wyvern
-    skill_list_id: 266
+    id:         4530
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: sword
@@ -184,7 +183,9 @@ templates:
     id:            503
     species:       moblin
     spell_list_id: 564
-    skill_list_id: 2067
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
     attributes:
       combat:
         skill: axe
@@ -207,7 +208,7 @@ templates:
     species:       hippogryph
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 141
+    skill_list:    hippogryph_nm
     title:         boroka_beleaguerer
     attributes:
       combat:
@@ -251,7 +252,9 @@ templates:
     id:            708
     species:       moblin
     spell_list_id: 565
-    skill_list_id: 2068
+    skills:
+      - crispy_candle_1
+      - goblin_rush_2
     attributes:
       combat:
         skill: sword
@@ -273,7 +276,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -305,9 +307,9 @@ templates:
           item:   earth_cluster
 
   Ignidrake:
-    id:            2051
-    species:       wyvern
-    skill_list_id: 266
+    id:         2051
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -335,10 +337,10 @@ templates:
         handful_of_wyvern_scales: 0
 
   Imdugud:
-    id:            2060
-    species:       hippogryph
-    type:          [notorious]
-    skill_list_id: 141
+    id:         2060
+    species:    hippogryph
+    type:       [notorious]
+    skill_list: hippogryph_nm
     attributes:
       combat:
         skill: club
@@ -377,7 +379,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -404,7 +406,7 @@ templates:
     species:       blue_wyrm
     type:          [notorious]
     spell_list_id: 111
-    skill_list_id: 392
+    skill_list:    jormungand_wyrm
     attributes:
       combat:
         skill: scythe
@@ -428,9 +430,9 @@ templates:
         mp: 15000
 
   Lesser_Roc:
-    id:            2399
-    species:       roc
-    skill_list_id: 125
+    id:         2399
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -458,9 +460,9 @@ templates:
         giant_bird_feather: 0
 
   Lunantishee:
-    id:            2452
-    species:       morbol
-    skill_list_id: 186
+    id:         2452
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -489,9 +491,9 @@ templates:
       steal: malboro_vine
 
   Nimbus_Hippogryph:
-    id:            2882
-    species:       hippogryph
-    skill_list_id: 140
+    id:         2882
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -526,9 +528,9 @@ templates:
         hippogryph_tailfeather: 0
 
   Nitro_Cluster:
-    id:            2891
-    species:       cluster
-    skill_list_id: 68
+    id:         2891
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club
@@ -562,7 +564,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious, battlefield]
     spell_list_id: 109
-    skill_list_id: 259
+    skill_list:    ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -586,10 +588,10 @@ templates:
         mp: 15000
 
   Pey:
-    id:            3124
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         3124
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -609,9 +611,9 @@ templates:
         hp: 1900
 
   Pyrodrake:
-    id:            3242
-    species:       wyvern
-    skill_list_id: 266
+    id:         3242
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -637,9 +639,12 @@ templates:
         handful_of_wyvern_scales: 0
 
   Spell_Spitter_Spilospok:
-    id:            3725
-    species:       moblin
-    skill_list_id: 2066
+    id:      3725
+    species: moblin
+    skills:
+      - smokebomb_1
+      - crispy_candle_1
+      - paralysis_shower_1
     attributes:
       combat:
         skill: katana
@@ -659,9 +664,9 @@ templates:
         type: [scripted]
 
   Strato_Hippogryph:
-    id:            3783
-    species:       hippogryph
-    skill_list_id: 140
+    id:         3783
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -699,7 +704,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -734,7 +738,7 @@ templates:
     species:       orange_wyrm
     type:          [notorious]
     spell_list_id: 78
-    skill_list_id: 393
+    skill_list:    tiamat_wyrm
     attributes:
       combat:
         skill: scythe
@@ -758,10 +762,10 @@ templates:
         mp: 15000
 
   Unstable_Cluster:
-    id:            4102
-    species:       cluster
-    type:          [notorious]
-    skill_list_id: 68
+    id:         4102
+    species:    cluster
+    type:       [notorious]
+    skill_list: cluster_1
     attributes:
       combat:
         skill: great_axe
@@ -797,7 +801,7 @@ templates:
     species:       black_wyrm
     type:          [notorious]
     spell_list_id: 57
-    skill_list_id: 391
+    skill_list:    vrtra_wyrm
     attributes:
       combat:
         skill: scythe
@@ -834,7 +838,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -871,7 +874,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe

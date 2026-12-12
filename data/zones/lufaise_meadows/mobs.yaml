@@ -3,10 +3,10 @@
 templates:
 
   Abhac:
-    id:            19
-    species:       pugil
-    type:          [notorious, fished]
-    skill_list_id: 197
+    id:         19
+    species:    pugil
+    type:       [notorious, fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -24,9 +24,9 @@ templates:
         type: [scripted]
 
   Abraxas:
-    id:            20
-    species:       gagana
-    skill_list_id: 125
+    id:         20
+    species:    gagana
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -58,7 +58,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: staff
@@ -83,9 +83,9 @@ templates:
         base_damage_multiplier: 150
 
   Acrophies:
-    id:            40
-    species:       leech
-    skill_list_id: 172
+    id:         40
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -117,7 +117,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -151,7 +150,7 @@ templates:
     species:       ram
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 208
+    skill_list:    ram
     attributes:
       combat:
         skill: scythe
@@ -198,10 +197,10 @@ templates:
           item:   ram_skin
 
   Apsaras:
-    id:            204
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         204
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -223,10 +222,10 @@ templates:
         handful_of_fish_scales:  0
 
   Asrai:
-    id:            269
-    species:       flytrap
-    type:          [notorious, fished]
-    skill_list_id: 114
+    id:         269
+    species:    flytrap
+    type:       [notorious, fished]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -245,9 +244,9 @@ templates:
         type: [scripted]
 
   Atomic_Cluster:
-    id:            277
-    species:       cluster
-    skill_list_id: 68
+    id:         277
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club
@@ -275,10 +274,10 @@ templates:
       steal: cluster_core
 
   Baumesel:
-    id:            375
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 114
+    id:         375
+    species:    flytrap
+    type:       [notorious]
+    skill_list: flytrap
     attributes:
       combat:
         skill: hand_to_hand
@@ -301,7 +300,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -323,9 +322,9 @@ templates:
         hp: 2700
 
   Bugard:
-    id:            557
-    species:       bugard
-    skill_list_id: 58
+    id:         557
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -355,10 +354,10 @@ templates:
         bugard_tusk: 0
 
   Cetic_Parasite:
-    id:            683
-    species:       leech
-    type:          [notorious, fished]
-    skill_list_id: 172
+    id:         683
+    species:    leech
+    type:       [notorious, fished]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -376,11 +375,11 @@ templates:
         type: [scripted]
 
   Clipper_fished:
-    id:            6765
-    display_name:  Clipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6765
+    display_name: Clipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -410,9 +409,9 @@ templates:
         crab_shell:              0
 
   Cluster:
-    id:            749
-    species:       cluster
-    skill_list_id: 68
+    id:         749
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club
@@ -440,10 +439,10 @@ templates:
       steal: cluster_core
 
   Colorful_Leshy:
-    id:            767
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         767
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -478,9 +477,9 @@ templates:
             ebony_log:    20
 
   Crimson_Knight_Crab:
-    id:            839
-    species:       crab
-    skill_list_id: 77
+    id:         839
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -512,7 +511,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -542,9 +540,9 @@ templates:
           item:   dark_cluster
 
   Death_Jacket_LM_MC:
-    id:            940
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         940
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -577,10 +575,10 @@ templates:
         pot_of_honey:  0
 
   Defoliate_Leshy:
-    id:            957
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         957
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -615,10 +613,10 @@ templates:
             ebony_log:    20
 
   Ferrocrab:
-    id:            1326
-    species:       crab
-    type:          [notorious, fished]
-    skill_list_id: 77
+    id:         1326
+    species:    crab
+    type:       [notorious, fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -636,10 +634,11 @@ templates:
         type: [scripted]
 
   Flockbock:
-    id:            4689
-    species:       ram
-    type:          [notorious]
-    skill_list_id: 2000
+    id:      4689
+    species: ram
+    type:    [notorious]
+    skills:
+      - petribreath
     attributes:
       combat:
         skill: scythe
@@ -671,7 +670,7 @@ templates:
     id:            6515
     species:       fomor
     spell_list_id: 6
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -691,9 +690,9 @@ templates:
         type:    [at_night]
 
   Fomor_Beastmaster_LM:
-    id:            6517
-    species:       fomor
-    skill_list_id: 115
+    id:         6517
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: axe
@@ -720,7 +719,7 @@ templates:
     id:            6519
     species:       fomor
     spell_list_id: 21
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: club
@@ -743,7 +742,7 @@ templates:
     id:            6520
     species:       fomor
     spell_list_id: 5
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: scythe
@@ -763,9 +762,9 @@ templates:
         type:    [at_night]
 
   Fomor_Dragoon_LM:
-    id:            6521
-    species:       fomor
-    skill_list_id: 115
+    id:         6521
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -785,9 +784,9 @@ templates:
         type:    [at_night]
 
   Fomor_Monk_LM:
-    id:            6522
-    species:       fomor
-    skill_list_id: 115
+    id:         6522
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: hand_to_hand
@@ -817,7 +816,7 @@ templates:
     id:            1386
     species:       fomor
     spell_list_id: 7
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: katana
@@ -839,7 +838,7 @@ templates:
     id:            6523
     species:       fomor
     spell_list_id: 4
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -865,9 +864,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Ranger:
-    id:            1388
-    species:       fomor
-    skill_list_id: 115
+    id:         1388
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -890,10 +889,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Ranger_Large:
-    id:            7284
-    display_name:  Fomor_Ranger
-    species:       fomor
-    skill_list_id: 115
+    id:           7284
+    display_name: Fomor_Ranger
+    species:      fomor
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: dagger
@@ -920,7 +919,7 @@ templates:
     id:            6525
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -940,9 +939,9 @@ templates:
         type:    [at_night]
 
   Fomor_Samurai:
-    id:            1390
-    species:       fomor
-    skill_list_id: 115
+    id:         1390
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: great_katana
@@ -970,7 +969,7 @@ templates:
     id:            1391
     species:       fomor
     spell_list_id: 34
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: staff
@@ -993,9 +992,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Thief:
-    id:            1397
-    species:       fomor
-    skill_list_id: 115
+    id:         1397
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -1019,9 +1018,9 @@ templates:
           item:   revival_tree_root
 
   Fomor_Warrior:
-    id:            1398
-    species:       fomor
-    skill_list_id: 115
+    id:         1398
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: great_axe
@@ -1046,9 +1045,9 @@ templates:
           item:   revival_tree_root
 
   Fomors_Bat:
-    id:            1393
-    species:       bat
-    skill_list_id: 224
+    id:         1393
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -1069,7 +1068,6 @@ templates:
     id:            1395
     species:       earth_elemental
     spell_list_id: 21
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -1088,9 +1086,9 @@ templates:
         type: [scripted]
 
   Fomors_Wyvern:
-    id:            1396
-    species:       blue_wyvern
-    skill_list_id: 714
+    id:         1396
+    species:    blue_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1108,9 +1106,9 @@ templates:
         type: [scripted]
 
   Gigantobugard:
-    id:            1549
-    species:       bugard
-    skill_list_id: 58
+    id:         1549
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -1140,9 +1138,9 @@ templates:
         bugard_tusk: 0
 
   Gigas_Braver:
-    id:            1553
-    species:       gigas
-    skill_list_id: 126
+    id:         1553
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -1171,9 +1169,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Catapulter:
-    id:            1555
-    species:       gigas
-    skill_list_id: 127
+    id:         1555
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -1203,9 +1201,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Fighter:
-    id:            1559
-    species:       gigas
-    skill_list_id: 126
+    id:         1559
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -1234,9 +1232,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Martialist:
-    id:            1573
-    species:       gigas
-    skill_list_id: 127
+    id:         1573
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -1267,9 +1265,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Slinger:
-    id:            1583
-    species:       gigas
-    skill_list_id: 127
+    id:         1583
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -1299,9 +1297,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Warwolf:
-    id:            1599
-    species:       gigas
-    skill_list_id: 126
+    id:         1599
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -1331,9 +1329,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Wrestler:
-    id:            1600
-    species:       gigas
-    skill_list_id: 127
+    id:         1600
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -1364,9 +1362,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigass_Sheep:
-    id:            1592
-    species:       sheep
-    skill_list_id: 226
+    id:         1592
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -1388,7 +1386,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -1411,10 +1409,10 @@ templates:
         base_damage_multiplier: 150
 
   Gloam_Servitor_melee:
-    id:            4690
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:         4690
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1434,11 +1432,11 @@ templates:
         base_damage_multiplier: 150
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1460,10 +1458,10 @@ templates:
         handful_of_fish_scales:  0
 
   Grindylow:
-    id:            1817
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         1817
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1490,10 +1488,10 @@ templates:
         crab_shell:              0
 
   Immanibugard:
-    id:            4856
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 58
+    id:         4856
+    species:    bugard
+    type:       [notorious]
+    skill_list: bugard
     attributes:
       combat:
         skill: great_axe
@@ -1517,7 +1515,7 @@ templates:
     species:       bugard
     type:          [notorious]
     spell_list_id: 2
-    skill_list_id: 58
+    skill_list:    bugard
     attributes:
       combat:
         skill: staff
@@ -1543,9 +1541,9 @@ templates:
           item:   galliard_trousers
 
   Leshachikha:
-    id:            2392
-    species:       sapling
-    skill_list_id: 216
+    id:         2392
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1574,9 +1572,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Leshy:
-    id:            2394
-    species:       treant
-    skill_list_id: 245
+    id:         2394
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1609,10 +1607,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Megalobugard:
-    id:            2608
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 58
+    id:         2608
+    species:    bugard
+    type:       [notorious]
+    skill_list: bugard
     attributes:
       combat:
         skill: axe
@@ -1644,9 +1642,9 @@ templates:
           item:   megalobugard_tusk
 
   Miner_Bee:
-    id:            2672
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         2672
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1679,10 +1677,10 @@ templates:
         pot_of_honey:  0
 
   Nakki:
-    id:            2801
-    species:       doomed
-    type:          [notorious, fished]
-    skill_list_id: 86
+    id:         2801
+    species:    doomed
+    type:       [notorious, fished]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -1708,7 +1706,7 @@ templates:
     id:            6269
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1736,9 +1734,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Bowshooter_LM:
-    id:            6276
-    species:       orc
-    skill_list_id: 189
+    id:         6276
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1766,9 +1764,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Brawler_LM:
-    id:            6271
-    species:       orc
-    skill_list_id: 189
+    id:         6271
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1797,9 +1795,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Footsoldier_LM:
-    id:            6278
-    species:       orc
-    skill_list_id: 189
+    id:         6278
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1826,10 +1824,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Gladiator_Lufaise:
-    id:            3052
-    display_name:  Orcish_Gladiator
-    species:       orc
-    skill_list_id: 189
+    id:           3052
+    display_name: Orcish_Gladiator
+    species:      orc
+    skill_list:   orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1858,9 +1856,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Impaler_LM:
-    id:            6273
-    species:       orc
-    skill_list_id: 713
+    id:         6273
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -1885,9 +1883,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Nightraider_LM:
-    id:            6270
-    species:       orc
-    skill_list_id: 189
+    id:         6270
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1915,9 +1913,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonelauncher:
-    id:            3034
-    species:       orcish_warmachine
-    skill_list_id: 190
+    id:         3034
+    species:    orcish_warmachine
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -1946,7 +1944,7 @@ templates:
     id:            3039
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1974,10 +1972,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Padfoot:
-    id:            3083
-    species:       sheep
-    type:          [notorious]
-    skill_list_id: 226
+    id:         3083
+    species:    sheep
+    type:       [notorious]
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -1996,10 +1994,10 @@ templates:
         hp: 3000
 
   Petrocrab:
-    id:            3121
-    species:       crab
-    type:          [notorious, fished]
-    skill_list_id: 77
+    id:         3121
+    species:    crab
+    type:       [notorious, fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -2021,7 +2019,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -2043,10 +2041,10 @@ templates:
         hp: 1900
 
   Sengann:
-    id:            6818
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         6818
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: great_katana
@@ -2069,9 +2067,9 @@ templates:
     content: wotg
 
   Splinterspine_Grukjuk:
-    id:            3736
-    species:       orc
-    skill_list_id: 189
+    id:         3736
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2097,9 +2095,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Tavnazian_Ram:
-    id:            3853
-    species:       ram
-    skill_list_id: 208
+    id:         3853
+    species:    ram
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -2135,9 +2133,9 @@ templates:
         ram_horn: 0
 
   Tavnazian_Sheep:
-    id:            3854
-    species:       sheep
-    skill_list_id: 226
+    id:         3854
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -2177,7 +2175,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -2207,10 +2204,10 @@ templates:
           item:   lightning_cluster
 
   Vampire_Bat_Lufaise_Meadows:
-    id:            7332
-    display_name:  Vampire_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           7332
+    display_name: Vampire_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -2238,10 +2235,10 @@ templates:
         bat_wing: 0
 
   Vermillion_Fishfly:
-    id:            6738
-    species:       fly
-    type:          [notorious]
-    skill_list_id: 113
+    id:         6738
+    species:    fly
+    type:       [notorious]
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -2258,10 +2255,10 @@ templates:
         type: [scripted]
 
   Vu-Murt:
-    id:            4262
-    species:       sea_monk
-    type:          [notorious, fished]
-    skill_list_id: 218
+    id:         4262
+    species:    sea_monk
+    type:       [notorious, fished]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -2280,10 +2277,10 @@ templates:
         type: [scripted]
 
   Wingrats_Lufaise_Meadows:
-    id:            7343
-    display_name:  Wingrats
-    species:       flock_bat
-    skill_list_id: 2015
+    id:           7343
+    display_name: Wingrats
+    species:      flock_bat
+    skill_list:   bats_cop
     attributes:
       combat:
         skill: club
@@ -2312,10 +2309,10 @@ templates:
         bat_wing: 0
 
   Yal-un_Eke:
-    id:            6817
-    species:       cluster
-    type:          [notorious]
-    skill_list_id: 68
+    id:         6817
+    species:    cluster
+    type:       [notorious]
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club

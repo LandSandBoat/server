@@ -3,10 +3,11 @@
 templates:
 
   Aqrabuamelu:
-    id:            4705
-    species:       great_scorpion
-    type:          [notorious]
-    skill_list_id: 402
+    id:      4705
+    species: great_scorpion
+    type:    [notorious]
+    skills:
+      - cold_breath
     attributes:
       combat:
         skill: great_axe
@@ -44,11 +45,11 @@ templates:
     content: wotg
 
   Awd_Goggie:
-    id:            297
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
-    title:         bogeydowner
+    id:         297
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
+    title:      bogeydowner
     attributes:
       combat:
         skill: club
@@ -79,9 +80,9 @@ templates:
       steal: spool_of_silk_thread
 
   Blazer_Beetle:
-    id:            447
-    species:       beetle
-    skill_list_id: 49
+    id:         447
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -116,9 +117,9 @@ templates:
         beetle_jaw:   0
 
   Caveberry:
-    id:            661
-    species:       sapling
-    skill_list_id: 216
+    id:         661
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -148,9 +149,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Crawler_Hunter:
-    id:            832
-    species:       scorpion
-    skill_list_id: 217
+    id:         832
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -182,9 +183,9 @@ templates:
         scorpion_claw:  0
 
   Dancing_Jewel:
-    id:            6325
-    species:       fly
-    skill_list_id: 113
+    id:         6325
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -206,9 +207,9 @@ templates:
     content: abyssea
 
   Death_Jacket_CN_RFS:
-    id:            6305
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         6305
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -244,7 +245,7 @@ templates:
     species:       yellow_bee
     type:          [notorious]
     spell_list_id: 98
-    skill_list_id: 700
+    skill_list:    demonic_tiphia
     attributes:
       combat:
         skill: club
@@ -278,9 +279,9 @@ templates:
           item:   serving_of_royal_jelly
 
   Doom_Scorpion:
-    id:            1084
-    species:       scorpion
-    skill_list_id: 217
+    id:         1084
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -310,9 +311,9 @@ templates:
         scorpion_claw:  0
 
   Dragonfly_CN:
-    id:            1099
-    species:       fly
-    skill_list_id: 113
+    id:         1099
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -339,10 +340,10 @@ templates:
         insect_wing: 0
 
   Dreadbug:
-    id:            1113
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         1113
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -372,10 +373,10 @@ templates:
           item:   giant_shell_bug
 
   Drone_Crawler:
-    id:            1123
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         1123
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -404,10 +405,10 @@ templates:
       steal: spool_of_silk_thread
 
   Dynast_Beetle:
-    id:            5854
-    species:       beetle
-    type:          [notorious]
-    skill_list_id: 49
+    id:         5854
+    species:    beetle
+    type:       [notorious]
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -435,9 +436,9 @@ templates:
     content: wotg
 
   Exoray:
-    id:            1271
-    species:       funguar
-    skill_list_id: 116
+    id:         1271
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -476,7 +477,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -510,10 +510,10 @@ templates:
           item:   fire_cluster
 
   Guardian_Crawler:
-    id:            1830
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         1830
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -541,10 +541,10 @@ templates:
       steal: spool_of_silk_thread
 
   Helm_Beetle_aggro:
-    id:            6075
-    display_name:  Helm_Beetle
-    species:       beetle
-    skill_list_id: 49
+    id:           6075
+    display_name: Helm_Beetle
+    species:      beetle
+    skill_list:   beetle
     attributes:
       combat:
         skill: polearm
@@ -579,9 +579,9 @@ templates:
         beetle_jaw:   0
 
   Hornfly:
-    id:            1990
-    species:       fly
-    skill_list_id: 113
+    id:         1990
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -607,9 +607,9 @@ templates:
         insect_wing: 0
 
   Killer_Mushroom:
-    id:            2229
-    species:       funguar
-    skill_list_id: 116
+    id:         2229
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -640,9 +640,9 @@ templates:
         agaricus_mushroom: 0
 
   King_Crawler:
-    id:            5839
-    species:       crawler
-    skill_list_id: 79
+    id:         5839
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -669,9 +669,9 @@ templates:
     content: abyssea
 
   Knight_Crawler_CN:
-    id:            6318
-    species:       crawler
-    skill_list_id: 79
+    id:         6318
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -698,10 +698,10 @@ templates:
         crawler_egg:             0
 
   Labyrinth_Lizard_CN:
-    id:            6720
-    display_name:  Labyrinth_Lizard
-    species:       hill_lizard
-    skill_list_id: 174
+    id:           6720
+    display_name: Labyrinth_Lizard
+    species:      hill_lizard
+    skill_list:   lizard
     attributes:
       combat:
         skill: scythe
@@ -752,10 +752,10 @@ templates:
         lizard_egg:  0
 
   Matron_Crawler:
-    id:            2586
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         2586
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -784,9 +784,9 @@ templates:
       steal: spool_of_silk_thread
 
   Maze_Lizard:
-    id:            2598
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         2598
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -826,10 +826,10 @@ templates:
         lizard_egg:  0
 
   Mellonia:
-    id:            4704
-    species:       gnat
-    type:          [notorious]
-    skill_list_id: 61
+    id:         4704
+    species:    gnat
+    type:       [notorious]
+    skill_list: cardian
     attributes:
       combat:
         skill: sword
@@ -850,10 +850,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -882,9 +882,9 @@ templates:
           item:   nest_coffer_key
 
   Mushussu_CN:
-    id:            6332
-    species:       scorpion
-    skill_list_id: 217
+    id:         6332
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -916,9 +916,9 @@ templates:
         scorpion_claw:  0
 
   Nest_Beetle:
-    id:            2835
-    species:       beetle
-    skill_list_id: 49
+    id:         2835
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -948,9 +948,9 @@ templates:
         beetle_jaw:   0
 
   Olid_Funguar:
-    id:            6344
-    species:       funguar
-    skill_list_id: 116
+    id:         6344
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -982,9 +982,9 @@ templates:
     content: abyssea
 
   Puroboros:
-    id:            3232
-    species:       bomb
-    skill_list_id: 56
+    id:         3232
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1011,10 +1011,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Queen_Crawler:
-    id:            3281
-    species:       crawler
-    type:          [notorious]
-    skill_list_id: 79
+    id:         3281
+    species:    crawler
+    type:       [notorious]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1043,9 +1043,9 @@ templates:
       steal: spool_of_silk_thread
 
   Rumble_Crawler:
-    id:            7035
-    species:       crawler
-    skill_list_id: 79
+    id:         7035
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1072,9 +1072,9 @@ templates:
         crawler_egg:             0
 
   Soldier_Crawler:
-    id:            3697
-    species:       crawler
-    skill_list_id: 79
+    id:         3697
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1099,9 +1099,9 @@ templates:
         crawler_egg:             0
 
   Soul_Stinger:
-    id:            3707
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         3707
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1136,9 +1136,9 @@ templates:
         pot_of_honey:  0
 
   Vespo:
-    id:            3335
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         3335
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1173,7 +1173,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1212,7 +1211,6 @@ templates:
     species:       water_elemental
     type:          [notorious]
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1240,9 +1238,9 @@ templates:
           item:   water_cluster
 
   Wespe_CN:
-    id:            4322
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         4322
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1274,9 +1272,9 @@ templates:
       steal: pot_of_honey
 
   Witch_Hazel:
-    id:            4354
-    species:       sapling
-    skill_list_id: 216
+    id:         4354
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1304,9 +1302,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Worker_Crawler_CN:
-    id:            6316
-    species:       crawler
-    skill_list_id: 79
+    id:         6316
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club

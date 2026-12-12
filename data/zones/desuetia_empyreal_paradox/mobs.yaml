@@ -3,10 +3,10 @@
 templates:
 
   Sempurne:
-    id:            4914
-    species:       shinryu
-    type:          [notorious]
-    skill_list_id: 475
+    id:         4914
+    species:    shinryu
+    type:       [notorious]
+    skill_list: shinryu
     attributes:
       combat:
         skill: staff

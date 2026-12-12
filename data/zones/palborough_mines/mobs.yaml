@@ -6,7 +6,7 @@ templates:
     id:            103
     species:       quadav
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -40,7 +40,7 @@ templates:
     id:            107
     species:       quadav
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -87,7 +87,7 @@ templates:
     species:       red_poroggo
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2053
+    skill_list:    ariri_samariri
     attributes:
       combat:
         skill: axe
@@ -120,10 +120,10 @@ templates:
         type: [scripted]
 
   BeHya_Hundredwall:
-    id:            5774
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:         5774
+    species:    quadav
+    type:       [notorious]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -160,7 +160,7 @@ templates:
     id:            525
     species:       quadav
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -202,10 +202,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   BuGhi_Howlblade:
-    id:            590
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:         590
+    species:    quadav
+    type:       [notorious]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -239,9 +239,9 @@ templates:
             scale_gorget:   5
 
   Cave_Funguar:
-    id:            663
-    species:       funguar
-    skill_list_id: 116
+    id:         663
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -267,9 +267,9 @@ templates:
         agaricus_mushroom: 0
 
   Copper_Beetle:
-    id:            790
-    species:       beetle
-    skill_list_id: 49
+    id:         790
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -296,9 +296,9 @@ templates:
         beetle_jaw:   0
 
   Copper_Quadav:
-    id:            791
-    species:       quadav
-    skill_list_id: 202
+    id:         791
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -340,10 +340,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Coral_Crab:
-    id:            794
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         794
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -374,7 +374,7 @@ templates:
     id:            1808
     species:       quadav
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -423,10 +423,10 @@ templates:
         type: [scripted]
 
   Mind-warped_Scorpion:
-    id:            6078
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 194
+    id:         6078
+    species:    scorpion
+    type:       [notorious]
+    skill_list: phuabo
     attributes:
       combat:
         skill: sword
@@ -463,10 +463,10 @@ templates:
         type: [scripted]
 
   Mine_Crab:
-    id:            2673
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         2673
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -491,9 +491,9 @@ templates:
         crab_shell:              0
 
   Mine_Scorpion:
-    id:            2674
-    species:       scorpion
-    skill_list_id: 217
+    id:         2674
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -525,7 +525,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -563,7 +563,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -598,9 +598,9 @@ templates:
             pixie_mace:     10
 
   Old_Quadav:
-    id:            2965
-    species:       quadav
-    skill_list_id: 202
+    id:         2965
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -646,7 +646,7 @@ templates:
     id:            2986
     species:       quadav
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -684,9 +684,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Pit_Hare:
-    id:            3143
-    species:       rabbit
-    skill_list_id: 206
+    id:         3143
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -712,10 +712,11 @@ templates:
         slice_of_hare_meat: 0
 
   QuVho_Deathhurler:
-    id:            5420
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 397
+    id:      5420
+    species: quadav
+    type:    [notorious]
+    skills:
+      - ore_toss
     attributes:
       combat:
         skill: dagger
@@ -743,9 +744,9 @@ templates:
     content: wotg
 
   Rabid_Rat:
-    id:            3300
-    species:       rabbit
-    skill_list_id: 206
+    id:         3300
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -772,9 +773,9 @@ templates:
         slice_of_hare_meat: 0
 
   Scimitar_Scorpion:
-    id:            3500
-    species:       scorpion
-    skill_list_id: 217
+    id:         3500
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -805,11 +806,11 @@ templates:
         scorpion_claw:  0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -827,10 +828,10 @@ templates:
         type: [scripted]
 
   Stag_Crab:
-    id:            3753
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3753
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -863,7 +864,7 @@ templates:
     id:            4226
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -901,9 +902,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Young_Quadav:
-    id:            4477
-    species:       quadav
-    skill_list_id: 202
+    id:         4477
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -941,7 +942,7 @@ templates:
     species:       quadav
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword

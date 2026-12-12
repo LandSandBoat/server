@@ -3,10 +3,10 @@
 templates:
 
   Abyssal_Pugil:
-    id:            23
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         23
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -33,7 +33,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -62,9 +61,9 @@ templates:
           item:   wind_cluster
 
   Apkallu:
-    id:            197
-    species:       apkallu
-    skill_list_id: 27
+    id:         197
+    species:    apkallu
+    skill_list: apkallu
     attributes:
       combat:
         skill: hand_to_hand
@@ -93,10 +92,10 @@ templates:
         apkallu_egg:     0
 
   Bathybic_Kulshedra:
-    id:            359
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:         359
+    species:    sea_monk
+    type:       [fished]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -111,10 +110,10 @@ templates:
         type: [scripted]
 
   Bigclaw_noaggro:
-    id:            6360
-    display_name:  Bigclaw
-    species:       crab
-    skill_list_id: 77
+    id:           6360
+    display_name: Bigclaw
+    species:      crab
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -143,10 +142,10 @@ templates:
         crab_shell:              0
 
   Cyan_Deep_Crab:
-    id:            879
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         879
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -176,9 +175,9 @@ templates:
         crab_shell:              0
 
   Cyan_Deep_Pugil:
-    id:            880
-    species:       pugil
-    skill_list_id: 197
+    id:         880
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -204,7 +203,7 @@ templates:
     id:            2065
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -232,9 +231,9 @@ templates:
         imp_wing: 0
 
   Kulshedra:
-    id:            2296
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2296
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -259,11 +258,11 @@ templates:
         seashell: 0
 
   Orobon_fished:
-    id:            3059
-    display_name:  Orobon
-    species:       orobon
-    type:          [fished]
-    skill_list_id: 191
+    id:           3059
+    display_name: Orobon
+    species:      orobon
+    type:         [fished]
+    skill_list:   orobon
     attributes:
       combat:
         skill: scythe
@@ -283,10 +282,10 @@ templates:
         hp: 7000
 
   Proteus:
-    id:            3207
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         3207
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -313,10 +312,10 @@ templates:
           item:   phantom_fleuret
 
   Submarine_Nipper:
-    id:            3805
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3805
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -347,10 +346,10 @@ templates:
         crab_shell:              0
 
   Thalassic_Pugil:
-    id:            3885
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3885
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -377,7 +376,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -409,7 +407,7 @@ templates:
     id:            4112
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff

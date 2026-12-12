@@ -3,11 +3,11 @@
 templates:
 
   Atori-Tutori_qm:
-    id:            6642
-    display_name:  Atori-Tutori_???
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    skill_list_id: 1145
+    id:           6642
+    display_name: Atori-Tutori_???
+    species:      tarutaru
+    type:         [notorious, battlefield]
+    skill_list:   atori_tutori_qm
     attributes:
       combat:
         skill:    hand_to_hand
@@ -42,7 +42,7 @@ templates:
     species:       carbuncle
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 34
+    skill_list:    avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -66,7 +66,7 @@ templates:
     species:       carbuncle
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 34
+    skill_list:    avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -87,10 +87,10 @@ templates:
         hp: 2400
 
   BiFho_Jestergrin:
-    id:            426
-    species:       quadav
-    type:          [battlefield]
-    skill_list_id: 202
+    id:         426
+    species:    quadav
+    type:       [battlefield]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -111,11 +111,11 @@ templates:
         hp: 3450
 
   BiFho_Jestergrin_2:
-    id:            426
-    display_name:  BiFho_Jestergrin
-    species:       quadav
-    type:          [battlefield]
-    skill_list_id: 202
+    id:           426
+    display_name: BiFho_Jestergrin
+    species:      quadav
+    type:         [battlefield]
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -138,7 +138,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -171,7 +171,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -204,7 +204,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -225,11 +225,11 @@ templates:
         type: [scripted]
 
   Dark_Dragon:
-    id:            912
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2071
-    title:         dark_dragon_slayer
+    id:         912
+    species:    dragon
+    type:       [notorious, battlefield]
+    skill_list: wind_dragon
+    title:      dark_dragon_slayer
     attributes:
       combat:
         skill: staff
@@ -253,7 +253,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -280,7 +280,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -299,10 +299,10 @@ templates:
         type: [scripted]
 
   Fee:
-    id:            1330
-    species:       sea_monk
-    type:          [notorious, battlefield]
-    skill_list_id: 218
+    id:         1330
+    species:    sea_monk
+    type:       [notorious, battlefield]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: sword
@@ -326,7 +326,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 1
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -354,7 +354,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 1
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -378,7 +378,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 1
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -406,7 +406,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 1
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -431,7 +431,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -454,7 +454,7 @@ templates:
     species:       kindred
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_katana
@@ -484,7 +484,7 @@ templates:
     species:       quadav
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -516,7 +516,7 @@ templates:
     species:       crab
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 77
+    skill_list:    crab_3
     attributes:
       combat:
         skill: sword
@@ -540,7 +540,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -567,7 +567,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -586,10 +586,10 @@ templates:
         type: [scripted]
 
   KuJhu_Graniteskin:
-    id:            2304
-    species:       quadav
-    type:          [notorious, battlefield]
-    skill_list_id: 202
+    id:         2304
+    species:    quadav
+    type:       [notorious, battlefield]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -620,7 +620,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -647,7 +647,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -666,11 +666,11 @@ templates:
         type: [scripted]
 
   Maat_bst:
-    id:            4932
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           4932
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: axe
@@ -695,7 +695,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: sword
@@ -716,11 +716,11 @@ templates:
         mp: 2000
 
   Maat_thf:
-    id:            4839
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           4839
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: dagger
@@ -744,10 +744,10 @@ templates:
       steal: scroll_of_instant_warp
 
   Maats_Pet:
-    id:            2462
-    species:       korrigan
-    type:          [notorious, called, battlefield]
-    skill_list_id: 178
+    id:         2462
+    species:    korrigan
+    type:       [notorious, called, battlefield]
+    skill_list: mandragora
     attributes:
       combat:
         skill: scythe
@@ -769,7 +769,7 @@ templates:
     species:       bird
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 55
+    skill_list:    bird
     attributes:
       combat:
         skill: dagger
@@ -791,10 +791,10 @@ templates:
         mp: 1400
 
   Metal_Crab:
-    id:            2635
-    species:       crab
-    type:          [battlefield]
-    skill_list_id: 77
+    id:         2635
+    species:    crab
+    type:       [battlefield]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -815,10 +815,10 @@ templates:
         hp: 15
 
   Metsanhaltija:
-    id:            2645
-    species:       sapling
-    type:          [notorious, battlefield]
-    skill_list_id: 216
+    id:         2645
+    species:    sapling
+    type:       [notorious, battlefield]
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -840,7 +840,7 @@ templates:
     species:       sapling
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 216
+    skill_list:    sapling
     attributes:
       combat:
         skill: scythe
@@ -862,10 +862,10 @@ templates:
         mp: 2200
 
   Neman:
-    id:            2820
-    species:       bird
-    type:          [battlefield]
-    skill_list_id: 55
+    id:         2820
+    species:    bird
+    type:       [battlefield]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -889,7 +889,6 @@ templates:
     species:       fire_elemental
     type:          [battlefield]
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -918,7 +917,7 @@ templates:
     species:       kindred
     type:          [notorious, battlefield]
     spell_list_id: 143
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_sword
@@ -947,7 +946,7 @@ templates:
     species:       ahriman
     type:          [battlefield]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -969,10 +968,9 @@ templates:
         mp: 14000
 
   Osschaarts_Automaton:
-    id:            3065
-    species:       automaton
-    type:          [battlefield]
-    skill_list_id: 28
+    id:      3065
+    species: automaton
+    type:    [battlefield]
     attributes:
       combat:
         skill: axe
@@ -987,10 +985,10 @@ templates:
         hp: 1400
 
   Osschaarts_Avatar:
-    id:            3066
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         3066
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1005,10 +1003,10 @@ templates:
         hp: 1400
 
   Osschaarts_Bat:
-    id:            3067
-    species:       bat
-    type:          [notorious, battlefield]
-    skill_list_id: 46
+    id:         3067
+    species:    bat
+    type:       [notorious, battlefield]
+    skill_list: bat
     attributes:
       combat:
         skill: axe
@@ -1026,10 +1024,10 @@ templates:
         hp: 1400
 
   Osschaarts_Wyvern:
-    id:            3068
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         3068
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1046,10 +1044,12 @@ templates:
         hp: 1400
 
   Platoon_Scorpion:
-    id:            3157
-    species:       scorpion
-    type:          [battlefield]
-    skill_list_id: 769
+    id:      3157
+    species: scorpion
+    type:    [battlefield]
+    skills:
+      - wild_rage
+      - earth_pounder
     attributes:
       combat:
         skill: scythe
@@ -1073,7 +1073,7 @@ templates:
     species:       slime
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 229
+    skill_list:    slime_2
     attributes:
       combat:
         skill: scythe
@@ -1100,7 +1100,7 @@ templates:
     species:       slime
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 229
+    skill_list:    slime_2
     attributes:
       combat:
         skill: scythe
@@ -1125,7 +1125,7 @@ templates:
     species:       kindred
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: axe
@@ -1155,7 +1155,7 @@ templates:
     species:       quadav
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1187,7 +1187,7 @@ templates:
     species:       ahriman
     type:          [notorious, battlefield]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -1212,7 +1212,7 @@ templates:
     species:       adamantoise
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: scythe
@@ -1233,10 +1233,14 @@ templates:
         hp: 35000
 
   The_Waughroon_Kid:
-    id:            3894
-    species:       goobbue
-    type:          [notorious, battlefield]
-    skill_list_id: 2063
+    id:      3894
+    species: goobbue
+    type:    [notorious, battlefield]
+    skills:
+      - blow
+      - beatdown
+      - uppercut
+      - blank_gaze
     attributes:
       combat:
         skill: hand_to_hand
@@ -1259,10 +1263,10 @@ templates:
         base_damage_multiplier: 150
 
   Time_Bomb:
-    id:            3920
-    species:       bomb
-    type:          [notorious, battlefield]
-    skill_list_id: 56
+    id:         3920
+    species:    bomb
+    type:       [notorious, battlefield]
+    skill_list: bomb
     attributes:
       combat:
         skill: axe
@@ -1287,7 +1291,7 @@ templates:
     species:       legendary_roc
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2064
+    skill_list:    prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1313,7 +1317,7 @@ templates:
     species:       legendary_roc
     type:          [notorious, battlefield]
     spell_list_id: 6
-    skill_list_id: 2064
+    skill_list:    prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1339,7 +1343,7 @@ templates:
     species:       legendary_roc
     type:          [notorious, battlefield]
     spell_list_id: 6
-    skill_list_id: 2064
+    skill_list:    prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1365,7 +1369,7 @@ templates:
     species:       legendary_roc
     type:          [notorious, battlefield]
     spell_list_id: 6
-    skill_list_id: 2064
+    skill_list:    prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1387,10 +1391,10 @@ templates:
         hp: 6000
 
   YoBhu_Hideousmask:
-    id:            4479
-    species:       quadav
-    type:          [battlefield]
-    skill_list_id: 202
+    id:         4479
+    species:    quadav
+    type:       [battlefield]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1410,11 +1414,11 @@ templates:
         hp: 3250
 
   YoBhu_Hideousmask_2:
-    id:            4479
-    display_name:  YoBhu_Hideousmask
-    species:       quadav
-    type:          [battlefield]
-    skill_list_id: 202
+    id:           4479
+    display_name: YoBhu_Hideousmask
+    species:      quadav
+    type:         [battlefield]
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1436,7 +1440,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1463,7 +1467,7 @@ templates:
     species:       quadav
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword

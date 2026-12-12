@@ -7,7 +7,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -31,7 +31,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -50,9 +50,8 @@ templates:
         type: [scripted]
 
   Clavauert_B_Chanoix:
-    id:            739
-    species:       elvaan
-    skill_list_id: 145
+    id:      739
+    species: elvaan
     attributes:
       combat:
         delay: 0
@@ -72,10 +71,10 @@ templates:
         type: [scripted]
 
   Coney:
-    id:            774
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:         774
+    species:    rabbit
+    type:       [battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -95,7 +94,7 @@ templates:
     id:            813
     species:       vampyr
     spell_list_id: 5
-    skill_list_id: 252
+    skill_list:    vampyr
     attributes:
       combat:
         skill: scythe
@@ -118,9 +117,9 @@ templates:
         mp:  9999
 
   Cursed_Doppelganger:
-    id:            866
-    species:       humes
-    skill_list_id: 149
+    id:         866
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       render:
         look:
@@ -136,7 +135,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -156,9 +155,8 @@ templates:
         type: [scripted]
 
   Dhiadjhar:
-    id:            1024
-    species:       elvaan
-    skill_list_id: 145
+    id:      1024
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -173,9 +171,9 @@ templates:
         type: [scripted]
 
   Frozen_Bones:
-    id:            1433
-    species:       skeleton
-    skill_list_id: 227
+    id:         1433
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: scythe
@@ -192,9 +190,8 @@ templates:
         type: [scripted]
 
   Ganmuul:
-    id:            1458
-    species:       elvaan
-    skill_list_id: 145
+    id:      1458
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -212,7 +209,7 @@ templates:
     id:            1474
     species:       humes
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -231,7 +228,7 @@ templates:
     id:            1489
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -249,9 +246,8 @@ templates:
         type: [scripted]
 
   Ghahnis:
-    id:            1510
-    species:       elvaan
-    skill_list_id: 145
+    id:      1510
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -270,7 +266,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -294,7 +290,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -318,7 +314,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -341,7 +337,7 @@ templates:
     id:            2065
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -361,9 +357,8 @@ templates:
         type: [scripted]
 
   Jalyaat:
-    id:            2140
-    species:       elvaan
-    skill_list_id: 145
+    id:      2140
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -382,7 +377,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -406,7 +401,7 @@ templates:
     species:       bhoot
     type:          [battlefield]
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: staff
@@ -430,7 +425,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -450,9 +445,9 @@ templates:
         type: [scripted]
 
   Lamia_Bowyer:
-    id:            2325
-    species:       lamiae
-    skill_list_id: 171
+    id:         2325
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -472,7 +467,7 @@ templates:
     id:            2355
     species:       lamiae
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -489,9 +484,9 @@ templates:
         type: [scripted]
 
   Lamia_Sharper:
-    id:            2357
-    species:       lamiae
-    skill_list_id: 171
+    id:         2357
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -512,7 +507,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -536,7 +531,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -560,7 +555,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -585,7 +580,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -607,7 +602,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -627,9 +622,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Miner:
-    id:            3259
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3259
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -650,7 +645,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -670,9 +665,8 @@ templates:
         type: [scripted]
 
   Rahdjab:
-    id:            3306
-    species:       elvaan
-    skill_list_id: 145
+    id:      3306
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -691,7 +685,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -712,9 +706,8 @@ templates:
         type: [scripted]
 
   Rhushouf:
-    id:            3361
-    species:       elvaan
-    skill_list_id: 145
+    id:      3361
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -733,7 +726,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -753,9 +746,9 @@ templates:
         type: [scripted]
 
   Salimuhl:
-    id:            3445
-    species:       humes
-    skill_list_id: 149
+    id:         3445
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       render:
         look:
@@ -772,7 +765,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -792,9 +785,9 @@ templates:
         type: [scripted]
 
   Shailham:
-    id:            3581
-    species:       humes
-    skill_list_id: 149
+    id:         3581
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -813,7 +806,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -837,7 +830,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -857,9 +850,8 @@ templates:
         type: [scripted]
 
   Tahbmar:
-    id:            3833
-    species:       elvaan
-    skill_list_id: 145
+    id:      3833
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -878,7 +870,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -902,7 +894,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -924,7 +916,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -948,7 +940,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -972,7 +964,7 @@ templates:
     species:       humes
     type:          [called]
     spell_list_id: 8
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -990,9 +982,8 @@ templates:
         type: [scripted]
 
   Zhadjaraf:
-    id:            4500
-    species:       elvaan
-    skill_list_id: 145
+    id:      4500
+    species: elvaan
     attributes:
       combat:
         skill: polearm

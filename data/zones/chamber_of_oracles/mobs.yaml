@@ -3,10 +3,10 @@
 templates:
 
   Blizzard_Wyvern:
-    id:            454
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 1140
+    id:         454
+    species:    wyvern
+    type:       [battlefield]
+    skill_list: blizzard_wyvern
     attributes:
       combat:
         skill: scythe
@@ -24,10 +24,10 @@ templates:
         type: [scripted]
 
   Bopa_Greso:
-    id:            506
-    species:       mithra
-    type:          [battlefield]
-    skill_list_id: 151
+    id:         506
+    species:    mithra
+    type:       [battlefield]
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -54,7 +54,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: sword
@@ -76,10 +76,10 @@ templates:
         hp: 8400
 
   Centurio_XI-I:
-    id:            675
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:         675
+    species:    antica
+    type:       [notorious, battlefield]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -102,11 +102,11 @@ templates:
         hp: 3500
 
   Centurio_XI-I_2:
-    id:            675
-    display_name:  Centurio_XI-I
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:           675
+    display_name: Centurio_XI-I
+    species:      antica
+    type:         [notorious, battlefield]
+    skill_list:   antica
     attributes:
       combat:
         skill: axe
@@ -127,10 +127,10 @@ templates:
         type: [scripted]
 
   Cha_Lebagta:
-    id:            704
-    species:       mithra
-    type:          [battlefield]
-    skill_list_id: 151
+    id:         704
+    species:    mithra
+    type:       [battlefield]
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -148,10 +148,17 @@ templates:
         type: [scripted]
 
   Chaos_Wyvern:
-    id:            695
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 1139
+    id:      695
+    species: wyvern
+    type:    [battlefield]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
     attributes:
       combat:
         skill: scythe
@@ -173,7 +180,7 @@ templates:
     species:       goblin
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -191,10 +198,10 @@ templates:
         type: [scripted]
 
   Goblin_Intimidator:
-    id:            1678
-    species:       goblin
-    type:          [notorious, battlefield]
-    skill_list_id: 133
+    id:         1678
+    species:    goblin
+    type:       [notorious, battlefield]
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -211,10 +218,10 @@ templates:
         type: [scripted]
 
   Goblin_Repossessor:
-    id:            1708
-    species:       goblin
-    type:          [notorious, battlefield]
-    skill_list_id: 133
+    id:         1708
+    species:    goblin
+    type:       [notorious, battlefield]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -236,7 +243,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: sword
@@ -265,7 +272,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: sword
@@ -286,10 +293,17 @@ templates:
         type: [scripted]
 
   Lightning_Wyvern:
-    id:            2411
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 1138
+    id:      2411
+    species: wyvern
+    type:    [battlefield]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - thunder_breath
     attributes:
       combat:
         skill: scythe
@@ -307,11 +321,11 @@ templates:
         type: [scripted]
 
   Maat_drg:
-    id:            5404
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           5404
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: polearm
@@ -337,7 +351,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 7
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: katana
@@ -358,11 +372,11 @@ templates:
         hp: 2000
 
   Maat_sam:
-    id:            5345
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           5345
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: great_katana
@@ -383,10 +397,10 @@ templates:
         hp: 3100
 
   Maats_Wyvern:
-    id:            2463
-    species:       blue_wyvern
-    type:          [notorious, called, battlefield]
-    skill_list_id: 714
+    id:         2463
+    species:    blue_wyvern
+    type:       [notorious, called, battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -403,10 +417,10 @@ templates:
         hp: 350
 
   Nanaa_Mihgo:
-    id:            2804
-    species:       mithra
-    type:          [battlefield]
-    skill_list_id: 151
+    id:         2804
+    species:    mithra
+    type:       [battlefield]
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -423,10 +437,10 @@ templates:
         type: [scripted]
 
   Princeps_V-XI:
-    id:            3194
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:         3194
+    species:    antica
+    type:       [notorious, battlefield]
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -452,7 +466,7 @@ templates:
     species:       manticore
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 179
+    skill_list:    manticore
     attributes:
       combat:
         skill: scythe
@@ -475,10 +489,10 @@ templates:
         hp: 24000
 
   Radiant_Wyvern:
-    id:            3303
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 266
+    id:         3303
+    species:    wyvern
+    type:       [battlefield]
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -500,7 +514,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: staff
@@ -529,7 +543,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: staff
@@ -550,10 +564,10 @@ templates:
         type: [scripted]
 
   Sabotender_Amante:
-    id:            3427
-    species:       sabotender
-    type:          [battlefield]
-    skill_list_id: 212
+    id:         3427
+    species:    sabotender
+    type:       [battlefield]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -579,7 +593,7 @@ templates:
     species:       sabotender
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 212
+    skill_list:    sabotender
     attributes:
       combat:
         skill: scythe
@@ -601,10 +615,10 @@ templates:
         mp: 6250
 
   Secutor_XI-XXXII:
-    id:            3527
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:         3527
+    species:    antica
+    type:       [notorious, battlefield]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -626,11 +640,11 @@ templates:
         hp: 3800
 
   Secutor_XI-XXXII_2:
-    id:            3527
-    display_name:  Secutor_XI-XXXII
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:           3527
+    display_name: Secutor_XI-XXXII
+    species:      antica
+    type:         [notorious, battlefield]
+    skill_list:   antica
     attributes:
       combat:
         skill: axe
@@ -654,7 +668,7 @@ templates:
     species:       antica
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: staff

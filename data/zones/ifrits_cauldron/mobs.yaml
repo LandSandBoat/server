@@ -3,11 +3,11 @@
 templates:
 
   Ash_Dragon:
-    id:            265
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2069
-    title:         dragon_asher
+    id:         265
+    species:    dragon
+    type:       [notorious]
+    skill_list: flame_dragon
+    title:      dragon_asher
     attributes:
       combat:
         skill: staff
@@ -39,9 +39,9 @@ templates:
           item:   murasame
 
   Ash_Lizard:
-    id:            266
-    species:       ash_lizard
-    skill_list_id: 174
+    id:         266
+    species:    ash_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -72,10 +72,10 @@ templates:
         lizard_egg:  0
 
   Bomb_Bastard:
-    id:            494
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         494
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -94,10 +94,10 @@ templates:
         hp: 1120
 
   Bomb_Prince:
-    id:            496
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         496
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -117,10 +117,10 @@ templates:
         hp: 1120
 
   Bomb_Princess:
-    id:            497
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         497
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -178,7 +178,7 @@ templates:
     id:            607
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -199,10 +199,10 @@ templates:
         mp: 9300
 
   Coca:
-    id:            6897
-    species:       wyvern
-    type:          [notorious]
-    skill_list_id: 1140
+    id:         6897
+    species:    wyvern
+    type:       [notorious]
+    skill_list: blizzard_wyvern
     attributes:
       combat:
         skill: scythe
@@ -221,9 +221,9 @@ templates:
         type: [scripted]
 
   Dire_Bat:
-    id:            1044
-    species:       bat
-    skill_list_id: 46
+    id:         1044
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -260,7 +260,7 @@ templates:
     id:            1073
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -291,9 +291,9 @@ templates:
         hecteyes_eye: 0
 
   Eotyrannus:
-    id:            1238
-    species:       raptor
-    skill_list_id: 210
+    id:         1238
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -321,7 +321,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -363,7 +363,7 @@ templates:
     id:            1634
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -404,9 +404,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Bandit:
-    id:            1637
-    species:       goblin
-    skill_list_id: 133
+    id:         1637
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -439,9 +439,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mercenary:
-    id:            1687
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1687
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -473,9 +473,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shepherd:
-    id:            1711
-    species:       goblin
-    skill_list_id: 133
+    id:         1711
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -510,9 +510,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bats:
-    id:            1721
-    species:       flock_bat
-    skill_list_id: 47
+    id:         1721
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -531,10 +531,14 @@ templates:
         type: [scripted]
 
   Hraun_Dragon:
-    id:            5176
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2087
+    id:      5176
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - petro_eyes
+      - voidsong_1
     attributes:
       combat:
         skill: staff
@@ -550,9 +554,9 @@ templates:
         type: [scripted]
 
   Hurricane_Wyvern:
-    id:            2015
-    species:       wyvern
-    skill_list_id: 266
+    id:         2015
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -583,7 +587,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 263
+    skill_list:    nidhogg_wyrm
     attributes:
       combat:
         skill: scythe
@@ -617,10 +621,10 @@ templates:
         mp: 9999
 
   Lindwurm:
-    id:            2420
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 210
+    id:         2420
+    species:    raptor
+    type:       [notorious]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -650,10 +654,10 @@ templates:
           item:   raptor_skin
 
   Magma:
-    id:            2484
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         2484
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: axe
@@ -686,10 +690,10 @@ templates:
           item:   frag_rock
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -718,10 +722,10 @@ templates:
           item:   cauldron_coffer_key
 
   Nightmare_Bats_Ifrits_Cauldron:
-    id:            2842
-    display_name:  Nightmare_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           2842
+    display_name: Nightmare_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: axe
@@ -753,9 +757,9 @@ templates:
         bat_wing: 0
 
   Old_Opo-opo:
-    id:            2963
-    species:       opo_opo
-    skill_list_id: 188
+    id:         2963
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -788,10 +792,10 @@ templates:
         bunch_of_pamamas: 0
 
   Salamander:
-    id:            3444
-    species:       ash_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:         3444
+    species:    ash_lizard
+    type:       [notorious]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -812,9 +816,9 @@ templates:
         hp: 8000
 
   Sulfur_Scorpion:
-    id:            3808
-    species:       scorpion
-    skill_list_id: 217
+    id:         3808
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -843,10 +847,10 @@ templates:
         scorpion_claw:  0
 
   Tarasque:
-    id:            3844
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:         3844
+    species:    hill_lizard
+    type:       [notorious]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -876,10 +880,10 @@ templates:
           item:   tarasque_skin
 
   Tyrannic_Tunnok:
-    id:            4066
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         4066
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -908,9 +912,9 @@ templates:
           item:   venomous_claw
 
   Volcanic_Bomb:
-    id:            4245
-    species:       bomb
-    skill_list_id: 56
+    id:         4245
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -941,9 +945,9 @@ templates:
       steal: bomb_arm
 
   Volcanic_Gas:
-    id:            4246
-    species:       bomb
-    skill_list_id: 56
+    id:         4246
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -975,9 +979,9 @@ templates:
           item:   pinch_of_bomb_queen_ash
 
   Volcano_Wasp:
-    id:            4248
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         4248
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1011,10 +1015,10 @@ templates:
         pot_of_honey:  0
 
   Vouivre:
-    id:            4258
-    species:       wyvern
-    type:          [notorious]
-    skill_list_id: 266
+    id:         4258
+    species:    wyvern
+    type:       [notorious]
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe

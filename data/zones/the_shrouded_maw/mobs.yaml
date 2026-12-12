@@ -8,7 +8,7 @@ templates:
     species:       diabolos
     type:          [notorious, battlefield]
     spell_list_id: 115
-    skill_list_id: 378
+    skill_list:    diabolos
     attributes:
       combat:
         skill: staff
@@ -37,7 +37,7 @@ templates:
     species:       diabolos
     type:          [notorious, battlefield]
     spell_list_id: 149
-    skill_list_id: 378
+    skill_list:    diabolos
     attributes:
       combat:
         skill: staff
@@ -65,7 +65,7 @@ templates:
     species:       diabolos
     type:          [notorious, battlefield]
     spell_list_id: 149
-    skill_list_id: 378
+    skill_list:    diabolos
     attributes:
       combat:
         skill: staff
@@ -86,10 +86,10 @@ templates:
         type: [scripted]
 
   Diremite_Dominator:
-    id:            5157
-    species:       diremite
-    type:          [notorious, battlefield]
-    skill_list_id: 81
+    id:         5157
+    species:    diremite
+    type:       [notorious, battlefield]
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -110,11 +110,11 @@ templates:
         type: [scripted]
 
   Diremite_TSM:
-    id:            5156
-    display_name:  Diremite
-    species:       diremite
-    type:          [notorious, battlefield]
-    skill_list_id: 81
+    id:           5156
+    display_name: Diremite
+    species:      diremite
+    type:         [notorious, battlefield]
+    skill_list:   diremite
     attributes:
       combat:
         skill: axe
@@ -141,7 +141,7 @@ templates:
     species:       diremite
     type:          [battlefield]
     spell_list_id: 110
-    skill_list_id: 81
+    skill_list:    diremite
     attributes:
       combat:
         skill: axe

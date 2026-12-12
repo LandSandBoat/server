@@ -3,9 +3,9 @@
 templates:
 
   Axe_Beak:
-    id:            303
-    species:       cockatrice
-    skill_list_id: 70
+    id:         303
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -33,9 +33,9 @@ templates:
         giant_bird_feather: 0
 
   Black_Bat:
-    id:            433
-    species:       bat
-    skill_list_id: 46
+    id:         433
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -62,9 +62,9 @@ templates:
         bat_wing: 0
 
   Boggart:
-    id:            483
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         483
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -89,7 +89,7 @@ templates:
     id:            485
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -119,10 +119,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Chonchon:
-    id:            5727
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
+    id:         5727
+    species:    cockatrice
+    type:       [notorious]
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -149,9 +149,9 @@ templates:
     content: wotg
 
   Coeurl:
-    id:            759
-    species:       coeurl
-    skill_list_id: 71
+    id:         759
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -184,7 +184,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -210,9 +210,9 @@ templates:
           item:   ajase_bead_necklace
 
   Crane_Fly:
-    id:            827
-    species:       fly
-    skill_list_id: 113
+    id:         827
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -238,10 +238,10 @@ templates:
         insect_wing: 0
 
   Daggerclaw_Dracos:
-    id:            890
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 210
+    id:         890
+    species:    raptor
+    type:       [notorious]
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -271,7 +271,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -305,7 +304,7 @@ templates:
     species:       fly
     type:          [notorious]
     spell_list_id: 438
-    skill_list_id: 1153
+    skill_list:    fly_cop
     attributes:
       combat:
         skill: dagger
@@ -330,7 +329,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -360,9 +358,9 @@ templates:
           item:   fire_cluster
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -397,9 +395,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -431,10 +429,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_far:
-    id:            6658
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6658
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -468,7 +466,7 @@ templates:
     id:            1666
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -504,7 +502,7 @@ templates:
     id:            1683
     species:       goblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -553,9 +551,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -591,7 +589,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -624,9 +622,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Dragonfly:
-    id:            1725
-    species:       fly
-    skill_list_id: 113
+    id:         1725
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -643,9 +641,9 @@ templates:
         type: [scripted]
 
   Hill_Lizard:
-    id:            1956
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         1956
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -675,10 +673,10 @@ templates:
         lizard_egg:  0
 
   Hobgoblin_Beastmaster:
-    id:            1971
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1971
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -701,7 +699,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -724,7 +722,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -742,10 +740,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Ranger:
-    id:            1978
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1978
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -768,7 +766,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -786,10 +784,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Thief:
-    id:            1980
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1980
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -808,10 +806,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Warrior:
-    id:            1983
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1983
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -833,7 +831,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -852,9 +850,9 @@ templates:
         type: [scripted]
 
   Jubjub:
-    id:            2163
-    species:       bird
-    skill_list_id: 55
+    id:         2163
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -882,10 +880,10 @@ templates:
         bird_egg:     0
 
   Jyeshtha:
-    id:            7008
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         7008
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: axe
@@ -913,7 +911,7 @@ templates:
     species:       strigoi
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 309
+    skill_list:    nosferatu
     attributes:
       combat:
         skill: staff
@@ -934,10 +932,10 @@ templates:
         mp: 25000
 
   Naa_Zeku_the_Unwaiting:
-    id:            5771
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 270
+    id:         5771
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -967,10 +965,10 @@ templates:
     content: wotg
 
   Night_Bats_MM_PM:
-    id:            2815
-    display_name:  Night_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           2815
+    display_name: Night_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1146,10 +1144,10 @@ templates:
     content: wotg
 
   Patripatan:
-    id:            4575
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 71
+    id:         4575
+    species:    coeurl
+    type:       [notorious]
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -1175,10 +1173,10 @@ templates:
     content: wotg
 
   Raker_Bee:
-    id:            7006
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 48
+    id:         7006
+    species:    yellow_bee
+    type:       [notorious]
+    skill_list: bee
     attributes:
       combat:
         skill: axe
@@ -1194,9 +1192,9 @@ templates:
     content: wotg
 
   Raptor:
-    id:            3324
-    species:       raptor
-    skill_list_id: 210
+    id:         3324
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -1218,10 +1216,10 @@ templates:
           item:   raptor_skin
 
   Rummager_Beetle:
-    id:            7007
-    species:       beetle
-    type:          [notorious]
-    skill_list_id: 49
+    id:         7007
+    species:    beetle
+    type:       [notorious]
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1238,9 +1236,9 @@ templates:
     content: wotg
 
   Scavenging_Hound:
-    id:            3497
-    species:       hound
-    skill_list_id: 143
+    id:         3497
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1270,7 +1268,7 @@ templates:
     id:            3745
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1291,9 +1289,9 @@ templates:
           item:   pinch_of_stygian_ash
 
   Stag_Beetle:
-    id:            3752
-    species:       beetle
-    skill_list_id: 49
+    id:         3752
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1327,7 +1325,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -1350,7 +1348,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: katana
@@ -1369,10 +1367,10 @@ templates:
         type: [scripted]
 
   Theoyagudo_Monk:
-    id:            3889
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         3889
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -1396,7 +1394,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1415,10 +1413,10 @@ templates:
         type: [scripted]
 
   Theoyagudo_Samurai:
-    id:            3891
-    species:       yagudo
-    type:          [notorious]
-    skill_list_id: 360
+    id:         3891
+    species:    yagudo
+    type:       [notorious]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -1441,7 +1439,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 30
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: great_sword
@@ -1464,7 +1462,7 @@ templates:
     species:       yagudo
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1483,9 +1481,9 @@ templates:
         type: [scripted]
 
   Tsaagan:
-    id:            4044
-    species:       raptor
-    skill_list_id: 210
+    id:         4044
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -1500,9 +1498,9 @@ templates:
         type: [scripted]
 
   Wandering_Sapling:
-    id:            6356
-    species:       sapling
-    skill_list_id: 216
+    id:         6356
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -1536,7 +1534,7 @@ templates:
     species:       cockatrice
     type:          [notorious]
     spell_list_id: 55
-    skill_list_id: 70
+    skill_list:    cockatrice
     attributes:
       combat:
         skill: staff
@@ -1579,10 +1577,10 @@ templates:
       steal: giant_bird_feather
 
   Warblade_Beak:
-    id:            6839
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
+    id:         6839
+    species:    cockatrice
+    type:       [notorious]
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -1600,9 +1598,9 @@ templates:
         type: [scripted]
 
   Will-o-the-Wisp:
-    id:            4345
-    species:       bomb
-    skill_list_id: 56
+    id:         4345
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1628,9 +1626,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Yagudo_Follower:
-    id:            4419
-    species:       yagudo
-    skill_list_id: 270
+    id:         4419
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1656,7 +1654,7 @@ templates:
     id:            4432
     species:       yagudo
     spell_list_id: 30
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: great_axe
@@ -1699,7 +1697,7 @@ templates:
     id:            4433
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -1724,9 +1722,9 @@ templates:
           item:   mannequin_feet
 
   Yagudo_Persecutor:
-    id:            4439
-    species:       yagudo
-    skill_list_id: 270
+    id:         4439
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1769,7 +1767,7 @@ templates:
     id:            4441
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1814,7 +1812,7 @@ templates:
     id:            4444
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -1864,7 +1862,7 @@ templates:
     display_name:  Yagudo_Priest
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: sword
@@ -1892,7 +1890,7 @@ templates:
     id:            4456
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1932,7 +1930,7 @@ templates:
     display_name:  Yagudo_Theologist
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1957,9 +1955,9 @@ templates:
           item:   mannequin_feet
 
   Yagudo_Votary:
-    id:            4459
-    species:       yagudo
-    skill_list_id: 270
+    id:         4459
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1996,10 +1994,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Votary_2:
-    id:            4459
-    display_name:  Yagudo_Votary
-    species:       yagudo
-    skill_list_id: 270
+    id:           4459
+    display_name: Yagudo_Votary
+    species:      yagudo
+    skill_list:   yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -2025,10 +2023,10 @@ templates:
           item:   mannequin_feet
 
   Yagudos_Avatar:
-    id:            4453
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         4453
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -2047,7 +2045,6 @@ templates:
     id:            4454
     species:       air_elemental
     spell_list_id: 21
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -2070,7 +2067,7 @@ templates:
     species:       zilant
     type:          [notorious]
     spell_list_id: 454
-    skill_list_id: 470
+    skill_list:    yilbegan
     title:         yilbegan_hideflayer
     attributes:
       combat:
@@ -2221,7 +2218,7 @@ templates:
     id:            6574
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -2247,9 +2244,9 @@ templates:
         bone_chip: 0
 
   Zombie_war:
-    id:            4516
-    species:       skeleton
-    skill_list_id: 227
+    id:         4516
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

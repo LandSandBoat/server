@@ -6,7 +6,7 @@ templates:
     id:            171
     species:       antica
     spell_list_id: 4
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: sword
@@ -39,9 +39,9 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Essedarius:
-    id:            172
-    species:       antica
-    skill_list_id: 25
+    id:         172
+    species:    antica
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -77,7 +77,7 @@ templates:
     id:            176
     species:       antica
     spell_list_id: 4
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: sword
@@ -113,7 +113,7 @@ templates:
     id:            177
     species:       antica
     spell_list_id: 21
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: staff
@@ -149,7 +149,7 @@ templates:
     id:            185
     species:       antica
     spell_list_id: 21
-    skill_list_id: 25
+    skill_list:    antica
     attributes:
       combat:
         skill: staff
@@ -180,9 +180,9 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Secutor:
-    id:            187
-    species:       antica
-    skill_list_id: 25
+    id:         187
+    species:    antica
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -214,10 +214,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Apsaras:
-    id:            204
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         204
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -243,7 +243,7 @@ templates:
     species:       behemoth
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 51
+    skill_list:    behemoth
     attributes:
       combat:
         skill: great_axe
@@ -264,11 +264,11 @@ templates:
         type: [scripted]
 
   Bigclaw_fished:
-    id:            1268
-    display_name:  Bigclaw
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           1268
+    display_name: Bigclaw
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -295,9 +295,9 @@ templates:
       steal: chunk_of_rock_salt
 
   Cactuar:
-    id:            596
-    species:       sabotender
-    skill_list_id: 212
+    id:         596
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -328,10 +328,10 @@ templates:
         cactuar_needle: 0
 
   Cactuar_Cantautor:
-    id:            597
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         597
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -362,10 +362,11 @@ templates:
           item:   kung_fu_shoes
 
   Calchas:
-    id:            5862
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 934
+    id:      5862
+    species: scorpion
+    type:    [notorious]
+    skills:
+      - venom_storm_1
     attributes:
       combat:
         skill: scythe
@@ -391,10 +392,10 @@ templates:
     content: wotg
 
   Celphie:
-    id:            670
-    species:       dhalmel
-    type:          [notorious]
-    skill_list_id: 80
+    id:         670
+    species:    dhalmel
+    type:       [notorious]
+    skill_list: dhalmel
     attributes:
       combat:
         skill: hand_to_hand
@@ -427,10 +428,11 @@ templates:
           item:   sprig_of_papaka_grass
 
   Dahu:
-    id:            6849
-    species:       manticore
-    type:          [notorious]
-    skill_list_id: 419
+    id:      6849
+    species: manticore
+    type:    [notorious]
+    skills:
+      - great_sandstorm_1
     attributes:
       combat:
         skill: scythe
@@ -454,9 +456,9 @@ templates:
     content: wotg
 
   Desert_Beetle:
-    id:            1004
-    species:       beetle
-    skill_list_id: 49
+    id:         1004
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -486,9 +488,9 @@ templates:
         beetle_jaw:   0
 
   Desert_Dhalmel:
-    id:            1006
-    species:       dhalmel
-    skill_list_id: 80
+    id:         1006
+    species:    dhalmel
+    skill_list: dhalmel
     attributes:
       combat:
         skill: staff
@@ -525,9 +527,9 @@ templates:
         giant_femur:           0
 
   Desert_Manticore:
-    id:            1007
-    species:       manticore
-    skill_list_id: 179
+    id:         1007
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -555,9 +557,9 @@ templates:
         lock_of_manticore_hair: 0
 
   Desert_Spider:
-    id:            1009
-    species:       spider
-    skill_list_id: 236
+    id:         1009
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -587,7 +589,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -625,7 +627,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -659,7 +660,7 @@ templates:
     species:       manticore
     type:          [notorious, event]
     spell_list_id: 44
-    skill_list_id: 179
+    skill_list:    manticore
     attributes:
       combat:
         skill: scythe
@@ -684,7 +685,7 @@ templates:
     id:            1287
     species:       skeleton
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: polearm
@@ -723,7 +724,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -753,9 +753,9 @@ templates:
           item:   fire_cluster
 
   Goblin_Bouncer:
-    id:            1641
-    species:       goblin
-    skill_list_id: 133
+    id:         1641
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -787,10 +787,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_far:
-    id:            6658
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6658
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -824,7 +824,7 @@ templates:
     id:            1654
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -863,9 +863,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hunter:
-    id:            1677
-    species:       goblin
-    skill_list_id: 133
+    id:         1677
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -898,9 +898,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Welldigger:
-    id:            1745
-    species:       goblin
-    skill_list_id: 133
+    id:         1745
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -937,11 +937,11 @@ templates:
         goblin_mushpot:            0
 
   Ironshell_fished:
-    id:            5865
-    display_name:  Ironshell
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           5865
+    display_name: Ironshell
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -971,10 +971,10 @@ templates:
         crab_shell:              0
 
   King_Uropygid:
-    id:            6853
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         6853
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -993,11 +993,14 @@ templates:
         type: [scripted]
 
   King_Vinegarroon:
-    id:            2262
-    species:       great_scorpion
-    type:          [notorious]
-    skill_list_id: 274
-    title:         vinegar_evaporator
+    id:      2262
+    species: great_scorpion
+    type:    [notorious]
+    skills:
+      - wild_rage
+      - venom_storm_1
+      - earthbreaker_1
+    title: vinegar_evaporator
     attributes:
       combat:
         skill:    scythe
@@ -1030,7 +1033,7 @@ templates:
     id:            2407
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1058,10 +1061,10 @@ templates:
         bone_chip: 0
 
   Maharaja:
-    id:            2487
-    species:       tiger
-    type:          [notorious]
-    skill_list_id: 242
+    id:         2487
+    species:    tiger
+    type:       [notorious]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1081,9 +1084,9 @@ templates:
         hp: 9000
 
   Monarca_de_Altepa:
-    id:            2731
-    species:       sabotender
-    skill_list_id: 212
+    id:         2731
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         delay: 190
@@ -1099,9 +1102,9 @@ templates:
         type: [scripted]
 
   Phorusrhacos:
-    id:            3133
-    species:       roc
-    skill_list_id: 125
+    id:         3133
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -1126,10 +1129,11 @@ templates:
         giant_bird_feather: 0
 
   Picolaton:
-    id:            6850
-    species:       roc
-    type:          [notorious]
-    skill_list_id: 418
+    id:      6850
+    species: roc
+    type:    [notorious]
+    skills:
+      - stormwind_403
     attributes:
       combat:
         skill: club
@@ -1153,11 +1157,11 @@ templates:
     content: wotg
 
   Razorjaw_Pugil_fished:
-    id:            6776
-    display_name:  Razorjaw_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6776
+    display_name: Razorjaw_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -1179,10 +1183,10 @@ templates:
         handful_of_fish_scales:  0
 
   Sabotender_Campeador:
-    id:            6851
-    species:       sabotender_florido
-    type:          [notorious]
-    skill_list_id: 212
+    id:         6851
+    species:    sabotender_florido
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1201,10 +1205,10 @@ templates:
         type: [scripted]
 
   Sabotender_Enamorado:
-    id:            3430
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         3430
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1223,10 +1227,10 @@ templates:
         hp: 13500
 
   Sabotender_Mercenario:
-    id:            6852
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         6852
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1245,9 +1249,9 @@ templates:
         type: [scripted]
 
   Tulwar_Scorpion:
-    id:            4048
-    species:       scorpion
-    skill_list_id: 217
+    id:         4048
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -1280,7 +1284,7 @@ templates:
     species:       manticore
     type:          [notorious, event]
     spell_list_id: 43
-    skill_list_id: 179
+    skill_list:    manticore
     attributes:
       combat:
         skill: scythe

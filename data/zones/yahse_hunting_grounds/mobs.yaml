@@ -6,7 +6,7 @@ templates:
     id:            5027
     species:       panopt
     spell_list_id: 9
-    skill_list_id: 376
+    skill_list:    raptor_2
     attributes:
       combat:
         skill: club
@@ -27,9 +27,9 @@ templates:
         mp: 999
 
   Bight_Uragnite:
-    id:            5002
-    species:       uragnite
-    skill_list_id: 251
+    id:         5002
+    species:    uragnite
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -47,10 +47,10 @@ templates:
         respawn: 300
 
   Bothersome_Chapuli:
-    id:            6908
-    species:       chapuli
-    type:          [notorious]
-    skill_list_id: 339
+    id:         6908
+    species:    chapuli
+    type:       [notorious]
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -70,9 +70,9 @@ templates:
         type: [scripted]
 
   Broad_Scarlet:
-    id:            5028
-    species:       fly
-    skill_list_id: 113
+    id:         5028
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -92,7 +92,7 @@ templates:
     id:            5023
     species:       red_mantid
     spell_list_id: 21
-    skill_list_id: 340
+    skill_list:    mantis
     attributes:
       combat:
         skill: staff
@@ -110,9 +110,9 @@ templates:
         respawn: 300
 
   Calfcleaving_Chapuli:
-    id:            5021
-    species:       chapuli
-    skill_list_id: 339
+    id:         5021
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -128,9 +128,9 @@ templates:
         respawn: 300
 
   Canopycrusher_Beetle:
-    id:            5022
-    species:       beetle
-    skill_list_id: 49
+    id:         5022
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -148,10 +148,10 @@ templates:
         respawn: 300
 
   Cerise_Wasp:
-    id:            4745
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 48
+    id:         4745
+    species:    yellow_bee
+    type:       [notorious]
+    skill_list: bee
     attributes:
       combat:
         skill: axe
@@ -172,9 +172,9 @@ templates:
         mp: 999
 
   Edacious_Orobon:
-    id:            5024
-    species:       orobon
-    skill_list_id: 191
+    id:         5024
+    species:    orobon
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -192,9 +192,9 @@ templates:
         respawn: 300
 
   Fiery_Wasp:
-    id:            5036
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         5036
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: axe
@@ -212,9 +212,9 @@ templates:
         respawn: 300
 
   Frondescent_Leafkin:
-    id:            4747
-    species:       leafkin
-    skill_list_id: 455
+    id:         4747
+    species:    leafkin
+    skill_list: leafkin
     attributes:
       combat:
         skill: polearm
@@ -232,9 +232,9 @@ templates:
         mp: 999
 
   Hinterland_Peiste:
-    id:            5033
-    species:       peiste
-    skill_list_id: 192
+    id:         5033
+    species:    peiste
+    skill_list: peiste
     attributes:
       combat:
         skill: scythe
@@ -255,7 +255,6 @@ templates:
     id:            4861
     species:       baelfyr
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -296,9 +295,9 @@ templates:
         hp: 20000
 
   Lancing_Wasp:
-    id:            4739
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         4739
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -320,9 +319,9 @@ templates:
         mp:   999
 
   Luckybug_Hoarder:
-    id:            5029
-    species:       ladybug
-    skill_list_id: 170
+    id:         5029
+    species:    ladybug
+    skill_list: ladybug_day
     attributes:
       combat:
         skill: scythe
@@ -341,9 +340,9 @@ templates:
         respawn: 300
 
   Monstrosiraptor:
-    id:            5030
-    species:       raptor
-    skill_list_id: 210
+    id:         5030
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -361,9 +360,9 @@ templates:
         respawn: 300
 
   Nettled_Wasp:
-    id:            5026
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         5026
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: axe
@@ -383,10 +382,9 @@ templates:
         mp: 9999
 
   Numbing_Blossom:
-    id:            5013
-    species:       unclassified
-    type:          [notorious]
-    skill_list_id: 341
+    id:      5013
+    species: unclassified
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -405,9 +403,9 @@ templates:
         respawn: 300
 
   Pinetorum:
-    id:            5025
-    species:       korrigan
-    skill_list_id: 178
+    id:         5025
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -423,9 +421,9 @@ templates:
         respawn: 300
 
   Quivering_Twitherym:
-    id:            4744
-    species:       twitherym
-    skill_list_id: 338
+    id:         4744
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -447,9 +445,9 @@ templates:
         mp:   999
 
   Red_Dropwing:
-    id:            4743
-    species:       fly
-    skill_list_id: 113
+    id:         4743
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -470,9 +468,9 @@ templates:
         mp: 999
 
   Shrubshredder_Chapuli:
-    id:            4742
-    species:       chapuli
-    skill_list_id: 339
+    id:         4742
+    species:    chapuli
+    skill_list: chapuli
     attributes:
       combat:
         skill: scythe
@@ -497,7 +495,7 @@ templates:
     id:            4748
     species:       heartwing
     spell_list_id: 21
-    skill_list_id: 343
+    skill_list:    heartwing
     attributes:
       combat:
         skill: club
@@ -514,10 +512,10 @@ templates:
         mp: 999
 
   Startled_Uragnite:
-    id:            4746
-    species:       uragnite
-    type:          [notorious]
-    skill_list_id: 251
+    id:         4746
+    species:    uragnite
+    type:       [notorious]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -538,9 +536,9 @@ templates:
         mp: 999
 
   Temblor_Beetle:
-    id:            4741
-    species:       beetle
-    skill_list_id: 49
+    id:         4741
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -562,9 +560,9 @@ templates:
         mp:   999
 
   Thrashing_Mantis:
-    id:            4740
-    species:       red_mantid
-    skill_list_id: 340
+    id:         4740
+    species:    red_mantid
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -584,9 +582,9 @@ templates:
         mp: 999
 
   Twitherym_Infestation:
-    id:            5020
-    species:       twitherym
-    skill_list_id: 338
+    id:         5020
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -603,9 +601,9 @@ templates:
         respawn: 300
 
   Ulbukan_Sheep:
-    id:            5031
-    species:       sheep
-    skill_list_id: 226
+    id:         5031
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -622,9 +620,9 @@ templates:
         respawn: 300
 
   Umbril:
-    id:            5032
-    species:       umbril
-    skill_list_id: 337
+    id:         5032
+    species:    umbril
+    skill_list: quadav_nm
     attributes:
       combat:
         skill: staff
@@ -644,9 +642,9 @@ templates:
         type:    [at_night]
 
   Velkk_Marauder:
-    id:            5035
-    species:       blue_velkk
-    skill_list_id: 342
+    id:         5035
+    species:    blue_velkk
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -665,9 +663,9 @@ templates:
         respawn: 300
 
   Verdant_Treant:
-    id:            5034
-    species:       treant
-    skill_list_id: 245
+    id:         5034
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: polearm
@@ -703,7 +701,6 @@ templates:
     id:            4738
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 101
     attributes:
       combat:
         skill: club

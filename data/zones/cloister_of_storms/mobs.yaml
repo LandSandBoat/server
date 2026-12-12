@@ -3,10 +3,10 @@
 templates:
 
   Lightning_Gremlin:
-    id:            2410
-    species:       evil_weapon
-    type:          [notorious, battlefield]
-    skill_list_id: 110
+    id:         2410
+    species:    evil_weapon
+    type:       [notorious, battlefield]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -53,11 +53,11 @@ templates:
         hp: 4000
 
   Ramuh_Prime_TBL:
-    id:            4643
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 320
+    id:           4643
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ramuh_tbl
     attributes:
       combat:
         skill: staff
@@ -81,11 +81,11 @@ templates:
         hp: 8000
 
   Ramuh_Prime_TBL_2:
-    id:            4643
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 320
+    id:           4643
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ramuh_tbl
     attributes:
       combat:
         skill: staff
@@ -107,11 +107,14 @@ templates:
         type: [scripted]
 
   Ramuh_Prime_TSTBL:
-    id:            7050
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 1178
+    id:           7050
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skills:
+      - shock_strike
+      - thunder_ii
+      - thunderspark
     attributes:
       combat:
         skill: staff
@@ -133,11 +136,11 @@ templates:
         hp: 700
 
   Ramuh_Prime_WTB:
-    id:            3317
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 2027
+    id:           3317
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ramuh_wtb
     attributes:
       combat:
         skill: staff
@@ -180,7 +183,6 @@ templates:
     type:          [battlefield]
     roam:          [scripted]
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -209,7 +211,7 @@ templates:
     species:       evil_weapon
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword

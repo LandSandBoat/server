@@ -3,9 +3,9 @@
 templates:
 
   Carrion_Crab:
-    id:            649
-    species:       crab
-    skill_list_id: 77
+    id:         649
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -22,9 +22,9 @@ templates:
         type: [scripted]
 
   Carrion_Leech:
-    id:            652
-    species:       leech
-    skill_list_id: 172
+    id:         652
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -42,9 +42,9 @@ templates:
         type: [scripted]
 
   Carrion_Slime:
-    id:            654
-    species:       slime
-    skill_list_id: 229
+    id:         654
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -62,9 +62,9 @@ templates:
         type: [scripted]
 
   Carrion_Toad:
-    id:            655
-    species:       doomed
-    skill_list_id: 86
+    id:         655
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -100,9 +100,9 @@ templates:
     allegiance: player
 
   Clipper_assault:
-    id:            5754
-    species:       crab
-    skill_list_id: 77
+    id:         5754
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -118,9 +118,9 @@ templates:
         type: [scripted]
 
   Cursed_Chest:
-    id:            864
-    species:       mimic
-    skill_list_id: 183
+    id:         864
+    species:    mimic
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -144,7 +144,7 @@ templates:
     species:       merrow
     type:          [battlefield]
     spell_list_id: 6
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: axe
@@ -168,7 +168,7 @@ templates:
     species:       merrow
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 182
+    skill_list:    merrow
     attributes:
       combat:
         skill: great_sword
@@ -188,10 +188,10 @@ templates:
         type: [scripted]
 
   D5S1-MERROW:
-    id:            887
-    species:       merrow
-    type:          [battlefield]
-    skill_list_id: 182
+    id:         887
+    species:    merrow
+    type:       [battlefield]
+    skill_list: merrow
     attributes:
       combat:
         skill: axe
@@ -210,9 +210,8 @@ templates:
         type: [scripted]
 
   Demolition_Automaton:
-    id:            973
-    species:       automaton
-    skill_list_id: 28
+    id:      973
+    species: automaton
     attributes:
       combat:
         skill: hand_to_hand
@@ -230,7 +229,7 @@ templates:
     id:            1110
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: staff
@@ -253,7 +252,7 @@ templates:
     species:       draugar
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: staff
@@ -274,7 +273,7 @@ templates:
     id:            1285
     species:       fallen
     spell_list_id: 5
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -295,7 +294,7 @@ templates:
     id:            1286
     species:       fallen
     spell_list_id: 21
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: staff
@@ -313,9 +312,9 @@ templates:
         type: [scripted]
 
   Fallen_Volunteer:
-    id:            1292
-    species:       fallen
-    skill_list_id: 115
+    id:         1292
+    species:    fallen
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -332,9 +331,9 @@ templates:
         type: [scripted]
 
   Giant_Pugil_assault:
-    id:            5752
-    species:       pugil
-    skill_list_id: 197
+    id:         5752
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -354,7 +353,7 @@ templates:
     id:            2065
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -378,7 +377,7 @@ templates:
     species:       lamiae
     type:          [battlefield]
     spell_list_id: 28
-    skill_list_id: 171
+    skill_list:    lamiae
     attributes:
       combat:
         skill: axe
@@ -398,10 +397,10 @@ templates:
         type: [scripted]
 
   K22H3-LAMIA:
-    id:            2173
-    species:       lamiae
-    type:          [battlefield]
-    skill_list_id: 171
+    id:         2173
+    species:    lamiae
+    type:       [battlefield]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -421,10 +420,10 @@ templates:
         type: [scripted]
 
   K22P2-LAMIA:
-    id:            2174
-    species:       lamiae
-    type:          [battlefield]
-    skill_list_id: 171
+    id:         2174
+    species:    lamiae
+    type:       [battlefield]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -444,9 +443,9 @@ templates:
         type: [scripted]
 
   Kelp_Crab:
-    id:            2206
-    species:       crab
-    skill_list_id: 77
+    id:         2206
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -461,9 +460,9 @@ templates:
         type: [scripted]
 
   Kelp_Kulshedra:
-    id:            2207
-    species:       sea_monk
-    skill_list_id: 218
+    id:         2207
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -479,9 +478,9 @@ templates:
         type: [scripted]
 
   Kelp_Pugil:
-    id:            2208
-    species:       pugil
-    skill_list_id: 197
+    id:         2208
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -496,9 +495,9 @@ templates:
         type: [scripted]
 
   Khimaira_14X:
-    id:            2222
-    species:       khimaira
-    skill_list_id: 168
+    id:         2222
+    species:    khimaira
+    skill_list: khimaira
     attributes:
       combat:
         skill: scythe
@@ -522,10 +521,10 @@ templates:
         hp: 25000
 
   Kraken_assault:
-    id:            5755
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         5755
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -540,9 +539,9 @@ templates:
         type: [scripted]
 
   Lamia_No13:
-    id:            2340
-    species:       lamiae
-    skill_list_id: 171
+    id:         2340
+    species:    lamiae
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -562,9 +561,9 @@ templates:
         type: [scripted]
 
   Martial_Maestro_Megomak:
-    id:            2582
-    species:       moblin
-    skill_list_id: 184
+    id:         2582
+    species:    moblin
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -586,11 +585,11 @@ templates:
         mp: 9999
 
   Orobon_fished:
-    id:            3059
-    display_name:  Orobon
-    species:       orobon
-    type:          [fished]
-    skill_list_id: 191
+    id:           3059
+    display_name: Orobon
+    species:      orobon
+    type:         [fished]
+    skill_list:   orobon
     attributes:
       combat:
         skill: scythe
@@ -610,9 +609,9 @@ templates:
         hp: 8500
 
   Percipient_Fish:
-    id:            3117
-    species:       pugil
-    skill_list_id: 197
+    id:         3117
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -632,10 +631,10 @@ templates:
         type: [scripted]
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -652,9 +651,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Pecheur:
-    id:            3262
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3262
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -675,10 +674,10 @@ templates:
         type: [scripted]
 
   Snipper_assault:
-    id:            5753
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         5753
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -696,10 +695,10 @@ templates:
         type: [scripted]
 
   Undead_Crab:
-    id:            4093
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         4093
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -716,10 +715,10 @@ templates:
         type: [scripted]
 
   Undead_Leech:
-    id:            4094
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         4094
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -735,10 +734,10 @@ templates:
         type: [scripted]
 
   Undead_Slime:
-    id:            4095
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 229
+    id:         4095
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -756,10 +755,10 @@ templates:
         type: [scripted]
 
   Undead_Toad:
-    id:            4096
-    species:       doomed
-    type:          [notorious]
-    skill_list_id: 86
+    id:         4096
+    species:    doomed
+    type:       [notorious]
+    skill_list: doomed
     attributes:
       combat:
         skill: axe

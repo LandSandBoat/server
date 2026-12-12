@@ -21,7 +21,7 @@ local function enterShell(mob)
     mob:setMod(xi.mod.UDMGMAGIC, -7500)
     mob:setMod(xi.mod.UDMGBREATH, -7500)
     mob:setMod(xi.mod.REGEN, 100)
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 250)
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.URAGNITE_SHELL)
     mob:setMobMod(xi.mobMod.NO_MOVE, 1)
 end
 
@@ -33,7 +33,7 @@ local function exitShell(mob)
     mob:setMod(xi.mod.UDMGMAGIC, 0)
     mob:setMod(xi.mod.UDMGBREATH, 0)
     mob:setMod(xi.mod.REGEN, 0)
-    mob:setMobMod(xi.mobMod.SKILL_LIST, 251)
+    mob:setMobMod(xi.mobMod.SKILL_LIST, xi.mobSkillList.URAGNITE)
     mob:setMobMod(xi.mobMod.NO_MOVE, 0)
 end
 

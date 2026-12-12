@@ -3,11 +3,11 @@
 templates:
 
   Awoken_Ariri_Samariri_Movalpolos:
-    id:            3865
-    display_name:  Awoken_Ariri_Samariri
-    species:       red_poroggo
-    type:          [notorious]
-    skill_list_id: 2053
+    id:           3865
+    display_name: Awoken_Ariri_Samariri
+    species:      red_poroggo
+    type:         [notorious]
+    skill_list:   ariri_samariri
     attributes:
       combat:
         skill: axe
@@ -40,11 +40,11 @@ templates:
         type: [scripted]
 
   Awoken_Hildesvini_Movalpolos:
-    id:            3864
-    display_name:  Awoken_Hildesvini
-    species:       marid
-    type:          [notorious]
-    skill_list_id: 180
+    id:           3864
+    display_name: Awoken_Hildesvini
+    species:      marid
+    type:         [notorious]
+    skill_list:   marid_1
     attributes:
       combat:
         skill: scythe
@@ -63,11 +63,11 @@ templates:
         type: [scripted]
 
   Awoken_Vampyr_Jarl_Movalpolos:
-    id:            3863
-    display_name:  Awoken_Vampyr_Jarl
-    species:       vampyr
-    type:          [notorious]
-    skill_list_id: 2054
+    id:           3863
+    display_name: Awoken_Vampyr_Jarl
+    species:      vampyr
+    type:         [notorious]
+    skill_list:   vampyr_jarl
     attributes:
       combat:
         skill: scythe
@@ -117,10 +117,10 @@ templates:
         base_damage_multiplier: 166
 
   Bugboy:
-    id:            569
-    species:       bugbear
-    type:          [battlefield]
-    skill_list_id: 59
+    id:         569
+    species:    bugbear
+    type:       [battlefield]
+    skill_list: bugbear
     attributes:
       combat:
         skill: hand_to_hand
@@ -149,7 +149,7 @@ templates:
     species:       moblin
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: axe
@@ -177,7 +177,7 @@ templates:
     species:       elvaan
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -203,7 +203,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       render:
         look:
@@ -225,7 +225,7 @@ templates:
     species:       automaton
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 363
+    skill_list:    automaton_harlequin
     attributes:
       combat:
         skill: axe
@@ -250,7 +250,7 @@ templates:
     species:       carbuncle
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 34
+    skill_list:    avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -271,10 +271,10 @@ templates:
         hp: 750
 
   Fantoccini_Monster:
-    id:            1299
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:         1299
+    species:    rabbit
+    type:       [battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -294,10 +294,10 @@ templates:
         hp: 750
 
   Fantoccini_Wyvern:
-    id:            1300
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         1300
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -322,7 +322,7 @@ templates:
     species:       galks
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -369,7 +369,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -423,7 +423,7 @@ templates:
     species:       mithra
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -449,7 +449,7 @@ templates:
     species:       moblin
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: sword
@@ -471,10 +471,10 @@ templates:
         mp: 2500
 
   Moblin_Fantocciniman:
-    id:            2693
-    species:       moblin
-    type:          [battlefield]
-    skill_list_id: 184
+    id:         2693
+    species:    moblin
+    type:       [battlefield]
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -497,7 +497,7 @@ templates:
     species:       moblin
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -523,7 +523,7 @@ templates:
     species:       moblin
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: sword
@@ -547,10 +547,10 @@ templates:
         hp: 2300
 
   Swipostik:
-    id:            3828
-    species:       moblin
-    type:          [notorious, battlefield]
-    skill_list_id: 184
+    id:         3828
+    species:    moblin
+    type:       [notorious, battlefield]
+    skill_list: moblin
     attributes:
       combat:
         skill: dagger
@@ -578,7 +578,7 @@ templates:
     species:       tarutaru
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2
+    skill_list:    adamantoise
     attributes:
       combat:
         skill: great_sword
@@ -604,7 +604,7 @@ templates:
     species:       moblin
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: great_sword
@@ -632,7 +632,7 @@ templates:
     species:       moblin
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 184
+    skill_list:    moblin
     attributes:
       combat:
         skill: axe

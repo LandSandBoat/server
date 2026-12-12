@@ -3,10 +3,10 @@
 templates:
 
   Klara:
-    id:            5828
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 482
+    id:         5828
+    species:    humes
+    type:       [battlefield]
+    skill_list: volker
     attributes:
       combat:
         skill: sword
@@ -31,7 +31,7 @@ templates:
     species:       kindred
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_katana
@@ -57,7 +57,7 @@ templates:
     species:       galks
     type:          [notorious, battlefield]
     spell_list_id: 396
-    skill_list_id: 480
+    skill_list:    zeid
     attributes:
       combat:
         skill: great_sword

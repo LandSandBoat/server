@@ -3,10 +3,10 @@
 templates:
 
   Shinryu:
-    id:            3604
-    species:       shinryu
-    type:          [notorious]
-    skill_list_id: 475
+    id:         3604
+    species:    shinryu
+    type:       [notorious]
+    skill_list: shinryu
     attributes:
       combat:
         skill: staff
@@ -113,11 +113,11 @@ templates:
             x-potion_+1:               2.5
 
   Shinryu_Star:
-    id:            3687
-    display_name:  Shinryu
-    species:       shinryu
-    type:          [notorious]
-    skill_list_id: 475
+    id:           3687
+    display_name: Shinryu
+    species:      shinryu
+    type:         [notorious]
+    skill_list:   shinryu
     attributes:
       combat:
         skill: staff

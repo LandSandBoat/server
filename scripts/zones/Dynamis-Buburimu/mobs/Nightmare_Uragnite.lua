@@ -17,9 +17,9 @@ entity.onMobSpawn = function(mob)
 
     xi.mix.uragnite.config(mob,
     {
-        inShellSkillList = 2112,
-        noShellSkillList = 2113,
-        inShellRegen     =  100,
+        inShellSkillList = xi.mobSkillList.DYNAMIS_URAGNITE_SHELL,
+        noShellSkillList = xi.mobSkillList.DYNAMIS_URAGNITE,
+        inShellRegen     = 100,
     })
 end
 

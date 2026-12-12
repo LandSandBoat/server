@@ -9,7 +9,7 @@ local entity = {}
 -- Enter/Exit Flight Functions
 -----------------------------------
 local function enterFlight(mob)
-    mob:setMobSkillAttack(730)
+    mob:setMobSkillAttack(xi.mobSkillList.TIAMAT_FLYING_ATTACK)
     mob:addStatusEffect(xi.effect.ALL_MISS, { power = 1, duration = 7200, origin = mob, icon = 0 })
     mob:setBehavior(bit.band(mob:getBehavior(), bit.bnot(xi.behavior.NO_TURN)))
     mob:setAnimationSub(1)
@@ -49,7 +49,7 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setAnimationSub(0)
     mob:delStatusEffect(xi.effect.ALL_MISS)
     mob:setMobMod(xi.mobMod.NO_MOVE, 0)
@@ -206,7 +206,7 @@ entity.onMobDisengage = function(mob)
         mob:setAnimationSub(0)
         mob:delStatusEffect(xi.effect.ALL_MISS)
         mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))
-        mob:setMobSkillAttack(0)
+        mob:setMobSkillAttack(xi.mobSkillList.NONE)
         mob:setLocalVar('changeHP', 0)
     else
         mob:setLocalVar('flightTime', 0)

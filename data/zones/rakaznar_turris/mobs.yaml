@@ -8,7 +8,7 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 397
-    skill_list_id: 1099
+    skill_list:    trust_august
     attributes:
       combat:
         skill: sword
@@ -113,7 +113,6 @@ templates:
     species:       humes
     type:          [battlefield]
     spell_list_id: 399
-    skill_list_id: 1101
     attributes:
       combat:
         skill: sword

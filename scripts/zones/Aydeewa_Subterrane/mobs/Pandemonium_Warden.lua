@@ -181,12 +181,12 @@ entity.onMobInitialize = function(mob)
 
         -- Update pet parameters for PW dverger phases
         local lampModel  = 1839
-        local skillList  = 361
+        local skillList  = xi.mobSkillList.DYNAMIS_LORD
         local spellList  = 560
         local petsNeeded = 8
         if mobArg:getLocalVar('phase') <= 10 then
             lampModel  = 1841
-            skillList  = 0
+            skillList  = xi.mobSkillList.NONE
             spellList  = 0
             petsNeeded = 6
         else
@@ -209,7 +209,7 @@ entity.onMobInitialize = function(mob)
                 -- skill/spell list has to be set after spawn
                 pet:addListener('SPAWN', 'SET_PET_PROPERTIES', function(petArg)
                     petArg:setModelId(lampModel)
-                    if skillList > 0 then
+                    if skillList ~= xi.mobSkillList.NONE then
                         petArg:setMobMod(xi.mobMod.SKILL_LIST, skillList)
                         petArg:setMobAbilityEnabled(true)
                         petArg:setAutoAttackEnabled(true)

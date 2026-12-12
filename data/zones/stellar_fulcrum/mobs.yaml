@@ -7,7 +7,7 @@ templates:
     species:       tarutaru
     type:          [battlefield]
     spell_list_id: 134
-    skill_list_id: 481
+    skill_list:    ajido_marujido
     attributes:
       combat:
         skill: club
@@ -28,10 +28,9 @@ templates:
         type: [scripted]
 
   Aldo:
-    id:            6948
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 1045
+    id:      6948
+    species: humes
+    type:    [battlefield]
     attributes:
       combat:
         skill: sword
@@ -47,10 +46,10 @@ templates:
         type: [scripted]
 
   Ayame:
-    id:            305
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         305
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_katana
@@ -71,7 +70,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -94,7 +93,7 @@ templates:
     species:       mithra
     type:          [battlefield]
     spell_list_id: 20
-    skill_list_id: 151
+    skill_list:    gears2
     attributes:
       combat:
         skill: sword
@@ -113,10 +112,10 @@ templates:
         type: [scripted]
 
   Counselor_Najelith:
-    id:            808
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 149
+    id:         808
+    species:    humes
+    type:       [notorious, battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: dagger
@@ -139,7 +138,6 @@ templates:
     species:       elvaan
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -158,10 +156,9 @@ templates:
         type: [scripted]
 
   Counselor_Zazarg:
-    id:            810
-    species:       galks
-    type:          [notorious, battlefield]
-    skill_list_id: 147
+    id:      810
+    species: galks
+    type:    [notorious, battlefield]
     attributes:
       combat:
         skill: hand_to_hand
@@ -185,7 +182,6 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -226,7 +222,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 351
+    skill_list:    kamlanaut_return_to_delkfutt_tower
     attributes:
       combat:
         skill: sword
@@ -272,7 +268,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 351
+    skill_list:    kamlanaut_return_to_delkfutt_tower
     attributes:
       combat:
         skill: sword
@@ -311,10 +307,10 @@ templates:
         type: [scripted]
 
   Lion:
-    id:            6946
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 1124
+    id:         6946
+    species:    humes
+    type:       [battlefield]
+    skill_list: trust_lion_ii
     attributes:
       combat:
         skill: sword
@@ -335,7 +331,7 @@ templates:
     species:       elvaan
     type:          [battlefield]
     spell_list_id: 129
-    skill_list_id: 476
+    skill_list:    prishe
     attributes:
       combat:
         skill: hand_to_hand
@@ -435,10 +431,10 @@ templates:
         type: [scripted]
 
   Seed_Thrall:
-    id:            3534
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         3534
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -488,7 +484,6 @@ templates:
     species:       tarutaru
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 153
     attributes:
       combat:
         skill: club
@@ -504,10 +499,10 @@ templates:
         type: [scripted]
 
   Trion:
-    id:            4006
-    species:       elvaan
-    type:          [battlefield]
-    skill_list_id: 483
+    id:         4006
+    species:    elvaan
+    type:       [battlefield]
+    skill_list: trion
     attributes:
       combat:
         skill: sword
@@ -526,10 +521,10 @@ templates:
         type: [scripted]
 
   Volker:
-    id:            4249
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 482
+    id:         4249
+    species:    humes
+    type:       [battlefield]
+    skill_list: volker
     attributes:
       combat:
         skill: sword
@@ -551,7 +546,6 @@ templates:
     species:       galks
     type:          [battlefield]
     spell_list_id: 318
-    skill_list_id: 1021
     attributes:
       combat:
         skill: sword

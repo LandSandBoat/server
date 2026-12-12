@@ -8,7 +8,7 @@ templates:
     species:       alexander
     type:          [notorious]
     spell_list_id: 214
-    skill_list_id: 784
+    skill_list:    alexander
     attributes:
       combat:
         skill: club
@@ -30,10 +30,10 @@ templates:
     content: tvr
 
   Apex_Archaic_Cog:
-    id:            7577
-    display_name:  Apex Archaic Cog
-    species:       cog
-    skill_list_id: 120
+    id:           7577
+    display_name: Apex Archaic Cog
+    species:      cog
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -55,10 +55,10 @@ templates:
     content: rov
 
   Apex_Archaic_Cogs:
-    id:            7578
-    display_name:  Apex Archaic Cogs
-    species:       triple_cog
-    skill_list_id: 120
+    id:           7578
+    display_name: Apex Archaic Cogs
+    species:      triple_cog
+    skill_list:   gear
     attributes:
       combat:
         skill: staff
@@ -82,10 +82,10 @@ templates:
     content: rov
 
   Armed_Gears:
-    id:            243
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 150
+    id:         243
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gears3
     attributes:
       combat:
         skill: great_axe
@@ -121,10 +121,10 @@ templates:
           one_of: [tomoe, oracles_gloves, aurum_sabatons]
 
   Boompadu:
-    id:            504
-    species:       acrolith
-    type:          [notorious]
-    skill_list_id: 302
+    id:         504
+    species:    acrolith
+    type:       [notorious]
+    skill_list: wulgaru
     attributes:
       combat:
         skill: scythe
@@ -147,10 +147,15 @@ templates:
     content: wotg
 
   Cheese_Hoarder_Gigiroon:
-    id:            705
-    species:       qiqirn
-    type:          [notorious]
-    skill_list_id: 288
+    id:      705
+    species: qiqirn
+    type:    [notorious]
+    skills:
+      - kibosh
+      - sandspray
+      - faze
+      - deadeye
+      - strap_cutter
     attributes:
       combat:
         skill: dagger
@@ -184,10 +189,10 @@ templates:
           item:   beast_slayer
 
   Cookieduster_Lipiroon:
-    id:            783
-    species:       qiqirn
-    type:          [notorious]
-    skill_list_id: 199
+    id:         783
+    species:    qiqirn
+    type:       [notorious]
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -216,7 +221,7 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 460
-    skill_list_id: 234
+    skill_list:    soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -241,10 +246,9 @@ templates:
         mp: 9600
 
   Ob:
-    id:            2931
-    species:       automaton
-    type:          [notorious]
-    skill_list_id: 291
+    id:      2931
+    species: automaton
+    type:    [notorious]
     attributes:
       combat:
         skill: axe
@@ -304,7 +308,6 @@ templates:
     species:       vampyr
     type:          [notorious]
     spell_list_id: 150
-    skill_list_id: 284
     title:         oupire_impaler
     attributes:
       combat:
@@ -351,10 +354,10 @@ templates:
     content: wotg
 
   Panaiveriyamman:
-    id:            7579
-    species:       acrolith
-    type:          [notorious]
-    skill_list_id: 302
+    id:         7579
+    species:    acrolith
+    type:       [notorious]
+    skill_list: wulgaru
     attributes:
       combat:
         skill: scythe
@@ -374,9 +377,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Goldsmith:
-    id:            3254
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3254
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -437,9 +440,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Poulterer:
-    id:            3263
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3263
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: axe
@@ -484,7 +487,6 @@ templates:
     species:       vampyr
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 284
     attributes:
       combat:
         skill: scythe
@@ -510,7 +512,7 @@ templates:
     species:       acrolith
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 302
+    skill_list:    wulgaru
     attributes:
       combat:
         skill: great_sword

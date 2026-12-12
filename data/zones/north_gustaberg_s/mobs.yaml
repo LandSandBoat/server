@@ -6,7 +6,7 @@ templates:
     id:            1
     species:       humes
     spell_list_id: 3
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -33,7 +33,7 @@ templates:
     id:            2
     species:       humes
     spell_list_id: 3
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -61,7 +61,7 @@ templates:
     id:            4
     species:       humes
     spell_list_id: 20
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -86,9 +86,9 @@ templates:
         type: [scripted]
 
   1st_Legion_Mercenary:
-    id:            5
-    species:       goblin_s
-    skill_list_id: 133
+    id:         5
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -103,9 +103,9 @@ templates:
         type: [scripted]
 
   1st_Legionnaire:
-    id:            3
-    species:       galks
-    skill_list_id: 146
+    id:         3
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: sword
@@ -130,9 +130,9 @@ templates:
         type: [scripted]
 
   2nd_Legionnaire:
-    id:            7
-    species:       humes
-    skill_list_id: 149
+    id:         7
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: polearm
@@ -157,9 +157,9 @@ templates:
         type: [scripted]
 
   3rd_Legionnaire:
-    id:            10
-    species:       humes
-    skill_list_id: 149
+    id:         10
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: axe
@@ -184,9 +184,9 @@ templates:
         type: [scripted]
 
   4th_Legionnaire:
-    id:            11
-    species:       humes
-    skill_list_id: 149
+    id:         11
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -213,7 +213,7 @@ templates:
     id:            13
     species:       humes
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -237,9 +237,9 @@ templates:
         type: [scripted]
 
   Abenzio:
-    id:            18
-    species:       goobbue
-    skill_list_id: 136
+    id:         18
+    species:    goobbue
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -253,9 +253,8 @@ templates:
         type: [scripted]
 
   Achtelle:
-    id:            37
-    species:       elvaan
-    skill_list_id: 145
+    id:      37
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -279,9 +278,9 @@ templates:
         type: [scripted]
 
   Alfons:
-    id:            84
-    species:       humes
-    skill_list_id: 149
+    id:         84
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -335,9 +334,9 @@ templates:
         type: [scripted]
 
   Allied_Mantelet:
-    id:            91
-    species:       belfrys
-    skill_list_id: 239
+    id:         91
+    species:    belfrys
+    skill_list: thunderclaw_thuban
     attributes:
       combat:
         delay: 0
@@ -354,7 +353,7 @@ templates:
     id:            103
     species:       quadav_s
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -384,7 +383,7 @@ templates:
     id:            107
     species:       quadav_s
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -421,9 +420,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Ancient_Royal_Knight:
-    id:            126
-    species:       skeleton
-    skill_list_id: 227
+    id:         126
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_sword
@@ -441,10 +440,9 @@ templates:
         type: [scripted]
 
   Ankabut:
-    id:            5844
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 1007
+    id:      5844
+    species: spider
+    type:    [notorious]
     attributes:
       combat:
         skill: scythe
@@ -467,7 +465,6 @@ templates:
     id:            227
     species:       elvaan
     spell_list_id: 4
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -492,9 +489,9 @@ templates:
         type: [scripted]
 
   Auroral_Alicorn:
-    id:            291
-    species:       monoceros
-    skill_list_id: 39
+    id:         291
+    species:    monoceros
+    skill_list: ixion_melee
     attributes:
       combat:
         skill: polearm
@@ -513,7 +510,7 @@ templates:
     id:            311
     species:       humes
     spell_list_id: 21
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -537,9 +534,9 @@ templates:
         type: [scripted]
 
   Azo:
-    id:            312
-    species:       spider
-    skill_list_id: 236
+    id:         312
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         delay: 0
@@ -553,9 +550,9 @@ templates:
         type: [scripted]
 
   Babban_Ny_Mheillea:
-    id:            320
-    species:       mandragora
-    skill_list_id: 178
+    id:         320
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -569,9 +566,9 @@ templates:
         type: [scripted]
 
   Bartholomaus:
-    id:            352
-    species:       humes
-    skill_list_id: 149
+    id:         352
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -599,7 +596,7 @@ templates:
     id:            381
     species:       quadav_s
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -623,7 +620,7 @@ templates:
     species:       quadav_s
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -644,9 +641,9 @@ templates:
         type: [scripted]
 
   Black_Wolf:
-    id:            441
-    species:       hound
-    skill_list_id: 143
+    id:         441
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -672,10 +669,10 @@ templates:
         revival_tree_root: 0
 
   Blobdingnag:
-    id:            7004
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 1152
+    id:         7004
+    species:    clot
+    type:       [notorious]
+    skill_list: blobdingnag
     attributes:
       combat:
         skill: axe
@@ -837,7 +834,7 @@ templates:
     species:       horned_quadav_s
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -865,9 +862,9 @@ templates:
         type: [scripted]
 
   BoDhos_Shieldwarrior_C:
-    id:            517
-    species:       quadav_s
-    skill_list_id: 202
+    id:         517
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -886,10 +883,10 @@ templates:
         type: [scripted]
 
   Boodlix:
-    id:            502
-    species:       goblin_s
-    type:          [event]
-    skill_list_id: 133
+    id:         502
+    species:    goblin_s
+    type:       [event]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -909,10 +906,10 @@ templates:
         type: [scripted]
 
   Bravo_NV24:
-    id:            526
-    display_name:  Bravo
-    species:       wyvern
-    skill_list_id: 266
+    id:           526
+    display_name: Bravo
+    species:      wyvern
+    skill_list:   wyvern
     attributes:
       combat:
         delay: 0
@@ -927,9 +924,9 @@ templates:
         type: [scripted]
 
   Bryher:
-    id:            549
-    species:       morbol
-    skill_list_id: 186
+    id:         549
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         delay: 0
@@ -944,9 +941,9 @@ templates:
         type: [scripted]
 
   Camlin:
-    id:            616
-    species:       sabotender
-    skill_list_id: 212
+    id:         616
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         delay: 0
@@ -959,10 +956,9 @@ templates:
         type: [scripted]
 
   Chigoe_past:
-    id:            6312
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      6312
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -982,9 +978,9 @@ templates:
         type: [scripted]
 
   Choh_Moui:
-    id:            725
-    species:       mithra
-    skill_list_id: 151
+    id:         725
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -1024,9 +1020,9 @@ templates:
         type: [scripted]
 
   Confederate_Mantelet:
-    id:            776
-    species:       fortifications
-    skill_list_id: 239
+    id:         776
+    species:    fortifications
+    skill_list: thunderclaw_thuban
     attributes:
       combat:
         delay: 0
@@ -1040,9 +1036,9 @@ templates:
         type: [scripted]
 
   Copper_Quadav_past:
-    id:            6241
-    species:       quadav_s
-    skill_list_id: 202
+    id:         6241
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1071,9 +1067,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Coppercap:
-    id:            789
-    species:       funguar
-    skill_list_id: 116
+    id:         789
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1102,7 +1098,7 @@ templates:
     id:            889
     species:       quadav_s
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -1121,9 +1117,9 @@ templates:
         type: [scripted]
 
   Dalzakk:
-    id:            896
-    species:       galks
-    skill_list_id: 146
+    id:         896
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand
@@ -1146,9 +1142,9 @@ templates:
         type: [scripted]
 
   Darach:
-    id:            903
-    species:       treant
-    skill_list_id: 245
+    id:         903
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         delay: 0
@@ -1166,7 +1162,7 @@ templates:
     species:       quadav_s
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1187,9 +1183,9 @@ templates:
         type: [scripted]
 
   Degenhard:
-    id:            960
-    species:       humes
-    skill_list_id: 149
+    id:         960
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -1209,7 +1205,7 @@ templates:
     species:       quadav_s
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: club
@@ -1233,7 +1229,7 @@ templates:
     id:            1067
     species:       quadav_s
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1253,9 +1249,9 @@ templates:
         type: [scripted]
 
   Ding_Bats_NGS:
-    id:            6423
-    species:       flock_bat
-    skill_list_id: 2015
+    id:         6423
+    species:    flock_bat
+    skill_list: bats_cop
     attributes:
       combat:
         skill: club
@@ -1283,7 +1279,7 @@ templates:
     id:            1096
     species:       quadav_s
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -1304,9 +1300,9 @@ templates:
         type: [scripted]
 
   Drachenlizard:
-    id:            5339
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         5339
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1341,7 +1337,7 @@ templates:
     id:            1143
     species:       humes
     spell_list_id: 5
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1368,7 +1364,7 @@ templates:
     id:            1141
     species:       humes
     spell_list_id: 5
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: great_sword
@@ -1392,9 +1388,9 @@ templates:
         type: [scripted]
 
   Elivira:
-    id:            1198
-    species:       humes
-    skill_list_id: 149
+    id:         1198
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1424,7 +1420,7 @@ templates:
     id:            6546
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list:    skeleton
     attributes:
       combat:
         skill: axe
@@ -1451,9 +1447,9 @@ templates:
         bone_chip: 0
 
   Enchanted_Bones_war:
-    id:            6543
-    species:       skeleton
-    skill_list_id: 227
+    id:         6543
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1479,10 +1475,10 @@ templates:
         bone_chip: 0
 
   Eurytos:
-    id:            1262
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 127
+    id:         1262
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -1502,9 +1498,9 @@ templates:
         type: [scripted]
 
   Faerie:
-    id:            1279
-    species:       pixie
-    skill_list_id: 195
+    id:         1279
+    species:    pixie
+    skill_list: pixie
     attributes:
       render:
         look:
@@ -1519,7 +1515,7 @@ templates:
     id:            1307
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1538,7 +1534,7 @@ templates:
     id:            1319
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -1559,7 +1555,7 @@ templates:
     id:            1324
     species:       galks
     spell_list_id: 20
-    skill_list_id: 146
+    skill_list:    gowam
     attributes:
       combat:
         skill: club
@@ -1587,7 +1583,7 @@ templates:
     id:            1332
     species:       humes
     spell_list_id: 20
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: club
@@ -1612,9 +1608,9 @@ templates:
         type: [scripted]
 
   Fiendish_Leechkeeper:
-    id:            1333
-    species:       imp
-    skill_list_id: 165
+    id:         1333
+    species:    imp
+    skill_list: imp
     attributes:
       combat:
         skill: great_sword
@@ -1634,10 +1630,10 @@ templates:
         type: [scripted]
 
   Fighting_Pugil:
-    id:            1336
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         1336
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1661,9 +1657,9 @@ templates:
         handful_of_fish_scales:  0
 
   Fledermaus_past:
-    id:            6464
-    species:       bat
-    skill_list_id: 224
+    id:         6464
+    species:    bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: club
@@ -1709,9 +1705,9 @@ templates:
         type: [scripted]
 
   Gigas_Mercenary:
-    id:            1574
-    species:       gigas
-    skill_list_id: 126
+    id:         1574
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -1730,10 +1726,10 @@ templates:
         type: [scripted]
 
   Globster:
-    id:            7000
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 228
+    id:         7000
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_1
     attributes:
       combat:
         skill: axe
@@ -1750,10 +1746,10 @@ templates:
         hp: 5100
 
   Gloomanita:
-    id:            1623
-    species:       funguar
-    type:          [notorious]
-    skill_list_id: 116
+    id:         1623
+    species:    funguar
+    type:       [notorious]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1777,10 +1773,10 @@ templates:
       steal: woozyshroom
 
   GoBhu_Herohunter:
-    id:            1779
-    species:       quadav_s
-    type:          [notorious]
-    skill_list_id: 202
+    id:         1779
+    species:    quadav_s
+    type:       [notorious]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1803,7 +1799,7 @@ templates:
     id:            1780
     species:       quadav_s
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1826,7 +1822,7 @@ templates:
     id:            1633
     species:       moblin
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -1862,7 +1858,7 @@ templates:
     id:            1644
     species:       moblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -1908,7 +1904,7 @@ templates:
     id:            1652
     species:       goblin_s
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -1949,7 +1945,7 @@ templates:
     id:            1662
     species:       goblin_s
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -1987,9 +1983,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Freelance_past:
-    id:            6661
-    species:       goblin_s
-    skill_list_id: 133
+    id:         6661
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -2019,9 +2015,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Lansquenet:
-    id:            1681
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1681
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -2040,10 +2036,10 @@ templates:
         type: [scripted]
 
   Goblin_Lansquenet_Large:
-    id:            7167
-    display_name:  Goblin_Lansquenet
-    species:       goblin_s
-    skill_list_id: 133
+    id:           7167
+    display_name: Goblin_Lansquenet
+    species:      goblin_s
+    skill_list:   goblin
     attributes:
       combat:
         skill: great_sword
@@ -2102,9 +2098,9 @@ templates:
         type: [scripted]
 
   Goblin_Patrolman:
-    id:            1695
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1695
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -2136,10 +2132,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Picaroon:
-    id:            1696
-    species:       goblin_s
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1696
+    species:    goblin_s
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -2156,11 +2152,11 @@ templates:
         respawn: 300
 
   Goblin_Picaroon_Large:
-    id:            7259
-    display_name:  Goblin_Picaroon
-    species:       goblin_s
-    type:          [notorious]
-    skill_list_id: 133
+    id:           7259
+    display_name: Goblin_Picaroon
+    species:      goblin_s
+    type:         [notorious]
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -2177,9 +2173,9 @@ templates:
         respawn: 300
 
   Goblin_Skirmisher:
-    id:            1713
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1713
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -2209,9 +2205,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bee_past:
-    id:            6304
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         6304
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -2231,7 +2227,7 @@ templates:
     id:            6237
     species:       quadav_s
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -2266,7 +2262,7 @@ templates:
     species:       worm
     type:          [notorious]
     spell_list_id: 436
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: staff
@@ -2282,9 +2278,9 @@ templates:
         hp: 3000
 
   Huge_Hornet:
-    id:            2000
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         2000
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -2314,9 +2310,9 @@ templates:
         pot_of_honey:  0
 
   Huge_Spider_past:
-    id:            6336
-    species:       spider
-    skill_list_id: 236
+    id:         6336
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -2341,9 +2337,9 @@ templates:
         spider_web:              0
 
   Invincible_Shield:
-    id:            2085
-    species:       galks
-    skill_list_id: 146
+    id:         2085
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: axe
@@ -2385,9 +2381,9 @@ templates:
         type: [scripted]
 
   Jajaro:
-    id:            2137
-    species:       buffalo
-    skill_list_id: 57
+    id:         2137
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: axe
@@ -2407,7 +2403,7 @@ templates:
     id:            2179
     species:       humes
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -2436,7 +2432,7 @@ templates:
     species:       behemoth
     type:          [notorious, battlefield]
     spell_list_id: 126
-    skill_list_id: 479
+    skill_list:    king_behemoth
     attributes:
       combat:
         skill: great_axe
@@ -2460,9 +2456,9 @@ templates:
         type: [scripted]
 
   Khroma_Quadav:
-    id:            2224
-    species:       horned_quadav_s
-    skill_list_id: 202
+    id:         2224
+    species:    horned_quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -2484,7 +2480,7 @@ templates:
     id:            2226
     species:       humes
     spell_list_id: 4
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -2512,7 +2508,7 @@ templates:
     id:            2300
     species:       humes
     spell_list_id: 7
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -2538,10 +2534,10 @@ templates:
         type: [scripted]
 
   Lamprey_Lord:
-    id:            7002
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 1151
+    id:         7002
+    species:    leech
+    type:       [notorious]
+    skill_list: lamprey_lord
     attributes:
       combat:
         skill: scythe
@@ -2562,11 +2558,11 @@ templates:
           item:   hirudinea_earring
 
   Land_Crab_fished:
-    id:            6771
-    display_name:  Land_Crab
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6771
+    display_name: Land_Crab
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -2596,9 +2592,9 @@ templates:
         crab_shell:              0
 
   Lerren:
-    id:            2391
-    species:       tiger
-    skill_list_id: 242
+    id:         2391
+    species:    tiger
+    skill_list: tiger
     attributes:
       render:
         look:
@@ -2611,9 +2607,9 @@ templates:
         type: [scripted]
 
   Lesser_Wivre:
-    id:            2400
-    species:       wivre
-    skill_list_id: 257
+    id:         2400
+    species:    wivre
+    skill_list: wivre
     attributes:
       combat:
         skill: axe
@@ -2639,7 +2635,7 @@ templates:
     id:            2403
     species:       humes
     spell_list_id: 6
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: club
@@ -2666,7 +2662,7 @@ templates:
     id:            2445
     species:       humes
     spell_list_id: 5
-    skill_list_id: 149
+    skill_list:    humanoid_hume
     attributes:
       combat:
         skill: scythe
@@ -2692,11 +2688,11 @@ templates:
         type: [scripted]
 
   Maat_campaign:
-    id:            6823
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           6823
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill:    hand_to_hand
@@ -2714,9 +2710,9 @@ templates:
         type: [scripted]
 
   Maneating_Hornet_past:
-    id:            6301
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         6301
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -2747,9 +2743,9 @@ templates:
         pot_of_honey:  0
 
   Maximilian:
-    id:            2590
-    species:       humes
-    skill_list_id: 233
+    id:         2590
+    species:    humes
+    skill_list: soulflayer
     attributes:
       combat:
         delay: 0
@@ -2774,9 +2770,9 @@ templates:
         type: [scripted]
 
   Momowa:
-    id:            2730
-    species:       bird
-    skill_list_id: 55
+    id:         2730
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -2808,9 +2804,9 @@ templates:
         type: [scripted]
 
   Odzmanouk:
-    id:            2946
-    species:       black_wyrm
-    skill_list_id: 260
+    id:         2946
+    species:    black_wyrm
+    skill_list: fafnir_wyrm
     attributes:
       render:
         look:
@@ -2824,9 +2820,9 @@ templates:
         type: [scripted]
 
   Oggbi:
-    id:            2949
-    species:       galks
-    skill_list_id: 146
+    id:         2949
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand
@@ -2856,7 +2852,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 2
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -2884,7 +2880,7 @@ templates:
     id:            6238
     species:       quadav_s
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -2915,9 +2911,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Ornery_Sheep:
-    id:            3058
-    species:       sheep
-    skill_list_id: 226
+    id:         3058
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -2945,9 +2941,9 @@ templates:
         sheep_tooth: 50
 
   Papako:
-    id:            3096
-    species:       manticore
-    skill_list_id: 179
+    id:         3096
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         delay: 0
@@ -2967,7 +2963,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -3000,7 +2996,7 @@ templates:
     id:            3148
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: scythe
@@ -3020,10 +3016,10 @@ templates:
           item:   pinch_of_stygian_ash
 
   Pixie_Impaler:
-    id:            3151
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 48
+    id:         3151
+    species:    yellow_bee
+    type:       [notorious]
+    skill_list: bee
     attributes:
       combat:
         skill: axe
@@ -3040,7 +3036,7 @@ templates:
     id:            3176
     species:       dhalmel
     spell_list_id: 20
-    skill_list_id: 80
+    skill_list:    dhalmel
     attributes:
       combat:
         skill: club
@@ -3057,9 +3053,9 @@ templates:
         type: [scripted]
 
   Poroggo_Prince:
-    id:            3184
-    species:       green_poroggo
-    skill_list_id: 196
+    id:         3184
+    species:    green_poroggo
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -3070,9 +3066,9 @@ templates:
         type: [scripted]
 
   Poroggo_Servant:
-    id:            3186
-    species:       toad
-    skill_list_id: 196
+    id:         3186
+    species:    toad
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -3083,11 +3079,11 @@ templates:
         type: [scripted]
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -3111,9 +3107,9 @@ templates:
         handful_of_fish_scales:  0
 
   Quadav_Guard:
-    id:            3274
-    species:       quadav_s
-    skill_list_id: 202
+    id:         3274
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -3132,9 +3128,9 @@ templates:
         type: [scripted]
 
   Quadav_Transporter:
-    id:            3276
-    species:       quadav_s
-    skill_list_id: 202
+    id:         3276
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -3153,9 +3149,9 @@ templates:
         type: [scripted]
 
   Quadav_Turret:
-    id:            3277
-    species:       quadav_turret
-    skill_list_id: 249
+    id:         3277
+    species:    quadav_turret
+    skill_list: bayawak
     attributes:
       combat:
         skill: scythe
@@ -3177,7 +3173,7 @@ templates:
     id:            3293
     species:       quadav_s
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -3199,7 +3195,7 @@ templates:
     id:            3310
     species:       corse
     spell_list_id: 21
-    skill_list_id: 74
+    skill_list:    corse
     attributes:
       combat:
         skill: club
@@ -3224,7 +3220,6 @@ templates:
     id:            3312
     species:       elvaan
     spell_list_id: 3
-    skill_list_id: 145
     attributes:
       combat:
         skill: sword
@@ -3247,9 +3242,9 @@ templates:
         type: [scripted]
 
   Republic_Supplier:
-    id:            3354
-    species:       galks
-    skill_list_id: 146
+    id:         3354
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: axe
@@ -3276,7 +3271,7 @@ templates:
     id:            6511
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -3305,9 +3300,9 @@ templates:
         square_of_silk_cloth: 0
 
   Rikoh_Wahcondalo:
-    id:            3366
-    species:       mithra
-    skill_list_id: 151
+    id:         3366
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -3320,9 +3315,9 @@ templates:
         type: [scripted]
 
   River_Crab:
-    id:            3371
-    species:       crab
-    skill_list_id: 77
+    id:         3371
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -3352,7 +3347,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -3385,9 +3380,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Rock_Lizard:
-    id:            3381
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3381
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -3416,9 +3411,8 @@ templates:
         lizard_egg:  0
 
   Rongo-Nango:
-    id:            3391
-    species:       tarutaru
-    skill_list_id: 153
+    id:      3391
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -3441,10 +3435,10 @@ templates:
         type: [scripted]
 
   Sand_Crab:
-    id:            3452
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3452
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -3471,11 +3465,11 @@ templates:
         crab_shell:              0
 
   Sandworm:
-    id:            3448
-    species:       sandworm
-    type:          [notorious]
-    skill_list_id: 215
-    title:         sandworm_wrangler
+    id:         3448
+    species:    sandworm
+    type:       [notorious]
+    skill_list: sandworm_2
+    title:      sandworm_wrangler
     attributes:
       combat:
         skill:    scythe
@@ -3493,10 +3487,10 @@ templates:
         respawn: 86400
 
   Septic_Boil:
-    id:            7005
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 228
+    id:         7005
+    species:    clot
+    type:       [notorious]
+    skill_list: slime_1
     attributes:
       combat:
         skill: axe
@@ -3523,7 +3517,7 @@ templates:
     id:            6608
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -3544,9 +3538,9 @@ templates:
         type: [scripted]
 
   Shadoweye_Gnat:
-    id:            3562
-    species:       gnat
-    skill_list_id: 131
+    id:         3562
+    species:    gnat
+    skill_list: gnat
     attributes:
       combat:
         skill: dagger
@@ -3566,10 +3560,10 @@ templates:
         type: [scripted]
 
   Shadowfang:
-    id:            3563
-    species:       kindred
-    type:          [event]
-    skill_list_id: 358
+    id:         3563
+    species:    kindred
+    type:       [event]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -3593,7 +3587,6 @@ templates:
     id:            3564
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -3613,10 +3606,10 @@ templates:
         type: [scripted]
 
   Shadowhand:
-    id:            3565
-    species:       fomor
-    type:          [event]
-    skill_list_id: 115
+    id:         3565
+    species:    fomor
+    type:       [event]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: staff
@@ -3645,9 +3638,9 @@ templates:
         type: [scripted]
 
   Shadowhand_Cuirassier:
-    id:            3566
-    species:       fomor
-    skill_list_id: 115
+    id:         3566
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -3674,10 +3667,10 @@ templates:
         type: [scripted]
 
   Shadowhorn:
-    id:            3569
-    species:       taurus
-    type:          [event]
-    skill_list_id: 240
+    id:         3569
+    species:    taurus
+    type:       [event]
+    skill_list: tauri
     attributes:
       combat:
         skill: scythe
@@ -3699,9 +3692,9 @@ templates:
         type: [scripted]
 
   Shadowhorn_Stormer:
-    id:            3570
-    species:       gigas
-    skill_list_id: 127
+    id:         3570
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -3725,7 +3718,7 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 437
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -3748,10 +3741,10 @@ templates:
           item:   jinx_ampulla
 
   Stabnix_Skewerfinger:
-    id:            3750
-    species:       goblin_s
-    type:          [notorious]
-    skill_list_id: 133
+    id:         3750
+    species:    goblin_s
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -3766,10 +3759,10 @@ templates:
         type: [scripted]
 
   Stone_Crab:
-    id:            3779
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3779
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -3803,7 +3796,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -3834,10 +3827,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Time_Bomb:
-    id:            3920
-    species:       bomb
-    type:          [notorious, battlefield]
-    skill_list_id: 56
+    id:         3920
+    species:    bomb
+    type:       [notorious, battlefield]
+    skill_list: bomb
     attributes:
       combat:
         skill: axe
@@ -3856,9 +3849,9 @@ templates:
         type: [scripted]
 
   Titania:
-    id:            3926
-    species:       pixie
-    skill_list_id: 195
+    id:         3926
+    species:    pixie
+    skill_list: pixie
     attributes:
       render:
         look:
@@ -3873,7 +3866,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -3904,9 +3897,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Ulla:
-    id:            4081
-    species:       humes
-    skill_list_id: 149
+    id:         4081
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -3931,10 +3924,10 @@ templates:
         type: [scripted]
 
   Ushumgal:
-    id:            6820
-    species:       sibilus
-    type:          [notorious]
-    skill_list_id: 803
+    id:         6820
+    species:    sibilus
+    type:       [notorious]
+    skill_list: kukulkan
     attributes:
       combat:
         skill: dagger
@@ -3955,9 +3948,9 @@ templates:
         type: [scripted]
 
   Vahi:
-    id:            4118
-    species:       scorpion
-    skill_list_id: 217
+    id:         4118
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         delay: 0
@@ -3975,7 +3968,7 @@ templates:
     id:            6239
     species:       quadav_s
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -4006,9 +3999,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Vulture:
-    id:            4266
-    species:       bird
-    skill_list_id: 55
+    id:         4266
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -4032,9 +4025,9 @@ templates:
         bird_egg:     0
 
   Walking_Sapling:
-    id:            4277
-    species:       sapling
-    skill_list_id: 216
+    id:         4277
+    species:    sapling
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -4061,9 +4054,9 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   War_Ajattara:
-    id:            4296
-    species:       ajattara
-    skill_list_id: 266
+    id:         4296
+    species:    ajattara
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -4081,9 +4074,9 @@ templates:
         type: [scripted]
 
   Waughroon_Heavyshell:
-    id:            4315
-    species:       quadav_s
-    skill_list_id: 202
+    id:         4315
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -4105,7 +4098,7 @@ templates:
     species:       zilant
     type:          [notorious]
     spell_list_id: 454
-    skill_list_id: 470
+    skill_list:    yilbegan
     title:         yilbegan_hideflayer
     attributes:
       combat:
@@ -4252,9 +4245,9 @@ templates:
             wyvern_skin:              0.5
 
   Young_Quadav_past:
-    id:            6236
-    species:       quadav_s
-    skill_list_id: 202
+    id:         6236
+    species:    quadav_s
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger

@@ -34,7 +34,7 @@ spellObject.onMobSpawn = function(mob)
     mob:addMod(xi.mod.ACC, 1000)
 
     -- Shantotto II attack type is suposed to be 'typeless physical, like requiescat WS.'
-    mob:setMobSkillAttack(1163)
+    mob:setMobSkillAttack(xi.mobSkillList.TRUST_SHANTOTTO_II_MELEE)
 
     -- TODO: Her regular attacks have a big range (distance from mob, not AoE)
 

@@ -17,7 +17,7 @@ local entity = {}
 -- Enter/Exit Flight Functions
 -----------------------------------
 local function enterFlight(mob)
-    mob:setMobSkillAttack(1146)
+    mob:setMobSkillAttack(xi.mobSkillList.KS99_WYRM_FLYING_ATTACK)
     mob:setMobMod(xi.mobMod.NO_MOVE, 1)
     mob:addStatusEffect(xi.effect.ALL_MISS, { power = 1, duration = 7200, origin = mob, icon = 0 })
     mob:setBehavior(bit.band(mob:getBehavior(), bit.bnot(xi.behavior.NO_TURN)))
@@ -25,7 +25,7 @@ local function enterFlight(mob)
 end
 
 local function exitFlight(mob)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setMobMod(xi.mobMod.NO_MOVE, 0)
     mob:useMobAbility(xi.mobSkill.TOUCHDOWN_1)
     mob:delStatusEffect(xi.effect.ALL_MISS)
@@ -127,7 +127,7 @@ entity.onMobSpawn = function(mob)
     mob:setBehavior(bit.bor(mob:getBehavior(), xi.behavior.NO_TURN))
     mob:setTP(3000)
     mob:setAnimationSub(0)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setLocalVar('forceFlight', 0)
 end
 

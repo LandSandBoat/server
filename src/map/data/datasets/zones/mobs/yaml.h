@@ -25,6 +25,8 @@
 #include "data/enums/allegiance.h"
 #include "data/enums/content.h"
 #include "data/enums/drop_rate.h"
+#include "data/enums/mob_skill.h"
+#include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/species.h"
@@ -87,7 +89,8 @@ struct Template
     std::optional<std::vector<yaml::EnumToken<xi::RoamFlag>>> roam;
     std::optional<std::vector<std::string>>                   spells;
     std::optional<uint16>                                     spell_list_id; // superseded by spells
-    std::optional<uint16>                                     skill_list_id; // TODO: Bring in actual skills rather than a global list
+    std::optional<std::vector<yaml::EnumToken<xi::MobSkill>>> skills;
+    std::optional<yaml::EnumToken<xi::MobSkillList>>          skill_list; // a list several mobs share
     std::optional<shared::MobAttributes>                      attributes;
     std::optional<Loot>                                       loot;
 
@@ -180,7 +183,8 @@ struct glz::json_schema<xi::data::datasets::zones::mobs::wire::Template>
     glz::schema roam{ .description = "Roaming behaviour flags. Defaults to an empty list.", .uniqueItems = true };
     glz::schema spells{ .description = "Spells this mob casts. Mutually exclusive with spell_list_id.", .uniqueItems = true };
     glz::schema spell_list_id{ .description = "Spell list id. Defaults 0, meaning none. Mutually exclusive with spells." };
-    glz::schema skill_list_id{ .description = "Mob skill list id. Defaults to 0, meaning none." };
+    glz::schema skills{ .description = "Mob skills this mob uses as TP moves, in order. Mutually exclusive with skill_list.", .uniqueItems = true };
+    glz::schema skill_list{ .description = "A list in data/mob_skill_lists.yaml, by name. Omitted means none. Mutually exclusive with skills." };
     glz::schema attributes{ .description = "Attribute overrides applied over the species chain. Same block families and species use." };
     glz::schema loot{ .description = "What this mob yields when killed, stolen from or despoiled." };
     glz::schema allegiance{ .description = "Who this mob fights for. Defaults to mob." };

@@ -9,7 +9,6 @@ templates:
     type:          [battlefield]
     roam:          [scripted]
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -38,7 +37,7 @@ templates:
     species:       hecteye
     type:          [battlefield]
     spell_list_id: 1
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -89,11 +88,11 @@ templates:
         hp: 4000
 
   Titan_Prime_HTBF:
-    id:            6954
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 321
+    id:           6954
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_titan_tbe
     attributes:
       combat:
         skill: great_axe
@@ -116,11 +115,11 @@ templates:
         type: [scripted]
 
   Titan_Prime_TBE:
-    id:            4644
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 321
+    id:           4644
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_titan_tbe
     attributes:
       combat:
         skill: great_axe
@@ -145,11 +144,13 @@ templates:
         hp: 8000
 
   Titan_Prime_TSTBE:
-    id:            7053
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 1181
+    id:           7053
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skills:
+      - rock_throw
+      - stone_ii
     attributes:
       combat:
         skill: great_axe
@@ -178,11 +179,11 @@ templates:
         hp: 700
 
   Titan_Prime_WTB:
-    id:            3931
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 2029
+    id:           3931
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_titan_wtb
     attributes:
       combat:
         skill: great_axe

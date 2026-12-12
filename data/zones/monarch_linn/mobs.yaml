@@ -6,7 +6,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -39,7 +38,7 @@ templates:
     species:       hippogryph
     type:          [notorious, battlefield]
     spell_list_id: 554
-    skill_list_id: 140
+    skill_list:    hippogryph
     attributes:
       combat:
         skill: dagger
@@ -93,7 +92,6 @@ templates:
     species:       byrgen
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -137,7 +135,6 @@ templates:
     species:       ungeweder
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 105
     attributes:
       combat:
         skill: club
@@ -156,10 +153,10 @@ templates:
         type: [scripted]
 
   Gullinkambi:
-    id:            6949
-    species:       roc
-    type:          [notorious, battlefield]
-    skill_list_id: 125
+    id:         6949
+    species:    roc
+    type:       [notorious, battlefield]
+    skill_list: giant_bird
     attributes:
       combat:
         skill: great_axe
@@ -177,10 +174,10 @@ templates:
         type: [scripted]
 
   Hamadryad:
-    id:            1885
-    species:       flytrap
-    type:          [battlefield]
-    skill_list_id: 114
+    id:         1885
+    species:    flytrap
+    type:       [battlefield]
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -199,10 +196,10 @@ templates:
         type: [scripted]
 
   Hotupuku:
-    id:            1992
-    species:       bugard
-    type:          [battlefield]
-    skill_list_id: 58
+    id:         1992
+    species:    bugard
+    type:       [battlefield]
+    skill_list: bugard
     attributes:
       combat:
         skill: axe
@@ -232,7 +229,7 @@ templates:
     species:       mammet
     type:          [notorious, battlefield]
     spell_list_id: 29
-    skill_list_id: 503
+    skill_list:    mammet
     attributes:
       combat:
         skill: great_sword
@@ -266,7 +263,7 @@ templates:
     species:       mammet
     type:          [battlefield]
     spell_list_id: 549
-    skill_list_id: 503
+    skill_list:    mammet
     attributes:
       combat:
         skill: great_sword
@@ -297,10 +294,10 @@ templates:
           item:   bottle_of_yellow_liquid
 
   Mammet_Master:
-    id:            2502
-    species:       mammet
-    type:          [battlefield]
-    skill_list_id: 503
+    id:         2502
+    species:    mammet
+    type:       [battlefield]
+    skill_list: mammet
     attributes:
       combat:
         skill: great_sword
@@ -321,7 +318,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious, battlefield]
     spell_list_id: 109
-    skill_list_id: 259
+    skill_list:    ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -350,7 +347,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious, battlefield]
     spell_list_id: 109
-    skill_list_id: 259
+    skill_list:    ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -372,10 +369,19 @@ templates:
         type: [scripted]
 
   Razon:
-    id:            3333
-    species:       cluster
-    type:          [battlefield]
-    skill_list_id: 69
+    id:      3333
+    species: cluster
+    type:    [battlefield]
+    skills:
+      - sling_bomb_1
+      - formation_attack_1
+      - refueling_1
+      - circle_of_flames_1
+      # - self_destruct_cluster_3
+      # - self_destruct_cluster_3_death
+      # - self_destruct_cluster_2
+      # - self_destruct_cluster_2_death
+      # - self_destruct_cluster_1_death
     attributes:
       combat:
         skill: axe
@@ -396,10 +402,10 @@ templates:
         hp: 2100
 
   Watch_Hippogryph:
-    id:            4304
-    species:       hippogryph
-    type:          [notorious, battlefield]
-    skill_list_id: 140
+    id:         4304
+    species:    hippogryph
+    type:       [notorious, battlefield]
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger

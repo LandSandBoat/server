@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <limits>
 #include <variant>
 
 #include "packets/char_status.h"
@@ -47,6 +48,7 @@
 #include "attackutils.h"
 #include "charutils.h"
 #include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/mob_skill_lists/dataset.h"
 #include "data/datasets/mob_skills/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
@@ -103,8 +105,22 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, std::vector<xi::MobSkill>>          g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
-xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
+HashMap<uint16, xi::data::MobSkillListData>         g_MobSkillLists;        // Mob skill lists from data/mob_skill_lists.yaml, then templates with their own skills
+uint16                                              g_NextMobSkillListId{}; // ID for the next template list, above every list in the file
+xi::data::AnimationLocks                            g_AnimationLocks;       // Caster lock per animation, for mob skills resolved when they finish
+
+auto findMobSkillList(const uint16 listId) -> const xi::data::MobSkillListData&
+{
+    static const xi::data::MobSkillListData empty{};
+
+    const auto it = g_MobSkillLists.find(listId);
+    if (it == g_MobSkillLists.end())
+    {
+        return empty;
+    }
+
+    return it->second;
+}
 
 } // namespace
 
@@ -280,13 +296,11 @@ void LoadMobSkillsList()
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    const auto rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    for (auto& list : xi::data::loadDataset<xi::data::datasets::mob_skill_lists::Dataset>().Lists)
     {
-        const auto skillListId = rset->get<uint16>("skill_list_id");
-        const auto skillId     = rset->get<xi::MobSkill>("mob_skill_id");
-
-        g_PMobSkillLists[skillListId].emplace_back(skillId);
+        const auto listId = std::to_underlying(list.Id);
+        g_MobSkillLists.emplace(listId, std::move(list));
+        g_NextMobSkillListId = std::max<uint16>(g_NextMobSkillListId, listId + 1);
     }
 }
 
@@ -519,7 +533,31 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
 
 auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
-    return g_PMobSkillLists[listId];
+    return findMobSkillList(listId).Skills;
+}
+
+// Temporary: shim for jug pet Ready abilities. Move to pet data when pets are migrated to YAML.
+auto GetMobSkillListAbilities(const uint16 listId) -> const std::vector<uint16>&
+{
+    return findMobSkillList(listId).Abilities;
+}
+
+// Gives a template's own skills a list ID, so the SKILL_LIST mob mod can point at them.
+// Only the main thread may call this: the main thread also reads the lists.
+auto AddMobSkillList(std::vector<xi::MobSkill> skills) -> uint16
+{
+    if (g_NextMobSkillListId == std::numeric_limits<uint16>::max())
+    {
+        ShowCritical("AddMobSkillList: no mob skill list IDs are left");
+        std::exit(-1);
+    }
+
+    const auto listId = g_NextMobSkillListId++;
+    g_MobSkillLists.emplace(listId, xi::data::MobSkillListData{
+                                        .Id     = static_cast<xi::MobSkillList>(listId),
+                                        .Skills = std::move(skills),
+                                    });
+    return listId;
 }
 
 auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>

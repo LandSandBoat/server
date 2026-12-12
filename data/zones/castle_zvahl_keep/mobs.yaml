@@ -7,7 +7,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 169
+    skill_list:    kindred_1
     title:         hellsbane
     attributes:
       combat:
@@ -42,11 +42,11 @@ templates:
           item:   scroll_of_aeroga_iii
 
   Baronet_Romwe:
-    id:            346
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 169
-    title:         hellsbane
+    id:         346
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_1
+    title:      hellsbane
     attributes:
       combat:
         skill: great_sword
@@ -82,7 +82,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 169
+    skill_list:    kindred_1
     title:         hellsbane
     attributes:
       combat:
@@ -124,7 +124,7 @@ templates:
     id:            932
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -161,7 +161,7 @@ templates:
     id:            988
     species:       kindred
     spell_list_id: 5
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: scythe
@@ -197,9 +197,9 @@ templates:
         demon_skull: 0
 
   Demon_Pawn:
-    id:            991
-    species:       kindred
-    skill_list_id: 169
+    id:         991
+    species:    kindred
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -231,7 +231,7 @@ templates:
     id:            995
     species:       kindred
     spell_list_id: 31
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -264,7 +264,7 @@ templates:
     id:            997
     species:       kindred
     spell_list_id: 21
-    skill_list_id: 169
+    skill_list:    kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -294,9 +294,9 @@ templates:
         demon_skull: 0
 
   Demons_Avatar:
-    id:            993
-    species:       carbuncle
-    skill_list_id: 34
+    id:         993
+    species:    carbuncle
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -315,7 +315,6 @@ templates:
     id:            994
     species:       dark_elemental
     spell_list_id: 5
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -334,9 +333,9 @@ templates:
         type: [scripted]
 
   Elder_Quadav:
-    id:            1192
-    species:       quadav
-    skill_list_id: 202
+    id:         1192
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -372,7 +371,7 @@ templates:
     id:            1207
     species:       quadav
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -411,7 +410,7 @@ templates:
     id:            1264
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -441,9 +440,9 @@ templates:
         ahriman_wing:            0
 
   Goblin_Bouncer:
-    id:            1641
-    species:       goblin
-    skill_list_id: 133
+    id:         1641
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -482,7 +481,7 @@ templates:
     id:            1654
     species:       goblin
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -525,9 +524,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hunter:
-    id:            1677
-    species:       goblin
-    skill_list_id: 133
+    id:         1677
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -564,9 +563,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Poacher:
-    id:            1701
-    species:       goblin
-    skill_list_id: 133
+    id:         1701
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -604,7 +603,7 @@ templates:
     id:            1705
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -639,9 +638,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Robber:
-    id:            1709
-    species:       goblin
-    skill_list_id: 133
+    id:         1709
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -676,9 +675,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Trader:
-    id:            1741
-    species:       goblin
-    skill_list_id: 133
+    id:         1741
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -715,9 +714,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bat:
-    id:            1720
-    species:       bat
-    skill_list_id: 46
+    id:         1720
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -735,9 +734,9 @@ templates:
         type: [scripted]
 
   Gold_Quadav:
-    id:            1753
-    species:       quadav
-    skill_list_id: 202
+    id:         1753
+    species:    quadav
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -776,7 +775,7 @@ templates:
     id:            2102
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -815,7 +814,7 @@ templates:
     id:            2738
     species:       ahriman
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: club
@@ -852,7 +851,7 @@ templates:
     id:            2795
     species:       quadav
     spell_list_id: 5
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: dagger
@@ -894,9 +893,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Orcish_Bowshooter:
-    id:            2997
-    species:       orc
-    skill_list_id: 189
+    id:         2997
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -930,9 +929,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Footsoldier:
-    id:            3014
-    species:       orc
-    skill_list_id: 189
+    id:         3014
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -967,9 +966,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Gladiator:
-    id:            3015
-    species:       orc
-    skill_list_id: 189
+    id:         3015
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1004,9 +1003,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Predator:
-    id:            3029
-    species:       orc
-    skill_list_id: 189
+    id:         3029
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1045,7 +1044,7 @@ templates:
     id:            3039
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1083,9 +1082,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Veteran:
-    id:            3041
-    species:       orc
-    skill_list_id: 189
+    id:         3041
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1123,7 +1122,7 @@ templates:
     id:            3043
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -1164,7 +1163,7 @@ templates:
     id:            3046
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1211,7 +1210,7 @@ templates:
     id:            3731
     species:       quadav
     spell_list_id: 21
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: axe
@@ -1248,7 +1247,7 @@ templates:
     id:            3769
     species:       quadav
     spell_list_id: 4
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1289,7 +1288,7 @@ templates:
     id:            3974
     species:       quadav
     spell_list_id: 20
-    skill_list_id: 202
+    skill_list:    quadav_3
     attributes:
       combat:
         skill: sword
@@ -1332,7 +1331,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 31
-    skill_list_id: 169
+    skill_list:    kindred_1
     title:         hellsbane
     attributes:
       combat:
@@ -1367,7 +1366,7 @@ templates:
     id:            4404
     species:       yagudo
     spell_list_id: 20
-    skill_list_id: 360
+    skill_list:    yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1406,7 +1405,7 @@ templates:
     id:            4410
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1443,7 +1442,7 @@ templates:
     id:            4413
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: dagger
@@ -1483,9 +1482,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Inquisitor:
-    id:            4427
-    species:       yagudo
-    skill_list_id: 270
+    id:         4427
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -1524,7 +1523,7 @@ templates:
     id:            4431
     species:       yagudo
     spell_list_id: 6
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1557,7 +1556,7 @@ templates:
     id:            4445
     species:       yagudo
     spell_list_id: 21
-    skill_list_id: 270
+    skill_list:    yagudo
     attributes:
       combat:
         skill: axe
@@ -1589,9 +1588,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Sentinel:
-    id:            4450
-    species:       yagudo
-    skill_list_id: 270
+    id:         4450
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -1628,9 +1627,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Zealot:
-    id:            4461
-    species:       yagudo
-    skill_list_id: 270
+    id:         4461
+    species:    yagudo
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand

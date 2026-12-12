@@ -3,10 +3,10 @@
 templates:
 
   Acolnahuacatl:
-    id:            5858
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 32
+    id:         5858
+    species:    coeurl
+    type:       [notorious]
+    skill_list: acolnahuacatl
     attributes:
       combat:
         skill: dagger
@@ -33,9 +33,9 @@ templates:
     content: wotg
 
   Anemone:
-    id:            136
-    species:       morbol
-    skill_list_id: 186
+    id:         136
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -69,9 +69,9 @@ templates:
       steal: malboro_vine
 
   Big_Jaw:
-    id:            5123
-    species:       pugil
-    skill_list_id: 197
+    id:         5123
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -96,10 +96,10 @@ templates:
         handful_of_fish_scales:  0
 
   Bisque-heeled_Sunberry:
-    id:            423
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 243
+    id:         423
+    species:    tonberry
+    type:       [notorious]
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -125,10 +125,10 @@ templates:
           item:   rancor_handle
 
   Bright-handed_Kunberry:
-    id:            532
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 243
+    id:         532
+    species:    tonberry
+    type:       [notorious]
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -154,11 +154,11 @@ templates:
           item:   resentment_cape
 
   Clipper_fished:
-    id:            6765
-    display_name:  Clipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           6765
+    display_name: Clipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -192,10 +192,10 @@ templates:
         crab_shell:              0
 
   Edacious_Opo-opo:
-    id:            1174
-    species:       opo_opo
-    type:          [notorious]
-    skill_list_id: 188
+    id:         1174
+    species:    opo_opo
+    type:       [notorious]
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -225,7 +225,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -255,9 +254,9 @@ templates:
           item:   fire_cluster
 
   Goblin_Bouncer:
-    id:            1641
-    species:       goblin
-    skill_list_id: 133
+    id:         1641
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -289,10 +288,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_jungle:
-    id:            6659
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6659
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -323,9 +322,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hunter:
-    id:            1677
-    species:       goblin
-    skill_list_id: 133
+    id:         1677
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -358,9 +357,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Pathfinder:
-    id:            1694
-    species:       goblin
-    skill_list_id: 133
+    id:         1694
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -395,9 +394,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Poacher:
-    id:            1701
-    species:       goblin
-    skill_list_id: 133
+    id:         1701
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -433,7 +432,7 @@ templates:
     id:            1705
     species:       armored_goblin
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -472,9 +471,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Robber:
-    id:            1709
-    species:       goblin
-    skill_list_id: 133
+    id:         1709
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -510,7 +509,7 @@ templates:
     id:            1710
     species:       goblin
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -543,9 +542,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -575,9 +574,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Trader:
-    id:            1741
-    species:       goblin
-    skill_list_id: 133
+    id:         1741
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -610,9 +609,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Bee_jungle:
-    id:            6303
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         6303
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -629,11 +628,11 @@ templates:
         type: [scripted]
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -684,10 +683,10 @@ templates:
     content: wotg
 
   Hobgoblin_Beastmaster:
-    id:            1971
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1971
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -710,7 +709,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: club
@@ -733,7 +732,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: sword
@@ -751,10 +750,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Ranger:
-    id:            1978
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1978
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -777,7 +776,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: dagger
@@ -795,10 +794,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Thief:
-    id:            1980
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1980
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -817,10 +816,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Warrior:
-    id:            1983
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1983
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -842,7 +841,7 @@ templates:
     species:       goblin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 133
+    skill_list:    goblin
     attributes:
       combat:
         skill: staff
@@ -861,10 +860,10 @@ templates:
         type: [scripted]
 
   Kappa_Akuso:
-    id:            2186
-    species:       blue_sahagin
-    type:          [notorious]
-    skill_list_id: 213
+    id:         2186
+    species:    blue_sahagin
+    type:       [notorious]
+    skill_list: sahagin
     attributes:
       combat:
         skill: staff
@@ -890,7 +889,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -915,7 +914,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -938,9 +937,9 @@ templates:
         mp: 5900
 
   Kedgebelly_Kate:
-    id:            2201
-    species:       morbol
-    skill_list_id: 186
+    id:         2201
+    species:    morbol
+    skill_list: morbol
     attributes:
       render:
         look:
@@ -958,11 +957,11 @@ templates:
         base_damage_multiplier: 150
 
   Makara_fished:
-    id:            6779
-    display_name:  Makara
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6779
+    display_name: Makara
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -984,9 +983,9 @@ templates:
         handful_of_fish_scales:  0
 
   Master_Coeurl:
-    id:            2585
-    species:       coeurl
-    skill_list_id: 71
+    id:         2585
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -1019,7 +1018,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1042,7 +1041,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1065,7 +1064,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1084,10 +1083,10 @@ templates:
         type: [scripted]
 
   Noctonberry_Thief:
-    id:            2902
-    species:       tonberry
-    type:          [notorious]
-    skill_list_id: 243
+    id:         2902
+    species:    tonberry
+    type:       [notorious]
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1106,10 +1105,11 @@ templates:
         type: [scripted]
 
   Powderer_Penny:
-    id:            5856
-    species:       yellow_bee
-    type:          [notorious]
-    skill_list_id: 311
+    id:      5856
+    species: yellow_bee
+    type:    [notorious]
+    skills:
+      - pollen
     attributes:
       combat:
         skill: dagger
@@ -1135,9 +1135,9 @@ templates:
     content: wotg
 
   Puroboros:
-    id:            3232
-    species:       bomb
-    skill_list_id: 56
+    id:         3232
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1166,7 +1166,7 @@ templates:
     id:            3950
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1206,9 +1206,9 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Creeper:
-    id:            3951
-    species:       tonberry
-    skill_list_id: 243
+    id:         3951
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1240,10 +1240,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Creeper_2:
-    id:            3951
-    display_name:  Tonberry_Creeper
-    species:       tonberry
-    skill_list_id: 243
+    id:           3951
+    display_name: Tonberry_Creeper
+    species:      tonberry
+    skill_list:   tonberry
     attributes:
       combat:
         skill: dagger
@@ -1271,7 +1271,7 @@ templates:
     id:            3954
     species:       tonberry
     spell_list_id: 7
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -1297,7 +1297,7 @@ templates:
     id:            3956
     species:       tonberry
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1335,7 +1335,7 @@ templates:
     display_name:  Tonberry_Harasser
     species:       tonberry
     spell_list_id: 32
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1372,7 +1372,7 @@ templates:
     id:            3958
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1410,7 +1410,7 @@ templates:
     display_name:  Tonberry_Hexer
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1439,7 +1439,7 @@ templates:
     display_name:  Tonberry_Hexer
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1476,7 +1476,7 @@ templates:
     id:            3960
     species:       tonberry
     spell_list_id: 21
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1512,9 +1512,9 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Shadower:
-    id:            3966
-    species:       tonberry
-    skill_list_id: 243
+    id:         3966
+    species:    tonberry
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1548,10 +1548,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberrys_Avatar:
-    id:            3970
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         3970
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -1572,7 +1572,6 @@ templates:
     species:       fire_elemental
     type:          [called]
     spell_list_id: 21
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -1592,10 +1591,10 @@ templates:
         type: [scripted]
 
   Vepar:
-    id:            4220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         4220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1620,7 +1619,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -1650,9 +1648,9 @@ templates:
           item:   water_cluster
 
   White_Lizard:
-    id:            4334
-    species:       ash_lizard
-    skill_list_id: 174
+    id:         4334
+    species:    ash_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1685,10 +1683,10 @@ templates:
         lizard_egg:  0
 
   Woodland_Sage:
-    id:            4361
-    species:       treant
-    type:          [notorious]
-    skill_list_id: 245
+    id:         4361
+    species:    treant
+    type:       [notorious]
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1731,9 +1729,9 @@ templates:
             petrified_log: 30
 
   Worker_Crawler:
-    id:            4375
-    species:       crawler
-    skill_list_id: 79
+    id:         4375
+    species:    crawler
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1761,9 +1759,9 @@ templates:
         crawler_egg:             0
 
   Yhoator_Mandragora:
-    id:            4470
-    species:       mandragora
-    skill_list_id: 178
+    id:         4470
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1790,9 +1788,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Yhoator_Wasp:
-    id:            4471
-    species:       yellow_bee
-    skill_list_id: 48
+    id:         4471
+    species:    yellow_bee
+    skill_list: bee
     attributes:
       combat:
         skill: dagger
@@ -1825,9 +1823,9 @@ templates:
         pot_of_honey:  0
 
   Young_Opo-opo:
-    id:            4476
-    species:       opo_opo
-    skill_list_id: 188
+    id:         4476
+    species:    opo_opo
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe

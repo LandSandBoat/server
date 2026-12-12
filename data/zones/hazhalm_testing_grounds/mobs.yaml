@@ -7,7 +7,7 @@ templates:
     species:       corse
     type:          [notorious, battlefield]
     spell_list_id: 537
-    skill_list_id: 2046
+    skill_list:    andhrimnir
     attributes:
       combat:
         skill: staff
@@ -33,10 +33,10 @@ templates:
         hp: 85000
 
   Angantyr:
-    id:            137
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:         137
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -65,7 +65,7 @@ templates:
     species:       red_poroggo
     type:          [notorious, battlefield]
     spell_list_id: 540
-    skill_list_id: 2053
+    skill_list:    ariri_samariri
     attributes:
       combat:
         skill: axe
@@ -101,10 +101,10 @@ templates:
         hp: 95000
 
   Audhumbla:
-    id:            283
-    species:       buffalo
-    type:          [notorious]
-    skill_list_id: 57
+    id:         283
+    species:    buffalo
+    type:       [notorious]
+    skill_list: buffalo
     attributes:
       combat:
         skill: axe
@@ -134,7 +134,7 @@ templates:
     species:       ephramadian
     type:          [notorious, battlefield]
     spell_list_id: 538
-    skill_list_id: 234
+    skill_list:    soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -156,10 +156,10 @@ templates:
         hp: 77000
 
   Barri:
-    id:            351
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:         351
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -184,10 +184,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Battlemite:
-    id:            367
-    species:       diremite
-    type:          [notorious]
-    skill_list_id: 81
+    id:         367
+    species:    diremite
+    type:       [notorious]
+    skill_list: diremite
     attributes:
       combat:
         skill: axe
@@ -219,7 +219,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 533
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: staff
@@ -251,7 +251,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 534
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: sword
@@ -277,11 +277,11 @@ templates:
           item:   page_from_balrahns_reflections
 
   Berserkr_war:
-    id:            397
-    display_name:  Berserkr
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:           397
+    display_name: Berserkr
+    species:      kindred
+    type:         [notorious]
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: axe
@@ -310,7 +310,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -336,10 +336,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Brunhilde:
-    id:            547
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         547
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -361,10 +361,10 @@ templates:
         hp: 12500
 
   Bugard-X:
-    id:            558
-    species:       bugard
-    type:          [notorious]
-    skill_list_id: 58
+    id:         558
+    species:    bugard
+    type:       [notorious]
+    skill_list: bugard
     attributes:
       combat:
         skill: axe
@@ -394,7 +394,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_axe
@@ -420,11 +420,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Chigoe_einherjar:
-    id:            7074
-    display_name:  Chigoe
-    species:       chigoe
-    type:          [notorious]
-    skill_list_id: 64
+    id:           7074
+    display_name: Chigoe
+    species:      chigoe
+    type:         [notorious]
     attributes:
       combat:
         skill: dagger
@@ -451,10 +450,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Corrupt_Einherjar:
-    id:            800
-    species:       taurus
-    type:          [notorious]
-    skill_list_id: 240
+    id:         800
+    species:    taurus
+    type:       [notorious]
+    skill_list: tauri
     attributes:
       combat:
         skill: scythe
@@ -488,7 +487,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 522
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -519,7 +518,7 @@ templates:
     species:       bhoot
     type:          [notorious]
     spell_list_id: 522
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -563,7 +562,6 @@ templates:
     species:       dark_elemental
     type:          [notorious]
     spell_list_id: 523
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -590,10 +588,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Dendainsonne:
-    id:            998
-    species:       behemoth
-    type:          [notorious, battlefield]
-    skill_list_id: 51
+    id:         998
+    species:    behemoth
+    type:       [notorious, battlefield]
+    skill_list: behemoth
     attributes:
       combat:
         skill: great_axe
@@ -617,10 +615,9 @@ templates:
         hp: 70000
 
   Djigga:
-    id:            1071
-    species:       djigga
-    type:          [notorious]
-    skill_list_id: 64
+    id:      1071
+    species: djigga
+    type:    [notorious]
     attributes:
       combat:
         skill: dagger
@@ -646,11 +643,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Djigga_2:
-    id:            1071
-    display_name:  Djigga
-    species:       djigga
-    type:          [notorious]
-    skill_list_id: 64
+    id:           1071
+    display_name: Djigga
+    species:      djigga
+    type:         [notorious]
     attributes:
       combat:
         skill: dagger
@@ -672,10 +668,10 @@ templates:
         hp: 900
 
   Einherjar_Brei:
-    id:            1187
-    species:       slime
-    type:          [notorious]
-    skill_list_id: 229
+    id:         1187
+    species:    slime
+    type:       [notorious]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -705,7 +701,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 524
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -734,7 +730,7 @@ templates:
     species:       green_poroggo
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -760,10 +756,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Flames_of_Muspelheim:
-    id:            1356
-    species:       cluster
-    type:          [notorious]
-    skill_list_id: 68
+    id:         1356
+    species:    cluster
+    type:       [notorious]
+    skill_list: cluster_1
     attributes:
       combat:
         skill: axe
@@ -787,10 +783,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Freke:
-    id:            1422
-    species:       cerberus
-    type:          [notorious, battlefield]
-    skill_list_id: 2051
+    id:         1422
+    species:    cerberus
+    type:       [notorious, battlefield]
+    skill_list: freke
     attributes:
       combat:
         skill: scythe
@@ -822,10 +818,10 @@ templates:
         hp: 80000
 
   Gardsvor:
-    id:            1459
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 236
+    id:         1459
+    species:    spider
+    type:       [notorious]
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -850,10 +846,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Gerhilde:
-    id:            1499
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         1499
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -874,10 +870,10 @@ templates:
         hp: 12500
 
   Gorgimera:
-    id:            1769
-    species:       khimaira
-    type:          [notorious, battlefield]
-    skill_list_id: 2050
+    id:         1769
+    species:    khimaira
+    type:       [notorious, battlefield]
+    skill_list: gorgimera
     attributes:
       combat:
         skill: scythe
@@ -902,10 +898,10 @@ templates:
         hp: 98000
 
   Grimgerde:
-    id:            1815
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         1815
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -930,7 +926,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_axe
@@ -959,7 +955,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: scythe
@@ -984,10 +980,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hafgygr:
-    id:            1873
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         1873
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -1013,10 +1009,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hakenmann:
-    id:            1876
-    species:       orobon
-    type:          [notorious, battlefield]
-    skill_list_id: 191
+    id:         1876
+    species:    orobon
+    type:       [notorious, battlefield]
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -1037,10 +1033,12 @@ templates:
         hp: 105000
 
   Hazhalm_Bat:
-    id:            1905
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 2032
+    id:      1905
+    species: bat
+    type:    [notorious]
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
     attributes:
       combat:
         skill: axe
@@ -1065,10 +1063,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hazhalm_Bats:
-    id:            1906
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 47
+    id:         1906
+    species:    bat
+    type:       [notorious]
+    skill_list: bats
     attributes:
       combat:
         skill: axe
@@ -1093,10 +1091,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hazhalm_Leech:
-    id:            1907
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         1907
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1148,7 +1146,7 @@ templates:
     species:       valkyr
     type:          [called, battlefield]
     spell_list_id: 4
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -1169,10 +1167,10 @@ templates:
         hp: 12500
 
   Hervarth:
-    id:            1936
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:         1936
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -1197,10 +1195,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hildesvini:
-    id:            1944
-    species:       marid
-    type:          [notorious, battlefield]
-    skill_list_id: 180
+    id:         1944
+    species:    marid
+    type:       [notorious, battlefield]
+    skill_list: marid_1
     attributes:
       combat:
         skill: scythe
@@ -1222,10 +1220,14 @@ templates:
         hp: 95000
 
   Himinrjot:
-    id:            1957
-    species:       buffalo
-    type:          [notorious, battlefield]
-    skill_list_id: 2042
+    id:      1957
+    species: buffalo
+    type:    [notorious, battlefield]
+    skills:
+      - rampant_gnaw
+      - big_horn
+      - rabid_dance
+      - lowing
     attributes:
       combat:
         skill: great_axe
@@ -1252,7 +1254,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_axe
@@ -1278,10 +1280,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hraesvelg:
-    id:            1996
-    species:       manticore
-    type:          [notorious, battlefield]
-    skill_list_id: 179
+    id:         1996
+    species:    manticore
+    type:       [notorious, battlefield]
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -1307,7 +1309,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -1333,10 +1335,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Hrungnir:
-    id:            1999
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 2047
+    id:         1999
+    species:    golem
+    type:       [notorious, battlefield]
+    skill_list: hrungnir
     attributes:
       combat:
         skill: club
@@ -1358,11 +1360,19 @@ templates:
         hp: 53000
 
   Hrungnir_clone:
-    id:            7086
-    display_name:  Hrungnir
-    species:       golem
-    type:          [notorious, battlefield]
-    skill_list_id: 2048
+    id:           7086
+    display_name: Hrungnir
+    species:      golem
+    type:         [notorious, battlefield]
+    skills:
+      - crystal_shield_2
+      - heavy_strike_2
+      - crystal_rain_2
+      - crystal_weapon_fire_2
+      - crystal_weapon_stone_2
+      - crystal_weapon_water_2
+      - crystal_weapon_wind_2
+      - thunder_break_2129
     attributes:
       combat:
         skill: club
@@ -1439,7 +1449,7 @@ templates:
     species:       bhoot
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: staff
@@ -1465,10 +1475,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Infected_Wamoura:
-    id:            2076
-    species:       wamoura
-    type:          [notorious]
-    skill_list_id: 253
+    id:         2076
+    species:    wamoura
+    type:       [notorious]
+    skill_list: wamoura
     attributes:
       combat:
         skill: scythe
@@ -1497,7 +1507,7 @@ templates:
     species:       flan
     type:          [notorious]
     spell_list_id: 530
-    skill_list_id: 112
+    skill_list:    flan
     attributes:
       combat:
         skill: staff
@@ -1532,7 +1542,7 @@ templates:
     species:       bomb
     type:          [notorious]
     spell_list_id: 529
-    skill_list_id: 2039
+    skill_list:    logi
     attributes:
       combat:
         skill: staff
@@ -1563,7 +1573,7 @@ templates:
     species:       bomb
     type:          [notorious]
     spell_list_id: 529
-    skill_list_id: 2039
+    skill_list:    logi
     attributes:
       combat:
         skill: staff
@@ -1589,10 +1599,15 @@ templates:
           item:   page_from_balrahns_reflections
 
   Manticore-X:
-    id:            2555
-    species:       manticore
-    type:          [notorious]
-    skill_list_id: 2038
+    id:      2555
+    species: manticore
+    type:    [notorious]
+    skills:
+      - tail_swing_1
+      - tail_smash_1
+      - heat_breath_1
+      - great_sandstorm_1
+      - great_whirlwind_1
     attributes:
       combat:
         skill: scythe
@@ -1622,7 +1637,7 @@ templates:
     species:       ahriman
     type:          [notorious]
     spell_list_id: 531
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: staff
@@ -1648,10 +1663,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Marid-X:
-    id:            2563
-    species:       marid
-    type:          [notorious]
-    skill_list_id: 180
+    id:         2563
+    species:    marid
+    type:       [notorious]
+    skill_list: marid_1
     attributes:
       combat:
         skill: scythe
@@ -1680,7 +1695,7 @@ templates:
     species:       flan
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2052
+    skill_list:    mokkuralfi
     attributes:
       combat:
         skill: staff
@@ -1707,10 +1722,10 @@ templates:
         hp: 95000
 
   Morbol_Emperor:
-    id:            2744
-    species:       morbol
-    type:          [notorious, battlefield]
-    skill_list_id: 2044
+    id:         2744
+    species:    morbol
+    type:       [notorious, battlefield]
+    skill_list: morbol_toau
     attributes:
       combat:
         skill: scythe
@@ -1736,7 +1751,7 @@ templates:
     species:       dvergr
     type:          [notorious, battlefield]
     spell_list_id: 541
-    skill_list_id: 90
+    skill_list:    dvergr
     attributes:
       combat:
         skill: staff
@@ -1831,10 +1846,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Nihhus:
-    id:            2879
-    species:       wivre
-    type:          [notorious, battlefield]
-    skill_list_id: 2045
+    id:         2879
+    species:    wivre
+    type:       [notorious, battlefield]
+    skill_list: nihhus
     attributes:
       combat:
         skill: axe
@@ -1858,7 +1873,6 @@ templates:
     species:       odin
     type:          [battlefield]
     spell_list_id: 5
-    skill_list_id: 41
     attributes:
       combat:
         skill: hand_to_hand
@@ -1895,7 +1909,7 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 527
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -1928,7 +1942,7 @@ templates:
     species:       imp
     type:          [notorious]
     spell_list_id: 527
-    skill_list_id: 165
+    skill_list:    imp
     attributes:
       combat:
         skill: scythe
@@ -1957,10 +1971,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Ormr:
-    id:            3054
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2034
+    id:      3054
+    species: dragon
+    type:    [notorious]
+    skills:
+      - flame_breath
+      - body_slam
+      - chaos_blade
+      - voidsong_1
     attributes:
       combat:
         skill: staff
@@ -1988,7 +2006,7 @@ templates:
     species:       valkyr
     type:          [called, battlefield]
     spell_list_id: 4
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -2013,7 +2031,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: great_axe
@@ -2039,10 +2057,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Rossweisse:
-    id:            3394
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         3394
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2063,11 +2081,11 @@ templates:
         hp: 12500
 
   Rossweisse_Large:
-    id:            7270
-    display_name:  Rossweisse
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:           7270
+    display_name: Rossweisse
+    species:      valkyr
+    type:         [called, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2093,7 +2111,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 525
-    skill_list_id: 2033
+    skill_list:    rotting_huskarl
     attributes:
       combat:
         skill: scythe
@@ -2124,7 +2142,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 526
-    skill_list_id: 2033
+    skill_list:    rotting_huskarl
     attributes:
       combat:
         skill: sword
@@ -2150,11 +2168,11 @@ templates:
           item:   page_from_balrahns_reflections
 
   Rotting_Huskarl_thf:
-    id:            7078
-    display_name:  Rotting_Huskarl
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 2033
+    id:           7078
+    display_name: Rotting_Huskarl
+    species:      skeleton
+    type:         [notorious]
+    skill_list:   rotting_huskarl
     attributes:
       combat:
         skill: dagger
@@ -2180,11 +2198,11 @@ templates:
           item:   page_from_balrahns_reflections
 
   Rotting_Huskarl_war:
-    id:            3397
-    display_name:  Rotting_Huskarl
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 2033
+    id:           3397
+    display_name: Rotting_Huskarl
+    species:      skeleton
+    type:         [notorious]
+    skill_list:   rotting_huskarl
     attributes:
       combat:
         skill: club
@@ -2233,10 +2251,10 @@ templates:
         hp: 5250
 
   Schwertleite:
-    id:            3499
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         3499
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2257,11 +2275,11 @@ templates:
         hp: 12500
 
   Schwertleite_Large:
-    id:            7271
-    display_name:  Schwertleite
-    species:       fomor
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:           7271
+    display_name: Schwertleite
+    species:      fomor
+    type:         [called, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2282,10 +2300,10 @@ templates:
         hp: 12500
 
   Siegrune:
-    id:            3622
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         3622
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2306,11 +2324,11 @@ templates:
         hp: 12500
 
   Siegrune_Large:
-    id:            7269
-    display_name:  Siegrune
-    species:       fomor
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:           7269
+    display_name: Siegrune
+    species:      fomor
+    type:         [called, battlefield]
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2331,10 +2349,10 @@ templates:
         hp: 12500
 
   Sjokrakjen:
-    id:            3641
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         3641
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -2366,7 +2384,6 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 532
-    skill_list_id: 2040
     attributes:
       combat:
         skill: axe
@@ -2393,10 +2410,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Stoorworm:
-    id:            3782
-    species:       hydra
-    type:          [notorious, battlefield]
-    skill_list_id: 164
+    id:         3782
+    species:    hydra
+    type:       [notorious, battlefield]
+    skill_list: hydra
     attributes:
       combat:
         skill: scythe
@@ -2439,10 +2456,10 @@ templates:
         hp: 82000
 
   Tanngrisnir:
-    id:            3842
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2049
+    id:         3842
+    species:    dragon
+    type:       [notorious, battlefield]
+    skill_list: tanngrisnir
     attributes:
       combat:
         skill: staff
@@ -2467,7 +2484,7 @@ templates:
     species:       kindred
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 358
+    skill_list:    kindred_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -2493,10 +2510,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Tyrfing:
-    id:            4069
-    species:       kindred
-    type:          [notorious]
-    skill_list_id: 358
+    id:         4069
+    species:    kindred
+    type:       [notorious]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -2521,10 +2538,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Utgarth_Bat:
-    id:            4109
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         4109
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: axe
@@ -2549,10 +2566,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Utgarth_Bats:
-    id:            4110
-    species:       flock_bat
-    type:          [notorious]
-    skill_list_id: 2036
+    id:      4110
+    species: flock_bat
+    type:    [notorious]
+    skills:
+      - sonic_boom_1
+      - jet_stream_1
+      - slipstream_1
+      - turbulence_1
     attributes:
       combat:
         skill: axe
@@ -2577,10 +2598,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Utgarth_Leech:
-    id:            4111
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         4111
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -2605,10 +2626,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Vampyr_Bats:
-    id:            4128
-    species:       flock_bat
-    type:          [notorious]
-    skill_list_id: 47
+    id:         4128
+    species:    flock_bat
+    type:       [notorious]
+    skill_list: bats
     attributes:
       combat:
         skill: axe
@@ -2627,10 +2648,10 @@ templates:
         hp: 6000
 
   Vampyr_Dog:
-    id:            4129
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         4129
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -2659,7 +2680,7 @@ templates:
     species:       vampyr
     type:          [notorious, battlefield]
     spell_list_id: 542
-    skill_list_id: 2054
+    skill_list:    vampyr_jarl
     attributes:
       combat:
         skill: scythe
@@ -2681,10 +2702,10 @@ templates:
         hp: 50000
 
   Vampyr_Wolf:
-    id:            4131
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         4131
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -2708,7 +2729,7 @@ templates:
     species:       draugar
     type:          [notorious]
     spell_list_id: 536
-    skill_list_id: 88
+    skill_list:    bloody_bones_1
     attributes:
       combat:
         skill: staff
@@ -2742,7 +2763,7 @@ templates:
     species:       draugar
     type:          [notorious]
     spell_list_id: 535
-    skill_list_id: 88
+    skill_list:    bloody_bones_1
     attributes:
       combat:
         skill: sword
@@ -2771,11 +2792,11 @@ templates:
           item:   page_from_balrahns_reflections
 
   Vanquished_Einherjar_thf:
-    id:            7084
-    display_name:  Vanquished_Einherjar
-    species:       draugar
-    type:          [notorious]
-    skill_list_id: 88
+    id:           7084
+    display_name: Vanquished_Einherjar
+    species:      draugar
+    type:         [notorious]
+    skill_list:   bloody_bones_1
     attributes:
       combat:
         skill: polearm
@@ -2808,7 +2829,9 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 528
-    skill_list_id: 2037
+    skills:
+      - death_ray
+      - hex_eye # Hex Ray
     attributes:
       combat:
         skill: staff
@@ -2835,10 +2858,10 @@ templates:
           item:   page_from_balrahns_reflections
 
   Waltraute:
-    id:            4279
-    species:       valkyr
-    type:          [called, battlefield]
-    skill_list_id: 115
+    id:         4279
+    species:    valkyr
+    type:       [called, battlefield]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -2859,10 +2882,10 @@ templates:
         hp: 12500
 
   Winebibber:
-    id:            4352
-    species:       clot
-    type:          [notorious]
-    skill_list_id: 66
+    id:         4352
+    species:    clot
+    type:       [notorious]
+    skill_list: clot
     attributes:
       combat:
         skill: axe
@@ -2904,10 +2927,14 @@ templates:
           item:   page_from_balrahns_reflections
 
   Wivre-X:
-    id:            4356
-    species:       wivre
-    type:          [notorious]
-    skill_list_id: 2035
+    id:      4356
+    species: wivre
+    type:    [notorious]
+    skills:
+      - batterhorn_2099
+      - demoralizing_roar
+      - boiling_blood
+      - granite_skin_2103
     attributes:
       combat:
         skill: axe

@@ -6,7 +6,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -35,10 +34,10 @@ templates:
           item:   wind_cluster
 
   Bisa:
-    id:            4718
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         4718
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -58,10 +57,10 @@ templates:
         mp: 5000
 
   Brigandish_Blade:
-    id:            531
-    species:       evil_weapon
-    type:          [notorious]
-    skill_list_id: 110
+    id:         531
+    species:    evil_weapon
+    type:       [notorious]
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: axe
@@ -91,10 +90,10 @@ templates:
       steal: buccaneers_knife
 
   Caretaker:
-    id:            638
-    species:       doll
-    type:          [called]
-    skill_list_id: 85
+    id:         638
+    species:    doll
+    type:       [called]
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -118,9 +117,9 @@ templates:
           item:   vial_of_mercury
 
   Detector:
-    id:            1013
-    species:       spheroid
-    skill_list_id: 235
+    id:         1013
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: scythe
@@ -148,7 +147,7 @@ templates:
     id:            1144
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -188,7 +187,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -217,9 +215,9 @@ templates:
           item:   earth_cluster
 
   Enkidu:
-    id:            1234
-    species:       golem
-    skill_list_id: 135
+    id:         1234
+    species:    golem
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -252,7 +250,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -284,7 +281,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -313,10 +309,10 @@ templates:
           item:   ice_cluster
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -348,7 +344,7 @@ templates:
     id:            2792
     species:       evil_weapon
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list:    evil_weapon
     attributes:
       combat:
         skill: sword
@@ -371,9 +367,9 @@ templates:
           item:   velugannon_coffer_key
 
   Ornamental_Weapon:
-    id:            3056
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         3056
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: axe
@@ -399,7 +395,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -439,7 +435,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -468,10 +463,10 @@ templates:
           item:   lightning_cluster
 
   Trna:
-    id:            4717
-    species:       skeleton
-    type:          [notorious]
-    skill_list_id: 227
+    id:         4717
+    species:    skeleton
+    type:       [notorious]
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -491,10 +486,10 @@ templates:
         mp: 5000
 
   Uptala:
-    id:            4719
-    species:       white_naraka
-    type:          [notorious]
-    skill_list_id: 472
+    id:         4719
+    species:    white_naraka
+    type:       [notorious]
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -521,7 +516,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -550,10 +544,10 @@ templates:
           item:   water_cluster
 
   Zipacna:
-    id:            4504
-    species:       golem
-    type:          [notorious]
-    skill_list_id: 135
+    id:         4504
+    species:    golem
+    type:       [notorious]
+    skill_list: golem
     attributes:
       combat:
         skill: club

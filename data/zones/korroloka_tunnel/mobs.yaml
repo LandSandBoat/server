@@ -6,7 +6,7 @@ templates:
     id:            485
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -33,10 +33,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Cargo_Crab_Colin:
-    id:            639
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 77
+    id:         639
+    species:    crab
+    type:       [notorious]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -67,9 +67,9 @@ templates:
           item:   nadrs
 
   Clipper:
-    id:            743
-    species:       crab
-    skill_list_id: 77
+    id:         743
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -94,10 +94,10 @@ templates:
         crab_shell:              0
 
   Combat_KT:
-    id:            771
-    display_name:  Combat
-    species:       bat
-    skill_list_id: 46
+    id:           771
+    display_name: Combat
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -128,7 +128,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: staff
@@ -181,10 +181,10 @@ templates:
         type: [scripted]
 
   Falcatus_Aranei:
-    id:            1282
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 236
+    id:         1282
+    species:    spider
+    type:       [notorious]
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -213,9 +213,9 @@ templates:
           item:   webcutter
 
   Gigas_Foreman:
-    id:            1563
-    species:       gigas
-    skill_list_id: 126
+    id:         1563
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -249,9 +249,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Stonecarrier:
-    id:            1586
-    species:       gigas
-    skill_list_id: 126
+    id:         1586
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -284,9 +284,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Stonegrinder:
-    id:            1587
-    species:       gigas
-    skill_list_id: 127
+    id:         1587
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -321,9 +321,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigas_Stonemason:
-    id:            1588
-    species:       gigas
-    skill_list_id: 127
+    id:         1588
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -357,9 +357,9 @@ templates:
         square_of_wool_cloth: 0
 
   Gigass_Spider:
-    id:            1593
-    species:       spider
-    skill_list_id: 236
+    id:         1593
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -398,10 +398,10 @@ templates:
         type: [scripted]
 
   Goblin_Bounty_Hunter:
-    id:            1642
-    species:       armored_goblin
-    roam:          [scripted]
-    skill_list_id: 133
+    id:         1642
+    species:    armored_goblin
+    roam:       [scripted]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -432,10 +432,10 @@ templates:
         goblin_mushpot:            0
 
   Greater_Pugil_KT_GM:
-    id:            1797
-    display_name:  Greater_Pugil
-    species:       pugil
-    skill_list_id: 197
+    id:           1797
+    display_name: Greater_Pugil
+    species:      pugil
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -460,11 +460,11 @@ templates:
         handful_of_fish_scales:  0
 
   Greater_Pugil_fished:
-    id:            5868
-    display_name:  Greater_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           5868
+    display_name: Greater_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -489,9 +489,9 @@ templates:
         handful_of_fish_scales:  0
 
   Huge_Spider:
-    id:            2002
-    species:       spider
-    skill_list_id: 236
+    id:         2002
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -516,10 +516,10 @@ templates:
         spider_web:              0
 
   Jammer_Leech:
-    id:            2141
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         2141
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -537,9 +537,9 @@ templates:
         respawn: 1800
 
   Jelly_KT_GM:
-    id:            2146
-    species:       slime
-    skill_list_id: 229
+    id:         2146
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -566,10 +566,10 @@ templates:
         vial_of_slime_oil: 0
 
   Korroloka_Leech:
-    id:            2283
-    species:       leech
-    type:          [notorious]
-    skill_list_id: 172
+    id:         2283
+    species:    leech
+    type:       [notorious]
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -589,11 +589,11 @@ templates:
         hp: 400
 
   Kraken_fished:
-    id:            6029
-    display_name:  Kraken
-    species:       sea_monk
-    type:          [fished]
-    skill_list_id: 218
+    id:           6029
+    display_name: Kraken
+    species:      sea_monk
+    type:         [fished]
+    skill_list:   sea_monk
     attributes:
       combat:
         skill: scythe
@@ -620,9 +620,9 @@ templates:
         seashell: 0
 
   Lacerator:
-    id:            4816
-    species:       crab
-    skill_list_id: 77
+    id:         4816
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -644,7 +644,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -698,9 +698,9 @@ templates:
         type: [scripted]
 
   Metallic_Slime:
-    id:            2633
-    species:       slime
-    skill_list_id: 229
+    id:         2633
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -722,7 +722,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe
@@ -764,9 +764,9 @@ templates:
             chunk_of_darksteel_ore:  7
 
   Sea_Monk:
-    id:            3523
-    species:       sea_monk
-    skill_list_id: 218
+    id:         3523
+    species:    sea_monk
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -791,10 +791,10 @@ templates:
         seashell: 0
 
   Seeker_Bats_KT_RP_Qufim:
-    id:            3642
-    display_name:  Seeker_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3642
+    display_name: Seeker_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -823,11 +823,11 @@ templates:
         bat_wing: 0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -857,9 +857,9 @@ templates:
         crab_shell:              0
 
   Spool_Leech:
-    id:            6404
-    species:       leech
-    skill_list_id: 172
+    id:         6404
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -885,10 +885,10 @@ templates:
     content: abyssea
 
   Thoon:
-    id:            4831
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 126
+    id:         4831
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -917,9 +917,9 @@ templates:
     content: wotg
 
   Thread_Leech:
-    id:            3901
-    species:       leech
-    skill_list_id: 172
+    id:         3901
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -949,7 +949,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -982,7 +981,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

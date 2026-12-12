@@ -7,7 +7,7 @@ templates:
     species:       tonberry
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -34,7 +34,7 @@ templates:
     species:       tonberry
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: dagger
@@ -54,10 +54,18 @@ templates:
         type: [scripted]
 
   Graviton:
-    id:            1798
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 282
+    id:      1798
+    species: tonberry
+    type:    [notorious, battlefield]
+    skills:
+      - words_of_bane
+      - sigh
+      - light_of_penance
+      - lateral_slash
+      - vertical_slash
+      - throat_stab
+      - everyones_grudge
+      - everyones_rancor
     attributes:
       combat:
         skill: dagger
@@ -84,7 +92,7 @@ templates:
     species:       blue_sahagin
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -109,7 +117,7 @@ templates:
     species:       blue_sahagin
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: axe
@@ -131,7 +139,7 @@ templates:
     species:       tonberry
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 336
+    skill_list:    zm4_tonberry
     attributes:
       combat:
         skill: great_axe
@@ -152,10 +160,10 @@ templates:
         hp: 4700
 
   Pevv_the_Riverleaper:
-    id:            3123
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    skill_list_id: 712
+    id:         3123
+    species:    blue_sahagin
+    type:       [notorious, battlefield]
+    skill_list: sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -175,11 +183,11 @@ templates:
         hp: 3500
 
   Pevv_the_Riverleaper_2:
-    id:            3123
-    display_name:  Pevv_the_Riverleaper
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    skill_list_id: 712
+    id:           3123
+    display_name: Pevv_the_Riverleaper
+    species:      blue_sahagin
+    type:         [notorious, battlefield]
+    skill_list:   sahagin_drg
     attributes:
       combat:
         skill: polearm
@@ -197,10 +205,10 @@ templates:
         type: [scripted]
 
   Qull_the_Fallstopper:
-    id:            3290
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    skill_list_id: 213
+    id:         3290
+    species:    blue_sahagin
+    type:       [notorious, battlefield]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -221,11 +229,11 @@ templates:
         hp: 3500
 
   Qull_the_Fallstopper_2:
-    id:            3290
-    display_name:  Qull_the_Fallstopper
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    skill_list_id: 213
+    id:           3290
+    display_name: Qull_the_Fallstopper
+    species:      blue_sahagin
+    type:         [notorious, battlefield]
+    skill_list:   sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -248,7 +256,7 @@ templates:
     species:       blue_sahagin
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -274,7 +282,7 @@ templates:
     species:       blue_sahagin
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 213
+    skill_list:    sahagin
     attributes:
       combat:
         skill: sword
@@ -296,7 +304,7 @@ templates:
     species:       tonberry
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -324,7 +332,7 @@ templates:
     species:       tonberry
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 243
+    skill_list:    tonberry
     attributes:
       combat:
         skill: great_axe
@@ -344,10 +352,10 @@ templates:
         type: [scripted]
 
   Sahagins_Wyvern:
-    id:            3442
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         3442
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -366,11 +374,11 @@ templates:
         mp: 1100
 
   Sahagins_Wyvern_2:
-    id:            3442
-    display_name:  Sahagins_Wyvern
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:           3442
+    display_name: Sahagins_Wyvern
+    species:      blue_wyvern
+    type:         [battlefield]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -390,7 +398,6 @@ templates:
     species:       tarutaru
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 153
     attributes:
       combat:
         skill: club
@@ -406,10 +413,10 @@ templates:
         type: [scripted]
 
   Tonberrys_Avatar:
-    id:            3970
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         3970
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -431,7 +438,6 @@ templates:
     species:       fire_elemental
     type:          [battlefield]
     spell_list_id: 19
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -447,10 +453,10 @@ templates:
         type: [scripted]
 
   Tungsiton:
-    id:            4052
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 336
+    id:         4052
+    species:    tonberry
+    type:       [notorious, battlefield]
+    skill_list: zm4_tonberry
     attributes:
       combat:
         skill: great_axe
@@ -471,10 +477,10 @@ templates:
         hp: 4500
 
   Vermilion-eared_Noberry:
-    id:            4224
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 243
+    id:         4224
+    species:    tonberry
+    type:       [notorious, battlefield]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -496,11 +502,11 @@ templates:
         mp: 3000
 
   Vermilion-eared_Noberry_2:
-    id:            4224
-    display_name:  Vermilion-eared_Noberry
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 243
+    id:           4224
+    display_name: Vermilion-eared_Noberry
+    species:      tonberry
+    type:         [notorious, battlefield]
+    skill_list:   tonberry
     attributes:
       combat:
         skill: great_axe
@@ -519,10 +525,10 @@ templates:
         type: [scripted]
 
   Virid-faced_Shanberry:
-    id:            4235
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 243
+    id:         4235
+    species:    tonberry
+    type:       [notorious, battlefield]
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -544,11 +550,11 @@ templates:
         hp: 3000
 
   Virid-faced_Shanberry_2:
-    id:            4235
-    display_name:  Virid-faced_Shanberry
-    species:       tonberry
-    type:          [notorious, battlefield]
-    skill_list_id: 243
+    id:           4235
+    display_name: Virid-faced_Shanberry
+    species:      tonberry
+    type:         [notorious, battlefield]
+    skill_list:   tonberry
     attributes:
       combat:
         skill: dagger

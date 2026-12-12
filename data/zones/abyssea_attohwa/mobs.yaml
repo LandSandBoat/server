@@ -3,10 +3,14 @@
 templates:
 
   Aggressor_Antlion:
-    id:            61
-    species:       antlion
-    type:          [notorious]
-    skill_list_id: 855
+    id:      61
+    species: antlion
+    type:    [notorious]
+    skills:
+      - sandblast_1
+      - venom_spray_1
+      - mandibular_bite_1
+      # - quake_blast
     attributes:
       combat:
         skill: great_axe
@@ -32,9 +36,9 @@ templates:
           one_of: [goetia_seal_head, cirque_seal_head, aoidos_seal_head, callers_seal_head]
 
   Amuckatrice:
-    id:            115
-    species:       cockatrice
-    skill_list_id: 70
+    id:         115
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -68,7 +72,9 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 215
-    skill_list_id: 856
+    skills:
+      # - petro_gaze
+      - catharsis
     attributes:
       combat:
         skill: staff
@@ -95,10 +101,10 @@ templates:
           one_of: [tantra_seal_head, navarchs_seal_head, creed_seal_head, iga_seal_head]
 
   Ateuvhi:
-    id:            282
-    species:       euvhi
-    type:          [notorious]
-    skill_list_id: 109
+    id:         282
+    species:    euvhi
+    type:       [notorious]
+    skill_list: euvhi
     attributes:
       combat:
         skill: great_axe
@@ -166,7 +172,8 @@ templates:
     species:       slug
     type:          [notorious]
     spell_list_id: 216
-    skill_list_id: 857
+    skills:
+      - corrosive_ooze
     attributes:
       combat:
         skill: staff
@@ -197,7 +204,6 @@ templates:
     species:       eruca
     type:          [notorious]
     spell_list_id: 217
-    skill_list_id: 858
     attributes:
       combat:
         skill: staff
@@ -222,9 +228,9 @@ templates:
           one_of: [goetia_seal_head, bale_seal_head, iga_seal_head, cirque_seal_head]
 
   Chasm_Coeurl:
-    id:            700
-    species:       coeurl
-    skill_list_id: 71
+    id:         700
+    species:    coeurl
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -254,9 +260,9 @@ templates:
         slice_of_coeurl_meat: 0
 
   Chasm_Gnat:
-    id:            701
-    species:       gnat
-    skill_list_id: 131
+    id:         701
+    species:    gnat
+    skill_list: gnat
     attributes:
       combat:
         skill: sword
@@ -283,7 +289,7 @@ templates:
     id:            835
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: scythe
@@ -326,9 +332,9 @@ templates:
         type: [scripted]
 
   Decayed_Flesh:
-    id:            943
-    species:       doomed
-    skill_list_id: 86
+    id:         943
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -374,7 +380,7 @@ templates:
     id:            956
     species:       scorpion
     spell_list_id: 21
-    skill_list_id: 217
+    skill_list:    scorpion
     attributes:
       combat:
         skill: scythe
@@ -422,7 +428,8 @@ templates:
     species:       bhoot
     type:          [notorious]
     spell_list_id: 218
-    skill_list_id: 859
+    skills:
+      - grave_reel
     attributes:
       combat:
         skill: club
@@ -441,9 +448,9 @@ templates:
           item:   ney
 
   Earth_Mover:
-    id:            1162
-    species:       acrolith
-    skill_list_id: 302
+    id:         1162
+    species:    acrolith
+    skill_list: wulgaru
     attributes:
       combat:
         skill: scythe
@@ -458,10 +465,10 @@ templates:
         type: [scripted]
 
   Edifier:
-    id:            1176
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         1176
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -498,7 +505,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: club
@@ -533,7 +540,7 @@ templates:
     id:            1243
     species:       amoeban
     spell_list_id: 21
-    skill_list_id: 5
+    skill_list:    amoeban
     attributes:
       combat:
         skill: club
@@ -564,7 +571,7 @@ templates:
     id:            1246
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: club
@@ -596,7 +603,7 @@ templates:
     species:       euvhi
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 109
+    skill_list:    euvhi
     attributes:
       combat:
         skill: staff
@@ -611,10 +618,10 @@ templates:
         type: [scripted]
 
   Funnel_Antlion:
-    id:            1439
-    species:       antlion
-    roam:          [ambush]
-    skill_list_id: 357
+    id:         1439
+    species:    antlion
+    roam:       [ambush]
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: sword
@@ -643,10 +650,12 @@ templates:
         antlion_jaw: 0
 
   Gaizkin:
-    id:            1446
-    species:       doomed
-    type:          [notorious]
-    skill_list_id: 860
+    id:      1446
+    species: doomed
+    type:    [notorious]
+    skills:
+      - undead_mold
+      - abyss_blast
     attributes:
       combat:
         skill: great_katana
@@ -674,10 +683,10 @@ templates:
           one_of: [tantra_seal_head, aoidos_seal_head, lancers_seal_head, savants_seal_head]
 
   Gieremund:
-    id:            1547
-    species:       hound
-    type:          [notorious]
-    skill_list_id: 143
+    id:         1547
+    species:    hound
+    type:       [notorious]
+    skill_list: hound_2
     attributes:
       combat:
         skill: great_axe
@@ -706,7 +715,11 @@ templates:
     species:       wamouracampa
     type:          [notorious]
     spell_list_id: 219
-    skill_list_id: 862
+    skills:
+      - vitriolic_spray # vitrolic spray
+      - thermal_pulse
+      - cannonball
+      - heat_barrier
     attributes:
       combat:
         skill: staff
@@ -742,9 +755,9 @@ templates:
           one_of: [ravagers_seal_head, charis_seal_head, navarchs_seal_head, orison_seal_head]
 
   Gullycampa:
-    id:            1844
-    species:       wamouracampa
-    skill_list_id: 254
+    id:         1844
+    species:    wamouracampa
+    skill_list: wamouracampa_strech
     attributes:
       combat:
         skill: club
@@ -770,9 +783,9 @@ templates:
         wamoura_scale:  0
 
   Hannequet:
-    id:            1889
-    species:       korrigan
-    skill_list_id: 178
+    id:         1889
+    species:    korrigan
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -804,9 +817,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Ignis_Eruca:
-    id:            2053
-    species:       eruca
-    skill_list_id: 107
+    id:         2053
+    species:    eruca
+    skill_list: eruca_1
     attributes:
       combat:
         skill: club
@@ -836,9 +849,9 @@ templates:
         crawler_egg:             0
 
   Immobilizer:
-    id:            2061
-    species:       chariot
-    skill_list_id: 63
+    id:         2061
+    species:    chariot
+    skill_list: chariot
     attributes:
       render:
         look:
@@ -851,9 +864,9 @@ templates:
         type: [scripted]
 
   Inugami:
-    id:            2084
-    species:       hound
-    skill_list_id: 143
+    id:         2084
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -879,10 +892,12 @@ templates:
         revival_tree_root: 0
 
   Ironclad_Cleaver:
-    id:            2091
-    species:       iron_giant
-    type:          [notorious]
-    skill_list_id: 863
+    id:      2091
+    species: iron_giant
+    type:    [notorious]
+    skills:
+      - turbine_cyclone
+      - seismic_impact
     attributes:
       combat:
         skill: great_sword
@@ -917,8 +932,13 @@ templates:
     species:       wamoura
     type:          [notorious]
     spell_list_id: 236
-    skill_list_id: 864
-    title:         itzpapalotl_declawer
+    skills:
+      - magma_fan
+      - erratic_flutter
+      - proboscis
+      - exuviation
+      - fire_break
+    title: itzpapalotl_declawer
     attributes:
       combat:
         skill: staff
@@ -956,10 +976,11 @@ templates:
           item:   coin_of_ardor
 
   Kampe:
-    id:            2183
-    species:       great_scorpion
-    type:          [notorious]
-    skill_list_id: 865
+    id:      2183
+    species: great_scorpion
+    type:    [notorious]
+    skills:
+      - death_scissors
     attributes:
       combat:
         skill: great_axe
@@ -986,7 +1007,10 @@ templates:
     species:       draugar
     type:          [notorious]
     spell_list_id: 220
-    skill_list_id: 868
+    skills:
+      - black_cloud
+      - blood_saber
+      # - 2766 # malediction (mob skill 2766 is not defined)
     attributes:
       combat:
         skill: sword
@@ -1014,10 +1038,10 @@ templates:
           one_of: [sylvan_seal_head, callers_seal_head, ferine_seal_head, mavi_seal_head]
 
   Lusca:
-    id:            2454
-    species:       xzomit
-    type:          [notorious]
-    skill_list_id: 269
+    id:         2454
+    species:    xzomit
+    type:       [notorious]
+    skill_list: xzomit
     attributes:
       combat:
         skill: great_axe
@@ -1047,7 +1071,13 @@ templates:
     species:       coeurl
     type:          [notorious]
     spell_list_id: 221
-    skill_list_id: 869
+    skills:
+      - petrifactive_breath
+      - charged_whisker
+      - blaster
+      - chaotic_eye_1
+      # - 2209 # blink of peril (mob skill 2209 is not defined)
+      # - 2602 # mortal blast (mob skill 2602 is not defined)
     attributes:
       combat:
         skill: staff
@@ -1072,7 +1102,10 @@ templates:
     species:       treant
     type:          [notorious]
     spell_list_id: 222
-    skill_list_id: 870
+    skills:
+      - leafstorm
+      - entangle
+      # - arbor_storm
     attributes:
       combat:
         skill: staff
@@ -1098,9 +1131,8 @@ templates:
           one_of: [ferine_seal_head, callers_seal_head, navarchs_seal_head, cirque_seal_head]
 
   Murrain_Chigoe:
-    id:            2773
-    species:       chigoe
-    skill_list_id: 64
+    id:      2773
+    species: chigoe
     attributes:
       combat:
         skill: dagger
@@ -1129,7 +1161,7 @@ templates:
     id:            2785
     species:       hecteye
     spell_list_id: 10
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -1155,10 +1187,10 @@ templates:
         hecteyes_eye: 0
 
   Nightshade:
-    id:            2876
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 871
+    id:         2876
+    species:    mandragora
+    type:       [notorious]
+    skill_list: nightshade
     attributes:
       combat:
         skill: hand_to_hand
@@ -1186,9 +1218,9 @@ templates:
           one_of: [creed_seal_head, aoidos_seal_head, sylvan_seal_head, mavi_seal_head]
 
   Oppressor:
-    id:            2991
-    species:       chariot
-    skill_list_id: 63
+    id:         2991
+    species:    chariot
+    skill_list: chariot
     attributes:
       combat:
         delay: 0
@@ -1225,7 +1257,10 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 223
-    skill_list_id: 872
+    skills:
+      - sandspin
+      - tremors
+      # - 2645 # mud stream (mob skill 2645 is not defined)
     attributes:
       combat:
         skill: staff
@@ -1253,7 +1288,7 @@ templates:
     id:            3247
     species:       qiqirn
     spell_list_id: 3
-    skill_list_id: 199
+    skill_list:    qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1271,9 +1306,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Trapper:
-    id:            3266
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3266
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1288,10 +1323,10 @@ templates:
         type: [scripted]
 
   Ravager_Chariot:
-    id:            3329
-    species:       chariot
-    type:          [notorious]
-    skill_list_id: 63
+    id:         3329
+    species:    chariot
+    type:       [notorious]
+    skill_list: chariot
     attributes:
       combat:
         skill: great_axe
@@ -1324,9 +1359,9 @@ templates:
         type: [scripted]
 
   Rift_Dragon:
-    id:            3364
-    species:       dragon
-    skill_list_id: 2071
+    id:         3364
+    species:    dragon
+    skill_list: wind_dragon
     attributes:
       combat:
         skill: staff
@@ -1346,9 +1381,9 @@ templates:
           item:   cracked_dragonscale
 
   Rift_Treant:
-    id:            3365
-    species:       treant
-    skill_list_id: 245
+    id:         3365
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         skill: polearm
@@ -1376,7 +1411,7 @@ templates:
     id:            3382
     species:       murex
     spell_list_id: 21
-    skill_list_id: 187
+    skill_list:    murex
     attributes:
       combat:
         skill: staff
@@ -1403,9 +1438,9 @@ templates:
         murex_spicule: 0
 
   Schnitter:
-    id:            3498
-    species:       skeleton
-    skill_list_id: 227
+    id:         3498
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: club
@@ -1456,7 +1491,12 @@ templates:
     species:       black_feathered
     type:          [notorious]
     spell_list_id: 225
-    skill_list_id: 874
+    skills:
+      - tebbad_wing_1
+      - spike_flail_3
+      - fiery_breath_1 # firey breath
+      - absolute_terror_3
+      - horrid_roar_3
     attributes:
       combat:
         skill: great_axe
@@ -1492,7 +1532,7 @@ templates:
     id:            3746
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list:    ghost
     attributes:
       combat:
         skill: club
@@ -1558,9 +1598,9 @@ templates:
         type: [scripted]
 
   Surveyor:
-    id:            3813
-    species:       spheroid
-    skill_list_id: 235
+    id:         3813
+    species:    spheroid
+    skill_list: spheroid
     attributes:
       combat:
         skill: club
@@ -1577,10 +1617,10 @@ templates:
         respawn: 300
 
   Surveyor_Small:
-    id:            7101
-    display_name:  Surveyor
-    species:       spheroid
-    skill_list_id: 235
+    id:           7101
+    display_name: Surveyor
+    species:      spheroid
+    skill_list:   spheroid
     attributes:
       combat:
         skill: club
@@ -1599,7 +1639,10 @@ templates:
     id:            4662
     species:       dragon
     spell_list_id: 224
-    skill_list_id: 873
+    skills:
+      - heavy_stomp
+      - petro_eyes # petrosong
+      - voidsong_1
     attributes:
       combat:
         skill: club
@@ -1616,10 +1659,15 @@ templates:
         type: [scripted]
 
   Tejas:
-    id:            3861
-    species:       ifrit
-    type:          [notorious]
-    skill_list_id: 875
+    id:      3861
+    species: ifrit
+    type:    [notorious]
+    skills:
+      # - 0 # crimson _howl not in xi database at all (mob skill 0 is not defined)
+      - burning_strike
+      - fire_iv # (bloodpact)
+      - flaming_crush
+      - meteor_strike
     attributes:
       combat:
         skill: great_axe
@@ -1631,9 +1679,9 @@ templates:
         type: [scripted]
 
   Terminus_Eft:
-    id:            3881
-    species:       eft
-    skill_list_id: 98
+    id:         3881
+    species:    eft
+    skill_list: eft
     attributes:
       combat:
         skill: polearm
@@ -1665,7 +1713,13 @@ templates:
     species:       corse
     type:          [notorious]
     spell_list_id: 226
-    skill_list_id: 877
+    skills:
+      - memento_mori
+      - silence_seal
+      - danse_macabre # danse macambre
+      - final_retribution # final retrobution
+      - gala_macabre # gala mancabre
+      # - 2638 # hadal summons (mob skill 2638 is not defined)
     attributes:
       combat:
         skill: staff
@@ -1700,7 +1754,7 @@ templates:
     id:            3989
     species:       slug
     spell_list_id: 21
-    skill_list_id: 231
+    skill_list:    slug
     attributes:
       combat:
         skill: staff
@@ -1732,7 +1786,6 @@ templates:
     type:          [notorious]
     roam:          [stealth]
     spell_list_id: 227
-    skill_list_id: 64
     attributes:
       combat:
         skill: staff
@@ -1764,7 +1817,12 @@ templates:
     species:       sandworm
     type:          [notorious]
     spell_list_id: 229
-    skill_list_id: 878
+    skills:
+      - dustvoid
+      - slaverous_gale # slavernous_gale
+      - aeolian_void
+      - desiccation
+      # - psyche_suction
     attributes:
       combat:
         skill: staff
@@ -1799,10 +1857,10 @@ templates:
           item:   coin_of_wieldance
 
   Vigilant_Gear:
-    id:            4229
-    species:       gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         4229
+    species:    gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: club
@@ -1817,10 +1875,10 @@ templates:
         type: [scripted]
 
   Vigilant_Gears:
-    id:            4230
-    species:       triple_gear
-    type:          [notorious]
-    skill_list_id: 120
+    id:         4230
+    species:    triple_gear
+    type:       [notorious]
+    skill_list: gear
     attributes:
       combat:
         skill: club
@@ -1836,10 +1894,13 @@ templates:
         type: [scripted]
 
   Warbler:
-    id:            4288
-    species:       gnat
-    type:          [notorious]
-    skill_list_id: 879
+    id:      4288
+    species: gnat
+    type:    [notorious]
+    skills:
+      - insipid_nip # Insepid_nip
+      - bombilation
+      - cimicine_discharge
     attributes:
       combat:
         skill: dagger
@@ -1866,10 +1927,13 @@ templates:
           one_of: [estoqueurs_seal_head, ferine_seal_head, sylvan_seal_head, savants_seal_head]
 
   Wherwetrice:
-    id:            4328
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 880
+    id:      4328
+    species: cockatrice
+    type:    [notorious]
+    skills:
+      - hammer_beak
+      - sound_blast # sound_vaccume
+      - baleful_gaze_cockatrice # baleful_gaze
     attributes:
       combat:
         skill: great_axe
@@ -1900,10 +1964,13 @@ templates:
             goetia_seal_head:     20.48
 
   Whiro:
-    id:            4329
-    species:       eft
-    type:          [notorious]
-    skill_list_id: 881
+    id:      4329
+    species: eft
+    type:    [notorious]
+    skills:
+      - geist_wall
+      - numbing_noise
+      - cyclotail
     attributes:
       combat:
         skill: great_axe
@@ -1933,8 +2000,16 @@ templates:
     species:       rook
     type:          [notorious]
     spell_list_id: 156
-    skill_list_id: 882
-    title:         yaanei_crasher
+    skills:
+      - stygian_cyclone
+      - deathly_diminuendo
+      - hellish_crescendo
+      - stygian_sphere
+      - malign_invocation
+      - interference
+      - dark_arrivisme
+      - besiegers_bane
+    title: yaanei_crasher
     attributes:
       combat:
         skill: club

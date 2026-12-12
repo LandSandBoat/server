@@ -6,7 +6,7 @@ templates:
     id:            478
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -26,9 +26,9 @@ templates:
         type: [scripted]
 
   Bugard:
-    id:            557
-    species:       bugard
-    skill_list_id: 58
+    id:         557
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -46,11 +46,10 @@ templates:
         type: [scripted]
 
   Chigoe:
-    id:            714
-    species:       chigoe
-    type:          [battlefield]
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      714
+    species: chigoe
+    type:    [battlefield]
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -90,9 +89,9 @@ templates:
     allegiance: player
 
   Festive_Firedrake:
-    id:            1327
-    species:       wyvern
-    skill_list_id: 266
+    id:         1327
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -107,9 +106,9 @@ templates:
         type: [scripted]
 
   Huge_Spider:
-    id:            2002
-    species:       spider
-    skill_list_id: 236
+    id:         2002
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -126,9 +125,9 @@ templates:
         type: [scripted]
 
   Leech:
-    id:            2385
-    species:       leech
-    skill_list_id: 172
+    id:         2385
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -141,9 +140,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Breeder:
-    id:            2509
-    species:       warrior
-    skill_list_id: 176
+    id:         2509
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -165,7 +164,7 @@ templates:
     id:            5467
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -189,7 +188,7 @@ templates:
     id:            6501
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -213,7 +212,7 @@ templates:
     id:            2515
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: scythe
@@ -235,9 +234,9 @@ templates:
         mp: 9999
 
   Mamool_Ja_Farrier:
-    id:            2516
-    species:       sage
-    skill_list_id: 177
+    id:         2516
+    species:    sage
+    skill_list: mamool_ja_mage
     attributes:
       combat:
         skill: scythe
@@ -256,9 +255,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Mahout:
-    id:            2524
-    species:       warrior
-    skill_list_id: 176
+    id:         2524
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -277,9 +276,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Recruit:
-    id:            2531
-    species:       warrior
-    skill_list_id: 176
+    id:         2531
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -300,7 +299,7 @@ templates:
     id:            6676
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -320,9 +319,9 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Trainee_bst:
-    id:            6675
-    species:       warrior
-    skill_list_id: 176
+    id:         6675
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -345,7 +344,7 @@ templates:
     id:            2542
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -368,7 +367,7 @@ templates:
     id:            4815
     species:       sage
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -387,10 +386,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Warder_bst:
-    display_name:  Mamool_Ja_Warder
-    id:            5465
-    species:       warrior
-    skill_list_id: 176
+    display_name: Mamool_Ja_Warder
+    id:           5465
+    species:      warrior
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -414,7 +413,7 @@ templates:
     id:            2544
     species:       warrior
     spell_list_id: 7
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: hand_to_hand
@@ -438,7 +437,7 @@ templates:
     id:            5466
     species:       sage
     spell_list_id: 20
-    skill_list_id: 177
+    skill_list:    mamool_ja_mage
     attributes:
       combat:
         skill: dagger
@@ -460,9 +459,9 @@ templates:
         mp: 9999
 
   Mamool_Jas_Lizard:
-    id:            2539
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         2539
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -480,10 +479,10 @@ templates:
         type: [scripted]
 
   Marid_MJTG:
-    id:            5742
-    display_name:  Marid
-    species:       marid
-    skill_list_id: 180
+    id:           5742
+    display_name: Marid
+    species:      marid
+    skill_list:   marid_1
     attributes:
       combat:
         skill: scythe
@@ -500,9 +499,9 @@ templates:
         type: [scripted]
 
   Molted_Bugard:
-    id:            2723
-    species:       bugard
-    skill_list_id: 58
+    id:         2723
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -519,9 +518,9 @@ templates:
         type: [scripted]
 
   Molted_Lindwurm:
-    id:            2724
-    species:       raptor
-    skill_list_id: 210
+    id:         2724
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -540,9 +539,9 @@ templates:
         type: [scripted]
 
   Molted_Mamool_Ja:
-    id:            2725
-    species:       warrior
-    skill_list_id: 176
+    id:         2725
+    species:    warrior
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: scythe
@@ -559,9 +558,9 @@ templates:
         type: [scripted]
 
   Molted_Puk:
-    id:            2726
-    species:       puk
-    skill_list_id: 198
+    id:         2726
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -579,9 +578,9 @@ templates:
         type: [scripted]
 
   Molted_Ziz:
-    id:            2727
-    species:       cockatrice
-    skill_list_id: 70
+    id:         2727
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -597,10 +596,10 @@ templates:
         type: [scripted]
 
   Orochi:
-    id:            3060
-    species:       hydra
-    type:          [battlefield]
-    skill_list_id: 164
+    id:         3060
+    species:    hydra
+    type:       [battlefield]
+    skill_list: hydra
     attributes:
       combat:
         skill: scythe
@@ -620,9 +619,9 @@ templates:
         hp: 25000
 
   Pit_Bugard:
-    id:            3142
-    species:       bugard
-    skill_list_id: 58
+    id:         3142
+    species:    bugard
+    skill_list: bugard
     attributes:
       combat:
         skill: sword
@@ -638,9 +637,9 @@ templates:
         type: [scripted]
 
   Pit_Lindwurm:
-    id:            3144
-    species:       raptor
-    skill_list_id: 210
+    id:         3144
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -657,9 +656,9 @@ templates:
         type: [scripted]
 
   Pit_Puk:
-    id:            3146
-    species:       puk
-    skill_list_id: 198
+    id:         3146
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -676,9 +675,9 @@ templates:
         type: [scripted]
 
   Pit_Spider:
-    id:            3147
-    species:       spider
-    skill_list_id: 236
+    id:         3147
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -697,7 +696,7 @@ templates:
     id:            3177
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list:    poroggo
     attributes:
       combat:
         skill: axe
@@ -717,9 +716,9 @@ templates:
         type: [scripted]
 
   Puk_Executioner:
-    id:            3225
-    species:       puk
-    skill_list_id: 198
+    id:         3225
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -738,9 +737,9 @@ templates:
         type: [scripted]
 
   Puk_WW:
-    id:            3223
-    species:       puk
-    skill_list_id: 198
+    id:         3223
+    species:    puk
+    skill_list: puk
     attributes:
       combat:
         skill: scythe
@@ -758,9 +757,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Huckster:
-    id:            3255
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3255
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -779,7 +778,7 @@ templates:
     display_name:  Sagelord_Molaal_Ja
     species:       sage
     spell_list_id: 21
-    skill_list_id: 176
+    skill_list:    mamool_ja
     attributes:
       combat:
         skill: axe
@@ -802,9 +801,9 @@ templates:
         type: [scripted]
 
   Slavering_Lizard:
-    id:            3666
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3666
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe

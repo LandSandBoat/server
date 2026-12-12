@@ -7,7 +7,7 @@ templates:
     species:       harpeia
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 471
+    skill_list:    harpeia
     attributes:
       combat:
         skill: great_axe
@@ -38,7 +38,7 @@ templates:
     species:       pixie
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: dagger
@@ -70,7 +70,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -103,7 +102,7 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 279
+    skill_list:    byakko
     attributes:
       combat:
         skill:    scythe
@@ -166,7 +165,6 @@ templates:
     id:            913
     species:       dark_elemental
     spell_list_id: 18
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -195,10 +193,11 @@ templates:
           item:   dark_cluster
 
   Despot:
-    id:            1012
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 368
+    id:      1012
+    species: doll
+    type:    [notorious]
+    skills:
+      - panzerfaust
     attributes:
       combat:
         skill: great_axe
@@ -233,7 +232,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -262,9 +260,9 @@ templates:
           item:   earth_cluster
 
   Eraser:
-    id:            1249
-    species:       doll
-    skill_list_id: 85
+    id:         1249
+    species:    doll
+    skill_list: doll_3
     attributes:
       render:
         look:
@@ -282,7 +280,6 @@ templates:
     id:            1341
     species:       fire_elemental
     spell_list_id: 17
-    skill_list_id: 102
     attributes:
       combat:
         skill: staff
@@ -311,9 +308,9 @@ templates:
           item:   fire_cluster
 
   Flamingo:
-    id:            1360
-    species:       bird
-    skill_list_id: 55
+    id:         1360
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -344,7 +341,7 @@ templates:
     species:       legendary_adamantoise
     type:          [notorious]
     spell_list_id: 24
-    skill_list_id: 277
+    skill_list:    genbu
     attributes:
       combat:
         skill:    scythe
@@ -407,10 +404,10 @@ templates:
             martial_abjuration_hands:  23
 
   Groundskeeper_1827:
-    id:            1827
-    display_name:  Groundskeeper
-    species:       doll
-    skill_list_id: 85
+    id:           1827
+    display_name: Groundskeeper
+    species:      doll
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -438,11 +435,11 @@ templates:
         doll_shard: 0
 
   Groundskeeper_5128:
-    id:            5128
-    display_name:  Groundskeeper
-    species:       doll
-    type:          [event]
-    skill_list_id: 85
+    id:           5128
+    display_name: Groundskeeper
+    species:      doll
+    type:         [event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -473,7 +470,6 @@ templates:
     id:            2043
     species:       ice_elemental
     spell_list_id: 14
-    skill_list_id: 103
     attributes:
       combat:
         skill: staff
@@ -507,7 +503,7 @@ templates:
     species:       legendary_manticore
     type:          [notorious]
     spell_list_id: 23
-    skill_list_id: 281
+    skill_list:    kirin
     attributes:
       combat:
         skill:    scythe
@@ -533,11 +529,11 @@ templates:
     content: tvr
 
   Kirins_Avatar_Strange_Happenings:
-    id:            7360
-    display_name:  Kirins_Avatar
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:           7360
+    display_name: Kirins_Avatar
+    species:      carbuncle
+    type:         [called]
+    skill_list:   avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -560,7 +556,6 @@ templates:
     id:            2413
     species:       light_elemental
     spell_list_id: 19
-    skill_list_id: 104
     attributes:
       combat:
         skill: club
@@ -587,10 +582,10 @@ templates:
           item:   light_cluster
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -623,7 +618,7 @@ templates:
     species:       legendary_wyvern
     type:          [notorious]
     spell_list_id: 25
-    skill_list_id: 278
+    skill_list:    seiryu
     attributes:
       combat:
         skill:    scythe
@@ -688,7 +683,7 @@ templates:
     id:            3744
     species:       magic_pot
     spell_list_id: 36
-    skill_list_id: 175
+    skill_list:    magic_pot
     attributes:
       combat:
         skill: scythe
@@ -729,7 +724,7 @@ templates:
     species:       legendary_roc
     type:          [notorious]
     spell_list_id: 27
-    skill_list_id: 280
+    skill_list:    suzaku
     attributes:
       combat:
         skill:    sword
@@ -799,7 +794,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -831,7 +825,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff

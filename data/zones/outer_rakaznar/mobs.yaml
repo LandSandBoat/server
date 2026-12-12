@@ -19,9 +19,9 @@ templates:
         type: [scripted]
 
   Apex_Bat:
-    id:            4847
-    species:       bat
-    skill_list_id: 46
+    id:         4847
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -39,9 +39,9 @@ templates:
         respawn: 300
 
   Apex_Ironclad:
-    id:            4846
-    species:       iron_giant
-    skill_list_id: 350
+    id:         4846
+    species:    iron_giant
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -61,9 +61,9 @@ templates:
         respawn: 300
 
   Apex_Twitherym:
-    id:            4845
-    species:       twitherym
-    skill_list_id: 338
+    id:         4845
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -81,9 +81,9 @@ templates:
         respawn: 300
 
   Astringent_Acuex:
-    id:            5248
-    species:       acuex
-    skill_list_id: 345
+    id:         5248
+    species:    acuex
+    skill_list: bloated_acuex
     attributes:
       combat:
         skill: scythe
@@ -100,9 +100,9 @@ templates:
         respawn: 300
 
   Bristlehair_Bat:
-    id:            5257
-    species:       bat
-    skill_list_id: 46
+    id:         5257
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -120,7 +120,7 @@ templates:
     id:            5240
     species:       pixie
     spell_list_id: 20
-    skill_list_id: 195
+    skill_list:    pixie
     attributes:
       combat:
         skill: club
@@ -157,9 +157,9 @@ templates:
         type: [scripted]
 
   Dreadhound:
-    id:            5246
-    species:       hound
-    skill_list_id: 143
+    id:         5246
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -176,9 +176,9 @@ templates:
         respawn: 300
 
   Dullahan_generic:
-    id:            5250
-    species:       dullahan
-    skill_list_id: 447
+    id:         5250
+    species:    dullahan
+    skill_list: dullahan
     attributes:
       combat:
         skill: great_katana
@@ -217,10 +217,10 @@ templates:
         mp: 9999
 
   Festering_Umbril:
-    id:            5264
-    species:       umbril
-    type:          [notorious]
-    skill_list_id: 468
+    id:         5264
+    species:    umbril
+    type:       [notorious]
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -248,9 +248,9 @@ templates:
         mp: 9999
 
   Fluturini:
-    id:            5243
-    species:       fluturini
-    skill_list_id: 448
+    id:         5243
+    species:    fluturini
+    skill_list: fluturini
     attributes:
       combat:
         skill: staff
@@ -270,7 +270,7 @@ templates:
     id:            5260
     species:       bhoot
     spell_list_id: 28
-    skill_list_id: 52
+    skill_list:    bhoot
     attributes:
       combat:
         skill: club
@@ -291,9 +291,9 @@ templates:
         mp: 9999
 
   Ironclad:
-    id:            5258
-    species:       iron_giant
-    skill_list_id: 350
+    id:         5258
+    species:    iron_giant
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -317,7 +317,7 @@ templates:
     display_name:  Legionless_Draugar
     species:       draugar
     spell_list_id: 21
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -336,10 +336,10 @@ templates:
         respawn: 300
 
   Legionless_Draugar_drg:
-    id:            5245
-    display_name:  Legionless_Draugar
-    species:       draugar
-    skill_list_id: 89
+    id:           5245
+    display_name: Legionless_Draugar
+    species:      draugar
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -362,7 +362,7 @@ templates:
     display_name:  Legionless_Draugar
     species:       draugar
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -383,9 +383,9 @@ templates:
         mp: 9999
 
   Obfuscous_Obdella:
-    id:            5249
-    species:       obdella
-    skill_list_id: 172
+    id:         5249
+    species:    obdella
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -405,7 +405,6 @@ templates:
     id:            5241
     species:       byrgen
     spell_list_id: 21
-    skill_list_id: 100
     attributes:
       combat:
         skill: club
@@ -425,11 +424,11 @@ templates:
         mp: 9999
 
   Procrustean_Draugar_drg:
-    id:            5263
-    display_name:  Procrustean_Draugar
-    species:       draugar
-    type:          [notorious]
-    skill_list_id: 89
+    id:           5263
+    display_name: Procrustean_Draugar
+    species:      draugar
+    type:         [notorious]
+    skill_list:   bloody_bones_2
     attributes:
       combat:
         skill: polearm
@@ -455,7 +454,7 @@ templates:
     species:       draugar
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 89
+    skill_list:    bloody_bones_2
     attributes:
       combat:
         skill: sword
@@ -476,9 +475,9 @@ templates:
         type: [scripted]
 
   Restless_Twitherym:
-    id:            5236
-    species:       twitherym
-    skill_list_id: 338
+    id:         5236
+    species:    twitherym
+    skill_list: twitherym
     attributes:
       combat:
         skill: staff
@@ -497,7 +496,7 @@ templates:
     id:            5237
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -519,7 +518,7 @@ templates:
     id:            5254
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -541,7 +540,7 @@ templates:
     id:            5255
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -563,7 +562,7 @@ templates:
     id:            5253
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -585,7 +584,7 @@ templates:
     id:            5239
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -607,7 +606,7 @@ templates:
     id:            5238
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -629,7 +628,7 @@ templates:
     id:            5252
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -651,7 +650,7 @@ templates:
     id:            5256
     species:       fomor
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -670,10 +669,10 @@ templates:
         respawn: 300
 
   Suspended_Sculpture:
-    id:            5247
-    species:       sculptures
-    type:          [notorious]
-    skill_list_id: 349
+    id:         5247
+    species:    sculptures
+    type:       [notorious]
+    skill_list: geyser
     attributes:
       combat:
         skill: scythe
@@ -688,9 +687,9 @@ templates:
         respawn: 300
 
   Undulating_Umbril:
-    id:            5242
-    species:       umbril
-    skill_list_id: 468
+    id:         5242
+    species:    umbril
+    skill_list: umbril
     attributes:
       combat:
         skill: staff
@@ -714,7 +713,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: sword
@@ -735,10 +734,10 @@ templates:
         mp: 9999
 
   Vengeful_Shunned_2:
-    id:            5267
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5267
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -756,10 +755,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_3:
-    id:            5268
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5268
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -777,10 +776,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_4:
-    id:            5269
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5269
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -798,10 +797,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_5:
-    id:            5270
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5270
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -819,10 +818,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_6:
-    id:            5271
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5271
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -840,10 +839,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_7:
-    id:            5272
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5272
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -861,10 +860,10 @@ templates:
         type: [scripted]
 
   Vengeful_Shunned_8:
-    id:            5273
-    species:       fomor
-    type:          [notorious]
-    skill_list_id: 115
+    id:         5273
+    species:    fomor
+    type:       [notorious]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe

@@ -53,7 +53,7 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setSpawnAnimation(xi.spawnAnimation.SPECIAL)
-    mob:setMobSkillAttack(0)
+    mob:setMobSkillAttack(xi.mobSkillList.NONE)
     mob:setAnimationSub(0)
     mob:setMod(xi.mod.DEF, 436)
     mob:setMod(xi.mod.ATT, 281)

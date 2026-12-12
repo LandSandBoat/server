@@ -18906,11 +18906,11 @@ void CLuaBaseEntity::setMobAbilityEnabled(bool state)
 /************************************************************************
  *  Function: setMobSkillAttack()
  *  Purpose : Used mainly so Mobs don't respawn in flight?
- *  Example : mob:setMobSkillAttack(0)
+ *  Example : mob:setMobSkillAttack(xi.mobSkillList.NONE)
  *  Notes   : Used in Ouryu, Jormungand, Tiamat, etc
  ************************************************************************/
 
-void CLuaBaseEntity::setMobSkillAttack(int16 listId)
+void CLuaBaseEntity::setMobSkillAttack(const xi::MobSkillList listId)
 {
     if (m_PBaseEntity->objtype & TYPE_NPC || m_PBaseEntity->objtype & TYPE_PC)
     {
@@ -18918,7 +18918,7 @@ void CLuaBaseEntity::setMobSkillAttack(int16 listId)
         return;
     }
 
-    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, listId);
+    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, std::to_underlying(listId));
 }
 
 /************************************************************************

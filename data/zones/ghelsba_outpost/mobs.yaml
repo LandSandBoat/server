@@ -6,7 +6,7 @@ templates:
     id:            468
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: dagger
@@ -27,10 +27,10 @@ templates:
       steal: beastcoin
 
   Carrion_Dragon:
-    id:            651
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2071
+    id:         651
+    species:    dragon
+    type:       [notorious]
+    skill_list: wind_dragon
     attributes:
       combat:
         skill: staff
@@ -47,9 +47,9 @@ templates:
         type: [scripted]
 
   Cheiroptera_GO:
-    id:            706
-    species:       bat
-    skill_list_id: 46
+    id:         706
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -78,7 +78,11 @@ templates:
     species:       bat
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 2014
+    skills:
+      - ultrasonics_1
+      - blood_drain_1
+      - subsonics_1
+      - marrow_drain_1
     attributes:
       combat:
         skill: scythe
@@ -99,10 +103,17 @@ templates:
         hp: 1000
 
   Cyranuce_M_Cutauleon:
-    id:            884
-    species:       wyvern
-    type:          [notorious, battlefield, event]
-    skill_list_id: 498
+    id:      884
+    species: wyvern
+    type:    [notorious, battlefield, event]
+    skills:
+      - dispelling_wind
+      - deadly_drive
+      - wind_wall
+      - fang_rush
+      - dread_shriek
+      - tail_crush
+      - chaos_breath
     attributes:
       combat:
         skill: scythe
@@ -123,10 +134,10 @@ templates:
         hp: 1000
 
   Fodderchief_Vokdek:
-    id:            1377
-    species:       orc
-    type:          [notorious, battlefield, event]
-    skill_list_id: 189
+    id:         1377
+    species:    orc
+    type:       [notorious, battlefield, event]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -150,7 +161,7 @@ templates:
     id:            1378
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -176,7 +187,7 @@ templates:
     species:       flock_bat
     type:          [battlefield]
     spell_list_id: 2
-    skill_list_id: 2015
+    skill_list:    bats_cop
     attributes:
       combat:
         skill: sword
@@ -197,9 +208,9 @@ templates:
         hp: 700
 
   Ghelsba_Pugil:
-    id:            1513
-    species:       pugil
-    skill_list_id: 197
+    id:         1513
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -223,11 +234,11 @@ templates:
         handful_of_fish_scales:  0
 
   Giant_Pugil_fished:
-    id:            6766
-    display_name:  Giant_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6766
+    display_name: Giant_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -249,10 +260,10 @@ templates:
         handful_of_fish_scales:  0
 
   Kalamainu:
-    id:            2181
-    species:       hill_lizard
-    type:          [notorious, battlefield]
-    skill_list_id: 174
+    id:         2181
+    species:    hill_lizard
+    type:       [notorious, battlefield]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -276,10 +287,10 @@ templates:
         hp: 1550
 
   Kilioa:
-    id:            2227
-    species:       hill_lizard
-    type:          [notorious, battlefield]
-    skill_list_id: 174
+    id:         2227
+    species:    hill_lizard
+    type:       [notorious, battlefield]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -303,9 +314,9 @@ templates:
         hp: 1550
 
   Orcish_Barricader:
-    id:            2995
-    species:       orcish_warmachine
-    skill_list_id: 190
+    id:         2995
+    species:    orcish_warmachine
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -329,9 +340,9 @@ templates:
           item:   lantern_shield
 
   Orcish_Fodder:
-    id:            3013
-    species:       orc
-    skill_list_id: 189
+    id:         3013
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -365,9 +376,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grappler:
-    id:            3016
-    species:       orc
-    skill_list_id: 189
+    id:         3016
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -401,9 +412,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Grunt:
-    id:            3017
-    species:       orc
-    skill_list_id: 713
+    id:         3017
+    species:    orc
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -440,7 +451,7 @@ templates:
     id:            3022
     species:       orc
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -480,7 +491,7 @@ templates:
     id:            3023
     species:       orc
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -514,9 +525,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonechucker:
-    id:            3033
-    species:       orc
-    skill_list_id: 189
+    id:         3033
+    species:    orc
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -550,9 +561,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Stonelauncher:
-    id:            3034
-    species:       orcish_warmachine
-    skill_list_id: 190
+    id:         3034
+    species:    orcish_warmachine
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -578,9 +589,9 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Wallbreacher:
-    id:            3042
-    species:       orcish_warmachine
-    skill_list_id: 190
+    id:         3042
+    species:    orcish_warmachine
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -608,10 +619,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -636,11 +647,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pug_Pugil_fished:
-    id:            6769
-    display_name:  Pug_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6769
+    display_name: Pug_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -664,11 +675,11 @@ templates:
         handful_of_fish_scales:  0
 
   Pugil_fished:
-    id:            6773
-    display_name:  Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6773
+    display_name: Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -692,10 +703,10 @@ templates:
         handful_of_fish_scales:  0
 
   Spectacled_Bats_GO:
-    id:            3918
-    display_name:  Spectacled_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           3918
+    display_name: Spectacled_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -718,10 +729,10 @@ templates:
         bat_wing: 0
 
   Strongarm_Zodvad:
-    id:            3793
-    species:       orc
-    type:          [notorious, battlefield, event]
-    skill_list_id: 189
+    id:         3793
+    species:    orc
+    type:       [notorious, battlefield, event]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -741,10 +752,10 @@ templates:
         type: [scripted]
 
   Sureshot_Snatgat:
-    id:            3811
-    species:       orc
-    type:          [notorious, battlefield, event]
-    skill_list_id: 189
+    id:         3811
+    species:    orc
+    type:       [notorious, battlefield, event]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -768,7 +779,7 @@ templates:
     species:       orc
     type:          [notorious]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: great_katana
@@ -797,10 +808,14 @@ templates:
       steal: beastcoin
 
   Toadbolster:
-    id:            3935
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 160
+    id:      3935
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - silence_gas_1
     attributes:
       combat:
         skill: club
@@ -822,10 +837,14 @@ templates:
         hp: 1400
 
   Toadcushion:
-    id:            3936
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 157
+    id:      3936
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
+      - dark_spore_1
     attributes:
       combat:
         skill: club
@@ -847,10 +866,14 @@ templates:
         hp: 1400
 
   Toadpillow:
-    id:            3937
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 159
+    id:      3937
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - frogkick_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
     attributes:
       combat:
         skill: club
@@ -872,10 +895,14 @@ templates:
         hp: 1400
 
   Toadsquab:
-    id:            3938
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 158
+    id:      3938
+    species: funguar
+    type:    [battlefield]
+    skills:
+      - spore_1
+      - queasyshroom_1
+      - numbshroom_1
+      - shakeshroom_1
     attributes:
       combat:
         skill: club
@@ -897,9 +924,9 @@ templates:
         hp: 1400
 
   Toadstool:
-    id:            3939
-    species:       funguar
-    skill_list_id: 116
+    id:         3939
+    species:    funguar
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -925,11 +952,11 @@ templates:
         agaricus_mushroom: 0
 
   Warchief_Vatgit:
-    id:            4290
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
-    title:         warchief_wrecker
+    id:         4290
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
+    title:      warchief_wrecker
     attributes:
       combat:
         skill: dagger
@@ -952,9 +979,9 @@ templates:
       steal: beastcoin
 
   Watch_Lizard:
-    id:            4306
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         4306
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe

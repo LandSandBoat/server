@@ -3,10 +3,10 @@
 templates:
 
   Aiatar:
-    id:            68
-    species:       wyvern
-    type:          [notorious]
-    skill_list_id: 266
+    id:         68
+    species:    wyvern
+    type:       [notorious]
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -38,7 +38,6 @@ templates:
     id:            71
     species:       air_elemental
     spell_list_id: 12
-    skill_list_id: 99
     attributes:
       combat:
         skill: staff
@@ -72,7 +71,7 @@ templates:
     species:       fomor
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 115
+    skill_list:    fomor_1
     attributes:
       combat:
         skill: dagger
@@ -89,9 +88,9 @@ templates:
         type: [scripted]
 
   Atomic_Cluster:
-    id:            277
-    species:       cluster
-    skill_list_id: 68
+    id:         277
+    species:    cluster
+    skill_list: cluster_1
     attributes:
       combat:
         skill: club
@@ -124,7 +123,11 @@ templates:
     species:       fly
     type:          [notorious]
     spell_list_id: 145
-    skill_list_id: 334
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: sword
@@ -153,9 +156,9 @@ templates:
           item:   voyager_sallet
 
   Cloud_Hippogryph:
-    id:            747
-    species:       hippogryph
-    skill_list_id: 140
+    id:         747
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -189,9 +192,9 @@ templates:
         hippogryph_tailfeather: 0
 
   Darner:
-    id:            4532
-    species:       fly
-    skill_list_id: 113
+    id:         4532
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -216,7 +219,6 @@ templates:
     id:            1160
     species:       earth_elemental
     spell_list_id: 13
-    skill_list_id: 101
     attributes:
       combat:
         skill: staff
@@ -247,9 +249,9 @@ templates:
           item:   earth_cluster
 
   Firedrake:
-    id:            1340
-    species:       wyvern
-    skill_list_id: 266
+    id:         1340
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -275,9 +277,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Flamedrake:
-    id:            1355
-    species:       wyvern
-    skill_list_id: 266
+    id:         1355
+    species:    wyvern
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -304,9 +306,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Hawker:
-    id:            1901
-    species:       fly
-    skill_list_id: 113
+    id:         1901
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -329,10 +331,10 @@ templates:
         insect_wing: 0
 
   Hawkertrap_RSA:
-    id:            6962
-    display_name:  Hawkertrap
-    species:       flytrap
-    skill_list_id: 114
+    id:           6962
+    display_name: Hawkertrap
+    species:      flytrap
+    skill_list:   flytrap
     attributes:
       combat:
         skill: polearm
@@ -355,10 +357,10 @@ templates:
         flytrap_leaf: 0
 
   Heliodromos:
-    id:            1918
-    species:       hippogryph
-    type:          [notorious]
-    skill_list_id: 141
+    id:         1918
+    species:    hippogryph
+    type:       [notorious]
+    skill_list: hippogryph_nm
     attributes:
       combat:
         skill: dagger
@@ -398,9 +400,9 @@ templates:
           item:   mountain_gaiters
 
   Hippogryph:
-    id:            1960
-    species:       hippogryph
-    skill_list_id: 140
+    id:         1960
+    species:    hippogryph
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -436,7 +438,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious, battlefield]
     spell_list_id: 109
-    skill_list_id: 259
+    skill_list:    ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -498,7 +500,7 @@ templates:
     species:       earth_wyrm
     type:          [notorious, battlefield]
     spell_list_id: 109
-    skill_list_id: 259
+    skill_list:    ouryu_wyrm
     title:         ouryu_overwhelmer
     attributes:
       combat:
@@ -556,9 +558,9 @@ templates:
             vial_of_dragon_blood: 10
 
   Riverne_Vulture:
-    id:            3370
-    species:       bird
-    skill_list_id: 2089
+    id:         3370
+    species:    bird
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: dagger
@@ -589,7 +591,7 @@ templates:
     species:       flytrap
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 114
+    skill_list:    flytrap
     attributes:
       combat:
         skill: dagger
@@ -616,7 +618,6 @@ templates:
     id:            3912
     species:       thunder_elemental
     spell_list_id: 16
-    skill_list_id: 105
     attributes:
       combat:
         skill: staff
@@ -649,7 +650,6 @@ templates:
     id:            4309
     species:       water_elemental
     spell_list_id: 15
-    skill_list_id: 106
     attributes:
       combat:
         skill: staff
@@ -685,7 +685,7 @@ templates:
     type:          [battlefield]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list:    worm
     attributes:
       combat:
         skill: scythe

@@ -30,6 +30,7 @@
 #include "data/enums/fame_area.h"
 #include "data/enums/mob_mod.h"
 #include "data/enums/mob_skill.h"
+#include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/music_slot.h"
 #include "data/enums/quest_log.h"
@@ -929,12 +930,12 @@ public:
     auto getSpellListId() const -> uint16;
     auto hasSpellList() const -> bool;
     void setSpellList(uint16 spellListId) const;
-    void setAutoAttackEnabled(bool state);   // halts/resumes auto attack of entity
-    void setRangedAttackEnabled(bool state); // halts/resumes ranged auto attack of entity
-    auto isRangedAttackEnabled() -> bool;    // returns whether ranged auto attack is enabled
-    void setMagicCastingEnabled(bool state); // halt/resumes casting magic
-    void setMobAbilityEnabled(bool state);   // halt/resumes mob skills
-    void setMobSkillAttack(int16 listId);    // enable/disable using mobskills as regular attacks
+    void setAutoAttackEnabled(bool state);           // halts/resumes auto attack of entity
+    void setRangedAttackEnabled(bool state);         // halts/resumes ranged auto attack of entity
+    auto isRangedAttackEnabled() -> bool;            // returns whether ranged auto attack is enabled
+    void setMagicCastingEnabled(bool state);         // halt/resumes casting magic
+    void setMobAbilityEnabled(bool state);           // halt/resumes mob skills
+    void setMobSkillAttack(xi::MobSkillList listId); // enable/disable using mobskills as regular attacks
 
     auto getMobMod(xi::MobMod mobModID) -> int16;
     void setMobMod(xi::MobMod mobModID, int16 value);

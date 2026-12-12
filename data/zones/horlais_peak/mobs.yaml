@@ -3,10 +3,10 @@
 templates:
 
   Archer_Pugil:
-    id:            222
-    species:       pugil
-    type:          [battlefield]
-    skill_list_id: 2088
+    id:         222
+    species:    pugil
+    type:       [battlefield]
+    skill_list: shooting_fish
     attributes:
       combat:
         skill: scythe
@@ -30,7 +30,7 @@ templates:
     species:       ram
     type:          [battlefield]
     spell_list_id: 521
-    skill_list_id: 208
+    skill_list:    ram
     attributes:
       combat:
         skill: scythe
@@ -56,10 +56,10 @@ templates:
         mp: 12600
 
   Armsmaster_Dekbuk:
-    id:            249
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         249
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -80,11 +80,11 @@ templates:
         hp: 5800
 
   Armsmaster_Dekbuk_2:
-    id:            249
-    display_name:  Armsmaster_Dekbuk
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:           249
+    display_name: Armsmaster_Dekbuk
+    species:      orc
+    type:         [notorious, battlefield]
+    skill_list:   orc
     attributes:
       combat:
         skill: dagger
@@ -103,11 +103,11 @@ templates:
         type: [scripted]
 
   Atori-Tutori_qm:
-    id:            6642
-    display_name:  Atori-Tutori_???
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    skill_list_id: 1145
+    id:           6642
+    display_name: Atori-Tutori_???
+    species:      tarutaru
+    type:         [notorious, battlefield]
+    skill_list:   atori_tutori_qm
     attributes:
       combat:
         skill:    hand_to_hand
@@ -138,10 +138,10 @@ templates:
         hp: 27000
 
   Bisan:
-    id:            422
-    species:       beetle
-    type:          [notorious, battlefield]
-    skill_list_id: 49
+    id:         422
+    species:    beetle
+    type:       [notorious, battlefield]
+    skill_list: beetle
     attributes:
       combat:
         skill: scythe
@@ -167,7 +167,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 20
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: great_sword
@@ -187,10 +187,10 @@ templates:
         type: [scripted]
 
   Bruteborn_Krushkosh:
-    id:            6863
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         6863
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -213,7 +213,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -246,7 +246,7 @@ templates:
     species:       behemoth
     type:          [notorious, battlefield]
     spell_list_id: 126
-    skill_list_id: 51
+    skill_list:    behemoth
     attributes:
       combat:
         skill: great_axe
@@ -274,7 +274,7 @@ templates:
     species:       mimic
     type:          [notorious, battlefield]
     spell_list_id: 568
-    skill_list_id: 2114
+    skill_list:    chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -307,7 +307,7 @@ templates:
     species:       hecteye
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 139
+    skill_list:    hecteyes
     attributes:
       combat:
         skill: staff
@@ -330,10 +330,10 @@ templates:
         mp: 1400
 
   Cottontail:
-    id:            804
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:         804
+    species:    rabbit
+    type:       [battlefield]
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -353,11 +353,11 @@ templates:
         hp: 2400
 
   Cottontail_2:
-    id:            804
-    display_name:  Cottontail
-    species:       rabbit
-    type:          [battlefield]
-    skill_list_id: 206
+    id:           804
+    display_name: Cottontail
+    species:      rabbit
+    type:         [battlefield]
+    skill_list:   rabbit
     attributes:
       combat:
         skill: scythe
@@ -375,10 +375,10 @@ templates:
         type: [scripted]
 
   Crackshot_Zwogchog:
-    id:            6867
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         6867
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: katana
@@ -402,7 +402,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: sword
@@ -424,10 +424,10 @@ templates:
         hp: 3950
 
   Derakbak_of_Clan_Wolf:
-    id:            1002
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 713
+    id:         1002
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -449,10 +449,12 @@ templates:
         hp: 3990
 
   Dragonian_Berzerker:
-    id:            1100
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2072
+    id:      1100
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - body_slam
+      - heavy_stomp
     attributes:
       combat:
         skill: staff
@@ -477,7 +479,10 @@ templates:
     species:       dragon
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 2073
+    skills:
+      - voidsong_1
+      - thornsong_1
+      - lodesong_1
     attributes:
       combat:
         skill: staff
@@ -499,10 +504,10 @@ templates:
         hp: 8250
 
   Dragzaggs_Wyvern:
-    id:            6865
-    species:       blue_wyvern
-    type:          [called, battlefield]
-    skill_list_id: 714
+    id:         6865
+    species:    blue_wyvern
+    type:       [called, battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -523,11 +528,11 @@ templates:
         type: [scripted]
 
   Dread_Dragon:
-    id:            1116
-    species:       dragon
-    type:          [notorious, battlefield]
-    skill_list_id: 2069
-    title:         dread_dragon_slayer
+    id:         1116
+    species:    dragon
+    type:       [notorious, battlefield]
+    skill_list: flame_dragon
+    title:      dread_dragon_slayer
     attributes:
       combat:
         skill: staff
@@ -545,10 +550,13 @@ templates:
         type: [scripted]
 
   Evil_Oscar:
-    id:            1265
-    species:       morbol
-    type:          [notorious, battlefield]
-    skill_list_id: 1157
+    id:      1265
+    species: morbol
+    type:    [notorious, battlefield]
+    skills:
+      - impale_bind # Impale (Bind effect)
+      - vampiric_lash
+      - sweet_breath
     attributes:
       combat:
         skill: scythe
@@ -574,10 +582,13 @@ templates:
         base_damage_multiplier: 150
 
   Fighting_Sheep:
-    id:            1337
-    species:       sheep
-    type:          [notorious, battlefield]
-    skill_list_id: 702
+    id:      1337
+    species: sheep
+    type:    [notorious, battlefield]
+    skills:
+      - lamb_chop_1
+      - rage_1
+      - sheep_song_1
     attributes:
       speed: 60
       combat:
@@ -602,10 +613,15 @@ templates:
         hp: 5400
 
   Gerjis:
-    id:            1500
-    species:       tiger
-    type:          [notorious, battlefield]
-    skill_list_id: 497
+    id:      1500
+    species: tiger
+    type:    [notorious, battlefield]
+    skills:
+      - roar_1
+      - razor_fang_1
+      - claw_cyclone_1
+      - gerjis_grip
+      # - crossthrash_2
     attributes:
       combat:
         skill: scythe
@@ -631,7 +647,7 @@ templates:
     species:       rabbit
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 206
+    skill_list:    rabbit
     attributes:
       combat:
         skill: scythe
@@ -659,7 +675,7 @@ templates:
     species:       rabbit
     type:          [notorious, battlefield]
     spell_list_id: 1
-    skill_list_id: 206
+    skill_list:    rabbit
     attributes:
       combat:
         skill: scythe
@@ -679,10 +695,11 @@ templates:
         type: [scripted]
 
   Houndfly:
-    id:            1993
-    species:       fly
-    type:          [battlefield]
-    skill_list_id: 374
+    id:      1993
+    species: fly
+    type:    [battlefield]
+    skills:
+      - venom_1
     attributes:
       combat:
         skill: polearm
@@ -705,7 +722,7 @@ templates:
     species:       fly
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 997
+    skill_list:    flame_skimmer
     attributes:
       combat:
         skill: dagger
@@ -733,7 +750,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: great_sword
@@ -761,7 +778,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: great_sword
@@ -781,10 +798,10 @@ templates:
         type: [scripted]
 
   Jagidbod_of_Clan_Reaper:
-    id:            2126
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         2126
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -810,7 +827,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -838,7 +855,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -858,10 +875,10 @@ templates:
         type: [scripted]
 
   Longarmed_Gottditt:
-    id:            2436
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         2436
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -884,11 +901,11 @@ templates:
         hp: 6300
 
   Longarmed_Gottditt_2:
-    id:            2436
-    display_name:  Longarmed_Gottditt
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:           2436
+    display_name: Longarmed_Gottditt
+    species:      orc
+    type:         [notorious, battlefield]
+    skill_list:   orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -914,7 +931,7 @@ templates:
     species:       humes
     type:          [notorious, battlefield]
     spell_list_id: 21
-    skill_list_id: 335
+    skill_list:    maat
     attributes:
       combat:
         skill: staff
@@ -936,11 +953,11 @@ templates:
         mp: 3000
 
   Maat_rng:
-    id:            4837
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           4837
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: archery
@@ -961,11 +978,11 @@ templates:
         hp: 2400
 
   Maat_war:
-    id:            4835
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           4835
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill: great_axe
@@ -986,10 +1003,10 @@ templates:
         hp: 3650
 
   Malodorous_Mort:
-    id:            6861
-    species:       funguar
-    type:          [notorious, battlefield]
-    skill_list_id: 116
+    id:         6861
+    species:    funguar
+    type:       [notorious, battlefield]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1009,10 +1026,10 @@ templates:
         type: [scripted]
 
   Minds-eyed_Klugwug:
-    id:            2670
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         2670
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1034,11 +1051,11 @@ templates:
         hp: 5200
 
   Minds-eyed_Klugwug_2:
-    id:            2670
-    display_name:  Minds-eyed_Klugwug
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:           2670
+    display_name: Minds-eyed_Klugwug
+    species:      orc
+    type:         [notorious, battlefield]
+    skill_list:   orc
     attributes:
       combat:
         skill: axe
@@ -1058,10 +1075,10 @@ templates:
         type: [scripted]
 
   Mortobello:
-    id:            6862
-    species:       funguar
-    type:          [battlefield]
-    skill_list_id: 116
+    id:         6862
+    species:    funguar
+    type:       [battlefield]
+    skill_list: funguar
     attributes:
       combat:
         skill: club
@@ -1084,7 +1101,7 @@ templates:
     species:       orcish_warmachine
     type:          [notorious, battlefield]
     spell_list_id: 71
-    skill_list_id: 190
+    skill_list:    orcish_warmachine
     attributes:
       speed: 120
       combat:
@@ -1107,11 +1124,11 @@ templates:
         hp: 5000
 
   Orcs_Wyvern_SW:
-    id:            8168
-    display_name:  Orcs_Wyvern
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:           8168
+    display_name: Orcs_Wyvern
+    species:      blue_wyvern
+    type:         [battlefield]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1133,7 +1150,7 @@ templates:
     species:       beetle
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 49
+    skill_list:    beetle
     attributes:
       combat:
         skill: sword
@@ -1156,10 +1173,10 @@ templates:
         mp: 3000
 
   Reaper_Clan_Warmachine:
-    id:            3341
-    species:       orcish_warmachine
-    type:          [notorious, battlefield]
-    skill_list_id: 190
+    id:         3341
+    species:    orcish_warmachine
+    type:       [notorious, battlefield]
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -1180,10 +1197,10 @@ templates:
         hp: 2030
 
   Sniper_Pugil:
-    id:            3681
-    species:       pugil
-    type:          [battlefield]
-    skill_list_id: 2088
+    id:         3681
+    species:    pugil
+    type:       [battlefield]
+    skill_list: shooting_fish
     attributes:
       combat:
         skill: scythe
@@ -1207,7 +1224,7 @@ templates:
     species:       hecteye
     type:          [notorious, battlefield]
     spell_list_id: 2
-    skill_list_id: 492
+    skill_list:    sobbing_eyes
     attributes:
       combat:
         skill: staff
@@ -1234,7 +1251,7 @@ templates:
     species:       ahriman
     type:          [notorious, battlefield]
     spell_list_id: 11
-    skill_list_id: 4
+    skill_list:    ahriman
     attributes:
       combat:
         skill: scythe
@@ -1257,7 +1274,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1285,7 +1302,7 @@ templates:
     species:       orc
     type:          [notorious, battlefield]
     spell_list_id: 5
-    skill_list_id: 189
+    skill_list:    orc
     attributes:
       combat:
         skill: axe
@@ -1305,10 +1322,10 @@ templates:
         type: [scripted]
 
   Wolf_Clan_Warmachine:
-    id:            4358
-    species:       orcish_warmachine
-    type:          [notorious, battlefield]
-    skill_list_id: 190
+    id:         4358
+    species:    orcish_warmachine
+    type:       [notorious, battlefield]
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -1329,10 +1346,10 @@ templates:
         hp: 2030
 
   Wyvernkin_Dragzagg:
-    id:            6864
-    species:       orc
-    type:          [notorious, battlefield]
-    skill_list_id: 189
+    id:         6864
+    species:    orc
+    type:       [notorious, battlefield]
+    skill_list: orc
     attributes:
       combat:
         skill: polearm
