@@ -25,6 +25,7 @@
 
 #include "common/logging.h"
 #include "common/vana_time.h"
+#include "common/xirand.h"
 
 #include "entities/char_entity.h"
 #include "item_container.h"
@@ -283,7 +284,8 @@ auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<u
         strength += dominantAura / 10;
     }
 
-    strength += (int16)((100 - strength) * (PItem->getStrength() / 32.0f));
+    const uint8 harvestRoll = xirand::GetRandomNumber<uint8>(33);
+    strength += static_cast<int16>((100 - strength) * (harvestRoll / 32.0f));
 
     uint32 resultUid = (PItem->getPlant() << 8) + (PItem->getCommonCrystalFeed() << 4) + PItem->getExtraCrystalFeed();
 
