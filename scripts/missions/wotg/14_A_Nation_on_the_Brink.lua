@@ -48,11 +48,14 @@ mission.sections =
 
         [xi.zone.BATALLIA_DOWNS_S] =
         {
+            -- From status 1 the hatch's own script registers the instance.
             ['Underpass_Hatch'] =
             {
                 onTrigger = function(player, npc)
-                    -- Alternate Args Observed: 24, 23, 1756, -1397785, -821297285, 3, 4095
-                    return mission:progressEvent(3, 24, 5, 0, 120, 0, 0, 0, 0)
+                    if player:getMissionStatus(mission.areaId) == 0 then
+                        -- Alternate Args Observed: 24, 23, 1756, -1397785, -821297285, 3, 4095
+                        return mission:progressEvent(3, 24, 5, 0, 120, 0, 0, 0, 0)
+                    end
                 end,
             },
 
@@ -65,8 +68,6 @@ mission.sections =
                     return 20
                 elseif missionStatus == 4 then
                     return 21
-                elseif missionStatus == 5 then
-                    return 22
                 end
             end,
 
@@ -97,17 +98,11 @@ mission.sections =
                     player:setPos(399.999, 8.3, -269.999, 159, xi.zone.BATALLIA_DOWNS_S)
                 end,
 
+                -- Retail completes the mission before the last cutscene, and gives the flag after it.
                 [21] = function(player, csid, option, npc)
-                    player:setMissionStatus(mission.areaId, 5)
-                    player:setPos(399.999, 8.3, -269.999, 159, xi.zone.BATALLIA_DOWNS_S)
-                end,
-
-                [22] = function(player, csid, option, npc)
                     mission:complete(player)
-
-                    if not npcUtil.giveItem(player, xi.item.JEUNOAN_FLAG) then
-                        mission:setVar(player, 'Unclaimed', 1)
-                    end
+                    mission:setVar(player, 'Epilogue', 1)
+                    player:setPos(399.999, 8.3, -269.999, 159, xi.zone.BATALLIA_DOWNS_S)
                 end,
             },
         },
@@ -117,12 +112,15 @@ mission.sections =
             onEventFinish =
             {
                 [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
+                    local instance = player:getInstance()
 
-                    player:setMissionStatus(mission.areaId, 2)
-                    player:setPos(302.747, -1, -174.367, 31, xi.zone.BATALLIA_DOWNS_S)
+                    if
+                        instance and
+                        instance:completed() and
+                        player:getMissionStatus(mission.areaId) == 1
+                    then
+                        player:setMissionStatus(mission.areaId, 2)
+                    end
                 end,
             },
         },
@@ -135,6 +133,12 @@ mission.sections =
 
         [xi.zone.BATALLIA_DOWNS_S] =
         {
+            onZoneIn = function(player, prevZone)
+                if mission:getVar(player, 'Epilogue') == 1 then
+                    return 22
+                end
+            end,
+
             ['_qm5'] =
             {
                 onTrigger = function(player, npc)
@@ -152,6 +156,14 @@ mission.sections =
                         npcUtil.giveItem(player, xi.item.JEUNOAN_FLAG)
                     then
                         mission:setVar(player, 'Unclaimed', 0)
+                    end
+                end,
+
+                [22] = function(player, csid, option, npc)
+                    mission:setVar(player, 'Epilogue', 0)
+
+                    if not npcUtil.giveItem(player, xi.item.JEUNOAN_FLAG) then
+                        mission:setVar(player, 'Unclaimed', 1)
                     end
                 end,
             },

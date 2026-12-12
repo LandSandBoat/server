@@ -147,6 +147,7 @@ INSERT INTO `instance_list` VALUES (7704,'nyzul_isle_investigation',77,72,NULL,3
 -- INSERT INTO `instance_list` VALUES (8600,'honor_under_fire',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (8601,'what_price_loyalty',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (8602,'doomvoid',86,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (8603,'a_nation_on_the_brink',86,84,NULL,30,-158.000,20.000,-156.000,166,249,249,249,249);
 
 -- RUHOTZ_SILVERMINES (zoneID: 93, starting id: 9300)
 INSERT INTO `instance_list` VALUES (9300,'light_in_the_darkness',93,90,NULL,0,-22.500,1.600,40.000,192,NULL,NULL,NULL,NULL);

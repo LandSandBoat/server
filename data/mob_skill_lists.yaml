@@ -5382,4 +5382,30 @@ mob_skill_lists:
       - double_whammy
       - gilded_torpor
 
-  # Next ID : 2115
+  anotb_rongelouts:
+    id: 2115
+    skills:
+      - red_lotus_blade_1
+      - seraph_blade_1
+      - circle_blade_1
+      - spirits_within_1
+
+  anotb_zazarg:
+    id: 2116
+    skills:
+      - raging_fists_1
+      - spinning_attack_1
+      - howling_fist_1
+      - asuran_fists
+      - orbital_earthrend
+
+  anotb_romaa_mihgo:
+    id: 2117
+    skills:
+      - flat_blade_1
+      - circle_blade_1
+      - swift_blade
+      - savage_blade_1
+      - cobra_clamp_2386
+
+  # Next ID : 2118

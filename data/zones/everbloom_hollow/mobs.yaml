@@ -22,6 +22,7 @@ templates:
           sub:   28716
       spawn:
         type: [scripted]
+    allegiance: player
 
   Antican_Curule_Aedilis:
     id:      7608
@@ -174,6 +175,7 @@ templates:
         hitbox:        12
       spawn:
         type: [scripted]
+    allegiance: player
 
   Cornucopieyes:
     id:      7611
@@ -573,6 +575,7 @@ templates:
           sub:   28699
       spawn:
         type: [scripted]
+    allegiance: player
 
   Izyx:
     id:      7624
@@ -1008,7 +1011,7 @@ templates:
     display_name: One-eyed_Gwajboj
     species:      orc
     type:         [notorious]
-    spell_list:   beastmen_pld
+    spells:       [cure_iv, protect_iv, shell_iv]
     skill_list:   orc
     attributes:
       combat:
@@ -1325,7 +1328,7 @@ templates:
   Romaa_Mihgo:
     id:         3387
     species:    mithra
-    skill_list: gears2
+    skill_list: anotb_romaa_mihgo
     attributes:
       combat:
         delay: 0
@@ -1347,10 +1350,12 @@ templates:
         hitbox:         12
       spawn:
         type: [scripted]
+    allegiance: player
 
   Rongelouts_N_Distaud:
     id:         3389
     species:    elvaan
+    skill_list: anotb_rongelouts
     spell_list: beastmen_pld
     attributes:
       combat:
@@ -1370,6 +1375,7 @@ templates:
           sub:   28672
       spawn:
         type: [scripted]
+    allegiance: player
 
   Royal_Garrison:
     id:      3402
@@ -1797,7 +1803,7 @@ templates:
   Zazarg:
     id:         4493
     species:    galks
-    skill_list: gowam
+    skill_list: anotb_zazarg
     attributes:
       combat:
         skill: hand_to_hand
@@ -1819,6 +1825,7 @@ templates:
         hitbox:     20
       spawn:
         type: [scripted]
+    allegiance: player
 
 spawns:
   17129473:
@@ -2005,100 +2012,181 @@ spawns:
     template: Scarlet_Boar_Esquire
   17129560:
     template: Norvallen_Knight
+  # TODO: A Nation on the Brink beastman spawn points below are estimates. They roam on retail.
   17129561:
     template: Rongelouts_N_Distaud
+    at:       [-153.885, 19.797, -154.894, 0]
+    level:    [70, 70]
   17129562:
     template: Zazarg
+    at:       [-160.848, 19.500, -154.897, 0]
+    level:    [70, 70]
   17129563:
     template: Romaa_Mihgo
+    at:       [-159.749, 19.500, -152.466, 0]
+    level:    [70, 70]
   17129564:
     template: Iron_Ram_Knight
+    at:       [-155.557, 19.733, -154.951, 6]
+    level:    [66, 66]
   17129565:
     template: Iron_Ram_Knight
+    at:       [-156.150, 19.681, -154.148, 12]
+    level:    [66, 66]
   17129566:
     template: 7th_Cohors_Legionnaire
+    at:       [-160.332, 19.746, -153.136, 57]
+    level:    [66, 66]
   17129567:
     template: 7th_Cohors_Legionnaire
+    at:       [-159.108, 19.614, -152.546, 81]
+    level:    [66, 66]
   17129568:
     template: Cobra_Mercenary
+    at:       [-160.173, 19.500, -154.110, 219]
+    level:    [66, 66]
   17129569:
     template: Cobra_Mercenary
+    at:       [-161.637, 19.500, -154.354, 0]
+    level:    [66, 66]
   17129570:
     template: One-eyed_Gwajboj_S
     script:   One-eyed_Gwajboj
+    at:       [-166.670, 19.480, -88.080, 23]
+    level:    [78, 78]
   17129571:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-41.218, 10.605, -141.130, 24]
+    level:    [66, 66]
   17129572:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-44.357, 10.442, -141.585, 116]
+    level:    [66, 66]
   17129573:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-40.049, 10.729, -136.941, 206]
+    level:    [66, 66]
   17129574:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-47.873, 10.386, -140.328, 33]
+    level:    [66, 66]
   17129575:
     template: Orcish_Hexspinner_past
     script:   Orcish_Hexspinner
+    at:       [-46.425, 10.129, -136.861, 182]
+    level:    [68, 68]
   17129576:
     template: Nickel_Quadav
+    at:       [-200.648, 19.500, -78.689, 52]
+    level:    [66, 66]
   17129577:
     template: Nickel_Quadav
+    at:       [-196.535, 19.511, -73.056, 218]
+    level:    [66, 66]
   17129578:
     template: Nickel_Quadav
+    at:       [-195.786, 19.726, -83.564, 139]
+    level:    [66, 66]
   17129579:
     template: Nickel_Quadav
+    at:       [-197.578, 19.543, -72.246, 244]
+    level:    [66, 66]
   17129580:
     template: Ruby_Quadav
+    at:       [-203.394, 19.768, -82.741, 253]
+    level:    [68, 68]
   17129581:
     template: Yagudo_Missionary
+    at:       [-211.004, 10.061, -217.773, 195]
+    level:    [66, 66]
   17129582:
     template: Yagudo_Missionary
+    at:       [-209.223, 9.599, -217.297, 201]
+    level:    [66, 66]
   17129583:
     template: Yagudo_Missionary
+    at:       [-210.591, 9.359, -214.823, 170]
+    level:    [66, 66]
   17129584:
     template: Yagudo_Missionary
+    at:       [-207.651, 9.500, -217.557, 160]
+    level:    [66, 66]
   17129585:
     template: Yagudo_Abbot_outdoor_S
     script:   Yagudo_Abbot
+    at:       [-214.623, 10.082, -213.109, 186]
+    level:    [68, 68]
   17129586:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-8.120, 12.564, -57.524, 235]
+    level:    [66, 66]
   17129587:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-4.726, 11.450, -57.441, 139]
+    level:    [66, 66]
   17129588:
     template: Orcish_Gladiator_past
     script:   Orcish_Gladiator
+    at:       [-5.096, 11.661, -61.947, 109]
+    level:    [66, 66]
   17129589:
     template: Orcish_Hexspinner_past
     script:   Orcish_Hexspinner
+    at:       [-2.694, 10.651, -63.294, 171]
+    level:    [68, 68]
   17129590:
     template: Orcish_Hexspinner_past
     script:   Orcish_Hexspinner
+    at:       [-0.428, 10.167, -66.145, 198]
+    level:    [68, 68]
   17129591:
     template: Nickel_Quadav
+    at:       [-141.978, 10.611, -41.840, 246]
+    level:    [66, 66]
   17129592:
     template: Nickel_Quadav
+    at:       [-140.930, 9.947, -33.667, 175]
+    level:    [66, 66]
   17129593:
     template: Nickel_Quadav
+    at:       [-141.251, 10.624, -41.788, 246]
+    level:    [66, 66]
   17129594:
     template: Ruby_Quadav
+    at:       [-141.624, 13.814, -51.738, 61]
+    level:    [68, 68]
   17129595:
     template: Ruby_Quadav
+    at:       [-145.605, 9.664, -33.786, 199]
+    level:    [68, 68]
   17129596:
     template: Yagudo_Missionary
+    at:       [-165.982, 9.713, -256.668, 157]
+    level:    [66, 66]
   17129597:
     template: Yagudo_Missionary
+    at:       [-168.532, 10.033, -258.428, 155]
+    level:    [66, 66]
   17129598:
     template: Yagudo_Missionary
+    at:       [-166.215, 10.262, -265.575, 164]
+    level:    [66, 66]
   17129599:
     template: Yagudo_Abbot_outdoor_S
     script:   Yagudo_Abbot
+    at:       [-167.274, 10.496, -262.347, 80]
+    level:    [68, 68]
   17129600:
     template: Yagudo_Abbot_outdoor_S
     script:   Yagudo_Abbot
+    at:       [-167.645, 10.086, -258.485, 162]
+    level:    [68, 68]
   17129601:
     template: Young_Behemoth
   17129602:
