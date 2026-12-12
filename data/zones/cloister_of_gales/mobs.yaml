@@ -37,6 +37,13 @@ templates:
     display_name: Garuda_Prime
     species:      garuda
     type:         [notorious, battlefield]
+    skills:
+      - whispering_wind
+      - hastega # Observed on retail
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
     attributes:
       combat:
         skill: great_axe
@@ -68,7 +75,8 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4000
+        hp: 5300
+    content: asa
 
   Garuda_Prime_TBW:
     id:           4647

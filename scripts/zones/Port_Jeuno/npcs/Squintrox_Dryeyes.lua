@@ -101,7 +101,8 @@ local menuMetadata =
         {
             expansion    = 3,
             charVar      = 'LastBirdKey',
-            reqItemCount = 3,
+            -- Observed on retail: the menu shows the count and the exchange was only seen with all six.
+            reqItemCount = 6,
             reqKeyItems  =
             {
                 xi.keyItem.AMBER_COUNTERSEAL,
@@ -454,7 +455,7 @@ entity.onEventUpdate = function(player, csid, option, npc)
                 -- distribute prereq seals
                 player:updateEvent(0, 0, 1)
             else
-                player:updateEvent(0, completedSeals, 2)
+                player:updateEvent(xi.keyItem.BIRD_KEY, completedSeals, 2)
             end
         elseif option == 105 then -- Bomb Key
             if not verifyReqKeyItems(player, xi.keyItem.BOMB_KEY) then

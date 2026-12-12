@@ -27,6 +27,7 @@ zones[xi.zone.NORG] =
         HUNT_RECORDED                 = 6874,  -- You record your hunt.
         OBTAIN_SCYLDS                 = 6876,  -- You obtain <number> [scyld/scylds]! Current balance: <number> [scyld/scylds].
         HUNT_CANCELED                 = 6880,  -- Hunt canceled.
+        OVERBURDENED_REORGANIZE       = 9973,  -- Hm? It appears you are overburdened. Speak with me again after you've reorganized your belongings.
         YOU_CAN_NOW_BECOME_A_SAMURAI  = 10223, -- You accept the <item> from Gilgamesh. You can now become a samurai.
         CARRYING_TOO_MUCH_ALREADY     = 10224, -- I wish to give you your reward, but you seem to be carrying too much already. Come back when you have more room in your pack.
         JIROKICHI_SHOP_DIALOG         = 10370, -- Heh-heh-heh. Feast your eyes on these beauties. You won't find stuff like this anywhere!
