@@ -4046,7 +4046,7 @@ spawns:
     level:    [74, 75]
   16838993:
     template: Arimaspi
-    region:   ne_337
+    at:       [439.763, 31.500, 357.652, 243]
     level:    [85, 85]
   16838994:
     template: Lesser_Arimaspi

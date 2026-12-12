@@ -3620,7 +3620,7 @@ spawns:
   17170500:
     template: Death_Jacket_FKNS
     script:   Death_Jacket
-    region:   c_53
+    at:       [203.354, -57.809, -144.815, 164]
     level:    [33, 37]
   17170501:
     template: Air_Elemental

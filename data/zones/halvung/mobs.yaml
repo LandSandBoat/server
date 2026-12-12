@@ -1839,7 +1839,7 @@ spawns:
     level:    [73, 75]
   17031186:
     template: Trolls_Automaton
-    region:   s_16
+    at:       [-120.100, 21.226, -220.500, 54]
     level:    [69, 78]
   17031187:
     template: Troll_Cameist
@@ -1887,7 +1887,7 @@ spawns:
     level:    [73, 75]
   17031198:
     template: Trolls_Automaton
-    region:   w_29
+    at:       [-181.846, 21.098, -100.302, 255]
     level:    [69, 78]
   17031199:
     template: Troll_Ironworker
@@ -2026,7 +2026,7 @@ spawns:
     level:    [73, 75]
   17031232:
     template: Trolls_Automaton
-    region:   c_63
+    at:       [7.646, 10.267, -56.852, 243]
     level:    [69, 78]
   17031233:
     template: Black_Pudding
@@ -2078,7 +2078,7 @@ spawns:
     level:    [71, 73]
   17031245:
     template: Trolls_Automaton
-    region:   s_76
+    at:       [-37.150, 9.582, -280.230, 225]
     level:    [69, 78]
   17031246:
     template: Troll_Ironworker
@@ -2288,7 +2288,7 @@ spawns:
     level:    [71, 73]
   17031297:
     template: Trolls_Automaton
-    region:   e_128
+    at:       [297.240, 9.518, 104.774, 151]
     level:    [69, 78]
   17031298:
     template: Troll_Gemologist
@@ -2312,7 +2312,7 @@ spawns:
     level:    [71, 73]
   17031303:
     template: Trolls_Automaton
-    region:   c_134
+    at:       [201.730, 9.760, 38.065, 114]
     level:    [69, 78]
   17031304:
     template: Wamouracampa
@@ -2477,7 +2477,7 @@ spawns:
     level:    [73, 75]
   17031344:
     template: Trolls_Automaton
-    region:   n_175
+    at:       [148.670, -0.552, 320.088, 179]
     level:    [69, 78]
   17031345:
     template: Troll_Ironworker
@@ -2521,7 +2521,7 @@ spawns:
     level:    [73, 75]
   17031355:
     template: Trolls_Automaton
-    region:   w_186
+    at:       [-301.700, 20.163, -3.119, 183]
     level:    [69, 78]
   17031356:
     template: Moblin_Billionaire
@@ -2541,7 +2541,7 @@ spawns:
     level:    [73, 75]
   17031360:
     template: Trolls_Automaton
-    region:   n_191
+    at:       [100.860, -9.807, 205.548, 147]
     level:    [69, 78]
   17031361:
     template: Troll_Stoneworker
@@ -2715,7 +2715,7 @@ spawns:
     level:    [78, 82]
   17031403:
     template: Trolls_Automaton
-    region:   nw_234
+    at:       [-144.400, -10.240, 259.518, 181]
     level:    [69, 78]
   17031404:
     template: Troll_Scrimer
@@ -2814,7 +2814,7 @@ spawns:
     level:    [78, 82]
   17031426:
     template: Trolls_Automaton
-    region:   nw_257
+    at:       [-368.700, 0.081, 352.382, 193]
     level:    [69, 78]
   17031427:
     template: Troll_Scrimer
@@ -2870,7 +2870,7 @@ spawns:
     level:    [78, 82]
   17031439:
     template: Trolls_Automaton
-    region:   nw_270
+    at:       [-288.000, 9.783, 204.026, 38]
     level:    [69, 78]
   17031440:
     template: Mythril_Mouth_Monamaq
@@ -3015,7 +3015,7 @@ spawns:
     level:    [78, 82]
   17031472:
     template: Trolls_Automaton
-    region:   nw_303
+    at:       [-237.500, 9.802, 357.641, 141]
     level:    [69, 78]
   17031473:
     template: Troll_Scrimer
@@ -3045,7 +3045,7 @@ spawns:
     level:    [78, 82]
   17031479:
     template: Trolls_Automaton
-    region:   nw_310
+    at:       [-222.300, -10.480, 213.972, 17]
     level:    [69, 78]
   17031480:
     template: Moblin_Billionaire
@@ -3153,7 +3153,7 @@ spawns:
     level:    [78, 82]
   17031504:
     template: Trolls_Automaton
-    region:   se_334
+    at:       [235.267, 29.584, -259.767, 130]
     level:    [69, 78]
   17031505:
     template: Friars_Lantern
@@ -3194,7 +3194,7 @@ spawns:
     level:    [78, 82]
   17031514:
     template: Trolls_Automaton
-    region:   e_345
+    at:       [369.587, 29.553, -62.904, 2]
     level:    [69, 78]
   17031515:
     template: Ebony_Pudding
@@ -3245,7 +3245,7 @@ spawns:
     level:    [78, 82]
   17031526:
     template: Trolls_Automaton
-    region:   e_357
+    at:       [596.622, 30.218, 56.359, 212]
     level:    [69, 78]
   17031527:
     template: Friars_Lantern
@@ -3310,7 +3310,7 @@ spawns:
     level:    [78, 82]
   17031541:
     template: Trolls_Automaton
-    region:   se_371
+    at:       [402.529, 29.349, -193.174, 186]
     level:    [69, 78]
   17031542:
     template: Antares_H
@@ -3354,7 +3354,7 @@ spawns:
     level:    [78, 82]
   17031551:
     template: Trolls_Automaton
-    region:   se_381
+    at:       [201.493, 29.917, -194.151, 210]
     level:    [69, 78]
   17031552:
     template: Troll_Scrimer

@@ -3359,11 +3359,11 @@ spawns:
     level:    [52, 54]
   16875762:
     template: Colorful_Leshy
-    region:   nw_248
+    at:       [-183.619, -15.623, 246.343, 217]
     level:    [57, 58]
   16875763:
     template: Defoliate_Leshy
-    region:   nw_248
+    at:       [-162.788, -16.185, 249.421, 23]
     level:    [57, 58]
   16875764:
     template: Fomor_Samurai

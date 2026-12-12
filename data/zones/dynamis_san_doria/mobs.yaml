@@ -2046,7 +2046,7 @@ spawns:
     level:    [75, 77]
   17534997:
     template: Vanguards_Avatar
-    region:   ne_20
+    at:       [131.470, -0.499, 84.582, 248]
     level:    [75, 77]
   17534998:
     template: Vanguard_Vexer
@@ -2086,7 +2086,7 @@ spawns:
     level:    [83, 84]
   17535007:
     template: Vanguards_Avatar
-    region:   ne_24
+    at:       [110.302, 0.018, 72.994, 192]
     level:    [75, 77]
   17535008:
     template: Vanguard_Trooper
@@ -2102,7 +2102,7 @@ spawns:
     level:    [75, 77]
   17535011:
     template: Vanguards_Avatar
-    region:   ne_33
+    at:       [98.270, 3.499, 46.082, 53]
     level:    [75, 77]
   17535012:
     template: Vanguard_Footsoldier
@@ -2174,7 +2174,7 @@ spawns:
     level:    [75, 77]
   17535029:
     template: Vanguards_Hecteyes
-    region:   e_51
+    at:       [86.604, 1.500, -4.901, 91]
     level:    [75, 77]
   17535030:
     template: Vanguard_Gutslasher
@@ -2335,7 +2335,7 @@ spawns:
     level:    [90, 92]
   17535067:
     template: Vanguards_Hecteyes
-    region:   nw_90
+    at:       [-259.674, -4.100, 107.179, 226]
     level:    [90, 92]
   17535068:
     template: Vanguard_Bugler_2
@@ -2373,7 +2373,7 @@ spawns:
     level:    [90, 92]
   17535075:
     template: Vanguards_Avatar
-    region:   nw_90
+    at:       [-260.745, -3.900, 112.876, 31]
     level:    [90, 92]
   17535076:
     template: Vanguard_Hawker_2
@@ -2382,7 +2382,7 @@ spawns:
     level:    [90, 92]
   17535077:
     template: Vanguards_Hecteyes
-    region:   nw_100
+    at:       [-202.406, -2.500, 90.195, 244]
     level:    [90, 92]
   17535078:
     template: Vanguard_Bugler_2
@@ -2471,7 +2471,7 @@ spawns:
     level:    [90, 92]
   17535095:
     template: Vanguards_Hecteyes
-    region:   w_115
+    at:       [-141.479, -2.500, 15.419, 107]
     level:    [90, 92]
   17535096:
     template: Vanguard_Impaler_2
@@ -2549,7 +2549,7 @@ spawns:
     level:    [90, 92]
   17535111:
     template: Vanguards_Avatar
-    region:   nw_130
+    at:       [-151.009, -2.500, 65.952, 40]
     level:    [90, 92]
   17535112:
     template: Vanguard_Backstabber_2
@@ -2791,7 +2791,7 @@ spawns:
     level:    [90, 92]
   17535162:
     template: Vanguards_Hecteyes
-    region:   se_180
+    at:       [80.791, 1.486, -41.763, 128]
     level:    [90, 92]
   17535163:
     template: Vanguard_Predator_2
@@ -2847,7 +2847,7 @@ spawns:
     level:    [90, 92]
   17535174:
     template: Vanguards_Hecteyes
-    region:   s_192
+    at:       [9.552, 1.500, -77.217, 25]
     level:    [90, 92]
   17535175:
     template: Vanguard_Backstabber_2
@@ -2885,7 +2885,7 @@ spawns:
     level:    [90, 92]
   17535182:
     template: Vanguards_Avatar
-    region:   s_199
+    at:       [-9.963, 1.500, -76.020, 204]
     level:    [90, 92]
   17535183:
     template: Vanguard_Amputator_2
@@ -2934,7 +2934,7 @@ spawns:
     level:    [90, 92]
   17535192:
     template: Vanguards_Avatar
-    region:   s_207
+    at:       [-95.350, 0.499, -49.595, 156]
     level:    [90, 92]
   17535193:
     template: Serjeant_Tombstone
@@ -2991,7 +2991,7 @@ spawns:
     level:    [90, 92]
   17535204:
     template: Vanguards_Avatar
-    region:   s_219
+    at:       [-99.430, 1.349, -23.604, 161]
     level:    [90, 92]
   17535205:
     template: Serjeant_Tombstone

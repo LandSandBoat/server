@@ -4106,7 +4106,7 @@ spawns:
     level:    [77, 80]
   17330220:
     template: Kindreds_Vouivre
-    region:   e_39
+    at:       [434.135, -0.004, -173.730, 82]
     level:    [77, 80]
   17330221:
     template: Kindred_Ranger
@@ -4142,7 +4142,7 @@ spawns:
     level:    [77, 80]
   17330229:
     template: Kindreds_Avatar
-    region:   se_46
+    at:       [407.245, -0.510, -209.106, 137]
     level:    [77, 80]
   17330230:
     template: Adamantking_Effigy
@@ -4214,7 +4214,7 @@ spawns:
     level:    [77, 80]
   17330247:
     template: Kindreds_Vouivre
-    region:   e_66
+    at:       [337.392, 2.463, -153.519, 143]
     level:    [77, 80]
   17330248:
     template: Serjeant_Tombstone
@@ -4246,7 +4246,7 @@ spawns:
     level:    [77, 80]
   17330255:
     template: Kindreds_Avatar
-    region:   se_74
+    at:       [306.005, 6.439, -214.339, 217]
     level:    [77, 80]
   17330256:
     template: Serjeant_Tombstone
@@ -4354,7 +4354,7 @@ spawns:
     level:    [77, 80]
   17330282:
     template: Kindreds_Avatar
-    region:   se_106
+    at:       [259.958, -6.972, -222.300, 143]
     level:    [77, 80]
   17330283:
     template: Kindred_Summoner
@@ -4362,7 +4362,7 @@ spawns:
     level:    [77, 80]
   17330284:
     template: Kindreds_Avatar
-    region:   se_106
+    at:       [276.384, -0.836, -233.656, 117]
     level:    [77, 80]
   17330285:
     template: Avatar_Icon
@@ -4414,7 +4414,7 @@ spawns:
     level:    [77, 80]
   17330297:
     template: Kindreds_Vouivre
-    region:   se_120
+    at:       [191.880, -21.838, -220.350, 51]
     level:    [77, 80]
   17330298:
     template: Kindred_Black_Mage
@@ -4742,7 +4742,7 @@ spawns:
     level:    [77, 80]
   17330379:
     template: Kindreds_Vouivre
-    region:   c_200
+    at:       [61.452, -24.374, -179.472, 54]
     level:    [77, 80]
   17330380:
     template: Satellite_Tabars
@@ -4782,7 +4782,7 @@ spawns:
     level:    [77, 80]
   17330389:
     template: Kindreds_Vouivre
-    region:   s_211
+    at:       [43.040, -24.396, -242.700, 134]
     level:    [77, 80]
   17330390:
     template: Marquis_Andras
@@ -5038,7 +5038,7 @@ spawns:
     level:    [77, 80]
   17330453:
     template: Kindreds_Avatar
-    region:   c_273
+    at:       [-85.351, -24.720, -74.107, 94]
     level:    [77, 80]
   17330454:
     template: Satellite_Kunai
@@ -5106,7 +5106,7 @@ spawns:
     level:    [77, 80]
   17330470:
     template: Kindreds_Vouivre
-    region:   c_285
+    at:       [-87.170, -23.190, -29.194, 60]
     level:    [77, 80]
   17330471:
     template: Goblin_Replica
@@ -5146,7 +5146,7 @@ spawns:
     level:    [77, 80]
   17330480:
     template: Kindreds_Avatar
-    region:   w_297
+    at:       [-155.810, -16.710, -3.103, 216]
     level:    [77, 80]
   17330481:
     template: Marquis_Nebiros
@@ -5202,7 +5202,7 @@ spawns:
     level:    [77, 80]
   17330494:
     template: Kindreds_Avatar
-    region:   e_315
+    at:       [330.450, -4.624, -104.272, 187]
     level:    [77, 80]
   17330495:
     template: Satellite_Horns
@@ -5234,7 +5234,7 @@ spawns:
     level:    [77, 80]
   17330502:
     template: Kindreds_Avatar
-    region:   e_323
+    at:       [263.782, -8.097, -81.353, 25]
     level:    [77, 80]
   17330503:
     template: Satellite_Horns
@@ -5463,7 +5463,7 @@ spawns:
     level:    [93, 95]
   17330555:
     template: Kindreds_Vouivre
-    region:   ne_374
+    at:       [407.292, -7.580, 7.844, 130]
     level:    [93, 95]
   17330556:
     template: Kindred_Bard_HI
@@ -5492,7 +5492,7 @@ spawns:
     level:    [93, 95]
   17330561:
     template: Kindreds_Vouivre
-    region:   ne_380
+    at:       [432.471, -2.685, 50.554, 239]
     level:    [93, 95]
   17330562:
     template: Vanguard_Eye
@@ -5665,7 +5665,7 @@ spawns:
     level:    [93, 95]
   17330597:
     template: Kindreds_Avatar
-    region:   ne_416
+    at:       [306.461, -8.285, 45.527, 40]
     level:    [93, 95]
   17330598:
     template: Kindred_Paladin_HI
@@ -5679,7 +5679,7 @@ spawns:
     level:    [93, 95]
   17330600:
     template: Kindreds_Vouivre
-    region:   ne_422
+    at:       [262.455, -9.070, 56.260, 4]
     level:    [93, 95]
   17330601:
     template: Kindred_Bard_HI
@@ -5756,7 +5756,7 @@ spawns:
     level:    [93, 95]
   17330616:
     template: Kindreds_Avatar
-    region:   c_435
+    at:       [189.868, -9.736, -10.551, 19]
     level:    [93, 95]
   17330617:
     template: Vanguard_Eye
@@ -5899,7 +5899,7 @@ spawns:
     level:    [93, 95]
   17330646:
     template: Kindreds_Avatar
-    region:   n_465
+    at:       [-74.779, -16.324, 31.447, 78]
     level:    [93, 95]
   17330647:
     template: Kindred_Thief_HI
@@ -6020,7 +6020,7 @@ spawns:
     level:    [93, 95]
   17330671:
     template: Kindreds_Vouivre
-    region:   ne_493
+    at:       [251.142, -28.827, 79.050, 73]
     level:    [93, 95]
   17330672:
     template: Kindred_Bard_HI
@@ -6054,7 +6054,7 @@ spawns:
     level:    [93, 95]
   17330678:
     template: Kindreds_Avatar
-    region:   ne_497
+    at:       [218.332, -27.601, 149.266, 128]
     level:    [93, 95]
   17330679:
     template: Kindred_Warrior_HI
@@ -6140,7 +6140,7 @@ spawns:
     level:    [93, 95]
   17330696:
     template: Kindreds_Avatar
-    region:   ne_515
+    at:       [194.609, -28.451, 60.360, 7]
     level:    [93, 95]
   17330697:
     template: Kindred_Samurai_HI
@@ -6168,7 +6168,7 @@ spawns:
     level:    [93, 95]
   17330702:
     template: Kindreds_Avatar
-    region:   n_521
+    at:       [168.623, -36.003, 31.347, 15]
     level:    [93, 95]
   17330703:
     template: Kindred_Paladin_HI
@@ -6240,7 +6240,7 @@ spawns:
     level:    [93, 95]
   17330717:
     template: Kindreds_Avatar
-    region:   n_541
+    at:       [58.581, -35.865, 155.496, 195]
     level:    [93, 95]
   17330718:
     template: Vanguard_Eye
@@ -6327,7 +6327,7 @@ spawns:
     level:    [93, 95]
   17330735:
     template: Kindreds_Vouivre
-    region:   n_556
+    at:       [-6.317, -35.933, 106.130, 60]
     level:    [93, 95]
   17330736:
     template: Kindred_Beastmaster_HI
@@ -6336,7 +6336,7 @@ spawns:
     level:    [93, 95]
   17330737:
     template: Kindreds_Vouivre
-    region:   n_556
+    at:       [3.560, -36.265, 122.463, 83]
     level:    [93, 95]
   17330738:
     template: Kindred_Bard_HI
@@ -6446,7 +6446,7 @@ spawns:
     level:    [93, 95]
   17330760:
     template: Kindreds_Vouivre
-    region:   nw_581
+    at:       [-119.130, -35.746, 99.286, 217]
     level:    [93, 95]
   17330761:
     template: Kindred_Bard_HI
@@ -6488,7 +6488,7 @@ spawns:
     level:    [93, 95]
   17330769:
     template: Kindreds_Avatar
-    region:   nw_587
+    at:       [-138.982, -26.353, 94.275, 214]
     level:    [93, 95]
   17330770:
     template: Vanguard_Eye

@@ -2213,7 +2213,7 @@ spawns:
     level:    [36, 38]
   17207308:
     template: Lumber_Jack
-    region:   nw_6
+    at:       [-670.000, -23.000, 352.000, 127]
     level:    [55, 55]
   17207309:
     template: May_Fly

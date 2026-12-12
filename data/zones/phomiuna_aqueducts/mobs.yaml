@@ -1469,7 +1469,7 @@ spawns:
     level:    [41, 44]
   16887856:
     template: Fomors_Wyvern
-    region:   c_47
+    at:       [1.000, 1.000, 1.000, 177]
     level:    [36, 43]
   16887857:
     template: Fomor_Ninja
@@ -1858,7 +1858,7 @@ spawns:
     level:    [44, 46]
   16887945:
     template: Fomors_Wyvern
-    region:   sw_136
+    at:       [1.000, 1.000, 1.000, 133]
     level:    [36, 43]
   16887946:
     template: Fomor_Beastmaster

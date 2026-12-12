@@ -4231,7 +4231,7 @@ spawns:
     level:    [41, 46]
   17273278:
     template: Noble_Mold
-    region:   w_444
+    at:       [-440.000, -0.500, -125.000, 127]
     level:    [49, 50]
   17273279:
     template: Myxomycete

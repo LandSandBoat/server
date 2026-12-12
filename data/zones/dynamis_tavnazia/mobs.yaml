@@ -2401,7 +2401,7 @@ spawns:
     level:    [77, 79]
   16949288:
     template: Hydras_Hound
-    region:   sw_37
+    at:       [-107.359, -27.478, -36.484, 133]
     level:    [77, 79]
   16949289:
     template: Serjeant_Tombstone
@@ -2457,7 +2457,7 @@ spawns:
     level:    [77, 79]
   16949302:
     template: Hydras_Avatar
-    region:   w_50
+    at:       [-99.329, -27.428, 51.145, 31]
     level:    [77, 79]
   16949303:
     template: Manifest_Icon
@@ -2719,7 +2719,7 @@ spawns:
     level:    [95, 97]
   16949368:
     template: Kindreds_Avatar
-    region:   se_117
+    at:       [75.946, -34.561, -67.601, 76]
     level:    [95, 97]
   16949369:
     template: Adamantking_Effigy

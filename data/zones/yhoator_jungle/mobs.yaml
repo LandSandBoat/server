@@ -3494,12 +3494,12 @@ spawns:
   17285527:
     template: Tonberry_Hexer_3
     script:   Tonberry_Hexer
-    region:   c_384
+    at:       [192.000, -0.349, -162.000, 127]
     level:    [45, 49]
   17285528:
     template: Tonberry_Harasser_2
     script:   Tonberry_Harasser
-    region:   c_384
+    at:       [189.000, -0.390, -136.000, 127]
     level:    [45, 49]
   17285529:
     template: Tonberrys_Elemental

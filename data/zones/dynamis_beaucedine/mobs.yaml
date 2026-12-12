@@ -7496,7 +7496,7 @@ spawns:
     level:    [75, 77]
   17326104:
     template: Vanguards_Scorpion
-    region:   se_19
+    at:       [195.925, -0.143, -174.515, 103]
     level:    [75, 77]
   17326105:
     template: Vanguard_Minstrel
@@ -7580,7 +7580,7 @@ spawns:
     level:    [75, 77]
   17326125:
     template: Vanguards_Avatar
-    region:   se_41
+    at:       [299.296, 0.245, -237.447, 145]
     level:    [75, 77]
   17326126:
     template: JiFhu_Infiltrator
@@ -7656,7 +7656,7 @@ spawns:
     level:    [75, 77]
   17326144:
     template: Vanguards_Scorpion
-    region:   se_60
+    at:       [418.195, -0.194, -209.088, 95]
     level:    [75, 77]
   17326145:
     template: TaHyu_Gallanthunter
@@ -7668,7 +7668,7 @@ spawns:
     level:    [75, 77]
   17326147:
     template: Vanguards_Avatar
-    region:   se_66
+    at:       [375.451, 0.226, -193.596, 26]
     level:    [75, 77]
   17326148:
     template: Vanguard_Vindicator
@@ -7800,7 +7800,7 @@ spawns:
     level:    [80, 81]
   17326180:
     template: Vanguards_Scorpion
-    region:   se_94
+    at:       [395.832, -0.047, -121.231, 58]
     level:    [80, 81]
   17326181:
     template: Vanguard_Vigilante
@@ -7888,7 +7888,7 @@ spawns:
     level:    [80, 81]
   17326202:
     template: Vanguards_Avatar
-    region:   e_116
+    at:       [341.351, 0.432, -77.707, 214]
     level:    [80, 81]
   17326203:
     template: Adamantking_Effigy
@@ -8008,7 +8008,7 @@ spawns:
     level:    [75, 77]
   17326232:
     template: Vanguards_Avatar
-    region:   e_150
+    at:       [365.597, 0.131, 25.188, 29]
     level:    [75, 77]
   17326233:
     template: Deathcaller_Bidfbid
@@ -8040,7 +8040,7 @@ spawns:
     level:    [75, 77]
   17326240:
     template: Vanguards_Hecteyes
-    region:   e_158
+    at:       [307.193, 0.003, 36.009, 12]
     level:    [75, 77]
   17326241:
     template: Vanguard_Pillager
@@ -8092,7 +8092,7 @@ spawns:
     level:    [75, 77]
   17326253:
     template: Vanguards_Avatar
-    region:   e_169
+    at:       [180.872, -0.515, 109.597, 164]
     level:    [75, 77]
   17326254:
     template: Vanguard_Gutslasher
@@ -8136,7 +8136,7 @@ spawns:
     level:    [75, 77]
   17326264:
     template: Vanguards_Hecteyes
-    region:   ne_179
+    at:       [248.107, -0.166, 206.814, 43]
     level:    [75, 77]
   17326265:
     template: Mithraslaver_Debhabob
@@ -8248,7 +8248,7 @@ spawns:
     level:    [75, 77]
   17326292:
     template: Vanguards_Crow
-    region:   s_210
+    at:       [179.114, -19.797, -120.604, 204]
     level:    [75, 77]
   17326293:
     template: Vanguard_Priest
@@ -8344,7 +8344,7 @@ spawns:
     level:    [75, 77]
   17326316:
     template: Vanguards_Avatar
-    region:   se_234
+    at:       [286.106, -20.265, -127.309, 167]
     level:    [75, 77]
   17326317:
     template: Vanguard_Exemplar
@@ -8388,7 +8388,7 @@ spawns:
     level:    [75, 77]
   17326327:
     template: Vanguards_Crow
-    region:   e_246
+    at:       [165.019, -20.330, 6.970, 102]
     level:    [75, 77]
   17326328:
     template: Soo_Jopo_the_Fiendking
@@ -8464,7 +8464,7 @@ spawns:
     level:    [75, 77]
   17326346:
     template: Vanguards_Avatar
-    region:   e_261
+    at:       [167.011, -20.188, 37.615, 33]
     level:    [75, 77]
   17326347:
     template: Puu_Timu_the_Phantasmal
@@ -8516,7 +8516,7 @@ spawns:
     level:    [75, 77]
   17326359:
     template: Vanguards_Slime
-    region:   sw_274
+    at:       [-272.599, -40.160, -356.400, 160]
     level:    [75, 77]
   17326360:
     template: Vanguard_Maestro
@@ -8556,7 +8556,7 @@ spawns:
     level:    [75, 77]
   17326369:
     template: Vanguards_Avatar
-    region:   sw_285
+    at:       [-281.880, -40.014, -293.305, 11]
     level:    [75, 77]
   17326370:
     template: Vanguard_Welldigger
@@ -8648,7 +8648,7 @@ spawns:
     level:    [75, 77]
   17326392:
     template: Vanguards_Avatar
-    region:   sw_308
+    at:       [-167.443, -40.302, -199.414, 227]
     level:    [75, 77]
   17326393:
     template: Vanguard_Pitfighter
@@ -8708,7 +8708,7 @@ spawns:
     level:    [75, 77]
   17326407:
     template: Vanguards_Slime
-    region:   s_326
+    at:       [-22.547, -39.789, -199.815, 105]
     level:    [75, 77]
   17326408:
     template: Vanguard_Welldigger
@@ -8752,7 +8752,7 @@ spawns:
     level:    [75, 77]
   17326418:
     template: Vanguards_Slime
-    region:   s_336
+    at:       [20.182, -40.368, -155.297, 1]
     level:    [75, 77]
   17326419:
     template: Vanguard_Dragontamer
@@ -8832,7 +8832,7 @@ spawns:
     level:    [75, 77]
   17326438:
     template: Vanguards_Slime
-    region:   c_354
+    at:       [131.023, -40.268, -87.488, 49]
     level:    [75, 77]
   17326439:
     template: Routsix_Rubbertendon
@@ -8868,7 +8868,7 @@ spawns:
     level:    [80, 81]
   17326447:
     template: Vanguards_Avatar
-    region:   c_361
+    at:       [136.847, -40.273, -69.689, 236]
     level:    [80, 81]
   17326448:
     template: Vanguard_Armorer
@@ -9012,7 +9012,7 @@ spawns:
     level:    [80, 82]
   17326483:
     template: Hydras_Hound
-    region:   s_402
+    at:       [82.612, -0.312, -338.198, 15]
     level:    [80, 80]
   17326484:
     template: Vanguard_Eye
@@ -9080,7 +9080,7 @@ spawns:
     level:    [80, 82]
   17326500:
     template: Hydras_Avatar
-    region:   sw_415
+    at:       [-114.270, -0.081, -369.247, 21]
     level:    [80, 80]
   17326501:
     template: Vanguard_Eye
@@ -9104,7 +9104,7 @@ spawns:
     level:    [80, 82]
   17326506:
     template: Hydras_Avatar
-    region:   sw_422
+    at:       [-96.736, 0.231, -397.374, 137]
     level:    [80, 80]
   17326507:
     template: Vanguard_Eye
@@ -9120,7 +9120,7 @@ spawns:
     level:    [80, 82]
   17326510:
     template: Hydras_Hound
-    region:   sw_428
+    at:       [-126.042, -20.406, -339.504, 95]
     level:    [80, 80]
   17326511:
     template: Hydra_Samurai
@@ -9244,7 +9244,7 @@ spawns:
     level:    [80, 82]
   17326541:
     template: Hydras_Avatar
-    region:   s_457
+    at:       [1.829, -20.025, -251.365, 161]
     level:    [80, 80]
   17326542:
     template: Vanguard_Eye
@@ -9420,7 +9420,7 @@ spawns:
     level:    [80, 82]
   17326585:
     template: Hydras_Avatar
-    region:   c_501
+    at:       [77.620, -40.425, 39.770, 122]
     level:    [80, 80]
   17326586:
     template: Vanguard_Eye
@@ -9432,7 +9432,7 @@ spawns:
     level:    [80, 82]
   17326588:
     template: Hydras_Hound
-    region:   c_507
+    at:       [107.811, -39.914, 41.034, 120]
     level:    [80, 80]
   17326589:
     template: Hydra_Bard
@@ -9489,7 +9489,7 @@ spawns:
     level:    [92, 95]
   17326602:
     template: Hydras_Hound
-    region:   sw_521
+    at:       [-129.290, -60.212, -180.609, 208]
     level:    [92, 92]
   17326603:
     template: Hydra_Beastmaster_HI
@@ -9498,7 +9498,7 @@ spawns:
     level:    [92, 95]
   17326604:
     template: Hydras_Hound
-    region:   sw_521
+    at:       [1.000, 1.000, 1.000]
     level:    [92, 92]
   17326605:
     template: Hydra_Thief_HI
@@ -9584,7 +9584,7 @@ spawns:
     level:    [92, 95]
   17326622:
     template: Hydras_Avatar
-    region:   s_538
+    at:       [-27.398, -60.130, -164.409, 155]
     level:    [92, 92]
   17326623:
     template: Vanguard_Eye
@@ -9777,7 +9777,7 @@ spawns:
     level:    [92, 95]
   17326663:
     template: Hydras_Avatar
-    region:   c_582
+    at:       [33.962, -60.663, 114.956, 120]
     level:    [92, 92]
   17326664:
     template: Hydra_Summoner_HI
@@ -9786,7 +9786,7 @@ spawns:
     level:    [92, 95]
   17326665:
     template: Hydras_Avatar
-    region:   c_582
+    at:       [39.979, -60.605, 117.635, 232]
     level:    [92, 92]
   17326666:
     template: Hydra_Ninja_HI
@@ -9886,7 +9886,7 @@ spawns:
     level:    [92, 95]
   17326686:
     template: Hydras_Hound
-    region:   w_604
+    at:       [-268.649, -80.250, -112.145, 152]
     level:    [92, 92]
   17326687:
     template: Hydra_Ranger_HI
@@ -10028,7 +10028,7 @@ spawns:
     level:    [92, 95]
   17326716:
     template: Hydras_Hound
-    region:   c_633
+    at:       [-30.908, -80.671, 76.397, 117]
     level:    [92, 92]
   17326717:
     template: Hydra_Warrior_HI
@@ -10071,7 +10071,7 @@ spawns:
     level:    [92, 95]
   17326725:
     template: Hydras_Avatar
-    region:   c_642
+    at:       [-44.021, -79.836, 141.121, 204]
     level:    [92, 92]
   17326726:
     template: Hydra_Red_Mage_HI
@@ -10203,7 +10203,7 @@ spawns:
     level:    [92, 95]
   17326753:
     template: Hydras_Avatar
-    region:   c_671
+    at:       [-51.785, -100.737, 16.728, 54]
     level:    [92, 92]
   17326754:
     template: Rearguard_Eye
@@ -10231,7 +10231,7 @@ spawns:
     level:    [92, 95]
   17326759:
     template: Hydras_Hound
-    region:   w_675
+    at:       [-103.565, -99.831, -36.295, 30]
     level:    [92, 92]
   17326760:
     template: Rearguard_Eye
@@ -10311,7 +10311,7 @@ spawns:
     level:    [92, 95]
   17326776:
     template: Hydras_Avatar
-    region:   w_692
+    at:       [-201.628, -100.089, 28.287, 21]
     level:    [92, 92]
   17326777:
     template: Hydra_Bard_HI
@@ -10349,7 +10349,7 @@ spawns:
     level:    [92, 95]
   17326784:
     template: Hydras_Hound
-    region:   w_702
+    at:       [-326.231, -100.344, 158.565, 98]
     level:    [92, 92]
   17326785:
     template: Hydra_Monk_HI

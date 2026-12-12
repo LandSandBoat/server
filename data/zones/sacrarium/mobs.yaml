@@ -1496,7 +1496,7 @@ spawns:
     level:    [54, 56]
   16891955:
     template: Fomors_Wyvern
-    region:   n_50
+    at:       [1.000, 1.000, 1.000, 254]
     level:    [49, 52]
   16891956:
     template: Fomor_Ranger
@@ -1581,7 +1581,7 @@ spawns:
     level:    [55, 56]
   16891976:
     template: Fomors_Wyvern
-    region:   n_69
+    at:       [1.000, 1.000, 1.000, 10]
     level:    [49, 52]
   16891977:
     template: Fomor_Ranger
@@ -1597,7 +1597,7 @@ spawns:
     level:    [55, 56]
   16891980:
     template: Fomors_Wyvern
-    region:   n_69
+    at:       [1.000, 1.000, 1.000, 164]
     level:    [49, 52]
   16891981:
     template: Greater_Gaylas_Sacrarium
@@ -1832,7 +1832,7 @@ spawns:
     level:    [56, 57]
   16892036:
     template: Fomors_Wyvern
-    region:   e_130
+    at:       [1.000, 1.000, 1.000, 204]
     level:    [49, 52]
   16892037:
     template: Fomor_Bard

@@ -2775,7 +2775,7 @@ spawns:
     level:    [75, 77]
   17539099:
     template: Vanguards_Avatar
-    region:   se_27
+    at:       [15.421, -0.500, -81.002, 241]
     level:    [75, 77]
   17539100:
     template: Vanguard_Protector
@@ -3047,7 +3047,7 @@ spawns:
     level:    [75, 77]
   17539167:
     template: Vanguards_Avatar
-    region:   e_92
+    at:       [42.923, -0.500, 8.445, 133]
     level:    [75, 77]
   17539168:
     template: Vanguard_Thaumaturge
@@ -3178,7 +3178,7 @@ spawns:
     level:    [90, 92]
   17539198:
     template: Vanguards_Scorpion
-    region:   w_120
+    at:       [-83.391, -0.500, -4.250, 28]
     level:    [90, 92]
   17539199:
     template: Vanguard_Drakekeeper_Large
@@ -3245,7 +3245,7 @@ spawns:
     level:    [90, 92]
   17539212:
     template: Vanguards_Avatar
-    region:   nw_133
+    at:       [-101.900, 11.031, 65.200, 246]
     level:    [90, 92]
   17539213:
     template: Vanguard_Beasttender_Large
@@ -3254,7 +3254,7 @@ spawns:
     level:    [90, 92]
   17539214:
     template: Vanguards_Scorpion
-    region:   w_141
+    at:       [-105.242, -0.500, -7.872, 44]
     level:    [90, 92]
   17539215:
     template: Vanguard_Vindicator_Large
@@ -3298,7 +3298,7 @@ spawns:
     level:    [90, 92]
   17539223:
     template: Vanguards_Avatar
-    region:   w_147
+    at:       [-155.074, -0.543, -18.459, 19]
     level:    [90, 92]
   17539224:
     template: Vanguard_Minstrel_Large
@@ -3366,7 +3366,7 @@ spawns:
     level:    [90, 92]
   17539238:
     template: Vanguards_Scorpion
-    region:   w_165
+    at:       [-172.516, -7.837, -16.583, 142]
     level:    [90, 92]
   17539239:
     template: Vanguard_Drakekeeper_Large
@@ -3414,7 +3414,7 @@ spawns:
     level:    [90, 92]
   17539248:
     template: Vanguards_Scorpion
-    region:   sw_172
+    at:       [-126.727, -0.500, -42.690, 112]
     level:    [90, 92]
   17539249:
     template: Vanguard_Drakekeeper_Large
@@ -3591,7 +3591,7 @@ spawns:
     level:    [90, 92]
   17539285:
     template: Vanguards_Scorpion
-    region:   e_209
+    at:       [17.478, 6.500, -5.124, 123]
     level:    [90, 92]
   17539286:
     template: Adamantking_Effigy

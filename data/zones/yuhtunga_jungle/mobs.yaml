@@ -2728,12 +2728,12 @@ spawns:
   17281282:
     template: Creek_Sahagin_2
     script:   Creek_Sahagin
-    region:   sw_253
+    at:       [-384.000, 17.000, -390.000, 127]
     level:    [34, 38]
   17281283:
     template: Stream_Sahagin_2
     script:   Stream_Sahagin
-    region:   sw_253
+    at:       [-384.000, 17.000, -390.000, 127]
     level:    [34, 38]
   17281284:
     template: Young_Opo-opo
