@@ -90,6 +90,9 @@ m:addOverrideByEra('xi.zones.Nashmau.npcs.Mamaroon.onTrigger', {
 
 -- Jajaroon: Removes Trump Card Case added in Abyssea
 -- TODO: find a patch note or source for this change
+-- Dragoon Die and Puppetmaster Die keep their prices from before their levels were swapped in the February 14, 2012 version update.
+-- Source: https://forum.square-enix.com/ffxi/threads/20744?p=278735#post278735
+-- Source: https://www.bg-wiki.com/index.php?title=Jajaroon&oldid=44496
 m:addOverrideByEra('xi.zones.Nashmau.npcs.Jajaroon.onTrigger', {
     [xi.expansion.ABYSSEA] = function(player, npc)
         local stock =
@@ -104,11 +107,11 @@ m:addOverrideByEra('xi.zones.Nashmau.npcs.Jajaroon.onTrigger', {
             { xi.item.DARK_CARD,           48 },
             { xi.item.SAMURAI_DIE,      35200 },
             { xi.item.NINJA_DIE,          600 },
-            { xi.item.DRAGOON_DIE,       9216 },
+            { xi.item.DRAGOON_DIE,      82500 },
             { xi.item.SUMMONER_DIE,     40000 },
             { xi.item.BLUE_MAGE_DIE,     3525 },
             { xi.item.CORSAIR_DIE,        316 },
-            { xi.item.PUPPETMASTER_DIE, 82500 },
+            { xi.item.PUPPETMASTER_DIE,  9216 },
         }
 
         player:showText(npc, zones[xi.zone.NASHMAU].text.JAJAROON_SHOP_DIALOG)
