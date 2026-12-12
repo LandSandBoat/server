@@ -23,6 +23,7 @@ zones[xi.zone.PORT_JEUNO] =
         MOG_LOCKER_OFFSET             = 6780, -- Your Mog Locker lease is valid until <timestamp>, kupo.
         WEATHER_DIALOG                = 6878, -- Your fate rides on the changing winds of Vana'diel. I can give you insight on the local weather.
         FISHING_MESSAGE_OFFSET        = 6926, -- You can't fish here.
+        TITLE_CHANGE_SONG             = 7037, -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         GUIDE_STONE                   = 7043, -- Up: Lower Jeuno (facing Bastok) Down: Qufim Island
         DUTY_FREE_SHOP_DIALOG         = 7044, -- Hello. All goods are duty-free.
         CHALLOUX_SHOP_DIALOG          = 7045, -- Good day!

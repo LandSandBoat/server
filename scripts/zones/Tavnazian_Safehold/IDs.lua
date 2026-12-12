@@ -18,6 +18,7 @@ zones[xi.zone.TAVNAZIAN_SAFEHOLD] =
         LOGIN_NUMBER                   = 6436,  -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED  = 6456,  -- Your party is unable to participate because certain members' levels are restricted.
         YOU_LEARNED_TRUST              = 6458,  -- You learned Trust: <name>!
+        TITLE_CHANGE_SONG              = 6533,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         CONQUEST_BASE                  = 6560,  -- Tallying conquest results...
         REGIME_CANCELED                = 6726,  -- Current training regime canceled.
         HUNT_ACCEPTED                  = 6744,  -- Hunt accepted!

@@ -32,6 +32,7 @@ zones[xi.zone.SELBINA] =
         QUELPIA_SHOP_DIALOG           = 7061, -- In need of otherworldly protection?
         CHUTARMIRE_SHOP_DIALOG        = 7062, -- I have items for those who delve in the black arts!
         FALGIMA_SHOP_DIALOG           = 7063, -- In the market for spells, hexes, and incantations? Well, you've come to the right place!
+        TITLE_CHANGE_SONG             = 7100, -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         CONQUEST_BASE                 = 7127, -- Tallying conquest results...
         ABELARD_DIALOG                = 7387, -- I'm Abelard, mayor of this village.
         WENZEL_DELIVERY_DIALOG        = 7610, -- My independent survey confirms the town entrance as the preferred location from which adventurers send parcels.

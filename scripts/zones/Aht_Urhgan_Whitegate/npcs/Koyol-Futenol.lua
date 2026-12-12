@@ -33,6 +33,9 @@ local titleInfo =
             xi.title.PHOTOPTICATOR_OPERATOR,
             xi.title.SPRINGSERPENT_SENTRY,
             xi.title.FLAMESERPENT_FACILITATOR,
+            xi.title.BOND_RENEWER,
+            xi.title.TREASURE_OF_OLDUUM,
+            xi.title.BELOVED_BY_THE_SEA_GOD,
         },
     },
     {
@@ -66,7 +69,7 @@ local titleInfo =
             xi.title.PREVENTER_OF_RAGNAROK,
             xi.title.CHAMPION_OF_AHT_URHGAN,
             xi.title.ETERNAL_MERCENARY,
-            xi.title.CAPTAIN
+            xi.title.CAPTAIN,
         },
     },
     {
@@ -94,26 +97,33 @@ local titleInfo =
             xi.title.HEIR_OF_THE_BLESSED_RADIANCE,
             xi.title.HEIR_OF_THE_BLIGHTED_GLOOM,
             xi.title.SWORN_TO_THE_DARK_DIVINITY,
+            xi.title.DELVER_OF_THE_DEPTHS,
         },
     },
     {
         cost = 500,
         title =
         {
+            xi.title.EPIC_EINHERJAR,
             xi.title.SUPERNAL_SAVANT,
             xi.title.SOLAR_SAGE,
             xi.title.BOLIDE_BARON,
             xi.title.MOON_MAVEN,
+            xi.title.LANCELORD_DIVESTER,
+            xi.title.GESSHO_PINIONER,
+            xi.title.PREVENTER_OF_THE_SECOND_COMING,
+            xi.title.DREAD_PURGER,
+            xi.title.ALEXANDER_ANNIHILATOR,
         },
     },
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity

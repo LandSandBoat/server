@@ -37,6 +37,7 @@ local titleInfo =
             xi.title.DISCERNING_INDIVIDUAL,
             xi.title.VERY_DISCERNING_INDIVIDUAL,
             xi.title.EXTREMELY_DISCERNING_INDIVIDUAL,
+            xi.title.THE_TRUSTWORTHY,
         },
     },
     {
@@ -77,6 +78,9 @@ local titleInfo =
             xi.title.TALKS_WITH_TONBERRIES,
             xi.title.SHADOW_BANISHER,
             xi.title.MOGS_EXCEPTIONALLY_KIND_MASTER,
+            xi.title.LOVE_IS_ALIVE,
+            xi.title.THE_AWAKENER,
+            xi.title.BEARER_OF_SECRETS,
         },
     },
     {
@@ -103,6 +107,11 @@ local titleInfo =
             xi.title.SWAYINGSTAR,
             xi.title.SPRIGHTLYSTAR,
             xi.title.SAGACIOUSSTAR,
+            xi.title.SPIRITUALSTAR,
+            xi.title.STIPPLINGSTAR,
+            xi.title.BRILLIANCE_MANIFEST,
+            xi.title.PENITENTES_BLASTER,
+            xi.title.CURATOR_CULLER,
         },
     },
     {
@@ -126,6 +135,9 @@ local titleInfo =
             xi.title.MOGS_LOVING_MASTER,
             xi.title.SAN_DORIAN_ROYAL_HEIR,
             xi.title.DYNAMIS_SAN_DORIA_INTERLOPER,
+            xi.title.DYNAMIS_SAN_DORIA_D_TRESPASSER,
+            xi.title.DYNAMIS_SAN_DORIA_D_INFILTRATOR,
+            xi.title.DYNAMIS_SAN_DORIA_D_DOMINATOR,
         },
     },
     {
@@ -145,6 +157,7 @@ local titleInfo =
             xi.title.WOOD_WORSHIPER,
             xi.title.LUMBER_LATHER,
             xi.title.ACCOMPLISHED_CARPENTER,
+            xi.title.FURNITURE_STORE_OWNER,
             xi.title.ANVIL_ADVOCATE,
             xi.title.FORGE_FANATIC,
             xi.title.ACCOMPLISHED_BLACKSMITH,
@@ -159,11 +172,11 @@ local titleInfo =
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity

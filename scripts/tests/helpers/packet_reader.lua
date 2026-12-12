@@ -21,12 +21,34 @@ function packetReader.readParams(data, offset)
     return params
 end
 
--- The actor and params of the last event start (0x032 or 0x034) since the last clear.
+-- The text at offset, up to its first zero byte or length bytes.
+function packetReader.readString(data, offset, length)
+    local chars = {}
+    for i = 0, length - 1 do
+        local byte = data[offset + i]
+        if byte == 0 then
+            break
+        end
+
+        chars[#chars + 1] = string.char(byte)
+    end
+
+    return table.concat(chars)
+end
+
+-- The actor, params and strings (0x033 only) of the last event start (0x032, 0x033 or 0x034) since the last clear.
 function packetReader.lastEventStart(player)
     local start
     for _, packet in ipairs(player.packets:getIncoming()) do
         if packet.type == 0x032 then
             start = { actor = packetReader.readU32(packet.data, 0x04), params = {} }
+        elseif packet.type == 0x033 then
+            local strings = {}
+            for i = 0, 3 do
+                strings[i] = packetReader.readString(packet.data, 0x10 + i * 16, 16)
+            end
+
+            start = { actor = packetReader.readU32(packet.data, 0x04), params = packetReader.readParams(packet.data, 0x50), strings = strings }
         elseif packet.type == 0x034 then
             start = { actor = packetReader.readU32(packet.data, 0x04), params = packetReader.readParams(packet.data, 0x08) }
         end

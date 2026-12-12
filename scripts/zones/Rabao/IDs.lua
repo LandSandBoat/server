@@ -20,6 +20,7 @@ zones[xi.zone.RABAO] =
         MEMBERS_LEVELS_ARE_RESTRICTED = 6478,  -- Your party is unable to participate because certain members' levels are restricted.
         CONQUEST_BASE                 = 6523,  -- Tallying conquest results...
         FISHING_MESSAGE_OFFSET        = 6682,  -- You can't fish here.
+        TITLE_CHANGE_SONG             = 6848,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         REGIME_CANCELED               = 6883,  -- Current training regime canceled.
         HUNT_ACCEPTED                 = 6901,  -- Hunt accepted!
         USE_SCYLDS                    = 6902,  -- You use <number> [scyld/scylds]. Scyld balance: <number>.
