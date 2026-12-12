@@ -113,6 +113,13 @@ void GP_CLI_COMMAND_MYROOM_PLANT_ADD::process(MapSession* PSession, CCharEntity*
         return;
     }
 
+    // sowing a seed needs an empty pot; an occupied one must be harvested or cleared first
+    if (CItemFlowerpot::getPlantFromSeed(this->MyroomAddItemNo) != FLOWERPOT_PLANT_NONE && PPotItem->isPlanted())
+    {
+        ShowWarningFmt("GP_CLI_COMMAND_MYROOM_PLANT_ADD: {} tried to sow into an occupied pot", PChar->getName());
+        return;
+    }
+
     auto transaction = ItemClaimTransaction::start(PChar);
     if (!transaction)
     {
