@@ -5,9 +5,10 @@ meta:
     - cpp:
         underlying: uint16_t
         class:      MobSpellList
-        none:       true
       lua:
         table: xi.mobSpellList
+      values:
+        none: 0
 
 # A mob casts each spell from min_level (default 0) to max_level (default 255).
 

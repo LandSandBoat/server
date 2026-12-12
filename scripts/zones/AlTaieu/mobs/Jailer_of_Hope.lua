@@ -31,7 +31,7 @@ entity.onMobSpawn = function(mob)
     mob:addMod(xi.mod.DEFP, 50)
     mob:addMod(xi.mod.ATTP, 50)
 
-    mob:setSpellList(0) -- If it dies with the ability to cast spells, the next spawn would be able to cast from the start.
+    mob:setSpellList(xi.mobSpellList.NONE) -- If it dies with the ability to cast spells, the next spawn would be able to cast from the start.
     mob:setMobMod(xi.mobMod.MAGIC_COOL, 20) -- This gives around 6 - 15 seconds between casts. Doesn't seem to work anywhere except in this function.
 
     xi.mix.jobSpecial.config(mob, {
@@ -67,7 +67,7 @@ entity.onMobFight = function(mob, target)
         mob:getLocalVar('SpellTime') ~= 0
     then
         -- Checks for it being 0 because it gets set to 0 to avoid setting the spell list repeatedly
-        mob:setSpellList(0)
+        mob:setSpellList(xi.mobSpellList.NONE)
         mob:setLocalVar('SpellTime', 0)
     end
 
@@ -84,7 +84,7 @@ end
 entity.onMobWeaponSkill = function(mob, target, skill, action)
     local skillId = skill:getID()
     if skillId == xi.mobSkill.PLASMA_CHARGE then -- Set spell list for Burst2/Thundaga3 upon using Plasma Charge. Allow for 60 seconds.
-        mob:setSpellList(140)
+        mob:setSpellList(xi.mobSpellList.JAILER_OF_HOPE)
         mob:setLocalVar('SpellTime', GetSystemTime() + 60)
     elseif
         skillId == xi.mobSkill.AERIAL_COLLISION or

@@ -31,7 +31,7 @@ g_mixins.pet_resummon = function(mob)
         if mobArg:getMainJob() == xi.job.BST then
             mobArg:setMobMod(xi.mobMod.SPECIAL_SKILL, 0)
         elseif mobArg:getMainJob() == xi.job.SMN then
-            mobArg:setSpellList(0)
+            mobArg:setSpellList(xi.mobSpellList.NONE)
         end
 
         mobArg:setLocalVar('[Pet]Idle', 0)

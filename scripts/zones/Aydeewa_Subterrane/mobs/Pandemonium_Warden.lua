@@ -182,12 +182,12 @@ entity.onMobInitialize = function(mob)
         -- Update pet parameters for PW dverger phases
         local lampModel  = 1839
         local skillList  = xi.mobSkillList.DYNAMIS_LORD
-        local spellList  = 560
+        local spellList  = xi.mobSpellList.PANDEMONIUMX_BLM
         local petsNeeded = 8
         if mobArg:getLocalVar('phase') <= 10 then
             lampModel  = 1841
             skillList  = xi.mobSkillList.NONE
-            spellList  = 0
+            spellList  = xi.mobSpellList.NONE
             petsNeeded = 6
         else
             -- final phase
@@ -219,7 +219,7 @@ entity.onMobInitialize = function(mob)
                         petArg:setAutoAttackEnabled(false)
                     end
 
-                    if spellList == 0 then
+                    if spellList == xi.mobSpellList.NONE then
                         petArg:setMagicCastingEnabled(false)
                     else
                         petArg:setSpellList(spellList)

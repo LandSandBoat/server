@@ -20,17 +20,17 @@ entity.onMobFight = function(mob, target)
     local hpp = mob:getHPP()
 
     if hpp < 25 then
-        mob:setSpellList(244)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_0)
     elseif hpp < 40 then
-        mob:setSpellList(243)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_25)
     elseif hpp < 55 then
-        mob:setSpellList(242)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_40)
     elseif hpp < 70 then
-        mob:setSpellList(241)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_55)
     elseif hpp < 85 then
-        mob:setSpellList(240)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_70)
     else
-        mob:setSpellList(239)
+        mob:setSpellList(xi.mobSpellList.DEE_ZELKO_85)
     end
 end
 

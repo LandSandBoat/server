@@ -6,7 +6,7 @@ describe('Patrolling mobs', function()
         mob:respawn()
         mob:clearPath()
         mob:delStatusEffect(xi.effect.MINNE)
-        mob:setSpellList(1) -- Knights Minne
+        mob:setSpellList(xi.mobSpellList.DEFAULT_BUFF) -- Knights Minne
 
         local mobPosition = mob:getPos()
         mob:pathThrough(

@@ -15,7 +15,7 @@ local automatonTypes =
         job = xi.job.RDM,
         modelId = 1977,
         isCaster = true,
-        spellList = 567,
+        spellList = xi.mobSpellList.HARLEQUIN_FRAME,
     },
 
     {
@@ -41,7 +41,7 @@ local automatonTypes =
         job = xi.job.RDM,
         modelId = 1994,
         isCaster = true,
-        spellList = 566,
+        spellList = xi.mobSpellList.STORMWALKER_FRAME,
         standbackHp = 70,
     },
 }
@@ -60,7 +60,7 @@ xi.mix.trollAutomaton.setupAutomaton = function(mob, automatonType)
     mob:setMod(xi.mod.DOUBLE_ATTACK, automatonType.doubleAttack or 0) -- Valoredge Frame
     mob:setMobMod(xi.mobMod.MAGIC_COOL, 27) -- Harlequin and Stormwalker
     mob:setMobMod(xi.mobMod.MAGIC_DELAY, math.randomInt(3, 7)) -- Harlequin and Stormwalker
-    mob:setSpellList(automatonType.spellList or 0) -- Harlequin and Stormwalker
+    mob:setSpellList(automatonType.spellList or xi.mobSpellList.NONE) -- Harlequin and Stormwalker
     mob:setMagicCastingEnabled(automatonType.isCaster or false) -- Harlequin & Stormwalker
     mob:setBehavior(bit.band(mob:getBehavior(), bit.bnot(xi.behavior.STANDBACK))) -- Sharpshot and Stormwalker
     mob:setMobMod(xi.mobMod.HP_STANDBACK, automatonType.standbackHp or 0) -- Sharpshot and Stormwalker

@@ -83,7 +83,7 @@ g_mixins.families.aern = function(aernMob)
         if mob:getMainJob() == xi.job.BST then
             mob:setMobMod(xi.mobMod.SPECIAL_SKILL, 0)
         elseif mob:getMainJob() == xi.job.SMN then
-            mob:setSpellList(0)
+            mob:setSpellList(xi.mobSpellList.NONE)
         end
     end)
 
@@ -111,7 +111,7 @@ g_mixins.families.aern = function(aernMob)
         if mob:getMainJob() == xi.job.BST then
             mob:setMobMod(xi.mobMod.SPECIAL_SKILL, 0)
         elseif mob:getMainJob() == xi.job.SMN then
-            mob:setSpellList(0)
+            mob:setSpellList(xi.mobSpellList.NONE)
         end
     end)
 

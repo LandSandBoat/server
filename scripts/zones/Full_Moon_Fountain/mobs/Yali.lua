@@ -7,7 +7,7 @@
 local entity = {}
 
 entity.onMobInitialize = function(mob)
-    mob:setSpellList(135)
+    mob:setSpellList(xi.mobSpellList.YALI)
 end
 
 entity.onMobSpawn = function(mob)

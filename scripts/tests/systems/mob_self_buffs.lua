@@ -134,7 +134,7 @@ describe('Mob self buffs', function()
         mob:respawn()
         mob:clearPath()
         stripBuffs(mob)
-        mob:setSpellList(97) -- Stoneskin only
+        mob:setSpellList(xi.mobSpellList.STUBBORN_DREDVODD) -- Stoneskin only
         pin(mob)
         mobHome = mob:getPos()
         mob:setPos(mobHome.x + isolationOffset, mobHome.y, mobHome.z)
@@ -187,7 +187,7 @@ describe('Mob self buffs', function()
     end)
 
     it('upgrades a lower tier of a buff it already has', function()
-        mob:setSpellList(203) -- Protect IV, Shell III
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR) -- Protect IV, Shell III
         mob:addStatusEffect(xi.effect.PROTECT, { power = 50, duration = 600, origin = mob, tier = 2 })
         mob:addStatusEffect(xi.effect.SHELL, { power = 2188, duration = 600, origin = mob, tier = 3 })
 
@@ -198,7 +198,7 @@ describe('Mob self buffs', function()
     end)
 
     it('does not recast an equal or higher tier', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         mob:addStatusEffect(xi.effect.PROTECT, { power = 220, duration = 600, origin = mob, tier = 5 })
         mob:addStatusEffect(xi.effect.SHELL, { power = 2188, duration = 600, origin = mob, tier = 3 })
 
@@ -208,7 +208,7 @@ describe('Mob self buffs', function()
     end)
 
     it('recasts Aquaveil while it is still active', function()
-        mob:setSpellList(455) -- Protect III, Shell III, Blink, Aquaveil, Haste
+        mob:setSpellList(xi.mobSpellList.SAPPHIRINE_QUADAV_LITD) -- Protect III, Shell III, Blink, Aquaveil, Haste
         saturate(mob, 3, 3)
         mob:addStatusEffect(xi.effect.BLINK, { power = 2, duration = 3600, origin = mob })
         assert(mob:hasStatusEffect(xi.effect.BLINK), 'setup: Blink should be on the mob')
@@ -220,7 +220,7 @@ describe('Mob self buffs', function()
     end)
 
     it('buffs a nearby ally that lacks a party buff', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         saturate(mob, 4, 3)
         ally:delStatusEffect(xi.effect.PROTECT)
         ally:addStatusEffect(xi.effect.PROTECT, { power = 50, duration = 600, origin = ally, tier = 2 })
@@ -234,7 +234,7 @@ describe('Mob self buffs', function()
     end)
 
     it('does not upgrade an ally that already has a higher tier', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         saturate(mob, 4, 3)
         placeNear(ally, allyRange() - 2)
 
@@ -244,7 +244,7 @@ describe('Mob self buffs', function()
     end)
 
     it('buffs the nearest lacking ally', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         saturate(mob, 4, 3)
 
         local farAlly = ally
@@ -261,7 +261,7 @@ describe('Mob self buffs', function()
     end)
 
     it('shares the pick evenly between itself and each lacking ally, nearest ally first', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         mob:setMobMod(xi.mobMod.MAGIC_COOL, 2)
 
         local farAlly = ally
@@ -302,7 +302,7 @@ describe('Mob self buffs', function()
     end)
 
     it('never buffs a mob outside its link party', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         saturate(mob, 4, 3)
 
         -- Bats do not link, so the bat sits in its own party even though it lacks everything.
@@ -317,7 +317,7 @@ describe('Mob self buffs', function()
     end)
 
     it('keeps singing while its songs are still up', function()
-        mob:setSpellList(6) -- Beastmen BRD songs by level
+        mob:setSpellList(xi.mobSpellList.BEASTMEN_BRD) -- Beastmen BRD songs by level
 
         skipTimeInSteps(150)
 
@@ -336,7 +336,7 @@ describe('Mob self buffs', function()
     end)
 
     it('ignores allies out of range', function()
-        mob:setSpellList(203)
+        mob:setSpellList(xi.mobSpellList.ELDERTAUR)
         saturate(mob, 4, 3)
         ally:delStatusEffect(xi.effect.PROTECT)
         ally:addStatusEffect(xi.effect.PROTECT, { power = 50, duration = 600, origin = ally, tier = 2 })
@@ -396,7 +396,7 @@ describe('Mob self buffs', function()
     end)
 
     it('waits the magic cooldown between idle casts', function()
-        mob:setSpellList(455)
+        mob:setSpellList(xi.mobSpellList.SAPPHIRINE_QUADAV_LITD)
 
         -- A tick is longer than the second skipTime adds, so gaps are read off a long effect's remaining time rather than counted in steps.
         local clock = player:getStatusEffect(xi.effect.INVISIBLE)

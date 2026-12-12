@@ -33,14 +33,14 @@ local minionGroup =
 
 local spellLists =
 {
-    [xi.element.FIRE]    = 513, -- Fire List
-    [xi.element.ICE]     = 514, -- Ice List
-    [xi.element.WIND]    = 515, -- Wind List
-    [xi.element.EARTH]   = 516, -- Earth List
-    [xi.element.THUNDER] = 517, -- Thunder List
-    [xi.element.WATER]   = 518, -- Water List
-    [xi.element.LIGHT]   = 519, -- Light List
-    [xi.element.DARK]    = 520, -- Dark List
+    [xi.element.FIRE]    = xi.mobSpellList.JAILER_OF_LOVE_FIRE,
+    [xi.element.ICE]     = xi.mobSpellList.JAILER_OF_LOVE_ICE,
+    [xi.element.WIND]    = xi.mobSpellList.JAILER_OF_LOVE_WIND,
+    [xi.element.EARTH]   = xi.mobSpellList.JAILER_OF_LOVE_EARTH,
+    [xi.element.THUNDER] = xi.mobSpellList.JAILER_OF_LOVE_LIGHTNING,
+    [xi.element.WATER]   = xi.mobSpellList.JAILER_OF_LOVE_WATER,
+    [xi.element.LIGHT]   = xi.mobSpellList.JAILER_OF_LOVE_LIGHT,
+    [xi.element.DARK]    = xi.mobSpellList.JAILER_OF_LOVE_DARK,
 }
 
 -- Animations, action IDs and elemental absorb mods are directly mapped to eachother per retail caps

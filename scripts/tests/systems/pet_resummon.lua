@@ -522,7 +522,7 @@ describe('Regular elemental pet stats', function()
 
         owner:spawn()
         oldOwner:spawn()
-        assert(owner:getSpellListId() == 0)
+        assert(owner:getSpellListId() == xi.mobSpellList.NONE)
         pet:spawn()
 
         for petId = xi.petId.FIRE_SPIRIT, xi.petId.DARK_SPIRIT do
@@ -595,7 +595,7 @@ describe('Regular elemental pet stats', function()
 
         owner:spawn()
         pet:despawn()
-        assert(owner:getSpellListId() == 31)
+        assert(owner:getSpellListId() == xi.mobSpellList.KINDRED_SMN)
         owner:triggerListener('TICK', owner, 60000)
         assert(owner:getLocalVar('[Pet]Counting') == 0)
         assert(owner:actionQueueEmpty())
@@ -605,7 +605,7 @@ describe('Regular elemental pet stats', function()
         assert(pet:getMobMod(xi.mobMod.DONT_ROAM_HOME) == 0)
         assert(pet:getName() == 'IceSpirit')
         assert(pet:getMainJob() == xi.job.BLM)
-        assert(pet:getSpellListId() == 205)
+        assert(pet:getSpellListId() == xi.mobSpellList.ICESPIRIT)
     end)
 
     it('keeps the existing SMN pet death rule', function()
