@@ -2796,12 +2796,12 @@ spawns:
   17244373:
     template: Antican_Decurio_2
     script:   Antican_Decurio
-    region:   s_208
+    at:       [-71.918, -12.450, 176.819, 127]
     level:    [44, 49]
   17244374:
     template: Antican_Speculator_2
     script:   Antican_Speculator
-    region:   s_208
+    at:       [-8.032, 0.027, -237.818, 105]
     level:    [44, 49]
   17244375:
     template: Sand_Beetle

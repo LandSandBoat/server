@@ -2930,7 +2930,7 @@ spawns:
     level:    [49, 51]
   16879887:
     template: Fomors_Wyvern
-    region:   nw_267
+    at:       [-88.335, -24.423, 681.606, 224]
     level:    [42, 44]
   16879888:
     template: Fomor_Bard

@@ -2806,7 +2806,7 @@ spawns:
     level:    [76, 76]
   17436928:
     template: Demons_Elemental
-    region:   w_252
+    at:       [1.000, 1.000, 1.000]
     level:    [60, 64]
   17436929:
     template: Demons_Avatar

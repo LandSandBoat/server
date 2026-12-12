@@ -2137,7 +2137,7 @@ spawns:
     level:    [43, 46]
   17236059:
     template: Ereshkigal
-    region:   w_193
+    at:       [-137.143, -19.278, -19.996]
     level:    [48, 50]
   17236060:
     template: Evil_Eye

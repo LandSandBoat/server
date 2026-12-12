@@ -3465,7 +3465,7 @@ spawns:
     level:    [78, 80]
   17101058:
     template: Draugars_Wyvern
-    region:   w_258
+    at:       [1.000, 1.000, 1.000, 249]
     level:    [74, 75]
   17101059:
     template: Draugar_Servant_drg
@@ -3548,7 +3548,7 @@ spawns:
     level:    [70, 71]
   17101075:
     template: Draugars_Wyvern
-    region:   w_275
+    at:       [1.000, 1.000, 1.000, 174]
     level:    [74, 75]
   17101076:
     template: Draugar_Servant_drg
@@ -3791,7 +3791,7 @@ spawns:
     level:    [78, 80]
   17101128:
     template: Draugars_Wyvern
-    region:   nw_328
+    at:       [1.000, 1.000, 1.000, 212]
     level:    [74, 75]
   17101129:
     template: Draugar_Servant_drg

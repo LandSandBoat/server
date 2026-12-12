@@ -4787,11 +4787,11 @@ spawns:
     level:    [36, 37]
   17224105:
     template: Brass_Quadav
-    region:   se_412
+    at:       [468.047, 24.430, -344.965, 169]
     level:    [22, 23]
   17224106:
     template: Onyx_Quadav
-    region:   se_412
+    at:       [466.083, 24.500, -342.935, 191]
     level:    [17, 18]
   17224107:
     template: Old_Quadav

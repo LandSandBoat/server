@@ -3198,11 +3198,11 @@ spawns:
     level:    [80, 81]
   16806216:
     template: Xolotls_Hound_Warrior
-    region:   nw_327
+    at:       [-485.062, -3.557, 260.935, 209]
     level:    [72, 72]
   16806217:
     template: Xolotls_Sacrifice
-    region:   nw_327
+    at:       [-483.773, -3.567, 260.481, 198]
     level:    [72, 72]
   16806218:
     template: Sand_Lizard

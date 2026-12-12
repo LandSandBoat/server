@@ -8547,7 +8547,7 @@ spawns:
     level:    [75, 77]
   16937199:
     template: Vanguards_Hecteyes
-    region:   c_236
+    at:       [299.814, -7.372, 61.343, 228]
     level:    [75, 77]
   16937200:
     template: Vanguard_Mesmerizer
@@ -8579,7 +8579,7 @@ spawns:
     level:    [75, 77]
   16937207:
     template: Vanguards_Avatar
-    region:   c_244
+    at:       [315.939, -8.493, 75.712, 34]
     level:    [75, 77]
   16937208:
     template: Serjeant_Tombstone
@@ -8631,7 +8631,7 @@ spawns:
     level:    [75, 77]
   16937220:
     template: Vanguards_Scorpion
-    region:   c_255
+    at:       [219.066, -0.692, -71.165, 138]
     level:    [75, 77]
   16937221:
     template: Vanguard_Militant
@@ -8679,7 +8679,7 @@ spawns:
     level:    [75, 77]
   16937232:
     template: Vanguards_Avatar
-    region:   c_267
+    at:       [380.142, -0.296, -35.130, 15]
     level:    [75, 77]
   16937233:
     template: Adamantking_Effigy
@@ -8739,7 +8739,7 @@ spawns:
     level:    [75, 77]
   16937247:
     template: Vanguards_Avatar
-    region:   e_284
+    at:       [477.039, -7.830, -17.729, 147]
     level:    [75, 77]
   16937248:
     template: Vanguard_Priest
@@ -8779,7 +8779,7 @@ spawns:
     level:    [75, 77]
   16937257:
     template: Vanguards_Crow
-    region:   e_294
+    at:       [548.065, -8.069, -45.639, 150]
     level:    [75, 77]
   16937258:
     template: Manifest_Icon
@@ -8827,7 +8827,7 @@ spawns:
     level:    [75, 77]
   16937269:
     template: Vanguards_Avatar
-    region:   e_305
+    at:       [421.104, -10.238, 102.677, 221]
     level:    [75, 77]
   16937270:
     template: Vanguard_Pitfighter
@@ -8879,7 +8879,7 @@ spawns:
     level:    [75, 77]
   16937282:
     template: Vanguards_Slime
-    region:   ne_318
+    at:       [681.041, -13.000, 220.431, 183]
     level:    [75, 77]
   16937283:
     template: Goblin_Replica
@@ -9862,7 +9862,7 @@ spawns:
     level:    [93, 95]
   16937481:
     template: Vanguards_Avatar
-    region:   c_516
+    at:       [-10.721, -0.580, 46.509, 253]
     level:    [93, 95]
   16937482:
     template: Vanguard_Grappler_Large
@@ -9891,7 +9891,7 @@ spawns:
     level:    [93, 95]
   16937487:
     template: Vanguards_Hecteyes
-    region:   c_522
+    at:       [-69.998, 0.120, 40.740]
     level:    [93, 95]
   16937488:
     template: Vanguard_Amputator_Large
@@ -9982,7 +9982,7 @@ spawns:
     level:    [93, 95]
   16937507:
     template: Vanguards_Scorpion
-    region:   nw_544
+    at:       [-557.910, -16.795, 366.444, 229]
     level:    [93, 95]
   16937508:
     template: Vanguard_Constable_Large
@@ -10087,7 +10087,7 @@ spawns:
     level:    [93, 95]
   16937530:
     template: Vanguards_Avatar
-    region:   w_566
+    at:       [-313.296, -8.119, 108.860, 226]
     level:    [93, 95]
   16937531:
     template: Vanguard_Sentinel_Large
@@ -10150,7 +10150,7 @@ spawns:
     level:    [93, 95]
   16937543:
     template: Vanguards_Crow
-    region:   nw_579
+    at:       [-352.774, -8.244, 206.526]
     level:    [93, 95]
   16937544:
     template: Manifest_Icon
@@ -10207,7 +10207,7 @@ spawns:
     level:    [93, 95]
   16937556:
     template: Vanguards_Avatar
-    region:   w_591
+    at:       [-217.149, -2.031, 73.969, 218]
     level:    [93, 95]
   16937557:
     template: Vanguard_Shaman_Large

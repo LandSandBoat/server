@@ -2205,7 +2205,7 @@ spawns:
     level:    [79, 81]
   17027163:
     template: Trolls_Automaton
-    region:   c_90
+    at:       [163.160, -14.640, 2.244, 183]
     level:    [77, 79]
   17027164:
     template: Hilltroll_Dark_Knight
@@ -2277,7 +2277,7 @@ spawns:
     level:    [79, 81]
   17027181:
     template: Trolls_Automaton
-    region:   c_108
+    at:       [41.591, -14.350, 110.843, 238]
     level:    [77, 79]
   17027182:
     template: Fire_Elemental

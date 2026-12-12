@@ -3465,12 +3465,12 @@ spawns:
   17203415:
     template: Orcish_Cursemaker_3
     script:   Orcish_Cursemaker
-    region:   s_207
+    at:       [-142.000, -1.000, -411.000, 127]
     level:    [25, 25]
   17203416:
     template: Orcish_Serjeant_3
     script:   Orcish_Serjeant
-    region:   s_207
+    at:       [-160.949, -1.982, -392.046, 127]
     level:    [24, 25]
   17203417:
     template: Snipper

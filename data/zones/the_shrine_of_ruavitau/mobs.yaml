@@ -1498,27 +1498,27 @@ spawns:
     level:    [83, 84]
   17506397:
     template: Slave_Globe
-    region:   se_92
+    at:       [854.947, -99.924, -577.291, 127]
     level:    [77, 79]
   17506398:
     template: Slave_Globe
-    region:   se_92
+    at:       [853.947, -99.924, -576.291, 127]
     level:    [77, 79]
   17506399:
     template: Slave_Globe
-    region:   se_92
+    at:       [852.947, -99.924, -575.291, 127]
     level:    [77, 79]
   17506400:
     template: Slave_Globe
-    region:   se_92
+    at:       [856.947, -99.924, -579.291, 127]
     level:    [77, 79]
   17506401:
     template: Slave_Globe
-    region:   se_92
+    at:       [857.947, -99.924, -580.291, 127]
     level:    [77, 79]
   17506402:
     template: Slave_Globe
-    region:   se_92
+    at:       [858.947, -99.924, -581.291, 127]
     level:    [77, 79]
   17506403:
     template: Aura_Statue

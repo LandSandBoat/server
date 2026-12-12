@@ -3308,7 +3308,7 @@ spawns:
     level:    [72, 73]
   16998441:
     template: Draugars_Wyvern
-    region:   e_40
+    at:       [1.000, 1.000, 1.000, 2]
     level:    [67, 75]
   16998442:
     template: Jnun_AR
@@ -3327,7 +3327,7 @@ spawns:
     level:    [72, 73]
   16998445:
     template: Draugars_Wyvern
-    region:   e_44
+    at:       [1.000, 1.000, 1.000, 136]
     level:    [67, 75]
   16998446:
     template: Nipper
@@ -3733,7 +3733,7 @@ spawns:
     level:    [72, 73]
   16998535:
     template: Draugars_Wyvern
-    region:   n_133
+    at:       [1.000, 1.000, 1.000, 139]
     level:    [67, 75]
   16998536:
     template: Merrow_Kabukidancer_2621
@@ -3761,7 +3761,7 @@ spawns:
     level:    [72, 73]
   16998541:
     template: Draugars_Wyvern
-    region:   n_138
+    at:       [1.000, 1.000, 1.000, 201]
     level:    [67, 75]
   16998542:
     template: Merrow_Icedancer
@@ -4208,7 +4208,7 @@ spawns:
     level:    [79, 81]
   16998649:
     template: Draugars_Wyvern
-    region:   n_247
+    at:       [1.000, 1.000, 1.000, 79]
     level:    [67, 75]
   16998650:
     template: Lahama
@@ -4255,7 +4255,7 @@ spawns:
     level:    [79, 81]
   16998660:
     template: Draugars_Wyvern
-    region:   n_259
+    at:       [1.000, 1.000, 1.000, 83]
     level:    [67, 75]
   16998661:
     template: Merrow_Songstress
@@ -4731,7 +4731,7 @@ spawns:
     level:    [79, 81]
   16998770:
     template: Draugars_Wyvern
-    region:   c_368
+    at:       [1.000, 1.000, 1.000, 156]
     level:    [67, 75]
   16998771:
     template: Nix_Typhoondancer
@@ -4867,7 +4867,7 @@ spawns:
     level:    [79, 81]
   16998799:
     template: Draugars_Wyvern
-    region:   s_397
+    at:       [1.000, 1.000, 1.000, 133]
     level:    [67, 75]
   16998800:
     template: Lamie_Necromancer
@@ -4943,7 +4943,7 @@ spawns:
     level:    [79, 81]
   16998815:
     template: Draugars_Wyvern
-    region:   s_412
+    at:       [1.000, 1.000, 1.000, 191]
     level:    [67, 75]
   16998816:
     template: Lamie_Bellydancer

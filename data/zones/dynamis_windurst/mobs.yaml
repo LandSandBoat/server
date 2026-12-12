@@ -2858,7 +2858,7 @@ spawns:
     level:    [75, 77]
   17543217:
     template: Vanguards_Avatar
-    region:   ne_48
+    at:       [44.469, -9.287, 218.369, 36]
     level:    [75, 77]
   17543218:
     template: Vanguard_Skirmisher
@@ -3103,7 +3103,7 @@ spawns:
     level:    [75, 77]
   17543273:
     template: Vanguards_Avatar
-    region:   s_102
+    at:       [24.406, -2.243, -67.707, 23]
     level:    [75, 77]
   17543274:
     template: Vanguard_Ogresoother
@@ -3159,7 +3159,7 @@ spawns:
     level:    [75, 77]
   17543287:
     template: Vanguards_Avatar
-    region:   s_117
+    at:       [2.956, -7.170, -36.579]
     level:    [75, 77]
   17543288:
     template: Vanguard_Inciter
@@ -3191,7 +3191,7 @@ spawns:
     level:    [81, 83]
   17543295:
     template: Vanguards_Avatar
-    region:   se_122
+    at:       [48.099, -7.952, -52.997, 107]
     level:    [81, 83]
   17543296:
     template: Vanguard_Exemplar
@@ -3255,7 +3255,7 @@ spawns:
     level:    [75, 77]
   17543311:
     template: Vanguards_Crow
-    region:   c_139
+    at:       [8.222, -10.443, 1.810, 215]
     level:    [75, 77]
   17543312:
     template: Vanguard_Skirmisher
@@ -3363,7 +3363,7 @@ spawns:
     level:    [75, 77]
   17543338:
     template: Vanguards_Avatar
-    region:   e_167
+    at:       [98.329, -3.075, 121.072, 238]
     level:    [75, 77]
   17543339:
     template: Vanguard_Partisan
@@ -3419,7 +3419,7 @@ spawns:
     level:    [75, 77]
   17543352:
     template: Vanguards_Avatar
-    region:   e_181
+    at:       [107.648, -11.357, 137.064, 204]
     level:    [75, 77]
   17543353:
     template: Avatar_Icon
@@ -3483,7 +3483,7 @@ spawns:
     level:    [75, 77]
   17543368:
     template: Vanguards_Crow
-    region:   ne_197
+    at:       [84.419, -8.034, 187.649, 131]
     level:    [75, 77]
   17543369:
     template: Vanguard_Visionary
@@ -3565,7 +3565,7 @@ spawns:
     level:    [90, 92]
   17543386:
     template: Vanguards_Crow
-    region:   w_217
+    at:       [-80.316, -6.237, 121.434, 3]
     level:    [90, 92]
   17543387:
     template: Vanguard_Inciter_Large
@@ -3667,7 +3667,7 @@ spawns:
     level:    [90, 92]
   17543407:
     template: Vanguards_Crow
-    region:   nw_235
+    at:       [-87.070, -12.983, 188.420, 95]
     level:    [90, 92]
   17543408:
     template: Vanguard_Assassin_Large
@@ -3838,7 +3838,7 @@ spawns:
     level:    [90, 92]
   17543443:
     template: Vanguards_Avatar
-    region:   n_274
+    at:       [9.151, -2.999, 279.724, 234]
     level:    [90, 92]
   17543444:
     template: Vanguard_Oracle_Large
@@ -3847,7 +3847,7 @@ spawns:
     level:    [90, 92]
   17543445:
     template: Vanguards_Avatar
-    region:   n_274
+    at:       [11.860, -3.014, 278.264, 163]
     level:    [90, 92]
   17543446:
     template: Avatar_Idol
@@ -3920,7 +3920,7 @@ spawns:
     level:    [90, 92]
   17543460:
     template: Vanguards_Avatar
-    region:   c_292
+    at:       [-10.947, -16.500, 127.906, 145]
     level:    [90, 92]
   17543461:
     template: Avatar_Icon

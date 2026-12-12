@@ -3709,11 +3709,11 @@ spawns:
     level:    [35, 37]
   17264947:
     template: Yagudo_Votary
-    region:   e_291
+    at:       [618.083, -32.017, 192.547, 213]
     level:    [24, 25]
   17264948:
     template: Yagudo_Theologist
-    region:   e_291
+    at:       [617.908, -31.896, 190.706, 217]
     level:    [24, 25]
   17264949:
     template: Wandering_Sapling

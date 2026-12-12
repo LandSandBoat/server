@@ -3185,7 +3185,7 @@ spawns:
     level:    [72, 73]
   16990324:
     template: Trolls_Automaton
-    region:   n_114
+    at:       [1.000, 1.000, 1.000]
     level:    [70, 71]
   16990325:
     template: Date_Eruca
@@ -3502,7 +3502,7 @@ spawns:
     level:    [81, 83]
   16990397:
     template: Mamool_Jas_Wyvern
-    region:   s_185
+    at:       [1.000, 1.000, 1.000]
     level:    [76, 78]
   16990398:
     template: Sea_Puk_BT
@@ -3559,7 +3559,7 @@ spawns:
     level:    [81, 83]
   16990411:
     template: Mamool_Jas_Wyvern
-    region:   s_201
+    at:       [1.000, 1.000, 1.000]
     level:    [76, 77]
   16990412:
     template: Sea_Puk_BT
@@ -3681,7 +3681,7 @@ spawns:
     level:    [81, 83]
   16990441:
     template: Mamool_Jas_Wyvern
-    region:   w_231
+    at:       [1.000, 1.000, 1.000]
     level:    [76, 78]
   16990442:
     template: Mamool_Ja_Pikeman
@@ -3689,7 +3689,7 @@ spawns:
     level:    [81, 83]
   16990443:
     template: Mamool_Jas_Wyvern
-    region:   w_231
+    at:       [1.000, 1.000, 1.000]
     level:    [76, 78]
   16990444:
     template: Locus_Colibri

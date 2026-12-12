@@ -2256,7 +2256,7 @@ spawns:
     level:    [73, 75]
   17043506:
     template: Mamool_Jas_Wyvern
-    region:   s_49
+    at:       [1.000, 1.000, 1.000, 185]
     level:    [66, 68]
   17043507:
     template: Mamool_Ja_Savant
@@ -2276,7 +2276,7 @@ spawns:
     level:    [73, 75]
   17043511:
     template: Mamool_Jas_Wyvern
-    region:   s_54
+    at:       [1.000, 1.000, 1.000, 218]
     level:    [66, 68]
   17043512:
     template: Mamool_Ja_Mimicker
@@ -2525,7 +2525,7 @@ spawns:
     level:    [73, 75]
   17043572:
     template: Mamool_Jas_Wyvern
-    region:   s_115
+    at:       [1.000, 1.000, 1.000, 143]
     level:    [66, 68]
   17043573:
     template: Mamool_Ja_Sophist
@@ -2565,7 +2565,7 @@ spawns:
     level:    [73, 75]
   17043582:
     template: Mamool_Jas_Wyvern
-    region:   s_125
+    at:       [1.000, 1.000, 1.000, 119]
     level:    [66, 68]
   17043583:
     template: Mamool_Ja_Mimicker
@@ -2661,7 +2661,7 @@ spawns:
     level:    [73, 75]
   17043606:
     template: Mamool_Jas_Wyvern
-    region:   w_149
+    at:       [1.000, 1.000, 1.000, 213]
     level:    [66, 68]
   17043607:
     template: Poroggo
@@ -2746,7 +2746,7 @@ spawns:
     level:    [75, 83]
   17043627:
     template: Tyrannobugard
-    region:   w_167
+    at:       [1.000, 1.000, 1.000, 71]
     level:    [112, 112]
   17043628:
     template: Tyrannobugard
@@ -2968,7 +2968,7 @@ spawns:
     level:    [73, 75]
   17043680:
     template: Mamool_Jas_Wyvern
-    region:   s_223
+    at:       [1.000, 1.000, 1.000, 96]
     level:    [66, 68]
   17043681:
     template: Mamool_Ja_Spearman
@@ -2976,7 +2976,7 @@ spawns:
     level:    [73, 75]
   17043682:
     template: Mamool_Jas_Wyvern
-    region:   s_223
+    at:       [1.000, 1.000, 1.000, 147]
     level:    [66, 68]
   17043683:
     template: Mamool_Ja_Strapper
@@ -3272,7 +3272,7 @@ spawns:
     level:    [81, 83]
   17043750:
     template: Mamool_Jas_Wyvern
-    region:   s_293
+    at:       [1.000, 1.000, 1.000, 126]
     level:    [77, 78]
   17043751:
     template: Sea_Puk_M
@@ -3300,7 +3300,7 @@ spawns:
     level:    [81, 83]
   17043756:
     template: Mamool_Jas_Wyvern
-    region:   s_299
+    at:       [1.000, 1.000, 1.000, 46]
     level:    [77, 78]
   17043757:
     template: Mamool_Ja_Mimer_Mamook

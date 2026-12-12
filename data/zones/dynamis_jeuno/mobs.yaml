@@ -4038,7 +4038,7 @@ spawns:
     level:    [75, 77]
   17547318:
     template: Vanguards_Avatar
-    region:   e_50
+    at:       [32.522, -0.597, -9.860, 120]
     level:    [75, 77]
   17547319:
     template: Vanguard_Alchemist
@@ -4058,7 +4058,7 @@ spawns:
     level:    [75, 77]
   17547323:
     template: Vanguards_Avatar
-    region:   e_56
+    at:       [17.362, 1.050, -7.853, 46]
     level:    [75, 77]
   17547324:
     template: Sparkspox_Sweatbrow
@@ -4134,7 +4134,7 @@ spawns:
     level:    [75, 77]
   17547342:
     template: Vanguards_Slime
-    region:   c_77
+    at:       [-31.598, 2.400, -17.565, 1]
     level:    [75, 77]
   17547343:
     template: Vanguard_Pitfighter
@@ -4230,7 +4230,7 @@ spawns:
     level:    [75, 77]
   17547366:
     template: Vanguards_Slime
-    region:   s_99
+    at:       [-15.243, -0.594, -73.061, 90]
     level:    [75, 77]
   17547367:
     template: Vanguard_Ronin
@@ -4246,7 +4246,7 @@ spawns:
     level:    [75, 77]
   17547370:
     template: Vanguards_Slime
-    region:   se_103
+    at:       [14.395, -0.597, -74.495, 26]
     level:    [75, 77]
   17547371:
     template: Vanguard_Armorer
@@ -4262,7 +4262,7 @@ spawns:
     level:    [75, 77]
   17547374:
     template: Vanguards_Avatar
-    region:   se_107
+    at:       [19.849, -0.498, -73.261, 105]
     level:    [75, 77]
   17547375:
     template: Vanguard_Pitfighter
@@ -4505,7 +4505,7 @@ spawns:
     level:    [90, 92]
   17547429:
     template: Vanguards_Slime
-    region:   c_161
+    at:       [11.863, 1.400, 45.700, 161]
     level:    [90, 92]
   17547430:
     template: Vanguard_Maestro_2
@@ -4609,7 +4609,7 @@ spawns:
     level:    [90, 92]
   17547451:
     template: Vanguards_Slime
-    region:   c_185
+    at:       [-11.114, 1.400, 40.683, 174]
     level:    [90, 92]
   17547452:
     template: Vanguard_Dragontamer_Large
