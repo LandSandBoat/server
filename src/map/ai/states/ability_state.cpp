@@ -129,7 +129,7 @@ auto CAbilityState::init() -> StateErrorOr<void>
     {
         action_t action{
             .actorId    = m_PEntity->id,
-            .actiontype = ActionCategory::AbilityStart,
+            .actiontype = xi::ActionCategory::AbilityStart,
             .targets    = {
                 {
                     .actorId = PTarget->id,

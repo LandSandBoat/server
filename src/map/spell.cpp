@@ -498,7 +498,7 @@ void LoadSpellList()
         PSpell->setCastTime(entry.CastTime);
         PSpell->setRecastTime(entry.RecastTime);
         PSpell->setAnimationID(entry.Animation);
-        PSpell->setAnimationTime(animationLocks.find(ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PSpell->setAnimationTime(animationLocks.find(xi::ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PSpell->setMPCost(entry.MpCost);
         PSpell->setAOE(entry.Aoe);
         PSpell->setElement(entry.Element);

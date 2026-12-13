@@ -181,7 +181,7 @@ void LoadWeaponSkillsList()
         PWeaponSkill->setSkillLevel(entry.Level);
         PWeaponSkill->setElement(std::to_underlying(entry.Element));
         PWeaponSkill->setAnimationId(entry.Animation);
-        PWeaponSkill->setAnimationTime(animationLocks.find(ActionCategory::SkillFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PWeaponSkill->setAnimationTime(animationLocks.find(xi::ActionCategory::SkillFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PWeaponSkill->setRange(entry.Range);
 
         // TargetFind only knows target-centred spheres for weapon skills, so a cone reaches as far as one
@@ -560,7 +560,7 @@ auto AddMobSkillList(std::vector<xi::MobSkill> skills) -> uint16
     return listId;
 }
 
-auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
+auto GetAnimationLock(const xi::ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
 {
     return g_AnimationLocks.find(category, animation);
 }

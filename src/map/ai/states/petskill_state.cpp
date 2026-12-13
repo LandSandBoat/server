@@ -80,7 +80,7 @@ auto CPetSkillState::init() -> StateErrorOr<void>
     {
         action_t action{
             .actorId    = m_PEntity->id,
-            .actiontype = ActionCategory::SkillStart,
+            .actiontype = xi::ActionCategory::SkillStart,
             .actionid   = static_cast<uint32_t>(FourCC::SkillUse),
             .targets    = {
                 {

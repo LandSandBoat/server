@@ -27,10 +27,10 @@
 #include "action/interrupts.h"
 #include "ai/ai_container.h"
 #include "common/settings.h"
+#include "data/enums/action_category.h"
 #include "data/enums/msg_basic.h"
 #include "entities/char_entity.h"
 #include "entities/trust_entity.h"
-#include "enums/action/category.h"
 #include "items/item_weapon.h"
 #include "packets/s2c/0x028_battle2.h"
 #include "packets/s2c/0x029_battle_message.h"
@@ -122,7 +122,7 @@ auto CRangeState::init() -> StateErrorOr<void>
 
     action_t action{
         .actorId    = m_PEntity->id,
-        .actiontype = ActionCategory::RangedStart,
+        .actiontype = xi::ActionCategory::RangedStart,
         .actionid   = static_cast<uint32_t>(FourCC::RangedStart),
         .targets    = {
             {

@@ -137,7 +137,7 @@ auto CItemState::init() -> StateErrorOr<void>
 
     action_t action{
         .actorId    = m_PEntity->id,
-        .actiontype = ActionCategory::ItemStart,
+        .actiontype = xi::ActionCategory::ItemStart,
         .actionid   = static_cast<uint32_t>(FourCC::ItemUse),
         .targets    = {
             {

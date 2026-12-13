@@ -23,13 +23,12 @@
 
 #include "common/cbasetypes.h"
 
+#include "data/enums/action_category.h"
 #include "data/enums/recast.h"
 #include "data/enums/target_type.h"
 #include "entities/battle_entity.h"
 #include "enums/action/animation.h"
 #include "status_effect.h"
-
-enum class ActionCategory : uint8_t;
 
 enum ADDTYPE
 {
@@ -720,7 +719,7 @@ public:
     auto getCE() const -> int32;
     auto getVE() const -> int32;
     auto getMeritModID() const -> uint16;
-    auto getActionType() const -> ActionCategory;
+    auto getActionType() const -> xi::ActionCategory;
     auto getPostActionEffectCleanup() -> xi::StatusEffect;
 
     void setID(uint16 id);
@@ -740,33 +739,33 @@ public:
     void setCE(int32 CE);
     void setVE(int32 VE);
     void setMeritModID(uint16 value);
-    void setActionType(ActionCategory type);
+    void setActionType(xi::ActionCategory type);
     void setPostActionEffectCleanup(xi::StatusEffect effectToCleanup);
 
     auto getName() -> const std::string&;
     void setName(const std::string& name);
 
 private:
-    uint16           m_ID;
-    xi::Job          m_Job;
-    uint8            m_level;
-    uint16           m_animationID;
-    timer::duration  m_animationTime{};
-    timer::duration  m_castTime{};
-    float            m_range;
-    uint8            m_aoe;
-    uint8            m_radius{ 0 };
-    xi::TargetType   m_validTarget;
-    uint16           m_addType;
-    xi::MsgBasic     m_message;
-    timer::duration  m_recastTime{};
-    xi::Recast       m_recastId;
-    int32            m_CE;
-    int32            m_VE;
-    uint16           m_meritModID;
-    std::string      m_name;
-    ActionCategory   m_actionType{};
-    xi::StatusEffect m_cleanupEffect{};
+    uint16             m_ID;
+    xi::Job            m_Job;
+    uint8              m_level;
+    uint16             m_animationID;
+    timer::duration    m_animationTime{};
+    timer::duration    m_castTime{};
+    float              m_range;
+    uint8              m_aoe;
+    uint8              m_radius{ 0 };
+    xi::TargetType     m_validTarget;
+    uint16             m_addType;
+    xi::MsgBasic       m_message;
+    timer::duration    m_recastTime{};
+    xi::Recast         m_recastId;
+    int32              m_CE;
+    int32              m_VE;
+    uint16             m_meritModID;
+    std::string        m_name;
+    xi::ActionCategory m_actionType{};
+    xi::StatusEffect   m_cleanupEffect{};
 };
 
 /************************************************************************

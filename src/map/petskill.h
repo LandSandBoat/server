@@ -50,7 +50,7 @@ public:
     auto getAnimationTime() const -> timer::duration;
     auto getActivationTime() const -> timer::duration;
     auto getMsg() const -> xi::MsgBasic;
-    auto getSkillFinishCategory() const -> ActionCategory;
+    auto getSkillFinishCategory() const -> xi::ActionCategory;
     auto getValidTargets() const -> xi::TargetType;
     auto getTP() const -> int16;
     auto getHP() const -> int32;

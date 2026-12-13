@@ -23,7 +23,7 @@
 
 #include "common/cbasetypes.h"
 #include "common/types/hash_map.h"
-#include "enums/action/category.h"
+#include "data/enums/action_category.h"
 
 #include <chrono>
 #include <cstddef>
@@ -45,36 +45,36 @@ struct AnimationLocks
     HashMap<uint16, uint16> MobSkill{};
     HashMap<uint16, uint16> Pet{};
 
-    auto tableFor(const ActionCategory category) const -> const HashMap<uint16, uint16>*
+    auto tableFor(const xi::ActionCategory category) const -> const HashMap<uint16, uint16>*
     {
         switch (category)
         {
-            case ActionCategory::SkillFinish:
+            case xi::ActionCategory::SkillFinish:
                 return &WeaponSkill;
-            case ActionCategory::Dancer:
+            case xi::ActionCategory::Dancer:
                 return &Dancer;
-            case ActionCategory::RuneFencer:
+            case xi::ActionCategory::RuneFencer:
                 return &RuneFencer;
-            case ActionCategory::MagicStart:
-            case ActionCategory::MagicFinish:
+            case xi::ActionCategory::MagicStart:
+            case xi::ActionCategory::MagicFinish:
                 return &Magic;
-            case ActionCategory::AbilityStart:
-            case ActionCategory::AbilityFinish:
+            case xi::ActionCategory::AbilityStart:
+            case xi::ActionCategory::AbilityFinish:
                 return &Ability;
-            case ActionCategory::ItemStart:
-            case ActionCategory::ItemFinish:
+            case xi::ActionCategory::ItemStart:
+            case xi::ActionCategory::ItemFinish:
                 return &Item;
-            case ActionCategory::SkillStart:
-            case ActionCategory::MobSkillFinish:
+            case xi::ActionCategory::SkillStart:
+            case xi::ActionCategory::MobSkillFinish:
                 return &MobSkill;
-            case ActionCategory::PetSkillFinish:
+            case xi::ActionCategory::PetSkillFinish:
                 return &Pet;
             default:
                 return nullptr;
         }
     }
 
-    auto find(const ActionCategory category, const uint16 animationId) const -> std::optional<std::chrono::milliseconds>
+    auto find(const xi::ActionCategory category, const uint16 animationId) const -> std::optional<std::chrono::milliseconds>
     {
         const auto* table = tableFor(category);
         if (table == nullptr)
