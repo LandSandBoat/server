@@ -24,11 +24,8 @@ describe('Monstrosity mobskills', function()
     local target
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
         helpers.becomeSpecies(player, lizardSpecies, lizardSpecies, 15)
-
-        -- Keep ambient aggro from changing TP during these checks.
-        player:setVisibleGMLevel(3)
 
         target = player.entities:moveTo('Wild_Rabbit')
         target:respawn()
@@ -39,7 +36,9 @@ describe('Monstrosity mobskills', function()
     end)
 
     after_each(function()
-        target:setAutoAttackEnabled(true)
+        if target then
+            target:setAutoAttackEnabled(true)
+        end
     end)
 
     it('translates the DAT skill id and spends only the listed TP cost', function()
@@ -105,29 +104,34 @@ describe('Monstrosity mobskills', function()
         assert(player:getTP() >= 1500, string.format('TP fell to %d', player:getTP()))
     end)
 
+    local function interruptFireball()
+        local startingTP = player:getTP()
+        local completed
+        player:addListener('WEAPONSKILL_STATE_EXIT', 'TEST_FIREBALL_EXIT', function(_, skill, executed)
+            if skill == fireballMob then
+                completed = executed
+            end
+        end)
+
+        player.actions:useMonsterSkill(target, fireballDat)
+        assert(player:getTP() == startingTP, 'TP was charged while readying')
+        assert(player:addStatusEffect(xi.effect.SLEEP_I, { power = 1, duration = 60, origin = player }))
+        xi.test.world:tick(xi.tick.TIME)
+        xi.test.world:tickEntity(player)
+        assert(completed == false, 'Fireball should have been interrupted')
+    end
+
     -- Retail takes the TP when the move fires. A move cancelled while readying costs nothing.
     it('charges nothing for an interrupted move', function()
         player:setTP(3000)
-        player.actions:useMonsterSkill(target, fireballDat)
-        assert(player:getTP() == 3000, 'TP was charged while readying')
-
-        player:addStatusEffect(xi.effect.SLEEP_I, { power = 1, duration = 60, origin = player })
-        for _ = 1, 5 do
-            xi.test.world:skipTime(3)
-        end
-
+        interruptFireball()
         assert(player:getTP() == 3000, string.format('TP=%d, expected 3000', player:getTP()))
     end)
 
     it('refunds nothing for an interrupted free move', function()
         player:setTP(500)
         player:addStatusEffect(xi.effect.MEIKYO_SHISUI, { power = 1, duration = 30, origin = player })
-        player.actions:useMonsterSkill(target, fireballDat)
-        player:addStatusEffect(xi.effect.SLEEP_I, { power = 1, duration = 60, origin = player })
-        for _ = 1, 5 do
-            xi.test.world:skipTime(3)
-        end
-
+        interruptFireball()
         assert(player:getTP() == 500, string.format('TP=%d, expected 500', player:getTP()))
     end)
 
@@ -434,7 +438,7 @@ describe('Monstrosity Crab moves', function()
     local player
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
         helpers.becomeSpecies(player, xi.monstrositySpecies.CRAB, xi.monstrositySpecies.CRAB, 1)
     end)
 
@@ -467,7 +471,7 @@ describe('Monstrosity Spriggan moves', function()
     local target
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
         helpers.becomeSpecies(player, xi.monstrositySpecies.EORZEAN_SPRIGGAN, sprigganC, 30)
 
         target = player.entities:moveTo('Wild_Rabbit')
@@ -479,7 +483,9 @@ describe('Monstrosity Spriggan moves', function()
     end)
 
     after_each(function()
-        target:setAutoAttackEnabled(true)
+        if target then
+            target:setAutoAttackEnabled(true)
+        end
     end)
 
     it('Jittering Jig boosts attack for a minute at 700 TP', function()
@@ -586,7 +592,7 @@ describe('Monstrosity starting family moves', function()
     }
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.GM_HOME, true)
     end)
 
     for family, list in pairs(moves) do
@@ -617,14 +623,16 @@ describe('Monstrosity Bee moves', function()
     ---@type CClientEntityPair
     local player
 
+    local engageDummy = helpers.useDummy()
+
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
         helpers.becomeSpecies(player, xi.monstrositySpecies.BEE, xi.monstrositySpecies.BEE, 10)
     end)
 
     -- JP wiki: Pollen heals a Monipulator for an eighth of its max HP.
     it('heals an eighth of max HP with Pollen', function()
-        helpers.engageDummy(player)
+        engageDummy(player)
         player:setHP(1)
         player:setTP(3000)
         player.actions:useMonsterSkill(player, pollenDat)
@@ -671,7 +679,7 @@ describe('Monstrosity variant moves', function()
     }
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.GM_HOME, true)
     end)
 
     for _, variant in ipairs(variants) do
@@ -704,7 +712,7 @@ describe('Monstrosity Goobbue moves', function()
     local player
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.GM_HOME, true)
     end)
 
     local moves =
@@ -733,7 +741,7 @@ describe('Monstrosity Fighting Stance', function()
     local player
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
         helpers.becomeSpecies(player, xi.monstrositySpecies.WAMOURACAMPA, xi.monstrositySpecies.WAMOURACAMPA, 10)
     end)
 

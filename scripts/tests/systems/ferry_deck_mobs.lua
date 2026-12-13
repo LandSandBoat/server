@@ -26,6 +26,20 @@ describe('Ferry deck mobs', function()
     local deckMobs
     local roamCooldowns
 
+    -- A mob that starts a buff as its window closes finishes the cast before it fades.
+    local function waitForFade(mob)
+        for _ = 1, 10 do
+            if not mob:isSpawned() then
+                break
+            end
+
+            xi.test.world:skipTime(4)
+            xi.test.world:tickEntity(mob)
+        end
+
+        mob.assert.no:isSpawned()
+    end
+
     before_each(function()
         now      = 1000000
         roll     = 100
@@ -230,11 +244,7 @@ describe('Ferry deck mobs', function()
 
         -- The hourly tick closes the spawn window; setting Vana time alone does not run that hook.
         xi.test.world:tick(xi.tick.VANA_HOUR)
-        xi.test.world:skipTime(4)
-        xi.test.world:tickEntity(phantom)
-        xi.test.world:skipTime(4)
-        xi.test.world:tickEntity(phantom)
-        phantom.assert.no:isSpawned()
+        waitForFade(phantom)
 
         now = now + 180
         calls = {}
@@ -881,11 +891,7 @@ describe('Ferry deck mobs', function()
 
             xi.test.world:setVanaTime(4, 0)
             xi.test.world:tick(xi.tick.VANA_HOUR)
-            xi.test.world:skipTime(4)
-            xi.test.world:tickEntity(phantom)
-            xi.test.world:skipTime(4)
-            xi.test.world:tickEntity(phantom)
-            phantom.assert.no:isSpawned()
+            waitForFade(phantom)
 
             calls = {}
             pick  = 5

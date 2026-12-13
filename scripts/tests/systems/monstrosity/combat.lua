@@ -5,23 +5,30 @@ describe('Monstrosity combat', function()
     ---@type CClientEntityPair
     local player
 
+    local keepAlive = xi.test.helpers.useUnkillableMob(function(mob)
+        mob:disengage()
+        mob:setAutoAttackEnabled(true)
+        mob:setMobAbilityEnabled(true)
+    end)
+
     -- Melee for a fixed span against a target that never fights back or dies.
     -- The harness swings at three quarters of the real delay.
     local function fight(family, seconds)
-        helpers.becomeSpecies(player, family, family, 1)
+        helpers.becomeSpecies(player, family, family, 10)
+        player:addStatusEffect(xi.effect.INVINCIBLE, { power = 1, duration = 120, origin = player })
 
-        local mob = player.entities:moveTo('Wild_Rabbit')
+        local mob = player.entities:get('River_Crab')
         mob:respawn()
-        mob:setUnkillable(true)
+        keepAlive(mob)
         mob:setAutoAttackEnabled(false)
         mob:setMobAbilityEnabled(false)
+        mob:clearPath()
+        mob:updateEnmity(player)
         player:setTP(0)
         player.packets:clear()
         player.actions:engage(mob)
 
         for _ = 1, seconds do
-            -- The target roams
-            player.entities:moveTo(mob:getID())
             xi.test.world:skipTime(1)
             xi.test.world:tickEntity(player)
         end
@@ -49,7 +56,7 @@ describe('Monstrosity combat', function()
     end
 
     before_each(function()
-        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
+        player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE, true)
     end)
 
     -- Retail swings twice a round, right fist then left.

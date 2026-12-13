@@ -17,7 +17,6 @@ describe('Mob chase when the target lands on top of it', function()
         mob    = player.entities:moveTo('Wild_Rabbit')
         mob:respawn()
         mob:clearPath()
-        mob:setUnkillable(true)
         mob:setBaseSpeed(40) -- the mob default, other tests leave this rabbit immobile
     end)
 

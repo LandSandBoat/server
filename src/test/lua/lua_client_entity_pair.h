@@ -58,6 +58,7 @@ public:
     auto getSearchMessage() const -> std::string;
     auto getLinkshellId(uint8 lsNum) const -> uint32;
     auto getItemInvSlot(uint16 itemId, uint8 quantity) const -> Maybe<uint16>;
+    auto addItems(const sol::table& stacks) const -> bool;
     void claimAndKillMob(const sol::object& mobQuery, sol::optional<sol::table> params);
     void claimAndKillMobs(sol::variadic_args mobQueries);
 

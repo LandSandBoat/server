@@ -4,7 +4,11 @@ xi = xi or {}
 
 ---@class xi.test
 ---@field world CSimulation The global simulation world instance
+---@field helpers xi.test.helpers Shared helpers from scripts/tests/helpers, loaded before any test file
 xi.test = xi.test or {}
+
+---@class xi.test.helpers
+xi.test.helpers = xi.test.helpers or {}
 
 ---Emits a log message if DEBUG_TEST is enabled.
 ---@param msg string

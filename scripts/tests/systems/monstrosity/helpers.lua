@@ -9,11 +9,16 @@ local helpers = {}
 -- Monstrosity data loads when a character whose main job is MON enters a zone, so the job
 -- change has to be followed by a zone reload.
 ---@param zone xi.zone
+---@param hideFromMobs? boolean
 ---@return CClientEntityPair
-function helpers.spawnMonipulator(zone)
+function helpers.spawnMonipulator(zone, hideFromMobs)
     xi.test.world:setSetting('main.ENABLE_MONSTROSITY', 1)
 
-    local player = xi.test.world:spawnPlayer({ zone = zone })
+    local player = xi.test.world:spawnPlayer({ zone = xi.zone.GM_HOME })
+    if hideFromMobs then
+        player:setVisibleGMLevel(3)
+    end
+
     player:changeJob(xi.job.MON)
     player:gotoZone(zone)
 
@@ -37,13 +42,19 @@ function helpers.becomeSpecies(player, family, speciesCode, level)
 end
 
 -- Being engaged stops the out-of-combat HP recovery, so HP checks stay exact. The rabbit can't fight back.
----@param player CClientEntityPair
-function helpers.engageDummy(player)
-    local mob = player.entities:moveTo('Wild_Rabbit')
-    mob:respawn()
-    mob:setUnkillable(true)
-    mob:addStatusEffect(xi.effect.PETRIFICATION, { power = 1, duration = 600, origin = mob })
-    player.actions:engage(mob)
+---@return fun(player: CClientEntityPair)
+function helpers.useDummy()
+    local keepAlive = xi.test.helpers.useUnkillableMob(function(mob)
+        mob:delStatusEffect(xi.effect.PETRIFICATION)
+    end)
+
+    return function(player)
+        local mob = player.entities:get('Wild_Rabbit')
+        mob:respawn()
+        keepAlive(mob)
+        mob:addStatusEffect(xi.effect.PETRIFICATION, { power = 1, duration = 600, origin = mob })
+        player.actions:engage(mob)
+    end
 end
 
 -- A Monstrosity move pays its TP when it fires, after the ready time.
@@ -75,8 +86,9 @@ function helpers.killWorm(player, mobLevel)
         gained = gained + exp
     end)
 
-    local mob = player.entities:moveTo('Tunnel_Worm')
+    local mob = player.entities:get('Tunnel_Worm')
     mob:respawn()
+    player.entities:moveTo(mob:getID())
     if mobLevel then
         mob:setMobLevel(mobLevel)
         mob:setMod(xi.mod.EXP_LVL_MOD, -2)
@@ -114,9 +126,9 @@ end
 ---@param datSkillId integer
 ---@return integer?
 function helpers.useMoveOnRabbit(player, datSkillId)
-    local mob = player.entities:moveTo('Wild_Rabbit')
+    local mob = player.entities:get('Wild_Rabbit')
     mob:respawn()
-    player.entities:moveTo(mob:getID())
+    player.entities:moveTo(mob)
 
     local usedSkill = helpers.watchSkill(player)
     player:setTP(3000)

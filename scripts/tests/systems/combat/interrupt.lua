@@ -31,6 +31,8 @@ describe('Action interrupts', function()
 
     after_each(function()
         if target then
+            target:removeListener('TEST_SLEEP')
+            target:removeListener('TEST_SWING')
             target:setAutoAttackEnabled(true)
         end
     end)

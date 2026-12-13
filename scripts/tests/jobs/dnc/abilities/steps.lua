@@ -5,6 +5,8 @@ describe('Steps', function()
     ---@type CTestEntity
     local mob
 
+    local keepAlive = xi.test.helpers.useUnkillableMob()
+
     before_each(function()
         player = xi.test.world:spawnPlayer(
         {
@@ -16,9 +18,9 @@ describe('Steps', function()
         -- A missed step applies no effect at all
         stub('xi.combat.physicalHitRate.getPhysicalHitRate', 1.0)
 
-        mob = player.entities:moveTo('Wild_Rabbit')
+        mob = player.entities:get('Wild_Rabbit')
         mob:respawn()
-        mob:setUnkillable(true)
+        keepAlive(mob)
 
         player.actions:engage(mob)
         xi.test.world:tickEntity(player)
