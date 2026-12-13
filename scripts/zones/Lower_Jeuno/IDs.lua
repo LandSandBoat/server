@@ -23,6 +23,7 @@ zones[xi.zone.LOWER_JEUNO] =
         CONQUEST_BASE                 = 6566,  -- Tallying conquest results...
         MOG_LOCKER_OFFSET             = 6835,  -- Your Mog Locker lease is valid until <timestamp>, kupo.
         FISHING_MESSAGE_OFFSET        = 6950,  -- You can't fish here.
+        TITLE_CHANGE_SONG             = 7061,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         MYTHIC_LEARNED                = 7157,  -- You have learned the weapon skill [Nothing/King's Justice/Ascetic's Fury/Mystic Boon/Vidohunir/Death Blossom/Mandalic Stab/Atonement/Insurgency/Primal Rend/Mordant Rime/Trueflight/Tachi: Rana/Blade: Kamu/Drakesbane/Garland of Bliss/Expiacion/Leaden Salute/Stringing Pummel/Pyrrhic Kleos/Omniscience]!
         JUNK_SHOP_DIALOG              = 7158,  -- Hey, how ya doin'? We got the best junk in town.
         WAAG_DEEG_SHOP_DIALOG         = 7159,  -- Welcome to Waag-Deeg's Magic Shop.

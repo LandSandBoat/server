@@ -30,6 +30,7 @@ zones[xi.zone.WINDURST_WALLS] =
         ITEM_DELIVERY_DIALOG           = 7003,  -- We can deliver goods to your residence or to the residences of your friends.
         FISHING_MESSAGE_OFFSET         = 7099,  -- You can't fish here.
         RECEIVE_BAYLD                  = 7197,  -- You receive <number> bayld!
+        TITLE_CHANGE_SONG              = 7210,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         DOORS_SEALED_SHUT              = 7775,  -- The doors are firmly sealed shut.
         DOOR_UNLOCKED                  = 7998,  -- The door is unlocked.
         MOGHOUSE_EXIT                  = 8232,  -- You have learned your way through the back alleys of Windurst! Now you can exit to any area from your residence.

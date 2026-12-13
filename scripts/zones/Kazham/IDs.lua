@@ -19,6 +19,7 @@ zones[xi.zone.KAZHAM] =
         HOMEPOINT_SET                 = 6503,  -- Home point set!
         CONQUEST_BASE                 = 6523,  -- Tallying conquest results...
         FISHING_MESSAGE_OFFSET        = 6682,  -- You can't fish here.
+        TITLE_CHANGE_SONG             = 6810,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         REGIME_CANCELED               = 6844,  -- Current training regime canceled.
         HUNT_ACCEPTED                 = 6862,  -- Hunt accepted!
         USE_SCYLDS                    = 6863,  -- You use <number> [scyld/scylds]. Scyld balance: <number>.

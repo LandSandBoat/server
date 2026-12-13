@@ -62,14 +62,26 @@ local titleInfo =
             xi.title.BREAKER_OF_THE_CHAINS,
         },
     },
+    {
+        cost = 500,
+        title =
+        {
+            xi.title.OURYU_OBFUSCATOR,
+            xi.title.UNWAVERING_BLAZE,
+            xi.title.SIN_PURGER,
+            xi.title.CONQUERER_OF_FEAR,
+            xi.title.DAWNS_DELIGHT,
+            xi.title.THE_TRIUMPHANT,
+        },
+    },
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity

@@ -62,6 +62,7 @@ zones[xi.zone.PORT_BASTOK] =
         SUGANDHI_SHOP_DIALOG          = 7679,  -- Traveler! I am sure my wares will prove useful on your journey. Why don't you buy some?
         DENVIHR_SHOP_DIALOG           = 7680,  -- Ah, interested in my wares, are you? You can only buy these in Bastok, my friend.
         PAUJEAN_DIALOG_1              = 7691,  -- Where can you find them? If you're the kind of adventurer I think you are, you should have a pretty good idea. Just don't do anything I wouldn't...heh heh.
+        TITLE_CHANGE_SONG             = 7704,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         MOGHOUSE_EXIT                 = 7989,  -- You have learned your way through the back alleys of Bastok! Now you can exit to any area from your residence.
         CONQUEST                      = 8045,  -- You've earned conquest points!
         RECEIVED_CONQUEST_POINTS      = 8169,  -- You received <number> conquest points!

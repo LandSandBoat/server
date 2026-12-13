@@ -21,6 +21,7 @@ zones[xi.zone.NORG] =
         UNABLE_TO_PROGRESS_MISSION    = 6502,  -- You are unable to make further progress in Rhapsodies of Vana'diel due to an event occurring in the [Chains of Promathia/Treasures of Aht Urhgan/Wings of the Goddess/Seekers of Adoulin/Rise of the Zilart] missions.
         CONQUEST_BASE                 = 6523,  -- Tallying conquest results...
         FISHING_MESSAGE_OFFSET        = 6682,  -- You can't fish here.
+        TITLE_CHANGE_SONG             = 6810,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         REGIME_CANCELED               = 6844,  -- Current training regime canceled.
         HUNT_ACCEPTED                 = 6862,  -- Hunt accepted!
         USE_SCYLDS                    = 6863,  -- You use <number> [scyld/scylds]. Scyld balance: <number>.

@@ -27,6 +27,8 @@ local titleInfo =
             xi.title.TRADER_OF_ANTIQUITIES,
             xi.title.GOBLINS_EXCLUSIVE_FASHION_MANNEQUIN,
             xi.title.TENSHODO_MEMBER,
+            xi.title.OBSERVER_OF_FATEFUL_CUBES,
+            xi.title.THE_ETERNAL_WIND,
         },
     },
     {
@@ -49,6 +51,8 @@ local titleInfo =
             xi.title.TROUPE_BRILIOTH_DANCER,
             xi.title.PROMISING_DANCER,
             xi.title.STARDUST_DANCER,
+            xi.title.RAPTOR_WRANGLER,
+            xi.title.LONG_LIVE_MUMOR,
         },
     },
     {
@@ -102,6 +106,10 @@ local titleInfo =
             xi.title.FELLOW_FORTIFIER,
             xi.title.BUSHIN_ASPIRANT,
             xi.title.BUSHIN_RYU_INHERITOR,
+            xi.title.DYNAMIS_JEUNO_D_TRESPASSER,
+            xi.title.DYNAMIS_JEUNO_D_INFILTRATOR,
+            xi.title.DYNAMIS_JEUNO_D_DOMINATOR,
+            xi.title.JUDGE_JURY_AND_EXECUTIONER,
         },
     },
     {
@@ -110,16 +118,46 @@ local titleInfo =
         {
             xi.title.GRAND_GREEDALOX,
             xi.title.SILENCER_OF_THE_ECHO,
+            xi.title.MASTER_CENTURION,
+            xi.title.MASTER_BRAWLER,
+            xi.title.MASTER_HEALER,
+            xi.title.MASTER_WIZARD,
+            xi.title.MASTER_WARLOCK,
+            xi.title.MASTER_ROGUE,
+            xi.title.MASTER_TEMPLAR,
+            xi.title.MASTER_SOULSTEALER,
+            xi.title.MASTER_TAMER,
+            xi.title.MASTER_LYRICIST,
+            xi.title.MASTER_HUNTER,
+            xi.title.MASTER_MONONOFU,
+            xi.title.MASTER_SHINOBI,
+            xi.title.MASTER_HUSSAR,
+            xi.title.MASTER_EVOKER,
+            xi.title.MASTER_MAGUS,
+            xi.title.MASTER_PRIVATEER,
+            xi.title.MASTER_PUPPETEER,
+            xi.title.MASTER_HEADLINER,
+            xi.title.MASTER_ACADEMIC,
+            xi.title.MASTER_NATURALIST,
+            xi.title.MASTER_RUNEIST,
+        },
+    },
+    {
+        cost = 700,
+        title =
+        {
+            xi.title.PARADISE_REGAINED,
+            xi.title.MASTER_OF_ALL,
         },
     },
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity

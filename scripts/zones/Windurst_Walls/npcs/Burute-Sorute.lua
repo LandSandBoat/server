@@ -34,7 +34,8 @@ local titleInfo =
             xi.title.DISCERNING_INDIVIDUAL,
             xi.title.VERY_DISCERNING_INDIVIDUAL,
             xi.title.EXTREMELY_DISCERNING_INDIVIDUAL,
-            xi.title.BABBANS_TRAVELING_COMPANION
+            xi.title.BABBANS_TRAVELING_COMPANION,
+            xi.title.THE_TRUSTWORTHY,
         },
     },
     {
@@ -80,6 +81,8 @@ local titleInfo =
             xi.title.MOGS_EXCEPTIONALLY_KIND_MASTER,
             xi.title.FRIEND_OF_THE_HELMED,
             xi.title.DEED_VERIFIER,
+            xi.title.FULLY_BAKED_HERO,
+            xi.title.GHDWK_VSHDNHU,
         },
     },
     {
@@ -102,6 +105,13 @@ local titleInfo =
             xi.title.VESTAL_CHAMBERLAIN,
             xi.title.DYNAMIS_WINDURST_INTERLOPER,
             xi.title.HEIR_TO_THE_REALM_OF_DREAMS,
+            xi.title.BRILLIANCE_MANIFEST,
+            xi.title.LUPINE_LIQUIDATOR,
+            xi.title.DEVILS_DEMISE,
+            xi.title.CURATOR_CULLER,
+            xi.title.DYNAMIS_WINDURST_D_TRESPASSER,
+            xi.title.DYNAMIS_WINDURST_D_INFILTRATOR,
+            xi.title.DYNAMIS_WINDURST_D_DOMINATOR,
         },
     },
     {
@@ -147,11 +157,11 @@ local titleInfo =
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity

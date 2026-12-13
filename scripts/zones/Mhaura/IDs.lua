@@ -30,6 +30,7 @@ zones[xi.zone.MHAURA] =
         TYAPADOLIH_SHOP_DIALOG        = 7188, -- Welcome, strrranger! Tya Padolih's the name, and dealin' in magic is my game!
         GOLDSMITHING_GUILD            = 7189, -- Everything you need for your goldsmithing needs!
         SMITHING_GUILD                = 7190, -- Welcome to the Blacksmiths' Guild salesroom!
+        TITLE_CHANGE_SONG             = 7225, -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         RAMUH_UNLOCKED                = 7406, -- You are now able to summon [Ifrit/Titan/Leviathan/Garuda/Shiva/Ramuh].
         FYI_HERE_YOU_GO               = 7616, -- Alrrright! Here you go. Sorry that I couldn't ship it to your Mog House.
         MAURIRI_DELIVERY_DIALOG       = 7787, -- Mauriri is my name, and sending parcels from Mhaura is my game.

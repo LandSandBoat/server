@@ -118,6 +118,7 @@ zones[xi.zone.SOUTHERN_SAN_DORIA] =
         FFR_ADAUNEL                    = 8879,  -- A magic shop? Maybe I'll check it out one of these days. Could help with my work, even...
         FFR_LEUVERET                   = 8881,  -- A magic shop? That'd be a fine place to peddle my wares. I smell a profit! I'll be up to my gills in gil, I will!
         LUSIANE_THANK                  = 8924,  -- Thank you! My snoring will express gratitude mere words cannot! Here's something for you in return.
+        TITLE_CHANGE_SONG              = 8994,  -- <title>, a hero of our time! The name of <player> throughout the world will chime.
         IMPULSE_DRIVE_LEARNED          = 9361,  -- You have learned the weapon skill Impulse Drive!
         CLOUD_BAD_COUNT                = 10149, -- Well, don't just stand there like an idiot! I can't do any bundlin' until you fork over a set of 99 tools and <item>! And I ain't doin' no more than seven sets at one time, so don't even try it!
         CLOUD_GOOD_TRADE               = 10153, -- Here, take 'em and scram. And don't say I ain't never did nothin' for you!

@@ -23,6 +23,8 @@ local titleInfo =
             xi.title.CHAMPION_OF_ABYSSEA,
             xi.title.CONQUEROR_OF_ABYSSEA,
             xi.title.SAVIOR_OF_ABYSSEA,
+            xi.title.UNSUNG_HEROINE,
+            xi.title.EPIC_HEROINE,
         },
     },
     {
@@ -34,6 +36,9 @@ local titleInfo =
             xi.title.SURTR_SMOTHERER,
             xi.title.DREYRUK_PREDOMINATOR,
             xi.title.SAMURSK_VITIATOR,
+            xi.title.IZYX_VEXER,
+            xi.title.GRANNUS_GARROTER,
+            xi.title.SVAHA_STRIKER,
         },
     },
     {
@@ -65,6 +70,8 @@ local titleInfo =
             xi.title.KILLAKRIQ_EXCORIATOR,
             xi.title.MAERE_BESTIRRER,
             xi.title.WYRM_GOD_DEFIER,
+            xi.title.DEVOURER_OF_SHADOWS,
+            xi.title.NIGHTMARE_ILLUMINATOR,
         },
     },
     {
@@ -77,9 +84,23 @@ local titleInfo =
             xi.title.PULVERIZER_DISMANTLER,
             xi.title.DURINN_DECEIVER,
             xi.title.KARKADANN_EXOCULATOR,
+            xi.title.SUBJUGATOR_OF_THE_LOFTY,
+            xi.title.SUBJUGATOR_OF_THE_MIRED,
+            xi.title.SUBJUGATOR_OF_THE_SOARING,
+            xi.title.SUBJUGATOR_OF_THE_VEILED,
+            xi.title.LEGENDARY_LEGIONNAIRE,
             xi.title.TEMENOS_EMANCIPATOR,
             xi.title.APOLLYON_RAZER,
             xi.title.UMAGRHK_MANEMANGLER,
+            xi.title.MELISSEUS_DOMESTICATOR,
+            xi.title.LEGENDARY_WOODWORKER,
+            xi.title.LEGENDARY_BLACKSMITH,
+            xi.title.LEGENDARY_GOLDSMITH,
+            xi.title.LEGENDARY_WEAVER,
+            xi.title.LEGENDARY_TANNER,
+            xi.title.LEGENDARY_BONEWORKER,
+            xi.title.LEGENDARY_ALCHEMIST,
+            xi.title.LEGENDARY_CULINARIAN,
         },
     },
     {
@@ -122,16 +143,35 @@ local titleInfo =
             xi.title.LUSCA_DEBUNKER,
             xi.title.TRISTITIA_DELIVERER,
             xi.title.KETEA_BEACHER,
+            xi.title.VOIDWROUGHT_DECONSTRUCTOR,
+            xi.title.CELAENO_SILENCER,
+            xi.title.HAHAVA_CONDEMNER,
+            xi.title.KAGGEN_CLOBBERER,
+            xi.title.AKVAN_ABSTERGER,
+            xi.title.PIL_UNFROCKER,
+            xi.title.QILIN_CONTRAVENER,
+            xi.title.UPTALA_REPROBATOR,
+            xi.title.AELLO_ABATOR,
+            xi.title.GAUNAB_GUTTER,
+            xi.title.KALASUTRAX_CREMATOR,
+            xi.title.OCYTHOE_OVERRIDER,
+            xi.title.IG_ALIMA_INHUMER,
+            xi.title.BOTULUS_REX_ENGORGER,
+            xi.title.BISMARCK_FLENSER,
+            xi.title.MORTA_EXTIRPATOR,
+            xi.title.WITNESS_TO_PROVENANCE,
+            xi.title.DRACONIC_INTERLOPER,
+            xi.title.CRYSTAL_CRUSHER,
         },
     },
 }
 
 entity.onTrigger = function(player, npc)
-    xi.titleChanger.onTrigger(player, eventId, titleInfo)
+    xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    xi.titleChanger.onEventFinish(player, csid, option, eventId, titleInfo)
+    xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 
 return entity
