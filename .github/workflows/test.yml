@@ -58,6 +58,8 @@ jobs:
 
       - name: Run Lua Language Server
         id: run_lls
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python ./tools/ci/lua_lang_server.py
 
       - name: Summarize run
