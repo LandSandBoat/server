@@ -336,7 +336,6 @@ void LoadPetSkillsList()
         }
 
         PPetSkill->setDistance(entry.Range);
-        PPetSkill->setAnimationTime(entry.AnimationTime);
         PPetSkill->setActivationTime(entry.PrepareTime);
         PPetSkill->setValidTargets(entry.Target);
         PPetSkill->setMsg(entry.Message);

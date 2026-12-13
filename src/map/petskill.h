@@ -47,7 +47,6 @@ public:
     auto getMobSkillID() const -> uint16;
     auto getAoe() const -> uint8;
     auto getDistance() const -> float;
-    auto getAnimationTime() const -> timer::duration;
     auto getActivationTime() const -> timer::duration;
     auto getMsg() const -> xi::MsgBasic;
     auto getSkillFinishCategory() const -> xi::ActionCategory;
@@ -77,7 +76,6 @@ public:
     void setRadius(uint8 radius);
     void setDistance(float distance);
     void setFlag(xi::MobSkillFlag flag);
-    void setAnimationTime(timer::duration AnimationTime);
     void setActivationTime(timer::duration ActivationTime);
     void setMsg(xi::MsgBasic msg);
     void setSkillFinishCategory(uint8 category);
@@ -107,7 +105,6 @@ private:
     uint8            m_Aoe;
     uint8            m_Radius{ 0 };
     float            m_Distance;
-    timer::duration  m_AnimationTime;  // how long the tp animation lasts
     timer::duration  m_ActivationTime; // how long the pet prepares the tp move for
     xi::TargetType   m_ValidTarget;
     xi::MsgBasic     m_Message; // message param, scripters can edit this depending on self/resist/etc.

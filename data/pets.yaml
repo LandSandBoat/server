@@ -1809,13 +1809,12 @@ pets:
 
     skills:
       head_butt:
-        id:             675
-        mob_skill:      head_butt_jugpet
-        animation:      44
-        animation_time: 1.5
-        prepare_time:   0.25
-        message:        damage
-        skillchain:     [detonation]
+        id:           675
+        mob_skill:    head_butt_jugpet
+        animation:    44
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [detonation]
 
       dream_flower:
         id:        676
@@ -2601,13 +2600,12 @@ pets:
         message:      skill_enfeeb_is
 
       mandibular_bite:
-        id:             717
-        mob_skill:      mandibular_bite_3
-        animation:      813
-        animation_time: 0.25
-        prepare_time:   1.5
-        message:        damage
-        skillchain:     [detonation]
+        id:           717
+        mob_skill:    mandibular_bite_3
+        animation:    813
+        prepare_time: 1.5
+        message:      damage
+        skillchain:   [detonation]
 
   diremite:
     species: diremite

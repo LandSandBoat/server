@@ -30,7 +30,6 @@ CPetSkill::CPetSkill(uint16 id)
 , m_MobSkillID(0)
 , m_Aoe(0)
 , m_Distance(0)
-, m_AnimationTime(0s)
 , m_ActivationTime(0s)
 , m_ValidTarget(xi::TargetType::None)
 , m_Message(xi::MsgBasic::None)
@@ -178,11 +177,6 @@ void CPetSkill::setHPP(uint8 hpp)
     m_HPP = hpp;
 }
 
-void CPetSkill::setAnimationTime(timer::duration AnimationTime)
-{
-    m_AnimationTime = AnimationTime;
-}
-
 void CPetSkill::setActivationTime(timer::duration ActivationTime)
 {
     m_ActivationTime = ActivationTime;
@@ -309,11 +303,6 @@ void CPetSkill::setKnockback(uint8 knockback)
 auto CPetSkill::getValidTargets() const -> xi::TargetType
 {
     return m_ValidTarget;
-}
-
-auto CPetSkill::getAnimationTime() const -> timer::duration
-{
-    return m_AnimationTime;
 }
 
 auto CPetSkill::getActivationTime() const -> timer::duration

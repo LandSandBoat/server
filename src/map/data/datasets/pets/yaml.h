@@ -73,7 +73,6 @@ struct PetSkill
     std::optional<std::vector<yaml::EnumToken<xi::TargetType>>>     target;
     std::optional<shared::Aoe>                                      aoe;
     std::optional<uint8>                                            master_range;
-    std::optional<double>                                           animation_time;
     std::optional<double>                                           prepare_time;
     std::optional<yaml::EnumToken<xi::MsgBasic>>                    message;
     std::optional<std::vector<yaml::EnumToken<xi::MobSkillFlag>>>   flags;
@@ -128,7 +127,6 @@ struct glz::json_schema<xi::data::datasets::pets::wire::PetSkill>
     glz::schema target{ .description = "Who the skill can target. Omit for an enemy.", .minItems = 1UL, .uniqueItems = true };
     glz::schema aoe{ .description = "Area the skill hits. Omit for a single target." };
     glz::schema master_range{ .description = "For a single-target skill that a jug pet uses on itself and can share with the party. The master must be within this many yalms to share it.", .minimum = 0L, .maximum = 255L };
-    glz::schema animation_time{ .description = "Seconds the animation lasts.", .defaultValue = 2, .minimum = 0L };
     glz::schema prepare_time{ .description = "Seconds from readying the skill to using it.", .defaultValue = 1, .minimum = 0L };
     glz::schema message{ .description = "Battle message shown when the skill lands." };
     glz::schema flags{ .description = "Behaviour flags.", .uniqueItems = true };

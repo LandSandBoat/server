@@ -59,7 +59,6 @@ struct PetSkillData
     xi::TargetType                  Target{};
     std::optional<AoeData>          Aoe{};
     uint8                           MasterRange{};
-    std::chrono::milliseconds       AnimationTime{};
     std::chrono::milliseconds       PrepareTime{};
     xi::MsgBasic                    Message{};
     xi::MobSkillFlag                Flags{};

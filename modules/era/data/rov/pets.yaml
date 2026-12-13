@@ -7,7 +7,7 @@
 # Blood pacts took 3 seconds to ready.
 # https://wiki.ffo.jp/html/32936.html
 #
-# Jug pet ready moves had longer readying and animation times until the January 2020 update.
+# Jug pets took longer to ready their moves until the January 2020 update.
 # https://wiki.ffo.jp/html/38465.html
 
 pets:
@@ -115,155 +115,155 @@ pets:
       ruinous_omen:    {prepare_time: 3}
   sheep:
     skills:
-      lamb_chop:    {animation_time:   3, prepare_time: 0.5}
-      rage:         {animation_time: 3.5, prepare_time: 0.2}
-      sheep_charge: {animation_time:   3, prepare_time: 0.5}
-      sheep_song:   {animation_time:   3, prepare_time:   1}
+      lamb_chop:    {prepare_time: 0.5}
+      rage:         {prepare_time: 0.2}
+      sheep_charge: {prepare_time: 0.5}
+      sheep_song:   {prepare_time:   1}
   hare:
     skills:
-      foot_kick:   {animation_time: 2.033, prepare_time: 0.2}
-      dust_cloud:  {animation_time: 3.216, prepare_time: 0.2}
-      whirl_claws: {animation_time:  1.35, prepare_time: 0.2}
-      wild_carrot: {animation_time:     5, prepare_time:   3}
+      foot_kick:   {prepare_time: 0.2}
+      dust_cloud:  {prepare_time: 0.2}
+      whirl_claws: {prepare_time: 0.2}
+      wild_carrot: {prepare_time:   3}
   crab:
     skills:
-      bubble_shower:  {animation_time: 2.333, prepare_time: 2}
-      bubble_curtain: {animation_time: 2.333, prepare_time: 1}
-      big_scissors:   {animation_time: 2.483, prepare_time: 1}
-      scissor_guard:  {animation_time:   1.7, prepare_time: 1}
-      metallic_body:  {animation_time:  1.95, prepare_time: 1}
+      bubble_shower:  {prepare_time: 2}
+      bubble_curtain: {prepare_time: 1}
+      big_scissors:   {prepare_time: 1}
+      scissor_guard:  {prepare_time: 1}
+      metallic_body:  {prepare_time: 1}
   mandragora:
     skills:
-      head_butt:    {animation_time: 1.5, prepare_time: 0.8}
-      dream_flower: {animation_time:   2, prepare_time: 1.2}
-      wild_oats:    {animation_time:   2, prepare_time: 0.8}
-      leaf_dagger:  {animation_time:   2, prepare_time: 1.2}
-      scream:       {animation_time:   2, prepare_time: 0.8}
+      head_butt:    {prepare_time: 0.8}
+      dream_flower: {prepare_time: 1.2}
+      wild_oats:    {prepare_time: 0.8}
+      leaf_dagger:  {prepare_time: 1.2}
+      scream:       {prepare_time: 0.8}
   flytrap:
     skills:
-      soporific:    {animation_time: 2, prepare_time: 1.5}
-      gloeosuccus:  {animation_time: 2, prepare_time: 1.5}
-      palsy_pollen: {animation_time: 2, prepare_time: 1.5}
+      soporific:    {prepare_time: 1.5}
+      gloeosuccus:  {prepare_time: 1.5}
+      palsy_pollen: {prepare_time: 1.5}
   tiger:
     skills:
-      roar:            {animation_time: 2.666, prepare_time:   1}
-      razor_fang:      {animation_time:   2.9, prepare_time:   1}
-      claw_cyclone:    {animation_time: 3.316, prepare_time:   1}
-      crossthrash:     {animation_time:     2, prepare_time: 1.5}
-      predatory_glare: {animation_time:   3.3, prepare_time:   1}
+      roar:            {prepare_time:   1}
+      razor_fang:      {prepare_time:   1}
+      claw_cyclone:    {prepare_time:   1}
+      crossthrash:     {prepare_time: 1.5}
+      predatory_glare: {prepare_time:   1}
   eft:
     skills:
-      geist_wall:    {animation_time:   2.4, prepare_time: 1}
-      numbing_noise: {animation_time: 1.533, prepare_time: 1}
-      nimble_snap:   {animation_time:   1.8, prepare_time: 1}
-      cyclotail:     {animation_time: 2.133, prepare_time: 1}
-      toxic_spit:    {animation_time:  1.75, prepare_time: 1}
+      geist_wall:    {prepare_time: 1}
+      numbing_noise: {prepare_time: 1}
+      nimble_snap:   {prepare_time: 1}
+      cyclotail:     {prepare_time: 1}
+      toxic_spit:    {prepare_time: 1}
   lizard:
     skills:
-      tail_blow:   {animation_time: 2.183, prepare_time: 1}
-      fireball:    {animation_time:     2, prepare_time: 1}
-      blockhead:   {animation_time: 1.633, prepare_time: 1}
-      brain_crush: {animation_time: 1.633, prepare_time: 1}
-      infrasonics: {animation_time: 2.866, prepare_time: 1}
-      secretion:   {animation_time: 2.666, prepare_time: 1}
+      tail_blow:   {prepare_time: 1}
+      fireball:    {prepare_time: 1}
+      blockhead:   {prepare_time: 1}
+      brain_crush: {prepare_time: 1}
+      infrasonics: {prepare_time: 1}
+      secretion:   {prepare_time: 1}
   fly:
     skills:
-      cursed_sphere: {animation_time:  2.75, prepare_time: 1}
-      venom:         {animation_time: 3.016, prepare_time: 1}
-      somersault:    {animation_time: 2.466, prepare_time: 1}
+      cursed_sphere: {prepare_time: 1}
+      venom:         {prepare_time: 1}
+      somersault:    {prepare_time: 1}
   funguar:
     skills:
-      frogkick:     {animation_time: 2, prepare_time: 1.5}
-      spore:        {animation_time: 2, prepare_time: 1.5}
-      queasyshroom: {animation_time: 2, prepare_time: 1.5}
-      numbshroom:   {animation_time: 2, prepare_time: 1.5}
-      shakeshroom:  {animation_time: 2, prepare_time: 1.5}
-      silence_gas:  {animation_time: 2, prepare_time: 1.5}
-      dark_spore:   {animation_time: 2, prepare_time: 1.5}
+      frogkick:     {prepare_time: 1.5}
+      spore:        {prepare_time: 1.5}
+      queasyshroom: {prepare_time: 1.5}
+      numbshroom:   {prepare_time: 1.5}
+      shakeshroom:  {prepare_time: 1.5}
+      silence_gas:  {prepare_time: 1.5}
+      dark_spore:   {prepare_time: 1.5}
   beetle:
     skills:
-      hi_freq_field: {animation_time: 1.7, prepare_time: 1}
-      rhino_attack:  {animation_time: 1.8, prepare_time: 1}
-      rhino_guard:   {animation_time: 2.7, prepare_time: 1}
-      spoil:         {animation_time: 1.9, prepare_time: 1}
+      hi_freq_field: {prepare_time: 1}
+      rhino_attack:  {prepare_time: 1}
+      rhino_guard:   {prepare_time: 1}
+      spoil:         {prepare_time: 1}
   antlion:
     skills:
-      sandblast:       {animation_time:     2, prepare_time: 1}
-      sandpit:         {animation_time:   1.6, prepare_time: 1}
-      venom_spray:     {animation_time: 1.683, prepare_time: 1}
-      mandibular_bite: {animation_time: 2.133, prepare_time: 1}
+      sandblast:       {prepare_time: 1}
+      sandpit:         {prepare_time: 1}
+      venom_spray:     {prepare_time: 1}
+      mandibular_bite: {prepare_time: 1}
   diremite:
     skills:
-      double_claw:     {animation_time: 2, prepare_time: 0.8}
-      grapple:         {animation_time: 2, prepare_time: 1.5}
-      spinning_top:    {animation_time: 2, prepare_time: 0.8}
-      filamented_hold: {animation_time: 2, prepare_time: 1.5}
+      double_claw:     {prepare_time: 0.8}
+      grapple:         {prepare_time: 1.5}
+      spinning_top:    {prepare_time: 0.8}
+      filamented_hold: {prepare_time: 1.5}
   cactuar:
     skills:
-      needleshot:     {animation_time:  1.75, prepare_time: 1}
-      random_needles: {animation_time: 3.283, prepare_time: 2}
+      needleshot:     {prepare_time: 1}
+      random_needles: {prepare_time: 2}
   coeurl:
     skills:
-      chaotic_eye: {animation_time: 2.133, prepare_time: 1}
-      blaster:     {animation_time:   2.4, prepare_time: 1}
+      chaotic_eye: {prepare_time: 1}
+      blaster:     {prepare_time: 1}
   lynx:
     skills:
-      charged_whisker: {animation_time: 2, prepare_time: 2}
+      charged_whisker: {prepare_time: 2}
   snow_hare:
     skills:
-      snow_cloud: {animation_time: 2, prepare_time: 0.2}
+      snow_cloud: {prepare_time: 0.2}
   leech:
     skills:
-      suction:      {animation_time: 2.733, prepare_time: 1}
-      drainkiss:    {animation_time: 2.166, prepare_time: 1}
-      acid_mist:    {animation_time: 3.166, prepare_time: 1}
-      tp_drainkiss: {animation_time: 2.616, prepare_time: 1}
+      suction:      {prepare_time: 1}
+      drainkiss:    {prepare_time: 1}
+      acid_mist:    {prepare_time: 1}
+      tp_drainkiss: {prepare_time: 1}
   raptor:
     skills:
-      scythe_tail: {animation_time:     2, prepare_time: 1}
-      ripper_fang: {animation_time: 2.283, prepare_time: 1}
-      chomp_rush:  {animation_time:   2.4, prepare_time: 1}
+      scythe_tail: {prepare_time: 1}
+      ripper_fang: {prepare_time: 1}
+      chomp_rush:  {prepare_time: 1}
   ladybug:
     skills:
-      sudden_lunge:   {animation_time: 2, prepare_time: 1.8}
-      spiral_spin:    {animation_time: 2, prepare_time:   1}
-      noisome_powder: {animation_time: 2, prepare_time:   1}
+      sudden_lunge:   {prepare_time: 1.8}
+      spiral_spin:    {prepare_time:   1}
+      noisome_powder: {prepare_time:   1}
   slug:
     skills:
-      purulent_ooze:  {animation_time: 2, prepare_time: 1}
-      corrosive_ooze: {animation_time: 2, prepare_time: 1}
+      purulent_ooze:  {prepare_time: 1}
+      corrosive_ooze: {prepare_time: 1}
   hippogryph:
     skills:
-      back_heel:     {animation_time: 2, prepare_time: 1.5}
-      jettatura:     {animation_time: 2, prepare_time: 1.5}
-      choke_breath:  {animation_time: 2, prepare_time: 1.5}
-      fantod:        {animation_time: 2, prepare_time: 1.5}
-      hoof_volley:   {animation_time: 3, prepare_time: 1.5}
-      nihility_song: {animation_time: 2, prepare_time: 1.5}
+      back_heel:     {prepare_time: 1.5}
+      jettatura:     {prepare_time: 1.5}
+      choke_breath:  {prepare_time: 1.5}
+      fantod:        {prepare_time: 1.5}
+      hoof_volley:   {prepare_time: 1.5}
+      nihility_song: {prepare_time: 1.5}
   adamantoise:
     skills:
-      tortoise_stomp: {animation_time: 2, prepare_time: 1.5}
-      harden_shell:   {animation_time: 2, prepare_time: 1.5}
-      aqua_breath:    {animation_time: 2, prepare_time: 1.5}
+      tortoise_stomp: {prepare_time: 1.5}
+      harden_shell:   {prepare_time: 1.5}
+      aqua_breath:    {prepare_time: 1.5}
   apkallu:
     skills:
-      wing_slap:  {animation_time: 2, prepare_time: 1.5}
-      beak_lunge: {animation_time: 2, prepare_time: 1.5}
+      wing_slap:  {prepare_time: 1.5}
+      beak_lunge: {prepare_time: 1.5}
   pugil:
     skills:
-      intimidate:  {animation_time:     2, prepare_time:   1}
-      recoil_dive: {animation_time:     2, prepare_time: 1.5}
-      water_wall:  {animation_time: 2.116, prepare_time:   1}
+      intimidate:  {prepare_time:   1}
+      recoil_dive: {prepare_time: 1.5}
+      water_wall:  {prepare_time:   1}
   slime:
     skills:
-      fluid_toss:   {animation_time: 1.833, prepare_time: 1}
-      fluid_spread: {animation_time:   2.5, prepare_time: 1}
-      digest:       {animation_time: 4.166, prepare_time: 1}
+      fluid_toss:   {prepare_time: 1}
+      fluid_spread: {prepare_time: 1}
+      digest:       {prepare_time: 1}
   spider:
     skills:
-      sickle_slash: {animation_time: 2, prepare_time: 1.5}
-      acid_spray:   {animation_time: 2, prepare_time: 1.5}
-      spider_web:   {animation_time: 2, prepare_time: 1.5}
+      sickle_slash: {prepare_time: 1.5}
+      acid_spray:   {prepare_time: 1.5}
+      spider_web:   {prepare_time: 1.5}
   colibri:
     skills:
-      pecking_flurry: {animation_time: 2, prepare_time: 1.5}
+      pecking_flurry: {prepare_time: 1.5}

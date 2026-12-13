@@ -44,30 +44,23 @@ namespace
 {
 
 constexpr uint8  kDefaultRange{ 3 };
-constexpr double kDefaultAnimationTime{ 2.0 };
 constexpr double kDefaultPrepareTime{ 1.0 };
 constexpr uint8  kMaxKnockback{ 7 };
-
-auto toMilliseconds(const double seconds) -> std::chrono::milliseconds
-{
-    return std::chrono::milliseconds{ std::llround(seconds * 1000.0) };
-}
 
 auto toSkill(const std::string& key, const wire::PetSkill& source) -> PetSkillData
 {
     PetSkillData record{
-        .Id            = static_cast<xi::PetSkill>(source.id),
-        .Name          = key,
-        .MobSkill      = yaml::resolveEnum(source.mob_skill),
-        .Animation     = source.animation,
-        .Range         = source.range.value_or(kDefaultRange),
-        .Target        = xi::TargetType::Enemy,
-        .MasterRange   = source.master_range.value_or(0),
-        .AnimationTime = toMilliseconds(source.animation_time.value_or(kDefaultAnimationTime)),
-        .PrepareTime   = toMilliseconds(source.prepare_time.value_or(kDefaultPrepareTime)),
-        .Message       = yaml::resolveEnum(source.message),
-        .Flags         = yaml::resolveFlags(source.flags),
-        .Param         = source.param.value_or(0),
+        .Id          = static_cast<xi::PetSkill>(source.id),
+        .Name        = key,
+        .MobSkill    = yaml::resolveEnum(source.mob_skill),
+        .Animation   = source.animation,
+        .Range       = source.range.value_or(kDefaultRange),
+        .Target      = xi::TargetType::Enemy,
+        .MasterRange = source.master_range.value_or(0),
+        .PrepareTime = std::chrono::milliseconds{ std::llround(source.prepare_time.value_or(kDefaultPrepareTime) * 1000.0) },
+        .Message     = yaml::resolveEnum(source.message),
+        .Flags       = yaml::resolveFlags(source.flags),
+        .Param       = source.param.value_or(0),
     };
 
     auto category = xi::ActionCategory::PetSkillFinish;
