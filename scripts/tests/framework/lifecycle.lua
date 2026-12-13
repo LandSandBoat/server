@@ -64,22 +64,13 @@ describe('Test lifecycle', function()
                 {
                     zone  = xi.zone.WEST_RONFAURE,
                     job   = xi.job.WHM,
-                    level = math.randomInt(1, 99),
+                    level = (currentLevel or 0) + 1,
                 })
-
-            if currentLevel and player:getMainLvl() == currentLevel then
-                player:setLevel(math.min((currentLevel + 1) % 99, 1)) -- Change level if same as last time
-            end
         end)
 
         describe('executes', function()
             before_each(function()
-                while true do
-                    player:changeJob(utils.randomEntry(xi.job))
-                    if player:getMainJob() ~= currentJob then
-                        break
-                    end
-                end
+                player:changeJob(currentJob == xi.job.WAR and xi.job.BLM or xi.job.WAR)
             end)
 
             it('first case job/level', function()

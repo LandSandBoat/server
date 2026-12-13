@@ -148,27 +148,14 @@ void CLuaClientEntityPairPackets::sendZonePackets()
 
 void CLuaClientEntityPairPackets::parseIncoming()
 {
-    const auto testChar        = parent_->testChar();
-    bool       foundZonePacket = false;
-
-    for (auto&& packet : testChar->entity()->getPacketList())
+    for (const auto& packet : parent_->testChar()->entity()->getPacketList())
     {
-        switch (packet->getType())
+        if (packet->getType() == std::to_underlying(PacketS2C::GP_SERV_COMMAND_LOGOUT))
         {
-            case 0x0B: // CServerIPPacket: request from server to change zone
-            {
-                foundZonePacket = true;
-                break;
-            }
-            default:
-                break;
+            DebugTest("Server requesting zone change");
+            sendZonePackets();
+            return;
         }
-    }
-
-    if (foundZonePacket)
-    {
-        DebugTest("Server requesting zone change");
-        sendZonePackets();
     }
 }
 

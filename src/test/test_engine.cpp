@@ -364,14 +364,12 @@ auto TestEngine::runTestCaseOnce(const TestCase& testCase, const HookContext& co
             errorMessage = "Test loading or setup failed";
             status       = TestStatus::Failed;
         }
-
-        // Restore all mocks, spies and setting overrides after test execution
-        mockManager_->restoreAll();
-        simulation_->restoreSettings();
     }
 
     // Run all after hooks (even if test failed)
     runAfterHooks(context, testCase.name());
+    mockManager_->restoreAll();
+    simulation_->restoreSettings();
 
 #if defined(XI_TEST_ASAN)
     // free lua-owned memory now so a stale pointer into it faults in this test, not a later one
