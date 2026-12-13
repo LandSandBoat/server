@@ -12,6 +12,8 @@ describe('Monstrosity restrictions', function()
     ---@type CClientEntityPair
     local player
 
+    local keepAlive = xi.test.helpers.useUnkillableMob()
+
     before_each(function()
         player = helpers.spawnMonipulator(xi.zone.WEST_RONFAURE)
     end)
@@ -195,8 +197,7 @@ describe('Monstrosity restrictions', function()
 
     -- Retail counts 4, 3, 2, 1 three seconds apart, then leaves.
     it('leaves Monstrosity when the Relinquish countdown ends', function()
-        -- Keep ambient aggro from interrupting the countdown.
-        player:setVisibleGMLevel(3)
+        player:gotoZone(xi.zone.GM_HOME)
         startRelinquish()
         waitSeconds(15)
 
@@ -250,10 +251,10 @@ describe('Monstrosity restrictions', function()
     end)
 
     it('stops Relinquish when a monster uses a skill on the player', function()
-        local mob = player.entities:moveTo('Wild_Rabbit')
+        local mob = player.entities:get('Wild_Rabbit')
         mob:respawn()
-        mob:setUnkillable(true)
-        player.entities:moveTo(mob:getID())
+        keepAlive(mob)
+        player.entities:moveTo(mob)
         startRelinquish()
         mob:useMobAbility(xi.mobSkill.FOOT_KICK_1, player, 0)
         for _ = 1, 15 do
@@ -599,15 +600,18 @@ describe('Monstrosity spellcasting', function()
     ---@type CClientEntityPair
     local player
 
+    ---@type CTestEntity
+    local target
+
     -- Returns how many casts went off. Out-of-combat regen refills MP, so MP can't tell.
-    local function cast(spellId, target)
+    local function cast(spellId, spellTarget)
         local casts = 0
         player:addListener('MAGIC_USE', 'TEST_MON_CAST', function()
             casts = casts + 1
         end)
 
         player:setMP(300)
-        player.actions:useSpell(target, spellId)
+        player.actions:useSpell(spellTarget, spellId)
         for _ = 1, 5 do
             xi.test.world:skipTime(2)
         end
@@ -643,6 +647,12 @@ describe('Monstrosity spellcasting', function()
         helpers.becomeSpecies(player, xi.monstrositySpecies.RABBIT, onyxRabbit, 20)
     end)
 
+    after_each(function()
+        if target then
+            target:setAutoAttackEnabled(true)
+        end
+    end)
+
     it('lists the learned spells its species can cast, and its Trusts', function()
         assert(listsSpell(xi.magic.spell.STONE) == true, 'Stone should be listed')
         assert(listsSpell(xi.magic.spell.SHANTOTTO) == true, 'Shantotto should be listed')
@@ -651,12 +661,12 @@ describe('Monstrosity spellcasting', function()
 
     it('casts a spell its species knows', function()
         -- Not a Tunnel Worm, which burrows out of reach.
-        local mob = player.entities:moveTo('Wild_Rabbit')
-        mob:respawn()
-        mob:setAutoAttackEnabled(false)
-        player.entities:moveTo(mob:getID())
+        target = player.entities:get('Wild_Rabbit')
+        target:respawn()
+        target:setAutoAttackEnabled(false)
+        player.entities:moveTo(target)
 
-        assert(cast(xi.magic.spell.STONE, mob) > 0, 'Stone was not cast')
+        assert(cast(xi.magic.spell.STONE, target) > 0, 'Stone was not cast')
     end)
 
     it('cannot cast a spell outside its species jobs', function()

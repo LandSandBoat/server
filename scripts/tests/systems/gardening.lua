@@ -15,6 +15,17 @@ local function stockSafe(player, itemId)
     player.actions:moveItem(xi.inv.INVENTORY, item:getSlotID(), xi.inv.MOG_SAFE, 1)
 end
 
+-- Install an empty pot; returns the pot handle.
+local function placePot(player)
+    stockSafe(player, xi.item.EARTHEN_FLOWERPOT)
+
+    local pot = mogItem(player, xi.item.EARTHEN_FLOWERPOT)
+    player.actions:placeFurniture(xi.inv.MOG_SAFE, pot:getSlotID(), 0, 0)
+    player.actions:finishFurnishing()
+
+    return pot
+end
+
 -- Sow a seed into the pot; returns the pot handle.
 local function plant(player, seedId)
     stockSafe(player, seedId)
@@ -78,11 +89,7 @@ describe('Gardening', function()
         end
 
         player:gotoMogHouse(xi.zone.WINDURST_WOODS)
-        stockSafe(player, xi.item.EARTHEN_FLOWERPOT)
-
-        local pot = mogItem(player, xi.item.EARTHEN_FLOWERPOT)
-        player.actions:placeFurniture(xi.inv.MOG_SAFE, pot:getSlotID(), 0, 0)
-        player.actions:finishFurnishing()
+        placePot(player)
     end)
 
     it('refuses to plant a pot into itself', function()
@@ -214,31 +221,30 @@ describe('Gardening', function()
     describe('yields', function()
         for _, feedEntry in ipairs(oreFeeds) do
             it(string.format('a %s-fed tree sapling yields %s ore', feedEntry.element, feedEntry.element), function()
-                -- Ore is the rarest bucket, so grow and harvest until one drops.
+                local pot = plant(player, xi.item.BAG_OF_TREE_SAPLINGS)
+
+                growUntil(player, pot, xi.gardening.stage.FIRST_SPROUTS_CRYSTAL)
+                feed(player, feedEntry.crystal)
+
+                growUntil(player, pot, xi.gardening.stage.SECOND_SPROUTS_CRYSTAL)
+                feed(player, feedEntry.crystal)
+
+                growUntil(player, pot, xi.gardening.stage.MATURE_PLANT)
+                local grown  = pot:getExData()
                 local gotOre = false
-                for _ = 1, 40 do
-                    local pot = plant(player, xi.item.BAG_OF_TREE_SAPLINGS)
 
-                    growUntil(player, pot, xi.gardening.stage.FIRST_SPROUTS_CRYSTAL)
-                    feed(player, feedEntry.crystal)
-
-                    growUntil(player, pot, xi.gardening.stage.SECOND_SPROUTS_CRYSTAL)
-                    feed(player, feedEntry.crystal)
-
-                    growUntil(player, pot, xi.gardening.stage.MATURE_PLANT)
+                -- Ore is the rarest crop. Harvest the same grown plant until one drops.
+                for _ = 1, 200 do
                     player.actions:plantHarvest(xi.inv.MOG_SAFE, pot:getSlotID())
-
                     if player:findItem(feedEntry.ore, xi.inv.MOG_SAFE) then
                         gotOre = true
                         break
                     end
 
-                    -- A full mog safe blocks the next sowing.
+                    -- A full mog safe blocks the next harvest.
                     player:delContainerItems(xi.inv.MOG_SAFE)
-                    stockSafe(player, xi.item.EARTHEN_FLOWERPOT)
-                    local nextPot = mogItem(player, xi.item.EARTHEN_FLOWERPOT)
-                    player.actions:placeFurniture(xi.inv.MOG_SAFE, nextPot:getSlotID(), 0, 0)
-                    player.actions:finishFurnishing()
+                    pot = placePot(player)
+                    pot:setExData(grown)
                 end
 
                 assert(gotOre, string.format('expected %s feed to yield %s ore', feedEntry.element, feedEntry.element))

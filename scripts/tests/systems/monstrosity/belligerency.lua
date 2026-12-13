@@ -11,6 +11,8 @@ describe('Monstrosity Belligerency', function()
     ---@type CClientEntityPair
     local gladiator
 
+    local keepAlive = xi.test.helpers.useUnkillableMob()
+
     -- Both arrive in Buburimu Peninsula with Gestation, which shields them until it is clicked off.
     local function meet(flagged)
         monipulator = helpers.spawnMonipulator(xi.zone.BUBURIMU_PENINSULA)
@@ -71,10 +73,11 @@ describe('Monstrosity Belligerency', function()
 
     -- Both sides stand beside it. A move packet over that distance would be refused.
     local function spawnDhalmel()
-        local mob = monipulator.entities:moveTo('Bull_Dhalmel')
+        local mob = monipulator.entities:get('Bull_Dhalmel')
         mob:respawn()
-        mob:setUnkillable(true)
-        gladiator.entities:moveTo(mob:getID())
+        keepAlive(mob)
+        monipulator.entities:moveTo(mob)
+        gladiator.entities:moveTo(mob)
 
         return mob
     end

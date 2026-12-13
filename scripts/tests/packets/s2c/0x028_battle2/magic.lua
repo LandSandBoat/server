@@ -270,6 +270,7 @@ local packets =
     },
     ['Regurgitation'] =
     {
+        unkillable = true,
         test = function(player, mob)
             player:changeJob(xi.job.BLU)
             player:setLevel(99)
@@ -277,10 +278,8 @@ local packets =
             player:addSpell(xi.magic.spell.REGURGITATION)
             player.actions:setBlueSpells({ xi.magic.spell.REGURGITATION })
             player:resetRecasts()
-            mob:setUnkillable(true)
             player.actions:useSpell(mob, xi.magic.spell.REGURGITATION)
             xi.test.world:skipTime(10)
-            mob:setUnkillable(false)
         end,
 
         expected =

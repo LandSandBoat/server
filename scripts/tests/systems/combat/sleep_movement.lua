@@ -24,8 +24,6 @@ describe('Prevent-action movement', function()
         mob:setPos(anchor.x, anchor.y, anchor.z, 0)
         mob:clearPath()
         placePlayer(-20)
-        player:addSpell(xi.magic.spell.SLEEP)
-        player:addStatusEffect(xi.effect.CHAINSPELL, { power = 0, duration = 60, origin = player })
     end)
 
     -- Other files share these rabbits.
@@ -43,17 +41,8 @@ describe('Prevent-action movement', function()
         assert(mob:isEngaged(), 'mob should be engaged')
     end
 
-    local function castSleep()
-        player.actions:useSpell(mob, xi.magic.spell.SLEEP)
-        for _ = 1, 10 do
-            if mob:hasStatusEffect(xi.effect.SLEEP_I) then
-                break
-            end
-
-            xi.test.world:tick()
-        end
-
-        assert(mob:hasStatusEffect(xi.effect.SLEEP_I), 'mob should be asleep')
+    local function putMobToSleep()
+        assert(mob:addStatusEffect(xi.effect.SLEEP_I, { power = 1, duration = 60, origin = player }))
     end
 
     local function assertStillFor(ticks, label)
@@ -82,19 +71,19 @@ describe('Prevent-action movement', function()
 
     describe('when slept', function()
         it('an idle mob does not move or turn', function()
-            castSleep()
+            putMobToSleep()
             assertStillFor(5, 'idle')
         end)
 
         it('a chasing mob does not move or turn', function()
             engage()
-            castSleep()
+            putMobToSleep()
             assertStillFor(5, 'chasing')
         end)
 
         it('an engaged mob keeps its target', function()
             engage()
-            castSleep()
+            putMobToSleep()
             xi.test.world:skipTime(3)
 
             assert(mob:isEngaged(), 'mob should still be engaged')
@@ -104,7 +93,7 @@ describe('Prevent-action movement', function()
         it('a mob in melee range does not attack', function()
             placePlayer(-1)
             engage()
-            castSleep()
+            putMobToSleep()
 
             local hp = player:getHP()
             for _ = 1, 5 do
@@ -117,7 +106,7 @@ describe('Prevent-action movement', function()
         it('a mob does not turn to a target that walks behind it', function()
             placePlayer(-2)
             engage()
-            castSleep()
+            putMobToSleep()
 
             placePlayer(2)
             assertStillFor(5, 'target behind')
@@ -126,7 +115,7 @@ describe('Prevent-action movement', function()
 
         it('a mob resumes chasing when it wakes', function()
             engage()
-            castSleep()
+            putMobToSleep()
             placePlayer(-20)
             mob:delStatusEffect(xi.effect.SLEEP_I)
 

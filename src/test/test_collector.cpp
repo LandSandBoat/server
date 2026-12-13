@@ -33,7 +33,8 @@ using namespace std::chrono_literals;
 namespace
 {
 
-constexpr auto SUITES_PATH = "scripts/tests";
+constexpr auto SUITES_PATH  = "scripts/tests";
+constexpr auto HELPERS_PATH = "scripts/tests/helpers";
 
 } // namespace
 
@@ -76,6 +77,11 @@ auto TestCollector::collectTestFiles() const -> std::vector<std::filesystem::pat
 {
     std::vector<std::filesystem::path> luaFiles;
 
+    const auto isHelper = [](const std::filesystem::path& path)
+    {
+        return path.parent_path() == HELPERS_PATH;
+    };
+
     if (!std::filesystem::exists(SUITES_PATH))
     {
         ShowWarningFmt("Test suites path does not exist: {}", SUITES_PATH);
@@ -87,7 +93,7 @@ auto TestCollector::collectTestFiles() const -> std::vector<std::filesystem::pat
     {
         if (entry.is_regular_file())
         {
-            if (const auto& path = entry.path(); path.extension() == ".lua" && !matcher_.shouldSkipFile(path))
+            if (const auto& path = entry.path(); path.extension() == ".lua" && (isHelper(path) || !matcher_.shouldSkipFile(path)))
             {
                 luaFiles.push_back(path);
             }
@@ -95,6 +101,9 @@ auto TestCollector::collectTestFiles() const -> std::vector<std::filesystem::pat
     }
 
     std::ranges::sort(luaFiles);
+
+    // Test files use xi.test.helpers as they load, so the helpers go first whatever the filters say
+    std::ranges::stable_partition(luaFiles, isHelper);
 
     return luaFiles;
 }
