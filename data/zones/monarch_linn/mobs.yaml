@@ -3,9 +3,9 @@
 templates:
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -34,11 +34,11 @@ templates:
           item:   earth_cluster
 
   Guard_Hippogryph:
-    id:            1834
-    species:       hippogryph
-    type:          [notorious, battlefield]
-    spell_list_id: 554
-    skill_list:    hippogryph
+    id:         1834
+    species:    hippogryph
+    type:       [notorious, battlefield]
+    spells:     [foe_requiem_v, armys_paeon_iv, advancing_march, carnage_elegy, foe_lullaby]
+    skill_list: hippogryph
     attributes:
       combat:
         skill: dagger
@@ -67,10 +67,10 @@ templates:
         hp: 1000
 
   Gullin_Baelfyr:
-    id:            6950
-    species:       baelfyr
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         6950
+    species:    baelfyr
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -88,10 +88,10 @@ templates:
         type: [scripted]
 
   Gullin_Byrgen:
-    id:            6953
-    species:       byrgen
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         6953
+    species:    byrgen
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -109,11 +109,11 @@ templates:
         type: [scripted]
 
   Gullin_Gefyrst:
-    id:            6951
-    display_name:  Gefyrst
-    species:       gefyrst
-    type:          [battlefield]
-    spell_list_id: 3
+    id:           6951
+    display_name: Gefyrst
+    species:      gefyrst
+    type:         [battlefield]
+    spell_list:   beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -131,10 +131,10 @@ templates:
         type: [scripted]
 
   Gullin_Ungeweder:
-    id:            6952
-    species:       ungeweder
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         6952
+    species:    ungeweder
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -225,11 +225,29 @@ templates:
         base_damage_multiplier: 150
 
   Mammet-19_Epsilon:
-    id:            2499
-    species:       mammet
-    type:          [notorious, battlefield]
-    spell_list_id: 29
-    skill_list:    mammet
+    id:      2499
+    species: mammet
+    type:    [notorious, battlefield]
+    spells:
+      firaga:       {min_level: 43, max_level: 44}
+      firaga_ii:    {min_level: 55, max_level: 56}
+      firaga_iii:   {min_level: 75, max_level: 75}
+      blizzaga:     {min_level: 43, max_level: 44}
+      blizzaga_ii:  {min_level: 55, max_level: 56}
+      blizzaga_iii: {min_level: 75, max_level: 75}
+      aeroga:       {min_level: 43, max_level: 44}
+      aeroga_ii:    {min_level: 55, max_level: 56}
+      aeroga_iii:   {min_level: 75, max_level: 75}
+      stonega:      {min_level: 43, max_level: 44}
+      stonega_ii:   {min_level: 55, max_level: 56}
+      stonega_iii:  {min_level: 75, max_level: 75}
+      thundaga:     {min_level: 43, max_level: 44}
+      thundaga_ii:  {min_level: 55, max_level: 56}
+      thundaga_iii: {min_level: 75, max_level: 75}
+      waterga:      {min_level: 43, max_level: 44}
+      waterga_ii:   {min_level: 55, max_level: 56}
+      waterga_iii:  {min_level: 75, max_level: 75}
+    skill_list: mammet
     attributes:
       combat:
         skill: great_sword
@@ -259,11 +277,12 @@ templates:
           item:   bottle_of_yellow_liquid
 
   Mammet-800:
-    id:            2501
-    species:       mammet
-    type:          [battlefield]
-    spell_list_id: 549
-    skill_list:    mammet
+    id:      2501
+    species: mammet
+    type:    [battlefield]
+    # T3 Elemental Ga Spells - Mammet-800
+    spells:     [firaga_iii, blizzaga_iii, aeroga_iii, stonega_iii, thundaga_iii, waterga_iii]
+    skill_list: mammet
     attributes:
       combat:
         skill: great_sword
@@ -314,11 +333,12 @@ templates:
         type: [scripted]
 
   Ouryu:
-    id:            3070
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
+    id:      3070
+    species: earth_wyrm
+    type:    [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -342,12 +362,13 @@ templates:
         hp: 10500
 
   Ouryu_2:
-    id:            3070
-    display_name:  Ouryu
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
+    id:           3070
+    display_name: Ouryu
+    species:      earth_wyrm
+    type:         [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe

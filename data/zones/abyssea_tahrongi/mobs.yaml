@@ -3,10 +3,10 @@
 templates:
 
   Abas:
-    id:            4549
-    species:       eft
-    type:          [notorious]
-    spell_list_id: 183
+    id:      4549
+    species: eft
+    type:    [notorious]
+    spells:  [water_iv, waterga_iii, flood, poisonga_ii]
     skills:
       - toxic_spit
     attributes:
@@ -111,10 +111,10 @@ templates:
         type: [scripted]
 
   Beholder:
-    id:            388
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         388
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -200,10 +200,10 @@ templates:
         vial_of_beastman_blood: 0
 
   Bog_Body:
-    id:            4537
-    species:       qutrub
-    spell_list_id: 5
-    skill_list:    qutrub_1
+    id:         4537
+    species:    qutrub
+    spell_list: beastmen_drk
+    skill_list: qutrub_1
     attributes:
       combat:
         skill: sword
@@ -233,11 +233,22 @@ templates:
         qutrub_gorget:  0
 
   Cannered_Noz:
-    id:            4545
-    species:       corpselight
-    type:          [notorious]
-    spell_list_id: 184
-    skill_list:    nm_corpselights
+    id:      4545
+    species: corpselight
+    type:    [notorious]
+    spells:
+      - blizzard_iv
+      - blizzard_v
+      - blizzaga_iii
+      - blizzaga_iv
+      - freeze
+      - freeze_ii
+      - sleepga_ii
+      - paralyga
+      - silencega
+      - graviga
+      - death
+    skill_list: nm_corpselights
     attributes:
       combat:
         skill: staff
@@ -321,9 +332,9 @@ templates:
         scorpion_claw:  0
 
   Caoineag:
-    id:            628
-    species:       corpselight
-    spell_list_id: 21
+    id:         628
+    species:    corpselight
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -345,10 +356,10 @@ templates:
           item:   baleful_skull
 
   Chloris:
-    id:            4554
-    species:       mandragora
-    type:          [notorious]
-    spell_list_id: 3
+    id:         4554
+    species:    mandragora
+    type:       [notorious]
+    spell_list: beastmen_rdm
     skills:
       - scream_1
       - pedal_pirouette
@@ -387,11 +398,11 @@ templates:
           item:   coin_of_balance
 
   Chukwa:
-    id:            4559
-    species:       adamantoise
-    type:          [notorious]
-    spell_list_id: 185
-    skill_list:    chukwa
+    id:         4559
+    species:    adamantoise
+    type:       [notorious]
+    spells:     [stonega_iv, waterga_iv, quake_ii, flood_ii]
+    skill_list: chukwa
     attributes:
       combat:
         skill: great_axe
@@ -453,10 +464,10 @@ templates:
         giant_bird_feather: 0
 
   Cuelebre:
-    id:            4557
-    species:       earth_wyrm
-    type:          [notorious]
-    spell_list_id: 186
+    id:      4557
+    species: earth_wyrm
+    type:    [notorious]
+    spells:  [stoneskin, slowga, breakga]
     skills:
       - ocher_blast
       - bai_wing
@@ -489,10 +500,10 @@ templates:
           item:   tantra_necklace
 
   Ephemeral_Clionid:
-    id:            1244
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         1244
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: club
@@ -520,11 +531,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_Large:
-    id:            7109
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7109
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -552,11 +563,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_Small:
-    id:            7108
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7108
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -583,11 +594,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_XLarge:
-    id:            7110
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7110
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -615,10 +626,10 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Limule:
-    id:            1245
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         1245
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -648,11 +659,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_Large:
-    id:            7113
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7113
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -682,11 +693,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_Small:
-    id:            7112
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7112
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -715,11 +726,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_XLarge:
-    id:            7114
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7114
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -780,10 +791,10 @@ templates:
           item:   thew_bomblet
 
   Glavoid:
-    id:            4555
-    species:       sandworm
-    type:          [notorious]
-    spell_list_id: 187
+    id:      4555
+    species: sandworm
+    type:    [notorious]
+    spells:  [stonega_iv, quake_ii, slowga]
     skills:
       - dustvoid
       - slaverous_gale
@@ -826,10 +837,10 @@ templates:
           item:   regurgitated_wing
 
   Gulch_Limule:
-    id:            1843
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         1843
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -858,11 +869,11 @@ templates:
         limule_pincer: 0
 
   Gulch_Limule_2:
-    id:            1843
-    display_name:  Gulch_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           1843
+    display_name: Gulch_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -892,10 +903,10 @@ templates:
         limule_pincer: 0
 
   Gully_Clionid:
-    id:            1845
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         1845
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: club
@@ -923,10 +934,10 @@ templates:
         clionid_wing: 0
 
   Halimede:
-    id:            4542
-    species:       clionid
-    type:          [notorious]
-    spell_list_id: 201
+    id:      4542
+    species: clionid
+    type:    [notorious]
+    spells:  [blizzaga_iii, waterga_iii, freeze, flood, poisonga_ii, paralyga]
     skills:
       - acrid_stream
       - rime_spray
@@ -1034,10 +1045,10 @@ templates:
         hp: 4800
 
   Iratham:
-    id:            4566
-    species:       bishop
-    type:          [notorious]
-    spell_list_id: 153
+    id:         4566
+    species:    bishop
+    type:       [notorious]
+    spell_list: iratham_hp_50to100
     skills:
       - diabolic_claw
       - deathly_diminuendo
@@ -1110,10 +1121,10 @@ templates:
         slice_of_coeurl_meat: 0
 
   Lachrymater:
-    id:            4553
-    species:       weeper
-    type:          [notorious]
-    spell_list_id: 188
+    id:         4553
+    species:    weeper
+    type:       [notorious]
+    spell_list: lachrymater_fireday
     skills:
       - empty_cutter_1217
       - vacuous_osculation
@@ -1150,10 +1161,10 @@ templates:
           item:   witchstone
 
   Lacovie:
-    id:            4556
-    species:       adamantoise
-    type:          [notorious]
-    spell_list_id: 196
+    id:      4556
+    species: adamantoise
+    type:    [notorious]
+    spells:  [slow_ii, stone_v, quake, break]
     skills:
       # - 1047 # tortise song **modified removes 3 buffs** (mob skill 1047 is not defined)
       - testudo_tremor # tetsudo tremor
@@ -1213,10 +1224,10 @@ templates:
           item:   moaning_vestige
 
   Manananggal:
-    id:            4563
-    species:       qutrub
-    type:          [notorious]
-    spell_list_id: 197
+    id:      4563
+    species: qutrub
+    type:    [notorious]
+    spells:  [blizzard_ii, bio_ii, absorb_dex, absorb_vit, absorb_tp]
     skills:
       - spinal_cleave
       - mangle
@@ -1250,10 +1261,29 @@ templates:
           item:   bale_belt
 
   Mictlantecuhtli:
-    id:            4558
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 198
+    id:      4558
+    species: corse
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - drain
+      - sleep_ii
+      - sleepga_ii
     skills:
       - memento_mori
       - silence_seal
@@ -1437,10 +1467,10 @@ templates:
         gnat_wing: 0
 
   Ophanim:
-    id:            4544
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 200
+    id:         4544
+    species:    hecteye
+    type:       [notorious]
+    spell_list: ophanim
     skills:
       - death_ray
       - hex_eye
@@ -1499,11 +1529,11 @@ templates:
         ball_of_saruta_cotton:   0
 
   Quetzalli:
-    id:            4562
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 199
-    skill_list:    suzaku
+    id:         4562
+    species:    legendary_roc
+    type:       [notorious]
+    spells:     [fire_v, firaga_iv, flare]
+    skill_list: suzaku
     attributes:
       combat:
         skill: club
@@ -1620,10 +1650,10 @@ templates:
           item:   forbidden_key
 
   Treble_Noctules:
-    id:            4546
-    species:       flock_bat
-    type:          [notorious]
-    spell_list_id: 5
+    id:         4546
+    species:    flock_bat
+    type:       [notorious]
+    spell_list: beastmen_drk
     skills:
       - jet_stream_1
       # - slipstream_1
@@ -1649,11 +1679,11 @@ templates:
           item:   metanoia_ring
 
   Usurper:
-    id:            4539
-    species:       craver
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    craver_nm
+    id:         4539
+    species:    craver
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: craver_nm
     attributes:
       combat:
         skill: scythe
@@ -1688,10 +1718,10 @@ templates:
           item:   forbidden_key
 
   Vetehinen:
-    id:            4543
-    species:       limule
-    type:          [notorious]
-    spell_list_id: 3
+    id:         4543
+    species:    limule
+    type:       [notorious]
+    spell_list: beastmen_rdm
     skills:
       - blazing_bound
       - molting_burst
@@ -1722,10 +1752,10 @@ templates:
           item:   sanguinet
 
   Wiederganger:
-    id:            4535
-    species:       corse
-    spell_list_id: 21
-    skill_list:    corse
+    id:         4535
+    species:    corse
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: hand_to_hand

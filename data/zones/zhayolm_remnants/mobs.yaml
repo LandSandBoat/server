@@ -973,11 +973,11 @@ templates:
         type: [scripted]
 
   Jakko:
-    id:            2138
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2138
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -1174,10 +1174,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Mimicker:
-    id:            2526
-    species:       warrior
-    spell_list_id: 8
-    skill_list:    mamool_ja
+    id:         2526
+    species:    warrior
+    spell_list: beastmen_blu
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1199,11 +1199,11 @@ templates:
         hp: 2800
 
   Mamool_Ja_Mimicker_2:
-    id:            2526
-    display_name:  Mamool_Ja_Mimicker
-    species:       warrior
-    spell_list_id: 8
-    skill_list:    mamool_ja
+    id:           2526
+    display_name: Mamool_Ja_Mimicker
+    species:      warrior
+    spell_list:   beastmen_blu
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1225,11 +1225,11 @@ templates:
         hp: 4267
 
   Mamool_Ja_Mimicker_3:
-    id:            2526
-    display_name:  Mamool_Ja_Mimicker
-    species:       warrior
-    spell_list_id: 8
-    skill_list:    mamool_ja
+    id:           2526
+    display_name: Mamool_Ja_Mimicker
+    species:      warrior
+    spell_list:   beastmen_blu
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1257,11 +1257,11 @@ templates:
           item:   mediocris_cell
 
   Mamool_Ja_Mimicker_4:
-    id:            2526
-    display_name:  Mamool_Ja_Mimicker
-    species:       warrior
-    spell_list_id: 8
-    skill_list:    mamool_ja
+    id:           2526
+    display_name: Mamool_Ja_Mimicker
+    species:      warrior
+    spell_list:   beastmen_blu
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1289,11 +1289,11 @@ templates:
           item:   pileus_cell
 
   Mamool_Ja_Mimicker_5:
-    id:            2526
-    display_name:  Mamool_Ja_Mimicker
-    species:       warrior
-    spell_list_id: 8
-    skill_list:    mamool_ja
+    id:           2526
+    display_name: Mamool_Ja_Mimicker
+    species:      warrior
+    spell_list:   beastmen_blu
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: dagger
@@ -1313,10 +1313,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Savant:
-    id:            2533
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:         2533
+    species:    sage
+    spell_list: beastmen_whm
+    skill_list: mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1342,11 +1342,11 @@ templates:
           item:   cirrocumulus_cell
 
   Mamool_Ja_Savant_2:
-    id:            2533
-    display_name:  Mamool_Ja_Savant
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:           2533
+    display_name: Mamool_Ja_Savant
+    species:      sage
+    spell_list:   beastmen_whm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1369,11 +1369,11 @@ templates:
         mp: 9999
 
   Mamool_Ja_Savant_3:
-    id:            2533
-    display_name:  Mamool_Ja_Savant
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:           2533
+    display_name: Mamool_Ja_Savant
+    species:      sage
+    spell_list:   beastmen_whm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1402,11 +1402,11 @@ templates:
           item:   humilus_cell
 
   Mamool_Ja_Savant_4:
-    id:            2533
-    display_name:  Mamool_Ja_Savant
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:           2533
+    display_name: Mamool_Ja_Savant
+    species:      sage
+    spell_list:   beastmen_whm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1435,11 +1435,11 @@ templates:
           item:   nimbus_cell
 
   Mamool_Ja_Savant_5:
-    id:            2533
-    display_name:  Mamool_Ja_Savant
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:           2533
+    display_name: Mamool_Ja_Savant
+    species:      sage
+    spell_list:   beastmen_whm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1462,11 +1462,11 @@ templates:
         mp: 9999
 
   Mamool_Ja_Savant_6:
-    id:            2533
-    display_name:  Mamool_Ja_Savant
-    species:       sage
-    spell_list_id: 20
-    skill_list:    mamool_ja_mage
+    id:           2533
+    display_name: Mamool_Ja_Savant
+    species:      sage
+    spell_list:   beastmen_whm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: great_axe
@@ -1486,10 +1486,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Sophist:
-    id:            2534
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:         2534
+    species:    sage
+    spell_list: beastmen_blm
+    skill_list: mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1512,11 +1512,11 @@ templates:
         mp: 9999
 
   Mamool_Ja_Sophist_2:
-    id:            2534
-    display_name:  Mamool_Ja_Sophist
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:           2534
+    display_name: Mamool_Ja_Sophist
+    species:      sage
+    spell_list:   beastmen_blm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1544,11 +1544,11 @@ templates:
           item:   mediocris_cell
 
   Mamool_Ja_Sophist_3:
-    id:            2534
-    display_name:  Mamool_Ja_Sophist
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:           2534
+    display_name: Mamool_Ja_Sophist
+    species:      sage
+    spell_list:   beastmen_blm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1576,11 +1576,11 @@ templates:
           item:   pileus_cell
 
   Mamool_Ja_Sophist_4:
-    id:            2534
-    display_name:  Mamool_Ja_Sophist
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:           2534
+    display_name: Mamool_Ja_Sophist
+    species:      sage
+    spell_list:   beastmen_blm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1608,11 +1608,11 @@ templates:
           item:   humilus_cell
 
   Mamool_Ja_Sophist_5:
-    id:            2534
-    display_name:  Mamool_Ja_Sophist
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:           2534
+    display_name: Mamool_Ja_Sophist
+    species:      sage
+    spell_list:   beastmen_blm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -1640,11 +1640,11 @@ templates:
           item:   nimbus_cell
 
   Mamool_Ja_Sophist_6:
-    id:            2534
-    display_name:  Mamool_Ja_Sophist
-    species:       sage
-    spell_list_id: 21
-    skill_list:    mamool_ja_mage
+    id:           2534
+    display_name: Mamool_Ja_Sophist
+    species:      sage
+    spell_list:   beastmen_blm
+    skill_list:   mamool_ja_mage
     attributes:
       combat:
         skill: axe
@@ -2160,10 +2160,10 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Zenist:
-    id:            2545
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:         2545
+    species:    warrior
+    spell_list: beastmen_nin
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2191,11 +2191,11 @@ templates:
           item:   radiatus_cell
 
   Mamool_Ja_Zenist_2:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2223,11 +2223,11 @@ templates:
           item:   cirrocumulus_cell
 
   Mamool_Ja_Zenist_3:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2261,11 +2261,11 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Zenist_4:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2299,11 +2299,11 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Zenist_5:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2337,11 +2337,11 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Zenist_6:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2363,11 +2363,11 @@ templates:
         hp: 2200
 
   Mamool_Ja_Zenist_7:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2401,11 +2401,11 @@ templates:
           item:   spissatus_cell
 
   Mamool_Ja_Zenist_8:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2445,11 +2445,11 @@ templates:
           one_of: [humilus_cell, spissatus_cell]
 
   Mamool_Ja_Zenist_9:
-    id:            2545
-    display_name:  Mamool_Ja_Zenist
-    species:       warrior
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:           2545
+    display_name: Mamool_Ja_Zenist
+    species:      warrior
+    spell_list:   beastmen_nin
+    skill_list:   mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -2559,10 +2559,10 @@ templates:
         hp: 657
 
   Mindgazer:
-    id:            2669
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         2669
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -2581,10 +2581,10 @@ templates:
         type: [scripted]
 
   Poroggo_Gent:
-    id:            3181
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         3181
+    species:    green_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -2612,11 +2612,11 @@ templates:
           item:   praecipitatio_cell
 
   Poroggo_Gent_10:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2644,11 +2644,11 @@ templates:
           item:   spissatus_cell
 
   Poroggo_Gent_11:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2676,11 +2676,11 @@ templates:
           item:   virga_cell
 
   Poroggo_Gent_12:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2708,11 +2708,11 @@ templates:
           item:   cirrocumulus_cell
 
   Poroggo_Gent_2:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2740,11 +2740,11 @@ templates:
           item:   incus_cell
 
   Poroggo_Gent_3:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2772,11 +2772,11 @@ templates:
           item:   duplicatus_cell
 
   Poroggo_Gent_4:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2804,11 +2804,11 @@ templates:
           item:   opacus_cell
 
   Poroggo_Gent_5:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2830,11 +2830,11 @@ templates:
         mp: 9999
 
   Poroggo_Gent_6:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2856,11 +2856,11 @@ templates:
         mp: 9999
 
   Poroggo_Gent_7:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2888,11 +2888,11 @@ templates:
           item:   spissatus_cell
 
   Poroggo_Gent_8:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2920,11 +2920,11 @@ templates:
           item:   virga_cell
 
   Poroggo_Gent_9:
-    id:            3181
-    display_name:  Poroggo_Gent
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3181
+    display_name: Poroggo_Gent
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -2952,10 +2952,10 @@ templates:
           item:   cirrocumulus_cell
 
   Poroggo_Madame:
-    id:            3183
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         3183
+    species:    green_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -2982,11 +2982,11 @@ templates:
           one_of: [enyos_gauntlets, nemains_cuffs, anus_brais, hoshikazu_kyahan, njords_mask]
 
   Poroggo_Madame_2:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3009,11 +3009,11 @@ templates:
         mp: 9999
 
   Poroggo_Madame_3:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3036,11 +3036,11 @@ templates:
         mp:  9999
 
   Poroggo_Madame_4:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3063,11 +3063,11 @@ templates:
         mp:  9999
 
   Poroggo_Madame_5:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3100,11 +3100,11 @@ templates:
           item:   cotton_coin_purse
 
   Poroggo_Madame_6:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3127,11 +3127,11 @@ templates:
         mp:  9999
 
   Poroggo_Madame_7:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe
@@ -3164,11 +3164,11 @@ templates:
           item:   cotton_coin_purse
 
   Poroggo_Madame_8:
-    id:            3183
-    display_name:  Poroggo_Madame
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:           3183
+    display_name: Poroggo_Madame
+    species:      green_poroggo
+    spell_list:   beastmen_blm
+    skill_list:   poroggo
     attributes:
       combat:
         skill: axe

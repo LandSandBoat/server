@@ -178,10 +178,10 @@ templates:
         respawn: 300
 
   Burgeoning_Flames:
-    id:            6930
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 17
+    id:         6930
+    species:    fire_elemental
+    type:       [notorious]
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -238,10 +238,10 @@ templates:
         mp: 900
 
   Felsic_Eruca:
-    id:            4859
-    species:       eruca
-    spell_list_id: 21
-    skill_list:    eruca_1
+    id:         4859
+    species:    eruca
+    spell_list: beastmen_blm
+    skill_list: eruca_1
     attributes:
       combat:
         skill: staff
@@ -296,9 +296,9 @@ templates:
         type: [scripted]
 
   Hoarfrost_Gefyrst:
-    id:            5105
-    species:       gefyrst
-    spell_list_id: 14
+    id:         5105
+    species:    gefyrst
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -316,11 +316,11 @@ templates:
         type:    [weather]
 
   Kurma:
-    id:            6929
-    species:       adamantoise
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    adamantoise
+    id:         6929
+    species:    adamantoise
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: adamantoise
     attributes:
       combat:
         skill: staff
@@ -700,10 +700,10 @@ templates:
         type: [scripted]
 
   Twirling_Heartwing:
-    id:            4779
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         4779
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -718,9 +718,9 @@ templates:
         respawn: 300
 
   Volatile_Matamata:
-    id:            4867
-    species:       matamata
-    spell_list_id: 4
+    id:         4867
+    species:    matamata
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: great_axe

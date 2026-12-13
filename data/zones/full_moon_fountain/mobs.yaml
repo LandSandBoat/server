@@ -3,11 +3,12 @@
 templates:
 
   Ace_of_Batons:
-    id:            30
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 556
-    skill_list:    cardian
+    id:      30
+    species: batons
+    type:    [notorious, battlefield]
+    # Ace of Batons (BLM) Windurst Mission 9-2
+    spells:     [banishga_iii, stone_iv, flare, drown, stun]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -30,12 +31,13 @@ templates:
           item:   ace_of_batons_card
 
   Ace_of_Batons_Large:
-    id:            7263
-    display_name:  Ace_of_Batons
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 556
-    skill_list:    cardian
+    id:           7263
+    display_name: Ace_of_Batons
+    species:      batons
+    type:         [notorious, battlefield]
+    # Ace of Batons (BLM) Windurst Mission 9-2
+    spells:     [banishga_iii, stone_iv, flare, drown, stun]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -58,11 +60,12 @@ templates:
           item:   ace_of_batons_card
 
   Ace_of_Coins:
-    id:            31
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 557
-    skill_list:    cardian
+    id:      31
+    species: coins
+    type:    [notorious, battlefield]
+    # Ace of Coins (RDM) Windurst Mission 9-2
+    spells:     [diaga_ii, blink, fire_ii, blizzard_ii, stone_iii, water_ii, bio_ii]
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -85,12 +88,13 @@ templates:
           item:   ace_of_coins_card
 
   Ace_of_Coins_Large:
-    id:            7265
-    display_name:  Ace_of_Coins
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 557
-    skill_list:    cardian
+    id:           7265
+    display_name: Ace_of_Coins
+    species:      coins
+    type:         [notorious, battlefield]
+    # Ace of Coins (RDM) Windurst Mission 9-2
+    spells:     [diaga_ii, blink, fire_ii, blizzard_ii, stone_iii, water_ii, bio_ii]
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -113,11 +117,12 @@ templates:
           item:   ace_of_coins_card
 
   Ace_of_Cups:
-    id:            32
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 558
-    skill_list:    cardian
+    id:      32
+    species: cups
+    type:    [notorious, battlefield]
+    # Ace of Cups (WHM) Windurst Mission 9-2
+    spells:     [cure_v, paralyna, blindna, silena, holy, dia_ii, diaga_ii, blink, stoneskin]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -140,12 +145,13 @@ templates:
           item:   ace_of_cups_card
 
   Ace_of_Cups_Large:
-    id:            7262
-    display_name:  Ace_of_Cups
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 558
-    skill_list:    cardian
+    id:           7262
+    display_name: Ace_of_Cups
+    species:      cups
+    type:         [notorious, battlefield]
+    # Ace of Cups (WHM) Windurst Mission 9-2
+    spells:     [cure_v, paralyna, blindna, silena, holy, dia_ii, diaga_ii, blink, stoneskin]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -168,11 +174,12 @@ templates:
           item:   ace_of_cups_card
 
   Ace_of_Swords:
-    id:            33
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 559
-    skill_list:    cardian
+    id:      33
+    species: swords
+    type:    [notorious, battlefield]
+    # Ace of Cups (PLD) Windurst Mission 9-2
+    spells:     [cure_iv, banish_ii, flash]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -195,12 +202,13 @@ templates:
           item:   ace_of_swords_card
 
   Ace_of_Swords_Large:
-    id:            7264
-    display_name:  Ace_of_Swords
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 559
-    skill_list:    cardian
+    id:           7264
+    display_name: Ace_of_Swords
+    species:      swords
+    type:         [notorious, battlefield]
+    # Ace of Cups (PLD) Windurst Mission 9-2
+    spells:     [cure_iv, banish_ii, flash]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -223,11 +231,11 @@ templates:
           item:   ace_of_swords_card
 
   Ajido-Marujido:
-    id:            75
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 134
-    skill_list:    ajido_marujido
+    id:         75
+    species:    tarutaru
+    type:       [battlefield]
+    spell_list: ajido_marujido
+    skill_list: ajido_marujido
     attributes:
       combat:
         skill: club
@@ -587,11 +595,11 @@ templates:
         hp: 5000
 
   Yali:
-    id:            4462
-    species:       manticore
-    type:          [battlefield]
-    spell_list_id: 135
-    skill_list:    manticore
+    id:         4462
+    species:    manticore
+    type:       [battlefield]
+    spell_list: yali
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe

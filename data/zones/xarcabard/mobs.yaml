@@ -3,11 +3,11 @@
 templates:
 
   Awoken_Angantyr:
-    id:            6110
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    kindred_2
+    id:         6110
+    species:    kindred
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: kindred_2
     attributes:
       combat:
         skill: dagger
@@ -27,11 +27,11 @@ templates:
         base_damage_multiplier: 150
 
   Awoken_Hjorvarth:
-    id:            6111
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    kindred_2
+    id:         6111
+    species:    kindred
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: kindred_2
     attributes:
       combat:
         skill: great_axe
@@ -52,11 +52,11 @@ templates:
         base_damage_multiplier: 150
 
   Awoken_Hrani:
-    id:            6112
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    kindred_2
+    id:         6112
+    species:    kindred
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: kindred_2
     attributes:
       combat:
         skill: hand_to_hand
@@ -214,11 +214,11 @@ templates:
         hp: 26000
 
   Boreal_Hound:
-    id:            510
-    species:       hound
-    type:          [notorious]
-    spell_list_id: 100
-    skill_list:    hound_1
+    id:         510
+    species:    hound
+    type:       [notorious]
+    spell_list: boreal_hound
+    skill_list: hound_1
     attributes:
       combat:
         skill: sword
@@ -246,11 +246,11 @@ templates:
         hp: 26000
 
   Boreal_Tiger:
-    id:            511
-    species:       tiger
-    type:          [notorious]
-    spell_list_id: 101
-    skill_list:    tiger
+    id:         511
+    species:    tiger
+    type:       [notorious]
+    spells:     [firaga_ii, flare, blaze_spikes]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -273,10 +273,10 @@ templates:
         hp: 26000
 
   Chaos_Elemental:
-    id:            693
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 20
+    id:         693
+    species:    light_elemental
+    type:       [notorious]
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: club
@@ -326,9 +326,9 @@ templates:
           item:   bruised_starfruit
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -386,10 +386,10 @@ templates:
           item:   mannequin_feet
 
   Demon_Knight:
-    id:            988
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         988
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -423,11 +423,11 @@ templates:
         demon_skull: 0
 
   Demon_Knight_2:
-    id:            988
-    display_name:  Demon_Knight
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:           988
+    display_name: Demon_Knight
+    species:      kindred
+    spell_list:   beastmen_drk
+    skill_list:   kindred_1
     attributes:
       combat:
         skill: scythe
@@ -483,10 +483,10 @@ templates:
         demon_skull: 0
 
   Demon_Warlock:
-    id:            995
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         995
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -511,10 +511,10 @@ templates:
         demon_skull: 0
 
   Demon_Wizard:
-    id:            997
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         997
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -542,11 +542,11 @@ templates:
         demon_skull: 0
 
   Demon_Wizard_2:
-    id:            997
-    display_name:  Demon_Wizard
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:           997
+    display_name: Demon_Wizard
+    species:      kindred
+    spell_list:   beastmen_blm
+    skill_list:   kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -573,9 +573,9 @@ templates:
           item:   mannequin_feet
 
   Demons_Elemental:
-    id:            994
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         994
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -626,11 +626,23 @@ templates:
     content: wotg
 
   Erebus:
-    id:            7013
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 440
-    skill_list:    skeleton
+    id:      7013
+    species: skeleton
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+    skill_list: skeleton
     attributes:
       combat:
         skill: scythe
@@ -650,11 +662,12 @@ templates:
     content: wotg
 
   Ereshkigal:
-    id:            1252
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 553
-    skill_list:    ghost
+    id:      1252
+    species: ghost
+    type:    [notorious]
+    # Xarcabard NM Ereshkigal
+    spells:     [blizzard_ii, blizzaga, freeze, bio_ii, ice_spikes]
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -686,10 +699,10 @@ templates:
       steal: square_of_cotton_cloth
 
   Etemmu:
-    id:            1260
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1260
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -718,10 +731,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Evil_Eye:
-    id:            1264
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         1264
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -750,11 +763,11 @@ templates:
         ahriman_wing:            0
 
   Feuerunke:
-    id:            7014
-    species:       doomed
-    type:          [notorious]
-    spell_list_id: 441
-    skill_list:    doomed
+    id:         7014
+    species:    doomed
+    type:       [notorious]
+    spells:     [slowga]
+    skill_list: doomed
     attributes:
       combat:
         skill: hand_to_hand
@@ -915,11 +928,31 @@ templates:
         type: [scripted]
 
   Gjenganger:
-    id:            7012
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 439
-    skill_list:    ghost
+    id:      7012
+    species: ghost
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - drain
+      - aspir
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1051,11 +1084,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -1074,11 +1107,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1118,11 +1151,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1183,11 +1216,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1206,9 +1239,9 @@ templates:
         type: [scripted]
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -1238,11 +1271,11 @@ templates:
           item:   ice_cluster
 
   Koenigstiger:
-    id:            2276
-    species:       tiger
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    tiger
+    id:         2276
+    species:    tiger
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1435,10 +1468,10 @@ templates:
     content: wotg
 
   Lost_Soul_blm:
-    id:            2442
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2442
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1522,11 +1555,11 @@ templates:
         respawn: 600
 
   Shadow_Eye:
-    id:            3576
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3576
+    species:    ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -1581,12 +1614,23 @@ templates:
     content: wotg
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe

@@ -67,11 +67,27 @@ templates:
         type: [scripted]
 
   Ark_Angel_EV:
-    id:            235
-    species:       elvaan
-    type:          [notorious, battlefield]
-    spell_list_id: 37
-    skill_list:    ark_angel_ev
+    id:      235
+    species: elvaan
+    type:    [notorious, battlefield]
+    spells:
+      - cure_iv
+      - poisona
+      - paralyna
+      - blindna
+      - silena
+      - stona
+      - holy
+      - dia_iii
+      - banish_iv
+      - diaga_ii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - regen
+      - flash
+    skill_list: ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -139,11 +155,11 @@ templates:
         type: [scripted]
 
   Ark_Angel_HM:
-    id:            237
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 38
-    skill_list:    ark_angel_hm
+    id:         237
+    species:    humes
+    type:       [notorious, battlefield]
+    spells:     [utsusemi_ichi, utsusemi_ni, jubaku_ni, hojo_ni, kurayami_ni, dokumori_ni]
+    skill_list: ark_angel_hm
     attributes:
       combat:
         skill:    sword
@@ -226,11 +242,52 @@ templates:
         type: [scripted]
 
   Ark_Angel_TT:
-    id:            242
-    species:       tarutaru
-    type:          [notorious, battlefield]
-    spell_list_id: 39
-    skill_list:    ark_angel_tt
+    id:      242
+    species: tarutaru
+    type:    [notorious, battlefield]
+    spells:
+      - fire_ii
+      - fire_iv
+      - blizzard_ii
+      - blizzard_iv
+      - aero_ii
+      - aero_iv
+      - stone_ii
+      - stone_iv
+      - thunder_ii
+      - thunder_iv
+      - water_ii
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - poison
+      - poisonga
+      - bio_ii
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
+      - absorb_tp
+    skill_list: ark_angel_tt
     attributes:
       combat:
         skill:    scythe
@@ -253,11 +310,11 @@ templates:
         type: [scripted]
 
   Ark_Angels_Gnat:
-    id:            6991
-    species:       gnat
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    gnat
+    id:         6991
+    species:    gnat
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: gnat
     attributes:
       combat:
         skill: sword
@@ -320,11 +377,11 @@ templates:
         type: [scripted]
 
   Asida:
-    id:            5672
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         5672
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -387,11 +444,11 @@ templates:
         type: [scripted]
 
   Bia:
-    id:            6981
-    species:       pawn
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         6981
+    species:    pawn
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -430,12 +487,12 @@ templates:
         type: [scripted]
 
   Byakko_ER:
-    id:            5690
-    display_name:  Byakko
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
-    skill_list:    byakko
+    id:           5690
+    display_name: Byakko
+    species:      legendary_tigers
+    type:         [notorious]
+    spell_list:   byakko
+    skill_list:   byakko
     attributes:
       combat:
         skill:    scythe
@@ -504,11 +561,11 @@ templates:
         type: [scripted]
 
   Emputa:
-    id:            5670
-    species:       imp
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         5670
+    species:    imp
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -531,10 +588,10 @@ templates:
         mp: 99999
 
   Eschan_Amoeban:
-    id:            5622
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         5622
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: scythe
@@ -552,10 +609,10 @@ templates:
         respawn: 180
 
   Eschan_Clionid:
-    id:            5623
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         5623
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: club
@@ -675,10 +732,10 @@ templates:
         type: [scripted]
 
   Eschan_Ilaerns_Spirit:
-    id:            5653
-    species:       dark_elemental
-    type:          [called]
-    spell_list_id: 5
+    id:         5653
+    species:    dark_elemental
+    type:       [called]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: scythe
@@ -719,10 +776,10 @@ templates:
         type: [scripted]
 
   Eschan_Limule:
-    id:            5620
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         5620
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -738,10 +795,10 @@ templates:
         respawn: 180
 
   Eschan_Murex:
-    id:            5621
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         5621
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: club
@@ -855,12 +912,12 @@ templates:
         respawn: 180
 
   Genbu_ER:
-    id:            5695
-    display_name:  Genbu
-    species:       legendary_adamantoise
-    type:          [notorious]
-    spell_list_id: 24
-    skill_list:    genbu
+    id:           5695
+    display_name: Genbu
+    species:      legendary_adamantoise
+    type:         [notorious]
+    spell_list:   genbu
+    skill_list:   genbu
     attributes:
       combat:
         skill:    scythe
@@ -884,11 +941,11 @@ templates:
         mp: 99999
 
   Hanbi:
-    id:            5676
-    species:       gallu
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    gallu
+    id:         5676
+    species:    gallu
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: gallu
     attributes:
       combat:
         skill: staff
@@ -909,11 +966,11 @@ templates:
         mp: 99999
 
   Hanbis_Demon:
-    id:            5677
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    kindred_2
+    id:         5677
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -935,10 +992,10 @@ templates:
         mp: 99999
 
   Ilaern_blm:
-    id:            6221
-    species:       aern
-    spell_list_id: 21
-    skill_list:    aern_dagger
+    id:         6221
+    species:    aern
+    spell_list: beastmen_blm
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -956,10 +1013,10 @@ templates:
         respawn: 180
 
   Ilaern_brd:
-    id:            6227
-    species:       aern
-    spell_list_id: 6
-    skill_list:    aern_dagger
+    id:         6227
+    species:    aern
+    spell_list: beastmen_brd
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -1020,10 +1077,10 @@ templates:
         respawn: 180
 
   Ilaern_drk:
-    id:            6225
-    species:       aern
-    spell_list_id: 5
-    skill_list:    aern_sword
+    id:         6225
+    species:    aern
+    spell_list: beastmen_drk
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -1063,10 +1120,10 @@ templates:
         respawn: 180
 
   Ilaern_nin:
-    id:            6230
-    species:       aern
-    spell_list_id: 7
-    skill_list:    aern
+    id:         6230
+    species:    aern
+    spell_list: beastmen_nin
+    skill_list: aern
     attributes:
       combat:
         skill: katana
@@ -1084,10 +1141,10 @@ templates:
         respawn: 180
 
   Ilaern_pld:
-    id:            6224
-    species:       aern
-    spell_list_id: 4
-    skill_list:    aern_sword
+    id:         6224
+    species:    aern
+    spell_list: beastmen_pld
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -1106,10 +1163,10 @@ templates:
         respawn: 180
 
   Ilaern_rdm:
-    id:            6222
-    species:       aern
-    spell_list_id: 3
-    skill_list:    aern_sword
+    id:         6222
+    species:    aern
+    spell_list: beastmen_rdm
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -1231,10 +1288,10 @@ templates:
         respawn: 180
 
   Ilaern_whm:
-    id:            6220
-    species:       aern
-    spell_list_id: 20
-    skill_list:    aern_staff
+    id:         6220
+    species:    aern
+    spell_list: beastmen_whm
+    skill_list: aern_staff
     attributes:
       combat:
         skill: staff
@@ -1275,11 +1332,11 @@ templates:
         type: [scripted]
 
   Kammavacas_Amoeban:
-    id:            5687
-    species:       amoeban
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         5687
+    species:    amoeban
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: scythe
@@ -1300,11 +1357,11 @@ templates:
         mp: 99999
 
   Kammavacas_Clionid:
-    id:            5685
-    species:       clionid
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         5685
+    species:    clionid
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: club
@@ -1344,11 +1401,11 @@ templates:
         mp: 99999
 
   Kammavacas_Murex:
-    id:            5686
-    species:       murex
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    murex
+    id:         5686
+    species:    murex
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: club
@@ -1367,11 +1424,11 @@ templates:
         mp: 99999
 
   Khon:
-    id:            6983
-    species:       bishop
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         6983
+    species:    bishop
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -1393,11 +1450,11 @@ templates:
         type: [scripted]
 
   Khun:
-    id:            5669
-    species:       king
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5669
+    species:    king
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -1421,12 +1478,12 @@ templates:
         mp: 99999
 
   Kirin_ER:
-    id:            5693
-    display_name:  Kirin
-    species:       legendary_manticore
-    type:          [notorious]
-    spell_list_id: 23
-    skill_list:    kirin
+    id:           5693
+    display_name: Kirin
+    species:      legendary_manticore
+    type:         [notorious]
+    spells:       [stone_v, stonega_iv, quake, rasp, sleepga]
+    skill_list:   kirin
     attributes:
       combat:
         skill:    scythe
@@ -1473,11 +1530,11 @@ templates:
         type: [scripted]
 
   Kouryu:
-    id:            5694
-    species:       earth_wyrm
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    ouryu_wyrm
+    id:         5694
+    species:    earth_wyrm
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: sword
@@ -1497,11 +1554,11 @@ templates:
         mp: 99999
 
   Ma:
-    id:            5668
-    species:       knight
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5668
+    species:    knight
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -1542,11 +1599,11 @@ templates:
         mp: 99999
 
   Met:
-    id:            6984
-    species:       queen
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         6984
+    species:    queen
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -1585,11 +1642,11 @@ templates:
         type: [scripted]
 
   Naga_Raja:
-    id:            5634
-    species:       blue_wyrm
-    type:          [notorious]
-    spell_list_id: 1
-    title:         naga_raja_nullifier
+    id:         5634
+    species:    blue_wyrm
+    type:       [notorious]
+    spell_list: default_buff
+    title:      naga_raja_nullifier
     attributes:
       combat:
         skill:    scythe
@@ -1614,9 +1671,9 @@ templates:
         hp: 3400000
 
   Naga_Rajas_Lamia_1:
-    id:            5635
-    species:       lamiae
-    spell_list_id: 28
+    id:         5635
+    species:    lamiae
+    spell_list: undead
     attributes:
       combat:
         skill: axe
@@ -1702,11 +1759,11 @@ templates:
         mp: 99999
 
   Naphulas_Corpselight:
-    id:            5683
-    species:       corpselight
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         5683
+    species:    corpselight
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -1859,11 +1916,11 @@ templates:
         mp: 99999
 
   Ruea:
-    id:            6982
-    species:       rook
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         6982
+    species:    rook
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -1902,11 +1959,11 @@ templates:
         type: [scripted]
 
   Sava_Savanovic:
-    id:            5673
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    nosferatu
+    id:         5673
+    species:    vampyr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: nosferatu
     attributes:
       combat:
         skill: staff
@@ -1927,12 +1984,12 @@ templates:
         mp: 99999
 
   Seiryu_ER:
-    id:            5691
-    display_name:  Seiryu
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
-    skill_list:    seiryu
+    id:           5691
+    display_name: Seiryu
+    species:      legendary_wyvern
+    type:         [notorious]
+    spell_list:   seiryu
+    skill_list:   seiryu
     attributes:
       combat:
         skill:    scythe
@@ -1956,12 +2013,12 @@ templates:
         mp: 99999
 
   Suzaku_ER:
-    id:            5692
-    display_name:  Suzaku
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
-    skill_list:    suzaku
+    id:           5692
+    display_name: Suzaku
+    species:      legendary_roc
+    type:         [notorious]
+    spell_list:   suzaku
+    skill_list:   suzaku
     attributes:
       combat:
         skill:    sword
@@ -2066,11 +2123,11 @@ templates:
         type: [scripted]
 
   Warder_of_Courage:
-    id:            5697
-    species:       aern
-    type:          [notorious]
-    spell_list_id: 145
-    skill_list:    absolute_virtue
+    id:         5697
+    species:    aern
+    type:       [notorious]
+    spells:     [haste, aero_ii, slowga]
+    skill_list: absolute_virtue
     attributes:
       combat:
         skill:    polearm
@@ -2119,11 +2176,11 @@ templates:
         mp: 99999
 
   Warder_of_Faith:
-    id:            5656
-    species:       euvhi
-    type:          [notorious]
-    spell_list_id: 138
-    skill_list:    euvhi
+    id:         5656
+    species:    euvhi
+    type:       [notorious]
+    spells:     [stone_iv, stonega_iii, slowga, breakga]
+    skill_list: euvhi
     attributes:
       combat:
         skill:    staff
@@ -2146,11 +2203,11 @@ templates:
         mp: 99999
 
   Warder_of_Fortitude:
-    id:            6980
-    species:       bird_ghrah
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    ghrah_3
+    id:         6980
+    species:    bird_ghrah
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: ghrah_3
     attributes:
       combat:
         skill:    sword
@@ -2479,12 +2536,12 @@ templates:
         type: [scripted]
 
   Warders_Xzomit_5663:
-    id:            5663
-    display_name:  Warders_Xzomit
-    species:       xzomit
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    xzomit
+    id:           5663
+    display_name: Warders_Xzomit
+    species:      xzomit
+    type:         [notorious]
+    spell_list:   beastmen_nin
+    skill_list:   xzomit
     attributes:
       combat:
         skill: scythe

@@ -118,9 +118,9 @@ templates:
         type: [scripted]
 
   Bastion_Mage:
-    id:            357
-    species:       humes
-    spell_list_id: 21
+    id:         357
+    species:    humes
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -171,10 +171,10 @@ templates:
         handful_of_fish_scales:  0
 
   Bukhis:
-    id:            572
-    species:       taurus
-    type:          [notorious]
-    spell_list_id: 245
+    id:      572
+    species: taurus
+    type:    [notorious]
+    spells:  [blizzard_v, blizzaga_iv, paralyga, bindga]
     skills:
       - apocalyptic_ray
       # - 2389 # Lethal Triclip (mob skill 2389 is not defined)
@@ -221,10 +221,10 @@ templates:
           item:   jewel_of_ardor
 
   Chhir_Batti:
-    id:            712
-    species:       djinn
-    type:          [notorious]
-    spell_list_id: 246
+    id:      712
+    species: djinn
+    type:    [notorious]
+    spells:  [blink, stoneskin, haste, voidstorm, paralyga, slowga, silencega, bindga]
     skills:
       - dark_wave
       # - 2220 # Tartarean_Storm (mob skill 2220 is not defined)
@@ -252,10 +252,10 @@ templates:
           one_of: [mavi_seal_feet, orison_seal_feet, unkai_seal_feet, bale_seal_feet]
 
   Clammy_Imp:
-    id:            734
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         734
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -445,10 +445,24 @@ templates:
           one_of: [ravagers_seal_feet, orison_seal_feet, navarchs_seal_feet, charis_seal_feet]
 
   Durinn:
-    id:            1140
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 247
+    id:      1140
+    species: warden
+    type:    [notorious]
+    spells:
+      - firaga_iv
+      - blizzaga_iv
+      - aeroga_iv
+      - stonega_iv
+      - thundaga_iv
+      - waterga_iv
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - paralyga
+      - silencega
     skills:
       - hellsnap
       - hellclap
@@ -503,10 +517,21 @@ templates:
           item:   card_of_wieldance
 
   Dvalinn:
-    id:            1148
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 248
+    id:      1148
+    species: warden
+    type:    [notorious]
+    spells:
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - paralyga
+      - slowga
+      - silencega
+      - bindga
+      - graviga
     skills:
       - hellclap
       - cackle
@@ -607,10 +632,10 @@ templates:
         type: [scripted]
 
   Ephemeral_Amoeban:
-    id:            1243
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         1243
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: club
@@ -638,10 +663,10 @@ templates:
         amoeban_pseudopod: 0
 
   Ephemeral_Murex:
-    id:            1246
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         1246
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: club
@@ -669,10 +694,10 @@ templates:
         murex_spicule: 0
 
   Fulmotondro:
-    id:            1436
-    species:       ramuh
-    type:          [notorious]
-    spell_list_id: 21
+    id:         1436
+    species:    ramuh
+    type:       [notorious]
+    spell_list: beastmen_blm
     skills:
       - thunder_iv
       - chaotic_strike
@@ -753,10 +778,10 @@ templates:
         gargouille_eye:   0
 
   Hanuman:
-    id:            1890
-    species:       opo_opo
-    type:          [notorious]
-    spell_list_id: 249
+    id:      1890
+    species: opo_opo
+    type:    [notorious]
+    spells:  [aeroga_iii, sleepga_ii, silencega, graviga]
     skills:
       - spinning_claw
       - claw_storm
@@ -833,10 +858,10 @@ templates:
         type: [scripted]
 
   Hrosshvalur:
-    id:            1998
-    species:       pugil
-    type:          [notorious]
-    spell_list_id: 250
+    id:      1998
+    species: pugil
+    type:    [notorious]
+    spells:  [waterja]
     skills:
       - aqua_ball
       - recoil_dive_1
@@ -891,10 +916,10 @@ templates:
           one_of: [estoqueurs_seal_feet, raiders_seal_feet, creed_seal_feet, unkai_seal_feet]
 
   Iku-Turso:
-    id:            2057
-    species:       sea_monk
-    type:          [notorious]
-    spell_list_id: 251
+    id:      2057
+    species: sea_monk
+    type:    [notorious]
+    spells:  [water_v, waterga_iv, waterja]
     skills:
       - maelstrom_1
     attributes:
@@ -1001,10 +1026,10 @@ templates:
         seashell: 0
 
   Kadraeth_the_Hatespawn:
-    id:            2178
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 252
+    id:      2178
+    species: soulflayer
+    type:    [notorious]
+    spells:  [thundaga_iv, stun]
     skills:
       - mind_blast
       # - immortal_mind # Immortal Shield
@@ -1034,10 +1059,10 @@ templates:
           one_of: [creed_seal_feet, aoidos_seal_feet, sylvan_seal_feet, mavi_seal_feet]
 
   Karkadann:
-    id:            2194
-    species:       monoceros
-    type:          [notorious]
-    spell_list_id: 257
+    id:      2194
+    species: monoceros
+    type:    [notorious]
+    spells:  [thundaga_iv]
     skills:
       - lightning_spear
       - damsel_memento
@@ -1068,11 +1093,11 @@ templates:
           item:   ambushers_hose
 
   Ketea:
-    id:            2212
-    species:       hpemde
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    hpemde
+    id:         2212
+    species:    hpemde
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: hpemde
     attributes:
       combat:
         skill: staff
@@ -1135,10 +1160,10 @@ templates:
           one_of: [ravagers_seal_feet, bale_seal_feet, unkai_seal_feet, lancers_seal_feet]
 
   Lord_Varney:
-    id:            2440
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 253
+    id:      2440
+    species: vampyr
+    type:    [notorious]
+    spells:  [blink, haste, aero_iv, aero_v, aeroga_iv, silencega, graviga]
     skills:
       - decollation
       - heliovoid
@@ -1228,11 +1253,11 @@ templates:
         type: [scripted]
 
   Pascerpot:
-    id:            3101
-    species:       crawler
-    type:          [notorious]
-    spell_list_id: 254
-    skill_list:    crawler
+    id:         3101
+    species:    crawler
+    type:       [notorious]
+    spells:     [holy, holy_ii, banishga_iii, paralyze, silence, paralyga, slowga, silencega]
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -1281,10 +1306,10 @@ templates:
         puk_egg:               0
 
   Pneumaflayer:
-    id:            3161
-    species:       soulflayer
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         3161
+    species:    soulflayer
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: staff
@@ -1315,10 +1340,10 @@ templates:
         soulflayer_robe:  0
 
   Qiqirn_Bewitcher:
-    id:            3247
-    species:       qiqirn
-    spell_list_id: 3
-    skill_list:    qiqirn
+    id:         3247
+    species:    qiqirn
+    spell_list: beastmen_rdm
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1385,10 +1410,10 @@ templates:
           one_of: [orison_seal_feet, goetia_seal_feet, estoqueurs_seal_feet, savants_seal_feet]
 
   Rakshas:
-    id:            3314
-    species:       tiger
-    type:          [notorious]
-    spell_list_id: 255
+    id:      3314
+    species: tiger
+    type:    [notorious]
+    spells:  [firaga_iii, stonega_iii, break, addle, slowga]
     skills:
       - roar_1
       - razor_fang_1
@@ -1453,10 +1478,10 @@ templates:
         type: [scripted]
 
   River_Murex:
-    id:            3372
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         3372
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: staff
@@ -1548,10 +1573,10 @@ templates:
         type: [scripted]
 
   Sedna:
-    id:            3528
-    species:       ruszor
-    type:          [notorious]
-    spell_list_id: 256
+    id:      3528
+    species: ruszor
+    type:    [notorious]
+    spells:  [aquaveil, water_v, waterga_iv, flood, dispelga, waterja]
     skills:
       - aqua_blast
       - hydro_wave
@@ -1627,10 +1652,10 @@ templates:
           one_of: [estoqueurs_seal_feet, ferine_seal_feet, sylvan_seal_feet, savants_seal_feet]
 
   Shewriwhile:
-    id:            3594
-    species:       corpselight
-    spell_list_id: 21
-    skill_list:    pandemonium_lamp
+    id:         3594
+    species:    corpselight
+    spell_list: beastmen_blm
+    skill_list: pandemonium_lamp
     attributes:
       combat:
         skill: club
@@ -1652,12 +1677,12 @@ templates:
           item:   dented_skull
 
   Sippoy:
-    id:            3632
-    species:       pawn
-    type:          [notorious]
-    spell_list_id: 158
-    skill_list:    caturae
-    title:         sippoy_capturer
+    id:         3632
+    species:    pawn
+    type:       [notorious]
+    spell_list: sippoy_hp_50to100
+    skill_list: caturae
+    title:      sippoy_capturer
     attributes:
       combat:
         skill: staff
@@ -1824,10 +1849,10 @@ templates:
         spider_web:              0
 
   Stream_Amoeban:
-    id:            3786
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         3786
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: staff
@@ -2015,11 +2040,11 @@ templates:
         bunch_of_pamamas: 0
 
   Xan:
-    id:            4392
-    species:       ladybug
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    ladybug
+    id:         4392
+    species:    ladybug
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: ladybug
     attributes:
       combat:
         skill: staff

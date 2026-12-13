@@ -63,10 +63,10 @@ templates:
             comet_tail:   10
 
   Bhuta:
-    id:            407
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         407
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -116,11 +116,11 @@ templates:
         respawn: 300
 
   Doglix_Muttsnout:
-    id:            1074
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1074
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -260,11 +260,11 @@ templates:
             defending_ring:  5
 
   Legendary_Weapon:
-    id:            2387
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    evil_weapon
+    id:         2387
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: club
@@ -316,9 +316,9 @@ templates:
         bat_wing: 0
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -346,10 +346,10 @@ templates:
           item:   light_cluster
 
   Lost_Soul_blm:
-    id:            2442
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2442
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -490,12 +490,12 @@ templates:
         hp: 9400
 
   Pil_VNM:
-    id:            4695
-    display_name:  Pil
-    species:       bishop
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:           4695
+    display_name: Pil
+    species:      bishop
+    type:         [notorious]
+    spell_list:   beastmen_blm
+    skill_list:   caturae
     attributes:
       combat:
         skill: staff
@@ -519,11 +519,11 @@ templates:
         mp: 9999
 
   Sovereign_Behemoth:
-    id:            6855
-    species:       behemoth
-    type:          [notorious]
-    spell_list_id: 126
-    skill_list:    behemoth
+    id:         6855
+    species:    behemoth
+    type:       [notorious]
+    spells:     [meteor]
+    skill_list: behemoth
     attributes:
       combat:
         skill:    great_axe
@@ -545,9 +545,9 @@ templates:
         type: [scripted]
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

@@ -3,11 +3,11 @@
 templates:
 
   Ah_Puch:
-    id:            4568
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         4568
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: scythe
@@ -199,11 +199,11 @@ templates:
         bat_wing: 0
 
   Custom_Cardian:
-    id:            870
-    species:       batons
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         870
+    species:    batons
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -357,10 +357,10 @@ templates:
           item:   cruel_spear
 
   Eight_of_Batons:
-    id:            1183
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         1183
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -384,10 +384,10 @@ templates:
           item:   eight_of_batons_card
 
   Eight_of_Coins:
-    id:            1184
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         1184
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -411,10 +411,10 @@ templates:
           item:   eight_of_coins_card
 
   Eight_of_Cups:
-    id:            1185
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         1185
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -438,10 +438,10 @@ templates:
           item:   eight_of_cups_card
 
   Eight_of_Swords:
-    id:            1186
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         1186
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -491,10 +491,10 @@ templates:
     content: abyssea
 
   Five_of_Batons:
-    id:            1350
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         1350
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -520,10 +520,10 @@ templates:
           item:   five_of_batons_card
 
   Five_of_Coins:
-    id:            1351
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         1351
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -549,10 +549,10 @@ templates:
           item:   five_of_coins_card
 
   Five_of_Cups:
-    id:            1352
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         1352
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -578,10 +578,10 @@ templates:
           item:   five_of_cups_card
 
   Five_of_Swords:
-    id:            1353
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         1353
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -607,10 +607,10 @@ templates:
           item:   five_of_swords_card
 
   Four_of_Batons:
-    id:            1415
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         1415
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -634,10 +634,10 @@ templates:
           item:   four_of_batons_card
 
   Four_of_Coins:
-    id:            1416
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         1416
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -661,10 +661,10 @@ templates:
           item:   four_of_coins_card
 
   Four_of_Cups:
-    id:            1417
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         1417
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -688,10 +688,10 @@ templates:
           item:   four_of_cups_card
 
   Four_of_Swords:
-    id:            1418
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         1418
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -742,10 +742,10 @@ templates:
     content: abyssea
 
   Ghoul_blm:
-    id:            1518
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1518
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -917,10 +917,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tinkerer:
-    id:            1738
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1738
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -955,10 +955,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Weaver:
-    id:            1744
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1744
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1000,11 +1000,11 @@ templates:
         goblin_mushpot:            0
 
   Jack_of_Batons:
-    id:            2118
-    species:       batons
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    jack_cardian
+    id:         2118
+    species:    batons
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1027,11 +1027,11 @@ templates:
           item:   jack_of_batons_card
 
   Jack_of_Coins:
-    id:            2119
-    species:       coins
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    jack_cardian
+    id:         2119
+    species:    coins
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: jack_cardian
     attributes:
       combat:
         skill: club
@@ -1054,11 +1054,11 @@ templates:
           item:   jack_of_coins_card
 
   Jack_of_Cups:
-    id:            2120
-    species:       cups
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    jack_cardian
+    id:         2120
+    species:    cups
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1081,11 +1081,11 @@ templates:
           item:   jack_of_cups_card
 
   Jack_of_Swords:
-    id:            2121
-    species:       swords
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    jack_cardian
+    id:         2121
+    species:    swords
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: jack_cardian
     attributes:
       combat:
         skill: staff
@@ -1157,10 +1157,10 @@ templates:
     content: wotg
 
   Nine_of_Batons:
-    id:            2883
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         2883
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1184,10 +1184,10 @@ templates:
           item:   nine_of_batons_card
 
   Nine_of_Coins:
-    id:            2884
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         2884
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1211,10 +1211,10 @@ templates:
           item:   nine_of_coins_card
 
   Nine_of_Cups:
-    id:            2885
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         2885
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1238,10 +1238,10 @@ templates:
           item:   nine_of_cups_card
 
   Nine_of_Swords:
-    id:            2886
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         2886
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1265,11 +1265,11 @@ templates:
           item:   nine_of_swords_card
 
   Queen_of_Coins:
-    id:            3284
-    species:       coins
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         3284
+    species:    coins
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1296,11 +1296,11 @@ templates:
           item:   queen_of_coins_card
 
   Queen_of_Swords:
-    id:            3286
-    species:       swords
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         3286
+    species:    swords
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1351,10 +1351,10 @@ templates:
         vial_of_slime_oil: 0
 
   Seven_of_Batons:
-    id:            3553
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         3553
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1378,10 +1378,10 @@ templates:
           item:   seven_of_batons_card
 
   Seven_of_Coins:
-    id:            3554
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         3554
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1405,10 +1405,10 @@ templates:
           item:   seven_of_coins_card
 
   Seven_of_Cups:
-    id:            3555
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         3555
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1432,10 +1432,10 @@ templates:
           item:   seven_of_cups_card
 
   Seven_of_Swords:
-    id:            3556
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         3556
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1459,10 +1459,10 @@ templates:
           item:   seven_of_swords_card
 
   Six_of_Batons:
-    id:            3637
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         3637
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1488,10 +1488,10 @@ templates:
           item:   six_of_batons_card
 
   Six_of_Coins:
-    id:            3638
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         3638
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1517,10 +1517,10 @@ templates:
           item:   six_of_coins_card
 
   Six_of_Cups:
-    id:            3639
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         3639
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1546,10 +1546,10 @@ templates:
           item:   six_of_cups_card
 
   Six_of_Swords:
-    id:            3640
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         3640
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1604,10 +1604,10 @@ templates:
         bat_wing: 0
 
   Ten_of_Batons:
-    id:            3876
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         3876
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1631,10 +1631,10 @@ templates:
           item:   ten_of_batons_card
 
   Ten_of_Coins:
-    id:            3877
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         3877
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1658,10 +1658,10 @@ templates:
           item:   ten_of_coins_card
 
   Ten_of_Cups:
-    id:            3878
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         3878
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1687,10 +1687,10 @@ templates:
           item:   scroll_of_regen_ii
 
   Ten_of_Swords:
-    id:            3879
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         3879
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1741,10 +1741,10 @@ templates:
     content: abyssea
 
   Three_of_Batons:
-    id:            3903
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         3903
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1767,10 +1767,10 @@ templates:
           item:   three_of_batons_card
 
   Three_of_Coins:
-    id:            3904
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         3904
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1793,10 +1793,10 @@ templates:
           item:   three_of_coins_card
 
   Three_of_Cups:
-    id:            3905
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         3905
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1819,10 +1819,10 @@ templates:
           item:   three_of_cups_card
 
   Three_of_Swords:
-    id:            3906
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         3906
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1845,11 +1845,11 @@ templates:
           item:   three_of_swords_card
 
   Thunder_Elemental_SA:
-    id:            5529
-    display_name:  Thunder_Elemental
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 16
+    id:           5529
+    display_name: Thunder_Elemental
+    species:      thunder_elemental
+    type:         [notorious]
+    spell_list:   elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1876,10 +1876,10 @@ templates:
           item:   lightning_cluster
 
   Two_of_Batons:
-    id:            4059
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         4059
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1901,10 +1901,10 @@ templates:
           item:   two_of_batons_card
 
   Two_of_Coins:
-    id:            4060
-    species:       coins
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         4060
+    species:    coins
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -1927,10 +1927,10 @@ templates:
           item:   two_of_coins_card
 
   Two_of_Cups:
-    id:            4061
-    species:       cups
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         4061
+    species:    cups
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1953,10 +1953,10 @@ templates:
           item:   two_of_cups_card
 
   Two_of_Swords:
-    id:            4062
-    species:       swords
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         4062
+    species:    swords
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff

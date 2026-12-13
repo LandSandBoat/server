@@ -3,9 +3,9 @@
 templates:
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -86,10 +86,10 @@ templates:
           item:   vial_of_mercury
 
   Aura_Pot:
-    id:            288
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         288
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -198,10 +198,10 @@ templates:
         golem_shard:          0
 
   Aura_Weapon:
-    id:            290
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         290
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -220,9 +220,9 @@ templates:
         respawn: 300
 
   Baelfyr:
-    id:            323
-    species:       baelfyr
-    spell_list_id: 3
+    id:         323
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -241,11 +241,11 @@ templates:
     content: abyssea
 
   Bai_Hu:
-    id:            4715
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
-    skill_list:    byakko
+    id:         4715
+    species:    legendary_tigers
+    type:       [notorious]
+    spell_list: byakko
+    skill_list: byakko
     attributes:
       combat:
         skill: scythe
@@ -267,11 +267,11 @@ templates:
         mp: 5000
 
   Byakko_pet:
-    id:            4672
-    display_name:  Byakko
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
+    id:           4672
+    display_name: Byakko
+    species:      legendary_tigers
+    type:         [notorious]
+    spell_list:   byakko
     skills:
       - roar_1
       - razor_fang_1
@@ -299,9 +299,9 @@ templates:
         mp: 10500
 
   Byrgen:
-    id:            593
-    species:       byrgen
-    spell_list_id: 21
+    id:         593
+    species:    byrgen
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -322,9 +322,9 @@ templates:
     content: abyssea
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -396,9 +396,9 @@ templates:
         hp: 500
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -465,9 +465,9 @@ templates:
           item:   tonbo-giri
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -496,9 +496,9 @@ templates:
           item:   fire_cluster
 
   Gefyrst:
-    id:            1487
-    species:       gefyrst
-    spell_list_id: 3
+    id:         1487
+    species:    gefyrst
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -516,11 +516,11 @@ templates:
     content: abyssea
 
   Genbu_pet:
-    id:            4670
-    display_name:  Genbu
-    species:       legendary_adamantoise
-    type:          [notorious]
-    spell_list_id: 24
+    id:           4670
+    display_name: Genbu
+    species:      legendary_adamantoise
+    type:         [notorious]
+    spell_list:   genbu
     skills:
       - head_butt_turtle_1
       - tortoise_stomp_1
@@ -552,9 +552,9 @@ templates:
         mp: 10000
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -583,12 +583,12 @@ templates:
           item:   ice_cluster
 
   Kirin:
-    id:            2265
-    species:       legendary_manticore
-    type:          [notorious]
-    spell_list_id: 23
-    skill_list:    kirin
-    title:         kirin_captivator
+    id:         2265
+    species:    legendary_manticore
+    type:       [notorious]
+    spells:     [stone_v, stonega_iv, quake, rasp, sleepga]
+    skill_list: kirin
+    title:      kirin_captivator
     attributes:
       combat:
         skill: scythe
@@ -666,11 +666,11 @@ templates:
         type: [scripted]
 
   Mother_Globe:
-    id:            2755
-    species:       spheroid
-    type:          [notorious]
-    spell_list_id: 41
-    skill_list:    spheroid
+    id:         2755
+    species:    spheroid
+    type:       [notorious]
+    spells:     [thunder_iv, thundaga_iii, burst, shock]
+    skill_list: spheroid
     attributes:
       combat:
         skill: scythe
@@ -700,11 +700,11 @@ templates:
           item:   shiranui
 
   Olla_Grande:
-    id:            2969
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    magic_pot
+    id:         2969
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -740,11 +740,11 @@ templates:
           item:   freyas_tear
 
   Olla_Media:
-    id:            2970
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         2970
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -768,11 +768,11 @@ templates:
         hp: 5200
 
   Olla_Pequena:
-    id:            2971
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    magic_pot
+    id:         2971
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -796,11 +796,11 @@ templates:
         hp: 5000
 
   Qilin:
-    id:            4716
-    species:       legendary_manticore
-    type:          [notorious]
-    spell_list_id: 23
-    skill_list:    kirin
+    id:         4716
+    species:    legendary_manticore
+    type:       [notorious]
+    spells:     [stone_v, stonega_iv, quake, rasp, sleepga]
+    skill_list: kirin
     attributes:
       combat:
         skill: scythe
@@ -822,11 +822,11 @@ templates:
         mp: 5000
 
   Qing_Long:
-    id:            4714
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
-    skill_list:    seiryu
+    id:         4714
+    species:    legendary_wyvern
+    type:       [notorious]
+    spell_list: seiryu
+    skill_list: seiryu
     attributes:
       combat:
         skill: scythe
@@ -849,11 +849,11 @@ templates:
         mp: 5000
 
   Seiryu_pet:
-    id:            4671
-    display_name:  Seiryu
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
+    id:           4671
+    display_name: Seiryu
+    species:      legendary_wyvern
+    type:         [notorious]
+    spell_list:   seiryu
     skills:
       - deadly_drive
       - wind_wall
@@ -908,11 +908,11 @@ templates:
         hp: 600
 
   Suzaku_pet:
-    id:            4673
-    display_name:  Suzaku
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
+    id:           4673
+    display_name: Suzaku
+    species:      legendary_roc
+    type:         [notorious]
+    spell_list:   suzaku
     skills:
       - blind_vortex
       - giga_scream
@@ -944,9 +944,9 @@ templates:
         mp: 10000
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -975,10 +975,10 @@ templates:
           item:   lightning_cluster
 
   Ullikummi:
-    id:            4082
-    species:       golem
-    type:          [notorious]
-    spell_list_id: 494
+    id:      4082
+    species: golem
+    type:    [notorious]
+    spells:  [diaga_ii, banishga_iii, flash]
     skills:
       - heavy_strike_ulli # Heavy Strike
     attributes:
@@ -1015,9 +1015,9 @@ templates:
           item:   ulfhedinn_axe
 
   Ungeweder:
-    id:            4099
-    species:       ungeweder
-    spell_list_id: 3
+    id:         4099
+    species:    ungeweder
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -1035,9 +1035,9 @@ templates:
     content: abyssea
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -1066,11 +1066,11 @@ templates:
           item:   water_cluster
 
   Xuan_Wu:
-    id:            4712
-    species:       adamantoise
-    type:          [notorious]
-    spell_list_id: 24
-    skill_list:    genbu
+    id:         4712
+    species:    adamantoise
+    type:       [notorious]
+    spell_list: genbu
+    skill_list: genbu
     attributes:
       combat:
         skill: scythe
@@ -1103,11 +1103,11 @@ templates:
         mp: 5000
 
   Zhu_Que:
-    id:            4713
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
-    skill_list:    suzaku
+    id:         4713
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: suzaku
+    skill_list: suzaku
     attributes:
       combat:
         skill: sword

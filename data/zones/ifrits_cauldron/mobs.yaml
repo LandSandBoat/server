@@ -140,10 +140,17 @@ templates:
         hp: 1120
 
   Bomb_Queen:
-    id:            498
-    species:       bomb
-    type:          [notorious]
-    spell_list_id: 295
+    id:      498
+    species: bomb
+    type:    [notorious]
+    # Bomb_Queen / Big Bomb / Friars Lantern
+    spells:
+      enfire:       {min_level: 24}
+      fire_iv:      {min_level: 73, max_level: 85}
+      firaga_iii:   {min_level: 69}
+      flare:        {min_level: 60}
+      burn:         {min_level: 24}
+      blaze_spikes: {min_level: 10}
     attributes:
       combat:
         skill: staff
@@ -175,10 +182,10 @@ templates:
       steal: bomb_arm
 
   Cailleach_Bheur:
-    id:            607
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         607
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -257,10 +264,10 @@ templates:
         bat_wing: 0
 
   Dodomeki:
-    id:            1073
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         1073
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -317,11 +324,11 @@ templates:
         raptor_skin: 0
 
   Foreseer_Oramix:
-    id:            1401
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1401
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -360,10 +367,10 @@ templates:
           item:   scroll_of_shellra_iv
 
   Goblin_Alchemist:
-    id:            1634
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1634
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -583,11 +590,11 @@ templates:
         handful_of_wyvern_scales: 0
 
   Ildebrann:
-    id:            5175
-    species:       earth_wyrm
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    nidhogg_wyrm
+    id:         5175
+    species:    earth_wyrm
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: nidhogg_wyrm
     attributes:
       combat:
         skill: scythe

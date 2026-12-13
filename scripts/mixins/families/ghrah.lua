@@ -59,7 +59,7 @@ end
 
 local skinConfig = {
     [1161] = { -- Fire
-        spellList = 484,
+        spellList = xi.mobSpellList.GHRAH_FIRE,
         mods = {
             { xi.mod.FIRE_RES_RANK,     11 },
             { xi.mod.ICE_RES_RANK,      11 },
@@ -70,7 +70,7 @@ local skinConfig = {
         }
     },
     [1162] = { -- Ice
-        spellList = 479,
+        spellList = xi.mobSpellList.GHRAH_ICE,
         mods = {
             { xi.mod.ICE_RES_RANK,      11 },
             { xi.mod.WIND_RES_RANK,     11 },
@@ -81,7 +81,7 @@ local skinConfig = {
         }
     },
     [1163] = { -- Wind
-        spellList = 480,
+        spellList = xi.mobSpellList.GHRAH_WIND,
         mods = {
             { xi.mod.WIND_RES_RANK,     11 },
             { xi.mod.EARTH_RES_RANK,    11 },
@@ -93,7 +93,7 @@ local skinConfig = {
         }
     },
     [1164] = { -- Earth
-        spellList = 481,
+        spellList = xi.mobSpellList.GHRAH_EARTH,
         mods = {
             { xi.mod.EARTH_RES_RANK,   11 },
             { xi.mod.THUNDER_RES_RANK, 11 },
@@ -103,7 +103,7 @@ local skinConfig = {
         }
     },
     [1165] = { -- Lightning
-        spellList = 482,
+        spellList = xi.mobSpellList.GHRAH_LIGHTNING,
         mods = {
             { xi.mod.THUNDER_RES_RANK, 11 },
             { xi.mod.WATER_RES_RANK,   11 },
@@ -113,7 +113,7 @@ local skinConfig = {
         }
     },
     [1166] = { -- Water
-        spellList = 483,
+        spellList = xi.mobSpellList.GHRAH_WATER,
         mods = {
             { xi.mod.WATER_RES_RANK,   11 },
             { xi.mod.FIRE_RES_RANK,    11 },
@@ -122,7 +122,7 @@ local skinConfig = {
         }
     },
     [1167] = { -- Light
-        spellList = 478,
+        spellList = xi.mobSpellList.GHRAH_LIGHT,
         mods = {
             { xi.mod.LIGHT_RES_RANK,       11 },
             { xi.mod.DARK_RES_RANK,        -3 },
@@ -132,7 +132,7 @@ local skinConfig = {
         }
     },
     [1168] = { -- Dark
-        spellList = 477,
+        spellList = xi.mobSpellList.GHRAH_DARK,
         mods = {
             { xi.mod.DARK_RES_RANK,        11 },
             { xi.mod.LIGHT_RES_RANK,       -3 },

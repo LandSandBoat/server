@@ -28,10 +28,10 @@ templates:
         raptor_skin: 0
 
   Anemic_Aloysius:
-    id:            135
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 272
+    id:      135
+    species: worm
+    roam:    [worm]
+    spells:  [stone_v, stonega_ii, stonega_iii, stonega_iv, slowga, stoneja]
     skills:
       - full_force_blow
       - gastric_bomb
@@ -69,10 +69,10 @@ templates:
           item:   chunk_of_silver_ore
 
   Apademak:
-    id:            195
-    species:       khimaira
-    type:          [notorious]
-    spell_list_id: 273
+    id:      195
+    species: khimaira
+    type:    [notorious]
+    spells:  [thunder_iv, thunder_v, thundaga_iii, thundaga_iv]
     skills:
       - tenebrous_mist
       - thunderstrike
@@ -176,9 +176,9 @@ templates:
           item:   callers_earring
 
   Baelfyr:
-    id:            323
-    species:       baelfyr
-    spell_list_id: 3
+    id:         323
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -296,9 +296,9 @@ templates:
         slice_of_buffalo_meat: 0
 
   Byrgen:
-    id:            593
-    species:       byrgen
-    spell_list_id: 21
+    id:         593
+    species:    byrgen
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -353,11 +353,11 @@ templates:
           one_of: [ferine_seal_hands, callers_seal_hands, navarchs_seal_hands, cirque_seal_hands]
 
   Chione:
-    id:            722
-    species:       shiva
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    avatar_shiva_misc
+    id:         722
+    species:    shiva
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: avatar_shiva_misc
     attributes:
       combat:
         skill: staff
@@ -382,10 +382,10 @@ templates:
           one_of: [goetia_seal_body, unkai_seal_body, lancers_seal_body, navarchs_seal_body]
 
   Crag_Limule:
-    id:            826
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         826
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: staff
@@ -413,11 +413,11 @@ templates:
         limule_pincer: 0
 
   Dhorme_Khimaira:
-    id:            1025
-    species:       khimaira
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    khimaira
+    id:         1025
+    species:    khimaira
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: khimaira
     attributes:
       combat:
         skill: dagger
@@ -446,11 +446,11 @@ templates:
           one_of: [ravagers_seal_body, bale_seal_body, mavi_seal_body, savants_seal_body]
 
   Ectozoon:
-    id:            1173
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         1173
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: club
@@ -484,10 +484,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Empousa:
-    id:            1212
-    species:       gargouille
-    type:          [notorious]
-    spell_list_id: 274
+    id:      1212
+    species: gargouille
+    type:    [notorious]
+    spells:  [drain, dread_spikes, dispelga]
     skills:
       - triumphant_roar
       - terror_eye
@@ -520,10 +520,10 @@ templates:
           item:   card_of_ardor
 
   Ermit_Imp:
-    id:            1256
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         1256
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -552,10 +552,10 @@ templates:
         imp_wing: 0
 
   Floe_Amoeban:
-    id:            1371
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         1371
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: club
@@ -602,9 +602,9 @@ templates:
         type: [scripted]
 
   Gefyrst:
-    id:            1487
-    species:       gefyrst
-    spell_list_id: 3
+    id:         1487
+    species:    gefyrst
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -651,9 +651,9 @@ templates:
         spool_of_bloodthread:   0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -674,10 +674,10 @@ templates:
         type: [scripted]
 
   Iceberg_Murex:
-    id:            2040
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         2040
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: staff
@@ -819,10 +819,10 @@ templates:
           one_of: [tantra_seal_body, ferine_seal_body, cirque_seal_body, charis_seal_body]
 
   Isgebind:
-    id:            2106
-    species:       black_wyrm
-    type:          [notorious]
-    spell_list_id: 275
+    id:      2106
+    species: black_wyrm
+    type:    [notorious]
+    spells:  [blizzard_iv, blizzard_v, blizzaga_iii, blizzaga_iv]
     skills:
       - gregale_wing_1
       - spike_flail_4
@@ -951,10 +951,10 @@ templates:
           item:   helical_gear
 
   Ogopogo:
-    id:            2952
-    species:       leviathan
-    type:          [notorious]
-    spell_list_id: 21
+    id:         2952
+    species:    leviathan
+    type:       [notorious]
+    spell_list: beastmen_blm
     skills:
       - barracuda_dive
       - water_ii
@@ -1021,10 +1021,25 @@ templates:
         marid_hide: 0
 
   Pantokrator:
-    id:            3092
-    species:       omega
-    type:          [notorious]
-    spell_list_id: 276
+    id:      3092
+    species: omega
+    type:    [notorious]
+    spells:
+      - fire_v
+      - blizzard_v
+      - aero_v
+      - stone_v
+      - thunder_v
+      - water_v
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - slowga
+      - silencega
+      - graviga
     skills:
       - guided_missile_ii
       - laser_shower
@@ -1056,10 +1071,10 @@ templates:
           item:   zelus_tiara
 
   Range_Clionid:
-    id:            3322
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         3322
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: staff
@@ -1348,9 +1363,9 @@ templates:
         handful_of_wyvern_scales: 0
 
   Ungeweder:
-    id:            4099
-    species:       ungeweder
-    spell_list_id: 3
+    id:         4099
+    species:    ungeweder
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -1369,10 +1384,10 @@ templates:
         mp: 900
 
   Upas-Kamuy:
-    id:            4104
-    species:       snoll
-    type:          [notorious]
-    spell_list_id: 278
+    id:      4104
+    species: snoll
+    type:    [notorious]
+    spells:  [blizzard_iv, blizzard_v, freeze, freeze_ii]
     skills:
       - freeze_rush_2
       - cold_wave_3
@@ -1432,10 +1447,10 @@ templates:
         golem_shard:          0
 
   Veri_Selen:
-    id:            4223
-    species:       wyvern
-    type:          [notorious]
-    spell_list_id: 279
+    id:      4223
+    species: wyvern
+    type:    [notorious]
+    spells:  [aero_iv, aero_v, aeroga_ii, aeroga_iii, silencega]
     skills:
       - dispelling_wind
       - deadly_drive
@@ -1481,9 +1496,9 @@ templates:
           one_of: [ravagers_seal_hands, bale_seal_hands, unkai_seal_hands, lancers_seal_hands]
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

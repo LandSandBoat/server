@@ -179,7 +179,7 @@ auto CInstanceLoader::LoadInstance() const -> CInstance*
             // phuabo 1: Underwater, 2: Out of the water, 3: Goes back underwater
             PMob->animationsub = rset->get<uint32>("animationsub");
 
-            PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
+            PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<xi::MobSpellList>("spellList"));
 
             PMob->m_Pool = rset->get<uint32>("poolid");
 

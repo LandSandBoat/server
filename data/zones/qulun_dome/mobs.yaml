@@ -3,11 +3,11 @@
 templates:
 
   Adaman_Quadav:
-    id:            46
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         46
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -84,10 +84,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Darksteel_Quadav:
-    id:            907
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         907
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -137,11 +137,11 @@ templates:
         type: [scripted]
 
   Diamond_Quadav:
-    id:            1034
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1034
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -190,10 +190,10 @@ templates:
       steal: gold_beastcoin
 
   HuRhe_Marrowgorger:
-    id:            2017
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         2017
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -233,10 +233,10 @@ templates:
         type: [scripted]
 
   MuZha_Infernoblade:
-    id:            2780
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         2780
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -255,10 +255,10 @@ templates:
         type: [scripted]
 
   NoBhu_Unyielding:
-    id:            2915
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2915
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: hand_to_hand
@@ -309,11 +309,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Ruby_Quadav:
-    id:            3410
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         3410
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -352,10 +352,10 @@ templates:
       steal: beastcoin
 
   Sapphire_Quadav:
-    id:            3463
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3463
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -399,10 +399,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   SoHyu_Quakemaker:
-    id:            3716
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3716
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -421,13 +421,13 @@ templates:
         type: [scripted]
 
   ZaDha_Adamantking_QD:
-    id:            6683
-    display_name:  ZaDha_Adamantking
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
-    title:         adamantking_usurper
+    id:           6683
+    display_name: ZaDha_Adamantking
+    species:      quadav
+    type:         [notorious]
+    spell_list:   beastmen_whm
+    skill_list:   quadav_3
+    title:        adamantking_usurper
     attributes:
       combat:
         skill:    scythe

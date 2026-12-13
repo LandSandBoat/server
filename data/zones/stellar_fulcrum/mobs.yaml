@@ -3,11 +3,11 @@
 templates:
 
   Ajido-Marujido:
-    id:            75
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 134
-    skill_list:    ajido_marujido
+    id:         75
+    species:    tarutaru
+    type:       [battlefield]
+    spell_list: ajido_marujido
+    skill_list: ajido_marujido
     attributes:
       combat:
         skill: club
@@ -66,11 +66,11 @@ templates:
         type: [scripted]
 
   Counselor_Gadalar:
-    id:            806
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    humanoid_hume
+    id:         806
+    species:    humes
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -89,11 +89,11 @@ templates:
         type: [scripted]
 
   Counselor_Mihli:
-    id:            807
-    species:       mithra
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    gears2
+    id:         807
+    species:    mithra
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: gears2
     attributes:
       combat:
         skill: sword
@@ -134,10 +134,10 @@ templates:
         type: [scripted]
 
   Counselor_Rughadjeen:
-    id:            809
-    species:       elvaan
-    type:          [notorious, battlefield]
-    spell_list_id: 4
+    id:         809
+    species:    elvaan
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -178,10 +178,10 @@ templates:
         type: [scripted]
 
   Curilla:
-    id:            862
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 4
+    id:         862
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -218,11 +218,11 @@ templates:
         type: [scripted]
 
   Kamlanaut:
-    id:            2184
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    kamlanaut_return_to_delkfutt_tower
+    id:         2184
+    species:    humes
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: kamlanaut_return_to_delkfutt_tower
     attributes:
       combat:
         skill: sword
@@ -263,12 +263,12 @@ templates:
         hp: 13500
 
   Kamlanaut_2:
-    id:            2184
-    display_name:  Kamlanaut
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    kamlanaut_return_to_delkfutt_tower
+    id:           2184
+    display_name: Kamlanaut
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   default_no_buff
+    skill_list:   kamlanaut_return_to_delkfutt_tower
     attributes:
       combat:
         skill: sword
@@ -327,11 +327,11 @@ templates:
         type: [scripted]
 
   Prishe:
-    id:            3199
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 129
-    skill_list:    prishe
+    id:         3199
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: prishe
+    skill_list: prishe
     attributes:
       combat:
         skill: hand_to_hand
@@ -351,10 +351,10 @@ templates:
         type: [scripted]
 
   Seed_Crystal:
-    id:            3529
-    species:       belfrys
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         3529
+    species:    belfrys
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       speed: 50
       combat:
@@ -480,10 +480,10 @@ templates:
         type: [scripted]
 
   Shantotto:
-    id:            3584
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         3584
+    species:    tarutaru
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -542,10 +542,10 @@ templates:
         type: [scripted]
 
   Zeid:
-    id:            6947
-    species:       galks
-    type:          [battlefield]
-    spell_list_id: 318
+    id:         6947
+    species:    galks
+    type:       [battlefield]
+    spell_list: trust_zeid
     attributes:
       combat:
         skill: sword

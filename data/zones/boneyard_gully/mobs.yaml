@@ -27,11 +27,17 @@ templates:
         hp: 5000
 
   Bladmall:
-    id:            444
-    species:       uragnite
-    type:          [battlefield]
-    spell_list_id: 433
-    skill_list:    uragnite
+    id:      444
+    species: uragnite
+    type:    [battlefield]
+    spells:
+      protect_iv:  {min_level: 63}
+      shellra_iv:  {min_level: 68}
+      water_iv:    {min_level: 70}
+      waterga_ii:  {min_level: 44}
+      waterga_iii: {min_level: 65}
+      flood:       {}
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -74,11 +80,11 @@ templates:
         type: [scripted]
 
   Cadaver_Witch:
-    id:            599
-    species:       skeleton
-    type:          [battlefield]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         599
+    species:    skeleton
+    type:       [battlefield]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -96,11 +102,11 @@ templates:
         type: [scripted]
 
   Erdgeist:
-    id:            1250
-    species:       ghost
-    type:          [battlefield]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1250
+    species:    ghost
+    type:       [battlefield]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -118,11 +124,11 @@ templates:
         type: [scripted]
 
   Gwyn_Ap_Knudd:
-    id:            1860
-    species:       corse
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         1860
+    species:    corse
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -147,11 +153,14 @@ templates:
         base_damage_multiplier: 150
 
   Nepionic_Bladmall:
-    id:            2832
-    species:       uragnite
-    type:          [battlefield]
-    spell_list_id: 434
-    skill_list:    uragnite
+    id:      2832
+    species: uragnite
+    type:    [battlefield]
+    spells:
+      cure_iv:    {min_level: 41}
+      protect_iv: {min_level: 63}
+      shell_iv:   {min_level: 68}
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -224,12 +233,12 @@ templates:
         hp: 9500
 
   Race_Runner:
-    id:            3301
-    species:       eft
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 133
-    skill_list:    eft
+    id:         3301
+    species:    eft
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spells:     [blink, aero_v, aeroga_iii, gravity]
+    skill_list: eft
     attributes:
       combat:
         skill: staff
@@ -251,11 +260,22 @@ templates:
         mp: 2000
 
   Shikaree_X:
-    id:            3598
-    species:       mithra
-    type:          [notorious, battlefield]
-    spell_list_id: 464
-    skill_list:    shikaree_x
+    id:      3598
+    species: mithra
+    type:    [notorious, battlefield]
+    spells:
+      - katon_ichi
+      - hyoton_ichi
+      - huton_ichi
+      - doton_ichi
+      - raiton_ichi
+      - suiton_ichi
+      - utsusemi_ni
+      - jubaku_ichi
+      - hojo_ichi
+      - kurayami_ichi
+      - dokumori_ichi
+    skill_list: shikaree_x
     attributes:
       combat:
         skill: dagger
@@ -277,12 +297,23 @@ templates:
         mp: 2000
 
   Shikaree_X_2:
-    id:            3598
-    display_name:  Shikaree_X
-    species:       mithra
-    type:          [notorious, battlefield]
-    spell_list_id: 464
-    skill_list:    shikaree_x
+    id:           3598
+    display_name: Shikaree_X
+    species:      mithra
+    type:         [notorious, battlefield]
+    spells:
+      - katon_ichi
+      - hyoton_ichi
+      - huton_ichi
+      - doton_ichi
+      - raiton_ichi
+      - suiton_ichi
+      - utsusemi_ni
+      - jubaku_ichi
+      - hojo_ichi
+      - kurayami_ichi
+      - dokumori_ichi
+    skill_list: shikaree_x
     attributes:
       combat:
         skill: dagger
@@ -347,11 +378,29 @@ templates:
         hp: 4500
 
   Shikaree_Y:
-    id:            3600
-    species:       mithra
-    type:          [battlefield]
-    spell_list_id: 465
-    skill_list:    shikaree_y
+    id:      3600
+    species: mithra
+    type:    [battlefield]
+    spells:
+      - fire_ii
+      - blizzard_ii
+      - aero_ii
+      - stone_ii
+      - thunder_ii
+      - water_ii
+      - poison
+      - bio_ii
+      - drain
+      - aspir
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp
+    skill_list: shikaree_y
     attributes:
       combat:
         skill: scythe
@@ -374,12 +423,30 @@ templates:
         mp: 2000
 
   Shikaree_Y_2:
-    id:            3600
-    display_name:  Shikaree_Y
-    species:       mithra
-    type:          [battlefield]
-    spell_list_id: 465
-    skill_list:    shikaree_y
+    id:           3600
+    display_name: Shikaree_Y
+    species:      mithra
+    type:         [battlefield]
+    spells:
+      - fire_ii
+      - blizzard_ii
+      - aero_ii
+      - stone_ii
+      - thunder_ii
+      - water_ii
+      - poison
+      - bio_ii
+      - drain
+      - aspir
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp
+    skill_list: shikaree_y
     attributes:
       combat:
         skill: scythe
@@ -402,11 +469,11 @@ templates:
         mp: 4000
 
   Shikaree_Z:
-    id:            3601
-    species:       mithra
-    type:          [notorious, battlefield]
-    spell_list_id: 466
-    skill_list:    shikaree_z
+    id:         3601
+    species:    mithra
+    type:       [notorious, battlefield]
+    spells:     [poisona, paralyna, dia, banish, diaga, banishga, blink, aquaveil]
+    skill_list: shikaree_z
     attributes:
       combat:
         skill: polearm
@@ -429,12 +496,12 @@ templates:
         mp: 2000
 
   Shikaree_Z_2:
-    id:            3601
-    display_name:  Shikaree_Z
-    species:       mithra
-    type:          [notorious, battlefield]
-    spell_list_id: 466
-    skill_list:    shikaree_z
+    id:           3601
+    display_name: Shikaree_Z
+    species:      mithra
+    type:         [notorious, battlefield]
+    spells:       [poisona, paralyna, dia, banish, diaga, banishga, blink, aquaveil]
+    skill_list:   shikaree_z
     attributes:
       combat:
         skill: polearm

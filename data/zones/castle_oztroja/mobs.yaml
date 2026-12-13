@@ -96,9 +96,9 @@ templates:
         crab_shell:              0
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -130,9 +130,9 @@ templates:
           item:   white_rock
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -193,11 +193,11 @@ templates:
       steal: beastcoin
 
   Lii_Jixa_the_Somnolist:
-    id:            4573
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:         4573
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: yagudo
     attributes:
       combat:
         skill: club
@@ -403,11 +403,11 @@ templates:
         vial_of_slime_oil: 0
 
   Quu_Domi_the_Gallant:
-    id:            3298
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         3298
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -435,11 +435,11 @@ templates:
             sarutobi_kyahan: 10
 
   Saa_Doyi_the_Fervid:
-    id:            4576
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 306
-    skill_list:    yagudo
+    id:         4576
+    species:    yagudo
+    type:       [notorious]
+    spells:     [katon_ichi]
+    skill_list: yagudo
     attributes:
       combat:
         skill: katana
@@ -464,12 +464,12 @@ templates:
     content: wotg
 
   Tzee_Xicu_the_Manifest:
-    id:            4072
-    species:       manifest
-    type:          [notorious]
-    spell_list_id: 30
-    skill_list:    yagudo_nm
-    title:         deity_debunker
+    id:         4072
+    species:    manifest
+    type:       [notorious]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo_nm
+    title:      deity_debunker
     attributes:
       combat:
         skill:    staff
@@ -537,11 +537,11 @@ templates:
       steal: platinum_beastcoin
 
   Yaa_Haqa_the_Profane:
-    id:            4402
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    yagudo_nm
+    id:         4402
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -567,10 +567,10 @@ templates:
             earth_doublet: 10
 
   Yagudo_Abbot:
-    id:            4404
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         4404
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -604,10 +604,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Assassin:
-    id:            4407
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4407
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -645,11 +645,11 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Avatar:
-    id:            4408
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 30
-    skill_list:    yagudo
+    id:         4408
+    species:    yagudo
+    type:       [notorious]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo
     attributes:
       combat:
         skill: club
@@ -684,10 +684,10 @@ templates:
       steal: beastcoin
 
   Yagudo_Chanter:
-    id:            4410
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4410
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -719,10 +719,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Conductor:
-    id:            4412
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4412
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -763,10 +763,10 @@ templates:
           item:   scroll_of_chocobo_mazurka
 
   Yagudo_Conquistador:
-    id:            4413
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4413
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -808,10 +808,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Drummer:
-    id:            4416
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4416
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -881,10 +881,10 @@ templates:
           item:   raptor_ledelsens
 
   Yagudo_Herald:
-    id:            4423
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4423
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -914,11 +914,11 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_High_Priest:
-    id:            4425
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:         4425
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: yagudo
     attributes:
       combat:
         skill: club
@@ -1031,10 +1031,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Lutenist:
-    id:            4431
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4431
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1066,10 +1066,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Muralist:
-    id:            4434
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4434
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1086,10 +1086,10 @@ templates:
         type: [scripted]
 
   Yagudo_Oracle:
-    id:            4437
-    species:       yagudo
-    spell_list_id: 30
-    skill_list:    yagudo
+    id:         4437
+    species:    yagudo
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_axe
@@ -1158,10 +1158,10 @@ templates:
         vial_of_bird_blood:     0
 
   Yagudo_Prelate:
-    id:            5494
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         5494
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1207,10 +1207,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Priest:
-    id:            4444
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:         4444
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -1252,10 +1252,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Prior:
-    id:            4445
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4445
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1354,10 +1354,10 @@ templates:
       steal: beastcoin
 
   Yagudo_Theologist:
-    id:            4456
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4456
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1486,9 +1486,9 @@ templates:
         type: [scripted]
 
   Yagudos_Elemental:
-    id:            4454
-    species:       air_elemental
-    spell_list_id: 21
+    id:         4454
+    species:    air_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff

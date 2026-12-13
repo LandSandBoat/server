@@ -254,11 +254,11 @@ templates:
         pot_of_honey:  0
 
   Demisahagin_Bard:
-    id:            969
-    species:       blue_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         969
+    species:    blue_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -322,11 +322,11 @@ templates:
         type: [scripted]
 
   Demishagin_White_Mage:
-    id:            972
-    species:       blue_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         972
+    species:    blue_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -345,9 +345,9 @@ templates:
         type: [scripted]
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -489,10 +489,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -639,11 +639,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -662,11 +662,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -706,11 +706,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -771,11 +771,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -944,10 +944,10 @@ templates:
     content: wotg
 
   Lake_Sahagin:
-    id:            2321
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         2321
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -1027,11 +1027,11 @@ templates:
         handful_of_fish_scales:  0
 
   Meww_the_Turtlerider:
-    id:            2647
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         2647
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1194,11 +1194,11 @@ templates:
       steal: malboro_vine
 
   Pyuu_the_Spatemaker:
-    id:            6845
-    species:       blue_sahagin
-    type:          [notorious]
-    spell_list_id: 502
-    skill_list:    pyuu_the_spatemaker
+    id:         6845
+    species:    blue_sahagin
+    type:       [notorious]
+    spells:     [water_iv, waterga_iii]
+    skill_list: pyuu_the_spatemaker
     attributes:
       combat:
         skill: polearm
@@ -1227,10 +1227,10 @@ templates:
     content: wotg
 
   River_Sahagin:
-    id:            3373
-    species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         3373
+    species:    yellow_sahagin
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1262,10 +1262,10 @@ templates:
         coral_butterfly: 0
 
   Rivulet_Sahagin:
-    id:            3374
-    species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         3374
+    species:    yellow_sahagin
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1431,10 +1431,10 @@ templates:
         crawler_egg:             0
 
   Stream_Sahagin:
-    id:            3788
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         3788
+    species:    yellow_sahagin
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -1466,11 +1466,11 @@ templates:
         coral_butterfly: 0
 
   Stream_Sahagin_2:
-    id:            3788
-    display_name:  Stream_Sahagin
-    species:       yellow_sahagin
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:           3788
+    display_name: Stream_Sahagin
+    species:      yellow_sahagin
+    spell_list:   beastmen_brd
+    skill_list:   sahagin
     attributes:
       combat:
         skill: axe
@@ -1567,9 +1567,9 @@ templates:
           item:   lacquer_tree_log
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

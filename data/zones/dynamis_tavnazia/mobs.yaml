@@ -37,11 +37,11 @@ templates:
           item:   one_byne_bill
 
   Diabolos_Club:
-    id:            1028
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 108
-    title:         nightmare_awakener
+    id:      1028
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, sleepga_ii, dispelga, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: staff
@@ -72,11 +72,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Diamond:
-    id:            1029
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 107
-    title:         nightmare_awakener
+    id:      1029
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, sleepga_ii, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: staff
@@ -107,11 +107,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Heart:
-    id:            1030
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 106
-    title:         nightmare_awakener
+    id:      1030
+    species: diabolos
+    type:    [notorious]
+    spells:  [bio_iii, drain, aspir, dispel, sleepga_ii, dispelga, blindga, death]
+    title:   nightmare_awakener
     attributes:
       combat:
         skill: scythe
@@ -142,10 +142,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Letum:
-    id:            6050
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6050
+    species:    diabolos
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: scythe
@@ -184,10 +184,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Nox:
-    id:            6051
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6051
+    species:    diabolos
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: scythe
@@ -225,10 +225,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Somnus:
-    id:            6052
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6052
+    species:    diabolos
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: scythe
@@ -300,10 +300,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Umbra:
-    id:            4091
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 21
+    id:         4091
+    species:    diabolos
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: scythe
@@ -418,10 +418,10 @@ templates:
         mp: 1000
 
   Goblin_Replica:
-    id:            1707
-    species:       goblin_statue
-    spell_list_id: 20
-    skill_list:    dynamis_statue_goblin
+    id:         1707
+    species:    goblin_statue
+    spell_list: beastmen_whm
+    skill_list: dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -455,10 +455,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Bard:
-    id:            2019
-    species:       hydra_fomor
-    spell_list_id: 6
-    skill_list:    fomor_2
+    id:         2019
+    species:    hydra_fomor
+    spell_list: beastmen_brd
+    skill_list: fomor_2
     attributes:
       combat:
         skill: sword
@@ -524,10 +524,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Black_Mage:
-    id:            2021
-    species:       hydra_fomor
-    spell_list_id: 21
-    skill_list:    fomor_2
+    id:         2021
+    species:    hydra_fomor
+    spell_list: beastmen_blm
+    skill_list: fomor_2
     attributes:
       combat:
         skill: staff
@@ -559,10 +559,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Dark_Knight:
-    id:            2022
-    species:       hydra_fomor
-    spell_list_id: 5
-    skill_list:    fomor_2
+    id:         2022
+    species:    hydra_fomor
+    spell_list: beastmen_drk
+    skill_list: fomor_2
     attributes:
       combat:
         skill: scythe
@@ -663,10 +663,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Ninja:
-    id:            2025
-    species:       hydra_fomor
-    spell_list_id: 7
-    skill_list:    fomor_2
+    id:         2025
+    species:    hydra_fomor
+    spell_list: beastmen_nin
+    skill_list: fomor_2
     attributes:
       combat:
         skill: katana
@@ -698,10 +698,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Paladin:
-    id:            2026
-    species:       hydra_fomor
-    spell_list_id: 4
-    skill_list:    fomor_2
+    id:         2026
+    species:    hydra_fomor
+    spell_list: beastmen_pld
+    skill_list: fomor_2
     attributes:
       combat:
         skill: great_sword
@@ -767,10 +767,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Red_Mage:
-    id:            2028
-    species:       hydra_fomor
-    spell_list_id: 3
-    skill_list:    fomor_2
+    id:         2028
+    species:    hydra_fomor
+    spell_list: beastmen_rdm
+    skill_list: fomor_2
     attributes:
       combat:
         skill: sword
@@ -836,10 +836,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_Summoner:
-    id:            2030
-    species:       hydra_fomor
-    spell_list_id: 141
-    skill_list:    fomor_2
+    id:         2030
+    species:    hydra_fomor
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: fomor_2
     attributes:
       combat:
         skill: club
@@ -938,10 +938,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Hydra_White_Mage:
-    id:            2036
-    species:       hydra_fomor
-    spell_list_id: 20
-    skill_list:    fomor_2
+    id:         2036
+    species:    hydra_fomor
+    spell_list: beastmen_whm
+    skill_list: fomor_2
     attributes:
       combat:
         skill: club
@@ -997,11 +997,12 @@ templates:
         mp: 1000
 
   Hydras_Hound:
-    id:            2032
-    species:       hound
-    type:          [called]
-    spell_list_id: 85
-    skill_list:    hound_2
+    id:      2032
+    species: hound
+    type:    [called]
+    spells:
+      blindga: {min_level: 10}
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -1063,11 +1064,11 @@ templates:
         mp: 1000
 
   Icon_Prototype:
-    id:            2047
-    species:       yagudo_statue
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_statue_yagudo
+    id:         2047
+    species:    yagudo_statue
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -1098,10 +1099,10 @@ templates:
         mp: 1000
 
   Kindred_Bard:
-    id:            2232
-    species:       dynamis_kindred
-    spell_list_id: 6
-    skill_list:    kindred_2
+    id:         2232
+    species:    dynamis_kindred
+    spell_list: beastmen_brd
+    skill_list: kindred_2
     attributes:
       combat:
         skill: club
@@ -1171,10 +1172,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Black_Mage:
-    id:            2234
-    species:       dynamis_kindred
-    spell_list_id: 21
-    skill_list:    kindred_2
+    id:         2234
+    species:    dynamis_kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: staff
@@ -1209,10 +1210,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Dark_Knight:
-    id:            2235
-    species:       dynamis_kindred
-    spell_list_id: 5
-    skill_list:    kindred_2
+    id:         2235
+    species:    dynamis_kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -1319,10 +1320,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Ninja:
-    id:            2238
-    species:       dynamis_kindred
-    spell_list_id: 7
-    skill_list:    kindred_2
+    id:         2238
+    species:    dynamis_kindred
+    spell_list: beastmen_nin
+    skill_list: kindred_2
     attributes:
       combat:
         skill: scythe
@@ -1358,10 +1359,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Paladin:
-    id:            2239
-    species:       dynamis_kindred
-    spell_list_id: 4
-    skill_list:    kindred_2
+    id:         2239
+    species:    dynamis_kindred
+    spell_list: beastmen_pld
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -1431,10 +1432,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Red_Mage:
-    id:            2241
-    species:       dynamis_kindred
-    spell_list_id: 3
-    skill_list:    kindred_2
+    id:         2241
+    species:    dynamis_kindred
+    spell_list: beastmen_rdm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: club
@@ -1505,10 +1506,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Summoner:
-    id:            2243
-    species:       dynamis_kindred
-    spell_list_id: 31
-    skill_list:    kindred_2
+    id:         2243
+    species:    dynamis_kindred
+    spell_list: kindred_smn
+    skill_list: kindred_2
     attributes:
       combat:
         skill: scythe
@@ -1614,10 +1615,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_White_Mage:
-    id:            2250
-    species:       dynamis_kindred
-    spell_list_id: 20
-    skill_list:    kindred_2
+    id:         2250
+    species:    dynamis_kindred
+    spell_list: beastmen_whm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: club
@@ -1729,10 +1730,10 @@ templates:
         mp: 1000
 
   Manifest_Icon:
-    id:            5122
-    species:       yagudo_statue
-    spell_list_id: 21
-    skill_list:    dynamis_statue_yagudo
+    id:         5122
+    species:    yagudo_statue
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -2019,11 +2020,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Nightmare_Worm:
-    id:            2875
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2875
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -2062,11 +2063,11 @@ templates:
       steal: tukuku_whiteshell
 
   Prototype_Eye:
-    id:            5121
-    species:       dynamis_ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         5121
+    species:    dynamis_ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -2091,10 +2092,10 @@ templates:
         mp: 2000
 
   Serjeant_Tombstone:
-    id:            3548
-    species:       orc_statue
-    spell_list_id: 21
-    skill_list:    dynamis_statue_orc
+    id:         3548
+    species:    orc_statue
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -2127,11 +2128,11 @@ templates:
           item:   ordelle_bronzepiece
 
   Statue_Prototype:
-    id:            3759
-    species:       goblin_statue
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    dynamis_statue_goblin
+    id:         3759
+    species:    goblin_statue
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -2163,11 +2164,11 @@ templates:
         mp: 1000
 
   Tombstone_Prototype:
-    id:            3941
-    species:       orc_statue
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_statue_orc
+    id:         3941
+    species:    orc_statue
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -2198,11 +2199,11 @@ templates:
         mp: 1000
 
   Vanguard_Eye:
-    id:            4149
-    species:       dynamis_ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         4149
+    species:    dynamis_ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff

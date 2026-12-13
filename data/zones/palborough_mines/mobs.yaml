@@ -3,10 +3,10 @@
 templates:
 
   Amber_Quadav:
-    id:            103
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         103
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -37,10 +37,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Amethyst_Quadav:
-    id:            107
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         107
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -83,11 +83,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Awoken_Ariri_Samariri:
-    id:            6101
-    species:       red_poroggo
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    ariri_samariri
+    id:         6101
+    species:    red_poroggo
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: ariri_samariri
     attributes:
       combat:
         skill: axe
@@ -157,10 +157,10 @@ templates:
     content: wotg
 
   Brass_Quadav:
-    id:            525
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         525
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -371,10 +371,10 @@ templates:
         crab_shell:              0
 
   Greater_Quadav:
-    id:            1808
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         1808
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -521,11 +521,11 @@ templates:
         scorpion_claw:  0
 
   NiGhu_Nestfender:
-    id:            2897
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2897
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -559,11 +559,11 @@ templates:
           item:   mottled_quadav_egg
 
   NoMho_Crimsonarmor:
-    id:            2916
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         2916
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -643,10 +643,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Onyx_Quadav:
-    id:            2986
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         2986
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -861,10 +861,10 @@ templates:
         crab_shell:              0
 
   Veteran_Quadav:
-    id:            4226
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         4226
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -938,11 +938,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   ZiGhi_Boneeater:
-    id:            4511
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         4511
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword

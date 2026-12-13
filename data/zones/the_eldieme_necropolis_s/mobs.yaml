@@ -186,9 +186,9 @@ templates:
         type: [scripted]
 
   Areuhat:
-    id:            227
-    species:       elvaan
-    spell_list_id: 4
+    id:         227
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -213,9 +213,9 @@ templates:
         type: [scripted]
 
   Ashmea_B_Greinner:
-    id:            260
-    species:       elvaan
-    spell_list_id: 4
+    id:         260
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -261,10 +261,10 @@ templates:
         type: [scripted]
 
   Azima:
-    id:            311
-    species:       humes
-    spell_list_id: 21
-    skill_list:    humanoid_hume
+    id:         311
+    species:    humes
+    spell_list: beastmen_blm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -556,10 +556,10 @@ templates:
         type: [scripted]
 
   Conqueror_Bakgodek:
-    id:            777
-    species:       warchief
-    spell_list_id: 4
-    skill_list:    orc
+    id:         777
+    species:    warchief
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -621,10 +621,10 @@ templates:
         type: [scripted]
 
   Deathlord_Rojgnoj:
-    id:            935
-    species:       orc_s
-    spell_list_id: 5
-    skill_list:    orc
+    id:         935
+    species:    orc_s
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -663,11 +663,11 @@ templates:
         type: [scripted]
 
   Dhoul:
-    id:            1026
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1026
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -683,10 +683,10 @@ templates:
         type: [scripted]
 
   Dusk_Raider:
-    id:            1143
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1143
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -710,10 +710,10 @@ templates:
         type: [scripted]
 
   Duskraven:
-    id:            1141
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1141
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_sword
@@ -737,9 +737,9 @@ templates:
         type: [scripted]
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -769,10 +769,10 @@ templates:
           item:   earth_cluster
 
   Eastern_Spriggan:
-    id:            1166
-    species:       shadow
-    spell_list_id: 5
-    skill_list:    shadow_3
+    id:         1166
+    species:    shadow
+    spell_list: beastmen_drk
+    skill_list: shadow_3
     attributes:
       combat:
         skill: dagger
@@ -838,11 +838,11 @@ templates:
         type: [scripted]
 
   Ethniu:
-    id:            6885
-    species:       fomor
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    fomor_1
+    id:         6885
+    species:    fomor
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: club
@@ -929,9 +929,9 @@ templates:
         type: [scripted]
 
   Febrenard_C_Brunnaut:
-    id:            1313
-    species:       elvaan
-    spell_list_id: 4
+    id:         1313
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -954,9 +954,9 @@ templates:
         type: [scripted]
 
   Feldrautte_I_Rouhent:
-    id:            1321
-    species:       elvaan
-    spell_list_id: 4
+    id:         1321
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: staff
@@ -986,10 +986,10 @@ templates:
         type: [scripted]
 
   Ferreous_Coffin:
-    id:            1324
-    species:       galks
-    spell_list_id: 20
-    skill_list:    gowam
+    id:         1324
+    species:    galks
+    spell_list: beastmen_whm
+    skill_list: gowam
     attributes:
       combat:
         skill: club
@@ -1056,10 +1056,10 @@ templates:
         type: [scripted]
 
   Gazer:
-    id:            1481
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         1481
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -1125,11 +1125,11 @@ templates:
         type: [scripted]
 
   Giltine:
-    id:            5178
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         5178
+    species:    corse
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -1154,10 +1154,10 @@ templates:
         mp: 20000
 
   Goblin_Blastmaster:
-    id:            1638
-    species:       goblin_s
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1638
+    species:    goblin_s
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1188,10 +1188,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Corpsman:
-    id:            1646
-    species:       goblin_s
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1646
+    species:    goblin_s
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1328,9 +1328,9 @@ templates:
         goblin_mushpot:            0
 
   Gold_Badger_Esquire:
-    id:            1752
-    species:       elvaan
-    spell_list_id: 4
+    id:         1752
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1355,10 +1355,10 @@ templates:
         type: [scripted]
 
   Gutrender_Trooper:
-    id:            1852
-    species:       orc_s
-    spell_list_id: 4
-    skill_list:    orc
+    id:         1852
+    species:    orc_s
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1404,9 +1404,9 @@ templates:
         revival_tree_root: 0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -1543,10 +1543,10 @@ templates:
         type: [scripted]
 
   Kagetora:
-    id:            2179
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2179
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -1570,12 +1570,12 @@ templates:
         type: [scripted]
 
   Kaiser_Behemoth_S:
-    id:            2180
-    display_name:  Kaiser_Behemoth
-    species:       behemoth
-    type:          [notorious, battlefield]
-    spell_list_id: 126
-    skill_list:    king_behemoth
+    id:           2180
+    display_name: Kaiser_Behemoth
+    species:      behemoth
+    type:         [notorious, battlefield]
+    spells:       [meteor]
+    skill_list:   king_behemoth
     attributes:
       combat:
         skill: great_axe
@@ -1599,10 +1599,10 @@ templates:
         type: [scripted]
 
   Kilhwch:
-    id:            2226
-    species:       humes
-    spell_list_id: 4
-    skill_list:    humanoid_hume
+    id:         2226
+    species:    humes
+    spell_list: beastmen_pld
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1657,9 +1657,9 @@ templates:
           item:   aptant_of_haelan
 
   Leonoyne:
-    id:            2390
-    species:       elvaan
-    spell_list_id: 4
+    id:         2390
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: great_sword
@@ -1700,10 +1700,10 @@ templates:
         type: [scripted]
 
   Lewenhart:
-    id:            2403
-    species:       humes
-    spell_list_id: 6
-    skill_list:    humanoid_hume
+    id:         2403
+    species:    humes
+    spell_list: beastmen_brd
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -1727,10 +1727,10 @@ templates:
         type: [scripted]
 
   Lich_ENS:
-    id:            6557
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6557
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1889,9 +1889,9 @@ templates:
           item:   revival_tree_root
 
   Norvallen_Knight:
-    id:            2909
-    species:       elvaan
-    spell_list_id: 4
+    id:         2909
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -1959,12 +1959,12 @@ templates:
         type: [scripted]
 
   One-eyed_Gwajboj_S:
-    id:            6759
-    display_name:  One-eyed_Gwajboj
-    species:       masked_orc_s
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:           6759
+    display_name: One-eyed_Gwajboj
+    species:      masked_orc_s
+    type:         [notorious]
+    spell_list:   beastmen_pld
+    skill_list:   orc
     attributes:
       combat:
         skill: sword
@@ -2047,10 +2047,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Cursemaker:
-    id:            3004
-    species:       orc_s
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3004
+    species:    orc_s
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2137,10 +2137,10 @@ templates:
         type: [scripted]
 
   Orcish_Trooper_past:
-    id:            6284
-    species:       orc_s
-    spell_list_id: 4
-    skill_list:    orc
+    id:         6284
+    species:    orc_s
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -2209,10 +2209,10 @@ templates:
         type: [scripted]
 
   Popochu:
-    id:            3176
-    species:       dhalmel
-    spell_list_id: 20
-    skill_list:    dhalmel
+    id:         3176
+    species:    dhalmel
+    spell_list: beastmen_whm
+    skill_list: dhalmel
     attributes:
       combat:
         skill: club
@@ -2255,10 +2255,10 @@ templates:
         type: [scripted]
 
   Raigegue_R_dOraguille:
-    id:            3310
-    species:       corse
-    spell_list_id: 21
-    skill_list:    corse
+    id:         3310
+    species:    corse
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -2280,9 +2280,9 @@ templates:
         type: [scripted]
 
   Rainemard:
-    id:            3312
-    species:       elvaan
-    spell_list_id: 3
+    id:         3312
+    species:    elvaan
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: sword
@@ -2305,10 +2305,10 @@ templates:
         type: [scripted]
 
   Revenant_SoZ_ENS_FY:
-    id:            3358
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3358
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -2376,9 +2376,9 @@ templates:
         type: [scripted]
 
   Royal_Banneret:
-    id:            3400
-    species:       elvaan
-    spell_list_id: 4
+    id:         3400
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -2403,9 +2403,9 @@ templates:
         type: [scripted]
 
   Royal_Esquire:
-    id:            3401
-    species:       elvaan
-    spell_list_id: 4
+    id:         3401
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -2428,9 +2428,9 @@ templates:
         type: [scripted]
 
   Royal_Guard:
-    id:            3403
-    species:       elvaan
-    spell_list_id: 4
+    id:         3403
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -2455,9 +2455,9 @@ templates:
         type: [scripted]
 
   Royal_Knight:
-    id:            3405
-    species:       elvaan
-    spell_list_id: 4
+    id:         3405
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -2482,9 +2482,9 @@ templates:
         type: [scripted]
 
   Royal_Palliator:
-    id:            3407
-    species:       elvaan
-    spell_list_id: 20
+    id:         3407
+    species:    elvaan
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: club
@@ -2509,9 +2509,9 @@ templates:
         type: [scripted]
 
   Royal_Provisioner:
-    id:            3408
-    species:       elvaan
-    spell_list_id: 3
+    id:         3408
+    species:    elvaan
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -2534,11 +2534,11 @@ templates:
         type: [scripted]
 
   SaJho_Shieldbreaker:
-    id:            6135
-    species:       quadav_s
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         6135
+    species:    quadav_s
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -2607,10 +2607,10 @@ templates:
         type: [scripted]
 
   Shadoweye:
-    id:            6608
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         6608
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -2677,9 +2677,9 @@ templates:
         type: [scripted]
 
   Shadowfang_Void:
-    id:            3564
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         3564
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -2830,10 +2830,10 @@ templates:
         type: [scripted]
 
   Southern_Spriggan:
-    id:            3710
-    species:       shadow
-    spell_list_id: 4
-    skill_list:    shadow_3
+    id:         3710
+    species:    shadow
+    spell_list: beastmen_pld
+    skill_list: shadow_3
     attributes:
       combat:
         skill: sword
@@ -2857,10 +2857,10 @@ templates:
           item:   revival_tree_root
 
   Spinebeak_Neckchopper:
-    id:            3730
-    species:       orc_s
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3730
+    species:    orc_s
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2878,10 +2878,10 @@ templates:
         type: [scripted]
 
   Steelhide_Protector:
-    id:            3767
-    species:       orc_s
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3767
+    species:    orc_s
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -2899,9 +2899,9 @@ templates:
         type: [scripted]
 
   Temple_Knight:
-    id:            3873
-    species:       elvaan
-    spell_list_id: 4
+    id:         3873
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -2926,11 +2926,11 @@ templates:
         type: [scripted]
 
   Tethra:
-    id:            6886
-    species:       fomor
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    fomor_1
+    id:         6886
+    species:    fomor
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: club
@@ -3037,9 +3037,9 @@ templates:
         type: [scripted]
 
   Valaineral_R_Davilles:
-    id:            4121
-    species:       elvaan
-    spell_list_id: 4
+    id:         4121
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword

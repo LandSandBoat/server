@@ -3,10 +3,10 @@
 templates:
 
   Abyssal_Demon:
-    id:            22
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         22
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -40,10 +40,10 @@ templates:
         demon_skull: 0
 
   Ahriman:
-    id:            65
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         65
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -76,10 +76,10 @@ templates:
         ahriman_wing:            0
 
   Arch_Demon:
-    id:            226
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         226
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -147,9 +147,9 @@ templates:
         demon_skull: 0
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -179,11 +179,11 @@ templates:
           item:   dark_cluster
 
   Dark_Spark:
-    id:            917
-    species:       bomb
-    type:          [notorious]
-    spell_list_id: 117
-    skill_list:    bomb
+    id:         917
+    species:    bomb
+    type:       [notorious]
+    spells:     [bio_iii, drain, aspir]
+    skill_list: bomb
     attributes:
       combat:
         skill: scythe
@@ -229,10 +229,10 @@ templates:
         base_damage_multiplier: 150
 
   Demon_Chancellor:
-    id:            984
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         984
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_axe
@@ -291,10 +291,10 @@ templates:
         demon_skull: 0
 
   Demon_General:
-    id:            986
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         986
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -330,10 +330,10 @@ templates:
         demon_skull: 0
 
   Demon_Knight:
-    id:            988
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         988
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -369,10 +369,10 @@ templates:
         demon_skull: 0
 
   Demon_Magistrate:
-    id:            989
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         989
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -435,10 +435,10 @@ templates:
         demon_skull: 0
 
   Demon_Secretary:
-    id:            992
-    species:       kindred
-    spell_list_id: 1
-    skill_list:    kindred_1
+    id:         992
+    species:    kindred
+    spell_list: default_buff
+    skill_list: kindred_1
     attributes:
       combat:
         skill: sword
@@ -461,10 +461,10 @@ templates:
         base_damage_multiplier: 150
 
   Demon_Warlock:
-    id:            995
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         995
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -494,10 +494,10 @@ templates:
         demon_skull: 0
 
   Demon_Wizard:
-    id:            997
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         997
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -545,9 +545,9 @@ templates:
         type: [scripted]
 
   Demons_Elemental:
-    id:            994
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         994
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -570,10 +570,10 @@ templates:
           item:   zvahl_chest_key
 
   Doom_Demon:
-    id:            1081
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         1081
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -603,10 +603,10 @@ templates:
         demon_skull: 0
 
   Dread_Demon_CZB:
-    id:            6612
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         6612
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: sword
@@ -644,11 +644,11 @@ templates:
         demon_skull: 0
 
   Duke_Haborym:
-    id:            1134
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         1134
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -717,10 +717,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
-    id:            1207
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1207
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -756,10 +756,10 @@ templates:
         hard-boiled_egg:              0
 
   Evil_Eye:
-    id:            1264
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         1264
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -826,10 +826,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -992,11 +992,11 @@ templates:
         demon_skull: 0
 
   Grand_Duke_Batym:
-    id:            1786
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         1786
+    species:    kindred
+    type:       [notorious]
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: club
@@ -1028,9 +1028,9 @@ templates:
           item:   demon_skull
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -1060,10 +1060,10 @@ templates:
           item:   ice_cluster
 
   Iron_Quadav:
-    id:            2102
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2102
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1099,10 +1099,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Judicator_Demon_CZB:
-    id:            6614
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         6614
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -1132,10 +1132,10 @@ templates:
         demon_skull: 0
 
   Likho:
-    id:            2414
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 237
+    id:      2414
+    species: ahriman
+    type:    [notorious]
+    spells:  [firaga_ii]
     skills:
       - mind_break_1
       - magic_barrier_1
@@ -1197,11 +1197,11 @@ templates:
           item:   demon_skull
 
   Marquis_Amon:
-    id:            2569
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         2569
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_katana
@@ -1240,11 +1240,11 @@ templates:
           item:   scroll_of_flare
 
   Marquis_Andrealphus:
-    id:            2571
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    kindred_1
+    id:         2571
+    species:    kindred
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: kindred_1
     attributes:
       combat:
         skill: axe
@@ -1268,11 +1268,11 @@ templates:
         base_damage_multiplier: 150
 
   Marquis_Naberius:
-    id:            5890
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 12
-    skill_list:    kindred_1
+    id:         5890
+    species:    kindred
+    type:       [notorious]
+    spell_list: elemental_air
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -1364,10 +1364,10 @@ templates:
           item:   zvahl_coffer_key
 
   Morbid_Eye:
-    id:            2738
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         2738
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -1511,10 +1511,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Trooper:
-    id:            3039
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3039
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1552,10 +1552,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Spinel_Quadav:
-    id:            3731
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3731
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1589,10 +1589,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Stygian_Demon_CZB:
-    id:            6634
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         6634
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -1624,10 +1624,10 @@ templates:
         demon_skull: 0
 
   Yagudo_Conquistador:
-    id:            4413
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4413
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -1667,10 +1667,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Lutenist:
-    id:            4431
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4431
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1700,10 +1700,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Prior:
-    id:            4445
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4445
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe

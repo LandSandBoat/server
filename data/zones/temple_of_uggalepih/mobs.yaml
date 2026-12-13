@@ -3,11 +3,11 @@
 templates:
 
   Azure-toothed_Clawberry:
-    id:            6728
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         6728
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -27,11 +27,11 @@ templates:
         type: [scripted]
 
   Beryl-footed_Molberry:
-    id:            399
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         399
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -96,11 +96,11 @@ templates:
         vial_of_bird_blood:     0
 
   Bonze_Marberry:
-    id:            501
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         501
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -209,10 +209,10 @@ templates:
         type: [scripted]
 
   Clawberrys_Elemental:
-    id:            6729
-    species:       dark_elemental
-    type:          [called]
-    spell_list_id: 5
+    id:         6729
+    species:    dark_elemental
+    type:       [called]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: scythe
@@ -288,10 +288,10 @@ templates:
         type: [scripted]
 
   Cook_Minberry:
-    id:            785
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         785
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -332,11 +332,11 @@ templates:
         type: [scripted]
 
   Cook_Solberry:
-    id:            787
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         787
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: katana
@@ -355,11 +355,11 @@ templates:
         type: [scripted]
 
   Crimson-toothed_Pawberry:
-    id:            836
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         836
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -431,9 +431,9 @@ templates:
           item:   serving_of_royal_jelly
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -529,10 +529,10 @@ templates:
           item:   twincoon
 
   Hover_Tank:
-    id:            1995
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         1995
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -855,11 +855,11 @@ templates:
         crawler_egg:             0
 
   Sacrificial_Goblet:
-    id:            3434
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         3434
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -934,11 +934,11 @@ templates:
       steal: gold_beastcoin
 
   Sozu_Sarberry:
-    id:            3713
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3713
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -978,11 +978,11 @@ templates:
       steal: gold_beastcoin
 
   Sozu_Terberry:
-    id:            3714
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3714
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1100,10 +1100,10 @@ templates:
         bunch_of_pamamas: 0
 
   Tonberry_Cutter:
-    id:            3952
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3952
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1145,10 +1145,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Dismayer:
-    id:            3955
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3955
+    species:    tonberry
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1184,10 +1184,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Harrier:
-    id:            3957
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3957
+    species:    tonberry
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1223,11 +1223,11 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Kinq:
-    id:            3961
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3961
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_katana
@@ -1262,10 +1262,10 @@ templates:
           item:   light_spirit_pact
 
   Tonberry_Maledictor:
-    id:            3963
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3963
+    species:    tonberry
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1341,10 +1341,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Stabber:
-    id:            3968
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3968
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1444,10 +1444,10 @@ templates:
         type: [scripted]
 
   Tonberrys_Elemental:
-    id:            3971
-    species:       fire_elemental
-    type:          [called]
-    spell_list_id: 21
+    id:         3971
+    species:    fire_elemental
+    type:       [called]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1553,9 +1553,9 @@ templates:
         vial_of_bird_blood:     0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

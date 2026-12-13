@@ -263,10 +263,10 @@ templates:
     content: abyssea
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -305,10 +305,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -403,10 +403,10 @@ templates:
     content: abyssea
 
   Goblin_Metallurgist:
-    id:            6663
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         6663
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -561,10 +561,10 @@ templates:
     content: abyssea
 
   Goblin_Weaver:
-    id:            1744
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1744
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -660,11 +660,11 @@ templates:
         bone_chip: 0
 
   Maltha:
-    id:            2498
-    species:       slime
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    slime_1
+    id:         2498
+    species:    slime
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: slime_1
     attributes:
       combat:
         skill: scythe
@@ -694,11 +694,11 @@ templates:
           item:   vial_of_slime_oil
 
   Nocuous_Weapon:
-    id:            4567
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         4567
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: club
@@ -724,10 +724,10 @@ templates:
     content: wotg
 
   Skinnymajinx:
-    id:            6535
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6535
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -782,11 +782,11 @@ templates:
     content: abyssea
 
   Slendlix_Spindlethumb:
-    id:            3669
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 499
-    skill_list:    goblin
+    id:         3669
+    species:    goblin
+    type:       [notorious]
+    spells:     [cure_iii, dia, diaga]
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -842,10 +842,10 @@ templates:
     content: abyssea
 
   Wendigo_blm:
-    id:            4320
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         4320
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana

@@ -40,7 +40,7 @@ end
 entity.onMobSpawn = function(mob)
     local instance = mob:getInstance()
     if instance and instance:getStage() == 1 then
-        mob:setSpellList(0)
+        mob:setSpellList(xi.mobSpellList.NONE)
         mob:setMP(0)
         mob:setMobMod(xi.mobMod.NO_STANDBACK, 1)
         mob:setDelay(250)

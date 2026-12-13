@@ -71,11 +71,14 @@ templates:
         chr: a
 
   Animated_Claymore:
-    id:            143
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 91
-    skill_list:    animated_weapon_greatsword
+    id:      143
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      blizzaga_iii: {min_level: 37}
+      ice_spikes:   {min_level: 37}
+      sleepga:      {min_level: 37}
+    skill_list: animated_weapon_greatsword
     attributes:
       combat:
         skill: great_sword
@@ -112,11 +115,13 @@ templates:
           item:   intricate_fragment
 
   Animated_Dagger:
-    id:            144
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 94
-    skill_list:    animated_weapon_dagger
+    id:      144
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      aeroga_iii:  {min_level: 37}
+      poisonga_ii: {min_level: 37}
+    skill_list: animated_weapon_dagger
     attributes:
       combat:
         skill: dagger
@@ -232,11 +237,11 @@ templates:
           item:   ethereal_fragment
 
   Animated_Hammer:
-    id:            147
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    animated_weapon_club
+    id:         147
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: animated_weapon_club
     attributes:
       combat:
         skill: club
@@ -273,10 +278,10 @@ templates:
           item:   heavenly_fragment
 
   Animated_Horn:
-    id:            148
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 6
+    id:         148
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_brd
     attributes:
       combat:
         skill: staff
@@ -313,11 +318,14 @@ templates:
           item:   mysterial_fragment
 
   Animated_Knuckles:
-    id:            149
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 95
-    skill_list:    animated_weapon_handtohand
+    id:      149
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      protectra_iv: {min_level: 37}
+      blaze_spikes: {min_level: 37}
+      hastega:      {min_level: 37}
+    skill_list: animated_weapon_handtohand
     attributes:
       combat:
         skill: hand_to_hand
@@ -355,11 +363,11 @@ templates:
           item:   mystic_fragment
 
   Animated_Kunai:
-    id:            150
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    animated_weapon_katana
+    id:         150
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: animated_weapon_katana
     attributes:
       combat:
         skill: katana
@@ -436,11 +444,30 @@ templates:
           item:   snarled_fragment
 
   Animated_Longsword:
-    id:            152
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 87
-    skill_list:    animated_weapon_sword
+    id:      152
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      cure:        {min_level: 5, max_level: 16}
+      cure_ii:     {min_level: 17, max_level: 29}
+      cure_iii:    {min_level: 30, max_level: 54}
+      cure_iv:     {min_level: 55}
+      holy:        {min_level: 55, max_level: 98}
+      holy_ii:     {min_level: 99}
+      banish:      {min_level: 7, max_level: 33}
+      banish_ii:   {min_level: 34}
+      protect:     {min_level: 10, max_level: 29}
+      protect_ii:  {min_level: 30, max_level: 49}
+      protect_iii: {min_level: 50, max_level: 69}
+      protect_iv:  {min_level: 70, max_level: 89}
+      protect_v:   {min_level: 90}
+      shell:       {min_level: 20, max_level: 39}
+      shell_ii:    {min_level: 40, max_level: 59}
+      shell_iii:   {min_level: 60, max_level: 79}
+      shell_iv:    {min_level: 80}
+      flash:       {min_level: 37}
+      dispelga:    {min_level: 30, max_level: 49}
+    skill_list: animated_weapon_sword
     attributes:
       combat:
         skill: sword
@@ -477,11 +504,12 @@ templates:
           item:   holy_fragment
 
   Animated_Scythe:
-    id:            153
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 92
-    skill_list:    animated_weapon_scythe
+    id:      153
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      blindga: {min_level: 37}
+    skill_list: animated_weapon_scythe
     attributes:
       combat:
         skill: scythe
@@ -518,11 +546,13 @@ templates:
           item:   tenebrous_fragment
 
   Animated_Shield:
-    id:            154
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 96
-    skill_list:    demoiselle_desolee
+    id:      154
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      phalanx: {min_level: 37}
+      sleepga: {min_level: 37}
+    skill_list: demoiselle_desolee
     attributes:
       combat:
         skill: great_sword
@@ -601,11 +631,16 @@ templates:
           item:   stellar_fragment
 
   Animated_Staff:
-    id:            156
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 89
-    skill_list:    animated_weapon_staff
+    id:      156
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      stone_iii:   {min_level: 37}
+      stonega_iii: {min_level: 37}
+      stonega_iv:  {min_level: 37}
+      sleepga:     {min_level: 37}
+      breakga:     {min_level: 37}
+    skill_list: animated_weapon_staff
     attributes:
       combat:
         skill: staff
@@ -642,11 +677,13 @@ templates:
           item:   celestial_fragment
 
   Animated_Tabar:
-    id:            157
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 90
-    skill_list:    animated_weapon_axe
+    id:      157
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      sleepga:  {min_level: 37}
+      paralyga: {min_level: 37}
+    skill_list: animated_weapon_axe
     attributes:
       combat:
         skill: axe
@@ -683,11 +720,12 @@ templates:
           item:   runaeic_fragment
 
   Animated_Tachi:
-    id:            158
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 93
-    skill_list:    animated_weapon_greatkatana
+    id:      158
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      silencega: {min_level: 37}
+    skill_list: animated_weapon_greatkatana
     attributes:
       combat:
         skill: great_katana
@@ -724,10 +762,23 @@ templates:
           item:   divine_fragment
 
   Arch_Dynamis_Lord:
-    id:            6059
-    species:       shadow_lord
-    type:          [notorious]
-    spell_list_id: 86
+    id:      6059
+    species: shadow_lord
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 10}
+      blizzaga_iii: {min_level: 10}
+      aeroga_iii:   {min_level: 10}
+      stonega_iii:  {min_level: 10}
+      thundaga_iii: {min_level: 10}
+      waterga_iii:  {min_level: 10}
+      sleepga:      {min_level: 10}
+      slowga:       {min_level: 10}
+      silencega:    {min_level: 10}
+      dispelga:     {min_level: 10}
+      bindga:       {min_level: 10}
+      breakga:      {min_level: 10}
+      death:        {min_level: 10}
     attributes:
       speed: 60
       combat:
@@ -788,10 +839,10 @@ templates:
             sagasinger:  5
 
   Avatar_Icon:
-    id:            294
-    species:       yagudo_statue
-    spell_list_id: 21
-    skill_list:    dynamis_statue_yagudo
+    id:         294
+    species:    yagudo_statue
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -828,11 +879,11 @@ templates:
           item:   tukuku_whiteshell
 
   Baron_Avnas:
-    id:            6056
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    dynamis_demon
+    id:         6056
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: katana
@@ -900,11 +951,11 @@ templates:
         chr: a
 
   Count_Haagenti:
-    id:            6057
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 30
-    skill_list:    dynamis_demon
+    id:         6057
+    species:    dynamis_kindred
+    type:       [notorious]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: axe
@@ -1063,11 +1114,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Duke_Berith:
-    id:            1131
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_demon
+    id:         1131
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: katana
@@ -1145,11 +1196,11 @@ templates:
           one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Duke_Haures:
-    id:            6053
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_demon
+    id:         6053
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: katana
@@ -1188,11 +1239,11 @@ templates:
           one_of: [etoile_casaque, mirage_keffiyeh, commodore_tricorne, pantin_taj, argute_mortarboard]
 
   Duke_Scox:
-    id:            1135
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    dynamis_demon
+    id:         1135
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: scythe
@@ -1230,12 +1281,25 @@ templates:
           one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Dynamis_Lord:
-    id:            1154
-    species:       shadow_lord
-    type:          [notorious]
-    spell_list_id: 86
-    skill_list:    dynamis_lord
-    title:         lifter_of_shadows
+    id:      1154
+    species: shadow_lord
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 10}
+      blizzaga_iii: {min_level: 10}
+      aeroga_iii:   {min_level: 10}
+      stonega_iii:  {min_level: 10}
+      thundaga_iii: {min_level: 10}
+      waterga_iii:  {min_level: 10}
+      sleepga:      {min_level: 10}
+      slowga:       {min_level: 10}
+      silencega:    {min_level: 10}
+      dispelga:     {min_level: 10}
+      bindga:       {min_level: 10}
+      breakga:      {min_level: 10}
+      death:        {min_level: 10}
+    skill_list: dynamis_lord
+    title:      lifter_of_shadows
     attributes:
       combat:
         skill: scythe
@@ -1324,10 +1388,10 @@ templates:
         mp: 1000
 
   Goblin_Replica:
-    id:            1707
-    species:       goblin_statue
-    spell_list_id: 20
-    skill_list:    dynamis_statue_goblin
+    id:         1707
+    species:    goblin_statue
+    spell_list: beastmen_whm
+    skill_list: dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -1387,11 +1451,11 @@ templates:
         mp: 5000
 
   Icon_Prototype:
-    id:            2047
-    species:       yagudo_statue
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_statue_yagudo
+    id:         2047
+    species:    yagudo_statue
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -1422,10 +1486,10 @@ templates:
         mp: 1000
 
   Kindred_Bard:
-    id:            2232
-    species:       dynamis_kindred
-    spell_list_id: 6
-    skill_list:    dynamis_demon
+    id:         2232
+    species:    dynamis_kindred
+    spell_list: beastmen_brd
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -1457,10 +1521,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Bard_HI:
-    id:            6615
-    species:       dynamis_kindred
-    spell_list_id: 6
-    skill_list:    dynamis_demon
+    id:         6615
+    species:    dynamis_kindred
+    spell_list: beastmen_brd
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -1564,10 +1628,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Black_Mage:
-    id:            2234
-    species:       dynamis_kindred
-    spell_list_id: 21
-    skill_list:    dynamis_demon
+    id:         2234
+    species:    dynamis_kindred
+    spell_list: beastmen_blm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: staff
@@ -1600,10 +1664,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Black_Mage_HI:
-    id:            6618
-    species:       dynamis_kindred
-    spell_list_id: 21
-    skill_list:    dynamis_demon
+    id:         6618
+    species:    dynamis_kindred
+    spell_list: beastmen_blm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: staff
@@ -1638,10 +1702,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Dark_Knight:
-    id:            2235
-    species:       dynamis_kindred
-    spell_list_id: 5
-    skill_list:    dynamis_demon
+    id:         2235
+    species:    dynamis_kindred
+    spell_list: beastmen_drk
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -1674,10 +1738,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Dark_Knight_HI:
-    id:            6620
-    species:       dynamis_kindred
-    spell_list_id: 5
-    skill_list:    dynamis_demon
+    id:         6620
+    species:    dynamis_kindred
+    spell_list: beastmen_drk
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -1852,10 +1916,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Ninja:
-    id:            2238
-    species:       dynamis_kindred
-    spell_list_id: 7
-    skill_list:    dynamis_demon
+    id:         2238
+    species:    dynamis_kindred
+    spell_list: beastmen_nin
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: scythe
@@ -1889,10 +1953,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Ninja_HI:
-    id:            6623
-    species:       dynamis_kindred
-    spell_list_id: 7
-    skill_list:    dynamis_demon
+    id:         6623
+    species:    dynamis_kindred
+    spell_list: beastmen_nin
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: scythe
@@ -1928,10 +1992,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Paladin:
-    id:            2239
-    species:       dynamis_kindred
-    spell_list_id: 4
-    skill_list:    dynamis_demon
+    id:         2239
+    species:    dynamis_kindred
+    spell_list: beastmen_pld
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -1963,10 +2027,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Paladin_HI:
-    id:            6624
-    species:       dynamis_kindred
-    spell_list_id: 4
-    skill_list:    dynamis_demon
+    id:         6624
+    species:    dynamis_kindred
+    spell_list: beastmen_pld
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -2070,10 +2134,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Red_Mage:
-    id:            2241
-    species:       dynamis_kindred
-    spell_list_id: 3
-    skill_list:    dynamis_demon
+    id:         2241
+    species:    dynamis_kindred
+    spell_list: beastmen_rdm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -2105,10 +2169,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Red_Mage_HI:
-    id:            6626
-    species:       dynamis_kindred
-    spell_list_id: 3
-    skill_list:    dynamis_demon
+    id:         6626
+    species:    dynamis_kindred
+    spell_list: beastmen_rdm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -2214,10 +2278,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Summoner:
-    id:            2243
-    species:       dynamis_kindred
-    spell_list_id: 31
-    skill_list:    dynamis_demon
+    id:         2243
+    species:    dynamis_kindred
+    spell_list: kindred_smn
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: scythe
@@ -2250,10 +2314,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_Summoner_HI:
-    id:            6629
-    species:       dynamis_kindred
-    spell_list_id: 31
-    skill_list:    dynamis_demon
+    id:         6629
+    species:    dynamis_kindred
+    spell_list: kindred_smn
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: scythe
@@ -2426,10 +2490,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_White_Mage:
-    id:            2250
-    species:       dynamis_kindred
-    spell_list_id: 20
-    skill_list:    dynamis_demon
+    id:         2250
+    species:    dynamis_kindred
+    spell_list: beastmen_whm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -2461,10 +2525,10 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Kindred_White_Mage_HI:
-    id:            6633
-    species:       dynamis_kindred
-    spell_list_id: 20
-    skill_list:    dynamis_demon
+    id:         6633
+    species:    dynamis_kindred
+    spell_list: beastmen_whm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: club
@@ -2656,11 +2720,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Caim:
-    id:            6054
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    dynamis_demon
+    id:         6054
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -2739,11 +2803,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Decarabia:
-    id:            2573
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    dynamis_demon
+    id:         2573
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: katana
@@ -2781,11 +2845,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Gamygyn:
-    id:            2575
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    dynamis_demon
+    id:         2575
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -2824,11 +2888,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Nebiros:
-    id:            2576
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 141
-    skill_list:    dynamis_demon
+    id:         2576
+    species:    dynamis_kindred
+    type:       [notorious]
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: great_sword
@@ -2866,11 +2930,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Orias:
-    id:            2577
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_demon
+    id:         2577
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: axe
@@ -2908,11 +2972,11 @@ templates:
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Sabnak:
-    id:            2578
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    dynamis_demon
+    id:         2578
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: great_sword
@@ -2973,11 +3037,11 @@ templates:
         hp: 7500
 
   Prince_Seere:
-    id:            3198
-    species:       dynamis_kindred
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    dynamis_demon
+    id:         3198
+    species:    dynamis_kindred
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: dynamis_demon
     attributes:
       combat:
         skill: sword
@@ -3014,11 +3078,11 @@ templates:
           one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Prototype_Eye:
-    id:            5121
-    species:       dynamis_ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    dynamis_eye
+    id:         5121
+    species:    dynamis_ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: dynamis_eye
     attributes:
       combat:
         skill: staff
@@ -3043,11 +3107,11 @@ templates:
         mp: 2000
 
   Satellite_Claymores:
-    id:            3467
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    animated_weapon_greatsword
+    id:         3467
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: animated_weapon_greatsword
     attributes:
       combat:
         skill: great_sword
@@ -3195,11 +3259,11 @@ templates:
           item:   ethereal_goad
 
   Satellite_Hammers:
-    id:            3471
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    animated_weapon_club
+    id:         3471
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: animated_weapon_club
     attributes:
       combat:
         skill: club
@@ -3234,10 +3298,10 @@ templates:
           item:   heavenly_goad
 
   Satellite_Horns:
-    id:            3472
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 6
+    id:         3472
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_brd
     attributes:
       combat:
         skill: staff
@@ -3311,11 +3375,11 @@ templates:
           item:   mystic_goad
 
   Satellite_Kunai:
-    id:            3474
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    animated_weapon_katana
+    id:         3474
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: animated_weapon_katana
     attributes:
       combat:
         skill: katana
@@ -3388,11 +3452,11 @@ templates:
           item:   snarled_goad
 
   Satellite_Longswords:
-    id:            3476
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    animated_weapon_sword
+    id:         3476
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: animated_weapon_sword
     attributes:
       combat:
         skill: sword
@@ -3427,11 +3491,11 @@ templates:
           item:   holy_goad
 
   Satellite_Scythes:
-    id:            3477
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    animated_weapon_scythe
+    id:         3477
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: animated_weapon_scythe
     attributes:
       combat:
         skill: scythe
@@ -3466,11 +3530,11 @@ templates:
           item:   tenebrous_goad
 
   Satellite_Shield:
-    id:            3478
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    demoiselle_desolee
+    id:         3478
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: demoiselle_desolee
     attributes:
       combat:
         skill: great_sword
@@ -3543,11 +3607,15 @@ templates:
           item:   stellar_goad
 
   Satellite_Staves:
-    id:            3480
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 88
-    skill_list:    animated_weapon_staff
+    id:      3480
+    species: animated_weapons
+    type:    [notorious]
+    spells:
+      cure_iv:     {min_level: 37}
+      stone_iii:   {min_level: 37}
+      stonega_ii:  {min_level: 37}
+      stonega_iii: {min_level: 37}
+    skill_list: animated_weapon_staff
     attributes:
       combat:
         skill: sword
@@ -3658,10 +3726,10 @@ templates:
           item:   divine_goad
 
   Serjeant_Tombstone:
-    id:            3548
-    species:       orc_statue
-    spell_list_id: 21
-    skill_list:    dynamis_statue_orc
+    id:         3548
+    species:    orc_statue
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -3698,11 +3766,11 @@ templates:
           item:   ordelle_bronzepiece
 
   Statue_Prototype:
-    id:            3759
-    species:       goblin_statue
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    dynamis_statue_goblin
+    id:         3759
+    species:    goblin_statue
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -3734,11 +3802,11 @@ templates:
         mp: 1000
 
   Tombstone_Prototype:
-    id:            3941
-    species:       orc_statue
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_statue_orc
+    id:         3941
+    species:    orc_statue
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -3808,11 +3876,11 @@ templates:
           item:   shard_of_necropsyche
 
   Vanguard_Eye:
-    id:            4149
-    species:       dynamis_ahriman
-    type:          [notorious]
-    spell_list_id: 11
-    skill_list:    dynamis_eye
+    id:         4149
+    species:    dynamis_ahriman
+    type:       [notorious]
+    spell_list: ahriman
+    skill_list: dynamis_eye
     attributes:
       combat:
         skill: staff

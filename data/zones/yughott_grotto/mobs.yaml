@@ -3,11 +3,11 @@
 templates:
 
   Ashmaker_Gotblut:
-    id:            259
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         259
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: great_axe
@@ -64,10 +64,10 @@ templates:
         bat_wing: 0
 
   Orcish_Cursemaker:
-    id:            3004
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3004
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -184,10 +184,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Neckchopper:
-    id:            3023
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3023
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -223,10 +223,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword

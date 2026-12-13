@@ -430,10 +430,10 @@ templates:
         bat_wing: 0
 
   Dread_Dealing_Dredodak:
-    id:            1114
-    species:       moblin
-    spell_list_id: 5
-    skill_list:    moblin
+    id:         1114
+    species:    moblin
+    spell_list: beastmen_drk
+    skill_list: moblin
     attributes:
       combat:
         skill: dagger
@@ -453,9 +453,9 @@ templates:
         type: [scripted]
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -655,10 +655,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hammerman:
-    id:            1674
-    species:       goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1674
+    species:    goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -726,10 +726,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Oilman:
-    id:            1691
-    species:       goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1691
+    species:    goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -764,11 +764,11 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Preceptor:
-    id:            1703
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1703
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -859,11 +859,22 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Wolfman:
-    id:            1746
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 462
-    skill_list:    goblin_nm
+    id:      1746
+    species: goblin
+    type:    [notorious]
+    spells:
+      drain:      {min_level: 10}
+      aspir:      {min_level: 20}
+      stun:       {min_level: 20}
+      absorb_str: {min_level: 43}
+      absorb_dex: {min_level: 41}
+      absorb_vit: {min_level: 35}
+      absorb_agi: {min_level: 37}
+      absorb_int: {min_level: 39}
+      absorb_mnd: {min_level: 31}
+      absorb_chr: {min_level: 33}
+      absorb_tp:  {min_level: 45}
+    skill_list: goblin_nm
     attributes:
       combat:
         skill: sword
@@ -934,10 +945,10 @@ templates:
         type: [scripted]
 
   Grimoire_Guru_Grimogek:
-    id:            1816
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         1816
+    species:    moblin
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -957,10 +968,10 @@ templates:
         type: [scripted]
 
   Moblin_Ashman:
-    id:            2685
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2685
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -996,10 +1007,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Chapman:
-    id:            2687
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         2687
+    species:    moblin
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -1034,10 +1045,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Coalman:
-    id:            2689
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         2689
+    species:    moblin
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: katana
@@ -1070,11 +1081,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Coalman_2:
-    id:            2689
-    display_name:  Moblin_Coalman
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:           2689
+    display_name: Moblin_Coalman
+    species:      moblin
+    spell_list:   beastmen_blm
+    skill_list:   moblin
     attributes:
       combat:
         skill: katana
@@ -1107,10 +1118,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Gasman:
-    id:            2694
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2694
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -1143,11 +1154,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Gasman_2:
-    id:            2694
-    display_name:  Moblin_Gasman
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:           2694
+    display_name: Moblin_Gasman
+    species:      moblin
+    spell_list:   beastmen_whm
+    skill_list:   moblin
     attributes:
       combat:
         skill: sword
@@ -1180,10 +1191,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Gurneyman:
-    id:            2696
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2696
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -1214,10 +1225,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Pickman:
-    id:            2698
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2698
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -1248,10 +1259,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Pikeman:
-    id:            2699
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2699
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -1284,11 +1295,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Pikeman_2:
-    id:            2699
-    display_name:  Moblin_Pikeman
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:           2699
+    display_name: Moblin_Pikeman
+    species:      moblin
+    spell_list:   beastmen_rdm
+    skill_list:   moblin
     attributes:
       combat:
         skill: great_sword
@@ -1422,10 +1433,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Witchman:
-    id:            2708
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2708
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_axe
@@ -1525,9 +1536,9 @@ templates:
         bat_wing: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

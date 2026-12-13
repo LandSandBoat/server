@@ -3,11 +3,11 @@
 templates:
 
   Blacktattoo_Vedool_Ja:
-    id:            430
-    species:       sage
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    mamool_ja
+    id:         430
+    species:    sage
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: axe
@@ -78,11 +78,11 @@ templates:
         type: [scripted]
 
   Glyphweaver_Sikool_Ja:
-    id:            6688
-    species:       sage
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    mamool_ja
+    id:         6688
+    species:    sage
+    type:       [notorious]
+    spell_list: undead
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: staff
@@ -103,11 +103,11 @@ templates:
         type: [scripted]
 
   Gulool_Ja_Ja:
-    id:            7597
-    species:       two_headed
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    gulool
+    id:         7597
+    species:    two_headed
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: gulool
     attributes:
       combat:
         skill:    sword
@@ -157,11 +157,11 @@ templates:
         type: [scripted]
 
   Lancelord_Gaheel_Ja:
-    id:            2370
-    species:       knight_ja
-    type:          [battlefield, event]
-    spell_list_id: 4
-    skill_list:    lancelord_gaheel_ja
+    id:         2370
+    species:    knight_ja
+    type:       [battlefield, event]
+    spell_list: beastmen_pld
+    skill_list: lancelord_gaheel_ja
     attributes:
       combat:
         skill: great_katana
@@ -182,11 +182,11 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Chamberlain:
-    id:            7598
-    species:       sage
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    mamool_ja
+    id:         7598
+    species:    sage
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -231,11 +231,11 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Isangoma:
-    id:            6955
-    species:       sage
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    mamool_ja
+    id:         6955
+    species:    sage
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_axe
@@ -279,11 +279,11 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Polemicist:
-    id:            6956
-    species:       sage
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    mamool_ja
+    id:         6956
+    species:    sage
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: axe
@@ -328,11 +328,11 @@ templates:
         type: [scripted]
 
   Mamool_Ja_Unseen:
-    id:            6958
-    species:       warrior
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:         6958
+    species:    warrior
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -410,11 +410,11 @@ templates:
         hp: 14000
 
   Raubahn:
-    id:            3327
-    species:       humes
-    type:          [notorious, battlefield, event]
-    spell_list_id: 1
-    skill_list:    raubahn
+    id:         3327
+    species:    humes
+    type:       [notorious, battlefield, event]
+    spell_list: default_buff
+    skill_list: raubahn
     attributes:
       combat:
         skill: dagger
@@ -483,11 +483,11 @@ templates:
         type: [scripted]
 
   Shadowhand_Kajeel_Ja:
-    id:            3567
-    species:       warrior
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    mamool_ja
+    id:         3567
+    species:    warrior
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_katana
@@ -557,11 +557,11 @@ templates:
         type: [scripted]
 
   Whitetattoo_Rahool_Ja:
-    id:            4332
-    species:       sage
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    mamool_ja
+    id:         4332
+    species:    sage
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: mamool_ja
     attributes:
       combat:
         skill: great_axe

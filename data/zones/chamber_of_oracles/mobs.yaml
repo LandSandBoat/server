@@ -50,11 +50,11 @@ templates:
         type: [scripted]
 
   Centurio_V-III:
-    id:            673
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:         673
+    species:    antica
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -176,11 +176,11 @@ templates:
         type: [scripted]
 
   Goblin_Enforcer:
-    id:            1655
-    species:       goblin
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1655
+    species:    goblin
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -239,11 +239,11 @@ templates:
         type: [scripted]
 
   Hoplomachus_XI-XXVI:
-    id:            1989
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:         1989
+    species:    antica
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -267,12 +267,12 @@ templates:
         mp: 3800
 
   Hoplomachus_XI-XXVI_2:
-    id:            1989
-    display_name:  Hoplomachus_XI-XXVI
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:           1989
+    display_name: Hoplomachus_XI-XXVI
+    species:      antica
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   antica
     attributes:
       combat:
         skill: sword
@@ -346,12 +346,12 @@ templates:
         hp: 2300
 
   Maat_nin:
-    id:            5403
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 7
-    skill_list:    maat
+    id:           5403
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_nin
+    skill_list:   maat
     attributes:
       combat:
         skill: katana
@@ -462,11 +462,11 @@ templates:
         hp: 7350
 
   Purson:
-    id:            3234
-    species:       manticore
-    type:          [battlefield]
-    spell_list_id: 5
-    skill_list:    manticore
+    id:         3234
+    species:    manticore
+    type:       [battlefield]
+    spell_list: beastmen_drk
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -510,11 +510,11 @@ templates:
         type: [scripted]
 
   Retiarius_XI-XIX:
-    id:            3357
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:         3357
+    species:    antica
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -538,12 +538,12 @@ templates:
         mp: 4100
 
   Retiarius_XI-XIX_2:
-    id:            3357
-    display_name:  Retiarius_XI-XIX
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:           3357
+    display_name: Retiarius_XI-XIX
+    species:      antica
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   antica
     attributes:
       combat:
         skill: staff
@@ -589,11 +589,11 @@ templates:
         hp: 13500
 
   Sabotender_Campeon:
-    id:            3429
-    species:       sabotender
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    sabotender
+    id:         3429
+    species:    sabotender
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -664,11 +664,11 @@ templates:
         type: [scripted]
 
   Triarius_V-VIII:
-    id:            4000
-    species:       antica
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    antica
+    id:         4000
+    species:    antica
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: antica
     attributes:
       combat:
         skill: staff

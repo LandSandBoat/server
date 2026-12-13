@@ -291,11 +291,11 @@ templates:
         uragnite_shell: 0
 
   Zoredonite:
-    id:            4519
-    species:       uragnite
-    type:          [notorious]
-    spell_list_id: 498
-    skill_list:    uragnite
+    id:         4519
+    species:    uragnite
+    type:       [notorious]
+    spells:     [cure_iii, banish_iii, flash]
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe

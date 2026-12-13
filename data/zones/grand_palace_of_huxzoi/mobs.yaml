@@ -3,10 +3,10 @@
 templates:
 
   Aerns_Elemental:
-    id:            54
-    species:       dark_elemental
-    type:          [called]
-    spell_list_id: 5
+    id:         54
+    species:    dark_elemental
+    type:       [called]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: scythe
@@ -216,10 +216,10 @@ templates:
           item:   luminion_chip
 
   Indoor_aern_blm:
-    id:            6176
-    species:       aern
-    spell_list_id: 21
-    skill_list:    aern_dagger
+    id:         6176
+    species:    aern
+    spell_list: beastmen_blm
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -252,10 +252,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_brd:
-    id:            6182
-    species:       aern
-    spell_list_id: 6
-    skill_list:    aern_dagger
+    id:         6182
+    species:    aern
+    spell_list: beastmen_brd
+    skill_list: aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -355,10 +355,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_drk:
-    id:            6180
-    species:       aern
-    spell_list_id: 5
-    skill_list:    aern_sword
+    id:         6180
+    species:    aern
+    spell_list: beastmen_drk
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -426,10 +426,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_nin:
-    id:            6185
-    species:       aern
-    spell_list_id: 7
-    skill_list:    aern
+    id:         6185
+    species:    aern
+    spell_list: beastmen_nin
+    skill_list: aern
     attributes:
       combat:
         skill: katana
@@ -460,10 +460,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_pld:
-    id:            6179
-    species:       aern
-    spell_list_id: 4
-    skill_list:    aern_sword
+    id:         6179
+    species:    aern
+    spell_list: beastmen_pld
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -497,10 +497,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_rdm:
-    id:            6177
-    species:       aern
-    spell_list_id: 3
-    skill_list:    aern_sword
+    id:         6177
+    species:    aern
+    spell_list: beastmen_rdm
+    skill_list: aern_sword
     attributes:
       combat:
         skill: sword
@@ -704,10 +704,10 @@ templates:
         aern_organ:                0
 
   Indoor_aern_whm:
-    id:            6175
-    species:       aern
-    spell_list_id: 20
-    skill_list:    aern_staff
+    id:         6175
+    species:    aern
+    spell_list: beastmen_whm
+    skill_list: aern_staff
     attributes:
       combat:
         skill: staff
@@ -767,11 +767,11 @@ templates:
         hp: 13000
 
   Ixghrah:
-    id:            2113
-    species:       bird_ghrah
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    ghrah_1
+    id:         2113
+    species:    bird_ghrah
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: ghrah_1
     attributes:
       combat:
         skill: scythe
@@ -827,11 +827,11 @@ templates:
           item:   temperance_torque
 
   Qnaern_rdm:
-    id:            3269
-    species:       aern
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    aern_sword
+    id:         3269
+    species:    aern
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: aern_sword
     attributes:
       combat:
         skill: great_sword
@@ -852,11 +852,11 @@ templates:
         hp: 7500
 
   Qnaern_whm:
-    id:            4651
-    species:       aern
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    aern_staff
+    id:         4651
+    species:    aern
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: aern_staff
     attributes:
       combat:
         skill: great_sword

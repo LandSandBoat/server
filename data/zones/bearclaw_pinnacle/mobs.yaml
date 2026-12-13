@@ -84,10 +84,10 @@ templates:
         hp: 10000
 
   Eldertaur:
-    id:            1190
-    species:       taurus
-    type:          [notorious, battlefield]
-    spell_list_id: 203
+    id:         1190
+    species:    taurus
+    type:       [notorious, battlefield]
+    spell_list: eldertaur
     skills:
       - triclip_1
       - back_swish_1
@@ -121,10 +121,10 @@ templates:
         mp: 10000
 
   Mindertaur:
-    id:            2668
-    species:       taurus
-    type:          [notorious, battlefield]
-    spell_list_id: 202
+    id:      2668
+    species: taurus
+    type:    [notorious, battlefield]
+    spells:  [cure_v, banish_ii, flash]
     skills:
       - triclip_1
       - back_swish_1
@@ -191,12 +191,12 @@ templates:
         hp: 7000
 
   Snow_Devil_blm:
-    id:            7099
-    display_name:  Snow_Devil
-    species:       snoll
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    snoll
+    id:           7099
+    display_name: Snow_Devil
+    species:      snoll
+    type:         [battlefield]
+    spell_list:   default_no_buff
+    skill_list:   snoll
     attributes:
       combat:
         skill: scythe

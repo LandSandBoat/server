@@ -87,10 +87,10 @@ templates:
         black_tiger_hide: 0
 
   Baba_Yaga:
-    id:            319
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 176
+    id:      319
+    species: pixie
+    type:    [notorious]
+    spells:  [aeroga_iii, silencega, graviga]
     skills:
       - zephyr_arrow
       - lethe_arrows
@@ -323,11 +323,11 @@ templates:
         agaricus_mushroom: 0
 
   Carabosse:
-    id:            633
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 177
-    skill_list:    carabosse
+    id:         633
+    species:    pixie
+    type:       [notorious]
+    spells:     [cure_v, cure_vi, protect_v, shell_v, stoneskin]
+    skill_list: carabosse
     attributes:
       jobs: [whm, rdm]
       resists:
@@ -524,10 +524,10 @@ templates:
           item:   ultion_mantle
 
   Ephemeral_Clionid:
-    id:            1244
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         1244
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: club
@@ -554,11 +554,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_Large:
-    id:            7109
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7109
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -585,11 +585,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_Small:
-    id:            7108
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7108
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -615,11 +615,11 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Clionid_XLarge:
-    id:            7110
-    display_name:  Ephemeral_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           7110
+    display_name: Ephemeral_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: club
@@ -646,10 +646,10 @@ templates:
         clionid_wing: 0
 
   Ephemeral_Limule:
-    id:            1245
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         1245
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -678,11 +678,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_Large:
-    id:            7113
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7113
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -711,11 +711,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_Small:
-    id:            7112
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7112
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -743,11 +743,11 @@ templates:
         limule_pincer: 0
 
   Ephemeral_Limule_XLarge:
-    id:            7114
-    display_name:  Ephemeral_Limule
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           7114
+    display_name: Ephemeral_Limule
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -776,10 +776,10 @@ templates:
         limule_pincer: 0
 
   Farfadet:
-    id:            1301
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         1301
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -834,10 +834,10 @@ templates:
         bird_egg:     0
 
   Gigadaphnia:
-    id:            1548
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         1548
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -865,11 +865,11 @@ templates:
         limule_pincer: 0
 
   Gigadaphnia_HI:
-    id:            6708
-    display_name:  Gigadaphnia
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:           6708
+    display_name: Gigadaphnia
+    species:      limule
+    spell_list:   beastmen_blm
+    skill_list:   limule
     attributes:
       combat:
         skill: club
@@ -1114,11 +1114,11 @@ templates:
         sheep_tooth: 50
 
   Irrlicht:
-    id:            2104
-    species:       corpselight
-    type:          [notorious]
-    spell_list_id: 178
-    skill_list:    nm_corpselights
+    id:         2104
+    species:    corpselight
+    type:       [notorious]
+    spells:     [blizzaga_ii, sleepga_ii, dispelga, bindga]
+    skill_list: nm_corpselights
     attributes:
       combat:
         skill: staff
@@ -1212,11 +1212,11 @@ templates:
           item:   cirque_necklace
 
   La_Theine_Liege:
-    id:            2380
-    species:       fly
-    type:          [notorious]
-    spell_list_id: 179
-    skill_list:    fly_1
+    id:         2380
+    species:    fly
+    type:       [notorious]
+    spells:     [aeroga]
+    skill_list: fly_1
     attributes:
       combat:
         skill: club
@@ -1357,11 +1357,11 @@ templates:
           item:   forbidden_key
 
   Megamaw_Mikey:
-    id:            2610
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 180
+    id:      2610
+    species: worm
+    type:    [notorious]
+    roam:    [worm]
+    spells:  [stone_v, stonega_iii, quake]
     skills:
       - full_force_blow
     attributes:
@@ -1479,10 +1479,10 @@ templates:
           item:   ruffian_leggings
 
   Ovni:
-    id:            3080
-    species:       yovra
-    type:          [notorious]
-    spell_list_id: 4
+    id:         3080
+    species:    yovra
+    type:       [notorious]
+    spell_list: beastmen_pld
     skills:
       - vitriolic_barrage
       - primal_drill
@@ -1676,10 +1676,10 @@ templates:
         slice_of_hare_meat: 0
 
   Poroggo_Dom_Juan:
-    id:            3180
-    species:       green_poroggo
-    type:          [notorious]
-    spell_list_id: 182
+    id:      3180
+    species: green_poroggo
+    type:    [notorious]
+    spells:  [waterga_iii, poisonga_ii]
     skills:
       - frog_song
       - water_bomb
@@ -1709,10 +1709,10 @@ templates:
           item:   barcarolle_medal
 
   Poroggo_Seducteur:
-    id:            3185
-    species:       green_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         3185
+    species:    green_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: staff
@@ -1738,10 +1738,10 @@ templates:
         poroggo_hat: 0
 
   Psychopomp:
-    id:            3216
-    species:       corpselight
-    spell_list_id: 21
-    skill_list:    pandemonium_lamp
+    id:         3216
+    species:    corpselight
+    spell_list: beastmen_blm
+    skill_list: pandemonium_lamp
     attributes:
       combat:
         skill: staff
@@ -1763,11 +1763,11 @@ templates:
           item:   forbidden_key
 
   Rock_Grinder:
-    id:            3380
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3380
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: staff
@@ -1900,10 +1900,10 @@ templates:
         type: [scripted]
 
   Toppling_Tuber:
-    id:            3975
-    species:       funguar
-    type:          [notorious]
-    spell_list_id: 5
+    id:         3975
+    species:    funguar
+    type:       [notorious]
+    spell_list: beastmen_drk
     skills:
       - frogkick_1
       - queasyshroom_1 # queazyshroom
@@ -1956,10 +1956,10 @@ templates:
           item:   fortis_mantle
 
   Veld_Clionid:
-    id:            4216
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         4216
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: staff
@@ -1984,11 +1984,11 @@ templates:
         clionid_wing: 0
 
   Veld_Clionid_HI:
-    id:            6707
-    display_name:  Veld_Clionid
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:           6707
+    display_name: Veld_Clionid
+    species:      clionid
+    spell_list:   beastmen_blm
+    skill_list:   clionid
     attributes:
       combat:
         skill: staff

@@ -3,11 +3,11 @@
 templates:
 
   Barakbok:
-    id:            340
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    orc
+    id:         340
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -209,11 +209,11 @@ templates:
         pot_of_honey:  0
 
   Deloknok:
-    id:            964
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:         964
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -236,11 +236,11 @@ templates:
         mp: 3000
 
   Dirtyhanded_Gochakzuk:
-    id:            1046
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         1046
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -538,11 +538,11 @@ templates:
         vial_of_slime_oil: 0
 
   One-eyed_Gwajboj:
-    id:            2980
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:         2980
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -570,10 +570,10 @@ templates:
       steal: beastcoin
 
   Orcish_Beastrider:
-    id:            2996
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         2996
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -731,10 +731,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Cursemaker:
-    id:            3004
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3004
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1131,10 +1131,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1170,10 +1170,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Trooper:
-    id:            3039
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3039
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1248,10 +1248,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Warchief:
-    id:            3043
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3043
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1287,10 +1287,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Zerker:
-    id:            3046
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3046
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1384,11 +1384,11 @@ templates:
       steal: beastcoin
 
   Purpleflash_Brukdok:
-    id:            3233
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3233
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: great_sword
@@ -1475,9 +1475,9 @@ templates:
       steal: beastcoin
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1507,11 +1507,11 @@ templates:
           item:   lightning_cluster
 
   Tigerbane_Bakdak:
-    id:            3919
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3919
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1582,9 +1582,9 @@ templates:
         lizard_egg:  0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

@@ -3,10 +3,10 @@
 templates:
 
   Amber_Quadav:
-    id:            103
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         103
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -35,10 +35,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Amethyst_Quadav:
-    id:            107
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         107
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -73,11 +73,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Bhishani:
-    id:            4688
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    pixie
+    id:         4688
+    species:    pixie
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: pixie
     attributes:
       jobs: [blm, blm]
       resists:
@@ -386,10 +386,10 @@ templates:
         bat_wing: 0
 
   Enchanted_Bones_blm:
-    id:            1214
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1214
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -580,10 +580,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Weaver:
-    id:            1744
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1744
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -888,10 +888,10 @@ templates:
         crab_shell:              0
 
   Pixie:
-    id:            3148
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3148
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -911,10 +911,10 @@ templates:
           item:   pinch_of_stygian_ash
 
   Pyracmon:
-    id:            3241
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3241
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       render:
         look:
@@ -1050,11 +1050,11 @@ templates:
         crab_shell:              0
 
   Stone_Eater:
-    id:            3780
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3780
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1113,11 +1113,11 @@ templates:
     content: wotg
 
   Tunnel_Worm:
-    id:            4053
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4053
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

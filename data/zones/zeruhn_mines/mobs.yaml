@@ -33,11 +33,11 @@ templates:
         type: [scripted]
 
   Burrower_Worm:
-    id:            6420
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         6420
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

@@ -44,11 +44,11 @@ templates:
         respawn: 960
 
   Awoken_Nihhus:
-    id:            6107
-    species:       wivre
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    nihhus
+    id:         6107
+    species:    wivre
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: nihhus
     attributes:
       combat:
         skill: axe
@@ -497,10 +497,10 @@ templates:
         hp: 20000
 
   Shivering_Heartwing:
-    id:            6699
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         6699
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club

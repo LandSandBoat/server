@@ -3,11 +3,11 @@
 templates:
 
   Awoken_Hakenmann:
-    id:            6108
-    species:       orobon
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    orobon
+    id:         6108
+    species:    orobon
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: orobon
     attributes:
       combat:
         skill: scythe
@@ -43,11 +43,11 @@ templates:
         respawn: 300
 
   Barnacle_Crab:
-    id:            5047
-    species:       carrier_crab
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    crab_3
+    id:         5047
+    species:    carrier_crab
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword

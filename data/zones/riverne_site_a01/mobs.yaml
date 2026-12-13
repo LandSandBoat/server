@@ -35,9 +35,9 @@ templates:
           item:   sable_cuisses
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -67,11 +67,11 @@ templates:
           item:   wind_cluster
 
   Arcane_Phantasm:
-    id:            215
-    species:       fomor
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    fomor_1
+    id:         215
+    species:    fomor
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -119,10 +119,10 @@ templates:
       steal: cluster_core
 
   Carmine_Dobsonfly:
-    id:            641
-    species:       fly
-    type:          [notorious]
-    spell_list_id: 145
+    id:      641
+    species: fly
+    type:    [notorious]
+    spells:  [haste, aero_ii, slowga]
     skills:
       - somersault_1
       - cursed_sphere_1
@@ -216,9 +216,9 @@ templates:
     content: abyssea
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -434,11 +434,12 @@ templates:
         hippogryph_tailfeather: 0
 
   Ouryu:
-    id:            3070
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
+    id:      3070
+    species: earth_wyrm
+    type:    [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
     attributes:
       combat:
         skill: scythe
@@ -495,13 +496,14 @@ templates:
             vial_of_dragon_blood: 10
 
   Ouryu_Large:
-    id:            7286
-    display_name:  Ouryu
-    species:       earth_wyrm
-    type:          [notorious, battlefield]
-    spell_list_id: 109
-    skill_list:    ouryu_wyrm
-    title:         ouryu_overwhelmer
+    id:           7286
+    display_name: Ouryu
+    species:      earth_wyrm
+    type:         [notorious, battlefield]
+    # Ouryu (Ouryu from CoP 4-3 The Savage)
+    spells:     [stoneskin, stonega_ii, slowga]
+    skill_list: ouryu_wyrm
+    title:      ouryu_overwhelmer
     attributes:
       combat:
         skill: scythe
@@ -587,11 +589,11 @@ templates:
         bird_egg:     0
 
   Shieldtrap:
-    id:            3596
-    species:       flytrap
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    flytrap
+    id:         3596
+    species:    flytrap
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: flytrap
     attributes:
       combat:
         skill: dagger
@@ -615,9 +617,9 @@ templates:
           item:   flytrap_leaf
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -647,9 +649,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -680,12 +682,12 @@ templates:
           item:   water_cluster
 
   Ziryu:
-    id:            4507
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4507
+    species:    worm
+    type:       [battlefield]
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

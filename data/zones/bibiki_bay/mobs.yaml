@@ -369,10 +369,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -476,10 +476,10 @@ templates:
       steal: chunk_of_rock_salt
 
   Hobgoblin_Alastor:
-    id:            1968
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1968
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -566,10 +566,10 @@ templates:
         respawn: 300
 
   Hobgoblin_Fascinator:
-    id:            1975
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1975
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -632,10 +632,10 @@ templates:
         goblin_mushpot:            0
 
   Hobgoblin_Physician:
-    id:            1977
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1977
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -652,10 +652,10 @@ templates:
         respawn: 300
 
   Hobgoblin_Toreador:
-    id:            1981
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1981
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1345,11 +1345,11 @@ templates:
     content: wotg
 
   Shen:
-    id:            3591
-    species:       uragnite
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    uragnite
+    id:         3591
+    species:    uragnite
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: uragnite
     attributes:
       combat:
         skill: scythe
@@ -1376,10 +1376,10 @@ templates:
           item:   reverend_mail
 
   Shens_Filtrate:
-    id:            3592
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 2
+    id:         3592
+    species:    water_elemental
+    type:       [notorious]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff

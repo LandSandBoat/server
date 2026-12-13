@@ -3,9 +3,9 @@
 templates:
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -66,11 +66,11 @@ templates:
         vial_of_bird_blood:     0
 
   Awoken_Hrungnir:
-    id:            6103
-    species:       golem
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    hrungnir
+    id:         6103
+    species:    golem
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: hrungnir
     attributes:
       combat:
         skill: club
@@ -448,11 +448,11 @@ templates:
           item:   lacquer_tree_log
 
   Lizardtrap:
-    id:            5188
-    species:       flytrap
-    type:          [notorious]
-    spell_list_id: 303
-    skill_list:    flytrap
+    id:         5188
+    species:    flytrap
+    type:       [notorious]
+    spell_list: lizardtrap
+    skill_list: flytrap
     attributes:
       combat:
         skill: polearm
@@ -502,11 +502,11 @@ templates:
         type: [scripted]
 
   Mold_Eater:
-    id:            2720
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2720
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -647,11 +647,11 @@ templates:
     content: abyssea
 
   Nosferatu:
-    id:            2910
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 293
-    skill_list:    nosferatu
+    id:         2910
+    species:    vampyr
+    type:       [notorious]
+    spells:     [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
+    skill_list: nosferatu
     attributes:
       combat:
         skill: scythe
@@ -750,11 +750,11 @@ templates:
         type: [scripted]
 
   Pandemonium_Lamp:
-    id:            3089
-    species:       corpselight
-    type:          [notorious, called]
-    spell_list_id: 560
-    skill_list:    pandemonium_lamp
+    id:         3089
+    species:    corpselight
+    type:       [notorious, called]
+    spell_list: pandemoniumx_blm
+    skill_list: pandemonium_lamp
     attributes:
       combat:
         skill: scythe
@@ -793,11 +793,11 @@ templates:
         hp: 9000
 
   Pandemonium_Warden:
-    id:            3090
-    species:       dvergr
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:         3090
+    species:    dvergr
+    type:       [notorious]
+    spell_list: pandemoniumx_blm
+    skill_list: pandemonium
     attributes:
       combat:
         skill: staff
@@ -861,12 +861,12 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_2:
-    id:            7172
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:           7172
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
     attributes:
       combat:
         skill: staff
@@ -930,12 +930,12 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_3:
-    id:            7173
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:           7173
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
     attributes:
       combat:
         skill: staff
@@ -999,12 +999,12 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_4:
-    id:            7174
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:           7174
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
     attributes:
       combat:
         skill: staff
@@ -1068,13 +1068,13 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_5:
-    id:            7175
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
-    title:         pandemonium_queller
+    id:           7175
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
+    title:        pandemonium_queller
     attributes:
       combat:
         skill: staff
@@ -1138,12 +1138,12 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_6:
-    id:            7176
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:           7176
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
     attributes:
       combat:
         skill: staff
@@ -1207,12 +1207,12 @@ templates:
           item:   dorje
 
   Pandemonium_Warden_7:
-    id:            7177
-    display_name:  Pandemonium_Warden
-    species:       warden
-    type:          [notorious]
-    spell_list_id: 560
-    skill_list:    pandemonium
+    id:           7177
+    display_name: Pandemonium_Warden
+    species:      warden
+    type:         [notorious]
+    spell_list:   pandemoniumx_blm
+    skill_list:   pandemonium
     attributes:
       combat:
         skill: staff
@@ -1548,11 +1548,11 @@ templates:
         type: [scripted]
 
   Slime_Eater:
-    id:            5335
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         5335
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

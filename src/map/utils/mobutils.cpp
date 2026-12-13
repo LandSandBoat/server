@@ -1019,12 +1019,12 @@ void CalculateMobStats(CMobEntity* PMob, bool recover)
         CMobEntity* PPet = static_cast<CMobEntity*>(PMob->PPet);
 
         // give pet spell list
-        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::PetSpellList));
+        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::PetSpellList)));
     }
 
     if (PMob->getMobMod(xi::MobMod::SpellList))
     {
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::SpellList));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::SpellList)));
     }
 
     // cap all stats for mLvl / job
@@ -1533,7 +1533,7 @@ void GetAvailableSpells(CMobEntity* PMob)
     }
 }
 
-void SetSpellList(CMobEntity* PMob, uint16 spellList)
+void SetSpellList(CMobEntity* PMob, const xi::MobSpellList spellList)
 {
     if (auto* PSpellList = mobSpellList::GetMobSpellList(spellList))
     {
@@ -1837,7 +1837,7 @@ auto InstantiateAlly(const uint32 groupid, const xi::ZoneId zoneID, CInstance* i
         // phuabo 1: Underwater, 2: Out of the water, 3: Goes back underwater
         PMob->animationsub = rset->get<uint32>("animationsub");
 
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<xi::MobSpellList>("spellList"));
 
         PMob->m_Pool = rset->get<uint32>("poolid");
 
@@ -1974,7 +1974,7 @@ auto InstantiateDynamicMob(const uint32 groupid, const xi::ZoneId groupZoneId, c
 
         PMob->animationsub = rset->get<uint32>("animationsub");
 
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<xi::MobSpellList>("spellList"));
 
         PMob->m_Pool = rset->get<uint32>("poolid");
 

@@ -282,12 +282,12 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Crew_rdm:
-    id:            5431
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    fomor_1
+    id:           5431
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_rdm
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: sword
@@ -362,10 +362,10 @@ templates:
           item:   hikazu_hara-ate
 
   Deadpan_Devilet:
-    id:            933
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         933
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -405,11 +405,11 @@ templates:
         type: [scripted]
 
   Dekka:
-    id:            963
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         963
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -439,11 +439,11 @@ templates:
           item:   enlils_crackows
 
   Devilet:
-    id:            1017
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         1017
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       speed:           250
       animation_speed:  64
@@ -466,10 +466,10 @@ templates:
         type: [scripted]
 
   Don_Poroggo:
-    id:            1079
-    species:       red_poroggo
-    spell_list_id: 21
-    skill_list:    poroggo
+    id:         1079
+    species:    red_poroggo
+    spell_list: beastmen_blm
+    skill_list: poroggo
     attributes:
       combat:
         skill: axe
@@ -497,10 +497,10 @@ templates:
           item:   nemains_robe
 
   Doom_Mage_SSR:
-    id:            6533
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6533
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -518,11 +518,11 @@ templates:
         type: [scripted]
 
   Gakke:
-    id:            1448
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         1448
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -561,10 +561,10 @@ templates:
         type: [scripted]
 
   Guard_Skeleton_blm_SSR:
-    id:            6555
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6555
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -693,10 +693,10 @@ templates:
           item:   hikazu_kabuto
 
   Haunt_SSR:
-    id:            6507
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6507
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -713,10 +713,10 @@ templates:
         type: [scripted]
 
   Heraldic_Imp:
-    id:            1933
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         1933
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: axe
@@ -736,10 +736,10 @@ templates:
         type: [scripted]
 
   Imp:
-    id:            2065
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         2065
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -869,11 +869,11 @@ templates:
         type: [scripted]
 
   Powderkeg_Yanadahn:
-    id:            3191
-    species:       fomor
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    fomor_1
+    id:         3191
+    species:    fomor
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -899,10 +899,10 @@ templates:
           item:   machas_slops
 
   Psycheflayer:
-    id:            3215
-    species:       soulflayer
-    spell_list_id: 28
-    skill_list:    soulflayer
+    id:         3215
+    species:    soulflayer
+    spell_list: undead
+    skill_list: soulflayer
     attributes:
       combat:
         skill: scythe

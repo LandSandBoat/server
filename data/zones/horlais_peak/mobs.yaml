@@ -26,11 +26,12 @@ templates:
         hp: 500
 
   Aries:
-    id:            230
-    species:       ram
-    type:          [battlefield]
-    spell_list_id: 521
-    skill_list:    ram
+    id:      230
+    species: ram
+    type:    [battlefield]
+    # Aries (KS30 Today's Horoscope Ram)
+    spells:     [stoneskin, paralyga]
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -163,11 +164,11 @@ templates:
         hp: 1350
 
   Bonesetter_Medokvok:
-    id:            6866
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    orc
+    id:         6866
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: orc
     attributes:
       combat:
         skill: great_sword
@@ -209,11 +210,26 @@ templates:
         type: [scripted]
 
   Chest_OPlenty:
-    id:            6868
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6868
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -242,11 +258,11 @@ templates:
         hp: 2500000 # Capture needed
 
   Chlevnik:
-    id:            723
-    species:       behemoth
-    type:          [notorious, battlefield]
-    spell_list_id: 126
-    skill_list:    behemoth
+    id:         723
+    species:    behemoth
+    type:       [notorious, battlefield]
+    spells:     [meteor]
+    skill_list: behemoth
     attributes:
       combat:
         skill: great_axe
@@ -270,11 +286,26 @@ templates:
         hp: 60000
 
   Coffer_OPlenty:
-    id:            6869
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6869
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -303,11 +334,11 @@ templates:
         hp: 2500000 # Capture needed
 
   Compound_Eyes:
-    id:            773
-    species:       hecteye
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    hecteyes
+    id:         773
+    species:    hecteye
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -398,11 +429,11 @@ templates:
         type: [scripted]
 
   Darokbok_of_Clan_Reaper:
-    id:            919
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    orc
+    id:         919
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -475,10 +506,10 @@ templates:
         hp: 8250
 
   Dragonian_Minstrel:
-    id:            1101
-    species:       dragon
-    type:          [notorious, battlefield]
-    spell_list_id: 1
+    id:         1101
+    species:    dragon
+    type:       [notorious, battlefield]
+    spell_list: default_buff
     skills:
       - voidsong_1
       - thornsong_1
@@ -643,11 +674,11 @@ templates:
         hp: 5200
 
   Helltail_Harry:
-    id:            1923
-    species:       rabbit
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    rabbit
+    id:         1923
+    species:    rabbit
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -670,12 +701,12 @@ templates:
         mp: 3700
 
   Helltail_Harry_2:
-    id:            1923
-    display_name:  Helltail_Harry
-    species:       rabbit
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    rabbit
+    id:           1923
+    display_name: Helltail_Harry
+    species:      rabbit
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   rabbit
     attributes:
       combat:
         skill: scythe
@@ -718,11 +749,11 @@ templates:
         hp: 800
 
   Huntfly:
-    id:            2011
-    species:       fly
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    flame_skimmer
+    id:         2011
+    species:    fly
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: flame_skimmer
     attributes:
       combat:
         skill: dagger
@@ -746,11 +777,11 @@ templates:
         mp: 1500
 
   Invulnerable_Mazzgozz:
-    id:            2086
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    orc
+    id:         2086
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: great_sword
@@ -773,12 +804,12 @@ templates:
         mp: 4750
 
   Invulnerable_Mazzgozz_2:
-    id:            2086
-    display_name:  Invulnerable_Mazzgozz
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    orc
+    id:           2086
+    display_name: Invulnerable_Mazzgozz
+    species:      orc
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_pld
+    skill_list:   orc
     attributes:
       combat:
         skill: great_sword
@@ -823,11 +854,11 @@ templates:
         hp: 3675
 
   Keeneyed_Aufwuf:
-    id:            2202
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         2202
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -850,12 +881,12 @@ templates:
         mp: 4700
 
   Keeneyed_Aufwuf_2:
-    id:            2202
-    display_name:  Keeneyed_Aufwuf
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    orc
+    id:           2202
+    display_name: Keeneyed_Aufwuf
+    species:      orc
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   orc
     attributes:
       combat:
         skill: axe
@@ -926,12 +957,12 @@ templates:
         type: [scripted]
 
   Maat_blm:
-    id:            4836
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    maat
+    id:           4836
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   maat
     attributes:
       combat:
         skill: staff
@@ -1097,11 +1128,11 @@ templates:
         type: [scripted]
 
   Orcish_Onager:
-    id:            3026
-    species:       orcish_warmachine
-    type:          [notorious, battlefield]
-    spell_list_id: 71
-    skill_list:    orcish_warmachine
+    id:         3026
+    species:    orcish_warmachine
+    type:       [notorious, battlefield]
+    spells:     [bindga]
+    skill_list: orcish_warmachine
     attributes:
       speed: 120
       combat:
@@ -1146,11 +1177,11 @@ templates:
         hp: 750
 
   Pilwiz:
-    id:            3136
-    species:       beetle
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    beetle
+    id:         3136
+    species:    beetle
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: beetle
     attributes:
       combat:
         skill: sword
@@ -1220,11 +1251,11 @@ templates:
         hp: 750
 
   Sobbing_Eyes:
-    id:            3693
-    species:       hecteye
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    sobbing_eyes
+    id:         3693
+    species:    hecteye
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: sobbing_eyes
     attributes:
       combat:
         skill: staff
@@ -1247,11 +1278,11 @@ templates:
         mp: 2500
 
   Spotter:
-    id:            3740
-    species:       ahriman
-    type:          [notorious, battlefield]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3740
+    species:    ahriman
+    type:       [notorious, battlefield]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -1270,11 +1301,11 @@ templates:
         type: [scripted]
 
   Undefeatable_Sappdapp:
-    id:            4097
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    orc
+    id:         4097
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1297,12 +1328,12 @@ templates:
         mp: 4300
 
   Undefeatable_Sappdapp_2:
-    id:            4097
-    display_name:  Undefeatable_Sappdapp
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    orc
+    id:           4097
+    display_name: Undefeatable_Sappdapp
+    species:      orc
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_drk
+    skill_list:   orc
     attributes:
       combat:
         skill: axe

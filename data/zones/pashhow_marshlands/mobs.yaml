@@ -3,11 +3,11 @@
 templates:
 
   Ballistosporer:
-    id:            331
-    species:       funguar
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    funguar
+    id:         331
+    species:    funguar
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: funguar
     attributes:
       combat:
         skill: staff
@@ -245,11 +245,11 @@ templates:
           item:   carbuncles_ruby
 
   BoWho_Warmonger:
-    id:            519
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_2
+    id:         519
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_2
     attributes:
       combat:
         skill: sword
@@ -354,10 +354,10 @@ templates:
         revival_tree_root: 0
 
   Bogy:
-    id:            485
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         485
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -387,10 +387,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Brass_Quadav:
-    id:            525
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         525
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -422,11 +422,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Brass_Quadav_2:
-    id:            525
-    display_name:  Brass_Quadav
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:           525
+    display_name: Brass_Quadav
+    species:      quadav
+    spell_list:   beastmen_drk
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -452,11 +452,11 @@ templates:
           item:   mannequin_feet
 
   Brass_Quadav_3:
-    id:            525
-    display_name:  Brass_Quadav
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:           525
+    display_name: Brass_Quadav
+    species:      quadav
+    spell_list:   beastmen_drk
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -514,11 +514,11 @@ templates:
         crawler_egg:             0
 
   Cobalt_Quadav:
-    id:            753
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         753
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -787,10 +787,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -823,10 +823,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -910,10 +910,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tinkerer:
-    id:            1738
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1738
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1000,10 +1000,10 @@ templates:
         bag_of_tree_cuttings:  0
 
   Greater_Quadav:
-    id:            1808
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         1808
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1033,11 +1033,16 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Ground_Guzzler:
-    id:            7001
-    species:       worm
-    type:          [notorious]
-    spell_list_id: 436
-    skill_list:    worm
+    id:      7001
+    species: worm
+    type:    [notorious]
+    spells:
+      stoneskin:   {min_level: 68}
+      stonega_iii: {min_level: 63}
+      quake:       {min_level: 54}
+      rasp:        {min_level: 18}
+      bind:        {min_level:  7}
+    skill_list: worm
     attributes:
       combat:
         skill: staff
@@ -1054,10 +1059,10 @@ templates:
     content: wotg
 
   Heliodor_Quadav:
-    id:            1917
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         1917
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1105,11 +1110,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -1128,11 +1133,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1172,11 +1177,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1237,11 +1242,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1431,11 +1436,11 @@ templates:
         agaricus_mushroom: 0
 
   Metaquadav_Black_Mage:
-    id:            2636
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         2636
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -1461,11 +1466,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Dark_Knight:
-    id:            2637
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         2637
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1491,11 +1496,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Paladin:
-    id:            2638
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2638
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: hand_to_hand
@@ -1521,11 +1526,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Red_Mage:
-    id:            2639
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         2639
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -1607,11 +1612,11 @@ templates:
         type: [scripted]
 
   Metaquadav_White_Mage:
-    id:            2642
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         2642
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1637,11 +1642,11 @@ templates:
         type: [scripted]
 
   Murk-veined_Baneberry:
-    id:            5312
-    species:       wantonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         5312
+    species:    wantonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1797,10 +1802,10 @@ templates:
           item:   mannequin_feet
 
   Onyx_Quadav:
-    id:            2986
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         2986
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1830,11 +1835,11 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Onyx_Quadav_2:
-    id:            2986
-    display_name:  Onyx_Quadav
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:           2986
+    display_name: Onyx_Quadav
+    species:      quadav
+    spell_list:   beastmen_rdm
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1864,10 +1869,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Sapphirine_Quadav:
-    id:            3464
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3464
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1921,11 +1926,24 @@ templates:
     content: wotg
 
   Shoggoth:
-    id:            7003
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 437
-    skill_list:    hecteyes
+    id:      7003
+    species: hecteye
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - sleepga_ii
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -1979,10 +1997,10 @@ templates:
         crab_shell:              0
 
   Sprite:
-    id:            3745
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3745
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -2149,9 +2167,9 @@ templates:
         vial_of_bird_blood:     0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -2181,11 +2199,11 @@ templates:
           item:   lightning_cluster
 
   Toxic_Tamlyn:
-    id:            6831
-    species:       morbol
-    type:          [notorious]
-    spell_list_id: 500
-    skill_list:    morbol
+    id:         6831
+    species:    morbol
+    type:       [notorious]
+    spells:     [bio_ii]
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe
@@ -2214,10 +2232,10 @@ templates:
     content: wotg
 
   Veteran_Quadav:
-    id:            4226
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         4226
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -2247,9 +2265,9 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -2314,12 +2332,23 @@ templates:
         pot_of_honey:  0
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe
@@ -2466,10 +2495,10 @@ templates:
     content: wotg
 
   Zombie_blm:
-    id:            6574
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6574
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

@@ -3,11 +3,11 @@
 templates:
 
   Arch_Overlord_Tombstone:
-    id:            6087
-    species:       orc_statue
-    type:          [notorious]
-    spell_list_id: 49
-    skill_list:    dynamis_statue_orc
+    id:         6087
+    species:    orc_statue
+    type:       [notorious]
+    spells:     [sleepga, paralyga, bindga, graviga, death]
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -57,11 +57,11 @@ templates:
           item:   ordelle_bronzepiece
 
   Battlechoir_Gitchfotch:
-    id:            363
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    dynamis_orc_nm
+    id:         363
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -84,11 +84,11 @@ templates:
         hp: 8000
 
   Bladeburner_Rokgevok:
-    id:            6081
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_orc_nm
+    id:         6081
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -131,11 +131,11 @@ templates:
           one_of: [argute_bracers, pantin_babouches, mirage_bazubands, commodore_trews]
 
   Bloodfist_Voshgrosh:
-    id:            6084
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    dynamis_orc_nm
+    id:         6084
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -202,11 +202,11 @@ templates:
         type: [scripted]
 
   Kratzvatzs_Hecteyes:
-    id:            6083
-    species:       hecteye
-    type:          [called]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         6083
+    species:    hecteye
+    type:       [called]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -235,11 +235,11 @@ templates:
         chr: a
 
   Overlords_Tombstone:
-    id:            3076
-    species:       orc_statue
-    type:          [notorious]
-    spell_list_id: 49
-    skill_list:    dynamis_statue_orc
+    id:         3076
+    species:    orc_statue
+    type:       [notorious]
+    spells:     [sleepga, paralyga, bindga, graviga, death]
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -288,11 +288,11 @@ templates:
           item:   montiont_silverpiece
 
   Reapertongue_Gadgquok:
-    id:            3340
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 141
-    skill_list:    dynamis_orc_nm
+    id:         3340
+    species:    dynamis_orc
+    type:       [notorious]
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -335,10 +335,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Serjeant_Tombstone:
-    id:            3548
-    species:       orc_statue
-    spell_list_id: 21
-    skill_list:    dynamis_statue_orc
+    id:         3548
+    species:    orc_statue
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: staff
@@ -373,11 +373,11 @@ templates:
           item:   ordelle_bronzepiece
 
   Soulsender_Fugbrag:
-    id:            3705
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    dynamis_orc_nm
+    id:         3705
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: great_sword
@@ -400,11 +400,11 @@ templates:
         hp: 8000
 
   Spellspear_Djokvukk:
-    id:            6085
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_orc_drg_nm
+    id:         6085
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_orc_drg_nm
     attributes:
       combat:
         skill: polearm
@@ -447,11 +447,11 @@ templates:
           one_of: [argute_bracers, pantin_babouches, mirage_bazubands, commodore_trews]
 
   Steelshank_Kratzvatz:
-    id:            6082
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    dynamis_orc_nm
+    id:         6082
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: polearm
@@ -494,10 +494,10 @@ templates:
           one_of: [argute_bracers, pantin_babouches, mirage_bazubands, commodore_trews]
 
   Vanguard_Amputator:
-    id:            4135
-    species:       dynamis_orc
-    spell_list_id: 20
-    skill_list:    dynamis_orc
+    id:         4135
+    species:    dynamis_orc
+    spell_list: beastmen_whm
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -535,11 +535,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Amputator_2:
-    id:            4135
-    display_name:  Vanguard_Amputator
-    species:       dynamis_orc
-    spell_list_id: 20
-    skill_list:    dynamis_orc
+    id:           4135
+    display_name: Vanguard_Amputator
+    species:      dynamis_orc
+    spell_list:   beastmen_whm
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -577,10 +577,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Backstabber:
-    id:            4138
-    species:       dynamis_orc
-    spell_list_id: 7
-    skill_list:    dynamis_orc
+    id:         4138
+    species:    dynamis_orc
+    spell_list: beastmen_nin
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: katana
@@ -620,11 +620,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Backstabber_2:
-    id:            4138
-    display_name:  Vanguard_Backstabber
-    species:       dynamis_orc
-    spell_list_id: 7
-    skill_list:    dynamis_orc
+    id:           4138
+    display_name: Vanguard_Backstabber
+    species:      dynamis_orc
+    spell_list:   beastmen_nin
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: katana
@@ -666,10 +666,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Bugler:
-    id:            4140
-    species:       dynamis_orc
-    spell_list_id: 6
-    skill_list:    dynamis_orc
+    id:         4140
+    species:    dynamis_orc
+    spell_list: beastmen_brd
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: club
@@ -709,11 +709,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Bugler_2:
-    id:            4140
-    display_name:  Vanguard_Bugler
-    species:       dynamis_orc
-    spell_list_id: 6
-    skill_list:    dynamis_orc
+    id:           4140
+    display_name: Vanguard_Bugler
+    species:      dynamis_orc
+    spell_list:   beastmen_brd
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: club
@@ -755,10 +755,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Dollmaster:
-    id:            4144
-    species:       dynamis_orc
-    spell_list_id: 141
-    skill_list:    dynamis_orc
+    id:         4144
+    species:    dynamis_orc
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: club
@@ -796,11 +796,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Dollmaster_2:
-    id:            4144
-    display_name:  Vanguard_Dollmaster
-    species:       dynamis_orc
-    spell_list_id: 141
-    skill_list:    dynamis_orc
+    id:           4144
+    display_name: Vanguard_Dollmaster
+    species:      dynamis_orc
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: club
@@ -1263,10 +1263,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Mesmerizer:
-    id:            4162
-    species:       dynamis_orc
-    spell_list_id: 21
-    skill_list:    dynamis_orc
+    id:         4162
+    species:    dynamis_orc
+    spell_list: beastmen_blm
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1304,11 +1304,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Mesmerizer_2:
-    id:            4162
-    display_name:  Vanguard_Mesmerizer
-    species:       dynamis_orc
-    spell_list_id: 21
-    skill_list:    dynamis_orc
+    id:           4162
+    display_name: Vanguard_Mesmerizer
+    species:      dynamis_orc
+    spell_list:   beastmen_blm
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1348,10 +1348,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Neckchopper:
-    id:            4165
-    species:       dynamis_orc
-    spell_list_id: 5
-    skill_list:    dynamis_orc
+    id:         4165
+    species:    dynamis_orc
+    spell_list: beastmen_drk
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1391,11 +1391,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Neckchopper_2:
-    id:            4165
-    display_name:  Vanguard_Neckchopper
-    species:       dynamis_orc
-    spell_list_id: 5
-    skill_list:    dynamis_orc
+    id:           4165
+    display_name: Vanguard_Neckchopper
+    species:      dynamis_orc
+    spell_list:   beastmen_drk
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: axe
@@ -1587,10 +1587,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Trooper:
-    id:            4193
-    species:       dynamis_orc
-    spell_list_id: 4
-    skill_list:    dynamis_orc
+    id:         4193
+    species:    dynamis_orc
+    spell_list: beastmen_pld
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: polearm
@@ -1630,11 +1630,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Trooper_2:
-    id:            4193
-    display_name:  Vanguard_Trooper
-    species:       dynamis_orc
-    spell_list_id: 4
-    skill_list:    dynamis_orc
+    id:           4193
+    display_name: Vanguard_Trooper
+    species:      dynamis_orc
+    spell_list:   beastmen_pld
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: polearm
@@ -1676,10 +1676,10 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Vexer:
-    id:            4195
-    species:       dynamis_orc
-    spell_list_id: 3
-    skill_list:    dynamis_orc
+    id:         4195
+    species:    dynamis_orc
+    spell_list: beastmen_rdm
+    skill_list: dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1719,11 +1719,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Vanguard_Vexer_2:
-    id:            4195
-    display_name:  Vanguard_Vexer
-    species:       dynamis_orc
-    spell_list_id: 3
-    skill_list:    dynamis_orc
+    id:           4195
+    display_name: Vanguard_Vexer
+    species:      dynamis_orc
+    spell_list:   beastmen_rdm
+    skill_list:   dynamis_orc
     attributes:
       combat:
         skill: staff
@@ -1776,11 +1776,11 @@ templates:
         hp: 2400
 
   Vanguards_Hecteyes:
-    id:            4187
-    species:       hecteye
-    type:          [called]
-    spell_list_id: 51
-    skill_list:    hecteyes
+    id:         4187
+    species:    hecteye
+    type:       [called]
+    spells:     [dispelga]
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -1839,11 +1839,11 @@ templates:
         hp: 2400
 
   Voidstreaker_Butchnotch:
-    id:            4243
-    species:       dynamis_orc
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    dynamis_orc_nm
+    id:         4243
+    species:    dynamis_orc
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: dynamis_orc_nm
     attributes:
       combat:
         skill: katana
@@ -1886,11 +1886,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Warchief_Tombstone:
-    id:            4289
-    species:       orc_statue
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    dynamis_statue_orc
+    id:         4289
+    species:    orc_statue
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club

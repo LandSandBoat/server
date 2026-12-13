@@ -108,7 +108,7 @@ struct TrustData
     uint16 m_MobSkillList{};
 
     // magic stuff
-    uint16 spellList{};
+    xi::MobSpellList spellList{};
 
     // resists
     int16 slash_sdt{};
@@ -264,7 +264,7 @@ void BuildTrustData(uint32 TrustID)
             data->m_Species = rset->get<uint16>("speciesid");
             data->mJob      = rset->get<uint8>("mJob");
             data->sJob      = rset->get<uint8>("sJob");
-            data->spellList = rset->get<uint16>("spellList");
+            data->spellList = rset->get<xi::MobSpellList>("spellList");
 
             data->cmbSkill   = rset->get<uint8>("cmbSkill");
             data->cmbDelay   = rset->get<uint16>("cmbDelay");

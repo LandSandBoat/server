@@ -3,12 +3,12 @@
 templates:
 
   Diabolos_DN:
-    id:            1027
-    display_name:  Diabolos
-    species:       diabolos
-    type:          [notorious, battlefield]
-    spell_list_id: 115
-    skill_list:    diabolos
+    id:           1027
+    display_name: Diabolos
+    species:      diabolos
+    type:         [notorious, battlefield]
+    spells:       [bio_ii, drain, aspir, blind, sleep_ii, sleepga]
+    skill_list:   diabolos
     attributes:
       combat:
         skill: staff
@@ -32,12 +32,12 @@ templates:
         mp: 5900
 
   Diabolos_WD:
-    id:            5186
-    display_name:  Diabolos
-    species:       diabolos
-    type:          [notorious, battlefield]
-    spell_list_id: 149
-    skill_list:    diabolos
+    id:           5186
+    display_name: Diabolos
+    species:      diabolos
+    type:         [notorious, battlefield]
+    spells:       [drain, aspir, sleepga_ii, dispelga]
+    skill_list:   diabolos
     attributes:
       combat:
         skill: staff
@@ -60,12 +60,12 @@ templates:
         hp: 9100
 
   Diabolos_WD_2:
-    id:            5186
-    display_name:  Diabolos
-    species:       diabolos
-    type:          [notorious, battlefield]
-    spell_list_id: 149
-    skill_list:    diabolos
+    id:           5186
+    display_name: Diabolos
+    species:      diabolos
+    type:         [notorious, battlefield]
+    spells:       [drain, aspir, sleepga_ii, dispelga]
+    skill_list:   diabolos
     attributes:
       combat:
         skill: staff
@@ -137,11 +137,11 @@ templates:
         hp: 950
 
   Pasuk:
-    id:            3104
-    species:       diremite
-    type:          [battlefield]
-    spell_list_id: 110
-    skill_list:    diremite
+    id:         3104
+    species:    diremite
+    type:       [battlefield]
+    spells:     [drain, aspir]
+    skill_list: diremite
     attributes:
       combat:
         skill: axe

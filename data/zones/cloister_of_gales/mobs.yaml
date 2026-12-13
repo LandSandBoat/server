@@ -3,12 +3,12 @@
 templates:
 
   Air_Elemental_T:
-    id:            6139
-    display_name:  Air_Elemental
-    species:       air_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 12
+    id:           6139
+    display_name: Air_Elemental
+    species:      air_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_air
     attributes:
       combat:
         skill: staff
@@ -225,11 +225,11 @@ templates:
         hp: 25000
 
   Ogmios:
-    id:            2951
-    species:       manticore
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    manticore
+    id:         2951
+    species:    manticore
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe

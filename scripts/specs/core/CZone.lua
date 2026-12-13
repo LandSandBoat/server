@@ -148,7 +148,7 @@ end
 ---@field maxLevel? integer              # (MOB) Maximum level override. Default: Uses Group ID Data
 ---@field dropId? integer                # (MOB) Drop table ID override. Default: Uses Group ID Data
 ---@field skillList? integer             # (MOB) Mob skill list ID override. Default: Uses Group ID Data
----@field spellList? integer             # (MOB) Spell list ID override. Default: Uses Group ID Data
+---@field spellList? xi.mobSpellList      # (MOB) Spell list ID override. Default: Uses Group ID Data
 ---@field respawn? integer               # (MOB) Respawn time in seconds. 0 = no respawn.
 ---@field spawnType? integer             # (MOB) Spawn type flags.
 ---@field modelSize? integer             # (MOB) Model size override. Default: Uses Pool ID Data

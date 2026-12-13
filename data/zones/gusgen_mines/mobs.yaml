@@ -32,10 +32,10 @@ templates:
     content: abyssea
 
   Accursed_Sorcerer:
-    id:            6537
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6537
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -61,11 +61,11 @@ templates:
     content: abyssea
 
   Amphisbaena:
-    id:            113
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         113
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -125,11 +125,11 @@ templates:
         hp: 2550
 
   Asphyxiated_Amsel:
-    id:            267
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         267
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -189,10 +189,10 @@ templates:
         revival_tree_root: 0
 
   Banshee_GM:
-    id:            6502
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6502
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -253,10 +253,10 @@ templates:
           item:   handful_of_pugil_scales
 
   Bogy:
-    id:            485
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         485
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -285,11 +285,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Burned_Bergmann:
-    id:            585
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         585
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -321,11 +321,11 @@ templates:
       steal: square_of_cotton_cloth
 
   Crushed_Krause:
-    id:            845
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         845
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -357,9 +357,9 @@ templates:
       steal: square_of_cotton_cloth
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -391,11 +391,11 @@ templates:
           item:   gusgen_chest_key
 
   Earth_Elemental_SA:
-    id:            5530
-    display_name:  Earth_Elemental
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 13
+    id:           5530
+    display_name: Earth_Elemental
+    species:      earth_elemental
+    type:         [notorious]
+    spell_list:   elemental_earth
     attributes:
       combat:
         skill: staff
@@ -544,10 +544,10 @@ templates:
         insect_wing: 0
 
   Ghast_blm_GM:
-    id:            6550
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6550
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -576,10 +576,10 @@ templates:
         bone_chip: 0
 
   Ghoul_blm_GM:
-    id:            6552
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6552
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -726,11 +726,11 @@ templates:
         vial_of_slime_oil: 0
 
   Juggler_Hecatomb:
-    id:            2165
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         2165
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -917,11 +917,11 @@ templates:
         vial_of_slime_oil: 0
 
   Ore_Eater:
-    id:            3050
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3050
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1002,11 +1002,11 @@ templates:
         hp: 700
 
   Pulverized_Pfeffer:
-    id:            3226
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3226
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1067,11 +1067,11 @@ templates:
         vial_of_slime_oil: 0
 
   Rockmill:
-    id:            6416
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         6416
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1157,11 +1157,11 @@ templates:
         bone_chip: 0
 
   Smothered_Schmidt:
-    id:            3680
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3680
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1218,9 +1218,9 @@ templates:
         pinch_of_bomb_ash: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1252,11 +1252,11 @@ templates:
           item:   gusgen_chest_key
 
   Wandering_Ghost:
-    id:            4284
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         4284
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1311,10 +1311,10 @@ templates:
         bone_chip: 0
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1389,11 +1389,11 @@ templates:
         bone_chip: 0
 
   Wounded_Wurfel:
-    id:            4378
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         4378
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff

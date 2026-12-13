@@ -26,12 +26,12 @@ templates:
         hp: 1960
 
   Ice_Elemental_T:
-    id:            6138
-    display_name:  Ice_Elemental
-    species:       ice_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 14
+    id:           6138
+    display_name: Ice_Elemental
+    species:      ice_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_ice
     attributes:
       combat:
         skill: staff

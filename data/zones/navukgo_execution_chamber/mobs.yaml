@@ -31,11 +31,11 @@ templates:
         type: [scripted]
 
   Hilltroll_Elite_Guard:
-    id:            7594
-    species:       heavy_troll
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         7594
+    species:    heavy_troll
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -56,11 +56,11 @@ templates:
         type: [scripted]
 
   Immortal_Flan:
-    id:            2063
-    species:       flan
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         2063
+    species:    flan
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -86,10 +86,10 @@ templates:
         mp: 4200
 
   Karababa:
-    id:            2189
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 2
+    id:         2189
+    species:    tarutaru
+    type:       [battlefield]
+    spell_list: default_no_buff
     attributes:
       jobs: [blm, blm]
       render:
@@ -137,11 +137,11 @@ templates:
         type: [scripted]
 
   Pudding_Master:
-    id:            3219
-    species:       flan
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    flan
+    id:         3219
+    species:    flan
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: scythe
@@ -181,10 +181,25 @@ templates:
         hp: 1900
 
   Two-faced_Flan:
-    id:            4058
-    species:       flan
-    type:          [notorious, battlefield]
-    spell_list_id: 507
+    id:      4058
+    species: flan
+    type:    [notorious, battlefield]
+    # Two-faced Flan from Happy Caster ISNM3000
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - sleepga_ii
+      - bindga
     skills:
       - amplification
       - boiling_point
@@ -217,11 +232,11 @@ templates:
         mp: 20000
 
   Valkeng:
-    id:            4123
-    species:       automaton
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    automaton_harlequin
+    id:         4123
+    species:    automaton
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: automaton_harlequin
     attributes:
       combat:
         skill: axe

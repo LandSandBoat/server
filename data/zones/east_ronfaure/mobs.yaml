@@ -3,12 +3,12 @@
 templates:
 
   Bigmouth_Billy:
-    id:            414
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         414
+    species:    worm
+    type:       [notorious]
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -201,11 +201,11 @@ templates:
     content: wotg
 
   Carrion_Worm:
-    id:            656
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         656
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -335,10 +335,10 @@ templates:
         bat_wing: 0
 
   Enchanted_Bones_blm:
-    id:            1214
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1214
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -470,11 +470,11 @@ templates:
         slice_of_hare_meat: 0
 
   Gawky_Gawain:
-    id:            1479
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    beetle
+    id:         1479
+    species:    beetle
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: beetle
     attributes:
       combat:
         skill: great_sword
@@ -607,10 +607,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Weaver:
-    id:            1744
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1744
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -650,12 +650,12 @@ templates:
         goblin_mushpot:            0
 
   Hugemaw_Harold:
-    id:            4850
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4850
+    species:    worm
+    type:       [notorious]
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -933,10 +933,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Mesmerizer:
-    id:            3022
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3022
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -965,10 +965,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Pixie:
-    id:            3148
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3148
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1068,10 +1068,10 @@ templates:
         handful_of_fish_scales:  0
 
   Pyracmon:
-    id:            3241
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3241
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       render:
         look:
@@ -1142,11 +1142,11 @@ templates:
     content: wotg
 
   Sarimanok:
-    id:            5165
-    species:       puk
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    puk
+    id:         5165
+    species:    puk
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: puk
     attributes:
       combat:
         skill: dagger
@@ -1277,11 +1277,11 @@ templates:
         revival_tree_root: 0
 
   Tunnel_Worm:
-    id:            4053
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4053
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1403,12 +1403,23 @@ templates:
     content: wotg
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe

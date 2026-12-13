@@ -222,9 +222,9 @@ templates:
           item:   nanban_kariginu
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -429,10 +429,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -506,10 +506,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -654,10 +654,10 @@ templates:
         handful_of_fish_scales:  0
 
   Hoar-knuckled_Rimberry:
-    id:            5857
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 238
+    id:      5857
+    species: tonberry
+    type:    [notorious]
+    spells:  [hyoton_ni, jubaku_ni]
     attributes:
       combat:
         skill: hand_to_hand
@@ -705,11 +705,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -728,11 +728,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -772,11 +772,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -837,11 +837,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -885,11 +885,11 @@ templates:
         hp: 6100
 
   Kappa_Biwa:
-    id:            2187
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    sahagin
+    id:         2187
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -910,11 +910,11 @@ templates:
         hp: 5200
 
   Kappa_Bonze:
-    id:            2188
-    species:       yellow_sahagin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    sahagin
+    id:         2188
+    species:    yellow_sahagin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -1014,11 +1014,11 @@ templates:
         slice_of_coeurl_meat: 0
 
   Noctonberry_Black_Mage:
-    id:            2899
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         2899
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1037,11 +1037,11 @@ templates:
         type: [scripted]
 
   Noctonberry_Ninja:
-    id:            2900
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         2900
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1060,11 +1060,11 @@ templates:
         type: [scripted]
 
   Noctonberry_Summoner:
-    id:            2901
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         2901
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1163,10 +1163,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Tonberry_Chopper:
-    id:            3950
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3950
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1268,10 +1268,10 @@ templates:
           item:   mannequin_feet
 
   Tonberry_Decimator:
-    id:            3954
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3954
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1294,10 +1294,10 @@ templates:
           item:   mannequin_feet
 
   Tonberry_Harasser:
-    id:            3956
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3956
+    species:    tonberry
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1331,11 +1331,11 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Harasser_2:
-    id:            3956
-    display_name:  Tonberry_Harasser
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:           3956
+    display_name: Tonberry_Harasser
+    species:      tonberry
+    spells:       [fire_spirit, water_spirit, light_spirit]
+    skill_list:   tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1369,10 +1369,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Hexer:
-    id:            3958
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3958
+    species:    tonberry
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1406,11 +1406,11 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Hexer_2:
-    id:            3958
-    display_name:  Tonberry_Hexer
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:           3958
+    display_name: Tonberry_Hexer
+    species:      tonberry
+    spell_list:   beastmen_blm
+    skill_list:   tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1435,11 +1435,11 @@ templates:
           item:   mannequin_feet
 
   Tonberry_Hexer_3:
-    id:            3958
-    display_name:  Tonberry_Hexer
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:           3958
+    display_name: Tonberry_Hexer
+    species:      tonberry
+    spell_list:   beastmen_blm
+    skill_list:   tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1473,10 +1473,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Jinxer:
-    id:            3960
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3960
+    species:    tonberry
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1568,10 +1568,10 @@ templates:
         type: [scripted]
 
   Tonberrys_Elemental:
-    id:            3971
-    species:       fire_elemental
-    type:          [called]
-    spell_list_id: 21
+    id:         3971
+    species:    fire_elemental
+    type:       [called]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1616,9 +1616,9 @@ templates:
         handful_of_fish_scales:  0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

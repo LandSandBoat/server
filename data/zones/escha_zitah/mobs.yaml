@@ -43,11 +43,11 @@ templates:
         type: [scripted]
 
   Alpluachra:
-    id:            5711
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    pixie
+    id:         5711
+    species:    pixie
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: pixie
     attributes:
       jobs: [blm, blm]
       resists:
@@ -71,11 +71,11 @@ templates:
         type: [scripted]
 
   Angrboda:
-    id:            5703
-    species:       red_golems
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    golem
+    id:         5703
+    species:    red_golems
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -97,11 +97,11 @@ templates:
         mp: 99999
 
   Azi_Dahaka:
-    id:            5699
-    species:       orange_wyrm
-    type:          [notorious]
-    spell_list_id: 78
-    skill_list:    tiamat_wyrm
+    id:         5699
+    species:    orange_wyrm
+    type:       [notorious]
+    spells:     [firaga_iii, blaze_spikes]
+    skill_list: tiamat_wyrm
     attributes:
       combat:
         skill:    scythe
@@ -127,11 +127,11 @@ templates:
         mp:  99999
 
   Azi_Dahakas_Dragon:
-    id:            5700
-    species:       dragon
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    dragon
+    id:         5700
+    species:    dragon
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: dragon
     attributes:
       combat:
         skill: staff
@@ -213,10 +213,10 @@ templates:
         type: [scripted]
 
   Bucca:
-    id:            5710
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 21
+    id:         5710
+    species:    pixie
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -302,10 +302,10 @@ templates:
         respawn: 300
 
   Eschan_Corse:
-    id:            6482
-    species:       corse
-    spell_list_id: 28
-    skill_list:    corse
+    id:         6482
+    species:    corse
+    spell_list: undead
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -514,10 +514,10 @@ templates:
         respawn: 300
 
   Eschan_Sorcerer:
-    id:            6569
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6569
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -634,11 +634,11 @@ templates:
         mp: 9999
 
   Eschan_Worm:
-    id:            5538
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         5538
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -724,11 +724,11 @@ templates:
         type: [scripted]
 
   Gestalt:
-    id:            5702
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         5702
+    species:    hecteye
+    type:       [notorious]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -772,12 +772,12 @@ templates:
         type: [scripted]
 
   Hugemaw_Harold:
-    id:            4850
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4850
+    species:    worm
+    type:       [notorious]
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -930,11 +930,11 @@ templates:
         type: [scripted]
 
   Muut:
-    id:            6816
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         6816
+    species:    corse
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -980,11 +980,11 @@ templates:
         type: [scripted]
 
   Muuts_Sacrifice:
-    id:            5723
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    skeleton
+    id:         5723
+    species:    skeleton
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -1030,11 +1030,11 @@ templates:
         type: [scripted]
 
   Pazuzu:
-    id:            5712
-    species:       gallu
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    gallu
+    id:         5712
+    species:    gallu
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: gallu
     attributes:
       combat:
         skill: staff
@@ -1107,11 +1107,11 @@ templates:
         type: [scripted]
 
   Revetaur:
-    id:            5705
-    species:       taurus
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tauri
+    id:         5705
+    species:    taurus
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tauri
     attributes:
       combat:
         skill: staff
@@ -1203,11 +1203,11 @@ templates:
         type: [scripted]
 
   Tangata_Manu:
-    id:            5619
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5619
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1357,11 +1357,11 @@ templates:
         type: [scripted]
 
   Wepwawet:
-    id:            5616
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    cerberus
+    id:         5616
+    species:    cerberus
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: cerberus
     attributes:
       combat:
         skill: scythe

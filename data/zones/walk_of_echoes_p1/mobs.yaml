@@ -1447,12 +1447,12 @@ templates:
         type: [scripted]
 
   Alexander_NP:
-    id:            82
-    display_name:  Alexander
-    species:       alexander
-    type:          [notorious, event]
-    spell_list_id: 214
-    skill_list:    alexander
+    id:           82
+    display_name: Alexander
+    species:      alexander
+    type:         [notorious, event]
+    spell_list:   alexander_np
+    skill_list:   alexander
     attributes:
       combat:
         skill: club
@@ -4597,10 +4597,10 @@ templates:
         type: [scripted]
 
   Odin_Prime:
-    id:            6961
-    species:       odin
-    type:          [notorious, battlefield]
-    spell_list_id: 5
+    id:         6961
+    species:    odin
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: hand_to_hand

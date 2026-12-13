@@ -154,11 +154,11 @@ templates:
           item:   archaic_mirror
 
   Big_Bomb:
-    id:            416
-    species:       bomb
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    bomb_grow
+    id:         416
+    species:    bomb
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: bomb_grow
     attributes:
       combat:
         skill: staff
@@ -185,10 +185,10 @@ templates:
       steal: bomb_arm
 
   Black_Pudding:
-    id:            437
-    species:       flan
-    spell_list_id: 21
-    skill_list:    flan
+    id:         437
+    species:    flan
+    spell_list: beastmen_blm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -216,10 +216,10 @@ templates:
         chunk_of_flan_meat: 0
 
   Chiliarch_Gordarvor:
-    id:            718
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    troll
+    id:         718
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: troll
     attributes:
       combat:
         skill: dagger
@@ -297,11 +297,11 @@ templates:
         respawn: 960
 
   Dextrose:
-    id:            1020
-    species:       gold_flan
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dextrose
+    id:         1020
+    species:    gold_flan
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dextrose
     attributes:
       combat:
         skill: staff
@@ -369,9 +369,9 @@ templates:
           item:   troll_pauldron
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -401,10 +401,10 @@ templates:
           item:   earth_cluster
 
   Ebony_Pudding:
-    id:            1170
-    species:       flan
-    spell_list_id: 430
-    skill_list:    flan
+    id:         1170
+    species:    flan
+    spell_list: ebony_pudding
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -462,9 +462,9 @@ templates:
           item:   troll_pauldron
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -525,10 +525,10 @@ templates:
     content: wotg
 
   Friars_Lantern:
-    id:            1426
-    species:       bomb
-    spell_list_id: 17
-    skill_list:    bomb
+    id:         1426
+    species:    bomb
+    spell_list: elemental_fire
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -556,10 +556,17 @@ templates:
         pinch_of_bomb_ash: 0
 
   Friars_Lantern_Grow:
-    id:            6587
-    species:       bomb
-    spell_list_id: 295
-    skill_list:    bomb_grow
+    id:      6587
+    species: bomb
+    # Bomb_Queen / Big Bomb / Friars Lantern
+    spells:
+      enfire:       {min_level: 24}
+      fire_iv:      {min_level: 73, max_level: 85}
+      firaga_iii:   {min_level: 69}
+      flare:        {min_level: 60}
+      burn:         {min_level: 24}
+      blaze_spikes: {min_level: 10}
+    skill_list: bomb_grow
     attributes:
       combat:
         skill: club
@@ -642,10 +649,10 @@ templates:
         type: [scripted]
 
   Hetairoi_Zarwarkur:
-    id:            1938
-    species:       heavy_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         1938
+    species:    heavy_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -663,11 +670,11 @@ templates:
         type: [scripted]
 
   Hilltroll_Elite_Guard:
-    id:            1947
-    species:       heavy_troll
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         1947
+    species:    heavy_troll
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -688,10 +695,10 @@ templates:
         type: [scripted]
 
   Hilltroll_Mirror_Guard:
-    id:            1948
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         1948
+    species:    light_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -712,11 +719,11 @@ templates:
         type: [scripted]
 
   Kirlirger_the_Abhorrent:
-    id:            2267
-    species:       heavy_troll
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    troll
+    id:         2267
+    species:    heavy_troll
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -777,10 +784,10 @@ templates:
         crawler_egg:             0
 
   Moblin_Billionaire:
-    id:            2686
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2686
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -812,10 +819,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Millionaire:
-    id:            2697
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2697
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_axe
@@ -849,11 +856,11 @@ templates:
         goblin_mushpot:            0
 
   Mythril_Mouth_Monamaq:
-    id:            2794
-    species:       moblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2794
+    species:    moblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -1024,11 +1031,11 @@ templates:
         type: [scripted]
 
   Reacton:
-    id:            3339
-    species:       bomb
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    reacton
+    id:         3339
+    species:    bomb
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: reacton
     attributes:
       combat:
         skill: staff
@@ -1096,10 +1103,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Cameist:
-    id:            4010
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         4010
+    species:    light_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -1165,11 +1172,11 @@ templates:
         jadagna_-1: 0
 
   Troll_Cuirasser_H:
-    id:            4013
-    display_name:  Troll_Cuirasser
-    species:       heavy_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:           4013
+    display_name: Troll_Cuirasser
+    species:      heavy_troll
+    spell_list:   beastmen_rdm
+    skill_list:   troll
     attributes:
       combat:
         skill: great_sword
@@ -1233,10 +1240,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Gemologist:
-    id:            4017
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         4017
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1333,10 +1340,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Lapidarist:
-    id:            4022
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:         4022
+    species:    heavy_troll
+    spell_list: beastmen_drk
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -1401,10 +1408,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Mythril_Guard:
-    id:            4024
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:         4024
+    species:    heavy_troll
+    spell_list: beastmen_drk
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -1522,10 +1529,10 @@ templates:
         jadagna_-1: 0
 
   Troll_Targeteer:
-    id:            4036
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         4036
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -1556,10 +1563,10 @@ templates:
         jadagna_-1: 0
 
   Trolls_Automaton:
-    id:            4035
-    species:       automaton
-    spell_list_id: 567
-    skill_list:    automaton_harlequin
+    id:         4035
+    species:    automaton
+    spell_list: harlequin_frame
+    skill_list: automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -1740,11 +1747,11 @@ templates:
         type: [scripted]
 
   Woodtroll_Mirror_Guard:
-    id:            4366
-    species:       heavy_troll
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:         4366
+    species:    heavy_troll
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe

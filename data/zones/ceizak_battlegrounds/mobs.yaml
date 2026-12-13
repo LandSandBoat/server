@@ -232,10 +232,10 @@ templates:
         spider_web:              0
 
   Cornered_Heartwing:
-    id:            5018
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         5018
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -383,10 +383,10 @@ templates:
         respawn: 300
 
   Frenzied_Mantis:
-    id:            5008
-    species:       green_mantid
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         5008
+    species:    green_mantid
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -414,9 +414,9 @@ templates:
           item:   celadon_yggrete_rock
 
   Irascible_Baelfyr:
-    id:            6696
-    species:       baelfyr
-    spell_list_id: 3
+    id:         6696
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -556,10 +556,17 @@ templates:
         raptor_skin: 0
 
   Mastop:
-    id:            6912
-    species:       gnat
-    type:          [notorious]
-    spell_list_id: 509
+    id:      6912
+    species: gnat
+    type:    [notorious]
+    spells:
+      addle:     {min_level: 83}
+      stun:      {min_level: 37}
+      slowga:    {min_level: 44}
+      silencega: {min_level: 75}
+      sleepga:   {min_level: 31}
+      dispelga:  {min_level: 38}
+      breakga:   {min_level: 49}
     skills:
       - insipid_nip
       - bombilation
@@ -610,11 +617,11 @@ templates:
         hp: 20000
 
   Molted_Mantis:
-    id:            6909
-    species:       green_mantid
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    mantis
+    id:         6909
+    species:    green_mantid
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: mantis
     attributes:
       combat:
         skill: staff
@@ -857,9 +864,9 @@ templates:
         respawn: 300
 
   Unbridled_Ungeweder:
-    id:            2245
-    species:       ungeweder
-    spell_list_id: 3
+    id:         2245
+    species:    ungeweder
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -914,10 +921,10 @@ templates:
         pot_of_honey:  0
 
   Unfettered_Twitherym:
-    id:            4862
-    species:       twitherym
-    spell_list_id: 508
-    skill_list:    unfettered_twitherym
+    id:         4862
+    species:    twitherym
+    spells:     [graviga, paralyga, bindga, slowga, silencega, dispelga, aeroga_iv]
+    skill_list: unfettered_twitherym
     attributes:
       combat:
         skill: staff

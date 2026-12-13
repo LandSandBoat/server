@@ -28,12 +28,14 @@
 #include "data/enums/allegiance.h"
 #include "data/enums/content.h"
 #include "data/enums/mob_skill.h"
+#include "data/enums/mob_spell_list.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/species.h"
 #include "data/enums/title.h"
 #include "data/enums/zone.h"
 #include "data/shared_types/mob_attributes/dataset.h"
+#include "data/shared_types/mob_spells/dataset.h"
 
 #include <string>
 #include <string_view>
@@ -65,16 +67,16 @@ struct LootData
 
 struct MobTemplateData
 {
-    uint32       Id{};        // pool id, read at runtime for modifier lookups
-    std::string  Name;        // the template's key
-    std::string  DisplayName; // packet name, sent to the client
-    xi::Species  Species{};
-    xi::MobType  Type{};
-    xi::RoamFlag RoamFlags{};
-    uint16       SpellList{};
-    uint16       SkillList{}; // the zone loader fills this in for a template with its own Skills
+    uint32           Id{};        // pool id, read at runtime for modifier lookups
+    std::string      Name;        // the template's key
+    std::string      DisplayName; // packet name, sent to the client
+    xi::Species      Species{};
+    xi::MobType      Type{};
+    xi::RoamFlag     RoamFlags{};
+    xi::MobSpellList SpellList{};
+    uint16           SkillList{}; // the zone loader fills this in for a template with its own Skills
 
-    std::vector<std::string>  Spells; // TODO: Replace with Spell enums
+    std::vector<MobSpellData> Spells;
     std::vector<xi::MobSkill> Skills;
 
     MobAttributesOverrides Attributes{}; // applied over the species chain

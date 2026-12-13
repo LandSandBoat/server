@@ -33,10 +33,10 @@ templates:
         scorpion_claw:  0
 
   Amarok:
-    id:            102
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 258
+    id:      102
+    species: cerberus
+    type:    [notorious]
+    spells:  [fire_iv, firaga_iii, addle]
     skills:
       - lava_spit
       - sulfurous_breath
@@ -78,11 +78,11 @@ templates:
           one_of: [charis_seal_body, navarchs_seal_body, creed_seal_body, goetia_seal_body]
 
   Ansherekh:
-    id:            161
-    species:       tiger
-    type:          [notorious]
-    spell_list_id: 259
-    skill_list:    tiger
+    id:         161
+    species:    tiger
+    type:       [notorious]
+    spells:     [fire_iv, addle]
+    skill_list: tiger
     attributes:
       combat:
         skill: great_axe
@@ -110,10 +110,10 @@ templates:
           item:   smilodon_liver
 
   Arid_Limule:
-    id:            229
-    species:       limule
-    spell_list_id: 21
-    skill_list:    limule
+    id:         229
+    species:    limule
+    spell_list: beastmen_blm
+    skill_list: limule
     attributes:
       combat:
         skill: club
@@ -172,9 +172,9 @@ templates:
         crab_shell:              0
 
   Baelfyr:
-    id:            323
-    species:       baelfyr
-    spell_list_id: 3
+    id:         323
+    species:    baelfyr
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -230,10 +230,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Battlerigged_Chariot:
-    id:            368
-    species:       chariot
-    type:          [notorious]
-    spell_list_id: 260
+    id:      368
+    species: chariot
+    type:    [notorious]
+    spells:  [fire_iv, firaga_iii, flare, addle]
     skills:
       - diffusion_ray
       - inertia_stream
@@ -405,9 +405,9 @@ templates:
           one_of: [callers_seal_hands, ferine_seal_hands, sylvan_seal_hands, mavi_seal_hands]
 
   Byrgen:
-    id:            593
-    species:       byrgen
-    spell_list_id: 21
+    id:         593
+    species:    byrgen
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -497,10 +497,10 @@ templates:
           one_of: [unkai_seal_hands, estoqueurs_seal_hands, creed_seal_hands, raiders_seal_hands]
 
   Cuijatender:
-    id:            859
-    species:       sabotender
-    type:          [notorious]
-    spell_list_id: 261
+    id:      859
+    species: sabotender
+    type:    [notorious]
+    spells:  [paralyga, silencega]
     skills:
       - photosynthesis_1
       # - 2704 # ???_Needles (mob skill 2704 is not defined)
@@ -536,10 +536,10 @@ templates:
           item:   bag_of_cactus_stems
 
   Desert_Clionid:
-    id:            1005
-    species:       clionid
-    spell_list_id: 21
-    skill_list:    clionid
+    id:         1005
+    species:    clionid
+    spell_list: beastmen_blm
+    skill_list: clionid
     attributes:
       combat:
         skill: staff
@@ -599,10 +599,10 @@ templates:
         puk_egg:               0
 
   Dragua:
-    id:            1106
-    species:       earth_wyrm
-    type:          [notorious]
-    spell_list_id: 262
+    id:      1106
+    species: earth_wyrm
+    type:    [notorious]
+    spells:  [stoneskin, stone_v, stonega_iv, slowga, stoneja]
     skills:
       - typhoon_wing
       - geotic_breath
@@ -704,9 +704,9 @@ templates:
         lock_of_manticore_hair: 0
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -816,9 +816,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -867,9 +867,9 @@ templates:
         giant_bird_feather: 0
 
   Gefyrst:
-    id:            1487
-    species:       gefyrst
-    spell_list_id: 3
+    id:         1487
+    species:    gefyrst
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -920,10 +920,10 @@ templates:
           item:   unkai_mimikazari
 
   Hedjedjet:
-    id:            1913
-    species:       scorpion
-    type:          [notorious]
-    spell_list_id: 263
+    id:      1913
+    species: scorpion
+    type:    [notorious]
+    spells:  [bindga]
     skills:
       - death_scissors
       - wild_rage
@@ -1128,10 +1128,10 @@ templates:
         ladybug_wing: 0
 
   Oasis_Amoeban:
-    id:            2930
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         2930
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: club
@@ -1159,10 +1159,10 @@ templates:
         amoeban_pseudopod: 0
 
   Orthrus:
-    id:            3061
-    species:       orthrus
-    type:          [notorious]
-    spell_list_id: 265
+    id:      3061
+    species: orthrus
+    type:    [notorious]
+    spells:  [fire_iii, fire_iv, fire_v, firaga_iii, firaga_iv, flare, blaze_spikes]
     skills:
       - lava_spit
       - sulfurous_breath
@@ -1202,11 +1202,11 @@ templates:
           item:   jewel_of_ardor
 
   Ouzelum:
-    id:            3071
-    species:       gagana
-    type:          [notorious]
-    spell_list_id: 266
-    skill_list:    giant_bird
+    id:         3071
+    species:    gagana
+    type:       [notorious]
+    spells:     [fire_iv, fire_v, aero_iv, aero_v, addle, silencega]
+    skill_list: giant_bird
     attributes:
       combat:
         skill: staff
@@ -1238,10 +1238,10 @@ templates:
           item:   giant_bird_plume
 
   Rani:
-    id:            3323
-    species:       bishop
-    type:          [notorious]
-    spell_list_id: 160
+    id:         3323
+    species:    bishop
+    type:       [notorious]
+    spell_list: rani_hp_75to100
     skills:
       - diabolic_claw
       - stygian_cyclone
@@ -1277,10 +1277,10 @@ templates:
           item:   eponas_ring
 
   Sand_Murex:
-    id:            3457
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         3457
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: staff
@@ -1365,10 +1365,10 @@ templates:
         doll_shard: 0
 
   Sharabha:
-    id:            3585
-    species:       manticore
-    type:          [notorious]
-    spell_list_id: 267
+    id:      3585
+    species: manticore
+    type:    [notorious]
+    spells:  [stone_iv, stonega_iii]
     skills:
       - deadly_hold_1
       - tail_swing_1
@@ -1497,9 +1497,9 @@ templates:
           one_of: [ravagers_seal_hands, orison_seal_hands, navarchs_seal_hands, charis_seal_hands]
 
   Ungeweder:
-    id:            4099
-    species:       ungeweder
-    spell_list_id: 3
+    id:         4099
+    species:    ungeweder
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -1518,10 +1518,10 @@ templates:
         mp: 9999
 
   Vadleany:
-    id:            4116
-    species:       ladybug
-    type:          [notorious]
-    spell_list_id: 270
+    id:      4116
+    species: ladybug
+    type:    [notorious]
+    spells:  [aero_v, aeroga_iv, tornado, aeroja]
     skills:
       - spiral_burst # Spiral_Spin
     attributes:
@@ -1555,10 +1555,18 @@ templates:
           one_of: [tantra_seal_hands, aoidos_seal_hands, lancers_seal_hands, savants_seal_hands]
 
   Waugyl:
-    id:            4316
-    species:       puk
-    type:          [notorious]
-    spell_list_id: 271
+    id:      4316
+    species: puk
+    type:    [notorious]
+    spells:
+      - sandstorm
+      - rainstorm
+      - windstorm
+      - firestorm
+      - hailstorm
+      - thunderstorm
+      - voidstorm
+      - aurorastorm
     skills:
       - wind_shear
       - ill_wind

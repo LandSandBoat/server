@@ -4010,7 +4010,7 @@ function CBaseEntity:setDamage(damage, slot)
 end
 
 ---@nodiscard
----@return integer
+---@return xi.mobSpellList
 function CBaseEntity:getSpellListId()
 end
 
@@ -4019,7 +4019,7 @@ end
 function CBaseEntity:hasSpellList()
 end
 
----@param spellListId integer
+---@param spellListId xi.mobSpellList
 ---@return nil
 function CBaseEntity:setSpellList(spellListId)
 end

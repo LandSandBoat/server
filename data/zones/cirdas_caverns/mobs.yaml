@@ -25,10 +25,10 @@ templates:
         hp: 12000
 
   Ancestral_Rage:
-    id:            6941
-    species:       byrgen
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6941
+    species:    byrgen
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -539,11 +539,11 @@ templates:
         respawn: 300
 
   Oregorger_Worm:
-    id:            4757
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         4757
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

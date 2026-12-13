@@ -3,11 +3,11 @@
 templates:
 
   Black_Shuck:
-    id:            438
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    cerberus
+    id:         438
+    species:    cerberus
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: cerberus
     attributes:
       combat:
         skill: scythe
@@ -83,10 +83,10 @@ templates:
         type: [scripted]
 
   Broken_Troll_Soldier_pld:
-    id:            5470
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    troll
+    id:         5470
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: troll
     attributes:
       combat:
         skill: scythe
@@ -108,10 +108,10 @@ templates:
         mp: 9999
 
   Broken_Troll_Soldier_rdm:
-    id:            5472
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         5472
+    species:    light_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: scythe
@@ -195,10 +195,10 @@ templates:
         type: [scripted]
 
   Djahama:
-    id:            1070
-    species:       humes
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         1070
+    species:    humes
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -213,10 +213,10 @@ templates:
     allegiance: player
 
   Jorporbor_the_Hellraker:
-    id:            2157
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    troll
+    id:         2157
+    species:    heavy_troll
+    spell_list: beastmen_drk
+    skill_list: troll
     attributes:
       combat:
         skill: axe
@@ -257,10 +257,10 @@ templates:
     allegiance: player
 
   Kudjreel:
-    id:            2291
-    species:       humes
-    spell_list_id: 8
-    skill_list:    humanoid_hume
+    id:         2291
+    species:    humes
+    spell_list: beastmen_blu
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -275,10 +275,10 @@ templates:
     allegiance: player
 
   Nocuous_Inferno:
-    id:            2903
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 21
+    id:         2903
+    species:    fire_elemental
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -499,10 +499,10 @@ templates:
         type: [scripted]
 
   Vulcanian_Bomb:
-    id:            4263
-    species:       bomb
-    spell_list_id: 21
-    skill_list:    bomb
+    id:         4263
+    species:    bomb
+    spell_list: beastmen_blm
+    skill_list: bomb
     attributes:
       combat:
         skill: staff

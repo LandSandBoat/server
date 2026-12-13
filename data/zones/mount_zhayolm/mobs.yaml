@@ -3,10 +3,10 @@
 templates:
 
   Anantaboga:
-    id:            118
-    species:       dragon
-    type:          [notorious]
-    spell_list_id: 6
+    id:         118
+    species:    dragon
+    type:       [notorious]
+    spell_list: beastmen_brd
     skills:
       # - 256 # mob skill 256 is not defined
       - wind_breath
@@ -117,11 +117,11 @@ templates:
         insect_wing: 0
 
   Awoken_Mokkuralfi:
-    id:            6098
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    mokkuralfi
+    id:         6098
+    species:    flan
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: mokkuralfi
     attributes:
       combat:
         skill: staff
@@ -334,10 +334,10 @@ templates:
         respawn: 1800
 
   Dark_Bugler:
-    id:            910
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         910
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -386,11 +386,11 @@ templates:
         pinch_of_bomb_ash: 0
 
   Dark_Rider:
-    id:            916
-    species:       odin
-    type:          [notorious]
-    roam:          [scripted]
-    spell_list_id: 5
+    id:         916
+    species:    odin
+    type:       [notorious]
+    roam:       [scripted]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: sword
@@ -409,9 +409,9 @@ templates:
         type: [scripted]
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -441,10 +441,10 @@ templates:
           item:   earth_cluster
 
   Ebony_Pudding:
-    id:            1170
-    species:       flan
-    spell_list_id: 430
-    skill_list:    flan
+    id:         1170
+    species:    flan
+    spell_list: ebony_pudding
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -472,10 +472,10 @@ templates:
         chunk_of_flan_meat: 0
 
   Elders_Imp:
-    id:            6751
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         6751
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -560,9 +560,9 @@ templates:
     content: wotg
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -592,11 +592,11 @@ templates:
           item:   fire_cluster
 
   Garfurlar_the_Rabid:
-    id:            1460
-    species:       light_troll
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    troll
+    id:         1460
+    species:    light_troll
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -649,11 +649,11 @@ templates:
           item:   trance_belt
 
   Garhorlur_the_Brutal:
-    id:            1469
-    species:       heavy_troll
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    troll
+    id:         1469
+    species:    heavy_troll
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: troll
     attributes:
       combat:
         skill: dagger
@@ -726,10 +726,10 @@ templates:
         type: [scripted]
 
   Hilltroll_Dark_Knight:
-    id:            1946
-    species:       heavy_troll
-    spell_list_id: 5
-    skill_list:    armored_troll
+    id:         1946
+    species:    heavy_troll
+    spell_list: beastmen_drk
+    skill_list: armored_troll
     attributes:
       combat:
         skill: axe
@@ -788,10 +788,10 @@ templates:
         jadagna_-1: 0
 
   Hilltroll_Paladin:
-    id:            1950
-    species:       heavy_troll
-    spell_list_id: 4
-    skill_list:    armored_troll
+    id:         1950
+    species:    heavy_troll
+    spell_list: beastmen_pld
+    skill_list: armored_troll
     attributes:
       combat:
         skill: dagger
@@ -884,10 +884,10 @@ templates:
         jadagna_-1: 0
 
   Hilltroll_Red_Mage:
-    id:            1953
-    species:       light_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:         1953
+    species:    light_troll
+    spell_list: beastmen_rdm
+    skill_list: troll
     attributes:
       combat:
         skill: great_sword
@@ -978,10 +978,10 @@ templates:
     content: wotg
 
   Khromasoul_Bhurborlor:
-    id:            2223
-    species:       plated_troll
-    type:          [notorious]
-    spell_list_id: 4
+    id:         2223
+    species:    plated_troll
+    type:       [notorious]
+    spell_list: beastmen_pld
     skills:
       - rock_smash
       - diamondhide
@@ -1141,10 +1141,10 @@ templates:
     content: abyssea
 
   Phasma:
-    id:            3130
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3130
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1206,10 +1206,10 @@ templates:
         type: [scripted]
 
   Sarameya:
-    id:            3465
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 139
+    id:      3465
+    species: cerberus
+    type:    [notorious]
+    spells:  [fire_iii, fire_iv, firaga_ii, firaga_iii, flare, flare_ii, burn, blaze_spikes]
     skills:
       - lava_spit
       - sulfurous_breath
@@ -1428,11 +1428,11 @@ templates:
         type: [scripted]
 
   Troll_Cuirasser_MZ:
-    id:            6685
-    display_name:  Troll_Cuirasser
-    species:       heavy_troll
-    spell_list_id: 3
-    skill_list:    troll
+    id:           6685
+    display_name: Troll_Cuirasser
+    species:      heavy_troll
+    spell_list:   beastmen_rdm
+    skill_list:   troll
     attributes:
       combat:
         skill: great_sword
@@ -1518,10 +1518,10 @@ templates:
         type: [scripted]
 
   Trolls_Automaton:
-    id:            4035
-    species:       automaton
-    spell_list_id: 567
-    skill_list:    automaton_harlequin
+    id:         4035
+    species:    automaton
+    spell_list: harlequin_frame
+    skill_list: automaton_harlequin
     attributes:
       combat:
         skill: club
@@ -1540,11 +1540,11 @@ templates:
         type: [scripted]
 
   Vanasarvik:
-    id:            5191
-    species:       imp
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    imp
+    id:         5191
+    species:    imp
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe

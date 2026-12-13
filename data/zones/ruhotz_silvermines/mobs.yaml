@@ -3,10 +3,10 @@
 templates:
 
   1st_Gold_Musketeer:
-    id:            1
-    species:       humes
-    spell_list_id: 3
-    skill_list:    humanoid_hume
+    id:         1
+    species:    humes
+    spell_list: beastmen_rdm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -30,10 +30,10 @@ templates:
         type: [scripted]
 
   1st_Iron_Musketeer:
-    id:            2
-    species:       humes
-    spell_list_id: 3
-    skill_list:    humanoid_hume
+    id:         2
+    species:    humes
+    spell_list: beastmen_rdm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -139,10 +139,10 @@ templates:
         type: [scripted]
 
   8th_Iron_Musketeer:
-    id:            13
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         13
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -287,10 +287,10 @@ templates:
         type: [scripted]
 
   Brass_Quadav_past:
-    id:            6240
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         6240
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -310,10 +310,10 @@ templates:
         type: [scripted]
 
   Bronze_Quadav_past:
-    id:            6243
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         6243
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -333,10 +333,10 @@ templates:
         type: [scripted]
 
   Cadet_Woundpatcher_I:
-    id:            600
-    species:       humes
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         600
+    species:    humes
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -356,10 +356,10 @@ templates:
         type: [scripted]
 
   Cadet_Woundpatcher_II:
-    id:            601
-    species:       humes
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         601
+    species:    humes
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -379,10 +379,10 @@ templates:
         type: [scripted]
 
   Cadet_Woundpatcher_III:
-    id:            602
-    species:       humes
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         602
+    species:    humes
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -402,11 +402,11 @@ templates:
         type: [scripted]
 
   Cait_Sith_Ceithir:
-    id:            609
-    species:       cait_sith
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    cait_sith
+    id:         609
+    species:    cait_sith
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: cait_sith
     attributes:
       combat:
         skill: dagger
@@ -518,10 +518,10 @@ templates:
         type: [scripted]
 
   Darksteel_Quadav:
-    id:            907
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         907
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1049,10 +1049,10 @@ templates:
         type: [scripted]
 
   Iron_Quadav:
-    id:            2102
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2102
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1160,10 +1160,10 @@ templates:
         type: [scripted]
 
   Magnes_Quadav:
-    id:            2486
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         2486
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1568,10 +1568,10 @@ templates:
     allegiance: player
 
   Republican_Infantry:
-    id:            3352
-    species:       galks
-    spell_list_id: 4
-    skill_list:    gowam
+    id:         3352
+    species:    galks
+    spell_list: beastmen_pld
+    skill_list: gowam
     attributes:
       combat:
         skill: sword
@@ -1629,11 +1629,11 @@ templates:
         type: [scripted]
 
   Sapphire_Quadav_LITD:
-    id:            7037
-    display_name:  Sapphire_Quadav
-    species:       quadav
-    spell_list_id: 455
-    skill_list:    quadav_3
+    id:           7037
+    display_name: Sapphire_Quadav
+    species:      quadav
+    spell_list:   sapphirine_quadav_litd
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: axe
@@ -1653,11 +1653,11 @@ templates:
         hp: 2500
 
   Sapphirine_Quadav_LITD:
-    id:            7036
-    display_name:  Sapphire_Quadav
-    species:       quadav
-    spell_list_id: 455
-    skill_list:    quadav_3
+    id:           7036
+    display_name: Sapphire_Quadav
+    species:      quadav
+    spell_list:   sapphirine_quadav_litd
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: axe
@@ -1753,10 +1753,10 @@ templates:
         type: [scripted]
 
   Steel_Quadav:
-    id:            3769
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         3769
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword

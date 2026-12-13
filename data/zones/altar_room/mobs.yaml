@@ -55,10 +55,10 @@ templates:
         hp: 5000
 
   Goo_Pake_the_Bloodhound:
-    id:            1762
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         1762
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -79,11 +79,11 @@ templates:
         hp: 5000
 
   Kee_Taw_the_Nightingale:
-    id:            2205
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    yagudo_nm
+    id:         2205
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -104,10 +104,10 @@ templates:
         hp: 5000
 
   Laa_Yaku_the_Austere:
-    id:            2309
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         2309
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -129,10 +129,10 @@ templates:
         mp: 2500
 
   Poo_Yozo_the_Babbler:
-    id:            3175
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo_nm
+    id:         3175
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -154,11 +154,11 @@ templates:
         mp: 2500
 
   Yagudo_Avatar:
-    id:            4408
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 30
-    skill_list:    yagudo
+    id:         4408
+    species:    yagudo
+    type:       [notorious]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo
     attributes:
       combat:
         skill: club
@@ -203,9 +203,9 @@ templates:
         mp: 1500
 
   Yagudos_Elemental:
-    id:            4454
-    species:       air_elemental
-    spell_list_id: 21
+    id:         4454
+    species:    air_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff

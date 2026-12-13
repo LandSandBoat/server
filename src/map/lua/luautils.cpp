@@ -6530,8 +6530,8 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
             PMob->setMobMod(xi::MobMod::SkillList, skillList);
         }
 
-        const auto spellList = table["spellList"].get_or<uint16>(0);
-        if (spellList > 0)
+        const auto spellList = static_cast<xi::MobSpellList>(table["spellList"].get_or<uint16>(0));
+        if (spellList != xi::MobSpellList::None)
         {
             mobutils::SetSpellList(PMob, spellList);
         }

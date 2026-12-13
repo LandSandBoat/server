@@ -52,12 +52,12 @@ templates:
         type: [scripted]
 
   Ashu_Talif_Crew_rdm:
-    id:            5431
-    display_name:  Ashu_Talif_Crew
-    species:       fomor
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    fomor_1
+    id:           5431
+    display_name: Ashu_Talif_Crew
+    species:      fomor
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_rdm
+    skill_list:   fomor_1
     attributes:
       combat:
         skill: sword
@@ -214,11 +214,11 @@ templates:
         type: [scripted]
 
   Gessho:
-    id:            1506
-    species:       yagudo
-    type:          [notorious, battlefield, event]
-    spell_list_id: 7
-    skill_list:    gessho_i
+    id:         1506
+    species:    yagudo
+    type:       [notorious, battlefield, event]
+    spell_list: beastmen_nin
+    skill_list: gessho_i
     attributes:
       combat:
         skill: dagger
@@ -241,11 +241,11 @@ templates:
     allegiance: player
 
   Gowam:
-    id:            1776
-    species:       humes
-    type:          [notorious, event]
-    spell_list_id: 1
-    skill_list:    gowam
+    id:         1776
+    species:    humes
+    type:       [notorious, event]
+    spell_list: default_buff
+    skill_list: gowam
     attributes:
       combat:
         skill: sword
@@ -277,10 +277,10 @@ templates:
         mp: 3000
 
   Swiftwinged_Gekko:
-    id:            3826
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         3826
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -297,10 +297,10 @@ templates:
         type: [scripted]
 
   Watch_Imp:
-    id:            4305
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         4305
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -317,10 +317,10 @@ templates:
         type: [scripted]
 
   Windjammer_Imp:
-    id:            4348
-    species:       imp
-    spell_list_id: 21
-    skill_list:    imp
+    id:         4348
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe

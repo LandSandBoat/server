@@ -3,9 +3,9 @@
 templates:
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -119,10 +119,10 @@ templates:
         type: [scripted]
 
   Doom_Mage:
-    id:            1083
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1083
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -152,10 +152,10 @@ templates:
         bone_chip: 0
 
   Doom_Soldier:
-    id:            1085
-    species:       skeleton
-    spell_list_id: 5
-    skill_list:    skeleton
+    id:         1085
+    species:    skeleton
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -216,10 +216,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Fantasma:
-    id:            1295
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1295
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -246,9 +246,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -340,10 +340,10 @@ templates:
         type: [scripted]
 
   Goblin_Alchemist:
-    id:            1634
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1634
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -444,10 +444,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Doctor:
-    id:            1649
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1649
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -472,10 +472,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Duelist:
-    id:            1653
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1653
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -563,10 +563,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Professor:
-    id:            1704
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1704
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -702,11 +702,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -725,11 +725,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -769,11 +769,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -834,11 +834,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff

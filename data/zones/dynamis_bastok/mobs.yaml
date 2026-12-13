@@ -69,11 +69,11 @@ templates:
         mp: 1000
 
   Arch_GuDha_Effigy:
-    id:            2284
-    species:       quadav_statue
-    type:          [notorious]
-    spell_list_id: 48
-    skill_list:    dynamis_statue_quadav
+    id:         2284
+    species:    quadav_statue
+    type:       [notorious]
+    spells:     [sleepga, bindga, breakga, graviga, death]
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -123,11 +123,11 @@ templates:
           item:   one_hundred_byne_bill
 
   BuBho_Truesteel:
-    id:            6063
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    dynamis_quadav_nm
+    id:         6063
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword
@@ -176,11 +176,11 @@ templates:
           one_of: [commodore_bottes, etoile_tiara, mirage_shalwar, argute_pants]
 
   GiPha_Manameister:
-    id:            1614
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_quadav_nm
+    id:         1614
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -226,11 +226,11 @@ templates:
       steal: one_byne_bill
 
   GuDha_Effigy:
-    id:            1855
-    species:       quadav_statue
-    type:          [notorious]
-    spell_list_id: 48
-    skill_list:    dynamis_statue_quadav
+    id:         1855
+    species:    quadav_statue
+    type:       [notorious]
+    spells:     [sleepga, bindga, breakga, graviga, death]
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -279,11 +279,11 @@ templates:
           item:   one_hundred_byne_bill
 
   GuNhi_Noondozer:
-    id:            1859
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 141
-    skill_list:    dynamis_quadav_nm
+    id:         1859
+    species:    dynamis_quadav
+    type:       [notorious]
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -378,11 +378,11 @@ templates:
       steal: one_byne_bill
 
   RaGho_Darkfount:
-    id:            6060
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    dynamis_quadav_nm
+    id:         6060
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: dagger
@@ -586,10 +586,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Constable:
-    id:            4142
-    species:       dynamis_quadav
-    spell_list_id: 20
-    skill_list:    dynamis_quadav
+    id:         4142
+    species:    dynamis_quadav
+    spell_list: beastmen_whm
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -628,11 +628,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Constable_2:
-    id:            4142
-    display_name:  Vanguard_Constable
-    species:       dynamis_quadav
-    spell_list_id: 20
-    skill_list:    dynamis_quadav
+    id:           4142
+    display_name: Vanguard_Constable
+    species:      dynamis_quadav
+    spell_list:   beastmen_whm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -673,11 +673,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Constable_Large:
-    id:            7205
-    display_name:  Vanguard_Constable
-    species:       dynamis_quadav
-    spell_list_id: 20
-    skill_list:    dynamis_quadav
+    id:           7205
+    display_name: Vanguard_Constable
+    species:      dynamis_quadav
+    spell_list:   beastmen_whm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -718,10 +718,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Defender:
-    id:            4143
-    species:       dynamis_quadav
-    spell_list_id: 4
-    skill_list:    dynamis_quadav
+    id:         4143
+    species:    dynamis_quadav
+    spell_list: beastmen_pld
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -762,11 +762,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Defender_2:
-    id:            4143
-    display_name:  Vanguard_Defender
-    species:       dynamis_quadav
-    spell_list_id: 4
-    skill_list:    dynamis_quadav
+    id:           4143
+    display_name: Vanguard_Defender
+    species:      dynamis_quadav
+    spell_list:   beastmen_pld
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -809,11 +809,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Defender_Large:
-    id:            7200
-    display_name:  Vanguard_Defender
-    species:       dynamis_quadav
-    spell_list_id: 4
-    skill_list:    dynamis_quadav
+    id:           7200
+    display_name: Vanguard_Defender
+    species:      dynamis_quadav
+    spell_list:   beastmen_pld
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -1117,10 +1117,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Kusa:
-    id:            4158
-    species:       dynamis_quadav
-    spell_list_id: 7
-    skill_list:    dynamis_quadav
+    id:         4158
+    species:    dynamis_quadav
+    spell_list: beastmen_nin
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: great_axe
@@ -1161,11 +1161,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Kusa_2:
-    id:            4158
-    display_name:  Vanguard_Kusa
-    species:       dynamis_quadav
-    spell_list_id: 7
-    skill_list:    dynamis_quadav
+    id:           4158
+    display_name: Vanguard_Kusa
+    species:      dynamis_quadav
+    spell_list:   beastmen_nin
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_axe
@@ -1208,11 +1208,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Kusa_Large:
-    id:            7207
-    display_name:  Vanguard_Kusa
-    species:       dynamis_quadav
-    spell_list_id: 7
-    skill_list:    dynamis_quadav
+    id:           7207
+    display_name: Vanguard_Kusa
+    species:      dynamis_quadav
+    spell_list:   beastmen_nin
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_axe
@@ -1508,10 +1508,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Minstrel:
-    id:            4164
-    species:       dynamis_quadav
-    spell_list_id: 6
-    skill_list:    dynamis_quadav
+    id:         4164
+    species:    dynamis_quadav
+    spell_list: beastmen_brd
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -1552,11 +1552,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Minstrel_2:
-    id:            4164
-    display_name:  Vanguard_Minstrel
-    species:       dynamis_quadav
-    spell_list_id: 6
-    skill_list:    dynamis_quadav
+    id:           4164
+    display_name: Vanguard_Minstrel
+    species:      dynamis_quadav
+    spell_list:   beastmen_brd
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -1599,11 +1599,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Minstrel_Large:
-    id:            7209
-    display_name:  Vanguard_Minstrel
-    species:       dynamis_quadav
-    spell_list_id: 6
-    skill_list:    dynamis_quadav
+    id:           7209
+    display_name: Vanguard_Minstrel
+    species:      dynamis_quadav
+    spell_list:   beastmen_brd
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -1644,10 +1644,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Protector:
-    id:            4177
-    species:       dynamis_quadav
-    spell_list_id: 3
-    skill_list:    dynamis_quadav
+    id:         4177
+    species:    dynamis_quadav
+    spell_list: beastmen_rdm
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -1688,11 +1688,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Protector_2:
-    id:            4177
-    display_name:  Vanguard_Protector
-    species:       dynamis_quadav
-    spell_list_id: 3
-    skill_list:    dynamis_quadav
+    id:           4177
+    display_name: Vanguard_Protector
+    species:      dynamis_quadav
+    spell_list:   beastmen_rdm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -1735,11 +1735,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Protector_Large:
-    id:            7198
-    display_name:  Vanguard_Protector
-    species:       dynamis_quadav
-    spell_list_id: 3
-    skill_list:    dynamis_quadav
+    id:           7198
+    display_name: Vanguard_Protector
+    species:      dynamis_quadav
+    spell_list:   beastmen_rdm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -1910,10 +1910,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Thaumaturge:
-    id:            4191
-    species:       dynamis_quadav
-    spell_list_id: 21
-    skill_list:    dynamis_quadav
+    id:         4191
+    species:    dynamis_quadav
+    spell_list: beastmen_blm
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -1951,11 +1951,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Thaumaturge_2:
-    id:            4191
-    display_name:  Vanguard_Thaumaturge
-    species:       dynamis_quadav
-    spell_list_id: 21
-    skill_list:    dynamis_quadav
+    id:           4191
+    display_name: Vanguard_Thaumaturge
+    species:      dynamis_quadav
+    spell_list:   beastmen_blm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -1995,11 +1995,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Thaumaturge_Large:
-    id:            7202
-    display_name:  Vanguard_Thaumaturge
-    species:       dynamis_quadav
-    spell_list_id: 21
-    skill_list:    dynamis_quadav
+    id:           7202
+    display_name: Vanguard_Thaumaturge
+    species:      dynamis_quadav
+    spell_list:   beastmen_blm
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -2039,10 +2039,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Undertaker:
-    id:            4194
-    species:       dynamis_quadav
-    spell_list_id: 141
-    skill_list:    dynamis_quadav
+    id:         4194
+    species:    dynamis_quadav
+    spells:     [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -2080,11 +2080,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Undertaker_2:
-    id:            4194
-    display_name:  Vanguard_Undertaker
-    species:       dynamis_quadav
-    spell_list_id: 141
-    skill_list:    dynamis_quadav
+    id:           4194
+    display_name: Vanguard_Undertaker
+    species:      dynamis_quadav
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -2124,11 +2124,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Undertaker_Large:
-    id:            7211
-    display_name:  Vanguard_Undertaker
-    species:       dynamis_quadav
-    spell_list_id: 141
-    skill_list:    dynamis_quadav
+    id:           7211
+    display_name: Vanguard_Undertaker
+    species:      dynamis_quadav
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: club
@@ -2168,10 +2168,10 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Vigilante:
-    id:            4196
-    species:       dynamis_quadav
-    spell_list_id: 5
-    skill_list:    dynamis_quadav
+    id:         4196
+    species:    dynamis_quadav
+    spell_list: beastmen_drk
+    skill_list: dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -2212,11 +2212,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Vigilante_2:
-    id:            4196
-    display_name:  Vanguard_Vigilante
-    species:       dynamis_quadav
-    spell_list_id: 5
-    skill_list:    dynamis_quadav
+    id:           4196
+    display_name: Vanguard_Vigilante
+    species:      dynamis_quadav
+    spell_list:   beastmen_drk
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -2259,11 +2259,11 @@ templates:
       steal: one_byne_bill
 
   Vanguard_Vigilante_Large:
-    id:            7204
-    display_name:  Vanguard_Vigilante
-    species:       dynamis_quadav
-    spell_list_id: 5
-    skill_list:    dynamis_quadav
+    id:           7204
+    display_name: Vanguard_Vigilante
+    species:      dynamis_quadav
+    spell_list:   beastmen_drk
+    skill_list:   dynamis_quadav
     attributes:
       combat:
         skill: great_sword
@@ -2455,11 +2455,11 @@ templates:
         hp: 2400
 
   Vanguards_Scorpion:
-    id:            4188
-    species:       scorpion
-    type:          [called]
-    spell_list_id: 53
-    skill_list:    scorpion
+    id:         4188
+    species:    scorpion
+    type:       [called]
+    spells:     [breakga]
+    skill_list: scorpion
     attributes:
       combat:
         skill: sword
@@ -2516,11 +2516,11 @@ templates:
         hp: 2400
 
   Vazhe_Pummelsong:
-    id:            6062
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    dynamis_quadav_nm
+    id:         6062
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -2567,11 +2567,11 @@ templates:
           one_of: [commodore_bottes, etoile_tiara, mirage_shalwar, argute_pants]
 
   ZeVho_Fallsplitter:
-    id:            4499
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    dynamis_quadav_nm
+    id:         4499
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword
@@ -2618,11 +2618,11 @@ templates:
       steal: one_byne_bill
 
   ZoPha_Forgesoul:
-    id:            6088
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    dynamis_quadav_nm
+    id:         6088
+    species:    dynamis_quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword

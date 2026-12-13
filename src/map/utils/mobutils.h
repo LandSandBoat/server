@@ -29,6 +29,7 @@
 #include "data/datasets/ecosystems/dataset.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/family.h"
+#include "data/enums/mob_spell_list.h"
 #include "entities/mob_entity.h"
 #include "modifier.h"
 
@@ -114,7 +115,7 @@ auto GetMobSpawnMods(uint32 mobId, bool create = false) -> ModsList_t*;
 
 void AddSqlModifiers(CMobEntity* PMob);
 
-void SetSpellList(CMobEntity*, uint16);
+void SetSpellList(CMobEntity*, xi::MobSpellList);
 auto InstantiateAlly(uint32 groupid, xi::ZoneId zoneID, CInstance* = nullptr) -> CMobEntity*;
 auto InstantiateDynamicMob(uint32 groupid, xi::ZoneId groupZoneId, xi::ZoneId targetZoneId) -> CMobEntity*;
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level);

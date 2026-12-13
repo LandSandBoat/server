@@ -227,9 +227,9 @@ templates:
           item:   revival_tree_root
 
   Demons_Elemental:
-    id:            994
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         994
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -248,10 +248,10 @@ templates:
         type: [scripted]
 
   Doom_Mage:
-    id:            1083
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1083
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -280,10 +280,10 @@ templates:
         bone_chip: 0
 
   Doom_Soldier:
-    id:            1085
-    species:       skeleton
-    spell_list_id: 5
-    skill_list:    skeleton
+    id:         1085
+    species:    skeleton
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -314,10 +314,10 @@ templates:
         bone_chip: 0
 
   Dread_Demon_UR:
-    id:            1115
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         1115
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: sword
@@ -389,10 +389,10 @@ templates:
         bat_wing: 0
 
   Fachan:
-    id:            1278
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         1278
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -451,11 +451,11 @@ templates:
           item:   purgatory_collar
 
   Frost_Flambeau:
-    id:            6096
-    species:       snoll
-    type:          [notorious]
-    spell_list_id: 307
-    skill_list:    snoll
+    id:         6096
+    species:    snoll
+    type:       [notorious]
+    spells:     [blizzaga_ii]
+    skill_list: snoll
     attributes:
       combat:
         skill: scythe
@@ -484,10 +484,10 @@ templates:
     content: wotg
 
   Geush_Urvan:
-    id:            1507
-    species:       buffalo
-    type:          [notorious]
-    spell_list_id: 2
+    id:         1507
+    species:    buffalo
+    type:       [notorious]
+    spell_list: default_no_buff
     skills:
       - snort_1
       - rabid_dance
@@ -552,11 +552,11 @@ templates:
         slice_of_buffalo_meat: 0
 
   Glacier_Eater:
-    id:            1618
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         1618
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -619,9 +619,9 @@ templates:
         demon_skull: 0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -676,12 +676,12 @@ templates:
         type: [scripted]
 
   Jormungand:
-    id:            2156
-    species:       blue_wyrm
-    type:          [notorious]
-    spell_list_id: 111
-    skill_list:    jormungand_wyrm
-    title:         world_serpent_slayer
+    id:         2156
+    species:    blue_wyrm
+    type:       [notorious]
+    spells:     [blizzaga_iii, ice_spikes, paralyga, bindga]
+    skill_list: jormungand_wyrm
+    title:      world_serpent_slayer
     attributes:
       combat:
         skill: scythe
@@ -729,10 +729,10 @@ templates:
           one_of: [adaman_ingot, damascus_ingot, divine_log, square_of_damascene_cloth, spool_of_malboro_fiber, behemoth_hide, vial_of_black_beetle_blood, piece_of_oxblood, lock_of_sirens_hair]
 
   Judicator_Demon_UR:
-    id:            2164
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         2164
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -764,10 +764,10 @@ templates:
         demon_skull: 0
 
   Kindred_Black_Mage_UR:
-    id:            6617
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_2
+    id:         6617
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: staff
@@ -800,10 +800,10 @@ templates:
         demon_skull: 0
 
   Kindred_Dark_Knight_UR:
-    id:            6619
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_2
+    id:         6619
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_2
     attributes:
       combat:
         skill: sword
@@ -833,10 +833,10 @@ templates:
         demon_skull: 0
 
   Kindred_Summoner_UR:
-    id:            6628
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_2
+    id:         6628
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_2
     attributes:
       combat:
         skill: scythe
@@ -996,10 +996,10 @@ templates:
     content: wotg
 
   Mindgazer:
-    id:            2669
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         2669
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1080,11 +1080,11 @@ templates:
           item:   snoll_arm
 
   Mountain_Worm:
-    id:            2761
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2761
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1115,12 +1115,18 @@ templates:
         chunk_of_zinc_ore:   0
 
   Mountain_Worm_NM:
-    id:            6095
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 504
-    skill_list:    worm
+    id:      6095
+    species: worm
+    type:    [notorious]
+    roam:    [worm]
+    spells:
+      stoneskin:   {min_level: 28}
+      stone_iv:    {min_level: 68, max_level: 76}
+      stonega_iii: {min_level: 63}
+      quake:       {min_level: 54}
+      rasp:        {min_level: 18, max_level: 50}
+      bind:        {min_level: 7}
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1210,10 +1216,10 @@ templates:
         raptor_skin: 0
 
   Phasma:
-    id:            3130
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3130
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1271,10 +1277,10 @@ templates:
         slice_of_hare_meat: 0
 
   Scowlenkos:
-    id:            5325
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         5325
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -1305,10 +1311,10 @@ templates:
     content: abyssea
 
   Skvader:
-    id:            5860
-    species:       rabbit
-    type:          [notorious]
-    spell_list_id: 20
+    id:         5860
+    species:    rabbit
+    type:       [notorious]
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: scythe
@@ -1333,10 +1339,10 @@ templates:
     content: wotg
 
   Smolenkos:
-    id:            3679
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3679
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -1419,10 +1425,10 @@ templates:
           item:   purgatory_collar
 
   Srei_Ap:
-    id:            3749
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3749
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1451,10 +1457,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Stygian_Demon_UR:
-    id:            3801
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         3801
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword

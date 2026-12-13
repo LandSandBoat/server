@@ -3,12 +3,12 @@
 templates:
 
   Alexander_Strange_Happenings:
-    id:            7361
-    display_name:  Alexander
-    species:       alexander
-    type:          [notorious]
-    spell_list_id: 214
-    skill_list:    alexander
+    id:           7361
+    display_name: Alexander
+    species:      alexander
+    type:         [notorious]
+    spell_list:   alexander_np
+    skill_list:   alexander
     attributes:
       combat:
         skill: club
@@ -217,11 +217,38 @@ templates:
     content: wotg
 
   Nepionic_Soulflayer:
-    id:            2834
-    species:       soulflayer
-    type:          [notorious]
-    spell_list_id: 460
-    skill_list:    soulflayer_nm
+    id:      2834
+    species: soulflayer
+    type:    [notorious]
+    spells:
+      - blizzard_iii
+      - thunder_iii
+      - water_iii
+      - blizzaga_ii
+      - stonega_iii
+      - thundaga_ii
+      - waterga_iii
+      - burst
+      - flood
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - frost
+      - choke
+      - rasp
+      - shock
+      - drown
+      - drain
+      - aspir
+      - ice_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
+      - sleepga_ii
+    skill_list: soulflayer_nm
     attributes:
       combat:
         skill: axe
@@ -304,11 +331,30 @@ templates:
           item:   tactical_processor
 
   Oupire:
-    id:            3069
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 150
-    title:         oupire_impaler
+    id:      3069
+    species: vampyr
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - poisonga_iii
+      - sleepga_ii
+      - dispelga
+      - blindga
+      - bindga
+      - breakga
+      - graviga
+    title: oupire_impaler
     attributes:
       combat:
         skill: scythe
@@ -483,10 +529,10 @@ templates:
         qiqirn_sandbag: 0
 
   Vidmapire:
-    id:            6757
-    species:       vampyr
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6757
+    species:    vampyr
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: scythe
@@ -508,11 +554,11 @@ templates:
         type: [scripted]
 
   Wulgaru:
-    id:            4594
-    species:       acrolith
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    wulgaru
+    id:         4594
+    species:    acrolith
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: wulgaru
     attributes:
       combat:
         skill: great_sword

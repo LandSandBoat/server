@@ -34,10 +34,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Centurio:
-    id:            168
-    species:       antica
-    spell_list_id: 4
-    skill_list:    antica
+    id:         168
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -70,10 +70,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Decurio:
-    id:            170
-    species:       antica
-    spell_list_id: 4
-    skill_list:    antica
+    id:         170
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -106,11 +106,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Decurio_2:
-    id:            170
-    display_name:  Antican_Decurio
-    species:       antica
-    spell_list_id: 4
-    skill_list:    antica
+    id:           170
+    display_name: Antican_Decurio
+    species:      antica
+    spell_list:   beastmen_pld
+    skill_list:   antica
     attributes:
       combat:
         skill: sword
@@ -143,10 +143,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Faber:
-    id:            173
-    species:       antica
-    spell_list_id: 21
-    skill_list:    antica
+    id:         173
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -257,10 +257,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Speculator:
-    id:            189
-    species:       antica
-    spell_list_id: 21
-    skill_list:    antica
+    id:         189
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -291,11 +291,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Speculator_2:
-    id:            189
-    display_name:  Antican_Speculator
-    species:       antica
-    spell_list_id: 21
-    skill_list:    antica
+    id:           189
+    display_name: Antican_Speculator
+    species:      antica
+    spell_list:   beastmen_blm
+    skill_list:   antica
     attributes:
       combat:
         skill: staff
@@ -500,11 +500,11 @@ templates:
           item:   intruder_earring
 
   Centurio_XIII-V:
-    id:            677
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         677
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -528,11 +528,11 @@ templates:
           item:   mannequin_feet
 
   Contantican_Black_Mage:
-    id:            778
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         778
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -552,11 +552,11 @@ templates:
         type: [scripted]
 
   Contantican_Paladin:
-    id:            779
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         779
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -655,11 +655,11 @@ templates:
         crab_shell:              0
 
   Decurio_I-III:
-    id:            948
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    antica
+    id:         948
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: club
@@ -682,11 +682,11 @@ templates:
         mp: 4000
 
   Decurio_XIII-LV:
-    id:            949
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         949
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -779,11 +779,11 @@ templates:
         giant_bird_feather: 0
 
   Donnergugi:
-    id:            5764
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 13
-    skill_list:    beetle
+    id:         5764
+    species:    beetle
+    type:       [notorious]
+    spell_list: elemental_earth
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -876,9 +876,9 @@ templates:
       steal: spider_web
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -908,9 +908,9 @@ templates:
           item:   earth_cluster
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -940,11 +940,11 @@ templates:
           item:   fire_cluster
 
   Flesh_Eater_EAD:
-    id:            1239
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         1239
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1076,10 +1076,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1355,11 +1355,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -1378,11 +1378,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1422,11 +1422,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1487,11 +1487,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1574,10 +1574,10 @@ templates:
         lock_of_manticore_hair: 0
 
   Lost_Soul_blm:
-    id:            2442
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2442
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -1863,11 +1863,11 @@ templates:
         type: [scripted]
 
   Triarius_XIII-LIX:
-    id:            4002
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    antica
+    id:         4002
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff

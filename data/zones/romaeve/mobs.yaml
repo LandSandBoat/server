@@ -115,11 +115,11 @@ templates:
         golem_shard:          0
 
   Douma_Weapon:
-    id:            6843
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    evil_weapon
+    id:         6843
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -139,11 +139,11 @@ templates:
         type: [scripted]
 
   Eldhrimnir:
-    id:            1194
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         1194
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -194,10 +194,10 @@ templates:
     content: asa
 
   Infernal_Weapon:
-    id:            2077
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         2077
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -219,10 +219,10 @@ templates:
         hp: 9600
 
   Jackpot:
-    id:            2117
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2117
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       jobs: [blm, rdm]
       render:
@@ -236,11 +236,11 @@ templates:
         type: [scripted]
 
   Katashiro_Weapon:
-    id:            6844
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    evil_weapon
+    id:         6844
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -307,10 +307,10 @@ templates:
     content: asa
 
   Magic_Flagon:
-    id:            2476
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2476
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -444,11 +444,11 @@ templates:
         mp: 9999
 
   Mimic_Mage:
-    id:            4725
-    species:       mimic
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    mimic
+    id:         4725
+    species:    mimic
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -566,11 +566,11 @@ templates:
     content: wotg
 
   Nightmare_Vase:
-    id:            2873
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2873
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -613,10 +613,10 @@ templates:
       steal: magic_pot_shard
 
   Ominous_Weapon:
-    id:            2974
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         2974
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -668,11 +668,11 @@ templates:
     content: wotg
 
   Shikigami_Weapon:
-    id:            3603
-    species:       evil_weapon
-    type:          [notorious]
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         3603
+    species:    evil_weapon
+    type:       [notorious]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: club
@@ -721,9 +721,9 @@ templates:
     content: asa
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -753,9 +753,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

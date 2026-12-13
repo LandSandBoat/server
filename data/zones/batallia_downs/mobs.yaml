@@ -33,10 +33,10 @@ templates:
           item:   dryad_root
 
   Aither:
-    id:            7021
-    species:       air_elemental
-    type:          [notorious]
-    spell_list_id: 443
+    id:      7021
+    species: air_elemental
+    type:    [notorious]
+    spells:  [silence, enaero, aero_iv, aeroga_iii, tornado, gravity, choke]
     attributes:
       combat:
         skill: staff
@@ -53,11 +53,11 @@ templates:
     content: wotg
 
   Awoken_Freke:
-    id:            6106
-    species:       cerberus
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    freke
+    id:         6106
+    species:    cerberus
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: freke
     attributes:
       combat:
         skill: scythe
@@ -139,10 +139,23 @@ templates:
         mp: 1200
 
   Beorht:
-    id:            7024
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 446
+    id:      7024
+    species: light_elemental
+    type:    [notorious]
+    spells:
+      - holy
+      - dia_ii
+      - banish_iii
+      - diaga_ii
+      - banishga_iii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - aquaveil
+      - haste
+      - regen
+      - flash
     attributes:
       combat:
         skill: staff
@@ -247,10 +260,20 @@ templates:
         crab_shell:              0
 
   Deorc:
-    id:            7023
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 445
+    id:      7023
+    species: dark_elemental
+    type:    [notorious]
+    spells:
+      - bio_iii
+      - drain
+      - aspir
+      - stun
+      - dispel
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
     attributes:
       combat:
         skill: staff
@@ -267,9 +290,9 @@ templates:
     content: wotg
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -299,10 +322,10 @@ templates:
           item:   earth_cluster
 
   Eorthe:
-    id:            7025
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 447
+    id:      7025
+    species: earth_elemental
+    type:    [notorious]
+    spells:  [stoneskin, enstone, stone_iv, stonega_iii, quake, rasp]
     attributes:
       combat:
         skill: staff
@@ -319,10 +342,10 @@ templates:
     content: wotg
 
   Evil_Spirit:
-    id:            1266
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1266
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -509,10 +532,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -545,10 +568,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -669,10 +692,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -782,9 +805,9 @@ templates:
         handful_of_fish_scales:  0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -873,10 +896,10 @@ templates:
         seashell: 0
 
   Lacus:
-    id:            7029
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 450
+    id:      7029
+    species: water_elemental
+    type:    [notorious]
+    spells:  [aquaveil, enwater, water_iv, waterga_iii, flood, poisonga_ii]
     attributes:
       combat:
         skill: staff
@@ -944,11 +967,11 @@ templates:
         respawn: 300
 
   Lumber_Jack:
-    id:            2450
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 56
-    skill_list:    beetle
+    id:         2450
+    species:    beetle
+    type:       [notorious]
+    spell_list: lumber_jack
+    skill_list: beetle
     attributes:
       combat:
         skill: scythe
@@ -1054,10 +1077,10 @@ templates:
         insect_wing: 0
 
   Orcish_Beastrider:
-    id:            2996
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         2996
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1116,10 +1139,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Cursemaker:
-    id:            3004
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3004
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1230,10 +1253,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1289,10 +1312,10 @@ templates:
     content: wotg
 
   Pruina:
-    id:            7022
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 444
+    id:      7022
+    species: ice_elemental
+    type:    [notorious]
+    spells:  [paralyze, blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind, enblizzard_ii]
     attributes:
       combat:
         skill: staff
@@ -1311,10 +1334,10 @@ templates:
     content: wotg
 
   Puretos:
-    id:            7028
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 449
+    id:      7028
+    species: fire_elemental
+    type:    [notorious]
+    spells:  [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
     attributes:
       combat:
         skill: staff
@@ -1391,11 +1414,28 @@ templates:
     content: wotg
 
   Skuld:
-    id:            7030
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 451
-    skill_list:    pixie
+    id:      7030
+    species: pixie
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - paralyga
+      - slowga
+      - dispelga
+      - bindga
+      - graviga
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -1490,10 +1530,10 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Sprite:
-    id:            3745
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3745
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1568,11 +1608,11 @@ templates:
         hp: 6800
 
   Suparna:
-    id:            3809
-    species:       gagana
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    giant_bird
+    id:         3809
+    species:    gagana
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: giant_bird
     attributes:
       combat:
         skill: staff
@@ -1599,11 +1639,11 @@ templates:
         hp: 6000
 
   Suparna_Fledgling:
-    id:            3810
-    species:       gagana
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    giant_bird
+    id:         3810
+    species:    gagana
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -1630,10 +1670,10 @@ templates:
         hp: 5000
 
   Thunor:
-    id:            7027
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 448
+    id:      7027
+    species: thunder_elemental
+    type:    [notorious]
+    spells:  [enthunder, thunder_iv, thundaga_iii, burst, shock, shock_spikes]
     attributes:
       combat:
         skill: staff
@@ -1714,11 +1754,11 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Urd:
-    id:            7031
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 452
-    skill_list:    pixie
+    id:         7031
+    species:    pixie
+    type:       [notorious]
+    spells:     [cure_iv, protect_iv, shell_iv, stoneskin, regen]
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -1767,12 +1807,12 @@ templates:
         type: [scripted]
 
   Verthandi:
-    id:            7032
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 453
-    skill_list:    pixie
-    title:         verthandi_ensnarer
+    id:         7032
+    species:    pixie
+    type:       [notorious]
+    spells:     [holy_ii, protect_v, shell_v, stoneskin, regen]
+    skill_list: pixie
+    title:      verthandi_ensnarer
     attributes:
       combat:
         skill: staff
@@ -1943,10 +1983,10 @@ templates:
         hp: 1875
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -2003,12 +2043,23 @@ templates:
         bone_chip: 0
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe

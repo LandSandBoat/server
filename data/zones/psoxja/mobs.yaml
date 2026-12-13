@@ -51,10 +51,10 @@ templates:
           item:   snoll_arm
 
   Blubber_Eyes_PX:
-    id:            6386
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         6386
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -115,10 +115,10 @@ templates:
         bat_wing: 0
 
   Cryptonberry_Cutter:
-    id:            849
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    cryptonberry_cop
+    id:         849
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -158,10 +158,10 @@ templates:
         bag_of_poison_flour:  0
 
   Cryptonberry_Harrier:
-    id:            852
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    cryptonberry_cop
+    id:         852
+    species:    tonberry
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -195,10 +195,10 @@ templates:
         bag_of_poison_flour:  0
 
   Cryptonberry_Plaguer:
-    id:            854
-    species:       cryptonberry
-    spell_list_id: 21
-    skill_list:    cryptonberry_cop
+    id:         854
+    species:    cryptonberry
+    spell_list: beastmen_blm
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -271,9 +271,9 @@ templates:
         bag_of_poison_flour:  0
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -303,10 +303,10 @@ templates:
           item:   dark_cluster
 
   Demonic_Millstone:
-    id:            975
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         975
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -532,11 +532,11 @@ templates:
         lizard_egg:  0
 
   Gargoyle-Iota:
-    id:            1464
-    species:       gargoyles
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    doll_1
+    id:         1464
+    species:    gargoyles
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: doll_1
     attributes:
       combat:
         skill: staff
@@ -555,11 +555,11 @@ templates:
         type: [scripted]
 
   Gargoyle-Kappa:
-    id:            1465
-    species:       gargoyles
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    doll_1
+    id:         1465
+    species:    gargoyles
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: doll_1
     attributes:
       combat:
         skill: staff
@@ -578,11 +578,11 @@ templates:
         type: [scripted]
 
   Gargoyle-Lambda:
-    id:            1466
-    species:       gargoyles
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    doll_2
+    id:         1466
+    species:    gargoyles
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: doll_2
     attributes:
       combat:
         skill: staff
@@ -601,11 +601,11 @@ templates:
         type: [scripted]
 
   Gargoyle-Mu:
-    id:            1467
-    species:       gargoyles
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    doll_2
+    id:         1467
+    species:    gargoyles
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: doll_2
     attributes:
       combat:
         skill: staff
@@ -1053,10 +1053,10 @@ templates:
         hp: 3500
 
   Gazer_PX:
-    id:            6387
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         6387
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1082,10 +1082,10 @@ templates:
         hecteyes_eye: 0
 
   Goblin_Alchemist:
-    id:            1634
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1634
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1195,10 +1195,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Enchanter:
-    id:            1654
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1654
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1405,11 +1405,11 @@ templates:
         type: [scripted]
 
   Golden-Tongued_Culberry:
-    id:            1750
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    tonberry
+    id:         1750
+    species:    tonberry
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: tonberry
     attributes:
       combat:
         skill: club
@@ -1470,9 +1470,9 @@ templates:
           item:   bottle_of_avatar_blood
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -1537,10 +1537,10 @@ templates:
         lizard_egg:  0
 
   Magic_Millstone:
-    id:            2479
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2479
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1567,10 +1567,10 @@ templates:
         magic_pot_shard: 0
 
   Maledict_Millstone:
-    id:            2495
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2495
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1629,10 +1629,10 @@ templates:
         lizard_egg:  0
 
   Million_Eyes_PX:
-    id:            6389
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         6389
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1682,11 +1682,11 @@ templates:
           item:   snoll_arm
 
   Nunyunuwi:
-    id:            2922
-    species:       golem
-    type:          [notorious]
-    spell_list_id: 105
-    skill_list:    golem
+    id:         2922
+    species:    golem
+    type:       [notorious]
+    spells:     [dispelga, bindga]
+    skill_list: golem
     attributes:
       combat:
         skill: club
@@ -1830,10 +1830,10 @@ templates:
         snoll_arm: 0
 
   Thousand_Eyes_PX:
-    id:            3900
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         3900
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1862,10 +1862,10 @@ templates:
         hecteyes_eye: 0
 
   Tonberrys_Elemental:
-    id:            3971
-    species:       fire_elemental
-    type:          [called]
-    spell_list_id: 21
+    id:         3971
+    species:    fire_elemental
+    type:       [called]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff

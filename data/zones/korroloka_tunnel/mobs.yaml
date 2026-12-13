@@ -3,10 +3,10 @@
 templates:
 
   Bogy:
-    id:            485
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         485
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -124,11 +124,11 @@ templates:
         bat_wing: 0
 
   Dame_Blanche:
-    id:            898
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         898
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -639,12 +639,12 @@ templates:
     content: abyssea
 
   Land_Worm_Korroloka:
-    id:            2412
-    display_name:  Land_Worm
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:           2412
+    display_name: Land_Worm
+    species:      worm
+    roam:         [worm]
+    spell_list:   worm
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -717,12 +717,12 @@ templates:
         type: [scripted]
 
   Morion_Worm:
-    id:            2748
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2748
+    species:    worm
+    type:       [notorious]
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -946,9 +946,9 @@ templates:
         vial_of_bird_blood:     0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -978,9 +978,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

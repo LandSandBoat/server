@@ -3,10 +3,10 @@
 templates:
 
   1st_Gold_Musketeer:
-    id:            1
-    species:       humes
-    spell_list_id: 3
-    skill_list:    humanoid_hume
+    id:         1
+    species:    humes
+    spell_list: beastmen_rdm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -30,10 +30,10 @@ templates:
         type: [scripted]
 
   1st_Iron_Musketeer:
-    id:            2
-    species:       humes
-    spell_list_id: 3
-    skill_list:    humanoid_hume
+    id:         2
+    species:    humes
+    spell_list: beastmen_rdm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -58,10 +58,10 @@ templates:
         type: [scripted]
 
   1st_Legion_Aidman:
-    id:            4
-    species:       humes
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         4
+    species:    humes
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -103,10 +103,10 @@ templates:
         type: [scripted]
 
   1st_Legion_Reiter:
-    id:            6
-    species:       galks
-    spell_list_id: 3
-    skill_list:    gowam
+    id:         6
+    species:    galks
+    spell_list: beastmen_rdm
+    skill_list: gowam
     attributes:
       combat:
         skill: sword
@@ -211,10 +211,10 @@ templates:
         type: [scripted]
 
   8th_Iron_Musketeer:
-    id:            13
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         13
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -478,10 +478,10 @@ templates:
     content: rov
 
   Apex_Fire_Elemental:
-    id:            7571
-    display_name:  Apex Fire Elemental
-    species:       fire_elemental
-    spell_list_id: 17
+    id:           7571
+    display_name: Apex Fire Elemental
+    species:      fire_elemental
+    spell_list:   elemental_fire
     attributes:
       combat:
         skill: staff
@@ -629,12 +629,12 @@ templates:
     content: rov
 
   Apex_Mycelar:
-    id:            7561
-    display_name:  Apex Mycelar
-    species:       mycelar
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    funguar
+    id:           7561
+    display_name: Apex Mycelar
+    species:      mycelar
+    type:         [notorious]
+    spell_list:   beastmen_blm
+    skill_list:   funguar
     attributes:
       combat:
         skill: staff
@@ -731,10 +731,10 @@ templates:
     content: rov
 
   Apex_Water_Elemental:
-    id:            7572
-    display_name:  Apex Water Elemental
-    species:       water_elemental
-    spell_list_id: 15
+    id:           7572
+    display_name: Apex Water Elemental
+    species:      water_elemental
+    spell_list:   elemental_water
     attributes:
       combat:
         skill: staff
@@ -782,9 +782,9 @@ templates:
     content: rov
 
   Areuhat:
-    id:            227
-    species:       elvaan
-    spell_list_id: 4
+    id:         227
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -827,10 +827,10 @@ templates:
         type: [scripted]
 
   Azima:
-    id:            311
-    species:       humes
-    spell_list_id: 21
-    skill_list:    humanoid_hume
+    id:         311
+    species:    humes
+    spell_list: beastmen_blm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -913,10 +913,10 @@ templates:
         type: [scripted]
 
   Beadeaux_Vanguard:
-    id:            381
-    species:       quadav_s
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         381
+    species:    quadav_s
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -935,12 +935,12 @@ templates:
         type: [scripted]
 
   BiGho_Headtaker_past:
-    id:            6680
-    display_name:  BiGho_Headtaker
-    species:       quadav_s
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:           6680
+    display_name: BiGho_Headtaker
+    species:      quadav_s
+    type:         [notorious]
+    spell_list:   beastmen_drk
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -961,11 +961,11 @@ templates:
         type: [scripted]
 
   BoDho_Hundredfist:
-    id:            516
-    species:       horned_quadav_s
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         516
+    species:    horned_quadav_s
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1037,10 +1037,10 @@ templates:
         type: [scripted]
 
   Brass_Quadav_past:
-    id:            6240
-    species:       quadav_s
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         6240
+    species:    quadav_s
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1088,10 +1088,10 @@ templates:
         type: [scripted]
 
   Bronze_Quadav_past:
-    id:            6243
-    species:       quadav_s
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         6243
+    species:    quadav_s
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1291,12 +1291,12 @@ templates:
         type: [scripted]
 
   DeVyu_Headhunter_past:
-    id:            6681
-    display_name:  DeVyu_Headhunter
-    species:       quadav_s
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:           6681
+    display_name: DeVyu_Headhunter
+    species:      quadav_s
+    type:         [notorious]
+    spell_list:   beastmen_pld
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: sword
@@ -1335,11 +1335,11 @@ templates:
         type: [scripted]
 
   DiDha_Adamantfist:
-    id:            1066
-    species:       quadav_s
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1066
+    species:    quadav_s
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -1360,10 +1360,10 @@ templates:
         type: [scripted]
 
   DiDhas_Elite_Guard:
-    id:            1067
-    species:       quadav_s
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         1067
+    species:    quadav_s
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1413,10 +1413,10 @@ templates:
         scorpion_claw:  0
 
   Dusk_Raider:
-    id:            1143
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1143
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1440,10 +1440,10 @@ templates:
         type: [scripted]
 
   Duskraven:
-    id:            1141
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1141
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_sword
@@ -1555,10 +1555,10 @@ templates:
         type: [scripted]
 
   Emerald_Quadav:
-    id:            1207
-    species:       quadav_s
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1207
+    species:    quadav_s
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1627,10 +1627,10 @@ templates:
         type: [scripted]
 
   Ferreous_Coffin:
-    id:            1324
-    species:       galks
-    spell_list_id: 20
-    skill_list:    gowam
+    id:         1324
+    species:    galks
+    spell_list: beastmen_whm
+    skill_list: gowam
     attributes:
       combat:
         skill: club
@@ -1655,10 +1655,10 @@ templates:
         type: [scripted]
 
   Field_Woundpatcher:
-    id:            1332
-    species:       humes
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         1332
+    species:    humes
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -1705,9 +1705,9 @@ templates:
         type: [scripted]
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -1801,10 +1801,10 @@ templates:
         type: [scripted]
 
   GoBhus_Elite_Raider:
-    id:            1780
-    species:       quadav_s
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1780
+    species:    quadav_s
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1847,10 +1847,10 @@ templates:
         type: [scripted]
 
   GoDhas_Elite_Raider:
-    id:            1782
-    species:       quadav_s
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         1782
+    species:    quadav_s
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -1933,10 +1933,10 @@ templates:
         type: [scripted]
 
   Heliodor_Quadav:
-    id:            1917
-    species:       quadav_s
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         1917
+    species:    quadav_s
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -2002,10 +2002,10 @@ templates:
         type: [scripted]
 
   Kagetora:
-    id:            2179
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2179
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -2029,12 +2029,12 @@ templates:
         type: [scripted]
 
   Kaiser_Behemoth_S:
-    id:            2180
-    display_name:  Kaiser_Behemoth
-    species:       behemoth
-    type:          [notorious, battlefield]
-    spell_list_id: 126
-    skill_list:    king_behemoth
+    id:           2180
+    display_name: Kaiser_Behemoth
+    species:      behemoth
+    type:         [notorious, battlefield]
+    spells:       [meteor]
+    skill_list:   king_behemoth
     attributes:
       combat:
         skill: great_axe
@@ -2103,10 +2103,10 @@ templates:
         type: [scripted]
 
   Kilhwch:
-    id:            2226
-    species:       humes
-    spell_list_id: 4
-    skill_list:    humanoid_hume
+    id:         2226
+    species:    humes
+    spell_list: beastmen_pld
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -2131,10 +2131,10 @@ templates:
         type: [scripted]
 
   Kurt:
-    id:            2300
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2300
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -2209,10 +2209,10 @@ templates:
         type: [scripted]
 
   Lewenhart:
-    id:            2403
-    species:       humes
-    spell_list_id: 6
-    skill_list:    humanoid_hume
+    id:         2403
+    species:    humes
+    spell_list: beastmen_brd
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -2411,10 +2411,10 @@ templates:
     content: rov
 
   Ludwig:
-    id:            2445
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         2445
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: scythe
@@ -2440,11 +2440,11 @@ templates:
         type: [scripted]
 
   Lugh:
-    id:            4696
-    species:       fomor
-    type:          [notorious]
-    spell_list_id: 8
-    skill_list:    fomor_1
+    id:         4696
+    species:    fomor
+    type:       [notorious]
+    spell_list: beastmen_blu
+    skill_list: fomor_1
     attributes:
       combat:
         skill: polearm
@@ -2738,10 +2738,10 @@ templates:
         type: [scripted]
 
   Popochu:
-    id:            3176
-    species:       dhalmel
-    spell_list_id: 20
-    skill_list:    dhalmel
+    id:         3176
+    species:    dhalmel
+    spell_list: beastmen_whm
+    skill_list: dhalmel
     attributes:
       combat:
         skill: club
@@ -2901,10 +2901,10 @@ templates:
         type: [scripted]
 
   Qulun_Heavyshell:
-    id:            3293
-    species:       quadav_s
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         3293
+    species:    quadav_s
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -2923,10 +2923,10 @@ templates:
         type: [scripted]
 
   Raigegue_R_dOraguille:
-    id:            3310
-    species:       corse
-    spell_list_id: 21
-    skill_list:    corse
+    id:         3310
+    species:    corse
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -2948,9 +2948,9 @@ templates:
         type: [scripted]
 
   Rainemard:
-    id:            3312
-    species:       elvaan
-    spell_list_id: 3
+    id:         3312
+    species:    elvaan
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: sword
@@ -3038,10 +3038,10 @@ templates:
         type: [scripted]
 
   Sapphirine_Quadav:
-    id:            3464
-    species:       quadav_s
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3464
+    species:    quadav_s
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -3079,10 +3079,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Shadoweye:
-    id:            6608
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         6608
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -3149,9 +3149,9 @@ templates:
         type: [scripted]
 
   Shadowfang_Void:
-    id:            3564
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         3564
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -3388,9 +3388,9 @@ templates:
         type: [scripted]
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

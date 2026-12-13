@@ -54,11 +54,11 @@ templates:
         giant_bird_feather: 0
 
   Abununnu:
-    id:            4692
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    kindred_2
+    id:         4692
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: staff
@@ -114,9 +114,9 @@ templates:
         vial_of_bird_blood:     0
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -146,11 +146,11 @@ templates:
           item:   wind_cluster
 
   Amaltheia:
-    id:            100
-    species:       ram
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    ram
+    id:         100
+    species:    ram
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: ram
     attributes:
       combat:
         skill: scythe
@@ -296,11 +296,11 @@ templates:
         hp: 1950
 
   Blackbone_Frazdiz:
-    id:            429
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    orc
+    id:         429
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -508,9 +508,9 @@ templates:
         crab_shell:              0
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -667,10 +667,10 @@ templates:
     content: wotg
 
   Fomor_Bard_LM:
-    id:            6515
-    species:       fomor
-    spell_list_id: 6
-    skill_list:    fomor_1
+    id:         6515
+    species:    fomor
+    spell_list: beastmen_brd
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -716,10 +716,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Black_Mage_LM:
-    id:            6519
-    species:       fomor
-    spell_list_id: 21
-    skill_list:    fomor_1
+    id:         6519
+    species:    fomor
+    spell_list: beastmen_blm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: club
@@ -739,10 +739,10 @@ templates:
         type:    [at_night]
 
   Fomor_Dark_Knight_LM:
-    id:            6520
-    species:       fomor
-    spell_list_id: 5
-    skill_list:    fomor_1
+    id:         6520
+    species:    fomor
+    spell_list: beastmen_drk
+    skill_list: fomor_1
     attributes:
       combat:
         skill: scythe
@@ -813,10 +813,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Ninja:
-    id:            1386
-    species:       fomor
-    spell_list_id: 7
-    skill_list:    fomor_1
+    id:         1386
+    species:    fomor
+    spell_list: beastmen_nin
+    skill_list: fomor_1
     attributes:
       combat:
         skill: katana
@@ -835,10 +835,10 @@ templates:
         type:    [at_night]
 
   Fomor_Paladin_LM:
-    id:            6523
-    species:       fomor
-    spell_list_id: 4
-    skill_list:    fomor_1
+    id:         6523
+    species:    fomor
+    spell_list: beastmen_pld
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -916,10 +916,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Red_Mage_LM:
-    id:            6525
-    species:       fomor
-    spell_list_id: 3
-    skill_list:    fomor_1
+    id:         6525
+    species:    fomor
+    spell_list: beastmen_rdm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -966,10 +966,10 @@ templates:
           item:   revival_tree_root
 
   Fomor_Summoner:
-    id:            1391
-    species:       fomor
-    spell_list_id: 34
-    skill_list:    fomor_1
+    id:         1391
+    species:    fomor
+    spells:     [fire_spirit, ice_spirit, air_spirit, earth_spirit, thunder_spirit]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: staff
@@ -1065,9 +1065,9 @@ templates:
         type: [scripted]
 
   Fomors_Elemental:
-    id:            1395
-    species:       earth_elemental
-    spell_list_id: 21
+    id:         1395
+    species:    earth_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1382,11 +1382,11 @@ templates:
         type: [scripted]
 
   Gloam_Servitor_mage:
-    id:            4691
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    kindred_2
+    id:         4691
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1511,11 +1511,11 @@ templates:
         base_damage_multiplier: 150
 
   Kurrea:
-    id:            2299
-    species:       bugard
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list:    bugard
+    id:         2299
+    species:    bugard
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: bugard
     attributes:
       combat:
         skill: staff
@@ -1703,10 +1703,10 @@ templates:
         type: [scripted]
 
   Orcish_Beastrider_LM:
-    id:            6269
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         6269
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1941,10 +1941,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Trooper:
-    id:            3039
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3039
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -2015,11 +2015,11 @@ templates:
         type: [scripted]
 
   Rainbringer_Yjatvot:
-    id:            3311
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3311
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2172,9 +2172,9 @@ templates:
         sheep_tooth: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

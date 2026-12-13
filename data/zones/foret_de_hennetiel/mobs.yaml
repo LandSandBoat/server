@@ -3,10 +3,10 @@
 templates:
 
   Bashful_Heartwing:
-    id:            5098
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         5098
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -735,9 +735,9 @@ templates:
         mp: 9999
 
   Treefrost_Gefyrst:
-    id:            4972
-    species:       gefyrst
-    spell_list_id: 14
+    id:         4972
+    species:    gefyrst
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -813,10 +813,10 @@ templates:
         velkk_mask:     0
 
   Velkk_Sage:
-    id:            4967
-    species:       blue_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         4967
+    species:    blue_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana

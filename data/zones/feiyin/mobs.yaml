@@ -3,11 +3,11 @@
 templates:
 
   Altedour_I_Tavnazia:
-    id:            99
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         99
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -49,11 +49,11 @@ templates:
           item:   revival_tree_root
 
   Arcus_Blades:
-    id:            6889
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    animated_weapon_greatsword
+    id:         6889
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: animated_weapon_greatsword
     attributes:
       combat:
         skill: great_sword
@@ -83,11 +83,11 @@ templates:
         type: [scripted]
 
   Australis_Shadow:
-    id:            6894
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    shadow_1
+    id:         6894
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: great_sword
@@ -285,10 +285,10 @@ templates:
         base_damage_multiplier: 150
 
   Clockwork_Pod_FY:
-    id:            744
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         744
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -350,11 +350,11 @@ templates:
         golem_shard:          0
 
   Dabotzs_Ghost:
-    id:            888
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         888
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -376,9 +376,9 @@ templates:
         mp: 5400
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -408,10 +408,10 @@ templates:
           item:   dark_cluster
 
   Droma_FY:
-    id:            1120
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         1120
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -545,10 +545,10 @@ templates:
           item:   golem_shard
 
   Hellish_Weapon:
-    id:            1921
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list:    evil_weapon
+    id:         1921
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -571,9 +571,9 @@ templates:
           item:   scroll_of_reraise_ii
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -685,11 +685,11 @@ templates:
     content: wotg
 
   Miser_Murphy:
-    id:            2678
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         2678
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -860,10 +860,10 @@ templates:
         type: [scripted]
 
   Revenant_SoZ_ENS_FY:
-    id:            3358
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3358
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -892,10 +892,10 @@ templates:
         square_of_silk_cloth: 0
 
   Sentient_Carafe:
-    id:            6598
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         6598
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -925,10 +925,10 @@ templates:
     content: abyssea
 
   Shadow_blm:
-    id:            5317
-    species:       shadow
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         5317
+    species:    shadow
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1070,11 +1070,11 @@ templates:
     content: wotg
 
   Southern_Shadow:
-    id:            3709
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    shadow_3
+    id:         3709
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_3
     attributes:
       combat:
         skill: great_sword
@@ -1114,10 +1114,10 @@ templates:
           item:   master_shield
 
   Specter_blm:
-    id:            5320
-    species:       shadow
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         5320
+    species:    shadow
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -1340,10 +1340,10 @@ templates:
         bat_wing: 0
 
   Utukku_EN_FY:
-    id:            6512
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6512
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1404,10 +1404,10 @@ templates:
         bat_wing: 0
 
   Wekufe:
-    id:            6513
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6513
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff

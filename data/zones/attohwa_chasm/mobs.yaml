@@ -3,9 +3,9 @@
 templates:
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -35,12 +35,12 @@ templates:
           item:   wind_cluster
 
   Alastor_Antlion:
-    id:            80
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    spell_list_id: 1
-    skill_list:    ambush_antlion
+    id:         80
+    species:    antlion
+    type:       [notorious]
+    roam:       [ambush]
+    spell_list: default_buff
+    skill_list: ambush_antlion
     attributes:
       combat:
         skill: scythe
@@ -97,10 +97,10 @@ templates:
           item:   antlion_jaw
 
   Arch_Corse:
-    id:            225
-    species:       corse
-    spell_list_id: 28
-    skill_list:    corse
+    id:         225
+    species:    corse
+    spell_list: undead
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -223,10 +223,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Bloody_Skull:
-    id:            6815
-    species:       corpselight
-    type:          [notorious]
-    spell_list_id: 21
+    id:         6815
+    species:    corpselight
+    type:       [notorious]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -342,11 +342,11 @@ templates:
         lizard_egg:  0
 
   Citipati:
-    id:            733
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    corse
+    id:         733
+    species:    corse
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -384,10 +384,10 @@ templates:
           item:   harpe
 
   Corse:
-    id:            801
-    species:       corse
-    spell_list_id: 28
-    skill_list:    corse
+    id:         801
+    species:    corse
+    spell_list: undead
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -484,9 +484,9 @@ templates:
         scorpion_claw:  0
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -563,11 +563,11 @@ templates:
         hp: 5000
 
   Fjalar:
-    id:            6814
-    species:       dvergr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    pandemonium
+    id:         6814
+    species:    dvergr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: pandemonium
     attributes:
       combat:
         skill: staff
@@ -603,11 +603,11 @@ templates:
         type: [scripted]
 
   Flesh_Eater_AC:
-    id:            1369
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         1369
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -780,10 +780,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -857,10 +857,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -998,10 +998,10 @@ templates:
         type: [scripted]
 
   Hecteyes_AC:
-    id:            6388
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes_expansion
+    id:         6388
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes_expansion
     attributes:
       combat:
         skill: staff
@@ -1056,10 +1056,10 @@ templates:
         antlion_jaw: 0
 
   Lich:
-    id:            2407
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2407
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1203,11 +1203,11 @@ templates:
         bone_chip: 0
 
   Muut:
-    id:            6816
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    corse
+    id:         6816
+    species:    corse
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: staff
@@ -1255,11 +1255,11 @@ templates:
         type: [scripted]
 
   Muuts_Sacrifice:
-    id:            5723
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    skeleton
+    id:         5723
+    species:    skeleton
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -1403,11 +1403,11 @@ templates:
     content: wotg
 
   Sekhmet:
-    id:            5537
-    species:       coeurl
-    type:          [notorious]
-    spell_list_id: 137
-    skill_list:    sekhmet
+    id:         5537
+    species:    coeurl
+    type:       [notorious]
+    spell_list: sekhmet
+    skill_list: sekhmet
     attributes:
       combat:
         skill: dagger
@@ -1438,12 +1438,12 @@ templates:
     content: wotg
 
   Tiamat:
-    id:            3916
-    species:       orange_wyrm
-    type:          [notorious]
-    spell_list_id: 78
-    skill_list:    tiamat_wyrm
-    title:         tiamat_trouncer
+    id:         3916
+    species:    orange_wyrm
+    type:       [notorious]
+    spells:     [firaga_iii, blaze_spikes]
+    skill_list: tiamat_wyrm
+    title:      tiamat_trouncer
     attributes:
       combat:
         skill: scythe
@@ -1485,10 +1485,10 @@ templates:
           one_of: [adaman_ingot, damascus_ingot, divine_log, square_of_damascene_cloth, spool_of_malboro_fiber, behemoth_hide, vial_of_black_beetle_blood, piece_of_oxblood, lock_of_sirens_hair]
 
   Tomb_Mage:
-    id:            3943
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         3943
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1693,10 +1693,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Xolotl:
-    id:            4396
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 1
+    id:         4396
+    species:    corse
+    type:       [notorious]
+    spell_list: default_buff
     skills:
       - memento_mori
       - silence_seal
@@ -1742,10 +1742,10 @@ templates:
           item:   perseuss_harpe
 
   Xolotls_Hound_Warrior:
-    id:            4397
-    species:       skeleton
-    spell_list_id: 1
-    skill_list:    skeleton
+    id:         4397
+    species:    skeleton
+    spell_list: default_buff
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana

@@ -64,10 +64,10 @@ templates:
           item:   bomb_arm
 
   Blood_Soul:
-    id:            473
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         473
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -99,11 +99,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Cwn_Cyrff:
-    id:            876
-    species:       hound
-    type:          [notorious]
-    spell_list_id: 104
-    skill_list:    hound_2
+    id:         876
+    species:    hound
+    type:       [notorious]
+    spell_list: cwn_cyrff
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -127,10 +127,10 @@ templates:
           item:   swan_bilbo
 
   Dark_Stalker_blm:
-    id:            5410
-    species:       shadow
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         5410
+    species:    shadow
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -283,9 +283,9 @@ templates:
         hp: 5500
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -315,10 +315,10 @@ templates:
           item:   earth_cluster
 
   Fallen_Knight_EN:
-    id:            6545
-    species:       skeleton
-    spell_list_id: 5
-    skill_list:    skeleton
+    id:         6545
+    species:    skeleton
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -373,10 +373,10 @@ templates:
         type: [scripted]
 
   Gazer:
-    id:            1481
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         1481
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -405,10 +405,10 @@ templates:
         hecteyes_eye: 0
 
   Haunt_EN:
-    id:            6508
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6508
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -467,10 +467,10 @@ templates:
         revival_tree_root: 0
 
   Hellbound_Warlock:
-    id:            6536
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6536
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -516,9 +516,9 @@ templates:
     content: abyssea
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -548,11 +548,11 @@ templates:
           item:   ice_cluster
 
   Ice_Elemental_SA:
-    id:            5535
-    display_name:  Ice_Elemental
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 14
+    id:           5535
+    display_name: Ice_Elemental
+    species:      ice_elemental
+    type:         [notorious]
+    spell_list:   elemental_ice
     attributes:
       combat:
         skill: staff
@@ -578,10 +578,10 @@ templates:
           item:   ice_cluster
 
   Ka_blm:
-    id:            5405
-    species:       shadow
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         5405
+    species:    shadow
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -716,10 +716,10 @@ templates:
           item:   scroll_of_absorb-agi
 
   Lich:
-    id:            2407
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2407
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -748,11 +748,11 @@ templates:
         bone_chip: 0
 
   Lich_C_Magnus:
-    id:            2408
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
-    title:         lich_banisher
+    id:         2408
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
+    title:      lich_banisher
     attributes:
       combat:
         skill: great_katana
@@ -777,10 +777,10 @@ templates:
           item:   liliths_rod
 
   Lost_Soul_blm_EN:
-    id:            6560
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6560
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -927,11 +927,11 @@ templates:
         bone_chip: 0
 
   Namorodo:
-    id:            2802
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         2802
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1028,10 +1028,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Revenant_NGS_EN_GC:
-    id:            6511
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6511
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1059,10 +1059,10 @@ templates:
         square_of_silk_cloth: 0
 
   Shade_drk:
-    id:            5400
-    species:       shadow
-    spell_list_id: 5
-    skill_list:    shadow_1
+    id:         5400
+    species:    shadow
+    spell_list: beastmen_drk
+    skill_list: shadow_1
     attributes:
       combat:
         skill: dagger
@@ -1312,12 +1312,12 @@ templates:
           item:   lust_dagger
 
   Skull_of_Pride:
-    id:            3658
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
-    title:         skullcrusher
+    id:         3658
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: axe
@@ -1344,12 +1344,12 @@ templates:
           item:   pride_staff
 
   Skull_of_Sloth:
-    id:            3659
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
-    title:         skullcrusher
+    id:         3659
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
+    title:      skullcrusher
     attributes:
       combat:
         skill: axe
@@ -1406,10 +1406,10 @@ templates:
           item:   wrath_tabar
 
   Spriggan_blm:
-    id:            5415
-    species:       shadow
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         5415
+    species:    shadow
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -1564,10 +1564,10 @@ templates:
         hp: 3250
 
   Tomb_Mage:
-    id:            3943
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         3943
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1675,10 +1675,10 @@ templates:
         hp: 3250
 
   Utukku_EN_FY:
-    id:            6512
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6512
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1709,11 +1709,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Yum_Kimil:
-    id:            4484
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         4484
+    species:    skeleton
+    type:       [notorious]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

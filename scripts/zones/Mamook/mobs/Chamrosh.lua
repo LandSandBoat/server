@@ -48,11 +48,11 @@ entity.onMobFight = function(mob, target)
     if mob:getBattleTime() == changeTime then
         if mob:getAnimationSub() == 0 then
             mob:setAnimationSub(1)
-            mob:setSpellList(0)
+            mob:setSpellList(xi.mobSpellList.NONE)
             mob:setLocalVar('changeTime', mob:getBattleTime() + 150)
         else
             mob:setAnimationSub(0)
-            mob:setSpellList(302)
+            mob:setSpellList(xi.mobSpellList.CHAMROSH)
             mob:setLocalVar('changeTime', mob:getBattleTime() + 150)
         end
     end

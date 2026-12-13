@@ -140,20 +140,13 @@ auto buildDropList(const xi::ZoneId zoneId, const std::string& templateName, con
                                 });
 }
 
-auto buildSpellList(const xi::ZoneId zoneId, const std::string& templateName, const std::vector<std::string>& spells) -> CMobSpellList*
+auto buildSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
 {
     CMobSpellList spellList(std::nullopt);
 
-    for (const auto& name : spells)
+    for (const auto& entry : spells)
     {
-        const auto spellId = spell::lookupIdByName(name);
-        if (!spellId)
-        {
-            ShowCriticalFmt("buildSpellList: template '{}' in zone {} names unknown spell '{}'", templateName, static_cast<uint32>(zoneId), name);
-            std::exit(-1);
-        }
-
-        spellList.AddSpell(*spellId, 0, 255);
+        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
     }
 
     return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
@@ -250,7 +243,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
 
         if (!mobTemplate.Spells.empty())
         {
-            spellListByTemplate[name] = buildSpellList(zoneId, name, mobTemplate.Spells);
+            spellListByTemplate[name] = buildSpellList(mobTemplate.Spells);
         }
     }
 

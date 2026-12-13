@@ -195,6 +195,4 @@ auto CanUseSpell(CBattleEntity* PCaster, xi::Spell spellId) -> bool;
 auto CanUseSpell(CBattleEntity* PCaster, CSpell* PSpell) -> bool;
 auto CanUseSpellWith(xi::Spell spellId, xi::Job job, uint8 level) -> bool;
 
-auto lookupIdByName(std::string_view name) -> Maybe<xi::Spell>;
-
 }; // namespace spell

@@ -3,11 +3,11 @@
 templates:
 
   Azrael:
-    id:            6882
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         6882
+    species:    hecteye
+    type:       [notorious]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -60,11 +60,11 @@ templates:
         pinch_of_bomb_ash: 0
 
   Bistre-hearted_Malberry:
-    id:            424
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         424
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -173,11 +173,11 @@ templates:
         bunch_of_pamamas: 0
 
   Carmine-tailed_Janberry:
-    id:            640
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         640
+    species:    tonberry
+    type:       [notorious]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -212,11 +212,11 @@ templates:
           item:   pinch_of_dried_mugwort
 
   Cave_Worm_DoR:
-    id:            6414
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         6414
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -250,11 +250,11 @@ templates:
         chunk_of_zinc_ore:   0
 
   Celeste-eyed_Tozberry:
-    id:            669
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         669
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -436,9 +436,9 @@ templates:
         undead_skin: 0
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -499,11 +499,11 @@ templates:
       steal: bomb_arm
 
   Hakutaku:
-    id:            1877
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    hecteyes
+    id:         1877
+    species:    hecteye
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -543,10 +543,10 @@ templates:
           item:   scroll_of_flare
 
   Million_Eyes_DR:
-    id:            2662
-    species:       hecteye
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         2662
+    species:    hecteye
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -613,11 +613,11 @@ templates:
           item:   rancor_den_coffer_key
 
   Mokumokuren:
-    id:            2718
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         2718
+    species:    hecteye
+    type:       [notorious]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -847,11 +847,11 @@ templates:
         crab_shell:              0
 
   Sozu_Bliberry:
-    id:            3711
-    species:       kingberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3711
+    species:    kingberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -956,10 +956,10 @@ templates:
       steal: gold_beastcoin
 
   Tonberry_Beleaguerer:
-    id:            3949
-    species:       tonberry
-    spell_list_id: 32
-    skill_list:    tonberry
+    id:         3949
+    species:    tonberry
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -995,11 +995,11 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Decapitator:
-    id:            3953
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3953
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1042,10 +1042,10 @@ templates:
       steal: gold_beastcoin
 
   Tonberry_Imprecator:
-    id:            3959
-    species:       tonberry
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3959
+    species:    tonberry
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1081,11 +1081,11 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberry_Pontifex:
-    id:            3964
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    tonberry
+    id:         3964
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -1131,10 +1131,10 @@ templates:
       steal: platinum_beastcoin
 
   Tonberry_Slasher:
-    id:            3967
-    species:       tonberry
-    spell_list_id: 7
-    skill_list:    tonberry
+    id:         3967
+    species:    tonberry
+    spell_list: beastmen_nin
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -1254,10 +1254,10 @@ templates:
         bag_of_poison_flour:  0
 
   Tonberrys_Elemental:
-    id:            3971
-    species:       fire_elemental
-    type:          [called]
-    spell_list_id: 21
+    id:         3971
+    species:    fire_elemental
+    type:       [called]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1308,9 +1308,9 @@ templates:
         lizard_egg:  0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

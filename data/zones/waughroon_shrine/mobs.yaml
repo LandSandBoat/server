@@ -38,11 +38,11 @@ templates:
         hp: 27000
 
   Ayakashi:
-    id:            304
-    species:       carbuncle
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    avatar_carbuncle
+    id:         304
+    species:    carbuncle
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -61,12 +61,12 @@ templates:
         type: [scripted]
 
   Ayakashi_2:
-    id:            304
-    display_name:  Ayakashi
-    species:       carbuncle
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    avatar_carbuncle
+    id:           304
+    display_name: Ayakashi
+    species:      carbuncle
+    type:         [battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -134,11 +134,26 @@ templates:
         type: [scripted]
 
   Chest_OPlenty:
-    id:            6868
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6868
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -167,11 +182,26 @@ templates:
         hp: 2500000 # Capture needed
 
   Coffer_OPlenty:
-    id:            6869
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6869
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -200,11 +230,11 @@ templates:
         hp: 2500000 # Capture needed
 
   DaShu_Knightslayer:
-    id:            929
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         929
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -249,11 +279,11 @@ templates:
         hp: 1250
 
   EaTho_Cruelheart:
-    id:            1167
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         1167
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -275,12 +305,12 @@ templates:
         mp: 3000
 
   EaTho_Cruelheart_2:
-    id:            1167
-    display_name:  EaTho_Cruelheart
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:           1167
+    display_name: EaTho_Cruelheart
+    species:      quadav
+    type:         [battlefield]
+    spell_list:   beastmen_drk
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: dagger
@@ -321,12 +351,12 @@ templates:
         hp: 7000
 
   Flayer_Franz:
-    id:            1363
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 1
-    skill_list:    worm
+    id:         1363
+    species:    worm
+    type:       [battlefield]
+    roam:       [worm]
+    spell_list: default_buff
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -348,13 +378,13 @@ templates:
         mp: 5000
 
   Flayer_Franz_2:
-    id:            1363
-    display_name:  Flayer_Franz
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 1
-    skill_list:    worm
+    id:           1363
+    display_name: Flayer_Franz
+    species:      worm
+    type:         [battlefield]
+    roam:         [worm]
+    spell_list:   default_buff
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -373,12 +403,12 @@ templates:
         type: [scripted]
 
   Flesh_Eater_WS:
-    id:            2975
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 1
-    skill_list:    worm
+    id:         2975
+    species:    worm
+    type:       [battlefield]
+    roam:       [worm]
+    spell_list: default_buff
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -400,13 +430,13 @@ templates:
         mp: 1200
 
   Flesh_Eater_WS_2:
-    id:            2975
-    display_name:  Flesh_Eater_WS
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 1
-    skill_list:    worm
+    id:           2975
+    display_name: Flesh_Eater_WS
+    species:      worm
+    type:         [battlefield]
+    roam:         [worm]
+    spell_list:   default_buff
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -425,13 +455,13 @@ templates:
         type: [scripted]
 
   Flesh_Eater_WS_Large:
-    id:            7295
-    display_name:  Flesh_Eater_WS
-    species:       worm
-    type:          [battlefield]
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:           7295
+    display_name: Flesh_Eater_WS
+    species:      worm
+    type:         [battlefield]
+    roam:         [worm]
+    spell_list:   worm
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -450,11 +480,11 @@ templates:
         type: [scripted]
 
   Gaki:
-    id:            1447
-    species:       kindred
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    kindred_2
+    id:         1447
+    species:    kindred
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: kindred_2
     attributes:
       combat:
         skill: great_katana
@@ -480,11 +510,11 @@ templates:
         base_damage_multiplier: 150
 
   GoBha_Slaughterer:
-    id:            1777
-    species:       quadav
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         1777
+    species:    quadav
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -512,11 +542,11 @@ templates:
         type: [scripted]
 
   Heavy_Metal_Crab:
-    id:            1910
-    species:       crab
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    crab_3
+    id:         1910
+    species:    crab
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: crab_3
     attributes:
       combat:
         skill: sword
@@ -536,11 +566,11 @@ templates:
         hp: 30
 
   KaNha_Jabbertongue:
-    id:            2200
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         2200
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -562,12 +592,12 @@ templates:
         mp: 3150
 
   KaNha_Jabbertongue_2:
-    id:            2200
-    display_name:  KaNha_Jabbertongue
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:           2200
+    display_name: KaNha_Jabbertongue
+    species:      quadav
+    type:         [battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -616,11 +646,11 @@ templates:
         type: [scripted]
 
   KuTya_Hotblood:
-    id:            2305
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2305
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -642,12 +672,12 @@ templates:
         mp: 2500
 
   KuTya_Hotblood_2:
-    id:            2305
-    display_name:  KuTya_Hotblood
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:           2305
+    display_name: KuTya_Hotblood
+    species:      quadav
+    type:         [battlefield]
+    spell_list:   beastmen_pld
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -690,12 +720,12 @@ templates:
         hp: 2300
 
   Maat_rdm:
-    id:            4838
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    maat
+    id:           4838
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_rdm
+    skill_list:   maat
     attributes:
       combat:
         skill: sword
@@ -765,11 +795,11 @@ templates:
         base_damage_multiplier: 166
 
   Macha:
-    id:            2468
-    species:       bird
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    bird
+    id:         2468
+    species:    bird
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -836,11 +866,11 @@ templates:
         type: [scripted]
 
   Metsanneitsyt:
-    id:            2646
-    species:       sapling
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    sapling
+    id:         2646
+    species:    sapling
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -885,10 +915,10 @@ templates:
         hp: 1000
 
   Onibi:
-    id:            2981
-    species:       fire_elemental
-    type:          [battlefield]
-    spell_list_id: 17
+    id:         2981
+    species:    fire_elemental
+    type:       [battlefield]
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -913,11 +943,11 @@ templates:
         mp: 2000
 
   Onki:
-    id:            2983
-    species:       kindred
-    type:          [notorious, battlefield]
-    spell_list_id: 143
-    skill_list:    kindred_2
+    id:         2983
+    species:    kindred
+    type:       [notorious, battlefield]
+    spells:     [fire_spirit]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: great_sword
@@ -942,11 +972,11 @@ templates:
         base_damage_multiplier: 150
 
   Osschaart:
-    id:            3064
-    species:       ahriman
-    type:          [battlefield]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3064
+    species:    ahriman
+    type:       [battlefield]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -1069,11 +1099,11 @@ templates:
         hp: 5000
 
   Princess_Jelly:
-    id:            3196
-    species:       slime
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    slime_2
+    id:         3196
+    species:    slime
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1096,11 +1126,11 @@ templates:
         mp: 1500
 
   Queen_Jelly:
-    id:            3282
-    species:       slime
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    slime_2
+    id:         3282
+    species:    slime
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1121,11 +1151,11 @@ templates:
         mp: 4800
 
   Rasetsu:
-    id:            3325
-    species:       kindred
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    kindred_2
+    id:         3325
+    species:    kindred
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1151,11 +1181,11 @@ templates:
         base_damage_multiplier: 150
 
   SaNha_Soulsaver:
-    id:            3491
-    species:       quadav
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3491
+    species:    quadav
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1183,11 +1213,11 @@ templates:
         type: [scripted]
 
   Seeker:
-    id:            3536
-    species:       ahriman
-    type:          [notorious, battlefield]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3536
+    species:    ahriman
+    type:       [notorious, battlefield]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -1208,11 +1238,11 @@ templates:
         hp: 575
 
   Tartaruga_Gigante:
-    id:            3847
-    species:       adamantoise
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    adamantoise
+    id:         3847
+    species:    adamantoise
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: adamantoise
     attributes:
       combat:
         skill: scythe
@@ -1287,11 +1317,11 @@ templates:
         hp: 9999
 
   Titanis_Dax:
-    id:            3927
-    species:       legendary_roc
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    prehistoric_pigeons
+    id:         3927
+    species:    legendary_roc
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1313,11 +1343,11 @@ templates:
         hp: 6000
 
   Titanis_Jax:
-    id:            3928
-    species:       legendary_roc
-    type:          [notorious, battlefield]
-    spell_list_id: 6
-    skill_list:    prehistoric_pigeons
+    id:         3928
+    species:    legendary_roc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_brd
+    skill_list: prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1339,11 +1369,11 @@ templates:
         hp: 6000
 
   Titanis_Max:
-    id:            3929
-    species:       legendary_roc
-    type:          [notorious, battlefield]
-    spell_list_id: 6
-    skill_list:    prehistoric_pigeons
+    id:         3929
+    species:    legendary_roc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_brd
+    skill_list: prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1365,11 +1395,11 @@ templates:
         hp: 6000
 
   Titanis_Xax:
-    id:            3930
-    species:       legendary_roc
-    type:          [notorious, battlefield]
-    spell_list_id: 6
-    skill_list:    prehistoric_pigeons
+    id:         3930
+    species:    legendary_roc
+    type:       [notorious, battlefield]
+    spell_list: beastmen_brd
+    skill_list: prehistoric_pigeons
     attributes:
       combat:
         skill: staff
@@ -1436,11 +1466,11 @@ templates:
         type: [scripted]
 
   ZoDhu_Legslicer:
-    id:            4521
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         4521
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1462,12 +1492,12 @@ templates:
         mp: 4800
 
   ZoDhu_Legslicer_2:
-    id:            4521
-    display_name:  ZoDhu_Legslicer
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:           4521
+    display_name: ZoDhu_Legslicer
+    species:      quadav
+    type:         [battlefield]
+    spell_list:   beastmen_whm
+    skill_list:   quadav_3
     attributes:
       combat:
         skill: sword

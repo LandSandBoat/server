@@ -3,12 +3,12 @@
 templates:
 
   Baron_Vapula:
-    id:            349
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    kindred_1
-    title:         hellsbane
+    id:         349
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: kindred_1
+    title:      hellsbane
     attributes:
       combat:
         skill: great_katana
@@ -78,12 +78,12 @@ templates:
           item:   demon_skull
 
   Count_Bifrons:
-    id:            812
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    kindred_1
-    title:         hellsbane
+    id:         812
+    species:    kindred
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: kindred_1
+    title:      hellsbane
     attributes:
       combat:
         skill: axe
@@ -121,10 +121,10 @@ templates:
         demon_skull: 0
 
   Deadly_Iris:
-    id:            932
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         932
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -158,10 +158,10 @@ templates:
         ahriman_wing:            0
 
   Demon_Knight:
-    id:            988
-    species:       kindred
-    spell_list_id: 5
-    skill_list:    kindred_1
+    id:         988
+    species:    kindred
+    spell_list: beastmen_drk
+    skill_list: kindred_1
     attributes:
       combat:
         skill: scythe
@@ -228,10 +228,10 @@ templates:
         demon_skull: 0
 
   Demon_Warlock:
-    id:            995
-    species:       kindred
-    spell_list_id: 31
-    skill_list:    kindred_1
+    id:         995
+    species:    kindred
+    spell_list: kindred_smn
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -261,10 +261,10 @@ templates:
         demon_skull: 0
 
   Demon_Wizard:
-    id:            997
-    species:       kindred
-    spell_list_id: 21
-    skill_list:    kindred_1
+    id:         997
+    species:    kindred
+    spell_list: beastmen_blm
+    skill_list: kindred_1
     attributes:
       combat:
         skill: great_sword
@@ -312,9 +312,9 @@ templates:
         type: [scripted]
 
   Demons_Elemental:
-    id:            994
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         994
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -368,10 +368,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
-    id:            1207
-    species:       quadav
-    spell_list_id: 3
-    skill_list:    quadav_3
+    id:         1207
+    species:    quadav
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -407,10 +407,10 @@ templates:
         hard-boiled_egg:              0
 
   Evil_Eye:
-    id:            1264
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         1264
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -478,10 +478,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Enchanter:
-    id:            1654
-    species:       goblin
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1654
+    species:    goblin
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -600,10 +600,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Reaper:
-    id:            1705
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1705
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -772,10 +772,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Iron_Quadav:
-    id:            2102
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         2102
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -811,10 +811,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Morbid_Eye:
-    id:            2738
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         2738
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: club
@@ -848,10 +848,10 @@ templates:
         ahriman_wing:            0
 
   Mythril_Quadav:
-    id:            2795
-    species:       quadav
-    spell_list_id: 5
-    skill_list:    quadav_3
+    id:         2795
+    species:    quadav
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1041,10 +1041,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Trooper:
-    id:            3039
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3039
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1119,10 +1119,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Warchief:
-    id:            3043
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3043
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1160,10 +1160,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Zerker:
-    id:            3046
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3046
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1207,10 +1207,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Spinel_Quadav:
-    id:            3731
-    species:       quadav
-    spell_list_id: 21
-    skill_list:    quadav_3
+    id:         3731
+    species:    quadav
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1244,10 +1244,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Steel_Quadav:
-    id:            3769
-    species:       quadav
-    spell_list_id: 4
-    skill_list:    quadav_3
+    id:         3769
+    species:    quadav
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1285,10 +1285,10 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Topaz_Quadav:
-    id:            3974
-    species:       quadav
-    spell_list_id: 20
-    skill_list:    quadav_3
+    id:         3974
+    species:    quadav
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1327,12 +1327,12 @@ templates:
         serving_of_herb_crawler_eggs: 0
 
   Viscount_Morax:
-    id:            4239
-    species:       kindred
-    type:          [notorious]
-    spell_list_id: 31
-    skill_list:    kindred_1
-    title:         hellsbane
+    id:         4239
+    species:    kindred
+    type:       [notorious]
+    spell_list: kindred_smn
+    skill_list: kindred_1
+    title:      hellsbane
     attributes:
       combat:
         skill: great_sword
@@ -1363,10 +1363,10 @@ templates:
           item:   dark_spirit_pact
 
   Yagudo_Abbot:
-    id:            4404
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         4404
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1402,10 +1402,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Chanter:
-    id:            4410
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4410
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1439,10 +1439,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Conquistador:
-    id:            4413
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4413
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -1520,10 +1520,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Lutenist:
-    id:            4431
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4431
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1553,10 +1553,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Prior:
-    id:            4445
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4445
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe

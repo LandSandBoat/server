@@ -3,12 +3,12 @@
 templates:
 
   August_OB:
-    id:            7607
-    display_name:  August
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 397
-    skill_list:    trust_august
+    id:           7607
+    display_name: August
+    species:      humes
+    type:         [battlefield]
+    spell_list:   trust_august
+    skill_list:   trust_august
     attributes:
       combat:
         skill: sword
@@ -108,11 +108,11 @@ templates:
         type: [scripted]
 
   Teodor_OB:
-    id:            7606
-    display_name:  Teodor
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 399
+    id:           7606
+    display_name: Teodor
+    species:      humes
+    type:         [battlefield]
+    spell_list:   trust_teodor
     attributes:
       combat:
         skill: sword

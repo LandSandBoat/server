@@ -399,10 +399,10 @@ templates:
         revival_tree_root: 0
 
   Gespenst:
-    id:            1505
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1505
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -430,11 +430,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Gespenst_Large:
-    id:            7161
-    display_name:  Gespenst
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:           7161
+    display_name: Gespenst
+    species:      ghost
+    spell_list:   undead
+    skill_list:   ghost
     attributes:
       combat:
         skill: staff
@@ -462,10 +462,10 @@ templates:
         square_of_cotton_cloth: 0
 
   Haunt:
-    id:            1900
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         1900
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -520,11 +520,11 @@ templates:
         revival_tree_root: 0
 
   Manes:
-    id:            2548
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         2548
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -610,10 +610,10 @@ templates:
         vial_of_slime_oil: 0
 
   Nachtmahr:
-    id:            6509
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6509
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -673,11 +673,11 @@ templates:
     content: abyssea
 
   Phanduron_the_Condemned:
-    id:            3125
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    shadow_1
+    id:         3125
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: sword
@@ -836,10 +836,10 @@ templates:
         bat_wing: 0
 
   Wurdalak:
-    id:            6582
-    species:       vampyr
-    spell_list_id: 293
-    skill_list:    nosferatu
+    id:         6582
+    species:    vampyr
+    spells:     [absorb_acc, drain, drain_ii, stun, absorb_tp, dread_spikes]
+    skill_list: nosferatu
     attributes:
       combat:
         skill: scythe

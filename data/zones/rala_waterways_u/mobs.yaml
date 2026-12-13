@@ -22,10 +22,10 @@ templates:
         type: [scripted]
 
   Arciela:
-    id:            5496
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         5496
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: sword
@@ -144,11 +144,11 @@ templates:
         type: [scripted]
 
   Ingrid:
-    id:            5512
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    humanoid_hume
+    id:         5512
+    species:    humes
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -186,11 +186,11 @@ templates:
         type: [scripted]
 
   Mistdagger:
-    id:            5514
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 457
-    skill_list:    mistdagger
+    id:         5514
+    species:    humes
+    type:       [battlefield]
+    spell_list: mistdagger
+    skill_list: mistdagger
     attributes:
       combat:
         skill: sword
@@ -280,12 +280,12 @@ templates:
         type: [scripted]
 
   The_Briars_elv:
-    id:            5515
-    display_name:  The_Briars
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 458
-    skill_list:    the_briars_elv
+    id:           5515
+    display_name: The_Briars
+    species:      humes
+    type:         [battlefield]
+    spell_list:   the_briars_elv
+    skill_list:   the_briars_elv
     attributes:
       combat:
         skill: sword
@@ -312,12 +312,12 @@ templates:
         hp: 17000
 
   The_Briars_gal:
-    id:            5516
-    display_name:  The_Briars
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 459
-    skill_list:    the_briars_gal
+    id:           5516
+    display_name: The_Briars
+    species:      humes
+    type:         [battlefield]
+    spell_list:   cernunnos
+    skill_list:   the_briars_gal
     attributes:
       combat:
         skill: sword
@@ -343,11 +343,11 @@ templates:
         hp: 22000
 
   The_Keeper:
-    id:            5513
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 456
-    skill_list:    the_keeper
+    id:         5513
+    species:    humes
+    type:       [battlefield]
+    spell_list: the_keeper
+    skill_list: the_keeper
     attributes:
       combat:
         skill: sword

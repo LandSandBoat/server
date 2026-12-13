@@ -86,10 +86,10 @@ templates:
       steal: beastcoin
 
   Bogy:
-    id:            485
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         485
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -180,11 +180,11 @@ templates:
         slice_of_coeurl_meat: 0
 
   Coo_Keja_the_Unseen:
-    id:            788
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         788
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -268,9 +268,9 @@ templates:
           item:   sonic_knuckles
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -300,11 +300,11 @@ templates:
           item:   earth_cluster
 
   Farruca_Fly:
-    id:            7009
-    species:       fly
-    type:          [notorious]
-    spell_list_id: 438
-    skill_list:    fly_cop
+    id:         7009
+    species:    fly
+    type:       [notorious]
+    spells:     [blink, aero_iv, aeroga_iii, silencega, graviga]
+    skill_list: fly_cop
     attributes:
       combat:
         skill: dagger
@@ -326,9 +326,9 @@ templates:
     content: wotg
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -463,10 +463,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -499,10 +499,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -586,10 +586,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tinkerer:
-    id:            1738
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1738
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -695,11 +695,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -718,11 +718,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -762,11 +762,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    goblin
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -827,11 +827,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -907,11 +907,11 @@ templates:
     content: wotg
 
   Lord_Asag:
-    id:            5189
-    species:       strigoi
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    nosferatu
+    id:         5189
+    species:    strigoi
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: nosferatu
     attributes:
       combat:
         skill: staff
@@ -1265,10 +1265,10 @@ templates:
         revival_tree_root: 0
 
   Sprite:
-    id:            3745
-    species:       pixie
-    spell_list_id: 20
-    skill_list:    pixie
+    id:         3745
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1321,11 +1321,11 @@ templates:
         beetle_jaw:   0
 
   Theoyagudo_Bard:
-    id:            3887
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list:    yagudo_nm
+    id:         3887
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_brd
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -1344,11 +1344,11 @@ templates:
         type: [scripted]
 
   Theoyagudo_Black_Mage:
-    id:            3888
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    yagudo_nm
+    id:         3888
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: katana
@@ -1390,11 +1390,11 @@ templates:
         type: [scripted]
 
   Theoyagudo_Ninja:
-    id:            3890
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         3890
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1435,11 +1435,11 @@ templates:
         type: [scripted]
 
   Theoyagudo_Summoner:
-    id:            3892
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 30
-    skill_list:    yagudo_nm
+    id:         3892
+    species:    yagudo
+    type:       [notorious]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_sword
@@ -1458,11 +1458,11 @@ templates:
         type: [scripted]
 
   Theoyagudo_White_Mage:
-    id:            3893
-    species:       yagudo
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         3893
+    species:    yagudo
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1530,11 +1530,11 @@ templates:
         bag_of_wildgrass_seeds: 0
 
   Waraxe_Beak:
-    id:            4287
-    species:       cockatrice
-    type:          [notorious]
-    spell_list_id: 55
-    skill_list:    cockatrice
+    id:         4287
+    species:    cockatrice
+    type:       [notorious]
+    spell_list: waraxe_beak
+    skill_list: cockatrice
     attributes:
       combat:
         skill: staff
@@ -1651,10 +1651,10 @@ templates:
           item:   mannequin_feet
 
   Yagudo_Mendicant:
-    id:            4432
-    species:       yagudo
-    spell_list_id: 30
-    skill_list:    yagudo
+    id:         4432
+    species:    yagudo
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_axe
@@ -1694,10 +1694,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Missionary:
-    id:            4433
-    species:       yagudo
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4433
+    species:    yagudo
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -1764,10 +1764,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Piper:
-    id:            4441
-    species:       yagudo
-    spell_list_id: 6
-    skill_list:    yagudo
+    id:         4441
+    species:    yagudo
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1809,10 +1809,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Priest:
-    id:            4444
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:         4444
+    species:    yagudo
+    spell_list: beastmen_whm
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -1858,11 +1858,11 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Priest_2:
-    id:            4444
-    display_name:  Yagudo_Priest
-    species:       yagudo
-    spell_list_id: 20
-    skill_list:    yagudo
+    id:           4444
+    display_name: Yagudo_Priest
+    species:      yagudo
+    spell_list:   beastmen_whm
+    skill_list:   yagudo
     attributes:
       combat:
         skill: sword
@@ -1887,10 +1887,10 @@ templates:
           item:   mannequin_feet
 
   Yagudo_Theologist:
-    id:            4456
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:         4456
+    species:    yagudo
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -1926,11 +1926,11 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Theologist_2:
-    id:            4456
-    display_name:  Yagudo_Theologist
-    species:       yagudo
-    spell_list_id: 21
-    skill_list:    yagudo
+    id:           4456
+    display_name: Yagudo_Theologist
+    species:      yagudo
+    spell_list:   beastmen_blm
+    skill_list:   yagudo
     attributes:
       combat:
         skill: axe
@@ -2042,9 +2042,9 @@ templates:
         type: [scripted]
 
   Yagudos_Elemental:
-    id:            4454
-    species:       air_elemental
-    spell_list_id: 21
+    id:         4454
+    species:    air_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -2063,12 +2063,23 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list:    yilbegan
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe
@@ -2215,10 +2226,10 @@ templates:
     content: wotg
 
   Zombie_blm:
-    id:            6574
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6574
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

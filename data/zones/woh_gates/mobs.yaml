@@ -39,9 +39,9 @@ templates:
         respawn: 300
 
   Bergschrund_Gefyrst:
-    id:            6697
-    species:       gefyrst
-    spell_list_id: 14
+    id:         6697
+    species:    gefyrst
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -298,11 +298,11 @@ templates:
         respawn: 300
 
   Metalcruncher_Worm:
-    id:            6421
-    species:       morion
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         6421
+    species:    morion
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -522,9 +522,9 @@ templates:
         respawn: 600
 
   Touched_Gefyrst:
-    id:            6698
-    species:       gefyrst
-    spell_list_id: 3
+    id:         6698
+    species:    gefyrst
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -567,10 +567,10 @@ templates:
         respawn: 600
 
   Velkk_Junglemancer:
-    id:            5220
-    species:       blue_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         5220
+    species:    blue_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana
@@ -592,10 +592,10 @@ templates:
         mp: 5000
 
   Velkk_Mindmelter:
-    id:            5218
-    species:       red_velkk
-    spell_list_id: 20
-    skill_list:    velkk
+    id:         5218
+    species:    red_velkk
+    spell_list: beastmen_whm
+    skill_list: velkk
     attributes:
       combat:
         skill: katana

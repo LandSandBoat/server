@@ -3,10 +3,10 @@
 templates:
 
   Abashed_Heartwing:
-    id:            4811
-    species:       heartwing
-    spell_list_id: 21
-    skill_list:    heartwing
+    id:         4811
+    species:    heartwing
+    spell_list: beastmen_blm
+    skill_list: heartwing
     attributes:
       combat:
         skill: club
@@ -299,11 +299,11 @@ templates:
         respawn: 300
 
   Jovial_Ahriman:
-    id:            6925
-    species:       ahriman
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    ahriman
+    id:         6925
+    species:    ahriman
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -472,10 +472,10 @@ templates:
         respawn: 300
 
   Rustled_Panopt:
-    id:            4769
-    species:       panopt
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         4769
+    species:    panopt
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club
@@ -620,9 +620,9 @@ templates:
         type: [scripted]
 
   Stolid_Byrgen:
-    id:            4941
-    species:       byrgen
-    spell_list_id: 21
+    id:         4941
+    species:    byrgen
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -663,11 +663,11 @@ templates:
         respawn: 300
 
   Tenacious_Panopt:
-    id:            4872
-    species:       panopt
-    type:          [notorious]
-    spell_list_id: 9
-    skill_list:    raptor_2
+    id:         4872
+    species:    panopt
+    type:       [notorious]
+    spell_list: worm
+    skill_list: raptor_2
     attributes:
       combat:
         skill: club

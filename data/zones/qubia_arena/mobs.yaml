@@ -25,11 +25,11 @@ templates:
         type: [scripted]
 
   Air_Pot:
-    id:            72
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         72
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -51,11 +51,11 @@ templates:
         mp: 10000
 
   Anansi:
-    id:            117
-    species:       spider
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    spider
+    id:         117
+    species:    spider
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -79,11 +79,11 @@ templates:
         mp: 9500
 
   Ancient_Sorcerer:
-    id:            127
-    species:       skeleton
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    skeleton
+    id:         127
+    species:    skeleton
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -130,11 +130,11 @@ templates:
         hp: 50
 
   Annihilated_Anthony:
-    id:            160
-    species:       ghost
-    type:          [notorious, battlefield]
-    spell_list_id: 28
-    skill_list:    celery
+    id:         160
+    species:    ghost
+    type:       [notorious, battlefield]
+    spell_list: undead
+    skill_list: celery
     attributes:
       combat:
         skill: staff
@@ -159,11 +159,11 @@ templates:
         mp: 7500
 
   Archlich_Taberquoan:
-    id:            223
-    species:       skeleton
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    skeleton
+    id:         223
+    species:    skeleton
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -222,11 +222,11 @@ templates:
         hp: 27000
 
   Beelzebub:
-    id:            385
-    species:       yellow_bee
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    infernal_swarm
+    id:         385
+    species:    yellow_bee
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: infernal_swarm
     attributes:
       combat:
         skill: club
@@ -413,11 +413,11 @@ templates:
         type: [scripted]
 
   Death_Clan_Destroyer:
-    id:            938
-    species:       orcish_warmachine
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    orcish_warmachine
+    id:         938
+    species:    orcish_warmachine
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: orcish_warmachine
     attributes:
       combat:
         skill: scythe
@@ -538,11 +538,11 @@ templates:
         base_damage_multiplier: 150
 
   Earth_Pot:
-    id:            1163
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         1163
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -591,11 +591,11 @@ templates:
         base_damage_multiplier: 150
 
   Fire_Pot:
-    id:            1343
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         1343
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -641,11 +641,11 @@ templates:
         hp: 1350
 
   Generic_Doll:
-    id:            1497
-    species:       doll
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    doll_3
+    id:         1497
+    species:    doll
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -666,12 +666,12 @@ templates:
         mp: 2200
 
   Generic_Doll_Small:
-    id:            7292
-    display_name:  Generic_Doll
-    species:       doll
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    doll_3
+    id:           7292
+    display_name: Generic_Doll
+    species:      doll
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -691,12 +691,12 @@ templates:
         mp: 2200
 
   Generic_Doll_XLarge:
-    id:            7293
-    display_name:  Generic_Doll
-    species:       doll
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    doll_3
+    id:           7293
+    display_name: Generic_Doll
+    species:      doll
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -717,12 +717,12 @@ templates:
         mp: 2200
 
   Ghul-I-Beaban_BLM:
-    id:            6069
-    display_name:  Ghul-I-Beaban
-    species:       skeleton
-    type:          [battlefield]
-    spell_list_id: 305
-    skill_list:    skeleton
+    id:           6069
+    display_name: Ghul-I-Beaban
+    species:      skeleton
+    type:         [battlefield]
+    spells:       [fire_ii, blizzard_ii, firaga, blizzaga]
+    skill_list:   skeleton
     attributes:
       combat:
         skill: staff
@@ -746,12 +746,21 @@ templates:
         mp: 2000
 
   Ghul-I-Beaban_DRK:
-    id:            1519
-    display_name:  Ghul-I-Beaban
-    species:       skeleton
-    type:          [battlefield]
-    spell_list_id: 304
-    skill_list:    skeleton
+    id:           1519
+    display_name: Ghul-I-Beaban
+    species:      skeleton
+    type:         [battlefield]
+    spells:
+      - fire
+      - thunder
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+    skill_list: skeleton
     attributes:
       combat:
         skill: staff
@@ -854,11 +863,11 @@ templates:
         hp: 4500
 
   Ice_Pot:
-    id:            2045
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         2045
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -960,12 +969,12 @@ templates:
         mp: 1000
 
   Maat_brd:
-    id:            5413
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 6
-    skill_list:    maat
+    id:           5413
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_brd
+    skill_list:   maat
     attributes:
       combat:
         skill: dagger
@@ -986,12 +995,12 @@ templates:
         hp: 2300
 
   Maat_drk:
-    id:            5409
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    maat
+    id:           5409
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_drk
+    skill_list:   maat
     attributes:
       combat:
         skill: great_sword
@@ -1013,12 +1022,12 @@ templates:
         mp: 1000
 
   Maat_pld:
-    id:            5408
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    maat
+    id:           5408
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_pld
+    skill_list:   maat
     attributes:
       combat:
         skill: sword
@@ -1040,11 +1049,11 @@ templates:
         mp: 1000
 
   Maldaramet_B_DAurphe:
-    id:            2494
-    species:       shadow
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    brothers_daurphe
+    id:         2494
+    species:    shadow
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: brothers_daurphe
     attributes:
       combat:
         skill: club
@@ -1067,12 +1076,12 @@ templates:
         mp: 5800
 
   Maldaramet_B_DAurphe_2:
-    id:            2494
-    display_name:  Maldaramet_B_DAurphe
-    species:       shadow
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    brothers_daurphe
+    id:           2494
+    display_name: Maldaramet_B_DAurphe
+    species:      shadow
+    type:         [battlefield]
+    spell_list:   default_no_buff
+    skill_list:   brothers_daurphe
     attributes:
       combat:
         skill: club
@@ -1092,11 +1101,11 @@ templates:
         type: [scripted]
 
   Mauled_Murdock:
-    id:            2588
-    species:       ghost
-    type:          [notorious, battlefield]
-    spell_list_id: 28
-    skill_list:    celery
+    id:         2588
+    species:    ghost
+    type:       [notorious, battlefield]
+    spell_list: undead
+    skill_list: celery
     attributes:
       combat:
         skill: staff
@@ -1317,11 +1326,11 @@ templates:
         type: [scripted]
 
   Punctured_Percy:
-    id:            3227
-    species:       ghost
-    type:          [notorious, battlefield]
-    spell_list_id: 28
-    skill_list:    celery
+    id:         3227
+    species:    ghost
+    type:       [notorious, battlefield]
+    spell_list: undead
+    skill_list: celery
     attributes:
       combat:
         skill: staff
@@ -1368,11 +1377,11 @@ templates:
         hp: 1490
 
   Rojgnojs_Left_Hand:
-    id:            3385
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    orc
+    id:         3385
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1393,11 +1402,11 @@ templates:
         mp: 4000
 
   Rojgnojs_Right_Hand:
-    id:            3386
-    species:       orc
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    orc
+    id:         3386
+    species:    orc
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1496,10 +1505,10 @@ templates:
         type: [scripted]
 
   Seed_Quadav:
-    id:            3533
-    species:       quadav
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         3533
+    species:    quadav
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     skills:
       - ore_toss
       - head_butt_quadav
@@ -1526,10 +1535,10 @@ templates:
         type: [scripted]
 
   Seed_Yagudo:
-    id:            3535
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 20
+    id:         3535
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_whm
     skills:
       - feather_storm
       - double_kick
@@ -1556,11 +1565,11 @@ templates:
         type: [scripted]
 
   Shredded_Samson:
-    id:            3612
-    species:       ghost
-    type:          [notorious, battlefield]
-    spell_list_id: 28
-    skill_list:    celery
+    id:         3612
+    species:    ghost
+    type:       [notorious, battlefield]
+    spell_list: undead
+    skill_list: celery
     attributes:
       combat:
         skill: staff
@@ -1612,11 +1621,11 @@ templates:
         mp: 2000
 
   Thunder_Pot:
-    id:            3915
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         3915
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1733,11 +1742,11 @@ templates:
         hp: 1460
 
   Vassago:
-    id:            4205
-    species:       kindred
-    type:          [battlefield]
-    spell_list_id: 5
-    skill_list:    kindred_2
+    id:         4205
+    species:    kindred
+    type:       [battlefield]
+    spell_list: beastmen_drk
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -1759,11 +1768,11 @@ templates:
         base_damage_multiplier: 150
 
   Warlord_Rojgnoj:
-    id:            4294
-    species:       warchief
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    orc
+    id:         4294
+    species:    warchief
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1813,11 +1822,11 @@ templates:
         base_damage_multiplier: 150
 
   Water_Pot:
-    id:            4312
-    species:       magic_pot
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    magic_pot
+    id:         4312
+    species:    magic_pot
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe

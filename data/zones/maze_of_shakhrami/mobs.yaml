@@ -3,11 +3,11 @@
 templates:
 
   Abyss_Worm:
-    id:            28
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         28
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -44,9 +44,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -106,11 +106,11 @@ templates:
         bat_wing: 0
 
   Argus:
-    id:            228
-    species:       hecteye
-    type:          [notorious]
-    spell_list_id: 10
-    skill_list:    hecteyes
+    id:         228
+    species:    hecteye
+    type:       [notorious]
+    spell_list: hecteyes
+    skill_list: hecteyes
     attributes:
       combat:
         skill: staff
@@ -340,11 +340,11 @@ templates:
     content: abyssea
 
   Dark_Elemental_SA:
-    id:            5533
-    display_name:  Dark_Elemental
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 18
+    id:           5533
+    display_name: Dark_Elemental
+    species:      dark_elemental
+    type:         [notorious]
+    spell_list:   elemental_dark
     attributes:
       combat:
         skill: club
@@ -370,9 +370,9 @@ templates:
           item:   dark_cluster
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -594,10 +594,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -634,10 +634,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list:    goblin
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -764,10 +764,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list:    goblin
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -846,10 +846,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Tinkerer:
-    id:            1738
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1738
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1075,11 +1075,11 @@ templates:
         hp: 5650
 
   Maze_Maker:
-    id:            2599
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         2599
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1280,12 +1280,12 @@ templates:
         bat_wing: 0
 
   Trembler_Tabitha:
-    id:            5770
-    species:       worm
-    type:          [notorious]
-    roam:          [worm]
-    spell_list_id: 181
-    skill_list:    worm
+    id:         5770
+    species:    worm
+    type:       [notorious]
+    roam:       [worm]
+    spells:     [quake]
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1340,10 +1340,10 @@ templates:
     content: abyssea
 
   Wendigo_blm_MoS:
-    id:            6568
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6568
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1369,10 +1369,10 @@ templates:
         bone_chip: 0
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

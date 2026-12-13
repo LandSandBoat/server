@@ -3,10 +3,10 @@
 templates:
 
   Bloody_Vrukwuk:
-    id:            468
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         468
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -74,10 +74,10 @@ templates:
         bat_wing: 0
 
   Colo-colo:
-    id:            766
-    species:       bat
-    type:          [notorious, battlefield]
-    spell_list_id: 2
+    id:         766
+    species:    bat
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
     skills:
       - ultrasonics_1
       - blood_drain_1
@@ -158,10 +158,10 @@ templates:
       steal: beastcoin
 
   Fogweaver_Mozzfuzz:
-    id:            1378
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         1378
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -183,11 +183,11 @@ templates:
       steal: beastcoin
 
   Furies:
-    id:            1441
-    species:       flock_bat
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    bats_cop
+    id:         1441
+    species:    flock_bat
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: bats_cop
     attributes:
       combat:
         skill: sword
@@ -448,10 +448,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Mesmerizer:
-    id:            3022
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3022
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -488,10 +488,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Neckchopper:
-    id:            3023
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3023
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -775,11 +775,11 @@ templates:
         type: [scripted]
 
   Thousandarm_Deshglesh:
-    id:            3899
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3899
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: great_katana

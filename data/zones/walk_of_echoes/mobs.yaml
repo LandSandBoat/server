@@ -92,11 +92,11 @@ templates:
         type: [scripted]
 
   Anthracite_Antlion:
-    id:            164
-    species:       antlion
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    antlion
+    id:         164
+    species:    antlion
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: antlion
     attributes:
       combat:
         skill: scythe
@@ -159,11 +159,11 @@ templates:
         type: [scripted]
 
   Begrimed_Bale:
-    id:            5276
-    species:       adamantoise
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    genbu
+    id:         5276
+    species:    adamantoise
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: genbu
     attributes:
       combat:
         skill: scythe
@@ -233,11 +233,11 @@ templates:
         type: [scripted]
 
   Cait_Sith_Ceithir:
-    id:            609
-    species:       cait_sith
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    cait_sith
+    id:         609
+    species:    cait_sith
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: cait_sith
     attributes:
       combat:
         skill: dagger
@@ -278,11 +278,11 @@ templates:
         type: [scripted]
 
   Canis_Dirus:
-    id:            621
-    species:       cerberus
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list:    cerberus
+    id:         621
+    species:    cerberus
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
+    skill_list: cerberus
     attributes:
       combat:
         skill: scythe
@@ -418,10 +418,10 @@ templates:
         type: [scripted]
 
   Electrified_Yanthu:
-    id:            5308
-    species:       ungeweder
-    type:          [notorious, battlefield]
-    spell_list_id: 3
+    id:         5308
+    species:    ungeweder
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -456,10 +456,10 @@ templates:
         type: [scripted]
 
   Entombed_Yanthu:
-    id:            5309
-    species:       byrgen
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         5309
+    species:    byrgen
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -491,10 +491,10 @@ templates:
         type: [scripted]
 
   Glaciated_Yanthu:
-    id:            5307
-    species:       gefyrst
-    type:          [battlefield]
-    spell_list_id: 3
+    id:         5307
+    species:    gefyrst
+    type:       [battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -594,11 +594,11 @@ templates:
         type: [scripted]
 
   Harpimaira:
-    id:            1892
-    species:       khimaira
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    khimaira
+    id:         1892
+    species:    khimaira
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: khimaira
     attributes:
       combat:
         skill: dagger
@@ -619,11 +619,11 @@ templates:
         type: [scripted]
 
   Iron_CraniumV1:
-    id:            5287
-    species:       iron_giant
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    iron_giant
+    id:         5287
+    species:    iron_giant
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -642,11 +642,11 @@ templates:
         type: [scripted]
 
   Iron_CraniumV2:
-    id:            5288
-    species:       iron_giant
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    iron_giant
+    id:         5288
+    species:    iron_giant
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: iron_giant
     attributes:
       combat:
         skill: great_sword
@@ -707,11 +707,11 @@ templates:
         type: [scripted]
 
   Jebutoise:
-    id:            5275
-    species:       adamantoise
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    adamantoise
+    id:         5275
+    species:    adamantoise
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: adamantoise
     attributes:
       combat:
         skill: staff
@@ -816,11 +816,11 @@ templates:
         type: [scripted]
 
   Leucosia:
-    id:            5292
-    species:       harpeia
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5292
+    species:    harpeia
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -844,11 +844,11 @@ templates:
         type: [scripted]
 
   Ligeia:
-    id:            5291
-    species:       harpeia
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5291
+    species:    harpeia
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -909,10 +909,10 @@ templates:
         type: [scripted]
 
   Lilith_Ascendant:
-    id:            2416
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 21
+    id:         2416
+    species:    humes
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -991,11 +991,11 @@ templates:
         type: [scripted]
 
   Mingyi:
-    id:            5300
-    species:       king
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5300
+    species:    king
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: staff
@@ -1075,11 +1075,11 @@ templates:
         type: [scripted]
 
   Myin:
-    id:            5303
-    species:       knight
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    caturae
+    id:         5303
+    species:    knight
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: caturae
     attributes:
       combat:
         skill: dagger
@@ -1222,11 +1222,11 @@ templates:
         type: [scripted]
 
   Pardus:
-    id:            3100
-    species:       tiger
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    tiger
+    id:         3100
+    species:    tiger
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: tiger
     attributes:
       combat:
         skill: staff
@@ -1316,10 +1316,10 @@ templates:
         type: [scripted]
 
   Ragelise:
-    id:            3305
-    species:       shadow
-    type:          [notorious, battlefield]
-    spell_list_id: 4
+    id:         3305
+    species:    shadow
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: great_sword
@@ -1342,11 +1342,11 @@ templates:
         type: [scripted]
 
   Raidne:
-    id:            5293
-    species:       harpeia
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         5293
+    species:    harpeia
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -1412,10 +1412,10 @@ templates:
         type: [scripted]
 
   Scorched_Yanthu:
-    id:            5306
-    species:       baelfyr
-    type:          [notorious, battlefield]
-    spell_list_id: 3
+    id:         5306
+    species:    baelfyr
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: club
@@ -1434,11 +1434,11 @@ templates:
         type: [scripted]
 
   Sin:
-    id:            5302
-    species:       bishop
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5302
+    species:    bishop
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: staff
@@ -1457,11 +1457,11 @@ templates:
         type: [scripted]
 
   Sitke:
-    id:            5301
-    species:       pawn
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5301
+    species:    pawn
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: staff
@@ -1497,11 +1497,11 @@ templates:
         type: [scripted]
 
   Tapana:
-    id:            5286
-    species:       naraka
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    naraka
+    id:         5286
+    species:    naraka
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: naraka
     attributes:
       combat:
         skill: great_katana
@@ -1563,11 +1563,11 @@ templates:
         type: [scripted]
 
   Yahhta:
-    id:            5304
-    species:       pawn
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    caturae
+    id:         5304
+    species:    pawn
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: club

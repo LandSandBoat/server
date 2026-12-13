@@ -3,11 +3,11 @@
 templates:
 
   Cyaneous-toed_Yallberry:
-    id:            877
-    species:       tonberry
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    tonberry
+    id:         877
+    species:    tonberry
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: tonberry
     attributes:
       combat:
         skill: dagger
@@ -29,12 +29,12 @@ templates:
         hp: 3500
 
   Cyaneous-toed_Yallberry_2:
-    id:            877
-    display_name:  Cyaneous-toed_Yallberry
-    species:       tonberry
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    tonberry
+    id:           877
+    display_name: Cyaneous-toed_Yallberry
+    species:      tonberry
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   tonberry
     attributes:
       combat:
         skill: dagger
@@ -88,11 +88,11 @@ templates:
         hp: 5200
 
   Hyohh_the_Conchblower:
-    id:            2038
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    sahagin
+    id:         2038
+    species:    blue_sahagin
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -112,12 +112,12 @@ templates:
         hp: 3000
 
   Hyohh_the_Conchblower_2:
-    id:            2038
-    display_name:  Hyohh_the_Conchblower
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    sahagin
+    id:           2038
+    display_name: Hyohh_the_Conchblower
+    species:      blue_sahagin
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   sahagin
     attributes:
       combat:
         skill: axe
@@ -135,11 +135,11 @@ templates:
         type: [scripted]
 
   Molybiton:
-    id:            2729
-    species:       tonberry
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    zm4_tonberry
+    id:         2729
+    species:    tonberry
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: zm4_tonberry
     attributes:
       combat:
         skill: great_axe
@@ -252,11 +252,11 @@ templates:
         type: [scripted]
 
   Rauu_the_Whaleswooner:
-    id:            3328
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    sahagin
+    id:         3328
+    species:    blue_sahagin
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -277,12 +277,12 @@ templates:
         mp: 4500
 
   Rauu_the_Whaleswooner_2:
-    id:            3328
-    display_name:  Rauu_the_Whaleswooner
-    species:       blue_sahagin
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    sahagin
+    id:           3328
+    display_name: Rauu_the_Whaleswooner
+    species:      blue_sahagin
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   sahagin
     attributes:
       combat:
         skill: sword
@@ -300,11 +300,11 @@ templates:
         type: [scripted]
 
   Sable-tongued_Gonberry:
-    id:            3425
-    species:       tonberry
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    tonberry
+    id:         3425
+    species:    tonberry
+    type:       [notorious, battlefield]
+    spell_list: default_buff
+    skill_list: tonberry
     attributes:
       combat:
         skill: great_axe
@@ -327,12 +327,12 @@ templates:
         mp: 3000
 
   Sable-tongued_Gonberry_2:
-    id:            3425
-    display_name:  Sable-tongued_Gonberry
-    species:       tonberry
-    type:          [notorious, battlefield]
-    spell_list_id: 1
-    skill_list:    tonberry
+    id:           3425
+    display_name: Sable-tongued_Gonberry
+    species:      tonberry
+    type:         [notorious, battlefield]
+    spell_list:   default_buff
+    skill_list:   tonberry
     attributes:
       combat:
         skill: great_axe
@@ -394,10 +394,10 @@ templates:
         type: [scripted]
 
   Shantotto:
-    id:            3584
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         3584
+    species:    tarutaru
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: club
@@ -433,11 +433,11 @@ templates:
         type: [scripted]
 
   Tonberrys_Elemental_SC:
-    id:            4674
-    display_name:  Tonberrys_Elemental
-    species:       fire_elemental
-    type:          [battlefield]
-    spell_list_id: 19
+    id:           4674
+    display_name: Tonberrys_Elemental
+    species:      fire_elemental
+    type:         [battlefield]
+    spell_list:   elemental_light
     attributes:
       combat:
         skill: staff

@@ -52,11 +52,11 @@ templates:
         type: [scripted]
 
   Gessho:
-    id:            1506
-    species:       yagudo
-    type:          [notorious, battlefield, event]
-    spell_list_id: 7
-    skill_list:    gessho_i
+    id:         1506
+    species:    yagudo
+    type:       [notorious, battlefield, event]
+    spell_list: beastmen_nin
+    skill_list: gessho_i
     attributes:
       combat:
         skill: dagger
@@ -76,12 +76,12 @@ templates:
         type: [scripted]
 
   Gessho_2:
-    id:            1506
-    display_name:  Gessho
-    species:       yagudo
-    type:          [notorious, battlefield, event]
-    spell_list_id: 7
-    skill_list:    gessho_i
+    id:           1506
+    display_name: Gessho
+    species:      yagudo
+    type:         [notorious, battlefield, event]
+    spell_list:   beastmen_nin
+    skill_list:   gessho_i
     attributes:
       combat:
         skill: dagger
@@ -133,10 +133,10 @@ templates:
         chunk_of_orobon_meat: 0
 
   Imp_Bandsman:
-    id:            2071
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         2071
+    species:    imp
+    type:       [battlefield]
+    spell_list: beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara
@@ -163,11 +163,11 @@ templates:
         hp: 8000
 
   Imp_Bandsman_2:
-    id:            2071
-    display_name:  Imp_Bandsman
-    species:       imp
-    type:          [battlefield]
-    spell_list_id: 21
+    id:           2071
+    display_name: Imp_Bandsman
+    species:      imp
+    type:         [battlefield]
+    spell_list:   beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara
@@ -214,12 +214,12 @@ templates:
         type: [scripted]
 
   Lamia_Exon_BLM:
-    id:            7592
-    display_name:  Lamia_Exon
-    species:       lamiae
-    type:          [battlefield]
-    spell_list_id: 28
-    skill_list:    lamiae
+    id:           7592
+    display_name: Lamia_Exon
+    species:      lamiae
+    type:         [battlefield]
+    spell_list:   undead
+    skill_list:   lamiae
     attributes:
       combat:
         skill: staff
@@ -358,10 +358,10 @@ templates:
         type: [scripted]
 
   Valkeng:
-    id:            4123
-    species:       automaton
-    type:          [notorious, battlefield]
-    spell_list_id: 2
+    id:         4123
+    species:    automaton
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
     skills:
       - chimera_ripper_automaton
       - string_clipper_automaton

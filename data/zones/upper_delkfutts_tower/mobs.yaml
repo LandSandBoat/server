@@ -369,11 +369,11 @@ templates:
         bat_wing: 0
 
   Ixtab:
-    id:            2111
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         2111
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: great_axe
@@ -546,9 +546,9 @@ templates:
         square_of_wool_cloth: 0
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -576,10 +576,10 @@ templates:
           item:   light_cluster
 
   Magic_Pot_UDT:
-    id:            6600
-    species:       magic_pot
-    spell_list_id: 3
-    skill_list:    magic_pot
+    id:         6600
+    species:    magic_pot
+    spell_list: beastmen_rdm
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -614,10 +614,10 @@ templates:
         magic_pot_shard: 0
 
   Magic_Urn:
-    id:            2483
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         2483
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -708,10 +708,10 @@ templates:
           item:   pallass_bracelets
 
   Phasma_UDT:
-    id:            6510
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         6510
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -774,9 +774,9 @@ templates:
           item:   delkfutt_key
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

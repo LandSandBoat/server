@@ -19,11 +19,12 @@ templates:
         type: [scripted]
 
   Ace_of_Batons:
-    id:            30
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 556
-    skill_list:    cardian
+    id:      30
+    species: batons
+    type:    [notorious, battlefield]
+    # Ace of Batons (BLM) Windurst Mission 9-2
+    spells:     [banishga_iii, stone_iv, flare, drown, stun]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -44,11 +45,12 @@ templates:
         hp: 2500
 
   Ace_of_Coins:
-    id:            31
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 557
-    skill_list:    cardian
+    id:      31
+    species: coins
+    type:    [notorious, battlefield]
+    # Ace of Coins (RDM) Windurst Mission 9-2
+    spells:     [diaga_ii, blink, fire_ii, blizzard_ii, stone_iii, water_ii, bio_ii]
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -69,11 +71,12 @@ templates:
         hp: 2500
 
   Ace_of_Cups:
-    id:            32
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 558
-    skill_list:    cardian
+    id:      32
+    species: cups
+    type:    [notorious, battlefield]
+    # Ace of Cups (WHM) Windurst Mission 9-2
+    spells:     [cure_v, paralyna, blindna, silena, holy, dia_ii, diaga_ii, blink, stoneskin]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -94,11 +97,12 @@ templates:
         hp: 2500
 
   Ace_of_Swords:
-    id:            33
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 559
-    skill_list:    cardian
+    id:      33
+    species: swords
+    type:    [notorious, battlefield]
+    # Ace of Cups (PLD) Windurst Mission 9-2
+    spells:     [cure_iv, banish_ii, flash]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -262,9 +266,9 @@ templates:
         type: [scripted]
 
   Areuhat:
-    id:            227
-    species:       elvaan
-    spell_list_id: 4
+    id:         227
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -333,10 +337,10 @@ templates:
         type: [scripted]
 
   Azima:
-    id:            311
-    species:       humes
-    spell_list_id: 21
-    skill_list:    humanoid_hume
+    id:         311
+    species:    humes
+    spell_list: beastmen_blm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -491,10 +495,10 @@ templates:
         type: [scripted]
 
   Cardian_Prototype:
-    id:            637
-    species:       batons
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         637
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -776,10 +780,10 @@ templates:
         type: [scripted]
 
   Divine_Assassin:
-    id:            1056
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         1056
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -861,10 +865,10 @@ templates:
         type: [scripted]
 
   Dusk_Raider:
-    id:            1143
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1143
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -888,10 +892,10 @@ templates:
         type: [scripted]
 
   Duskraven:
-    id:            1141
-    species:       humes
-    spell_list_id: 5
-    skill_list:    humanoid_hume
+    id:         1141
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_sword
@@ -953,10 +957,10 @@ templates:
         type: [scripted]
 
   Ferreous_Coffin:
-    id:            1324
-    species:       galks
-    spell_list_id: 20
-    skill_list:    gowam
+    id:         1324
+    species:    galks
+    spell_list: beastmen_whm
+    skill_list: gowam
     attributes:
       combat:
         skill: club
@@ -1134,9 +1138,9 @@ templates:
         type: [scripted]
 
   Ice_Fiend:
-    id:            2044
-    species:       ice_elemental
-    spell_list_id: 21
+    id:         2044
+    species:    ice_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1190,10 +1194,10 @@ templates:
         type: [scripted]
 
   Kagetora:
-    id:            2179
-    species:       humes
-    spell_list_id: 7
-    skill_list:    humanoid_hume
+    id:         2179
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -1218,12 +1222,12 @@ templates:
     allegiance: player
 
   Kaiser_Behemoth_S:
-    id:            2180
-    display_name:  Kaiser_Behemoth
-    species:       behemoth
-    type:          [notorious, battlefield]
-    spell_list_id: 126
-    skill_list:    king_behemoth
+    id:           2180
+    display_name: Kaiser_Behemoth
+    species:      behemoth
+    type:         [notorious, battlefield]
+    spells:       [meteor]
+    skill_list:   king_behemoth
     attributes:
       combat:
         skill: great_axe
@@ -1273,10 +1277,10 @@ templates:
         type: [scripted]
 
   Kazan_the_Peerless:
-    id:            2198
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         2198
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1296,10 +1300,10 @@ templates:
         type: [scripted]
 
   Kilhwch:
-    id:            2226
-    species:       humes
-    spell_list_id: 4
-    skill_list:    humanoid_hume
+    id:         2226
+    species:    humes
+    spell_list: beastmen_pld
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1361,10 +1365,10 @@ templates:
         type: [scripted]
 
   Lewenhart:
-    id:            2403
-    species:       humes
-    spell_list_id: 6
-    skill_list:    humanoid_hume
+    id:         2403
+    species:    humes
+    spell_list: beastmen_brd
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -1442,9 +1446,9 @@ templates:
         type: [scripted]
 
   Luminous_Coalescence:
-    id:            2451
-    species:       light_elemental
-    spell_list_id: 20
+    id:         2451
+    species:    light_elemental
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: club
@@ -1602,10 +1606,10 @@ templates:
         type: [scripted]
 
   Muu_Buxu_the_Elusive:
-    id:            2776
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         2776
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1755,11 +1759,11 @@ templates:
         type: [scripted]
 
   Patrol_Worm:
-    id:            3106
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list:    worm
+    id:         3106
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       render:
         look:
@@ -1797,10 +1801,10 @@ templates:
         type: [scripted]
 
   Plenilune_Ronin:
-    id:            3158
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         3158
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1818,10 +1822,10 @@ templates:
         type: [scripted]
 
   Popochu:
-    id:            3176
-    species:       dhalmel
-    spell_list_id: 20
-    skill_list:    dhalmel
+    id:         3176
+    species:    dhalmel
+    spell_list: beastmen_whm
+    skill_list: dhalmel
     attributes:
       combat:
         skill: club
@@ -1914,10 +1918,10 @@ templates:
         type: [scripted]
 
   Raigegue_R_dOraguille:
-    id:            3310
-    species:       corse
-    spell_list_id: 21
-    skill_list:    corse
+    id:         3310
+    species:    corse
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -1939,9 +1943,9 @@ templates:
         type: [scripted]
 
   Rainemard:
-    id:            3312
-    species:       elvaan
-    spell_list_id: 3
+    id:         3312
+    species:    elvaan
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: sword
@@ -2030,10 +2034,10 @@ templates:
         type: [scripted]
 
   Shadoweye:
-    id:            6608
-    species:       ahriman
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         6608
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -2100,9 +2104,9 @@ templates:
         type: [scripted]
 
   Shadowfang_Void:
-    id:            3564
-    species:       dark_elemental
-    spell_list_id: 5
+    id:         3564
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -2230,9 +2234,9 @@ templates:
         type: [scripted]
 
   Thunder_Fiend:
-    id:            3913
-    species:       thunder_elemental
-    spell_list_id: 21
+    id:         3913
+    species:    thunder_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -2331,10 +2335,10 @@ templates:
         type: [scripted]
 
   Vee_Qiqas_Elemental:
-    id:            4211
-    species:       air_elemental
-    type:          [battlefield]
-    spell_list_id: 21
+    id:         4211
+    species:    air_elemental
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -2457,10 +2461,10 @@ templates:
         type: [scripted]
 
   Yagudo_Genja:
-    id:            4420
-    species:       whitehead_yagudo_s
-    spell_list_id: 7
-    skill_list:    yagudo
+    id:         4420
+    species:    whitehead_yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger

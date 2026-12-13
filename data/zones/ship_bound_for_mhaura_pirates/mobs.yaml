@@ -3,11 +3,11 @@
 templates:
 
   Crossbones_blm:
-    id:            5878
-    display_name:  Crossbones
-    species:       skeleton
-    spell_list_id: 21
-    skill_list:    skeleton
+    id:           5878
+    display_name: Crossbones
+    species:      skeleton
+    spell_list:   beastmen_blm
+    skill_list:   skeleton
     attributes:
       combat:
         skill: axe
@@ -113,10 +113,10 @@ templates:
         handful_of_fish_scales:  0
 
   Phantom:
-    id:            3127
-    species:       ghost
-    spell_list_id: 28
-    skill_list:    ghost
+    id:         3127
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -308,10 +308,10 @@ templates:
         handful_of_fish_scales:  0
 
   Ship_Wight:
-    id:            3605
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         3605
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -334,11 +334,11 @@ templates:
         bone_chip: 0
 
   Silverhook:
-    id:            3626
-    species:       skeleton
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    skeleton
+    id:         3626
+    species:    skeleton
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_axe

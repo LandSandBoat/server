@@ -87,11 +87,11 @@ templates:
         hp: 27000
 
   Bitoso:
-    id:            425
-    species:       crawler
-    type:          [notorious, battlefield]
-    spell_list_id: 2
-    skill_list:    crawler
+    id:         425
+    species:    crawler
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
+    skill_list: crawler
     attributes:
       combat:
         skill: club
@@ -168,11 +168,11 @@ templates:
         hp: 3100
 
   Chaa_Paqa_the_Profound:
-    id:            684
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 30
-    skill_list:    yagudo_nm
+    id:         684
+    species:    yagudo
+    type:       [battlefield]
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -196,11 +196,26 @@ templates:
         mp:  310
 
   Chest_OPlenty:
-    id:            6868
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6868
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -229,11 +244,26 @@ templates:
         hp: 2500000 # Capture needed
 
   Coffer_OPlenty:
-    id:            6869
-    species:       mimic
-    type:          [notorious, battlefield]
-    spell_list_id: 568
-    skill_list:    chest_o_plenty
+    id:      6869
+    species: mimic
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_iii # Capture needed
+      - blizzaga_iii # Capture needed
+      - aeroga_iii # Capture needed
+      - stonega_iii # Capture needed
+      - thundaga_iii # Capture needed
+      - waterga_iii # Capture needed
+      - flare_ii # Capture needed
+      - freeze_ii # Capture needed
+      - tornado_ii # Capture needed
+      - quake_ii # Capture needed
+      - burst_ii # Capture needed
+      - flood_ii # Capture needed
+      - comet # Capture needed
+      - absorb_tp # Capture needed
+      - death
+    skill_list: chest_o_plenty
     attributes:
       combat:
         skill: scythe
@@ -262,11 +292,11 @@ templates:
         hp: 2500000 # Capture needed
 
   Cuu_Doko_the_Blizzard:
-    id:            874
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         874
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -289,12 +319,12 @@ templates:
         mp: 5100
 
   Cuu_Doko_the_Blizzard_2:
-    id:            874
-    display_name:  Cuu_Doko_the_Blizzard
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:           874
+    display_name: Cuu_Doko_the_Blizzard
+    species:      yagudo
+    type:         [battlefield]
+    spell_list:   beastmen_whm
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -385,11 +415,11 @@ templates:
         hp: 3000
 
   Dvorovoi:
-    id:            1149
-    species:       korrigan
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    mandragora
+    id:         1149
+    species:    korrigan
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -414,12 +444,12 @@ templates:
         base_damage_multiplier: 166
 
   Dvorovoi_2:
-    id:            1149
-    display_name:  Dvorovoi
-    species:       korrigan
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    mandragora
+    id:           1149
+    display_name: Dvorovoi
+    species:      korrigan
+    type:         [battlefield]
+    spell_list:   default_no_buff
+    skill_list:   mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -466,11 +496,11 @@ templates:
         hp: 8000
 
   Gii_Jaha_the_Raucous:
-    id:            1601
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 6
-    skill_list:    yagudo_nm
+    id:         1601
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_brd
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -492,12 +522,12 @@ templates:
         hp: 3600
 
   Gii_Jaha_the_Raucous_2:
-    id:            1601
-    display_name:  Gii_Jaha_the_Raucous
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 6
-    skill_list:    yagudo_nm
+    id:           1601
+    display_name: Gii_Jaha_the_Raucous
+    species:      yagudo
+    type:         [battlefield]
+    spell_list:   beastmen_brd
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -517,11 +547,11 @@ templates:
         type: [scripted]
 
   Gilagoge_Tlugvi:
-    id:            1602
-    species:       treant
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    treant
+    id:         1602
+    species:    treant
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -564,11 +594,11 @@ templates:
         hp: 8250
 
   Gola_Tlugvi:
-    id:            1748
-    species:       treant
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    treant
+    id:         1748
+    species:    treant
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -588,11 +618,11 @@ templates:
         mp: 5000
 
   Juu_Zeni_the_Poisonmist:
-    id:            2171
-    species:       yagudo
-    type:          [notorious, battlefield]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         2171
+    species:    yagudo
+    type:       [notorious, battlefield]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -615,11 +645,11 @@ templates:
         hp: 3100
 
   Kaa_Xehi_the_Doomsayer:
-    id:            6875
-    species:       yagudo
-    type:          [notorious, battlefield]
-    spell_list_id: 6
-    skill_list:    yagudo_nm
+    id:         6875
+    species:    yagudo
+    type:       [notorious, battlefield]
+    spell_list: beastmen_brd
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -640,11 +670,11 @@ templates:
         type: [scripted]
 
   King_of_Batons:
-    id:            2258
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         2258
+    species:    batons
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -666,11 +696,11 @@ templates:
         mp: 11000
 
   King_of_Coins:
-    id:            2259
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list:    cardian
+    id:         2259
+    species:    coins
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -692,11 +722,11 @@ templates:
         mp: 11000
 
   King_of_Cups:
-    id:            2260
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         2260
+    species:    cups
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -718,11 +748,11 @@ templates:
         mp: 11000
 
   King_of_Swords:
-    id:            2261
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 4
-    skill_list:    cardian
+    id:         2261
+    species:    swords
+    type:       [notorious, battlefield]
+    spell_list: beastmen_pld
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -869,12 +899,12 @@ templates:
         mp: 1000
 
   Maat_whm:
-    id:            5232
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    maat
+    id:           5232
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_whm
+    skill_list:   maat
     attributes:
       combat:
         skill: club
@@ -918,10 +948,10 @@ templates:
         hp: 375
 
   Macan_Gadangan:
-    id:            2467
-    species:       coeurl
-    type:          [notorious, battlefield]
-    spell_list_id: 2
+    id:         2467
+    species:    coeurl
+    type:       [notorious, battlefield]
+    spell_list: default_no_buff
     skills:
       - petrifactive_breath
       - charged_whisker
@@ -1040,11 +1070,11 @@ templates:
         hp: 1200
 
   Nenaunir:
-    id:            2822
-    species:       dhalmel
-    type:          [battlefield]
-    spell_list_id: 2
-    skill_list:    dhalmel
+    id:         2822
+    species:    dhalmel
+    type:       [battlefield]
+    spell_list: default_no_buff
+    skill_list: dhalmel
     attributes:
       combat:
         skill: club
@@ -1089,11 +1119,11 @@ templates:
         hp: 1200
 
   Nuu_Kofu_the_Gentle:
-    id:            2927
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 20
-    skill_list:    yagudo_nm
+    id:         2927
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -1141,11 +1171,11 @@ templates:
         hp: 2300
 
   Opo-opo_Monarch:
-    id:            2990
-    species:       opo_opo
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    opo_opo
+    id:         2990
+    species:    opo_opo
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: opo_opo
     attributes:
       combat:
         skill: scythe
@@ -1168,10 +1198,10 @@ templates:
         hp: 2300
 
   Pepper:
-    id:            3116
-    species:       leech
-    type:          [battlefield]
-    spell_list_id: 2
+    id:         3116
+    species:    leech
+    type:       [battlefield]
+    spell_list: default_no_buff
     skills:
       - absorbing_kiss # deep_kiss
     attributes:
@@ -1218,10 +1248,10 @@ templates:
         type: [scripted]
 
   Phoedme:
-    id:            3132
-    species:       leech
-    type:          [battlefield]
-    spell_list_id: 2
+    id:         3132
+    species:    leech
+    type:       [battlefield]
+    spell_list: default_no_buff
     skills:
       - deep_kiss # absorbing_kiss
     attributes:
@@ -1244,10 +1274,10 @@ templates:
         hp: 600
 
   Prune:
-    id:            3214
-    species:       leech
-    type:          [battlefield]
-    spell_list_id: 2
+    id:         3214
+    species:    leech
+    type:       [battlefield]
+    spell_list: default_no_buff
     skills:
       - random_kiss
     attributes:
@@ -1270,11 +1300,11 @@ templates:
         hp: 600
 
   Queen_of_Batons:
-    id:            3283
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list:    cardian
+    id:         3283
+    species:    batons
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1300,11 +1330,11 @@ templates:
           item:   queen_of_batons_card
 
   Queen_of_Cups:
-    id:            3285
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list:    cardian
+    id:         3285
+    species:    cups
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -1332,11 +1362,11 @@ templates:
           item:   queen_of_cups_card
 
   Searcher:
-    id:            3515
-    species:       ahriman
-    type:          [notorious, battlefield]
-    spell_list_id: 11
-    skill_list:    ahriman
+    id:         3515
+    species:    ahriman
+    type:       [notorious, battlefield]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: scythe
@@ -1383,11 +1413,11 @@ templates:
         hp: 3200
 
   Ulagohvsdi_Tlugvi:
-    id:            4077
-    species:       treant
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list:    treant
+    id:         4077
+    species:    treant
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: treant
     attributes:
       combat:
         skill: scythe
@@ -1490,11 +1520,11 @@ templates:
         mp: 15000
 
   Xee_Khoyi_the_Shrouded:
-    id:            6874
-    species:       yagudo
-    type:          [notorious, battlefield]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         6874
+    species:    yagudo
+    type:       [notorious, battlefield]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: katana
@@ -1533,9 +1563,9 @@ templates:
         type: [scripted]
 
   Yagudos_Elemental:
-    id:            4454
-    species:       air_elemental
-    spell_list_id: 21
+    id:         4454
+    species:    air_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1554,11 +1584,11 @@ templates:
         type: [scripted]
 
   Yoo_Mihi_the_Haze:
-    id:            4474
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:         4474
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1580,12 +1610,12 @@ templates:
         hp: 4200
 
   Yoo_Mihi_the_Haze_2:
-    id:            4474
-    display_name:  Yoo_Mihi_the_Haze
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 7
-    skill_list:    yagudo_nm
+    id:           4474
+    display_name: Yoo_Mihi_the_Haze
+    species:      yagudo
+    type:         [battlefield]
+    spell_list:   beastmen_nin
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1629,11 +1659,11 @@ templates:
         type: [scripted]
 
   Zuu_Xowu_the_Darksmoke:
-    id:            4526
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    yagudo_nm
+    id:         4526
+    species:    yagudo
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -1656,12 +1686,12 @@ templates:
         mp: 3900
 
   Zuu_Xowu_the_Darksmoke_2:
-    id:            4526
-    display_name:  Zuu_Xowu_the_Darksmoke
-    species:       yagudo
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list:    yagudo_nm
+    id:           4526
+    display_name: Zuu_Xowu_the_Darksmoke
+    species:      yagudo
+    type:         [battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: axe

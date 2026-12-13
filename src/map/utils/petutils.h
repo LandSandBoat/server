@@ -26,6 +26,7 @@
 #include "common/mmo.h"
 #include "data/enums/damage_type.h"
 #include "data/enums/ecosystem.h"
+#include "data/enums/mob_spell_list.h"
 #include "data/enums/skill_type.h"
 #include "modifier.h"
 
@@ -207,8 +208,8 @@ struct Pet_t
     uint16 m_MobSkillList;
 
     // magic stuff
-    bool   hasSpellScript;
-    uint16 spellList;
+    bool             hasSpellScript;
+    xi::MobSpellList spellList;
 
     // resists
     int16 slash_sdt;
@@ -277,7 +278,7 @@ struct Pet_t
     , accRank(0)
     , m_MobSkillList(0)
     , hasSpellScript(false)
-    , spellList(0)
+    , spellList(xi::MobSpellList::None)
     , slash_sdt(0)
     , pierce_sdt(0)
     , hth_sdt(0)

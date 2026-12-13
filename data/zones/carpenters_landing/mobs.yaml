@@ -168,12 +168,12 @@ templates:
         crab_shell:              0
 
   Cryptonberry_Assassin_4833:
-    id:            4833
-    display_name:  Cryptonberry_Assassin
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    cryptonberry_cop
+    id:           4833
+    display_name: Cryptonberry_Assassin
+    species:      tonberry
+    type:         [notorious]
+    spell_list:   beastmen_blm
+    skill_list:   cryptonberry_cop
     attributes:
       combat:
         skill: staff
@@ -195,12 +195,12 @@ templates:
         hp: 4500
 
   Cryptonberry_Assassin_4834:
-    id:            4834
-    display_name:  Cryptonberry_Assassin
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 32
-    skill_list:    cryptonberry_cop
+    id:           4834
+    display_name: Cryptonberry_Assassin
+    species:      tonberry
+    type:         [notorious]
+    spells:       [fire_spirit, water_spirit, light_spirit]
+    skill_list:   cryptonberry_cop
     attributes:
       combat:
         skill: staff
@@ -247,11 +247,11 @@ templates:
         hp: 4500
 
   Cryptonberry_Executor:
-    id:            851
-    species:       tonberry
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list:    cryptonberry_cop
+    id:         851
+    species:    tonberry
+    type:       [notorious]
+    spell_list: beastmen_nin
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -439,10 +439,10 @@ templates:
         handful_of_fish_scales:  0
 
   Ghoul_blm:
-    id:            1518
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         1518
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -642,11 +642,11 @@ templates:
         agaricus_mushroom: 0
 
   Mycophile:
-    id:            2784
-    species:       funguar
-    type:          [notorious]
-    spell_list_id: 99
-    skill_list:    funguar
+    id:         2784
+    species:    funguar
+    type:       [notorious]
+    spell_list: mycophile
+    skill_list: funguar
     attributes:
       combat:
         skill: axe
@@ -691,10 +691,10 @@ templates:
         type: [scripted]
 
   Orcish_Cursemaker:
-    id:            3004
-    species:       orc
-    spell_list_id: 21
-    skill_list:    orc
+    id:         3004
+    species:    orc
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -772,10 +772,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Neckchopper:
-    id:            3023
-    species:       orc
-    spell_list_id: 5
-    skill_list:    orc
+    id:         3023
+    species:    orc
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -800,10 +800,10 @@ templates:
         strip_of_buffalo_jerky: 0
 
   Orcish_Serjeant:
-    id:            3032
-    species:       orc
-    spell_list_id: 4
-    skill_list:    orc
+    id:         3032
+    species:    orc
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -1239,9 +1239,9 @@ templates:
     content: wotg
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1291,10 +1291,10 @@ templates:
         type: [scripted]
 
   Tonberrys_Elemental:
-    id:            3971
-    species:       fire_elemental
-    type:          [called]
-    spell_list_id: 21
+    id:         3971
+    species:    fire_elemental
+    type:       [called]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1345,9 +1345,9 @@ templates:
         crab_shell:              0
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -1406,10 +1406,10 @@ templates:
         bone_chip: 0
 
   Wight_blm:
-    id:            6570
-    species:       skeleton
-    spell_list_id: 28
-    skill_list:    skeleton
+    id:         6570
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

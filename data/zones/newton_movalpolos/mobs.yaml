@@ -3,11 +3,11 @@
 templates:
 
   Awoken_Andhrimnir:
-    id:            6109
-    species:       corse
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list:    andhrimnir
+    id:         6109
+    species:    corse
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: andhrimnir
     attributes:
       combat:
         skill: staff
@@ -216,9 +216,9 @@ templates:
         bat_wing: 0
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -248,11 +248,14 @@ templates:
           item:   earth_cluster
 
   Goblin_Collector:
-    id:            1645
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 463
-    skill_list:    goblin_nm
+    id:      1645
+    species: goblin
+    type:    [notorious]
+    spells:
+      holy:         {min_level: 45}
+      diaga_iii:    {min_level: 45}
+      banishga_iii: {min_level: 45}
+    skill_list: goblin_nm
     attributes:
       combat:
         skill:    club
@@ -350,10 +353,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Hangman:
-    id:            1675
-    species:       goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1675
+    species:    goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -527,10 +530,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Packman:
-    id:            1692
-    species:       goblin
-    spell_list_id: 5
-    skill_list:    goblin
+    id:         1692
+    species:    goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -672,10 +675,10 @@ templates:
           item:   newton_coffer_key
 
   Moblin_Aidman:
-    id:            2684
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2684
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -710,11 +713,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Aidman_2:
-    id:            2684
-    display_name:  Moblin_Aidman
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:           2684
+    display_name: Moblin_Aidman
+    species:      moblin
+    spell_list:   beastmen_whm
+    skill_list:   moblin
     attributes:
       combat:
         skill: sword
@@ -749,10 +752,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Draftsman:
-    id:            2690
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         2690
+    species:    moblin
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -793,10 +796,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Engineman:
-    id:            2692
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:         2692
+    species:    moblin
+    spell_list: beastmen_blm
+    skill_list: moblin
     attributes:
       combat:
         skill: axe
@@ -839,11 +842,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Engineman_2:
-    id:            2692
-    display_name:  Moblin_Engineman
-    species:       moblin
-    spell_list_id: 21
-    skill_list:    moblin
+    id:           2692
+    display_name: Moblin_Engineman
+    species:      moblin
+    spell_list:   beastmen_blm
+    skill_list:   moblin
     attributes:
       combat:
         skill: axe
@@ -886,10 +889,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Groundman:
-    id:            2695
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2695
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -958,10 +961,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Scalpelman:
-    id:            2704
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2704
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: sword
@@ -992,10 +995,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Tankman:
-    id:            2705
-    species:       moblin
-    spell_list_id: 20
-    skill_list:    moblin
+    id:         2705
+    species:    moblin
+    spell_list: beastmen_whm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_axe
@@ -1030,10 +1033,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Topsman:
-    id:            2706
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2706
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -1066,11 +1069,11 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Topsman_2:
-    id:            2706
-    display_name:  Moblin_Topsman
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:           2706
+    display_name: Moblin_Topsman
+    species:      moblin
+    spell_list:   beastmen_rdm
+    skill_list:   moblin
     attributes:
       combat:
         skill: great_sword
@@ -1103,10 +1106,10 @@ templates:
         goblin_mushpot:            0
 
   Moblin_Workman:
-    id:            2709
-    species:       moblin
-    spell_list_id: 3
-    skill_list:    moblin
+    id:         2709
+    species:    moblin
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -1314,11 +1317,13 @@ templates:
           item:   pachamacs_collar
 
   Sword_Sorcerer_Solisoq:
-    id:            6718
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 485
-    skill_list:    goblin
+    id:      6718
+    species: goblin
+    type:    [notorious]
+    spells:
+      holy:     {min_level: 45}
+      diaga_ii: {min_level: 45}
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1349,9 +1354,9 @@ templates:
     content: wotg
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff

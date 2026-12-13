@@ -3,11 +3,11 @@
 templates:
 
   Aello:
-    id:            4720
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    harpeia
+    id:         4720
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -34,11 +34,11 @@ templates:
         mp: 9999
 
   Aellos_Handmaiden:
-    id:            4721
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    pixie
+    id:         4721
+    species:    pixie
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: pixie
     attributes:
       combat:
         skill: dagger
@@ -67,9 +67,9 @@ templates:
         mp: 9999
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -98,11 +98,11 @@ templates:
           item:   wind_cluster
 
   Byakko:
-    id:            592
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
-    skill_list:    byakko
+    id:         592
+    species:    legendary_tigers
+    type:       [notorious]
+    spell_list: byakko
+    skill_list: byakko
     attributes:
       combat:
         skill:    scythe
@@ -162,9 +162,9 @@ templates:
             earthen_abjuration_feet:   23
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -229,9 +229,9 @@ templates:
           item:   scarecrow_scythe
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -277,9 +277,9 @@ templates:
         type: [scripted]
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -337,11 +337,11 @@ templates:
         bird_egg:     0
 
   Genbu:
-    id:            1491
-    species:       legendary_adamantoise
-    type:          [notorious]
-    spell_list_id: 24
-    skill_list:    genbu
+    id:         1491
+    species:    legendary_adamantoise
+    type:       [notorious]
+    spell_list: genbu
+    skill_list: genbu
     attributes:
       combat:
         skill:    scythe
@@ -467,9 +467,9 @@ templates:
         doll_shard: 0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -498,12 +498,12 @@ templates:
           item:   ice_cluster
 
   Kirin_Strange_Happenings:
-    id:            7359
-    display_name:  Kirin
-    species:       legendary_manticore
-    type:          [notorious]
-    spell_list_id: 23
-    skill_list:    kirin
+    id:           7359
+    display_name: Kirin
+    species:      legendary_manticore
+    type:         [notorious]
+    spells:       [stone_v, stonega_iv, quake, rasp, sleepga]
+    skill_list:   kirin
     attributes:
       combat:
         skill:    scythe
@@ -553,9 +553,9 @@ templates:
     content: tvr
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -614,11 +614,11 @@ templates:
           item:   ruaun_coffer_key
 
   Seiryu:
-    id:            3540
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
-    skill_list:    seiryu
+    id:         3540
+    species:    legendary_wyvern
+    type:       [notorious]
+    spell_list: seiryu
+    skill_list: seiryu
     attributes:
       combat:
         skill:    scythe
@@ -680,10 +680,10 @@ templates:
             martial_abjuration_head:  23
 
   Sprinkler:
-    id:            3744
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list:    magic_pot
+    id:         3744
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -720,11 +720,11 @@ templates:
         magic_pot_shard: 0
 
   Suzaku:
-    id:            3816
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
-    skill_list:    suzaku
+    id:         3816
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: suzaku
+    skill_list: suzaku
     attributes:
       combat:
         skill:    sword
@@ -791,9 +791,9 @@ templates:
             earthen_abjuration_head:  23
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -822,9 +822,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

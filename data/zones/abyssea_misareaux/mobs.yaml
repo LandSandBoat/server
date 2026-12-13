@@ -3,11 +3,11 @@
 templates:
 
   Abyssic_Cluster:
-    id:            25
-    species:       cluster
-    type:          [notorious]
-    spell_list_id: 230
-    skill_list:    abyssic_cluster
+    id:         25
+    species:    cluster
+    type:       [notorious]
+    spells:     [fire_v, firaga_iv, flare_ii, blaze_spikes]
+    skill_list: abyssic_cluster
     attributes:
       combat:
         skill: staff
@@ -60,10 +60,10 @@ templates:
         bugard_tusk: 0
 
   Amhuluk:
-    id:            108
-    species:       amphiptere
-    type:          [notorious]
-    spell_list_id: 231
+    id:      108
+    species: amphiptere
+    type:    [notorious]
+    spells:  [aeroga_iv, tornado, drain, silencega, graviga]
     skills:
       - reaving_wind
       - storm_wing
@@ -158,11 +158,11 @@ templates:
           one_of: [creed_seal_legs, aoidos_seal_legs, sylvan_seal_legs, mavi_seal_legs]
 
   Athamas:
-    id:            276
-    species:       spider
-    type:          [notorious]
-    spell_list_id: 232
-    skill_list:    spider
+    id:         276
+    species:    spider
+    type:       [notorious]
+    spells:     [addle, silencega, graviga]
+    skill_list: spider
     attributes:
       combat:
         skill: sword
@@ -216,11 +216,11 @@ templates:
           item:   raptor_skin
 
   Avalerion:
-    id:            293
-    species:       colibri
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list:    colibri
+    id:         293
+    species:    colibri
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -268,9 +268,9 @@ templates:
         type: [scripted]
 
   Bastion_Mage:
-    id:            357
-    species:       humes
-    spell_list_id: 21
+    id:         357
+    species:    humes
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -311,10 +311,10 @@ templates:
         respawn: 300
 
   Brine_Crab:
-    id:            533
-    species:       crab
-    spell_list_id: 4
-    skill_list:    crab_3
+    id:         533
+    species:    crab
+    spell_list: beastmen_pld
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -644,10 +644,10 @@ templates:
         type: [scripted]
 
   Ephemeral_Amoeban:
-    id:            1243
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         1243
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: club
@@ -675,10 +675,10 @@ templates:
         amoeban_pseudopod: 0
 
   Ephemeral_Murex:
-    id:            1246
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         1246
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: club
@@ -706,10 +706,10 @@ templates:
         murex_spicule: 0
 
   Escarp_Murex:
-    id:            1258
-    species:       murex
-    spell_list_id: 21
-    skill_list:    murex
+    id:         1258
+    species:    murex
+    spell_list: beastmen_blm
+    skill_list: murex
     attributes:
       combat:
         skill: club
@@ -926,10 +926,10 @@ templates:
           one_of: [orison_seal_legs, goetia_seal_legs, estoqueurs_seal_legs, savants_seal_legs]
 
   Heqet:
-    id:            1932
-    species:       red_poroggo
-    type:          [notorious]
-    spell_list_id: 233
+    id:         1932
+    species:    red_poroggo
+    type:       [notorious]
+    spell_list: heqet
     skills:
       - water_bomb
       - frog_cheer
@@ -1109,11 +1109,11 @@ templates:
         type: [scripted]
 
   Karkatakam:
-    id:            2195
-    species:       crab
-    type:          [notorious]
-    spell_list_id: 234
-    skill_list:    crab_4
+    id:         2195
+    species:    crab
+    type:       [notorious]
+    spells:     [waterga_ii, flood]
+    skill_list: crab_4
     attributes:
       combat:
         skill: club
@@ -1132,10 +1132,10 @@ templates:
           item:   ebullient_cape
 
   Kutharei:
-    id:            2302
-    species:       knight
-    type:          [notorious]
-    spell_list_id: 157
+    id:      2302
+    species: knight
+    type:    [notorious]
+    spells:  [fire_iv, aero_iv, firaga_iv, aeroga_iv, addle, silencega, dispelga, graviga]
     skills:
       - diabolic_claw
       - afflicting_gaze
@@ -1319,11 +1319,11 @@ templates:
           one_of: [tantra_seal_legs, navarchs_seal_legs, creed_seal_legs, iga_seal_legs]
 
   Mxghrah:
-    id:            2781
-    species:       bird_ghrah
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    ghrah_1
+    id:         2781
+    species:    bird_ghrah
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: ghrah_1
     attributes:
       combat:
         skill: staff
@@ -1557,10 +1557,10 @@ templates:
         type: [scripted]
 
   Protoamoeban:
-    id:            3210
-    species:       amoeban
-    spell_list_id: 21
-    skill_list:    amoeban
+    id:         3210
+    species:    amoeban
+    spell_list: beastmen_blm
+    skill_list: amoeban
     attributes:
       combat:
         skill: staff
@@ -1587,10 +1587,10 @@ templates:
         amoeban_pseudopod: 0
 
   Qiqirn_Bewitcher:
-    id:            3247
-    species:       qiqirn
-    spell_list_id: 3
-    skill_list:    qiqirn
+    id:         3247
+    species:    qiqirn
+    spell_list: beastmen_rdm
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -1767,10 +1767,10 @@ templates:
         crab_shell:              0
 
   Sobek:
-    id:            3695
-    species:       bugard
-    type:          [notorious]
-    spell_list_id: 235
+    id:      3695
+    species: bugard
+    type:    [notorious]
+    spells:  [blizzaga_iv, sleepga_ii, paralyga, dispelga, bindga]
     skills:
       - awful_eye
       - heavy_bellow
@@ -1908,11 +1908,11 @@ templates:
         respawn: 300
 
   Tristitia:
-    id:            4007
-    species:       phuabo
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list:    phuabo
+    id:         4007
+    species:    phuabo
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: phuabo
     attributes:
       combat:
         skill: staff
