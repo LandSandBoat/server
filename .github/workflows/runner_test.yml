@@ -131,6 +131,7 @@ jobs:
           ${{ env.MYSQL_CMD }} -e "CREATE DATABASE IF NOT EXISTS ${{ env.XI_NETWORK_SQL_DATABASE }} CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
           ${{ env.MYSQL_CMD }} -e "CREATE USER IF NOT EXISTS '${{ env.XI_NETWORK_SQL_LOGIN }}'@'%' IDENTIFIED BY '${{ env.XI_NETWORK_SQL_PASSWORD }}';"
           ${{ env.MYSQL_CMD }} -e "GRANT ALL PRIVILEGES ON ${{ env.XI_NETWORK_SQL_DATABASE }}.* TO '${{ env.XI_NETWORK_SQL_LOGIN }}'@'%';"
+          ${{ env.MYSQL_CMD }} -e "GRANT SUPER ON *.* TO '${{ env.XI_NETWORK_SQL_LOGIN }}'@'%';" # xi_test sets innodb_flush_log_at_trx_commit
           ${{ env.MYSQL_CMD }} -e "FLUSH PRIVILEGES;"
 
       - uses: actions/setup-python@v6

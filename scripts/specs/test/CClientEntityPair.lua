@@ -64,6 +64,11 @@ end
 function CClientEntityPair:getItemInvSlot(itemId, quantity)
 end
 
+---@param items (integer|{ id: integer, quantity: integer })[]
+---@return boolean
+function CClientEntityPair:addItems(items)
+end
+
 ---Claim and kill a mob, handling death and despawn
 ---@param mobQuery CBaseEntity|string|integer Mob entity, name, or ID
 ---@param params? {expectDeath?: boolean, waitForDespawn?: boolean} Optional parameters

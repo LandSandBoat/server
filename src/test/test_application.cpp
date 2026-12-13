@@ -23,7 +23,9 @@
 #include "mock_socket.h"
 #include "test_engine.h"
 
+#include "common/database/database.h"
 #include "common/settings.h"
+#include "common/xi.h"
 #include "map/map_networking.h"
 
 #include <spdlog/async.h>
@@ -100,6 +102,41 @@ auto appConfig() -> ApplicationConfig
             },
         },
     };
+}
+
+// Stop MariaDB from syncing to disk on every commit. The tests spend most of their time there.
+// This affects the whole server, so restore the old value after the run.
+auto disableCommitSync()
+{
+    constexpr uint32 noSync = 2;
+
+    Maybe<uint32> previous;
+
+    const auto rset = db::preparedStmt("SELECT @@GLOBAL.innodb_flush_log_at_trx_commit");
+    FOR_DB_SINGLE_RESULT(rset)
+    {
+        const auto current = rset->get<uint32>(0);
+        if (current != noSync)
+        {
+            if (db::preparedStmt("SET GLOBAL innodb_flush_log_at_trx_commit = ?", noSync))
+            {
+                previous = current;
+            }
+            else
+            {
+                ShowWarning("Could not set innodb_flush_log_at_trx_commit, tests will be slow. The database user needs the SUPER privilege.");
+            }
+        }
+    }
+
+    return xi::finally(
+        [previous]()
+        {
+            if (previous)
+            {
+                db::preparedStmt("SET GLOBAL innodb_flush_log_at_trx_commit = ?", *previous);
+            }
+        });
 }
 
 } // namespace
@@ -201,6 +238,8 @@ auto TestApplication::run() -> bool
                     .excludeTags     = args().get<std::vector<std::string>>("--no-tag"),
                 },
             };
+
+            const auto restoreCommitSync = disableCommitSync();
 
             engine_ = std::make_unique<TestEngine>(*this, std::move(testConfig), std::move(mapEngine), std::move(worldEngine));
 
