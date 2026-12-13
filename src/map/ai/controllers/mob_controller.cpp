@@ -125,6 +125,8 @@ auto CMobController::Disengage() -> bool
     PMob->m_neutral  = true;
     m_NeutralTime    = m_Tick;
 
+    regionSurfaceCheckDue_ = true;
+
     rePathCooldownEnd_ = timer::time_point::min();
     lastRePathTarget_  = {};
     lastRePathMobPos_  = {};
@@ -229,6 +231,7 @@ void CMobController::Reset()
 
     setTarget(nullptr);
     ClearFollowTarget();
+    regionSurfaceCheckDue_ = false;
 
     // Clear pathing state so a respawned mob doesn't inherit stale re-path / direct-probe caches.
     rePathCooldownEnd_ = timer::time_point::min();
@@ -1900,7 +1903,10 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
 
         PMob->m_IsPathingHome = false;
 
-        const bool wantsToHeadHome = !PMob->getMobMod(xi::MobMod::DontRoamHome) && PMob->IsFarFromHome();
+        // a fight can drag a mob off its region's surface, so the first idle decision after one checks for it
+        const bool offRegionSurface = std::exchange(regionSurfaceCheckDue_, false) && PMob->roamRegion() && PMob->roamRegion()->isOffRegionSurface(PMob->loc.p);
+
+        const bool wantsToHeadHome = !PMob->getMobMod(xi::MobMod::DontRoamHome) && (PMob->IsFarFromHome() || offRegionSurface);
         const bool noDespawn       = PMob->getMobMod(xi::MobMod::NoDespawn) != 0;
 
         // Walk home or despawn after wandering too far.
@@ -1911,9 +1917,10 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
                 PMob->m_IsPathingHome = true;
 
                 // heading home means the nearest edge of the region, not the spot it happened to spawn on
+                // a mob off its region's surface has no edge to head for, so it walks back to where it spawned
                 const auto homePoint = [&]
                 {
-                    if (PMob->roamRegion())
+                    if (PMob->roamRegion() && !offRegionSurface)
                     {
                         return PMob->roamRegion()->closestPoint(PMob->loc.p);
                     }
@@ -1927,7 +1934,12 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
                 }
 
                 // Cap the path so we re-evaluate every few seconds instead of bee-lining home.
-                PMob->PAI->PathFind->LimitDistance(kRoamHomeStepDistance);
+                // a mob off its region's surface is only checked once, so it walks the whole way back
+                if (!offRegionSurface)
+                {
+                    PMob->PAI->PathFind->LimitDistance(kRoamHomeStepDistance);
+                }
+
                 FollowRoamPath();
 
                 // Re-trigger the "head home" pulse roughly every 5 seconds.
