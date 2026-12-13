@@ -2,8 +2,7 @@
 -- ID: 15753
 -- Item: Dream Boots +1
 -- Enchantment: Sneak
--- Duration: 3 Mins 20 Secs
--- TODO: Enhances duration of Sneak Effect
+-- Duration: 90 to 360 seconds
 -----------------------------------
 ---@type TItem
 local itemObject = {}
@@ -17,7 +16,8 @@ itemObject.onItemUse = function(target, user)
         target:addStatusEffect(xi.effect.SNEAK,
         {
             power           = 1,
-            duration        = math.floor(200 * xi.settings.main.SNEAK_INVIS_DURATION_MULTIPLIER),
+            -- Capture needed. Rounded out from 8 retail uses that lasted 92 to 349 seconds.
+            duration        = math.floor(math.randomInt(90, 360) * xi.settings.main.SNEAK_INVIS_DURATION_MULTIPLIER),
             origin          = user,
             tick            = 10,
             sourceType      = xi.effectSourceType.USED_ITEM,
