@@ -13,9 +13,16 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local params = {}
 
-    params.baseDamage     = mob:getWeaponDmg()
+    local mobH2HPenalty = 1
+    if mob:getCurrentRegion() <= xi.region.LIMBUS then
+        mobH2HPenalty = 0.425
+    else
+        mobH2HPenalty = 0.65
+    end
+
+    params.baseDamage     = mob:getWeaponDmg() * mobH2HPenalty
     params.numHits        = 3
-    params.fTP            = { 0.5, 0.5, 0.5 }
+    params.fTP            = { 1.5, 1.5, 1.5 }
     params.attackType     = xi.attackType.PHYSICAL
     params.damageType     = xi.damageType.SLASHING
     params.shadowBehavior = xi.mobskills.shadowBehavior.NUMSHADOWS_3

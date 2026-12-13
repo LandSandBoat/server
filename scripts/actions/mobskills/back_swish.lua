@@ -13,14 +13,19 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local params = {}
 
-    params.baseDamage     = mob:getWeaponDmg()
+    local mobH2HPenalty = 1
+    if mob:getCurrentRegion() <= xi.region.LIMBUS then
+        mobH2HPenalty = 0.425
+    else
+        mobH2HPenalty = 0.65
+    end
+
+    params.baseDamage     = mob:getWeaponDmg() * mobH2HPenalty
     params.numHits        = 1
-    params.fTP            = { 1.5, 1.5, 1.5 }
+    params.fTP            = { 2, 3, 4 }
     params.attackType     = xi.attackType.PHYSICAL
     params.damageType     = xi.damageType.BLUNT
     params.shadowBehavior = xi.mobskills.shadowBehavior.NUMSHADOWS_3 -- TODO: Capture shadowBehavior
-    params.canCrit        = true
-    params.criticalChance = { 0.10, 0.20, 0.25 } -- TODO: Capture crit rate
 
     local info = xi.mobskills.mobPhysicalMove(mob, target, skill, action, params)
 

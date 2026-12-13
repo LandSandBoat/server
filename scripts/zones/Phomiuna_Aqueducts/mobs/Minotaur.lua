@@ -13,6 +13,7 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setLocalVar('fomorHateAdj', 2)
+    mob:setMod(xi.mod.STORETP, 95) -- 10 hits to 1000 TP
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 200)
 end
 

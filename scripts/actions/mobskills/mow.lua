@@ -14,14 +14,19 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local params = {}
 
-    params.baseDamage     = mob:getWeaponDmg()
+    local mobH2HPenalty = 1
+    if mob:getCurrentRegion() <= xi.region.LIMBUS then
+        mobH2HPenalty = 0.425
+    else
+        mobH2HPenalty = 0.65
+    end
+
+    params.baseDamage     = mob:getWeaponDmg() * mobH2HPenalty
     params.numHits        = 3
     params.fTP            = { 0.5, 0.5, 0.5 }
     params.attackType     = xi.attackType.PHYSICAL
     params.damageType     = xi.damageType.SLASHING
     params.shadowBehavior = xi.mobskills.shadowBehavior.NUMSHADOWS_3 -- TODO: Capture shadowBehavior
-    params.canCrit        = true
-    params.criticalChance = { 0.10, 0.20, 0.25 } -- TODO: Capture crit rate
 
     -- Notes: Fairly certain this ia a multi hit. Damage logs show at least 2 hit minimum, also got multiple skill ups of the same type from it.
     -- 2 seperate Evasion skill ups + 1 parry skill up so likely 2 or 3 hit?
