@@ -249,9 +249,9 @@ auto CPetSkill::getMsg() const -> xi::MsgBasic
     return m_Message;
 }
 
-auto CPetSkill::getSkillFinishCategory() const -> ActionCategory
+auto CPetSkill::getSkillFinishCategory() const -> xi::ActionCategory
 {
-    return static_cast<ActionCategory>(m_SkillFinishCategory);
+    return static_cast<xi::ActionCategory>(m_SkillFinishCategory);
 }
 
 auto CPetSkill::getMsgForAction() const -> uint16

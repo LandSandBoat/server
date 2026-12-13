@@ -498,15 +498,15 @@ void LoadSpellList()
         PSpell->setCastTime(entry.CastTime);
         PSpell->setRecastTime(entry.RecastTime);
         PSpell->setAnimationID(entry.Animation);
-        PSpell->setAnimationTime(animationLocks.find(ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PSpell->setAnimationTime(animationLocks.find(xi::ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PSpell->setMPCost(entry.MpCost);
         PSpell->setAOE(entry.Aoe);
         PSpell->setElement(entry.Element);
         PSpell->setZoneMisc(entry.ZoneMisc);
         PSpell->setMessage(entry.Message);
         PSpell->setMagicBurstMessage(entry.MagicBurstMessage);
-        PSpell->setCE(static_cast<int32>(entry.CumulativeEnmity));
-        PSpell->setVE(static_cast<int32>(entry.VolatileEnmity));
+        PSpell->setCE(entry.CumulativeEnmity);
+        PSpell->setVE(entry.VolatileEnmity);
         PSpell->setRequirements(entry.Requirements);
         PSpell->setContent(entry.Content);
         PSpell->setRange(entry.Range);

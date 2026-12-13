@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Action packet cmd_no, 4 bits
+
+meta:
+  cpp:
+    underlying: uint8_t
+
+values:
+  none:              0
+  basic_attack:      1
+  ranged_finish:     2
+  skill_finish:      3
+  magic_finish:      4
+  item_finish:       5
+  ability_finish:    6
+  skill_start:       7
+  magic_start:       8
+  item_start:        9
+  ability_start:    10
+  mob_skill_finish: 11
+  ranged_start:     12
+  pet_skill_finish: 13
+  dancer:           14
+  rune_fencer:      15

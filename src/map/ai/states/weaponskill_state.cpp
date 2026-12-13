@@ -69,7 +69,7 @@ auto CWeaponSkillState::init() -> StateErrorOr<void>
 
     action_t action{
         .actorId    = m_PEntity->id,
-        .actiontype = ActionCategory::SkillStart,
+        .actiontype = xi::ActionCategory::SkillStart,
         .actionid   = static_cast<uint32_t>(FourCC::SkillUse),
         .targets    = {
             {
@@ -161,7 +161,7 @@ auto CWeaponSkillState::Update(const timer::time_point tick) -> bool
                 m_PEntity->delModifier(xi::Mod::ALL_WSDMG_FIRST_HIT, WSBonus);
             }
 
-            if (action.actiontype == ActionCategory::SkillFinish) // category changes upon being out of range. This does not count for RoE and delay is not increased beyond the normal delay.
+            if (action.actiontype == xi::ActionCategory::SkillFinish) // category changes upon being out of range. This does not count for RoE and delay is not increased beyond the normal delay.
             {
                 // only send lua the WS events if we are in range
                 const uint32 weaponskillVar    = PTarget->GetLocalVar("weaponskillHit");

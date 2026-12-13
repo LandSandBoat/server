@@ -25,12 +25,12 @@
 #include "action/interrupts.h"
 #include "ai/ai_container.h"
 #include "ai/helpers/targetfind.h"
+#include "data/enums/action_category.h"
 #include "data/enums/msg_basic.h"
 #include "enmity_container.h"
 #include "entities/battle_entity.h"
 #include "entities/char_entity.h"
 #include "entities/mob_entity.h"
-#include "enums/action/category.h"
 #include "enums/four_cc.h"
 #include "lua/luautils.h"
 #include "mobskill.h"
@@ -109,7 +109,7 @@ auto CMobSkillState::init() -> StateErrorOr<void>
 
         action_t action{
             .actorId    = m_PEntity->id,
-            .actiontype = ActionCategory::SkillStart,
+            .actiontype = xi::ActionCategory::SkillStart,
             .actionid   = static_cast<uint32_t>(FourCC::SkillUse),
             .targets    = {
                 {

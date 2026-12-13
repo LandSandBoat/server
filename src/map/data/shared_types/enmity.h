@@ -1,7 +1,7 @@
 /*
 ===========================================================================
 
-  Copyright (c) 2025 LandSandBoat Dev Teams
+  Copyright (c) 2026 LandSandBoat Dev Teams
 
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -21,26 +21,26 @@
 
 #pragma once
 
-#include <cstdint>
+#include "common/cbasetypes.h"
 
-// action.cmd_no
-// 4 bits
-enum class ActionCategory : uint8_t
+#include <glaze/glaze.hpp>
+
+#include <optional>
+
+namespace xi::data::shared
 {
-    None           = 0,  // 0000
-    BasicAttack    = 1,  // 0001
-    RangedFinish   = 2,  // 0010
-    SkillFinish    = 3,  // 0011
-    MagicFinish    = 4,  // 0100
-    ItemFinish     = 5,  // 0101
-    AbilityFinish  = 6,  // 0110
-    SkillStart     = 7,  // 0111
-    MagicStart     = 8,  // 1000
-    ItemStart      = 9,  // 1001
-    AbilityStart   = 10, // 1010
-    MobSkillFinish = 11, // 1011
-    RangedStart    = 12, // 1100
-    PetSkillFinish = 13, // 1101
-    Dancer         = 14, // 1110
-    RuneFencer     = 15, // 1111
+
+struct Enmity
+{
+    std::optional<int32> cumulative;
+    std::optional<int32> volatile_;
+};
+
+} // namespace xi::data::shared
+
+template <>
+struct glz::meta<xi::data::shared::Enmity>
+{
+    using T                     = xi::data::shared::Enmity;
+    static constexpr auto value = glz::object("cumulative", &T::cumulative, "volatile", &T::volatile_);
 };

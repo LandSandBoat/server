@@ -68,8 +68,8 @@ struct SpellData
     xi::MsgBasic                    Message{};
     xi::MsgBasic                    MagicBurstMessage{};
     uint16                          Animation{};
-    uint32                          CumulativeEnmity{};
-    uint32                          VolatileEnmity{};
+    int32                           CumulativeEnmity{};
+    int32                           VolatileEnmity{};
     std::optional<xi::StatusEffect> StatusEffect{};
     uint8                           StatusEffectTier{};
 };

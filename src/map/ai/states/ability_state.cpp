@@ -51,7 +51,7 @@ namespace
 auto PetSkillDistanceCheck(CCharEntity* PChar, CBaseEntity* PTarget, const CAbility* PAbility) -> bool
 {
     auto*            PPet      = dynamic_cast<CPetEntity*>(PChar->PPet);
-    const CPetSkill* PPetSkill = battleutils::GetPetSkill(PAbility->getID());
+    const CPetSkill* PPetSkill = battleutils::GetPetSkill(std::to_underlying(PAbility->getID()));
 
     if (!PPet || !PPetSkill)
     {
@@ -110,7 +110,7 @@ CAbilityState::CAbilityState(xi::Badge<CState>, CBattleEntity* PEntity, const En
 
 auto CAbilityState::init() -> StateErrorOr<void>
 {
-    CAbility* PAbility = ability::GetAbility(m_abilityId);
+    CAbility* PAbility = ability::GetAbility(static_cast<xi::JobAbility>(m_abilityId));
 
     if (!PAbility)
     {
@@ -129,14 +129,14 @@ auto CAbilityState::init() -> StateErrorOr<void>
     {
         action_t action{
             .actorId    = m_PEntity->id,
-            .actiontype = ActionCategory::AbilityStart,
+            .actiontype = xi::ActionCategory::AbilityStart,
             .targets    = {
                 {
                     .actorId = PTarget->id,
                     .results = {
                         {
                             .animation = ActionAnimation::SkillStart,
-                            .param     = PAbility->getID(),
+                            .param     = std::to_underlying(PAbility->getID()),
                             .messageID = xi::MsgBasic::ReadiesSkill2,
                         },
                     },
@@ -173,7 +173,7 @@ void CAbilityState::ApplyEnmity() const
             if (PTarget->objtype == TYPE_MOB && !(m_PAbility->getCE() == 0 && m_PAbility->getVE() == 0))
             {
                 CMobEntity* mob = static_cast<CMobEntity*>(PTarget);
-                mob->PEnmityContainer->UpdateEnmity(m_PEntity, m_PAbility->getCE(), m_PAbility->getVE(), false, m_PAbility->getID() == ABILITY_CHARM);
+                mob->PEnmityContainer->UpdateEnmity(m_PEntity, m_PAbility->getCE(), m_PAbility->getVE(), false, m_PAbility->getID() == xi::JobAbility::Charm);
                 battleutils::ClaimMob(mob, m_PEntity);
             }
         }
@@ -227,10 +227,20 @@ auto CAbilityState::Update(const timer::time_point tick) -> bool
             }
         }
 
+        m_animationLock = [&]() -> timer::duration
+        {
+            if (action.targets.empty() || action.targets.front().results.empty())
+            {
+                return battleutils::GetAnimationLock(m_PAbility->getActionType(), std::to_underlying(m_PAbility->getAnimationID())).value_or(0ms);
+            }
+
+            return battleutils::GetAnimationLock(action.actiontype, std::to_underlying(action.targets.front().results.front().animation)).value_or(0ms);
+        }();
+
         Complete();
     }
 
-    if (IsCompleted() && tick > GetEntryTime() + m_castTime + m_PAbility->getAnimationTime())
+    if (IsCompleted() && tick > GetEntryTime() + m_castTime + m_animationLock)
     {
         if (auto* PChar = dynamic_cast<CCharEntity*>(m_PEntity))
         {
@@ -252,7 +262,7 @@ auto CAbilityState::CanUseAbility() const -> bool
 
     if (auto* PChar = dynamic_cast<CCharEntity*>(m_PEntity))
     {
-        const bool isLuopanAbility = PAbility->getID() >= ABILITY_CONCENTRIC_PULSE && PAbility->getID() <= ABILITY_RADIAL_ARCANA;
+        const bool isLuopanAbility = PAbility->getID() >= xi::JobAbility::ConcentricPulse && PAbility->getID() <= xi::JobAbility::RadialArcana;
 
         if (PChar->PRecastContainer->HasRecast(xi::RecastType::Ability, PAbility->getRecastId(), PAbility->getRecastTime()))
         {
@@ -262,8 +272,8 @@ auto CAbilityState::CanUseAbility() const -> bool
 
         if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Amnesia) ||
             (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Impairment) && (PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Impairment)->GetPower() == 0x01 || PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Impairment)->GetPower() == 0x03)) ||
-            ((!PAbility->isPetAbility() || isLuopanAbility) && !charutils::hasAbility(PChar, PAbility->getID())) ||
-            (PAbility->isPetAbility() && PAbility->getID() >= ABILITY_HEALING_RUBY && !charutils::hasPetAbility(PChar, PAbility->getID() - ABILITY_HEALING_RUBY)))
+            ((!PAbility->isPetAbility() || isLuopanAbility) && !charutils::hasAbility(PChar, std::to_underlying(PAbility->getID()))) ||
+            (PAbility->isPetAbility() && PAbility->getID() >= xi::JobAbility::HealingRuby && !charutils::hasPetAbility(PChar, std::to_underlying(PAbility->getID()) - std::to_underlying(xi::JobAbility::HealingRuby))))
         {
             PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::UnableToUseJa2);
             return false;
@@ -272,7 +282,7 @@ auto CAbilityState::CanUseAbility() const -> bool
         if (PTarget && PChar->IsValidTarget(PTarget->targid, PAbility->getValidTarget(), errMsg))
         {
             // TODO: Rework the way abilities and pet abilities are laid out so it can all go through the same block and have the pet special checks done in lua
-            const CPetSkill* PPetSkill = PAbility->isPetAbility() ? battleutils::GetPetSkill(PAbility->getID()) : nullptr;
+            const CPetSkill* PPetSkill = PAbility->isPetAbility() ? battleutils::GetPetSkill(std::to_underlying(PAbility->getID())) : nullptr;
             if (PPetSkill && !isLuopanAbility && (PPetSkill->isBloodPactRage() || PPetSkill->isBloodPactWard() || PPetSkill->getMobSkillID() > 0))
             {
                 if (!PetSkillDistanceCheck(PChar, PTarget, PAbility))
@@ -296,7 +306,7 @@ auto CAbilityState::CanUseAbility() const -> bool
             int32        errNo      = luautils::OnAbilityCheck(PChar, PTarget, PAbility, &PMsgTarget);
             if (errNo != 0)
             {
-                PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PMsgTarget, PAbility->getID(), PAbility->getID(), static_cast<xi::MsgBasic>(errNo));
+                PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PMsgTarget, std::to_underlying(PAbility->getID()), std::to_underlying(PAbility->getID()), static_cast<xi::MsgBasic>(errNo));
                 return false;
             }
             return true;

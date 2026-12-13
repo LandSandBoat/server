@@ -36,6 +36,7 @@
 #include "data/enums/target_type.h"
 #include "data/enums/zone_misc.h"
 #include "data/shared_types/action_area/yaml.h"
+#include "data/shared_types/enmity.h"
 #include "data/yaml/enum_keyed_map.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/schema_annotations.h"
@@ -49,12 +50,6 @@
 
 namespace xi::data::datasets::spells::wire
 {
-
-struct Enmity
-{
-    std::optional<uint32> cumulative;
-    std::optional<uint32> volatile_;
-};
 
 struct Spell
 {
@@ -77,7 +72,7 @@ struct Spell
     std::optional<yaml::EnumToken<xi::MsgBasic>>                      message;
     std::optional<yaml::EnumToken<xi::MsgBasic>>                      magic_burst_message;
     uint16                                                            animation{};
-    std::optional<Enmity>                                             enmity;
+    std::optional<shared::Enmity>                                     enmity;
     std::optional<yaml::EnumToken<xi::StatusEffect>>                  status_effect;
     std::optional<uint8>                                              status_effect_tier;
 };
@@ -90,13 +85,6 @@ struct Document
 };
 
 } // namespace xi::data::datasets::spells::wire
-
-template <>
-struct glz::meta<xi::data::datasets::spells::wire::Enmity>
-{
-    using T                     = xi::data::datasets::spells::wire::Enmity;
-    static constexpr auto value = glz::object("cumulative", &T::cumulative, "volatile", &T::volatile_);
-};
 
 template <>
 struct glz::json_schema<xi::data::datasets::spells::wire::Spell>
