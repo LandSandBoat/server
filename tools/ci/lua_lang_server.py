@@ -7,6 +7,7 @@ import json
 import subprocess
 import re
 import argparse
+import time
 from collections import defaultdict
 
 parser = argparse.ArgumentParser(
@@ -109,35 +110,76 @@ os_to_asset = {
     "Darwin": "darwin-x64.tar.gz",
 }
 
+max_attempts = 5
+
+
+def get_with_retries(url, headers=None, stream=False):
+    # Unauthenticated GitHub API calls share a 60 requests/hour per-IP limit,
+    # which CI runners regularly exhaust.
+    delay = 2
+    for attempt in range(1, max_attempts + 1):
+        try:
+            response = requests.get(url, headers=headers, stream=stream, timeout=60)
+            if response.status_code == 200:
+                return response
+            rate_limit_headers = {
+                key: value
+                for key, value in response.headers.items()
+                if key.lower().startswith("x-ratelimit")
+            }
+            print(
+                f"Attempt {attempt}/{max_attempts} for {url} failed with HTTP {response.status_code}. {rate_limit_headers}"
+            )
+        except requests.RequestException as e:
+            print(f"Attempt {attempt}/{max_attempts} for {url} failed: {e}")
+
+        if attempt < max_attempts:
+            print(f"Retrying in {delay} seconds.")
+            time.sleep(delay)
+            delay = min(delay * 2, 30)
+    return None
+
+
 # URL of the GitHub API
 api_url = f"https://api.github.com/repos/LuaLS/lua-language-server/releases/{f"tags/{args.version}" if args.version else "latest"}"
 
-response = requests.get(api_url)
+api_headers = {}
+github_token = os.environ.get("GITHUB_TOKEN")
+if github_token:
+    print("Using GITHUB_TOKEN for GitHub API requests.")
+    api_headers["Authorization"] = f"Bearer {github_token}"
 
-if response.status_code == 200:
-    release_data = response.json()
-    assets = release_data.get("assets", [])
+response = get_with_retries(api_url, headers=api_headers)
+if response is None:
+    raise SystemExit(
+        f"Could not fetch the LuaLS release page after {max_attempts} attempts: {api_url}"
+    )
 
-    download_url = None
-    for asset in assets:
-        if os_to_asset.get(current_os) in asset["name"]:
-            print(f"Asset found: {asset['name']}")
-            download_url = asset["browser_download_url"]
-            break
+release_data = response.json()
+assets = release_data.get("assets", [])
 
-    if download_url:
-        response = requests.get(download_url, stream=True)
-        if response.status_code == 200:
-            with open(
-                f"./lua-language-server.{os_to_asset.get(current_os)}", "wb"
-            ) as file:
-                for chunk in response.iter_content(chunk_size=8192):
-                    file.write(chunk)
-            print("Language server downloaded successfully.")
-        else:
-            print("Failed to download the language server.")
-else:
-    print("Failed to access the release page.")
+download_url = None
+for asset in assets:
+    if os_to_asset.get(current_os) in asset["name"]:
+        print(f"Asset found: {asset['name']}")
+        download_url = asset["browser_download_url"]
+        break
+
+if download_url is None:
+    raise SystemExit(
+        f"No {os_to_asset.get(current_os)} asset on release {release_data.get('tag_name')}."
+    )
+
+response = get_with_retries(download_url, stream=True)
+if response is None:
+    raise SystemExit(
+        f"Could not download LuaLS after {max_attempts} attempts: {download_url}"
+    )
+
+with open(f"./lua-language-server.{os_to_asset.get(current_os)}", "wb") as file:
+    for chunk in response.iter_content(chunk_size=8192):
+        file.write(chunk)
+print("Language server downloaded successfully.")
 
 if os.path.exists(f"./lua-language-server.{os_to_asset.get(current_os)}"):
     if current_os == "Windows":
@@ -152,7 +194,7 @@ if os.path.exists(f"./lua-language-server.{os_to_asset.get(current_os)}"):
             tar_ref.extractall("./lua-language-server")
     print("Language server extracted successfully.")
 else:
-    print("The downloaded file does not exist.")
+    raise SystemExit("The downloaded file does not exist.")
 
 lua_server_path = os.path.join("./lua-language-server", "bin", "lua-language-server")
 config_path = "./.vscode/settings.json"
