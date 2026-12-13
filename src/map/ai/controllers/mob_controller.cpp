@@ -445,6 +445,13 @@ auto CMobController::TryCastSpell() -> bool
         return false; // Target out of range.
     }
 
+    // Only the start of a cast checks sight, and only when the mob could close in instead.
+    const bool canSeeOrCannotMove = CanSeeTargetCached() || !CanMoveToTarget();
+    if (PCastTarget && PCastTarget == PTarget && !canSeeOrCannotMove)
+    {
+        return false;
+    }
+
     // Perform cast. If there is a valid target override, cast at that target, otherwise cast normally.
     // We need this because CastSpell has its own targetfind and PCastTarget is not used for it.
     if (maybeTargetOverride.has_value() && PCastTarget)
@@ -524,14 +531,17 @@ auto CMobController::TrySpecialSkill() -> bool
         return false;
     }
 
-    // Ability target: self-targeted skills hit the mob, otherwise PTarget must be in range.
+    // Ability target: self-targeted skills hit the mob, otherwise PTarget must be in range,
+    // and in sight when the mob could close in instead.
     CBattleEntity* const PAbilityTarget = [&]() -> CBattleEntity*
     {
         if ((PSpecialSkill->getValidTargets() & xi::TargetType::Self) != xi::TargetType::None)
         {
             return PMob;
         }
-        if (PTarget != nullptr && distance(PMob->loc.p, PTarget->loc.p) <= PSpecialSkill->getDistance())
+
+        const bool canSeeOrCannotMove = CanSeeTargetCached() || !CanMoveToTarget();
+        if (PTarget != nullptr && distance(PMob->loc.p, PTarget->loc.p) <= PSpecialSkill->getDistance() && canSeeOrCannotMove)
         {
             return PTarget;
         }
@@ -728,12 +738,14 @@ auto CMobController::ShouldCloseToTarget(const float currentDistance) -> bool
         return false;
     }
 
-    // HP/MP-threshold standback: a healthy caster mob prefers to stay back and cast.
+    // HP/MP-threshold standback: a healthy caster mob prefers to stay back and cast,
+    // but only while it has line of sight to the target.
     const bool wantsHealthStandback = isInsideStandbackRange &&
                                       standbackHpThreshold > 0 &&
                                       PMob->getMobMod(xi::MobMod::NoStandback) == 0 &&
                                       PMob->GetHPP() >= standbackHpThreshold &&
-                                      (PMob->GetMaxMP() == 0 || PMob->GetMPP() >= standbackHpThreshold);
+                                      (PMob->GetMaxMP() == 0 || PMob->GetMPP() >= standbackHpThreshold) &&
+                                      CanSeeTargetCached();
     if (wantsHealthStandback)
     {
         // Excluding NINs, mobs should not stand back if they can't actually cast something useful.
@@ -776,6 +788,15 @@ auto CMobController::CanSeeTargetCached() -> bool
         {
             return PMob->CanSeeTarget(PTarget);
         });
+}
+
+// Worms, rooted and bound mobs cannot walk around whatever blocks their sight.
+auto CMobController::CanMoveToTarget() -> bool
+{
+    return PMob->GetSpeed() != 0 &&
+           PMob->getMobMod(xi::MobMod::NoMove) == 0 &&
+           (PMob->m_roamFlags & xi::RoamFlag::Worm) == xi::RoamFlag::None &&
+           !PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bind);
 }
 
 auto CMobController::TryDeaggro() -> bool

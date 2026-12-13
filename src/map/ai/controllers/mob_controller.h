@@ -95,6 +95,7 @@ protected:
     Maybe<TargetLOSCache> targetLosCache_;
 
     auto CanSeeTargetCached() -> bool;
+    auto CanMoveToTarget() -> bool;
     auto IsSpecialSkillReady(float currentDistance) const -> bool;
     auto IsSpellReady(const float& currentDistance, const float& meleeRange) const -> bool;
 
