@@ -25,5 +25,24 @@ describe('Berserk', function()
         player.assert:hasModifier(xi.mod.DEFP, -25)
     end)
 
+    it('cannot be used before level 15', function()
+        player:setLevel(14)
+
+        player.actions:useAbility(player, xi.jobAbility.BERSERK)
+        xi.test.world:tick()
+
+        player.assert.no:hasEffect(xi.effect.BERSERK)
+    end)
+
+    it('is learned at level 15 and starts its recast', function()
+        player:setLevel(15)
+
+        player.actions:useAbility(player, xi.jobAbility.BERSERK)
+        xi.test.world:tick()
+
+        player.assert:hasEffect(xi.effect.BERSERK)
+        assert(player:hasRecast(xi.recast.ABILITY, GetAbility(xi.jobAbility.BERSERK):getRecastID()), 'Berserk recast should be running')
+    end)
+
     -- TODO: Test Level scaling, Conqueror, Calligae, Job points etc
 end)
