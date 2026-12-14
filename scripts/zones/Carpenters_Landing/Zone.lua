@@ -86,8 +86,10 @@ zoneObject.onEventUpdate = function(player, csid, option, npc)
 end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
-    if csid == 14 or csid == 16 or csid == 40 then -- Barge departing
-        player:setPos(0, 0, 0, 0, xi.zone.PHANAUET_CHANNEL)
+    if csid == 14 or csid == 40 then
+        player:setPos(math.randomFloat(-10.3, -9.38), -2, math.randomFloat(-0.35, 0.6), 0, xi.zone.PHANAUET_CHANNEL)
+    elseif csid == 16 then
+        player:setPos(math.randomFloat(9.3, 10.05), -2, math.randomFloat(0.42, 0.6), 128, xi.zone.PHANAUET_CHANNEL)
     end
 end
 
