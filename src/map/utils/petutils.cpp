@@ -181,13 +181,12 @@ void LoadPetList()
         Pet->stun_res_rank        = static_cast<int8>(resist(xi::Mod::STUN_RES_RANK));
         Pet->gravity_res_rank     = static_cast<int8>(resist(xi::Mod::GRAVITY_RES_RANK));
 
-        Pet->cmbSkill       = attributes.CombatSkill.value_or(xi::SkillType::None);
-        Pet->cmbDelay       = attributes.Delay.value_or(kDefaultPetDelay);
-        Pet->name_prefix    = attributes.NamePrefix.value_or(0);
-        Pet->m_MobSkillList = entry.SkillList;
-        Pet->m_dmgType      = entry.DamageType;
-        Pet->names          = entry.Names;
-        Pet->skills         = entry.Skills;
+        Pet->cmbSkill    = attributes.CombatSkill.value_or(xi::SkillType::None);
+        Pet->cmbDelay    = attributes.Delay.value_or(kDefaultPetDelay);
+        Pet->name_prefix = attributes.NamePrefix.value_or(0);
+        Pet->m_dmgType   = entry.DamageType;
+        Pet->names       = entry.Names;
+        Pet->skills      = entry.Skills;
 
         std::vector<xi::MobSkill> mobSkills;
         for (const auto& skill : pets.Skills)

@@ -145,7 +145,6 @@ auto toPet(const std::string& key, const wire::Pet& source, const wire::PetGroup
         .Element    = yaml::resolveEnum(source.element),
         .DamageType = yaml::resolveEnum(source.damage_type),
         .SpellList  = yaml::resolveEnum(source.spell_list),
-        .SkillList  = std::to_underlying(yaml::resolveEnum(source.skill_list)),
         .Attributes = toAttributes(source.attributes, key),
         .Names      = group.names.value_or(std::map<uint16, std::string>{}),
     };
@@ -158,6 +157,53 @@ auto toPet(const std::string& key, const wire::Pet& source, const wire::PetGroup
     if (record.MinLevel > record.MaxLevel)
     {
         throw std::runtime_error(fmt::format("{} min_level is above max_level", key));
+    }
+
+    return record;
+}
+
+auto toAutomatonWeaponSkill(const std::string& key, const wire::AutomatonWeaponSkill& source) -> AutomatonWeaponSkillData
+{
+    AutomatonWeaponSkillData record{
+        .Id         = yaml::resolveEnum(yaml::EnumToken<xi::MobSkill>{ key }),
+        .SkillLevel = source.skill_level.value_or(0),
+    };
+
+    for (const auto& frame : source.frames)
+    {
+        record.Frames.emplace_back(yaml::resolveEnum(frame));
+    }
+
+    if (record.Frames.empty())
+    {
+        throw std::runtime_error(fmt::format("{} has no frames", key));
+    }
+
+    return record;
+}
+
+auto toAutomatonSpell(const std::string& key, const wire::AutomatonSpell& source) -> AutomatonSpellData
+{
+    AutomatonSpellData record{
+        .Id         = yaml::resolveEnum(yaml::EnumToken<xi::Spell>{ key }),
+        .SkillLevel = source.skill_level.value_or(0),
+        .Enfeeble   = yaml::resolveEnum(source.enfeeble),
+        .Immunity   = yaml::resolveEnum(source.immunity),
+    };
+
+    for (const auto& head : source.heads)
+    {
+        record.Heads.emplace_back(yaml::resolveEnum(head));
+    }
+
+    if (record.Heads.empty())
+    {
+        throw std::runtime_error(fmt::format("{} has no heads", key));
+    }
+
+    for (const auto& effect : source.removes.value_or(std::vector<yaml::EnumToken<xi::StatusEffect>>{}))
+    {
+        record.Removes.emplace_back(yaml::resolveEnum(effect));
     }
 
     return record;
@@ -209,6 +255,21 @@ auto Dataset::decode(const std::string_view text) -> Records
             skills.emplace_back(skill);
         }
 
+        if (yaml::resolveEnum(group.type) != xi::PetType::Automaton && (group.weapon_skills || group.spells))
+        {
+            throw std::runtime_error(fmt::format("{} is not an automaton, so it cannot have weapon_skills or spells", groupName));
+        }
+
+        for (const auto& [key, source] : group.weapon_skills.value_or(std::map<std::string, wire::AutomatonWeaponSkill>{}))
+        {
+            records.AutomatonWeaponSkills.emplace_back(toAutomatonWeaponSkill(key, source));
+        }
+
+        for (const auto& [key, source] : group.spells.value_or(std::map<std::string, wire::AutomatonSpell>{}))
+        {
+            records.AutomatonSpells.emplace_back(toAutomatonSpell(key, source));
+        }
+
         for (const auto& [key, source] : group.pets)
         {
             yaml::verifyNamedMapEntry<xi::PetId>(key, source.id);
@@ -237,6 +298,8 @@ auto Dataset::decode(const std::string_view text) -> Records
 
     std::ranges::sort(records.List, {}, &PetData::Id);
     std::ranges::sort(records.Skills, {}, &PetSkillData::Id);
+    std::ranges::sort(records.AutomatonWeaponSkills, {}, &AutomatonWeaponSkillData::Id);
+    std::ranges::sort(records.AutomatonSpells, {}, &AutomatonSpellData::Id);
     return records;
 }
 

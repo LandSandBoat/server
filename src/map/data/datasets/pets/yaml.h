@@ -23,17 +23,20 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/action_category.h"
+#include "data/enums/automaton_frame.h"
+#include "data/enums/automaton_head.h"
 #include "data/enums/damage_type.h"
 #include "data/enums/element.h"
+#include "data/enums/immunity.h"
 #include "data/enums/mob_skill.h"
 #include "data/enums/mob_skill_flag.h"
-#include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_spell_list.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/pet_skill.h"
 #include "data/enums/pet_type.h"
 #include "data/enums/skillchain_type.h"
 #include "data/enums/species.h"
+#include "data/enums/status_effect.h"
 #include "data/enums/target_type.h"
 #include "data/shared_types/action_area/yaml.h"
 #include "data/shared_types/mob_attributes/yaml.h"
@@ -61,7 +64,6 @@ struct Pet
     std::optional<yaml::EnumToken<xi::Element>>      element;
     std::optional<yaml::EnumToken<xi::DamageType>>   damage_type;
     std::optional<yaml::EnumToken<xi::MobSpellList>> spell_list;
-    std::optional<yaml::EnumToken<xi::MobSkillList>> skill_list;
     std::optional<shared::MobAttributes>             attributes;
 };
 
@@ -83,15 +85,32 @@ struct PetSkill
     std::optional<std::vector<yaml::EnumToken<xi::SkillchainType>>> skillchain;
 };
 
+struct AutomatonWeaponSkill
+{
+    std::optional<uint16>                            skill_level;
+    std::vector<yaml::EnumToken<xi::AutomatonFrame>> frames;
+};
+
+struct AutomatonSpell
+{
+    std::optional<uint16>                                         skill_level;
+    std::vector<yaml::EnumToken<xi::AutomatonHead>>               heads;
+    std::optional<yaml::EnumToken<xi::StatusEffect>>              enfeeble;
+    std::optional<yaml::EnumToken<xi::Immunity>>                  immunity;
+    std::optional<std::vector<yaml::EnumToken<xi::StatusEffect>>> removes;
+};
+
 struct PetGroup
 {
-    yaml::EnumToken<xi::PetType>                              type;
-    std::optional<yaml::EnumToken<xi::Species>>               species;
-    std::optional<shared::MobAttributes>                      attributes;
-    std::map<std::string, Pet>                                pets;
-    std::optional<std::map<uint16, std::string>>              names;
-    std::optional<std::vector<yaml::EnumToken<xi::PetSkill>>> shared_skills;
-    std::optional<std::map<std::string, PetSkill>>            skills;
+    yaml::EnumToken<xi::PetType>                               type;
+    std::optional<yaml::EnumToken<xi::Species>>                species;
+    std::optional<shared::MobAttributes>                       attributes;
+    std::map<std::string, Pet>                                 pets;
+    std::optional<std::map<uint16, std::string>>               names;
+    std::optional<std::vector<yaml::EnumToken<xi::PetSkill>>>  shared_skills;
+    std::optional<std::map<std::string, PetSkill>>             skills;
+    std::optional<std::map<std::string, AutomatonWeaponSkill>> weapon_skills;
+    std::optional<std::map<std::string, AutomatonSpell>>       spells;
 };
 
 struct Document
@@ -115,7 +134,6 @@ struct glz::json_schema<xi::data::datasets::pets::wire::Pet>
     glz::schema element{ .description = "Element of the pet. Avatar perpetuation uses it." };
     glz::schema damage_type{ .description = "Damage type of the pet's melee attacks." };
     glz::schema spell_list{ .description = "Spell list from data/mob_spell_lists.yaml, for avatars and spirits." };
-    glz::schema skill_list{ .description = "Skill list from data/mob_skill_lists.yaml. Used by automatons." };
     glz::schema attributes{ .description = "Attributes of this pet alone. They override the group's." };
 };
 
@@ -139,6 +157,23 @@ struct glz::json_schema<xi::data::datasets::pets::wire::PetSkill>
 };
 
 template <>
+struct glz::json_schema<xi::data::datasets::pets::wire::AutomatonWeaponSkill>
+{
+    glz::schema skill_level{ .description = "Automaton melee skill it needs. The sharpshot frame uses ranged skill.", .defaultValue = 0, .minimum = 0L, .maximum = 65535L };
+    glz::schema frames{ .description = "Frames that can use it.", .minItems = 1UL, .uniqueItems = true };
+};
+
+template <>
+struct glz::json_schema<xi::data::datasets::pets::wire::AutomatonSpell>
+{
+    glz::schema skill_level{ .description = "Automaton magic skill it needs.", .defaultValue = 0, .minimum = 0L, .maximum = 65535L };
+    glz::schema heads{ .description = "Heads that can cast it.", .minItems = 1UL, .uniqueItems = true };
+    glz::schema enfeeble{ .description = "Effect the spell inflicts. The automaton skips targets that have it." };
+    glz::schema immunity{ .description = "The automaton skips targets with this immunity." };
+    glz::schema removes{ .description = "The automaton casts the spell to remove these effects.", .minItems = 1UL, .uniqueItems = true };
+};
+
+template <>
 struct glz::json_schema<xi::data::datasets::pets::wire::PetGroup>
 {
     glz::schema type{ .description = "Kind of pet. It decides the stats, commands and controller." };
@@ -148,6 +183,8 @@ struct glz::json_schema<xi::data::datasets::pets::wire::PetGroup>
     glz::schema names{ .description = "Names a player can give these pets, keyed by client name id." };
     glz::schema shared_skills{ .description = "Skills that another group defines and these pets also have.", .minItems = 1UL, .uniqueItems = true };
     glz::schema skills{ .description = "Skills every pet in the group has, keyed by canonical name." };
+    glz::schema weapon_skills{ .description = "Weapon skills an automaton picks from, keyed by the name in data/mob_skills.yaml." };
+    glz::schema spells{ .description = "Spells an automaton picks from, keyed by the name in data/spells.yaml." };
 };
 
 template <>

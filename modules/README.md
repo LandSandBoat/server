@@ -118,7 +118,7 @@ era/data/wotg/mob_droplist_removal
 
 ```txt
 abyssea          ->  era/sql/abyssea
-wotg             ->  era/sql/wotg
+wotg             ->  era/data/wotg
 ```
 
 The map server now reports any `init.txt` entry that names nothing on disk, so a missed rename shows up at startup rather than silently applying nothing.
@@ -137,7 +137,8 @@ era/sql/rov      ->  era/data/rov/home_points
 era/sql/soa      ->  era/data/soa/mob_droplist_adjust
 era/sql/toau     ->  era/data/cop/pre_rmt_drops
                      era/data/toau/pre_rmt_drops
-era/sql/wotg     ->  era/data/wotg/mob_droplist_removal
+era/sql/wotg     ->  era/data/wotg
+                     era/data/wotg/mob_droplist_removal
 ```
 
 `era/data/rov/hoofprint_widescan`, `era/data/rov/mob_droplist_removal`, `era/data/rov/mount_areas`, `era/data/soa/mob_droplist_removal` and `era/data/tvr/mob_droplist_removal` are new and had no SQL before.

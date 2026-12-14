@@ -23,8 +23,11 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/action_category.h"
+#include "data/enums/automaton_frame.h"
+#include "data/enums/automaton_head.h"
 #include "data/enums/damage_type.h"
 #include "data/enums/element.h"
+#include "data/enums/immunity.h"
 #include "data/enums/mob_skill.h"
 #include "data/enums/mob_skill_flag.h"
 #include "data/enums/mob_spell_list.h"
@@ -34,6 +37,8 @@
 #include "data/enums/pet_type.h"
 #include "data/enums/skillchain_type.h"
 #include "data/enums/species.h"
+#include "data/enums/spell.h"
+#include "data/enums/status_effect.h"
 #include "data/enums/target_type.h"
 #include "data/shared_types/action_area/dataset.h"
 #include "data/shared_types/mob_attributes/dataset.h"
@@ -81,21 +86,40 @@ struct PetData
     xi::Element                   Element{};
     xi::DamageType                DamageType{};
     xi::MobSpellList              SpellList{};
-    uint16                        SkillList{};
     MobAttributesOverrides        GroupAttributes{}; // override the species
     MobAttributesOverrides        Attributes{};      // override the group
     std::map<uint16, std::string> Names{};           // keyed by the client name id
     std::vector<xi::PetSkill>     Skills{};
 };
 
+struct AutomatonWeaponSkillData
+{
+    xi::MobSkill                    Id{};
+    uint16                          SkillLevel{};
+    std::vector<xi::AutomatonFrame> Frames{};
+};
+
+struct AutomatonSpellData
+{
+    xi::Spell                      Id{};
+    uint16                         SkillLevel{};
+    std::vector<xi::AutomatonHead> Heads{};
+    xi::StatusEffect               Enfeeble{};
+    xi::Immunity                   Immunity{};
+    std::vector<xi::StatusEffect>  Removes{};
+};
+
 struct Pets
 {
-    std::vector<PetData>      List;   // sorted by id
-    std::vector<PetSkillData> Skills; // sorted by id
+    // Each list is sorted by id.
+    std::vector<PetData>                  List;
+    std::vector<PetSkillData>             Skills;
+    std::vector<AutomatonWeaponSkillData> AutomatonWeaponSkills;
+    std::vector<AutomatonSpellData>       AutomatonSpells;
 
     auto size() const -> std::size_t
     {
-        return List.size() + Skills.size();
+        return List.size() + Skills.size() + AutomatonWeaponSkills.size() + AutomatonSpells.size();
     }
 };
 
@@ -118,7 +142,7 @@ struct Dataset
 
     static constexpr std::string_view kDataPath{ "pets" };
     static constexpr std::string_view kTitle{ "Pets" };
-    static constexpr std::string_view kDescription{ "Pets a player can call, with their species, attributes, duration and skills." };
+    static constexpr std::string_view kDescription{ "Pets a player can call, with their species, attributes, duration, skills and spells." };
 
     static auto decode(std::string_view text) -> Records;
 };

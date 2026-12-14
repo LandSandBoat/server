@@ -12705,7 +12705,6 @@ mob_skills:
     animation:  1404
     ready_time: 1
     range:      15
-    param:      150
     skillchain: [compression, reverberation]
 
   daze_automaton:
@@ -12714,7 +12713,6 @@ mob_skills:
     animation:  1405
     ready_time: 1
     range:      15
-    param:      150
     skillchain: [impaction, transfixion]
 
   knockout_automaton:
@@ -12722,7 +12720,6 @@ mob_skills:
     name:       knockout
     animation:  1406
     ready_time: 1
-    param:      145
     skillchain: [scission, detonation]
 
   economizer_automaton:
@@ -13561,7 +13558,6 @@ mob_skills:
     name:       bone_crusher
     animation:  1486
     ready_time: 1
-    param:      245
     skillchain: [fragmentation]
 
   armor_piercer_automaton:
@@ -13570,7 +13566,6 @@ mob_skills:
     animation:  1487
     ready_time: 1
     range:      15
-    param:      245
     skillchain: [gravitation]
 
   magic_mortar_automaton:
@@ -13579,7 +13574,6 @@ mob_skills:
     animation:  1488
     ready_time: 1
     range:      10
-    param:      225
     skillchain: [fusion, liquefaction]
 
   di_horn_attack:
@@ -15163,7 +15157,6 @@ mob_skills:
     name:       string_shredder
     animation:  1509
     ready_time: 1
-    param:      324
     skillchain: [distortion, scission]
 
   armor_shatterer_automaton:
@@ -15171,7 +15164,6 @@ mob_skills:
     name:       armor_shatterer
     animation:  1510
     ready_time: 1
-    param:      324
     skillchain: [fusion, impaction]
 
   heat_capacitor_automaton:

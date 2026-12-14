@@ -90,7 +90,7 @@ struct glz::json_schema<xi::data::datasets::mob_skills::wire::MobSkill>
     glz::schema target{ .description = "Who the skill can be used on. Defaults to [enemy].", .minItems = 1UL, .uniqueItems = true };
     glz::schema range{ .description = "How far the target can be, in yalms. A cone uses its own distance instead.", .defaultValue = 7, .minimum = 0L };
     glz::schema flags{ .description = "Behaviour flags.", .uniqueItems = true };
-    glz::schema param{ .description = "Automaton skill level needed to use it, or a value the skill script reads.", .defaultValue = 0, .minimum = -32768L, .maximum = 32767L };
+    glz::schema param{ .description = "Value the skill script reads.", .defaultValue = 0, .minimum = -32768L, .maximum = 32767L };
     glz::schema knockback{ .description = "Knockback level.", .defaultValue = 0, .minimum = 0L, .maximum = 7L };
     glz::schema skillchain{ .description = "Skillchain properties, highest priority first.", .maxItems = 3UL, .uniqueItems = true };
     glz::schema aoe{ .description = "Area the skill reaches. Omit for a single target." };

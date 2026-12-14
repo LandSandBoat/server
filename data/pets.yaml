@@ -4412,7 +4412,6 @@ pets:
       harlequin_frame:
         id:          69
         damage_type: blunt
-        skill_list:  automaton_harlequin
         attributes:
           combat:
             delay: 320
@@ -4420,7 +4419,6 @@ pets:
       valoredge_frame:
         id:          70
         damage_type: slashing
-        skill_list:  automaton_valoredge
         attributes:
           combat:
             delay: 360
@@ -4428,12 +4426,10 @@ pets:
       sharpshot_frame:
         id:          71
         damage_type: blunt
-        skill_list:  automaton_sharpshot
 
       stormwaker_frame:
         id:          72
         damage_type: blunt
-        skill_list:  automaton_stormwaker
 
     names:
       118: Luron
@@ -4614,6 +4610,115 @@ pets:
       293: Sarumaro
       294: Picket
       295: Mushroom
+
+    weapon_skills:
+      slapstick_automaton:       {frames: [harlequin, stormwaker]}
+      knockout_automaton:        {skill_level: 145, frames: [harlequin, stormwaker]}
+      magic_mortar_automaton:    {skill_level: 225, frames: [harlequin, stormwaker]}
+      chimera_ripper_automaton:  {frames: [valoredge]}
+      string_clipper_automaton:  {frames: [valoredge]}
+      cannibal_blade_automaton:  {skill_level: 150, frames: [valoredge]}
+      bone_crusher_automaton:    {skill_level: 245, frames: [valoredge]}
+      string_shredder_automaton: {skill_level: 324, frames: [valoredge]}
+      arcuballista_automaton:    {frames: [sharpshot]}
+      daze_automaton:            {skill_level: 150, frames: [sharpshot]}
+      armor_piercer_automaton:   {skill_level: 245, frames: [sharpshot]}
+      armor_shatterer_automaton: {skill_level: 324, frames: [sharpshot]}
+
+    spells:
+      # Healing
+      cure:      {skill_level: 12, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother], removes: [lullaby, sleep_ii, sleep_i]}
+      cure_ii:   {skill_level: 45, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_iii:  {skill_level: 81, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_iv:   {skill_level: 147, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_v:    {skill_level: 207, heads: [soulsoother]}
+      cure_vi:   {skill_level: 313, heads: [soulsoother]}
+      regen:     {skill_level: 66, heads: [soulsoother]}
+      regen_ii:  {skill_level: 135, heads: [soulsoother]}
+      regen_iii: {skill_level: 232, heads: [soulsoother]}
+      regen_iv:  {skill_level: 337, heads: [soulsoother]}
+
+      # Status removal
+      poisona:  {skill_level: 27, heads: [soulsoother], removes: [poison]}
+      paralyna: {skill_level: 36, heads: [soulsoother], removes: [paralysis]}
+      blindna:  {skill_level: 45, heads: [soulsoother], removes: [blindness]}
+      silena:   {skill_level: 60, heads: [soulsoother], removes: [silence]}
+      stona:    {skill_level: 120, heads: [soulsoother], removes: [petrification]}
+      viruna:   {skill_level: 105, heads: [soulsoother], removes: [plague, disease]}
+      cursna:   {skill_level: 90, heads: [soulsoother], removes: [bane, curse_ii, curse_i]}
+      erase:    {skill_level: 99, heads: [soulsoother]}
+
+      # Enhancing
+      protect:     {skill_level: 24, heads: [stormwaker, soulsoother]}
+      protect_ii:  {skill_level: 84, heads: [stormwaker, soulsoother]}
+      protect_iii: {skill_level: 144, heads: [stormwaker, soulsoother]}
+      protect_iv:  {skill_level: 217, heads: [stormwaker, soulsoother]}
+      protect_v:   {skill_level: 281, heads: [soulsoother]}
+      shell:       {skill_level: 54, heads: [stormwaker, soulsoother]}
+      shell_ii:    {skill_level: 114, heads: [stormwaker, soulsoother]}
+      shell_iii:   {skill_level: 188, heads: [stormwaker, soulsoother]}
+      shell_iv:    {skill_level: 241, heads: [stormwaker, soulsoother]}
+      shell_v:     {skill_level: 347, heads: [stormwaker, soulsoother]}
+      stoneskin:   {skill_level: 105, heads: [stormwaker]}
+      haste:       {skill_level: 147, heads: [stormwaker, soulsoother]}
+      phalanx:     {skill_level: 99, heads: [stormwaker]}
+      protectra_v: {skill_level: 425, heads: [soulsoother]}
+      shellra_v:   {skill_level: 434, heads: [soulsoother]}
+      haste_ii:    {skill_level: 410, heads: [stormwaker]}
+
+      # Enfeebling
+      dia:       {heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: dia}
+      dia_ii:    {skill_level: 96, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: dia}
+      slow:      {skill_level: 42, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: slow, immunity: slow}
+      paralyze:  {skill_level: 21, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: paralysis, immunity: paralyze}
+      silence:   {skill_level: 57, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: silence, immunity: silence}
+      poison:    {skill_level: 18, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: poison, immunity: poison}
+      poison_ii: {skill_level: 141, heads: [harlequin, stormwaker, soulsoother, spiritreaver], enfeeble: poison, immunity: poison}
+      bio:       {skill_level: 33, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: bio}
+      bio_ii:    {skill_level: 111, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: bio}
+      blind:     {skill_level: 27, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: blindness, immunity: blind}
+      dispel:    {skill_level: 105, heads: [stormwaker]}
+      addle:     {skill_level: 337, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: addle}
+
+      # Elemental
+      fire:         {skill_level: 60, heads: [stormwaker, spiritreaver]}
+      fire_ii:      {skill_level: 153, heads: [stormwaker, spiritreaver]}
+      fire_iii:     {skill_level: 251, heads: [stormwaker, spiritreaver]}
+      fire_iv:      {skill_level: 281, heads: [stormwaker, spiritreaver]}
+      fire_v:       {skill_level: 349, heads: [spiritreaver]}
+      blizzard:     {skill_level: 75, heads: [stormwaker, spiritreaver]}
+      blizzard_ii:  {skill_level: 178, heads: [stormwaker, spiritreaver]}
+      blizzard_iii: {skill_level: 256, heads: [stormwaker, spiritreaver]}
+      blizzard_iv:  {skill_level: 286, heads: [stormwaker, spiritreaver]}
+      blizzard_v:   {skill_level: 368, heads: [spiritreaver]}
+      aero:         {skill_level: 45, heads: [stormwaker, spiritreaver]}
+      aero_ii:      {skill_level: 138, heads: [stormwaker, spiritreaver]}
+      aero_iii:     {skill_level: 246, heads: [stormwaker, spiritreaver]}
+      aero_iv:      {skill_level: 276, heads: [stormwaker, spiritreaver]}
+      aero_v:       {skill_level: 331, heads: [spiritreaver]}
+      stone:        {skill_level: 15, heads: [stormwaker, spiritreaver]}
+      stone_ii:     {skill_level: 108, heads: [stormwaker, spiritreaver]}
+      stone_iii:    {skill_level: 227, heads: [stormwaker, spiritreaver]}
+      stone_iv:     {skill_level: 266, heads: [stormwaker, spiritreaver]}
+      stone_v:      {skill_level: 296, heads: [spiritreaver]}
+      thunder:      {skill_level: 90, heads: [stormwaker, spiritreaver]}
+      thunder_ii:   {skill_level: 203, heads: [stormwaker, spiritreaver]}
+      thunder_iii:  {skill_level: 261, heads: [stormwaker, spiritreaver]}
+      thunder_iv:   {skill_level: 291, heads: [stormwaker, spiritreaver]}
+      thunder_v:    {skill_level: 389, heads: [spiritreaver]}
+      water:        {skill_level: 30, heads: [stormwaker, spiritreaver]}
+      water_ii:     {skill_level: 123, heads: [stormwaker, spiritreaver]}
+      water_iii:    {skill_level: 236, heads: [stormwaker, spiritreaver]}
+      water_iv:     {skill_level: 271, heads: [stormwaker, spiritreaver]}
+      water_v:      {skill_level: 313, heads: [spiritreaver]}
+
+      # Dark
+      drain:        {skill_level: 45, heads: [spiritreaver]}
+      aspir:        {skill_level: 78, heads: [spiritreaver]}
+      aspir_ii:     {skill_level: 331, heads: [spiritreaver]}
+      absorb_int:   {skill_level: 120, heads: [spiritreaver], enfeeble: int_down}
+      dread_spikes: {skill_level: 256, heads: [spiritreaver]}
+      absorb_attri: {skill_level: 368, heads: [spiritreaver]}
 
   # Geomancer
   luopan:
