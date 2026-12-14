@@ -157,7 +157,10 @@ mission.sections =
             onEventFinish =
             {
                 [100] = function(player, csid, option, npc)
-                    mission:setVar(player, 'Status', 2)
+                    -- A player can exit and re-enter the zone, so do not reset the mission status.
+                    if mission:getVar(player, 'Status') == 1 then
+                        mission:setVar(player, 'Status', 2)
+                    end
 
                     if option == 1 then
                         player:setPos(-20, 0.624, -355, 191, 34)
