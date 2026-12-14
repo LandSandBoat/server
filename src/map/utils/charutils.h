@@ -133,7 +133,7 @@ void BuildingCharSkillsTable(CCharEntity* PChar);
 void BuildingCharWeaponSkills(CCharEntity* PChar);
 void BuildingCharAbilityTable(CCharEntity* PChar);
 void BuildingCharTraitsTable(CCharEntity* PChar);
-void BuildingCharPetAbilityTable(CCharEntity* PChar, CPetEntity* PPet, uint32 PetID);
+void BuildingCharPetAbilityTable(CCharEntity* PChar, const CPetEntity* PPet); // no pet clears the commands
 
 void CheckWeaponSkill(CCharEntity* PChar, uint8 skill);
 auto HasItem(CCharEntity* PChar, uint16 ItemID, IncludeRecycleBin includeRecycleBin = IncludeRecycleBin::Yes) -> bool;

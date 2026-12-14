@@ -39,8 +39,8 @@
 #include "utils/mobutils.h"
 #include "utils/puppetutils.h"
 
-CAutomatonEntity::CAutomatonEntity(uint32 petID)
-: CPetEntity(PET_TYPE::AUTOMATON, petID)
+CAutomatonEntity::CAutomatonEntity(xi::PetId petID)
+: CPetEntity(xi::PetType::Automaton, petID)
 {
     TracyZoneScoped;
 

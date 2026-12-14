@@ -790,7 +790,7 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
             return usable;
 
         case TYPE_PET:
-            if (static_cast<CPetEntity*>(PCaster)->getPetType() == PET_TYPE::AUTOMATON)
+            if (static_cast<CPetEntity*>(PCaster)->getPetType() == xi::PetType::Automaton)
             {
                 usable = true;
             }

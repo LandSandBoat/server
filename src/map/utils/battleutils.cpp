@@ -3634,7 +3634,7 @@ void MakeEntityStandUp(CBattleEntity* PEntity)
             PPlayer->updatemask |= UPDATE_HP;
 
             CPetEntity* PPet = dynamic_cast<CPetEntity*>(PPlayer->PPet);
-            if (PPet && (PPet->getPetType() == PET_TYPE::WYVERN || PPet->getPetType() == PET_TYPE::AUTOMATON))
+            if (PPet && (PPet->getPetType() == xi::PetType::Wyvern || PPet->getPetType() == xi::PetType::Automaton))
             {
                 PPet->animation = xi::Animation::None;
                 PPet->updatemask |= UPDATE_HP;

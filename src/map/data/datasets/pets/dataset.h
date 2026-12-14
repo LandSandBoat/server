@@ -31,6 +31,7 @@
 #include "data/enums/msg_basic.h"
 #include "data/enums/pet_id.h"
 #include "data/enums/pet_skill.h"
+#include "data/enums/pet_type.h"
 #include "data/enums/skillchain_type.h"
 #include "data/enums/species.h"
 #include "data/enums/target_type.h"
@@ -71,6 +72,7 @@ struct PetSkillData
 struct PetData
 {
     xi::PetId                     Id{};
+    xi::PetType                   Type{};
     std::string                   Name{};
     xi::Species                   Species{};
     uint8                         MinLevel{};

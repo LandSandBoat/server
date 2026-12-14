@@ -33,7 +33,7 @@
 class CAutomatonEntity final : public CPetEntity
 {
 public:
-    CAutomatonEntity(uint32 petID);
+    CAutomatonEntity(xi::PetId petID);
     ~CAutomatonEntity() override;
 
     DISALLOW_COPY_AND_MOVE(CAutomatonEntity);

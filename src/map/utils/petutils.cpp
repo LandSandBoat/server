@@ -69,6 +69,24 @@ constexpr uint16 kDefaultPetDelay = 240;
 
 std::vector<Pet_t*> g_PPetList;
 
+auto automatonPetId(const xi::AutomatonFrame frame) -> xi::PetId
+{
+    switch (frame)
+    {
+        case xi::AutomatonFrame::Valoredge:
+            return xi::PetId::ValoredgeFrame;
+        case xi::AutomatonFrame::Sharpshot:
+            return xi::PetId::SharpshotFrame;
+        case xi::AutomatonFrame::Stormwaker:
+            return xi::PetId::StormwakerFrame;
+        case xi::AutomatonFrame::None:
+        case xi::AutomatonFrame::Harlequin:
+            break;
+    }
+
+    return xi::PetId::HarlequinFrame;
+}
+
 } // namespace
 
 namespace petutils
@@ -100,8 +118,9 @@ void LoadPetList()
 
         auto* Pet = new Pet_t();
 
-        Pet->PetID = std::to_underlying(entry.Id);
-        Pet->name  = entry.Name;
+        Pet->id   = entry.Id;
+        Pet->type = entry.Type;
+        Pet->name = entry.Name;
         if (attributes.Look)
         {
             Pet->look = look_t(attributes.Look->data());
@@ -188,7 +207,7 @@ void LoadPetList()
     }
 }
 
-auto GetPetName(const uint32 petId, const uint16 nameId) -> std::string
+auto GetPetName(const xi::PetId petId, const uint16 nameId) -> std::string
 {
     if (const auto* petInfo = GetPetInfo(petId))
     {
@@ -759,7 +778,7 @@ auto CalculatePetHPMP(CBattleEntity* PMaster, CPetEntity* PPet) -> void
 
     // Bonus HP calculation
     bonusStat = (mainLevelOver10 + mainLevelOver50andUnder60) * 2;
-    if (PPet->petID() == PETID_ODIN || PPet->petID() == PETID_ALEXANDER)
+    if (PPet->petID() == xi::PetId::Odin || PPet->petID() == xi::PetId::Alexander)
     {
         bonusStat += 6800;
     }
@@ -795,17 +814,12 @@ auto CalculatePetHPMP(CBattleEntity* PMaster, CPetEntity* PPet) -> void
 
 void CalculateAvatarStats(CBattleEntity* PMaster, CPetEntity* PPet)
 {
-    uint32 petID = PPet->petID();
-
-    auto maybePetData = std::ranges::find(g_PPetList, petID, &Pet_t::PetID);
-
-    if (maybePetData == g_PPetList.end())
+    auto* PPetData = GetPetInfo(PPet->petID());
+    if (PPetData == nullptr)
     {
-        ShowError(fmt::format("Could not look up pet data for id: {}", petID));
+        ShowErrorFmt("Could not look up pet data for id: {}", PPet->petID());
         return;
     }
-
-    auto* PPetData = *maybePetData;
 
     uint8 mLvl = PMaster->GetMLevel();
     uint8 sLvl = mLvl; // Avatars use a 1:1 job ratio
@@ -814,11 +828,11 @@ void CalculateAvatarStats(CBattleEntity* PMaster, CPetEntity* PPet)
     {
         mLvl += PMaster->getMod(xi::Mod::AVATAR_LVL_BONUS);
 
-        if (petID == PETID_CARBUNCLE)
+        if (PPet->petID() == xi::PetId::Carbuncle)
         {
             mLvl += PMaster->getMod(xi::Mod::CARBUNCLE_LVL_BONUS);
         }
-        else if (petID == PETID_CAIT_SITH)
+        else if (PPet->petID() == xi::PetId::CaitSith)
         {
             mLvl += PMaster->getMod(xi::Mod::CAIT_SITH_LVL_BONUS);
         }
@@ -832,7 +846,7 @@ void CalculateAvatarStats(CBattleEntity* PMaster, CPetEntity* PPet)
         PPet->SetMLevel(mLvl);
         PPet->SetSLevel(mLvl);
     }
-    else if ((PMaster->GetMJob() != xi::Job::SMN && PMaster->GetSJob() != xi::Job::SMN) && (petID == PETID_WATERSPIRIT)) // Edge case for Poseidon's Ring on Non SMN jobs
+    else if ((PMaster->GetMJob() != xi::Job::SMN && PMaster->GetSJob() != xi::Job::SMN) && PPet->petID() == xi::PetId::WaterSpirit) // Edge case for Poseidon's Ring on Non SMN jobs
     {
         // According to JP wiki, this takes on the players main job level but caps at 75~. TODO: Need to confirm.
         // https://wiki.ffo.jp/html/9155.html
@@ -965,17 +979,12 @@ void CalculateAvatarStats(CBattleEntity* PMaster, CPetEntity* PPet)
 
 void CalculateWyvernStats(CBattleEntity* PMaster, CPetEntity* PPet)
 {
-    uint32 petID = PPet->petID();
-
-    auto maybePetData = std::ranges::find(g_PPetList, petID, &Pet_t::PetID);
-
-    if (maybePetData == g_PPetList.end())
+    auto* PPetData = GetPetInfo(PPet->petID());
+    if (PPetData == nullptr)
     {
-        ShowError(fmt::format("Could not look up pet data for id: {}", petID));
+        ShowErrorFmt("Could not look up pet data for id: {}", PPet->petID());
         return;
     }
-
-    auto* PPetData = *maybePetData;
 
     // Wyvern Pets are DRG/DRG with a subjob level of 1
     // https://www.bg-wiki.com/ffxi/Wyvern_(Dragoon_Pet)#About_the_Wyvern
@@ -1077,17 +1086,12 @@ void CalculateWyvernStats(CBattleEntity* PMaster, CPetEntity* PPet)
 
 void CalculateJugPetStats(CBattleEntity* PMaster, CPetEntity* PPet)
 {
-    uint32 petID = PPet->petID();
-
-    auto maybePetData = std::ranges::find(g_PPetList, petID, &Pet_t::PetID);
-
-    if (maybePetData == g_PPetList.end())
+    auto* PPetData = GetPetInfo(PPet->petID());
+    if (PPetData == nullptr)
     {
-        ShowError(fmt::format("Could not look up pet data for id: {}", petID));
+        ShowErrorFmt("Could not look up pet data for id: {}", PPet->petID());
         return;
     }
-
-    auto* PPetData = *maybePetData;
 
     // Get the Jug pet cap level
     uint8 highestLvl = PPetData->maxLevel;
@@ -1124,35 +1128,23 @@ void CalculateAutomatonStats(CBattleEntity* PMaster, CBattleEntity* PPet)
         // TODO: AUTOMATON_LEVEL_BONUS will raise the level of the automaton, but stats will be capped to 99. Needs retail captures.
         uint8 mainLevel = PMaster->GetMJob() == xi::Job::PUP ? PMaster->GetMLevel() + PMaster->getMod(xi::Mod::AUTOMATON_LVL_BONUS) : PMaster->GetSLevel();
 
-        uint32 petID = 0;
+        auto petId = automatonPetId(PChar->getAutomatonFrame());
         if (PAutomaton)
         {
-            petID = PAutomaton->petID();
+            petId = PAutomaton->petID();
             // TEMP: should be MLevel when unsummoned, and PUP level when summoned
             PPet->SetMLevel(mainLevel);
             PPet->SetSLevel(mainLevel / 2); // Todo: SetSLevel() already reduces the level?
         }
-        else
+
+        auto* PPetData = GetPetInfo(petId);
+        if (PPetData == nullptr)
         {
-            switch (PChar->getAutomatonFrame())
-            {
-                case xi::AutomatonFrame::Valoredge:
-                    petID = PETID_VALOREDGEFRAME;
-                    break;
-                case xi::AutomatonFrame::Sharpshot:
-                    petID = PETID_SHARPSHOTFRAME;
-                    break;
-                case xi::AutomatonFrame::Stormwaker:
-                    petID = PETID_STORMWAKERFRAME;
-                    break;
-                case xi::AutomatonFrame::Harlequin:
-                default:
-                    petID = PETID_HARLEQUINFRAME;
-                    break;
-            }
+            ShowErrorFmt("Could not look up pet data for id: {}", petId);
+            return;
         }
 
-        LoadAutomatonStats(PChar, PAutomaton, g_PPetList.at(petID), mainLevel);
+        LoadAutomatonStats(PChar, PAutomaton, PPetData, mainLevel);
 
         if (PAutomaton)
         {
@@ -1240,7 +1232,7 @@ void FinalizePetStatistics(CBattleEntity* PMaster, CPetEntity* PPet)
 void SetupPetWithMaster(CBattleEntity* PMaster, CPetEntity* PPet)
 {
     // automaton gets theirs by attachment only
-    if (PPet->getPetType() != PET_TYPE::AUTOMATON)
+    if (PPet->getPetType() != xi::PetType::Automaton)
     {
         battleutils::AddTraits(PPet, traits::GetTraits(PPet->GetMJob()), PPet->GetMLevel());
         battleutils::AddTraits(PPet, traits::GetTraits(PPet->GetSJob()), PPet->GetSLevel());
@@ -1249,7 +1241,7 @@ void SetupPetWithMaster(CBattleEntity* PMaster, CPetEntity* PPet)
     if (auto* PMasterChar = dynamic_cast<CCharEntity*>(PMaster))
     {
         charutils::BuildingCharAbilityTable(PMasterChar);
-        charutils::BuildingCharPetAbilityTable(PMasterChar, PPet, PPet->petID());
+        charutils::BuildingCharPetAbilityTable(PMasterChar, PPet);
 
         PMasterChar->pushPacket<CCharStatusPacket>(PMasterChar);
         PMasterChar->pushPacket<CPetSyncPacket>(PMasterChar);
@@ -1282,7 +1274,7 @@ void SetupPetWithMaster(CBattleEntity* PMaster, CPetEntity* PPet)
     }
 }
 
-void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
+void SpawnPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone)
 {
     if (PMaster->PPet != nullptr)
     {
@@ -1290,7 +1282,7 @@ void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
         return;
     }
 
-    LoadPet(PMaster, PetID, spawningFromZone);
+    LoadPet(PMaster, petId, spawningFromZone);
 
     CPetEntity* PPet = dynamic_cast<CPetEntity*>(PMaster->PPet);
     if (PPet)
@@ -1336,7 +1328,7 @@ void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
     }
 }
 
-void SpawnMobPet(CBattleEntity* PMaster, uint32 PetID, bool preserveName)
+void SpawnMobPet(CBattleEntity* PMaster, xi::PetId petId, bool preserveName)
 {
     // this is ONLY used for mob smn elementals / avatars
     /*
@@ -1346,8 +1338,14 @@ void SpawnMobPet(CBattleEntity* PMaster, uint32 PetID, bool preserveName)
     */
 
     // grab pet info
-    Pet_t*      petData = g_PPetList.at(PetID);
-    CMobEntity* PPet    = dynamic_cast<CMobEntity*>(PMaster->PPet);
+    const auto* petData = GetPetInfo(petId);
+    if (petData == nullptr)
+    {
+        ShowErrorFmt("Could not look up pet data for id: {}", petId);
+        return;
+    }
+
+    auto* PPet = dynamic_cast<CMobEntity*>(PMaster->PPet);
     if (PPet)
     {
         PPet->look = petData->look;
@@ -1515,7 +1513,7 @@ void DetachPet(CBattleEntity* PMaster)
         }
         CPetEntity* PPetEnt = static_cast<CPetEntity*>(PPet);
 
-        if (PPetEnt->getPetType() == PET_TYPE::AVATAR)
+        if (PPetEnt->getPetType() == xi::PetType::Avatar)
         {
             PMaster->setModifier(xi::Mod::AVATAR_PERPETUATION, 0);
         }
@@ -1531,7 +1529,7 @@ void DetachPet(CBattleEntity* PMaster)
 
         PPetEnt->PMaster = nullptr;
         PChar->removePetModifiers(PPetEnt);
-        charutils::BuildingCharPetAbilityTable(PChar, PPetEnt, 0); // blank the pet commands
+        charutils::BuildingCharPetAbilityTable(PChar, nullptr);
     }
 
     charutils::BuildingCharAbilityTable(PChar);
@@ -1576,11 +1574,11 @@ void DespawnPetAboveLevelSync(CBattleEntity* PMaster, uint8 syncLevel)
     {
         switch (PSummonedPet->getPetType())
         {
-            case PET_TYPE::AVATAR:
-            case PET_TYPE::JUG_PET:
+            case xi::PetType::Avatar:
+            case xi::PetType::JugPet:
                 DetachPet(PMaster);
                 break;
-            case PET_TYPE::AUTOMATON:
+            case xi::PetType::Automaton:
                 // Activate is ready again when the automaton is taken away at full or nearly full HP.
                 // TODO: The notes give no threshold for nearly full, so this only checks full HP like the other Activate resets.
                 // https://www.playonline.com/pcd/verup/ff11/detail/5833/detail.html
@@ -1598,204 +1596,6 @@ void DespawnPetAboveLevelSync(CBattleEntity* PMaster, uint8 syncLevel)
                 break;
         }
     }
-}
-
-auto PerpetuationCost(uint32 id, uint8 level) -> int16
-{
-    int16 cost = 0;
-
-    // Fire Spirit through Dark Spirit
-    if (id <= PETID_DARKSPIRIT)
-    {
-        if (level < 19)
-        {
-            cost = 1;
-        }
-        else if (level < 38)
-        {
-            cost = 2;
-        }
-        else if (level < 57)
-        {
-            cost = 3;
-        }
-        else if (level < 75)
-        {
-            cost = 4;
-        }
-        else if (level < 81)
-        {
-            cost = 5;
-        }
-        else if (level < 91)
-        {
-            cost = 6;
-        }
-        else
-        {
-            cost = 7;
-        }
-    }
-    else if (id == PETID_CARBUNCLE || id == PETID_CAIT_SITH)
-    {
-        if (level < 10)
-        {
-            cost = 1;
-        }
-        else if (level < 18)
-        {
-            cost = 2;
-        }
-        else if (level < 27)
-        {
-            cost = 3;
-        }
-        else if (level < 36)
-        {
-            cost = 4;
-        }
-        else if (level < 45)
-        {
-            cost = 5;
-        }
-        else if (level < 54)
-        {
-            cost = 6;
-        }
-        else if (level < 63)
-        {
-            cost = 7;
-        }
-        else if (level < 72)
-        {
-            cost = 8;
-        }
-        else if (level < 81)
-        {
-            cost = 9;
-        }
-        else if (level < 91)
-        {
-            cost = 10;
-        }
-        else
-        {
-            cost = 11;
-        }
-    }
-    else if (id == PETID_FENRIR)
-    {
-        if (level < 8)
-        {
-            cost = 1;
-        }
-        else if (level < 15)
-        {
-            cost = 2;
-        }
-        else if (level < 22)
-        {
-            cost = 3;
-        }
-        else if (level < 30)
-        {
-            cost = 4;
-        }
-        else if (level < 37)
-        {
-            cost = 5;
-        }
-        else if (level < 45)
-        {
-            cost = 6;
-        }
-        else if (level < 51)
-        {
-            cost = 7;
-        }
-        else if (level < 59)
-        {
-            cost = 8;
-        }
-        else if (level < 66)
-        {
-            cost = 9;
-        }
-        else if (level < 73)
-        {
-            cost = 10;
-        }
-        else if (level < 81)
-        {
-            cost = 11;
-        }
-        else if (level < 91)
-        {
-            cost = 12;
-        }
-        else
-        {
-            cost = 13;
-        }
-    }
-    // NOTE: This condition covers PETID_IFRIT through the below conditions
-    else if (id <= PETID_DIABOLOS || id == PETID_SIREN)
-    {
-        if (level < 10)
-        {
-            cost = 3;
-        }
-        else if (level < 19)
-        {
-            cost = 4;
-        }
-        else if (level < 28)
-        {
-            cost = 5;
-        }
-        else if (level < 38)
-        {
-            cost = 6;
-        }
-        else if (level < 47)
-        {
-            cost = 7;
-        }
-        else if (level < 56)
-        {
-            cost = 8;
-        }
-        else if (level < 65)
-        {
-            cost = 9;
-        }
-        else if (level < 68)
-        {
-            cost = 10;
-        }
-        else if (level < 71)
-        {
-            cost = 11;
-        }
-        else if (level < 74)
-        {
-            cost = 12;
-        }
-        else if (level < 81)
-        {
-            cost = 13;
-        }
-        else if (level < 91)
-        {
-            cost = 14;
-        }
-        else
-        {
-            cost = 15;
-        }
-    }
-
-    return cost;
 }
 
 /*
@@ -1819,7 +1619,7 @@ void ExtendCharm(CBattleEntity* PPet, uint16 minSeconds, uint16 maxSeconds)
     PPet->charmTime += charmTimeIncrease;
 }
 
-void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
+void LoadPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone)
 {
     if (PMaster == nullptr)
     {
@@ -1827,88 +1627,56 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
         return;
     }
 
-    if (PetID >= MAX_PETID)
-    {
-        ShowWarning("PetID (%d) exceeds MAX_PETID", PetID);
-        return;
-    }
+    const auto* PPetData = GetPetInfo(petId);
 
     // Ensure a stowed automaton frame always matches the current automaton frame of the master.
-    if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster); PChar &&
-                                                           (PetID == PETID_HARLEQUINFRAME || PetID == PETID_VALOREDGEFRAME || PetID == PETID_SHARPSHOTFRAME || PetID == PETID_STORMWAKERFRAME))
+    if (const auto* PChar = dynamic_cast<const CCharEntity*>(PMaster);
+        PPetData && PPetData->type == xi::PetType::Automaton && PChar && PChar->getAutomatonFrame() != xi::AutomatonFrame::None)
     {
-        const auto frameEquipped = PChar->getAutomatonFrame();
-        if (frameEquipped >= xi::AutomatonFrame::Harlequin && frameEquipped <= xi::AutomatonFrame::Stormwaker)
+        PPetData = GetPetInfo(automatonPetId(PChar->getAutomatonFrame()));
+
+        // Changing frames while the automaton is stowed desummons it - you may however change attachments.
+        if (spawningFromZone && PPetData && PPetData->id != petId)
         {
-            const uint32 equippedPetID = static_cast<uint32>(PETID_HARLEQUINFRAME) + static_cast<uint32>(frameEquipped) - static_cast<uint32>(xi::AutomatonFrame::Harlequin);
-
-            // Changing frames while the automaton is stowed desummons it - you may however change attachments.
-            if (spawningFromZone && PetID != equippedPetID)
-            {
-                return;
-            }
-
-            PetID = equippedPetID;
+            return;
         }
     }
 
-    auto maybePetData = std::ranges::find(g_PPetList, PetID, &Pet_t::PetID);
-
-    if (maybePetData == g_PPetList.end())
+    if (PPetData == nullptr)
     {
-        ShowError(fmt::format("Could not look up pet data for id: {}", PetID));
+        ShowErrorFmt("Could not look up pet data for id: {}", petId);
         return;
     }
 
-    auto* PPetData = *maybePetData;
-
-    if (PMaster->GetMJob() != xi::Job::DRG && PetID == PETID_WYVERN)
+    if (PMaster->GetMJob() != xi::Job::DRG && PPetData->type == xi::PetType::Wyvern)
     {
         return;
     }
 
     if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster))
     {
-        PChar->petZoningInfo.petID = PetID;
+        PChar->petZoningInfo.petID = PPetData->id;
     }
 
-    PET_TYPE petType = PET_TYPE::JUG_PET;
+    const auto petType = PPetData->type;
+    auto       petName = PPetData->name;
 
-    if (PetID <= PETID_CAIT_SITH || PetID == PETID_SIREN)
+    if (petType == xi::PetType::Wyvern)
     {
-        petType = PET_TYPE::AVATAR;
-    }
-    // TODO: move this out of modifying the global pet list
-    else if (PetID == PETID_WYVERN)
-    {
-        petType = PET_TYPE::WYVERN;
-
         const auto rset = db::preparedStmt("SELECT wyvernid FROM char_pet WHERE charid = ?", PMaster->id);
         FOR_DB_SINGLE_RESULT(rset)
         {
-            if (const auto name = GetPetName(PetID, rset->get<uint16>("wyvernid")); !name.empty())
+            if (const auto name = GetPetName(PPetData->id, rset->get<uint16>("wyvernid")); !name.empty())
             {
-                PPetData->name = name;
+                petName = name;
             }
         }
-    }
-    else if (PetID == PETID_CHOCOBO)
-    {
-        petType = PET_TYPE::CHOCOBO;
-    }
-    else if (PetID == PETID_HARLEQUINFRAME || PetID == PETID_VALOREDGEFRAME || PetID == PETID_SHARPSHOTFRAME || PetID == PETID_STORMWAKERFRAME)
-    {
-        petType = PET_TYPE::AUTOMATON;
-    }
-    else if (PetID == PETID_LUOPAN)
-    {
-        petType = PET_TYPE::LUOPAN;
     }
 
     if (settings::get<bool>("map.DESPAWN_JUGPETS_BELOW_MINIMUM_LEVEL"))
     {
         // Don't spawn jugpet if min level is above master's level
-        if (petType == PET_TYPE::JUG_PET && PMaster->loc.zone)
+        if (petType == xi::PetType::JugPet && PMaster->loc.zone)
         {
             const uint8 levelRestriction = PMaster->loc.zone->getLevelRestriction();
             if (levelRestriction != 0 && (PMaster->loc.zone->getLevelRestriction() < PPetData->minLevel))
@@ -1919,26 +1687,26 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
     }
 
     CPetEntity* PPet = nullptr;
-    if (petType == PET_TYPE::AUTOMATON && dynamic_cast<const CCharEntity*>(PMaster) != nullptr)
+    if (petType == xi::PetType::Automaton && dynamic_cast<const CCharEntity*>(PMaster) != nullptr)
     {
-        PPet = new CAutomatonEntity(PPetData->PetID);
+        PPet = new CAutomatonEntity(PPetData->id);
     }
     else
     {
-        PPet = new CPetEntity(petType, PPetData->PetID);
+        PPet = new CPetEntity(petType, PPetData->id);
         PPet->saveModifiers();
     }
 
     PPet->loc = PMaster->loc;
 
-    if (petType == PET_TYPE::LUOPAN)
+    if (petType == xi::PetType::Luopan)
     {
         // spawn the luopan at the targets position with offsets from the action packet
         // this is calculated in the action packet to avoid incorrect placement after casting
         // m_ActionOffsetPos is a combination of targets pos + action offset pos
         PPet->loc.p = static_cast<CCharEntity*>(PMaster)->m_ActionOffsetPos;
     }
-    else if (PetID == PETID_ALEXANDER || PetID == PETID_ODIN || PetID == PETID_ATOMOS)
+    else if (PPet->isTemporaryAvatar())
     {
         // spawn at master's position
         // nearPosition with 0 distance to ensure correct placement and avoid any potential issues with pet collision on spawn
@@ -1950,10 +1718,10 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
         PPet->loc.p = nearPosition(PMaster->loc.p, CPetController::PetRoamDistance, (float)M_PI);
     }
 
-    if (petType != PET_TYPE::AUTOMATON)
+    if (petType != xi::PetType::Automaton)
     {
         PPet->look = PPetData->look;
-        PPet->name = PPetData->name;
+        PPet->name = petName;
     }
 
     PPet->m_name_prefix  = PPetData->name_prefix;
@@ -2003,22 +1771,22 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
     PPet->setModifier(xi::Mod::STUN_RES_RANK, PPetData->stun_res_rank);
     PPet->setModifier(xi::Mod::GRAVITY_RES_RANK, PPetData->gravity_res_rank);
 
-    if (PPet->getPetType() == PET_TYPE::AVATAR)
+    if (PPet->getPetType() == xi::PetType::Avatar)
     {
         CalculateAvatarStats(PMaster, PPet);
     }
-    else if (PPet->getPetType() == PET_TYPE::JUG_PET)
+    else if (PPet->getPetType() == xi::PetType::JugPet)
     {
         uint8 spawnLevel = static_cast<CCharEntity*>(PMaster)->petZoningInfo.petLevel;
         PPet->setSpawnLevel(spawnLevel > 0 ? spawnLevel : UINT8_MAX);
         PPet->setJugDuration(PPetData->time);
         CalculateJugPetStats(PMaster, PPet);
     }
-    else if (PPet->getPetType() == PET_TYPE::WYVERN)
+    else if (PPet->getPetType() == xi::PetType::Wyvern)
     {
         CalculateWyvernStats(PMaster, PPet);
     }
-    else if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster); PPet->getPetType() == PET_TYPE::AUTOMATON && PChar)
+    else if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster); PPet->getPetType() == xi::PetType::Automaton && PChar)
     {
         puppetutils::LoadAutomaton(PChar);
 
@@ -2028,7 +1796,7 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
 
         PPet->PAI->SetController(std::make_unique<CAutomatonController>(static_cast<CAutomatonEntity*>(PPet)));
     }
-    else if (PPet->getPetType() == PET_TYPE::LUOPAN && dynamic_cast<const CCharEntity*>(PMaster) != nullptr)
+    else if (PPet->getPetType() == xi::PetType::Luopan && dynamic_cast<const CCharEntity*>(PMaster) != nullptr)
     {
         CalculateLuopanStats(PMaster, PPet);
     }
@@ -2039,7 +1807,7 @@ void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone)
     PPet->modelHitboxSize = PPetData->modelHitboxSize;
     PPet->m_EcoSystem     = PPetData->EcoSystem;
 
-    if (PPet->getPetType() == PET_TYPE::WYVERN || PPet->getPetType() == PET_TYPE::JUG_PET)
+    if (PPet->getPetType() == xi::PetType::Wyvern || PPet->getPetType() == xi::PetType::JugPet)
     {
         battleutils::addEcosystemKillerEffects(PPet);
     }
@@ -2059,22 +1827,22 @@ auto CheckPetModType(CBattleEntity* PPet, PetModType petmod) -> bool
 
     if (auto* PPetEntity = dynamic_cast<CPetEntity*>(PPet))
     {
-        if (petmod == PetModType::Avatar && PPetEntity->getPetType() == PET_TYPE::AVATAR)
+        if (petmod == PetModType::Avatar && PPetEntity->getPetType() == xi::PetType::Avatar)
         {
             return true;
         }
-        if (petmod == PetModType::Wyvern && PPetEntity->getPetType() == PET_TYPE::WYVERN)
+        if (petmod == PetModType::Wyvern && PPetEntity->getPetType() == xi::PetType::Wyvern)
         {
             return true;
         }
-        if (petmod >= PetModType::Automaton && petmod <= PetModType::Stormwaker && PPetEntity->getPetType() == PET_TYPE::AUTOMATON)
+        if (petmod >= PetModType::Automaton && petmod <= PetModType::Stormwaker && PPetEntity->getPetType() == xi::PetType::Automaton)
         {
             if (petmod == PetModType::Automaton || (uint16)petmod + 28 == (uint16) static_cast<CAutomatonEntity*>(PPetEntity)->frame())
             {
                 return true;
             }
         }
-        if (petmod == PetModType::Luopan && PPetEntity->getPetType() == PET_TYPE::LUOPAN)
+        if (petmod == PetModType::Luopan && PPetEntity->getPetType() == xi::PetType::Luopan)
         {
             return true;
         }
@@ -2124,9 +1892,9 @@ auto IsTandemActive(CBattleEntity* PAttacker) -> bool
     return false;
 }
 
-auto GetPetInfo(uint32 PetID) -> Pet_t*
+auto GetPetInfo(const xi::PetId petId) -> Pet_t*
 {
-    const auto it = std::ranges::find(g_PPetList, PetID, &Pet_t::PetID);
+    const auto it = std::ranges::find(g_PPetList, petId, &Pet_t::id);
     return it != g_PPetList.end() ? *it : nullptr;
 }
 

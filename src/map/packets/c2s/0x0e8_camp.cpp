@@ -52,7 +52,7 @@ void GP_CLI_COMMAND_CAMP::process(MapSession* PSession, CCharEntity* PChar) cons
     auto enableHealing = [&]()
     {
         PChar->PAI->ClearStateStack();
-        if (PChar->PPet && PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == PET_TYPE::AUTOMATON)
+        if (PChar->PPet && PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == xi::PetType::Automaton)
         {
             PChar->PPet->PAI->Disengage();
         }

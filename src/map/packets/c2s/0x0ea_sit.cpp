@@ -55,7 +55,7 @@ void GP_CLI_COMMAND_SIT::process(MapSession* PSession, CCharEntity* PChar) const
 
     if (auto* PPet = dynamic_cast<CPetEntity*>(PChar->PPet))
     {
-        if (PPet->getPetType() == PET_TYPE::WYVERN || PPet->getPetType() == PET_TYPE::AUTOMATON)
+        if (PPet->getPetType() == xi::PetType::Wyvern || PPet->getPetType() == xi::PetType::Automaton)
         {
             PPet->animation = PChar->animation;
             PPet->updatemask |= UPDATE_HP;

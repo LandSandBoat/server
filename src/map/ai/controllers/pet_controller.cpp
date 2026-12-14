@@ -31,18 +31,6 @@
 #include "utils/petutils.h"
 #include "zone.h"
 
-namespace
-{
-
-const std::set immobilePets = {
-    PETID_LUOPAN,
-    PETID_ALEXANDER,
-    PETID_ODIN,
-    PETID_ATOMOS,
-};
-
-}
-
 CPetController::CPetController(CMobEntity* pet)
 : CMobController(pet)
 , PPet(pet)
@@ -80,7 +68,7 @@ auto CPetController::DoRoamTick(timer::time_point tick) -> Task<void>
         if (PPetEntity != nullptr)
         {
             const auto petType             = PPetEntity->getPetType();
-            const auto isWyvernOrAutomaton = petType == PET_TYPE::WYVERN || petType == PET_TYPE::AUTOMATON;
+            const auto isWyvernOrAutomaton = petType == xi::PetType::Wyvern || petType == xi::PetType::Automaton;
 
             if (isWyvernOrAutomaton)
             {
@@ -93,7 +81,7 @@ auto CPetController::DoRoamTick(timer::time_point tick) -> Task<void>
             }
 
             // Certain pets do not roam
-            if (immobilePets.contains(static_cast<PETID>(PPetEntity->petID())))
+            if (petType == xi::PetType::Luopan || PPetEntity->isTemporaryAvatar())
             {
                 co_return;
             }
@@ -193,7 +181,7 @@ auto CPetController::Tick(const timer::time_point tick) -> Task<void>
 
         // if a jug pet and the current time > jug spawn time + jug duration then despawn
         auto* PPetEntity = dynamic_cast<CPetEntity*>(PPet);
-        if (PPetEntity && PPetEntity->isAlive() && PPetEntity->getPetType() == PET_TYPE::JUG_PET)
+        if (PPetEntity && PPetEntity->isAlive() && PPetEntity->getPetType() == xi::PetType::JugPet)
         {
             if (tick > PPetEntity->getJugSpawnTime() + PPetEntity->getJugDuration())
             {
@@ -211,7 +199,7 @@ auto CPetController::Tick(const timer::time_point tick) -> Task<void>
 auto CPetController::DoBuffTick() -> bool
 {
     const auto* PPetEntity = dynamic_cast<CPetEntity*>(PPet);
-    if (!PPetEntity || PPetEntity->petID() != PETID_LIGHTSPIRIT)
+    if (!PPetEntity || PPetEntity->petID() != xi::PetId::LightSpirit)
     {
         return false;
     }

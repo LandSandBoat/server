@@ -31,6 +31,7 @@
 #include "data/enums/mob_spell_list.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/pet_skill.h"
+#include "data/enums/pet_type.h"
 #include "data/enums/skillchain_type.h"
 #include "data/enums/species.h"
 #include "data/enums/target_type.h"
@@ -52,7 +53,7 @@ namespace xi::data::datasets::pets::wire
 struct Pet
 {
     uint8                                            id{};
-    std::string                                      name;
+    std::optional<std::string>                       name;
     std::optional<yaml::EnumToken<xi::Species>>      species;
     std::optional<uint8>                             min_level;
     std::optional<uint8>                             max_level;
@@ -84,6 +85,7 @@ struct PetSkill
 
 struct PetGroup
 {
+    yaml::EnumToken<xi::PetType>                              type;
     std::optional<yaml::EnumToken<xi::Species>>               species;
     std::optional<shared::MobAttributes>                      attributes;
     std::map<std::string, Pet>                                pets;
@@ -105,7 +107,7 @@ template <>
 struct glz::json_schema<xi::data::datasets::pets::wire::Pet>
 {
     glz::schema id{ .description = "Pet id that scripts and packets use.", .minimum = 0L, .maximum = 255L };
-    glz::schema name{ .description = "Name the pet shows." };
+    glz::schema name{ .description = "Name the pet shows. Automatons show the name the player gives them." };
     glz::schema species{ .description = "Species in data/ecosystems.yaml. Omit if the group names one." };
     glz::schema min_level{ .description = "Lowest level of the pet.", .defaultValue = 1, .minimum = 1L, .maximum = 255L };
     glz::schema max_level{ .description = "Highest level of the pet.", .defaultValue = 99, .minimum = 1L, .maximum = 255L };
@@ -139,6 +141,7 @@ struct glz::json_schema<xi::data::datasets::pets::wire::PetSkill>
 template <>
 struct glz::json_schema<xi::data::datasets::pets::wire::PetGroup>
 {
+    glz::schema type{ .description = "Kind of pet. It decides the stats, commands and controller." };
     glz::schema species{ .description = "Species in data/ecosystems.yaml. The group's attributes override those of the species, its family and its ecosystem." };
     glz::schema attributes{ .description = "Attributes that override the species. Pets use only render, combat, jobs, stats, speed and resists." };
     glz::schema pets{ .description = "Pets in the group, keyed by canonical name." };

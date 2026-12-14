@@ -128,14 +128,16 @@ auto toAttributes(const std::optional<shared::MobAttributes>& source, const std:
 
 auto toPet(const std::string& key, const wire::Pet& source, const wire::PetGroup& group) -> PetData
 {
-    if (source.name.empty())
+    const auto type = yaml::resolveEnum(group.type);
+    if (source.name.value_or("").empty() && type != xi::PetType::Automaton)
     {
         throw std::runtime_error(fmt::format("{} has no name", key));
     }
 
     PetData record{
         .Id         = static_cast<xi::PetId>(source.id),
-        .Name       = source.name,
+        .Type       = type,
+        .Name       = source.name.value_or(""),
         .Species    = yaml::resolveEnum(source.species, yaml::resolveEnum(group.species)),
         .MinLevel   = source.min_level.value_or(1),
         .MaxLevel   = source.max_level.value_or(99),

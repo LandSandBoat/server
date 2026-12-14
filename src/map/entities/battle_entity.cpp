@@ -477,7 +477,7 @@ auto CBattleEntity::GetWeaponDelay(bool tp) -> uint32
 
     if (auto* weapon = dynamic_cast<CItemWeapon*>(m_Weapons[SLOT_MAIN]))
     {
-        bool isJugPet = objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::JUG_PET;
+        bool isJugPet = objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::JugPet;
 
         const auto* PMonipulator = monstrosity::AsMonipulator(this);
 
@@ -675,7 +675,7 @@ auto CBattleEntity::GetMainWeaponDmg() -> uint16
     {
         auto* PPetEntity = static_cast<CPetEntity*>(this);
 
-        if (PPetEntity->getPetType() == PET_TYPE::AUTOMATON)
+        if (PPetEntity->getPetType() == xi::PetType::Automaton)
         {
             return std::floor((GetSkill(xi::SkillType::AutomatonMelee) / 8.7f) * 2.0f + 3.0f) + getMod(xi::Mod::MAIN_DMG_RATING);
         }
@@ -744,7 +744,7 @@ auto CBattleEntity::GetSubWeaponDmg() -> uint16
 
     if (objtype == TYPE_MOB ||
         (objtype == TYPE_PET &&
-         static_cast<CPetEntity*>(this)->getPetType() != PET_TYPE::AUTOMATON))
+         static_cast<CPetEntity*>(this)->getPetType() != xi::PetType::Automaton))
     {
         auto* weapon = dynamic_cast<CItemWeapon*>(m_Weapons[SLOT_SUB]);
 
@@ -847,7 +847,7 @@ auto CBattleEntity::GetRangedWeaponDmg() -> uint16
     {
         auto* PPetEntity = static_cast<CPetEntity*>(this);
 
-        if (PPetEntity->getPetType() == PET_TYPE::AUTOMATON)
+        if (PPetEntity->getPetType() == xi::PetType::Automaton)
         {
             return std::floor((GetSkill(xi::SkillType::AutomatonRanged) / 8.7f) * 2.0f + 3.0f) + getMod(xi::Mod::RANGED_DMG_RATING);
         }
@@ -1236,7 +1236,7 @@ auto CBattleEntity::ATT(SLOTTYPE slot) -> uint16
             }
         }
     }
-    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         ATT += this->GetSkill(xi::SkillType::AutomatonMelee);
     }
@@ -1310,7 +1310,7 @@ auto CBattleEntity::RATT(uint16 bonusAtt) -> uint16
             return 0;
         }
     }
-    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         skillLevel = this->GetSkill(xi::SkillType::AutomatonRanged);
     }
@@ -1413,7 +1413,7 @@ auto CBattleEntity::RACC(uint16 bonusAcc) -> uint16
         RACC += battleutils::GetRangedAccuracyBonuses(this);
         RACC += std::floor(AGI() * settings::get<float>("main.RANGED_AGI_ACCURACY_MULTIPLIER"));
     }
-    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         uint16 skillLevel = this->GetSkill(xi::SkillType::AutomatonRanged);
 
@@ -1578,7 +1578,7 @@ auto CBattleEntity::ACC(uint8 attackNumber, uint16 offsetAccuracy) -> uint16
         ACC = ACC + std::min<int16>((ACC * getMod(xi::Mod::FOOD_ACCP) / 100.f), getMod(xi::Mod::FOOD_ACC_CAP));
         return std::max<int16>(0, ACC);
     }
-    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         int32 skillLevel = this->GetSkill(xi::SkillType::AutomatonMelee);
 
@@ -1714,7 +1714,7 @@ auto CBattleEntity::DEF() -> uint16
 
 auto CBattleEntity::EVA() -> uint16
 {
-    const bool isAutomaton = this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON;
+    const bool isAutomaton = this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton;
 
     int32 evasion = 1;
 
@@ -2279,7 +2279,7 @@ auto CBattleEntity::ValidTarget(CBattleEntity* PInitiator, xi::TargetType target
 
     return ((targetFlags & xi::TargetType::Self) != xi::TargetType::None) &&
            (this == PInitiator ||
-            (PInitiator->objtype == TYPE_PET && static_cast<CPetEntity*>(PInitiator)->getPetType() == PET_TYPE::AUTOMATON && this == PInitiator->PMaster));
+            (PInitiator->objtype == TYPE_PET && static_cast<CPetEntity*>(PInitiator)->getPetType() == xi::PetType::Automaton && this == PInitiator->PMaster));
 }
 
 auto CBattleEntity::CanUseSpell(CSpell* PSpell) -> bool
@@ -2655,7 +2655,7 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
 
         bool isTargetValidMob = (PActionTarget->objtype == TYPE_MOB && PActionTarget->allegiance != this->allegiance);
         bool isNotSummoning   = (PSpell->getSkillType() != xi::SkillType::SummoningMagic);
-        bool isAutomaton      = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON);
+        bool isAutomaton      = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton);
         bool isMob            = (this->objtype == TYPE_MOB);
 
         if (isTargetValidMob && !isMob && isNotSummoning && !isAutomaton)
@@ -2875,7 +2875,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     }
 
     action.actorId = id;
-    if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AVATAR)
+    if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Avatar)
     {
         action.actiontype = xi::ActionCategory::PetSkillFinish;
     }
@@ -2999,11 +2999,11 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
         // reset the skill's message back to default
         PSkill->setMsg(defaultMessage);
         int32 damage = 0;
-        if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() != PET_TYPE::JUG_PET)
+        if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() != xi::PetType::JugPet)
         {
-            PET_TYPE petType = static_cast<CPetEntity*>(this)->getPetType();
+            xi::PetType petType = static_cast<CPetEntity*>(this)->getPetType();
 
-            if (petType == PET_TYPE::AUTOMATON)
+            if (petType == xi::PetType::Automaton)
             {
                 damage = luautils::OnAutomatonAbility(PTargetFound, this, PSkill, PMaster, &action);
             }
@@ -3127,7 +3127,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     {
         if (PTarget->objtype == TYPE_MOB && this->allegiance == xi::Allegiance::Player)
         {
-            bool isAvatar   = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AVATAR); // this is here to prevent other pet types from calling ClaimMob.
+            bool isAvatar   = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Avatar); // this is here to prevent other pet types from calling ClaimMob.
             bool isKillShot = PTarget->isDead();
 
             if (isAvatar || isKillShot)
@@ -3775,7 +3775,7 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
                             charutils::TrySkillUP(PChar, skilltype, GetMLevel());
                         } // In case the Automaton can counter
                         else if (PTarget->objtype == TYPE_PET && PTarget->PMaster && dynamic_cast<const CCharEntity*>(PTarget->PMaster) != nullptr &&
-                                 static_cast<CPetEntity*>(PTarget)->getPetType() == PET_TYPE::AUTOMATON)
+                                 static_cast<CPetEntity*>(PTarget)->getPetType() == xi::PetType::Automaton)
                         {
                             puppetutils::TrySkillUP(static_cast<CAutomatonEntity*>(PTarget), xi::SkillType::AutomatonMelee, GetMLevel());
                         }

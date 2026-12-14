@@ -145,7 +145,7 @@ void LoadAutomaton(CCharEntity* PChar)
 
         if (PChar->GetMJob() == xi::Job::PUP || PChar->GetSJob() == xi::Job::PUP)
         {
-            if (const auto name = petutils::GetPetName(PETID_HARLEQUINFRAME, rset->get<uint16>("automatonid")); !name.empty())
+            if (const auto name = petutils::GetPetName(xi::PetId::HarlequinFrame, rset->get<uint16>("automatonid")); !name.empty())
             {
                 PChar->automatonInfo_.automatonName = name;
             }
