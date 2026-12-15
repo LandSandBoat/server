@@ -1462,6 +1462,19 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         checkedPriorityWeaponAddEffect = true;
     }
 
+    bool         hasGrip    = false;
+    CItemWeapon* PSubWeapon = nullptr;
+
+    if (isFirstSwing && PChar)
+    {
+        PSubWeapon = dynamic_cast<CItemWeapon*>(PChar->getEquip(SLOT_SUB));
+
+        if (PSubWeapon && PSubWeapon->getSkillType() == xi::SkillType::None)
+        {
+            hasGrip = true;
+        }
+    }
+
     if ((PAttacker->getMod(xi::Mod::ENSPELL) > 0 && // Enspell overwrites weapon effects
          (PAttacker->getMod(xi::Mod::ENSPELL_CHANCE) == 0 || PAttacker->getMod(xi::Mod::ENSPELL_CHANCE) > xirand::GetRandomNumber(100))) ||
         PAttacker->StatusEffectContainer->GetActiveRuneCount() > 0) // Rune Enhancement means we deal enspell damage
@@ -1486,7 +1499,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
 
             // Increase HP Absorbed by 2% per JP
             int32 absorbed = Action->param;
-            if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker))
+            if (PChar)
             {
                 absorbed += (int32)floor(
                     absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(xi::JobPoint::BloodWeaponEffect));
@@ -1494,6 +1507,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
 
             Action->addEffectParam = PAttacker->addHP(absorbed);
 
+            // TODO: should this flag update also be on non-players?
             if (PChar != nullptr)
             {
                 PChar->updatemask |= UPDATE_HP;
@@ -1592,19 +1606,16 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         return; // Lambda handled the function
     }
     // check script for grip if main failed
-    else if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker); PChar && PChar->getEquip(SLOT_SUB) && weapon == PAttacker->m_Weapons[SLOT_MAIN])
+    else if (PChar &&
+             hasGrip &&
+             PSubWeapon &&
+             GetScaledItemModifier(PAttacker, PSubWeapon, xi::Mod::ITEM_ADDEFFECT_TYPE) > 0 &&
+             luautils::additionalEffectAttack(PAttacker, PDefender, PSubWeapon, Action, finaldamage) == 0 &&
+             Action->hasAdditionalEffect())
     {
-        if (auto* PSubWeapon = dynamic_cast<CItemWeapon*>(PChar->getEquip(SLOT_SUB));
-            PSubWeapon &&
-            PSubWeapon->getSkillType() == xi::SkillType::None &&
-            GetScaledItemModifier(PAttacker, PSubWeapon, xi::Mod::ITEM_ADDEFFECT_TYPE) > 0 &&
-            luautils::additionalEffectAttack(PAttacker, PDefender, PSubWeapon, Action, finaldamage) == 0 &&
-            Action->hasAdditionalEffect())
+        if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
         {
-            if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
-            {
-                Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
-            }
+            Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
         }
     }
     else if ((PAttacker->objtype == TYPE_MOB || PAttacker->objtype == TYPE_PET) && static_cast<CMobEntity*>(PAttacker)->getMobMod(xi::MobMod::AddEffect) > 0)
