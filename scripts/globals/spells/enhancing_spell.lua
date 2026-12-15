@@ -82,9 +82,9 @@ local pTable =
     [xi.magic.spell.CRUSADE      ] = { 1, xi.effect.ENMITY_BOOST,  88,   30,  300, true,  false, 0 },
 
     -- Deodorize / Invisible / Sneak
-    [xi.magic.spell.DEODORIZE    ] = { 1, xi.effect.DEODORIZE,     15,    0,  420, true,  false, 10 },
-    [xi.magic.spell.INVISIBLE    ] = { 1, xi.effect.INVISIBLE,     20,    0,  420, true,  false, 10 },
-    [xi.magic.spell.SNEAK        ] = { 1, xi.effect.SNEAK,         20,    0,  420, true,  false, 10 },
+    [xi.magic.spell.DEODORIZE    ] = { 1, xi.effect.DEODORIZE,     15,    0,  450, true,  false, 10 },
+    [xi.magic.spell.INVISIBLE    ] = { 1, xi.effect.INVISIBLE,     20,    0,  450, true,  false, 10 },
+    [xi.magic.spell.SNEAK        ] = { 1, xi.effect.SNEAK,         20,    0,  450, true,  false, 10 },
 
     -- Embrava
     [xi.magic.spell.EMBRAVA      ] = { 1, xi.effect.EMBRAVA,        5,    0,   90, true,  true,  0 },
@@ -394,7 +394,7 @@ xi.spells.enhancing.calculateEnhancingDuration = function(caster, target, spell,
         spellEffect == xi.effect.INVISIBLE or
         spellEffect == xi.effect.SNEAK
     then
-        duration = duration + 60 * math.randomInt(0, 2)
+        duration = duration + math.randomInt(0, 30) * 5 -- steps of 5 seconds from 0-150
     end
 
     --------------------

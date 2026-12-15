@@ -29270,7 +29270,8 @@ INSERT INTO `item_mods` VALUES (15751,16,11); -- ICE_MEVA: 11
 INSERT INTO `item_mods` VALUES (15752,1,1); -- DEF: 1
 
 -- Dream Boots +1
-INSERT INTO `item_mods` VALUES (15753,1,2); -- DEF: 2
+INSERT INTO `item_mods` VALUES (15753,1,2);    -- DEF: 2
+INSERT INTO `item_mods` VALUES (15753,946,30); -- SNEAK_DURATION: 30
 
 -- Sprinters Shoes
 INSERT INTO `item_mods` VALUES (15754,1,1); -- DEF: 1
