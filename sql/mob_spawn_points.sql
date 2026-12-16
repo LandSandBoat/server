@@ -635,24 +635,6 @@ INSERT INTO `mob_spawn_points` VALUES (17035476,0,'Nocuous_Inferno','Nocuous Inf
 INSERT INTO `mob_spawn_points` VALUES (17035488,0,'Kadjaya','Kadjaya',104,0,0,0.000,0.000,0.000,0,NULL,NULL);
 
 -- ------------------------------------------------------------
--- Navukgo Execution Chamber (Zone 64)
--- ------------------------------------------------------------
-
--- ISNM: Tough Nut to Crack
-
--- ISNM: Happy Caster
-
--- Quest: Omens
--- Pos from ID 17039375 to 17039393 not retail accurate.
-
--- Quest: Achieving True Power
-
--- ToAU 22: Shield of Diplomacy
-INSERT INTO `mob_spawn_points` VALUES (17039401,0,'Karababa','Karababa',8,75,75,361.488,-116.500,382.511,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17039403,0,'Karababa','Karababa',8,75,75,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17039405,0,'Karababa','Karababa',8,75,75,0.000,0.000,0.000,0,NULL,NULL);
-
--- ------------------------------------------------------------
 -- Mamool Ja Training Grounds (zone 66)
 -- ------------------------------------------------------------
 
