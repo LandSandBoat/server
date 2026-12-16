@@ -47,14 +47,24 @@ local function wakeUp(mob, mobName)
     mob:setLocalVar('[Sleep]reSleepTime', 0)
 end
 
+local function isSleepHour(mobName)
+    local currentHour = VanadielHour()
+    local sleepStart  = dataTable[mobName][column.SLEEP_HOUR_START]
+    local sleepEnd    = dataTable[mobName][column.SLEEP_HOUR_END]
+
+    if sleepStart > sleepEnd then
+        return currentHour >= sleepStart or currentHour < sleepEnd
+    end
+
+    return currentHour >= sleepStart and currentHour < sleepEnd
+end
+
 g_mixins.sleep_at_night = function(sleeperMob)
     -- Setup proper animationSub. The values in the DB are all over the place.
     sleeperMob:addListener('SPAWN', 'SLEEP_SPAWN', function(mob)
-        local mobName      = mob:getName()
-        local currentHour  = VanadielHour()
-        local shouldSleep  = currentHour >= dataTable[mobName][column.SLEEP_HOUR_START] or currentHour < dataTable[mobName][column.SLEEP_HOUR_END]
+        local mobName = mob:getName()
 
-        if shouldSleep then
+        if isSleepHour(mobName) then
             fallAsleep(mob, mobName)
         else
             wakeUp(mob, mobName)
@@ -63,8 +73,7 @@ g_mixins.sleep_at_night = function(sleeperMob)
 
     sleeperMob:addListener('ROAM_TICK', 'SLEEP_ROAM_TICK', function(mob)
         local mobName     = mob:getName()
-        local currentHour = VanadielHour()
-        local shouldSleep = currentHour >= dataTable[mobName][column.SLEEP_HOUR_START] or currentHour < dataTable[mobName][column.SLEEP_HOUR_END]
+        local shouldSleep = isSleepHour(mobName)
 
         -- Is asleep.
         if mob:getAnimationSub() == dataTable[mobName][column.SLEEP_ANIMATION] then
