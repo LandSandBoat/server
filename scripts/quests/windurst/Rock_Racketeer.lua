@@ -104,7 +104,7 @@ quest.sections =
                 end,
 
                 onTrade = function(player, npc, trade)
-                    if npcUtil.tradeHas(trade, { { xi.item.SHARP_STONE } }) then
+                    if npcUtil.tradeHas(trade, xi.item.SHARP_STONE) then
                         return quest:progressEvent(102, 2100)
                     end
                 end,
