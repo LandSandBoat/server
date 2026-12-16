@@ -1650,6 +1650,7 @@ templates:
     id:         4006
     species:    elvaan
     type:       [battlefield]
+    level:      [75, 75]
     skill_list: trion
     attributes:
       combat:

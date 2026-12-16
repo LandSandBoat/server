@@ -66,9 +66,6 @@ std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
 namespace
 {
 
-constexpr uint16 kDefaultMobDelay            = 240;
-constexpr uint16 kDefaultMobDamageMultiplier = 100;
-
 using ZoneSettingsDataset = xi::data::datasets::zones::settings::Dataset;
 using NpcsDataset         = xi::data::datasets::zones::npcs::Dataset;
 using MobsDataset         = xi::data::datasets::zones::mobs::Dataset;
@@ -270,10 +267,9 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
         {
             auto* PMob = new CMobEntity;
 
-            PMob->name       = spawn.Script;
-            PMob->packetName = mobTemplate.DisplayName;
-            PMob->id         = spawn.Id;
-            PMob->targid     = spawn.ActIndex;
+            PMob->name   = spawn.Script;
+            PMob->id     = spawn.Id;
+            PMob->targid = spawn.ActIndex;
 
             PMob->m_SpawnPoint = spawn.Position;
             PMob->loc.p        = PMob->m_SpawnPoint;
@@ -286,46 +282,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
             PMob->m_minLevel = spawn.MinLevel;
             PMob->m_maxLevel = spawn.MaxLevel;
 
-            PMob->m_Type = mobTemplate.Type;
-
-            PMob->m_Species = static_cast<uint16>(mobTemplate.Species);
-
-            // Merge the whole chain of attributes:
-            // Ecosystem -> Family -> Species -> Templates -> Spawn
-            auto attributes = mobutils::GetSpeciesData(PMob->m_Species).MobAttributes;
-            xi::data::applyOverrides(attributes, mobTemplate.Attributes);
-            xi::data::applyOverrides(attributes, spawn.Attributes);
-
-            // And apply it!
-            mobutils::ApplySpecies(PMob, attributes);
-
-            // The weapon's own defaults are not a mob's, so these are always applied.
-            auto* mainWeapon = static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN]);
-            mainWeapon->setMaxHit(1);
-            mainWeapon->setSkillType(attributes.CombatSkill.value_or(xi::SkillType::None));
-            mainWeapon->setDelay(attributes.Delay.value_or(kDefaultMobDelay));
-            mainWeapon->setBaseDelay(attributes.Delay.value_or(kDefaultMobDelay));
-
-            PMob->m_dmgMult = attributes.DamageMultiplier.value_or(kDefaultMobDamageMultiplier);
-
-            if (attributes.Look)
-            {
-                PMob->look = look_t(attributes.Look->data());
-            }
-
-            PMob->HPmodifier = attributes.Stats.HP;
-            PMob->MPmodifier = attributes.Stats.MP;
-
-            PMob->m_RespawnTime = std::chrono::seconds(attributes.Respawn.value_or(0));
-            PMob->m_SpawnType   = attributes.SpawnType.value_or(xi::SpawnType::Normal);
-
-            if (attributes.SpawnWindow)
-            {
-                PMob->setSpawnWindow(attributes.SpawnWindow->first, attributes.SpawnWindow->second);
-            }
-
-            PMob->m_name_prefix = attributes.NamePrefix.value_or(0);
-            PMob->loc.p.moving  = attributes.Moving.value_or(0);
+            const auto attributes = mobutils::ApplyTemplate(PMob, mobTemplate, spawn.Attributes);
 
             // main.NORMAL_MOB_MAX_LEVEL_RANGE_MIN/MAX let a server flatten normal mob levels; notorious mobs keep theirs.
             const bool isNotorious = (PMob->m_Type & xi::MobType::Notorious) != xi::MobType::Normal;
@@ -339,33 +296,10 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
                 PMob->m_maxLevel = normalLevelRangeMax;
             }
 
-            PMob->m_flags      = static_cast<xi::EntityFlags>(attributes.EntityFlags.value_or(0));
-            PMob->animation    = attributes.Animation.value_or(xi::Animation::None);
-            PMob->animationsub = attributes.AnimationSub.value_or(0);
-            if (PMob->animationsub != 0)
-            {
-                PMob->setMobMod(xi::MobMod::SpawnAnimationsub, PMob->animationsub);
-            }
-
             if (const auto spellList = spellListByTemplate.find(spawn.TemplateName); spellList != spellListByTemplate.end())
             {
                 PMob->m_SpellListContainer = spellList->second;
             }
-            else
-            {
-                PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(mobTemplate.SpellList);
-            }
-
-            PMob->m_Pool  = mobTemplate.Id;
-            PMob->m_Title = mobTemplate.Title;
-
-            PMob->allegiance      = mobTemplate.Allegiance;
-            PMob->namevis         = static_cast<xi::NameVis>(attributes.NameVis.value_or(0));
-            PMob->modelHitboxSize = std::max<float>(0.0f, attributes.Hitbox.value_or(0) / 10.f);
-            PMob->modelSize       = attributes.ModelSize.value_or(0);
-
-            PMob->m_roamFlags    = mobTemplate.RoamFlags;
-            PMob->m_MobSkillList = mobTemplate.SkillList;
 
             if (!spawn.Regions.empty())
             {
@@ -987,6 +921,14 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
             {
                 mobTemplate.SkillList = battleutils::AddMobSkillList(mobTemplate.Skills);
             }
+        }
+    }
+
+    for (const auto& [zoneId, records] : std::views::zip(zonesIdsToLoad, parsed))
+    {
+        if (records.Mobs)
+        {
+            mobutils::LoadAllyTemplates(zoneId, *records.Mobs);
         }
     }
 

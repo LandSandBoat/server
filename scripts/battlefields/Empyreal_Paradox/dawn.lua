@@ -59,17 +59,15 @@ function content:setupBattlefield(battlefield)
         battlefield:setLocalVar('initRace', initiator:getRace())
     end
 
-    local prishe    = battlefield:insertEntity(11, true, true)
+    local prishe    = battlefield:insertAlly('Prishe')
     local prishePos = prisheCoords[battlefieldArea]
     prishe:setSpawn(prishePos.x, prishePos.y, prishePos.z, prishePos.r)
     prishe:spawn()
-    prishe:setMobLevel(75)
 
-    local selhteus    = battlefield:insertEntity(12, true, true)
+    local selhteus    = battlefield:insertAlly('Selhteus')
     local selhteusPos = selhteusCoords[battlefieldArea]
     selhteus:setSpawn(selhteusPos.x, selhteusPos.y, selhteusPos.z, selhteusPos.r)
     selhteus:spawn()
-    selhteus:setMobLevel(75)
 end
 
 function content:onEventFinishBattlefield(player, csid, option, npc)

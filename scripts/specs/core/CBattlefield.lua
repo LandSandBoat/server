@@ -137,10 +137,14 @@ function CBattlefield:setLocalVar(name, value)
 end
 
 ---@param targid integer
----@param ally boolean
 ---@param inBattlefield boolean
 ---@return CBaseEntity?
-function CBattlefield:insertEntity(targid, ally, inBattlefield)
+function CBattlefield:insertEntity(targid, inBattlefield)
+end
+
+---@param name string
+---@return CBaseEntity?
+function CBattlefield:insertAlly(name)
 end
 
 ---@param cleanup boolean

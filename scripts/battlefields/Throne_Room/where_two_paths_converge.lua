@@ -58,11 +58,10 @@ function content:onEventFinishBattlefield(player, csid, option, npc)
     end
 
     -- Spawn Volker helper NPC.
-    local volker = player:getBattlefield():insertEntity(28, true, true)
+    local volker = player:getBattlefield():insertAlly('Volker')
     player:setPos(unpack(playerCoords[area]))
     volker:setSpawn(unpack(volkerCoords[area]))
     volker:spawn()
-    volker:setMobLevel(75)
 end
 
 content.groups =

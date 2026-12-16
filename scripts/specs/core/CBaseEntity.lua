@@ -3930,11 +3930,6 @@ end
 function CBaseEntity:getSpawnSlotMobs()
 end
 
----@param groupID integer
----@return nil
-function CBaseEntity:instantiateMob(groupID)
-end
-
 ---@nodiscard
 ---@param traitID integer
 ---@return boolean

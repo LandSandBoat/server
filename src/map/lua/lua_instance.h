@@ -78,7 +78,7 @@ public:
     void complete();
     auto completed() -> bool;
 
-    auto insertAlly(uint32 groupid) -> CBaseEntity*;
+    auto insertAlly(const std::string& name) -> CBaseEntity*;
     auto insertDynamicEntity(sol::table table) -> CBaseEntity*;
 
     auto operator==(const CLuaInstance& other) const -> bool

@@ -149,9 +149,9 @@ end
 function CInstance:completed()
 end
 
----@param groupid integer
+---@param name string
 ---@return CBaseEntity?
-function CInstance:insertAlly(groupid)
+function CInstance:insertAlly(name)
 end
 
 ---@param entityTable table

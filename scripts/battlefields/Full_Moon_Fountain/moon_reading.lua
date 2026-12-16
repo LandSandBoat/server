@@ -55,11 +55,10 @@ function content:onEventFinishBattlefield(player, csid, option, npc)
     end
 
     -- Spawn Ajido (Ally)
-    local ajido = player:getBattlefield():insertEntity(33, true, true)
+    local ajido = player:getBattlefield():insertAlly('Ajido-Marujido')
     player:setPos(unpack(playerCoords[battlefieldArea]))
     ajido:setSpawn(unpack(ajidoCoords[battlefieldArea]))
     ajido:spawn()
-    ajido:setMobLevel(75)
 end
 
 content.groups =

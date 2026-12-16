@@ -21,7 +21,7 @@ itemObject.onItemUse = function(target)
         return
     end
 
-    local bomb = instance:insertAlly(100)
+    local bomb = instance:insertAlly('Qiqirn_Mine')
     if not bomb then
         return
     end
@@ -46,8 +46,6 @@ itemObject.onItemUse = function(target)
         bomb:setSpawn(xPos + math.randomInt(-2, 2), target:getYPos() , zPos + math.randomInt(-2, 2))
         bomb:spawn()
     end
-
-    bomb:setMobLevel(75)
 
     if targ ~= nil then
         bomb:updateEnmity(targ)

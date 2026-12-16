@@ -912,8 +912,6 @@ public:
     void setRespawnTime(uint32 seconds) const;
     auto getSpawnSlotMobs() -> sol::table;
 
-    void instantiateMob(uint32 groupID);
-
     auto hasTrait(xi::Trait trait) -> bool;
     auto hasImmunity(xi::Immunity immunityID) -> bool; // Check if the mob has immunity for a type of spell (immunity list in mobentity.h)
     void addImmunity(xi::Immunity immunityID);

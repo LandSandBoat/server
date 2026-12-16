@@ -18425,28 +18425,6 @@ auto CLuaBaseEntity::getSpawnSlotMobs() -> sol::table
 }
 
 /************************************************************************
- *  Function: instantiateMob()
- *  Purpose : Used for spawning a new mob - is this for Monstrosity prep?
- *  Example : None available
- *  Notes   : Not currently implemented
- ************************************************************************/
-
-void CLuaBaseEntity::instantiateMob(uint32 groupID)
-{
-    if (m_PBaseEntity->objtype != TYPE_PC)
-    {
-        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
-        return;
-    }
-
-    CMobEntity* newMob = mobutils::InstantiateAlly(groupID, m_PBaseEntity->getZone());
-
-    newMob->loc.p        = m_PBaseEntity->loc.p;
-    newMob->m_SpawnPoint = newMob->loc.p;
-    newMob->Spawn();
-}
-
-/************************************************************************
  *  Function: hasTrait()
  *  Purpose : Returns true if a battle entity has an active trait
  *  Example : if target:hasTrait(xi.trait.DOUBLE_ATTACK) then
@@ -21497,8 +21475,6 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getRespawnTime", CLuaBaseEntity::getRespawnTime);
     SOL_REGISTER("setRespawnTime", CLuaBaseEntity::setRespawnTime);
     SOL_REGISTER("getSpawnSlotMobs", CLuaBaseEntity::getSpawnSlotMobs);
-
-    SOL_REGISTER("instantiateMob", CLuaBaseEntity::instantiateMob);
 
     SOL_REGISTER("hasTrait", CLuaBaseEntity::hasTrait);
     SOL_REGISTER("hasImmunity", CLuaBaseEntity::hasImmunity);

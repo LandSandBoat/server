@@ -247,21 +247,32 @@ auto CLuaBattlefield::setStatus(uint8 status) -> bool
     return m_PLuaBattlefield->SetStatus(status);
 }
 
-auto CLuaBattlefield::insertEntity(uint16 targid, bool ally, bool inBattlefield) -> CBaseEntity*
+auto CLuaBattlefield::insertEntity(uint16 targid, bool inBattlefield) -> CBaseEntity*
 {
     BATTLEFIELDMOBCONDITION conditions = static_cast<BATTLEFIELDMOBCONDITION>(0);
     ENTITYTYPE              filter     = static_cast<ENTITYTYPE>(0x1F);
 
-    auto* PEntity = ally ? mobutils::InstantiateAlly(targid, m_PLuaBattlefield->GetZoneID()) : m_PLuaBattlefield->GetZone()->GetEntity(targid, filter);
+    auto* PEntity = m_PLuaBattlefield->GetZone()->GetEntity(targid, filter);
 
     if (PEntity)
     {
-        m_PLuaBattlefield->InsertEntity(PEntity, inBattlefield, conditions, ally);
+        m_PLuaBattlefield->InsertEntity(PEntity, inBattlefield, conditions);
         return PEntity;
     }
 
     ShowError("CLuaBattlefield::insertEntity - targid ID %u not found!", targid);
     return nullptr;
+}
+
+auto CLuaBattlefield::insertAlly(const std::string& name) -> CBaseEntity*
+{
+    auto* PAlly = mobutils::InstantiateAlly(m_PLuaBattlefield->GetZoneID(), name);
+    if (PAlly)
+    {
+        m_PLuaBattlefield->InsertEntity(PAlly, true, CONDITION_NONE, true);
+    }
+
+    return PAlly;
 }
 
 auto CLuaBattlefield::cleanup(bool cleanup) -> bool
@@ -754,6 +765,7 @@ void CLuaBattlefield::Register()
     SOL_REGISTER("setRecord", CLuaBattlefield::setRecord);
     SOL_REGISTER("setStatus", CLuaBattlefield::setStatus);
     SOL_REGISTER("insertEntity", CLuaBattlefield::insertEntity);
+    SOL_REGISTER("insertAlly", CLuaBattlefield::insertAlly);
     SOL_REGISTER("cleanup", CLuaBattlefield::cleanup);
     SOL_REGISTER("win", CLuaBattlefield::win);
     SOL_REGISTER("lose", CLuaBattlefield::lose);

@@ -95,6 +95,7 @@ struct Template
     std::optional<yaml::EnumToken<xi::MobSkillList>>          skill_list; // a list several mobs share
     std::optional<shared::MobAttributes>                      attributes;
     std::optional<Loot>                                       loot;
+    std::optional<std::array<uint8, 2>>                       level;
 
     std::optional<yaml::EnumToken<xi::Allegiance>> allegiance;
     std::optional<yaml::EnumToken<xi::Content>>    content;
@@ -189,6 +190,7 @@ struct glz::json_schema<xi::data::datasets::zones::mobs::wire::Template>
     glz::schema skill_list{ .description = "A list in data/mob_skill_lists.yaml, by name. Omitted means none. Mutually exclusive with skills." };
     glz::schema attributes{ .description = "Attribute overrides applied over the species chain. Same block families and species use." };
     glz::schema loot{ .description = "What this mob yields when killed, stolen from or despoiled." };
+    glz::schema level{ .description = "Minimum and maximum level when spawned with insertAlly." };
     glz::schema allegiance{ .description = "Who this mob fights for. Defaults to mob." };
     glz::schema content{ .description = "Content tag gating these spawns. Omitted means always enabled." };
     glz::schema title{ .description = "Title every alliance member in the zone receives when this mob is killed." };

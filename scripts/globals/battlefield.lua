@@ -1355,7 +1355,7 @@ function Battlefield:handleAllMonstersDefeated(battlefield, mob)
         local crate = GetNPCByID(crateId)
 
         if crate then
-            battlefield:insertEntity(crate:getTargID(), false, true)
+            battlefield:insertEntity(crate:getTargID(), true)
             npcUtil.showCrate(crate)
             crate:addListener('ON_TRIGGER', 'TRIGGER_CRATE', utils.bind(self.handleOpenArmouryCrate, self))
         end

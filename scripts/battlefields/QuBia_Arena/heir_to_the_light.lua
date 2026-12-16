@@ -62,11 +62,10 @@ function content:onEventFinishBattlefield(player, csid, option, npc)
     end
 
     -- Spawn Trion (Ally)
-    local trion = player:getBattlefield():insertEntity(75, true, true)
+    local trion = player:getBattlefield():insertAlly('Trion')
     player:setPos(unpack(playerCoords[battlefieldArea]))
     trion:setSpawn(unpack(trionCoords[battlefieldArea]))
     trion:spawn()
-    trion:setMobLevel(75)
 end
 
 content.groups =

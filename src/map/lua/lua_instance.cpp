@@ -235,17 +235,9 @@ auto CLuaInstance::completed() -> bool
     return m_PLuaInstance->Completed();
 }
 
-auto CLuaInstance::insertAlly(uint32 groupid) -> CBaseEntity*
+auto CLuaInstance::insertAlly(const std::string& name) -> CBaseEntity*
 {
-    CMobEntity* PAlly = mobutils::InstantiateAlly(groupid, m_PLuaInstance->GetZone()->GetID(), m_PLuaInstance);
-
-    if (PAlly)
-    {
-        return PAlly;
-    }
-
-    ShowError("CLuaBattlefield::insertAlly - group ID %u not found!", groupid);
-    return PAlly;
+    return mobutils::InstantiateAlly(m_PLuaInstance->GetZone()->GetID(), name, m_PLuaInstance);
 }
 
 auto CLuaInstance::insertDynamicEntity(sol::table table) -> CBaseEntity*

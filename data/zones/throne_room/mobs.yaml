@@ -554,6 +554,7 @@ templates:
     id:         4249
     species:    humes
     type:       [battlefield]
+    level:      [75, 75]
     skill_list: volker
     attributes:
       combat:
