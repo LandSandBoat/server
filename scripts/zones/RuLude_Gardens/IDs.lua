@@ -49,6 +49,7 @@ zones[xi.zone.RULUDE_GARDENS] =
         MAAT_CAP_PLACEHOLDER             = 10468, -- Hm? I don't have time to play with half-grown puppies. Why don't you head back to your Mog House and come see me when you're more prepared.
         YOUR_LEVEL_LIMIT_IS_NOW_75       = 10526, -- Your level limit is now 75.
         CONQUEST                         = 10587, -- You've earned conquest points!
+        RECEIVED_CONQUEST_POINTS         = 10711, -- You received <number> conquest points!
         DABIHJAJALIOH_SHOP_DIALOG1       = 10923, -- I'm just starrrting out, so I don't have much...
         DABIHJAJALIOH_SHOP_DIALOG2       = 10924, -- Hello therrre. I worrrk for the M&P Market. I'm still new, so I don't know much about selling stuff...
         DABIHJAJALIOH_SHOP_DIALOG3       = 10925, -- Hello therrre, [handsome/cutie]! The M&P Market has a lot of useful items, just for you!

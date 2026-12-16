@@ -3859,6 +3859,7 @@ xi.item =
     BOWL_OF_MOOGURT                     = 5935,
     MOG_MISSILE                         = 5936,
     BUBBLE_BREEZE                       = 5937,
+    TRAIL_COOKIE                        = 5940,
     PINCH_OF_PRIZE_POWDER               = 5945,
     FRAYED_SACK_OF_DEVIOUSNESS          = 5946,
     FRAYED_SACK_OF_LIMINALITY           = 5947,
