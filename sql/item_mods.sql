@@ -716,6 +716,7 @@ INSERT INTO `item_mods` VALUES (10382,1,1); -- DEF: 1
 
 -- Dream Mittens +1
 INSERT INTO `item_mods` VALUES (10383,1,2); -- DEF: 2
+INSERT INTO `item_mods` VALUES (10383,947,30); -- INVISIBLE_DURATION: 30
 
 -- Cumulus Masque
 INSERT INTO `item_mods` VALUES (10384,1,1); -- DEF: 1
