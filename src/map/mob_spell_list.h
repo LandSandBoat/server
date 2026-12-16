@@ -26,6 +26,7 @@
 #include "common/cbasetypes.h"
 #include "common/types/maybe.h"
 #include "data/enums/mob_spell_list.h"
+#include "data/shared_types/mob_spells/dataset.h"
 
 #include "spell.h"
 
@@ -59,5 +60,7 @@ namespace mobSpellList
 void LoadMobSpellList();
 
 auto GetMobSpellList(xi::MobSpellList mobSpellListId) -> CMobSpellList*;
+
+auto AddMobSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*;
 
 }; // namespace mobSpellList

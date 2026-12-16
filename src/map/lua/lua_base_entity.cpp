@@ -16304,6 +16304,23 @@ auto CLuaBaseEntity::getTrustID() -> uint32
 }
 
 /************************************************************************
+ *  Function: getTrustMessagePage()
+ *  Purpose : Returns the page of client messages that holds this trust's lines
+ *  Example : trust:getTrustMessagePage()
+ ************************************************************************/
+
+auto CLuaBaseEntity::getTrustMessagePage() -> std::optional<uint8>
+{
+    if (m_PBaseEntity->objtype != TYPE_TRUST)
+    {
+        ShowWarning("Invalid Entity calling function (%s).", m_PBaseEntity->getName());
+        return std::nullopt;
+    }
+
+    return trustutils::GetMessagePage(static_cast<CTrustEntity*>(m_PBaseEntity)->trustID());
+}
+
+/************************************************************************
  *  Function: trustPartyMessage()
  *  Purpose :
  *  Example : mob:trustPartyMessage(message_id)
@@ -21445,6 +21462,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("spawnTrust", CLuaBaseEntity::spawnTrust);
     SOL_REGISTER("clearTrusts", CLuaBaseEntity::clearTrusts);
     SOL_REGISTER("getTrustID", CLuaBaseEntity::getTrustID);
+    SOL_REGISTER("getTrustMessagePage", CLuaBaseEntity::getTrustMessagePage);
     SOL_REGISTER("trustPartyMessage", CLuaBaseEntity::trustPartyMessage);
     SOL_REGISTER("addGambit", CLuaBaseEntity::addGambit);
     SOL_REGISTER("removeGambit", CLuaBaseEntity::removeGambit);

@@ -19,9 +19,11 @@
 ===========================================================================
 */
 
+#include <common/synchronized.h>
 #include <common/types/hash_map.h>
 
 #include <algorithm>
+#include <deque>
 #include <utility>
 
 #include "data/datasets/mob_spell_lists/dataset.h"
@@ -66,6 +68,8 @@ namespace
 
 HashMap<xi::MobSpellList, std::unique_ptr<CMobSpellList>> PMobSpellList;
 
+Synchronized<std::deque<CMobSpellList>> ownedSpellLists;
+
 } // namespace
 
 // Load list of spells
@@ -95,6 +99,21 @@ auto GetMobSpellList(const xi::MobSpellList mobSpellListId) -> CMobSpellList*
 
     ShowErrorFmt("Mob spell list ID {} does not exist.", std::to_underlying(mobSpellListId));
     return nullptr;
+}
+
+auto AddMobSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
+{
+    CMobSpellList spellList(std::nullopt);
+
+    for (const auto& entry : spells)
+    {
+        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
+    }
+
+    return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
+                                 {
+                                     return &lists.emplace_back(std::move(spellList));
+                                 });
 }
 
 }; // namespace mobSpellList

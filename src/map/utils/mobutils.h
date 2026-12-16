@@ -58,6 +58,9 @@ using ModsMap_t = HashMap<uint32, ModsList_t*>;
 namespace mobutils
 {
 
+constexpr uint16 kDefaultMobDelay            = 240;
+constexpr uint16 kDefaultMobDamageMultiplier = 100;
+
 // A species with the attributes of its family and ecosystem already folded in.
 struct SpeciesInfo
 {
@@ -116,6 +119,7 @@ auto GetMobSpawnMods(uint32 mobId, bool create = false) -> ModsList_t*;
 void AddSqlModifiers(CMobEntity* PMob);
 
 void SetSpellList(CMobEntity*, xi::MobSpellList);
+void SetSpellList(CMobEntity*, CMobSpellList*);
 auto InstantiateAlly(uint32 groupid, xi::ZoneId zoneID, CInstance* = nullptr) -> CMobEntity*;
 auto InstantiateDynamicMob(uint32 groupid, xi::ZoneId groupZoneId, xi::ZoneId targetZoneId) -> CMobEntity*;
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level);

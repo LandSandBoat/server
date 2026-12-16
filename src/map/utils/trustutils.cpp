@@ -28,8 +28,10 @@
 #include <algorithm>
 
 #include "battleutils.h"
+#include "data/datasets/trusts/dataset.h"
 #include "data/loader.h"
 #include "mobutils.h"
+#include "utils/dataset_loader.h"
 
 #include "grades.h"
 #include "mob_spell_list.h"
@@ -51,26 +53,18 @@ namespace
 // Forward declarations
 //
 
-void BuildTrustData(uint32 TrustID);
 auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*;
 void LoadTrustStatsAndSkills(CTrustEntity* PTrust);
 
-// List of trusts that are essentially walking GEO bubbles that should not be targetable
-std::unordered_set<xi::Spell> passiveTrustIDs = {
-    xi::Spell::Sakura,
-    xi::Spell::Moogle,
-    xi::Spell::StarSibyl,
-    xi::Spell::KuyinHathdenna,
-    xi::Spell::Brygid,
-    xi::Spell::Kupofried,
-    xi::Spell::Cornelia,
-};
+// every trust captured on retail sends Speed 62 and SpeedBase 50
+constexpr uint8 kTrustSpeed          = 62;
+constexpr uint8 kTrustAnimationSpeed = 50;
 
 struct TrustData
 {
     uint32        trustID{};
     bool          isPassiveTrust{};
-    uint32        pool{};
+    uint8         messagePage{};
     look_t        look;        // appearance data
     std::string   name;        // script name string
     std::string   packet_name; // packet name string
@@ -107,45 +101,10 @@ struct TrustData
 
     uint16 m_MobSkillList{};
 
-    // magic stuff
-    xi::MobSpellList spellList{};
-
-    // resists
-    int16 slash_sdt{};
-    int16 pierce_sdt{};
-    int16 hth_sdt{};
-    int16 impact_sdt{};
-
-    int16 magical_sdt{};
-
-    int16 fire_sdt{};
-    int16 ice_sdt{};
-    int16 wind_sdt{};
-    int16 earth_sdt{};
-    int16 thunder_sdt{};
-    int16 water_sdt{};
-    int16 light_sdt{};
-    int16 dark_sdt{};
-
-    int8 fire_res_rank{};
-    int8 ice_res_rank{};
-    int8 wind_res_rank{};
-    int8 earth_res_rank{};
-    int8 thunder_res_rank{};
-    int8 water_res_rank{};
-    int8 light_res_rank{};
-    int8 dark_res_rank{};
-
-    int8 paralyze_res_rank{};
-    int8 bind_res_rank{};
-    int8 silence_res_rank{};
-    int8 slow_res_rank{};
-    int8 poison_res_rank{};
-    int8 light_sleep_res_rank{};
-    int8 dark_sleep_res_rank{};
-    int8 blind_res_rank{};
-    int8 stun_res_rank{};
-    int8 gravity_res_rank{};
+    CMobSpellList*             spellList{};
+    HashMap<xi::Mod, int16>    resists;
+    HashMap<xi::Mod, int16>    mods;
+    HashMap<xi::MobMod, int16> mobMods;
 };
 
 HashMap<uint16, std::unique_ptr<TrustData>> g_PTrustData;
@@ -154,14 +113,82 @@ HashMap<uint16, std::unique_ptr<TrustData>> g_PTrustData;
 
 void trustutils::LoadTrustList()
 {
-    for (uint16 spellId = 0; spellId < MAX_SPELL_ID; ++spellId)
+    for (const auto& trust : xi::data::loadDataset<xi::data::datasets::trusts::Dataset>())
     {
-        const auto* PSpell = spell::GetSpell(static_cast<xi::Spell>(spellId));
-        if (PSpell != nullptr && PSpell->getSpellGroup() == xi::SpellGroup::Trust)
+        const auto  speciesId = std::to_underlying(trust.Species);
+        const auto& species   = mobutils::GetSpeciesData(speciesId);
+
+        auto attributes = species.MobAttributes;
+        xi::data::applyOverrides(attributes, trust.Attributes);
+
+        auto data = std::make_unique<TrustData>();
+
+        data->trustID        = std::to_underlying(trust.Id);
+        data->isPassiveTrust = trust.Passive;
+        data->messagePage    = trust.MessagePage;
+        data->name           = trust.Name;
+        data->packet_name    = trust.DisplayName;
+
+        if (attributes.Look)
         {
-            BuildTrustData(spellId);
+            data->look = look_t(attributes.Look->data());
         }
+
+        data->m_Species = speciesId;
+        data->mJob      = std::to_underlying(attributes.MainJob.value_or(xi::Job::NONE));
+        data->sJob      = std::to_underlying(attributes.SubJob.value_or(xi::Job::NONE));
+        data->spellList = [&]() -> CMobSpellList*
+        {
+            if (trust.Spells.empty())
+            {
+                return nullptr;
+            }
+
+            return mobSpellList::AddMobSpellList(trust.Spells);
+        }();
+
+        data->cmbSkill   = std::to_underlying(attributes.CombatSkill.value_or(xi::SkillType::None));
+        data->cmbDelay   = attributes.Delay.value_or(mobutils::kDefaultMobDelay);
+        data->cmbDmgMult = attributes.DamageMultiplier.value_or(mobutils::kDefaultMobDamageMultiplier);
+
+        data->name_prefix    = attributes.NamePrefix.value_or(0);
+        data->m_MobSkillList = [&]() -> uint16
+        {
+            if (trust.Skills.empty())
+            {
+                return 0;
+            }
+
+            return battleutils::AddMobSkillList(trust.Skills);
+        }();
+
+        data->modelSize       = attributes.ModelSize.value_or(0);
+        data->modelHitboxSize = attributes.Hitbox.value_or(0) / 10.0f;
+
+        data->EcoSystem = species.Ecosystem;
+
+        data->baseSpeed      = trust.Attributes.Speed.value_or(kTrustSpeed);
+        data->animationSpeed = trust.Attributes.AnimationSpeed.value_or(kTrustAnimationSpeed);
+
+        mobutils::ApplyStatRanks(*data, attributes.Stats);
+
+        data->resists = attributes.Resists;
+        data->mods    = attributes.Mods;
+        data->mobMods = attributes.MobMods;
+
+        g_PTrustData[data->trustID] = std::move(data);
     }
+}
+
+auto trustutils::GetMessagePage(const uint32 TrustID) -> std::optional<uint8>
+{
+    const auto itr = g_PTrustData.find(TrustID);
+    if (itr == g_PTrustData.end())
+    {
+        return std::nullopt;
+    }
+
+    return itr->second->messagePage;
 }
 
 auto trustutils::SpawnTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*
@@ -203,129 +230,6 @@ auto trustutils::SpawnTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntit
 namespace
 {
 
-void BuildTrustData(uint32 TrustID)
-{
-    const auto rset = db::preparedStmt("SELECT "
-                                       "mob_pools.poolid, "
-                                       "mob_pools.name, "
-                                       "mob_pools.packet_name, "
-                                       "mob_pools.modelid, "
-                                       "mob_pools.speciesid, "
-                                       "mob_pools.mJob, "
-                                       "mob_pools.sJob, "
-                                       "mob_pools.spellList, "
-                                       "mob_pools.cmbSkill, "
-                                       "mob_pools.cmbDelay, "
-                                       "mob_pools.cmbDmgMult, "
-                                       "mob_pools.name_prefix, "
-                                       "mob_pools.skill_list_id, "
-                                       "mob_pools.modelSize, "
-                                       "mob_pools.modelHitboxSize, "
-                                       "mob_resistances.slash_sdt, mob_resistances.pierce_sdt, "
-                                       "mob_resistances.h2h_sdt, mob_resistances.impact_sdt, "
-                                       "mob_resistances.magical_sdt, "
-                                       "mob_resistances.fire_sdt, mob_resistances.ice_sdt, "
-                                       "mob_resistances.wind_sdt, mob_resistances.earth_sdt, "
-                                       "mob_resistances.lightning_sdt, mob_resistances.water_sdt, "
-                                       "mob_resistances.light_sdt, mob_resistances.dark_sdt, "
-                                       "mob_resistances.fire_res_rank, mob_resistances.ice_res_rank, "
-                                       "mob_resistances.wind_res_rank, mob_resistances.earth_res_rank, "
-                                       "mob_resistances.lightning_res_rank, mob_resistances.water_res_rank, "
-                                       "mob_resistances.light_res_rank, mob_resistances.dark_res_rank, "
-                                       "mob_resistances.paralyze_res_rank, mob_resistances.bind_res_rank, "
-                                       "mob_resistances.silence_res_rank, mob_resistances.slow_res_rank, "
-                                       "mob_resistances.poison_res_rank, mob_resistances.light_sleep_res_rank, "
-                                       "mob_resistances.dark_sleep_res_rank, mob_resistances.blind_res_rank, "
-                                       "mob_resistances.stun_res_rank, mob_resistances.gravity_res_rank "
-                                       "FROM mob_pools, mob_resistances "
-                                       "WHERE mob_pools.poolid = ? "
-                                       "AND mob_pools.resist_id = mob_resistances.resist_id",
-                                       TrustID + 5000);
-
-    if (rset && rset->rowsCount())
-    {
-        while (rset->next())
-        {
-            auto data = std::make_unique<TrustData>();
-
-            data->trustID = TrustID;
-
-            if (passiveTrustIDs.contains(static_cast<xi::Spell>(data->trustID)))
-            {
-                data->isPassiveTrust = true;
-            }
-
-            data->pool        = rset->get<uint32>("poolid");
-            data->name        = rset->get<std::string>("name");
-            data->packet_name = rset->get<std::string>("packet_name");
-
-            db::extractFromBlob(rset, "modelid", data->look);
-
-            data->m_Species = rset->get<uint16>("speciesid");
-            data->mJob      = rset->get<uint8>("mJob");
-            data->sJob      = rset->get<uint8>("sJob");
-            data->spellList = rset->get<xi::MobSpellList>("spellList");
-
-            data->cmbSkill   = rset->get<uint8>("cmbSkill");
-            data->cmbDelay   = rset->get<uint16>("cmbDelay");
-            data->cmbDmgMult = rset->get<uint16>("cmbDmgMult");
-
-            data->name_prefix    = rset->get<uint8>("name_prefix");
-            data->m_MobSkillList = rset->get<uint16>("skill_list_id");
-
-            data->modelSize       = rset->getOrDefault<uint8>("modelSize", 0);
-            data->modelHitboxSize = std::max<float>(0.0f, rset->getOrDefault<float>("modelHitboxSize", 0) / 10.f);
-            const auto& species   = mobutils::GetSpeciesData(data->m_Species);
-
-            data->EcoSystem = species.Ecosystem;
-
-            data->baseSpeed      = 62;
-            data->animationSpeed = 50;
-
-            mobutils::ApplyStatRanks(*data, species.MobAttributes.Stats);
-
-            // resistances
-            data->slash_sdt  = rset->get<int16>("slash_sdt");
-            data->pierce_sdt = rset->get<int16>("pierce_sdt");
-            data->hth_sdt    = rset->get<int16>("h2h_sdt");
-            data->impact_sdt = rset->get<int16>("impact_sdt");
-
-            data->magical_sdt = rset->get<int16>("magical_sdt"); // Modifier 389, base 10000 stored as signed integer. Positives signify less damage.
-
-            data->fire_sdt    = rset->get<int16>("fire_sdt");      // Modifier 54, base 10000 stored as signed integer. Positives signify less damage.
-            data->ice_sdt     = rset->get<int16>("ice_sdt");       // Modifier 55, base 10000 stored as signed integer. Positives signify less damage.
-            data->wind_sdt    = rset->get<int16>("wind_sdt");      // Modifier 56, base 10000 stored as signed integer. Positives signify less damage.
-            data->earth_sdt   = rset->get<int16>("earth_sdt");     // Modifier 57, base 10000 stored as signed integer. Positives signify less damage.
-            data->thunder_sdt = rset->get<int16>("lightning_sdt"); // Modifier 58, base 10000 stored as signed integer. Positives signify less damage.
-            data->water_sdt   = rset->get<int16>("water_sdt");     // Modifier 59, base 10000 stored as signed integer. Positives signify less damage.
-            data->light_sdt   = rset->get<int16>("light_sdt");     // Modifier 60, base 10000 stored as signed integer. Positives signify less damage.
-            data->dark_sdt    = rset->get<int16>("dark_sdt");      // Modifier 61, base 10000 stored as signed integer. Positives signify less damage.
-
-            data->fire_res_rank    = rset->get<int8>("fire_res_rank");
-            data->ice_res_rank     = rset->get<int8>("ice_res_rank");
-            data->wind_res_rank    = rset->get<int8>("wind_res_rank");
-            data->earth_res_rank   = rset->get<int8>("earth_res_rank");
-            data->thunder_res_rank = rset->get<int8>("lightning_res_rank");
-            data->water_res_rank   = rset->get<int8>("water_res_rank");
-            data->light_res_rank   = rset->get<int8>("light_res_rank");
-            data->dark_res_rank    = rset->get<int8>("dark_res_rank");
-
-            data->paralyze_res_rank    = rset->get<int8>("paralyze_res_rank");
-            data->bind_res_rank        = rset->get<int8>("bind_res_rank");
-            data->silence_res_rank     = rset->get<int8>("silence_res_rank");
-            data->slow_res_rank        = rset->get<int8>("slow_res_rank");
-            data->poison_res_rank      = rset->get<int8>("poison_res_rank");
-            data->light_sleep_res_rank = rset->get<int8>("light_sleep_res_rank");
-            data->dark_sleep_res_rank  = rset->get<int8>("dark_sleep_res_rank");
-            data->blind_res_rank       = rset->get<int8>("blind_res_rank");
-            data->stun_res_rank        = rset->get<int8>("stun_res_rank");
-            data->gravity_res_rank     = rset->get<int8>("gravity_res_rank");
-
-            g_PTrustData[TrustID] = std::move(data);
-        }
-    }
-}
-
 auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*
 {
     const auto itr = g_PTrustData.find(TrustID);
@@ -347,7 +251,6 @@ auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*
     PTrust->look  = trustData->look;
     PTrust->name  = trustData->name;
 
-    PTrust->m_Pool         = trustData->pool;
     PTrust->packetName     = trustData->packet_name;
     PTrust->m_name_prefix  = trustData->name_prefix;
     PTrust->m_Species      = trustData->m_Species;
@@ -370,6 +273,21 @@ auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*
     // assume level matches master
     PTrust->SetMLevel(PMaster->GetMLevel());
     PTrust->SetSLevel(std::floor(PMaster->GetMLevel() / 2));
+
+    for (const auto& [id, value] : trustData->resists)
+    {
+        PTrust->setModifier(id, value);
+    }
+
+    for (const auto& [id, value] : trustData->mods)
+    {
+        PTrust->addModifier(id, value);
+    }
+
+    for (const auto& [id, value] : trustData->mobMods)
+    {
+        PTrust->setMobMod(id, value);
+    }
 
     LoadTrustStatsAndSkills(PTrust);
 
@@ -448,7 +366,7 @@ auto LoadTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntity*
         PTrust->m_dualWield = true;
     }
 
-    if (auto* spellList = mobSpellList::GetMobSpellList(trustData->spellList); spellList != nullptr)
+    if (trustData->spellList)
     {
         mobutils::SetSpellList(PTrust, trustData->spellList);
     }
@@ -464,9 +382,6 @@ void LoadTrustStatsAndSkills(CTrustEntity* PTrust)
         PTrust->addModifier(xi::Mod::MPP, 50);
         PTrust->addModifier(xi::Mod::STATUSRES, 25);
     }
-
-    // add mob pool mods ahead of applying stats
-    mobutils::AddSqlModifiers(PTrust);
 
     xi::Job mJob = PTrust->GetMJob();
     xi::Job sJob = PTrust->GetSJob();

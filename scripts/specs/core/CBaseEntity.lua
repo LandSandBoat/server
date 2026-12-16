@@ -3500,6 +3500,11 @@ end
 function CBaseEntity:getTrustID()
 end
 
+---@nodiscard
+---@return integer?
+function CBaseEntity:getTrustMessagePage()
+end
+
 ---@param messageId integer
 ---@return nil
 function CBaseEntity:trustPartyMessage(messageId)

@@ -1537,9 +1537,14 @@ void SetSpellList(CMobEntity* PMob, const xi::MobSpellList spellList)
 {
     if (auto* PSpellList = mobSpellList::GetMobSpellList(spellList))
     {
-        PMob->m_SpellListContainer = PSpellList;
-        RecalculateSpellContainer(PMob);
+        SetSpellList(PMob, PSpellList);
     }
+}
+
+void SetSpellList(CMobEntity* PMob, CMobSpellList* PSpellList)
+{
+    PMob->m_SpellListContainer = PSpellList;
+    RecalculateSpellContainer(PMob);
 }
 
 void InitializeMob(CMobEntity* PMob)

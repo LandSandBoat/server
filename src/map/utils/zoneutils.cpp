@@ -74,8 +74,6 @@ using NpcsDataset         = xi::data::datasets::zones::npcs::Dataset;
 using MobsDataset         = xi::data::datasets::zones::mobs::Dataset;
 using RegionsDataset      = xi::data::datasets::zones::regions::Dataset;
 
-Synchronized<std::deque<CMobSpellList>> ownedSpellLists;
-
 // Each zone's entity files, parsed once: the id lookups and the entity inserts both read these.
 struct ZoneEntityFiles
 {
@@ -138,21 +136,6 @@ auto buildDropList(const xi::ZoneId zoneId, const std::string& templateName, con
                                 {
                                     return &lists.emplace_back(std::move(dropList));
                                 });
-}
-
-auto buildSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
-{
-    CMobSpellList spellList(std::nullopt);
-
-    for (const auto& entry : spells)
-    {
-        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
-    }
-
-    return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
-                                 {
-                                     return &lists.emplace_back(std::move(spellList));
-                                 });
 }
 
 void InsertNPCs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Npcs& npcs)
@@ -243,7 +226,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
 
         if (!mobTemplate.Spells.empty())
         {
-            spellListByTemplate[name] = buildSpellList(mobTemplate.Spells);
+            spellListByTemplate[name] = mobSpellList::AddMobSpellList(mobTemplate.Spells);
         }
     }
 
