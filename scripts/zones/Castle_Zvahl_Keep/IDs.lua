@@ -22,6 +22,10 @@ zones[xi.zone.CASTLE_ZVAHL_KEEP] =
         CHEST_UNLOCKED                = 7247, -- You unlock the chest!
         ITEMS_ITEMS_LA_LA             = 7256, -- You can hear a strange voice... Items, items, la la la la la
         GOBLIN_SLIPPED_AWAY           = 7262, -- The Goblin slipped away when you were not looking...
+        FOUNT_PALPABLE_FORCE          = 7293,  -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 7294,  -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 7299,  -- Your <keyitem> has been attuned to a geomagnetic fount[ in Davoi/ in Beadeaux/ in Castle Oztroja/ in the Quicksand Caves/ in Sea Serpent Grotto/ in the Temple of Uggalepih/ in the Boyahda Tree/ in Oldton Movalpolos/ in Riverne - Site #B01/ in Castle Zvahl Keep]!
+        MAY_NOW_TRAVEL                = 7302,  -- You may now travel to [Davoi/Beadeaux/Castle Oztroja/the Quicksand Caves/Sea Serpent Grotto/the Temple of Uggalepih/the Boyahda Tree/Oldton Movalpolos/Riverne - Site #B01/Castle Zvahl Keep] via waypoints!
         HOMEPOINT_SET                 = 7305, -- Home point set!
     },
     mob =

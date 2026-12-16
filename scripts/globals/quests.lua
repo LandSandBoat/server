@@ -466,6 +466,9 @@ xi.quest.id =
         VW_OP_115_VALKURM_DUSTER        = 168,
         VW_OP_118_BUBURIMU_SQUALL       = 169,
         PRELUDE_TO_PUISSANCE            = 170, -- + Converted
+        RESEARCHERS_FROM_THE_WEST       = 171, -- + Converted
+        MIDDLE_LANDS_INVESTIGATION      = 172, -- + Converted
+        FURTHER_FOUNTS                  = 173, -- + Converted
 
         FULL_SPEED_AHEAD                = 179, -- +
     },

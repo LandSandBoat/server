@@ -77,6 +77,14 @@ zones[xi.zone.RULUDE_GARDENS] =
         OBTAINED_NUM_KEYITEMS            = 14885, -- Obtained key item: <number> <keyitem>!
         NOT_ACQUAINTED                   = 14887, -- I'm sorry, but I don't believe we're acquainted. Please leave me be.
         LEARNED_SECRET_TECHNIQUE         = 15113, -- You learned the secret technique of the bushin!
+        WAYPOINT_EXAMINE                 = 15360, -- An enigmatic contrivance hovers in silence...
+        EXPENDED_KINETIC_UNITS           = 15363, -- You have expended <number> kinetic unit[/s] and will be transported to another locale.
+        INSUFFICIENT_UNITS               = 15364, -- Your stock of kinetic units is insufficient.
+        REACHED_KINETIC_UNIT_LIMIT       = 15365, -- You have reached your limit of kinetic units and cannot charge your artifact any further.
+        CANNOT_RECEIVE_KINETIC           = 15366, -- There is no response. You apparently cannot receive kinetic units from this item.
+        ARTIFACT_HAS_BEEN_CHARGED        = 15367, -- Your artifact has been charged with <number> kinetic unit[/s]. Your current stock of kinetic units totals <number>.
+        ARTIFACT_TERMINAL_VOLUME         = 15368, -- Your artifact has been charged to its terminal volume of kinetic units.
+        SURPLUS_LOST_TO_AETHER           = 15369, -- A surplus of <number> kinetic unit[/s] has been lost to the aether.
         COMMON_SENSE_SURVIVAL            = 15794, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
         TEAR_IN_FABRIC_OF_SPACE          = 15977, -- There appears to be a tear in the fabric of space...
     },

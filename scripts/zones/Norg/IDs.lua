@@ -47,6 +47,15 @@ zones[xi.zone.NORG] =
         TACHI_KASHA_LEARNED           = 10830, -- You have learned the weapon skill Tachi: Kasha!
         BLADE_KU_LEARNED              = 10855, -- You have learned the weapon skill Blade: Ku!
         RETRIEVE_DIALOG_ID            = 11308, -- You retrieve <item> from the porter moogle's care.
+        WAYPOINT_EXAMINE              = 12291, -- An enigmatic contrivance hovers in silence...
+        EXPENDED_KINETIC_UNITS        = 12294, -- You have expended <number> kinetic unit[/s] and will be transported to another locale.
+        INSUFFICIENT_UNITS            = 12295, -- Your stock of kinetic units is insufficient.
+        REACHED_KINETIC_UNIT_LIMIT    = 12296, -- You have reached your limit of kinetic units and cannot charge your artifact any further.
+        CANNOT_RECEIVE_KINETIC        = 12297, -- There is no response. You apparently cannot receive kinetic units from this item.
+        ARTIFACT_HAS_BEEN_CHARGED     = 12298, -- Your artifact has been charged with <number> kinetic unit[/s]. Your current stock of kinetic units totals <number>.
+        ARTIFACT_TERMINAL_VOLUME      = 12299, -- Your artifact has been charged to its terminal volume of kinetic units.
+        SURPLUS_LOST_TO_AETHER        = 12300, -- A surplus of <number> kinetic unit[/s] has been lost to the aether.
+        MAY_NOW_TRAVEL                = 12315, -- You may now travel to [Selbina/Mhaura/Rabao/Norg] via waypoints!
         COMMON_SENSE_SURVIVAL         = 12318, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
         DIDYA_GET_BUMPED              = 12346, -- Didya get bumped about by the waves on yer way here, <name>? No matter. The boss be waitin' inside fer ya.
     },
