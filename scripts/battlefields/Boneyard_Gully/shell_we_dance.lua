@@ -9,6 +9,7 @@ local boneyardGullyID = zones[xi.zone.BONEYARD_GULLY]
 local content = Battlefield:new({
     zoneId           = xi.zone.BONEYARD_GULLY,
     battlefieldId    = xi.battlefield.id.SHELL_WE_DANCE,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(30),
@@ -23,7 +24,9 @@ local content = Battlefield:new({
         boneyardGullyID.mob.PARATA + 26,
     },
 
-    grantXP = 3000,
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 12,
 })
 
 content.groups =

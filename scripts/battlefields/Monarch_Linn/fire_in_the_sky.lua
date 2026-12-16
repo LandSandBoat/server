@@ -3,12 +3,14 @@
 -- Level 40 ENM
 -- !addkeyitem 674
 -----------------------------------
+require('scripts/globals/enm')
 local monarchLinnID = zones[xi.zone.MONARCH_LINN]
 -----------------------------------
 
 local content = Battlefield:new({
     zoneId           = xi.zone.MONARCH_LINN,
     battlefieldId    = xi.battlefield.id.FIRE_IN_THE_SKY,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 40,
     timeLimit        = utils.minutes(15),
@@ -16,8 +18,14 @@ local content = Battlefield:new({
     entryNpc         = 'SD_Entrance',
     exitNpcs         = { 'SD_BCNM_Exit_1', 'SD_BCNM_Exit_2', 'SD_BCNM_Exit_3' },
     requiredKeyItems = { xi.keyItem.MONARCH_BEARD, message = monarchLinnID.text.TORN_FROM_YOUR_HANDS },
-    grantXP = 2500,
+    lootFromOpener   = true,
+
+    grantXP            = 2500,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 3,
 })
+
+content.battlefieldEntry = xi.enm.startMonarchBeardCooldown
 
 content.groups =
 {

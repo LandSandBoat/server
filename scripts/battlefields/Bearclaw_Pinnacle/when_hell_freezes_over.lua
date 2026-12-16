@@ -8,6 +8,7 @@ local bearclawID = zones[xi.zone.BEARCLAW_PINNACLE]
 local content = Battlefield:new({
     zoneId           = xi.zone.BEARCLAW_PINNACLE,
     battlefieldId    = xi.battlefield.id.WHEN_HELL_FREEZES_OVER,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(15),
@@ -15,7 +16,11 @@ local content = Battlefield:new({
     entryNpc         = 'Wind_Pillar_3',
     exitNpc          = 'Wind_Pillar_Exit',
     requiredKeyItems = { xi.keyItem.ZEPHYR_FAN, message = bearclawID.text.ZEPHYR_RIPS },
-    grantXP          = 3000,
+
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
+
     armouryCrates    =
     {
         bearclawID.mob.SNOW_DEVIL + 6,

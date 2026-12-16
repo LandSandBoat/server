@@ -9,6 +9,7 @@ local spireOfHollaID = zones[xi.zone.SPIRE_OF_HOLLA]
 local content = Battlefield:new({
     zoneId           = xi.zone.SPIRE_OF_HOLLA,
     battlefieldId    = xi.battlefield.id.SIMULANT,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 30,
     timeLimit        = utils.minutes(30),
@@ -16,7 +17,11 @@ local content = Battlefield:new({
     entryNpc         = '_0h0',
     exitNpcs         = { '_0h1', '_0h2', '_0h3' },
     requiredKeyItems = { xi.keyItem.CENSER_OF_ABANDONMENT, message = spireOfHollaID.text.FADES_INTO_NOTHINGNESS },
-    grantXP          = 3000,
+
+    grantXP            = 3000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
+
     armouryCrates    =
     {
         spireOfHollaID.mob.COGITATOR + 4,

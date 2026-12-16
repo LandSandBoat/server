@@ -10,6 +10,7 @@ local ID = zones[xi.zone.BEARCLAW_PINNACLE]
 local content = Battlefield:new({
     zoneId           = xi.zone.BEARCLAW_PINNACLE,
     battlefieldId    = xi.battlefield.id.HOLY_COW,
+    canLoseExp       = false,
     maxPlayers       = 18,
     levelCap         = 75,
     timeLimit        = utils.minutes(30),
@@ -17,7 +18,10 @@ local content = Battlefield:new({
     entryNpc         = 'Wind_Pillar_5',
     exitNpc          = 'Wind_Pillar_Exit',
     requiredKeyItems = { xi.keyItem.ZEPHYR_FAN, message = ID.text.ZEPHYR_RIPS },
-    grantXP          = 4000,
+
+    grantXP            = 4000,
+    grantXPAtCrate     = true,
+    recommendedPlayers = 6,
 })
 
 content:addEssentialMobs({ 'Apis' })
