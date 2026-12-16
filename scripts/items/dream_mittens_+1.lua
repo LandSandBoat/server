@@ -3,7 +3,6 @@
 -- Item: Dream Mittens +1
 -- Enchantment: Invisible
 -- Duration: 3 Mins 20 Secs
--- TODO: Enhances duration of Invisible Effect
 -----------------------------------
 ---@type TItem
 local itemObject = {}
