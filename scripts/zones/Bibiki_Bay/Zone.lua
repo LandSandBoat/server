@@ -84,8 +84,10 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
             isHidden = true,
             flags    = bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS),
         }) -- arrive at Purgonorgo Isle CS
-    elseif csid == 14 or csid == 16 then
-        player:setPos(0, 0, 0, 0, xi.zone.MANACLIPPER)
+    elseif csid == 14 then
+        player:setPos(math.randomFloat(16.3, 17.3), -2.999, math.randomFloat(1.5, 2.5), 128, xi.zone.MANACLIPPER)
+    elseif csid == 16 then
+        player:setPos(math.randomFloat(-17.3, -16.3), -2.999, math.randomFloat(1.5, 2.5), 0, xi.zone.MANACLIPPER)
     end
 end
 

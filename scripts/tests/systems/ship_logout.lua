@@ -100,7 +100,7 @@ describe('Logging out aboard a ship', function()
 
             player.events:expectNotInEvent()
             assert(player:getZoneID() == xi.zone.SHIP_BOUND_FOR_SELBINA, 'The player was put ashore')
-            assert(player:getZPos() ~= 0, 'The zone-in did not place the player on the deck')
+            assert(player:getYPos() ~= 0, 'The zone-in did not place the player on the deck')
         end)
 
         it('lands a Manaclipper login at Sunset Docks even when the ride was bound for Purgonorgo Isle', function()

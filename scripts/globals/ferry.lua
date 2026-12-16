@@ -22,6 +22,28 @@ local rollChance =
     [2] = 8,
 }
 
+-- Boarding spot in the hold. Facing is random.
+xi.ferry.onZoneIn = function(player)
+    if
+        player:getXPos() ~= 0 or
+        player:getYPos() ~= 0 or
+        player:getZPos() ~= 0
+    then
+        return
+    end
+
+    local x = math.randomFloat(-2.6, 0.4)
+    local z = math.randomFloat(-6, 10)
+
+    if x < 0 and z < 3.5 then
+        z = 0
+    elseif x >= 0 and z < 1.9 then
+        z = math.randomFloat(-3.97, -3.57)
+    end
+
+    player:setPos(x, -2.101, z, math.randomInt(0, 255))
+end
+
 xi.ferry.onTransportVoyageEnd = function(zone)
     for _, mob in pairs(zone:getMobs()) do
         -- Cancel spawns scheduled by the ending ride, including mobs not yet visible.

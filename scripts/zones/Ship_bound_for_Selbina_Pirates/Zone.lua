@@ -36,14 +36,7 @@ zoneObject.onZoneIn = function(player, prevZone)
         return { 2048, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
     end
 
-    if
-        player:getXPos() == 0 and
-        player:getYPos() == 0 and
-        player:getZPos() == 0
-    then
-        local position = math.randomInt(-2, 2) + 0.150
-        player:setPos(position, -2.100, 3.250, 64)
-    end
+    xi.ferry.onZoneIn(player)
 
     -- Enagakure pop mechanics.
     local enagakure = GetMobByID(ID.mob.ENAGAKURE)

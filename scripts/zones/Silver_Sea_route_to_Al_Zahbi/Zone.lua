@@ -39,6 +39,8 @@ zoneObject.onZoneIn = function(player, prevZone)
         return { 1027, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
     end
 
+    xi.ferry.onZoneIn(player)
+
     -- Early return: Apkallu doesn't exist.
     local almightyapkallu = GetMobByID(ID.mob.ALMIGHTY_APKALLU)
     if not almightyapkallu then

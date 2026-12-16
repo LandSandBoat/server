@@ -18,7 +18,7 @@ zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
     if player:getXPos() == 0 or player:getYPos() == 0 or player:getZPos() == 0 then
-        player:setPos(math.randomInt(-4, 4), 1, math.randomInt(-23, -12))
+        player:setPos(math.randomFloat(-4, 4), 1.062, math.randomFloat(-22, -12))
     end
 
     -- No flight under way. This player logged in after it docked.

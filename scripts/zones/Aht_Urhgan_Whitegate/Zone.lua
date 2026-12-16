@@ -126,9 +126,9 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
         player:setCharVar('vanishingactCS', 4)
         player:setPos(-80, -6, 122, 5)
     elseif csid == 200 then
-        player:setPos(0, -2, 0, 0, xi.zone.OPEN_SEA_ROUTE_TO_MHAURA)
+        player:setPos(0, 0, 0, 0, xi.zone.OPEN_SEA_ROUTE_TO_MHAURA)
     elseif csid == 203 then
-        player:setPos(0, -2, 0, 0, xi.zone.SILVER_SEA_ROUTE_TO_NASHMAU)
+        player:setPos(0, 0, 0, 0, xi.zone.SILVER_SEA_ROUTE_TO_NASHMAU)
     elseif csid == 526 then
         player:setCharVar('gotitallCS', 6)
         player:setPos(60, 0, -71, 38)
