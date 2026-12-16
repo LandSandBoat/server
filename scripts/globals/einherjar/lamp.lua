@@ -49,12 +49,14 @@ xi.einherjar.isLampExpired = function(lampObj)
     return lampData and lampData.endTime and GetSystemTime() > lampData.endTime
 end
 
+-- Lamps in the recycle bin do not count, a lamp dropped there still ejects the player
 xi.einherjar.getMatchingLamps = function(player, chamberId, startTime)
     local matchingLamps = { }
 
     for _, item in ipairs(player:findItems(xi.item.GLOWING_LAMP)) do
         local lampData = xi.einherjar.decypherLamp(item)
         if
+            item:getLocationID() ~= xi.inv.RECYCLE_BIN and
             lampData.chamberId == chamberId and
             lampData.startTime == startTime
         then
