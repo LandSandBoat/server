@@ -1196,6 +1196,7 @@ templates:
         aggressive: true
       spawn:
         respawn: 7200
+        type:    [fog]
       stats:
         hp: 4900
     loot:
@@ -3066,6 +3067,9 @@ slots:
   - members:
       16879734: {} # Gigas_Martialist
       16879735: {} # Orcish_Gladiator
+  - members:
+      16879737: {} # Odqan
+      16879758: {} # Odqan
   - members:
       16879739: {} # Gigas_Braver
       16879742: {} # Orcish_Footsoldier
