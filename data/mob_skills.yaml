@@ -13704,6 +13704,20 @@ mob_skills:
       affects: [hostile]
       cone:    {origin: front, distance: 10}
 
+  orbital_earthrend:
+    id:         2384 # Zazarg
+    animation:   260
+    ready_time:    0
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 7}
+
+  cobra_clamp_2386:
+    id:         2386        # Romaa Mihgo
+    name:       cobra_clamp
+    animation:  260
+    ready_time: 0
+
   dirty_breath:
     id:        2388
     animation: 1661

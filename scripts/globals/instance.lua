@@ -165,7 +165,7 @@ xi.instance.lookup =
     {
         -- Honor Under Fire
         -- Bonds That Never Die
-        -- A Nation on the Brink
+        { 8603, { 204, 0, 13 }, { 204, 4 }, { 201 } }, -- A Nation on the Brink
         -- Dungeons and Dancers
         -- Campaign Ops:
         -- Brave Dawn I (San d'Oria)

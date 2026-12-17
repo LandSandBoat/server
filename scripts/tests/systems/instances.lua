@@ -23,6 +23,9 @@ describe('Instances', function()
         player:createInstance(7702)
         xi.test.world:tick(xi.tick.TIME)
 
+        -- An instance nobody enters fails once its grace period runs out.
+        player:gotoZone(xi.zone.NYZUL_ISLE)
+
         local alexander
         for _, mob in pairs(player:getInstance():getMobs()) do
             if mob:getName() == 'Alexander_WTC' then

@@ -23,6 +23,11 @@ zones[xi.zone.BATALLIA_DOWNS_S] =
         FOUND_ITEM_WITH_EASE          = 7183, -- It appears your chocobo found this item with ease.
         CAMPAIGN_RESULTS_TALLIED      = 7631, -- Campaign results tallied.
         NO_RESPONSE                   = 7716, -- There is no response...
+        LEADER_INSPECTING_ENTRANCE    = 7717, -- Your party leader is currently inspecting the entrance.
+        ONLY_LEADER_MAY_INSPECT       = 7718, -- Only your party leader may inspect the entrance.
+        MEMBER_NO_REQS                = 7731, -- Not all of your party members meet the requirements for this objective. Unable to enter area.
+        -- TODO: No dedicated string in this zone. Does retail block a distant member at all?
+        MEMBER_TOO_FAR                = 7731, -- Not all of your party members meet the requirements for this objective. Unable to enter area.
         VOIDWALKER_DESPAWN            = 8280, -- The monster fades before your eyes, a look of disappointment on its face.
         VOIDWALKER_NO_MOB             = 8327, -- The <keyitem> quivers ever so slightly, but emits no light. There seem to be no monsters in the area.
         VOIDWALKER_MOB_TOO_FAR        = 8328, -- The <keyitem> quivers ever so slightly and emits a faint light. There seem to be no monsters in the immediate vicinity.
