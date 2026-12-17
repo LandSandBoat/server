@@ -132,6 +132,9 @@ auto CTrustController::DoCombatTick(timer::time_point tick) -> Task<void>
     setTarget(POwner->GetBattleTarget());
     auto* PTarget = target().resolve<CBattleEntity>();
 
+    // Out of combat recovery starts over from the slowest interval after every fight
+    m_NumHealingTicks = 0;
+
     if (!PMaster->PAI->IsEngaged())
     {
         PTrust->PAI->Internal_Disengage();
