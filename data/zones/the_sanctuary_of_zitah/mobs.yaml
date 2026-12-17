@@ -139,10 +139,8 @@ templates:
         entity_flags: 131
         model_size:     1
         hitbox:        12
-      behaviors:
-        aggressive: true
       spawn:
-        type: [scripted]
+        respawn: 60 # TODO: Capture needed, the JP wiki gives about a minute.
     content: asa
 
   Cath_Palug:
@@ -1151,10 +1149,9 @@ templates:
         model_size:     1
         hitbox:         8
       behaviors:
-        aggressive:     true
         true_detection: true
       spawn:
-        type: [scripted]
+        respawn: 60 # TODO: Capture needed, the JP wiki gives about a minute.
     content: asa
 
   Huwasi:
@@ -1624,11 +1621,8 @@ templates:
         entity_flags: 131
         model_size:     1
         hitbox:        12
-      behaviors:
-        aggressive: true
-        links:      true
       spawn:
-        type: [scripted]
+        respawn: 60 # TODO: Capture needed, the JP wiki gives about a minute.
     content: asa
 
   Thunder_Elemental:

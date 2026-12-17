@@ -101,7 +101,7 @@ local menuMetadata =
         {
             expansion    = 3,
             charVar      = 'LastBirdKey',
-            reqItemCount = 3,
+            reqItemCount = 6,
             reqKeyItems  =
             {
                 xi.keyItem.AMBER_COUNTERSEAL,
@@ -447,14 +447,18 @@ entity.onEventUpdate = function(player, csid, option, npc)
 
             player:updateEvent(asaKit)
         elseif option == 104 then -- Bird Key
-            local completedSeals = verifyReqKeyItems(player, xi.keyItem.BIRD_KEY)
+            local heldCounterseals = 0
+            for _, counterseal in pairs(menuMetadata[1][xi.keyItem.BIRD_KEY].reqKeyItems) do
+                if player:hasKeyItem(counterseal) then
+                    heldCounterseals = heldCounterseals + 1
+                end
+            end
 
-            -- if verifyReqKeyItems returns a positive number, it meens it was at least the minimum
-            if not completedSeals or completedSeals <= 0 then
-                -- distribute prereq seals
+            -- Observed on retail: any counterseal gets the count reply, and the exchange still needs all six.
+            if heldCounterseals == 0 then
                 player:updateEvent(0, 0, 1)
             else
-                player:updateEvent(0, completedSeals, 2)
+                player:updateEvent(xi.keyItem.BIRD_KEY, heldCounterseals, 2)
             end
         elseif option == 105 then -- Bomb Key
             if not verifyReqKeyItems(player, xi.keyItem.BOMB_KEY) then
