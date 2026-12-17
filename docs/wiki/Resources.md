@@ -2,7 +2,7 @@
 
 ## Capture Tools
 
-* [FFXI Captures Discord](https://discord.gg/cJEpmGc)
+* [FFXI Captures Discord](https://discord.gg/rWjEMwyrvX)
 
 ## Historical Game Updates
 
