@@ -38,21 +38,27 @@ local folders =
 commandObj.onTrigger = function(player, questName)
     if questName == nil then
         error(player, 'Unable to reload quest.')
+        return
     end
 
     for _, area in ipairs(folders) do
         local filename = table.concat({ 'scripts/quests/', area, '/', questName })
         if fileExists(filename .. '.lua') then
-            if package.loaded[filename] then
-                local old = package.loaded[filename]
-                package.loaded[filename] = nil
-                if InteractionGlobal and old then
-                    InteractionGlobal.lookup:removeContainer(old)
-                end
-            end
+            local old = package.loaded[filename]
+            package.loaded[filename] = nil
 
             local res = utils.prequire(filename)
-            if InteractionGlobal and res then
+            if res == nil then
+                package.loaded[filename] = old
+                player:printToPlayer(string.format('Failed to reload quest \'%s\', check the server log.', questName))
+                return
+            end
+
+            if InteractionGlobal then
+                if old then
+                    InteractionGlobal.lookup:removeContainer(old)
+                end
+
                 InteractionGlobal.lookup:addContainer(res)
                 player:printToPlayer(string.format('Quest \'%s\' at \'%s\' has been reloaded.', questName, filename))
             end

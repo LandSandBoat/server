@@ -35,17 +35,22 @@ commandObj.onTrigger = function(player, battlefieldName)
 
     local filename = content.filename
     if filename and fileExists(filename .. '.lua') then
-        if package.loaded[filename] then
-            local old = package.loaded[filename]
-            package.loaded[filename] = nil
-            if InteractionGlobal and old then
-                InteractionGlobal.lookup:removeContainer(old)
-            end
-        end
+        local old = package.loaded[filename]
+        package.loaded[filename] = nil
 
         local container = utils.prequire(filename)
+        if container == nil then
+            package.loaded[filename] = old
+            player:printToPlayer(string.format('Failed to reload battlefield \'%s\', check the server log.', battlefieldName))
+            return
+        end
+
         container.filename = filename
-        if InteractionGlobal and container then
+        if InteractionGlobal then
+            if old then
+                InteractionGlobal.lookup:removeContainer(old)
+            end
+
             InteractionGlobal.lookup:addContainer(container)
             player:printToPlayer(string.format('Battlefield \'%s\' at \'%s\' has been reloaded.', battlefieldName, filename))
         end
