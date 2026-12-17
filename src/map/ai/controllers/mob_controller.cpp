@@ -878,10 +878,7 @@ void CMobController::TryLink()
         }
 
         const auto* PPetEntity         = static_cast<CPetEntity*>(PTarget->PPet);
-        const bool  isProtectiveAvatar = PPetEntity->getPetType() == PET_TYPE::AVATAR &&
-                                         PPetEntity->petID() != PETID_ALEXANDER &&
-                                         PPetEntity->petID() != PETID_ODIN &&
-                                         PPetEntity->petID() != PETID_ATOMOS;
+        const bool  isProtectiveAvatar = PPetEntity->getPetType() == xi::PetType::Avatar && !PPetEntity->isTemporaryAvatar();
         if (!isProtectiveAvatar)
         {
             return;

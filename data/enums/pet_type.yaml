@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+#
+# The char_stats table saves these values, so never change one.
+
+meta:
+  cpp:
+    underlying: uint8_t
+  lua:
+    table: xi.petType
+
+values:
+  avatar:    0
+  wyvern:    1
+  jug_pet:   2
+  automaton: 4
+  luopan:    7

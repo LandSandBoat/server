@@ -34,13 +34,14 @@
 #include "lua/luautils.h"
 #include "recast_container.h"
 #include "status_effect_container.h"
-#include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/mobutils.h"
 #include "utils/puppetutils.h"
 
-CAutomatonEntity::CAutomatonEntity(uint32 petID)
-: CPetEntity(PET_TYPE::AUTOMATON, petID)
+#include <algorithm>
+
+CAutomatonEntity::CAutomatonEntity(xi::PetId petID)
+: CPetEntity(xi::PetType::Automaton, petID)
 {
     TracyZoneScoped;
 
@@ -217,17 +218,19 @@ void CAutomatonEntity::OnMobSkillFinished(CMobSkillState& state, action_t& actio
     }
 
     // Weaponskill skill up - TODO: This should be able to happen on every hit of the weaponskill, but the fix isn't that simple at the moment.
-    else if (PTarget && !PSkill->hasMissMsg())
+    else if (PTarget && !PSkill->hasMissMsg() && std::ranges::contains(automaton::GetWeaponSkills(), PSkill->getID(), &xi::data::AutomatonWeaponSkillData::Id))
     {
-        for (const auto skillId : battleutils::GetMobSkillList(m_MobSkillList))
+        const auto skillType = [&]
         {
-            if (skillId == PSkill->getID())
+            if (frame() == xi::AutomatonFrame::Sharpshot)
             {
-                const auto skillType = frame() == xi::AutomatonFrame::Sharpshot ? xi::SkillType::AutomatonRanged : xi::SkillType::AutomatonMelee;
-                puppetutils::TrySkillUP(this, skillType, PTarget->GetMLevel());
-                break;
+                return xi::SkillType::AutomatonRanged;
             }
-        }
+
+            return xi::SkillType::AutomatonMelee;
+        }();
+
+        puppetutils::TrySkillUP(this, skillType, PTarget->GetMLevel());
     }
 }
 

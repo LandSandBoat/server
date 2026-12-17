@@ -1,0 +1,64 @@
+# Jug pets used Sic, not Ready, before the November 2009 update.
+# https://www.bg-wiki.com/ffxi/Version_Update_(11/09/2009)
+# Sic picks from the pet's skills. Later updates added these moves.
+
+pets:
+  hare:
+    skills:
+      wild_carrot: null
+  snow_hare:
+    shared_skills: [foot_kick, whirl_claws]
+  tiger:
+    skills:
+      crossthrash:     null
+      predatory_glare: null
+  fly:
+    skills:
+      somersault: null
+
+  # Automatons had fewer weapon skills and spells.
+  # https://wiki.ffo.jp/html/8523.html
+  # https://forum.square-enix.com/ffxi/threads/18132
+  automaton:
+    weapon_skills:
+      bone_crusher_automaton:  null
+      armor_piercer_automaton: null
+      magic_mortar_automaton:  null
+    spells:
+      cure_vi:      null
+      protect:      null
+      protect_ii:   null
+      protect_iii:  null
+      protect_iv:   null
+      protect_v:    null
+      shell:        null
+      shell_ii:     null
+      shell_iii:    null
+      shell_iv:     null
+      shell_v:      null
+      stoneskin:    null
+      haste:        null
+      phalanx:      null
+      protectra_v:  null
+      shellra_v:    null
+      erase:        null
+      fire_v:       null
+      blizzard_v:   null
+      aero_v:       null
+      stone_v:      null
+      thunder_v:    null
+      water_v:      null
+      poison_ii:    null
+      aspir_ii:     null
+      dispel:       null
+      dread_spikes: null
+      addle:        null
+      regen_iv:     null
+      haste_ii:     null
+      absorb_attri: null
+      fire_iv:      {heads: [spiritreaver]}
+      blizzard_iv:  {heads: [spiritreaver]}
+      aero_iv:      {heads: [spiritreaver]}
+      stone_iv:     {heads: [spiritreaver]}
+      thunder_iv:   {heads: [spiritreaver]}
+      water_iv:     {heads: [spiritreaver]}

@@ -3472,12 +3472,12 @@ end
 function CBaseEntity:handleSevereDamage(damage, isPhysical)
 end
 
----@param arg0 integer? Optional Pet ID
+---@param arg0 xi.petId?
 ---@return nil
 function CBaseEntity:spawnPet(arg0)
 end
 
----@param petId integer
+---@param petId xi.petId
 ---@return nil
 function CBaseEntity:setPetStats(petId)
 end
@@ -3589,11 +3589,10 @@ end
 function CBaseEntity:getPetName()
 end
 
----@param pType integer
----@param value integer
----@param arg2 integer?
+---@param petType xi.petType
+---@param nameId integer
 ---@return nil
-function CBaseEntity:setPetName(pType, value, arg2)
+function CBaseEntity:setPetName(petType, nameId)
 end
 
 ---@param chocobo { color: xi.chocoboRaising.color?, largeBeak: boolean?, fullTail: boolean?, largeTalons: boolean?, speed: integer?, minutes: integer?, ability1: integer?, ability2: integer?, strength: integer?, endurance: integer?, discernment: integer?, receptivity: integer?, weather: integer?, silksSpeedBonus: integer? }

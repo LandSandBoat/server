@@ -44,7 +44,7 @@
 #include "packets/s2c/0x029_battle_message.h"
 #include "zone.h"
 
-CPetEntity::CPetEntity(PET_TYPE petType, uint32 petID)
+CPetEntity::CPetEntity(xi::PetType petType, xi::PetId petID)
 : CMobEntity()
 , petID_(petID)
 , m_PetType(petType)
@@ -69,12 +69,12 @@ CPetEntity::~CPetEntity()
     TracyZoneScoped;
 }
 
-auto CPetEntity::petID() const -> uint32
+auto CPetEntity::petID() const -> xi::PetId
 {
     return petID_;
 }
 
-auto CPetEntity::getPetType() const -> PET_TYPE
+auto CPetEntity::getPetType() const -> xi::PetType
 {
     return m_PetType;
 }
@@ -91,12 +91,22 @@ void CPetEntity::setSpawnLevel(uint8 level)
 
 auto CPetEntity::isBstPet() const -> bool
 {
-    return getPetType() == PET_TYPE::JUG_PET || objtype == TYPE_MOB;
+    return getPetType() == xi::PetType::JugPet || objtype == TYPE_MOB;
+}
+
+auto CPetEntity::isAvatar() const -> bool
+{
+    return m_PetType == xi::PetType::Avatar && petID_ > xi::PetId::DarkSpirit;
+}
+
+auto CPetEntity::isTemporaryAvatar() const -> bool
+{
+    return petID_ == xi::PetId::Alexander || petID_ == xi::PetId::Odin || petID_ == xi::PetId::Atomos;
 }
 
 auto CPetEntity::getJugSpawnTime() -> timer::time_point
 {
-    if (m_PetType != PET_TYPE::JUG_PET)
+    if (m_PetType != xi::PetType::JugPet)
     {
         ShowWarning("Non-Jug Pet calling function (%d).", static_cast<uint8>(m_PetType));
     }
@@ -106,7 +116,7 @@ auto CPetEntity::getJugSpawnTime() -> timer::time_point
 
 void CPetEntity::setJugSpawnTime(timer::time_point spawnTime)
 {
-    if (m_PetType != PET_TYPE::JUG_PET)
+    if (m_PetType != xi::PetType::JugPet)
     {
         ShowWarning("Non-Jug Pet calling function (%d).", static_cast<uint8>(m_PetType));
         return;
@@ -117,7 +127,7 @@ void CPetEntity::setJugSpawnTime(timer::time_point spawnTime)
 
 auto CPetEntity::getJugDuration() -> timer::duration
 {
-    if (m_PetType != PET_TYPE::JUG_PET)
+    if (m_PetType != xi::PetType::JugPet)
     {
         ShowWarning("Non-Jug Pet calling function (%d).", static_cast<uint8>(m_PetType));
         return 0s;
@@ -128,7 +138,7 @@ auto CPetEntity::getJugDuration() -> timer::duration
 
 void CPetEntity::setJugDuration(timer::duration seconds)
 {
-    if (m_PetType != PET_TYPE::JUG_PET)
+    if (m_PetType != xi::PetType::JugPet)
     {
         ShowWarning("Non-Jug Pet calling function (%d).", static_cast<uint8>(m_PetType));
         return;
@@ -141,21 +151,15 @@ auto CPetEntity::GetScriptName() const -> std::string
 {
     switch (getPetType())
     {
-        case PET_TYPE::AVATAR:
+        case xi::PetType::Avatar:
             return "avatar";
-        case PET_TYPE::WYVERN:
+        case xi::PetType::Wyvern:
             return "wyvern";
-        case PET_TYPE::JUG_PET:
+        case xi::PetType::JugPet:
             return "jug";
-        case PET_TYPE::CHARMED_MOB:
-            return "charmed";
-        case PET_TYPE::AUTOMATON:
+        case xi::PetType::Automaton:
             return "automaton";
-        case PET_TYPE::ADVENTURING_FELLOW:
-            return "fellow";
-        case PET_TYPE::CHOCOBO:
-            return "chocobo";
-        case PET_TYPE::LUOPAN:
+        case xi::PetType::Luopan:
             return "luopan";
         default:
             return "";
@@ -260,7 +264,7 @@ void CPetEntity::Spawn()
         mobutils::GetAvailableSpells(this);
     }
 
-    if (m_PetType == PET_TYPE::JUG_PET)
+    if (m_PetType == xi::PetType::JugPet)
     {
         m_jugSpawnTime = timer::now();
     }
@@ -286,7 +290,7 @@ void CPetEntity::loadPetZoningInfo()
         health.hp = master->petZoningInfo.petHP;
         health.mp = master->petZoningInfo.petMP;
 
-        if (m_PetType == PET_TYPE::JUG_PET)
+        if (m_PetType == xi::PetType::JugPet)
         {
             setJugDuration(master->petZoningInfo.jugDuration);
             setJugSpawnTime(master->petZoningInfo.jugSpawnTime);
@@ -456,7 +460,7 @@ void CPetEntity::OnPetSkillFinished(CPetSkillState& state, action_t& action)
             PAI->TargetFind->findSingleTarget(PTarget, findFlags, PSkill->getValidTargets());
             // special jug pet skills that affect pet and owner: non-aoe-skill, primary target is the pet, and targetflag includes "actor's party"
             // If we didn't filter on pet type, skills like healing ruby would fit the condition
-            if (this->getPetType() == PET_TYPE::JUG_PET && this->PMaster != nullptr && PTarget == this && (PSkill->getValidTargets() & xi::TargetType::PlayerParty) != xi::TargetType::None)
+            if (this->getPetType() == xi::PetType::JugPet && this->PMaster != nullptr && PTarget == this && (PSkill->getValidTargets() & xi::TargetType::PlayerParty) != xi::TargetType::None)
             {
                 // addEntity does not handle range checking
                 if (PAI->TargetFind->isWithinRange(&this->PMaster->loc.p, PSkill->getRadius()))
@@ -468,11 +472,11 @@ void CPetEntity::OnPetSkillFinished(CPetSkillState& state, action_t& action)
     }
     else // Out of range
     {
-        if (this->getPetType() == PET_TYPE::AVATAR)
+        if (this->getPetType() == xi::PetType::Avatar)
         {
             ActionInterrupts::AvatarOutOfRange(this, PSkill, PTarget);
         }
-        else if (this->getPetType() == PET_TYPE::WYVERN)
+        else if (this->getPetType() == xi::PetType::Wyvern)
         {
             ActionInterrupts::WyvernOutOfRange(this, PSkill, PTarget);
         }
@@ -513,7 +517,7 @@ void CPetEntity::OnPetSkillFinished(CPetSkillState& state, action_t& action)
         PSkill->setMsg(defaultMessage);
         int32 damage = 0;
 
-        /* if (petType == PET_TYPE::AUTOMATON) // TODO: figure out Automaton
+        /* if (petType == xi::PetType::Automaton) // TODO: figure out Automaton
         {
             damage = luautils::OnAutomatonAbility(PTarget, this, PSkill, PMaster, &action);
         }
@@ -608,11 +612,10 @@ void CPetEntity::OnPetSkillFinished(CPetSkillState& state, action_t& action)
     {
         if (PTarget->objtype == TYPE_MOB && PTarget->allegiance != this->allegiance)
         {
-            bool isAvatar      = (this->getPetType() == PET_TYPE::AVATAR);
             bool isAtomosSkill = (PSkill->getID() == std::to_underlying(xi::JobAbility::Deconstruction));
             bool isDead        = PTarget->isDead();
 
-            if (isDead || (isAvatar && !isAtomosSkill))
+            if (isDead || (isAvatar() && !isAtomosSkill))
             {
                 battleutils::ClaimMob(PTarget, this);
             }

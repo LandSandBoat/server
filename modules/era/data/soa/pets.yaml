@@ -1,0 +1,97 @@
+# Pet skills before the Seekers of Adoulin updates.
+#
+# Wyvern breaths took 3 seconds to ready, not 1.
+# TODO: revert the readying animation to show the ready spikes.
+#
+# Blood pacts gained skillchain properties in the November 2014 update.
+# https://wiki.ffo.jp/html/32087.html
+#
+# Jug pet ready moves gained skillchain properties in the February 2015 update.
+# https://wiki.ffo.jp/html/32665.html
+
+pets:
+  fenrir:
+    skills:
+      eclipse_bite: {skillchain: []}
+  ifrit:
+    skills:
+      flaming_crush: {skillchain: []}
+  titan:
+    skills:
+      mountain_buster: {skillchain: []}
+  leviathan:
+    skills:
+      spinning_dive: {skillchain: []}
+  garuda:
+    skills:
+      predator_claws: {skillchain: []}
+  shiva:
+    skills:
+      rush: {skillchain: []}
+  ramuh:
+    skills:
+      chaotic_strike: {skillchain: []}
+  sheep:
+    skills:
+      lamb_chop:    {skillchain: []}
+      sheep_charge: {skillchain: []}
+  hare:
+    skills:
+      foot_kick:   {skillchain: []}
+      whirl_claws: {skillchain: []}
+  crab:
+    skills:
+      big_scissors: {skillchain: []}
+  mandragora:
+    skills:
+      head_butt:   {skillchain: []}
+      wild_oats:   {skillchain: []}
+      leaf_dagger: {skillchain: []}
+  tiger:
+    skills:
+      razor_fang:   {skillchain: []}
+      claw_cyclone: {skillchain: []}
+  eft:
+    skills:
+      nimble_snap: {skillchain: []}
+      cyclotail:   {skillchain: []}
+  lizard:
+    skills:
+      tail_blow:   {skillchain: []}
+      blockhead:   {skillchain: []}
+      brain_crush: {skillchain: []}
+  funguar:
+    skills:
+      frogkick: {skillchain: []}
+  beetle:
+    skills:
+      rhino_attack: {skillchain: []}
+  antlion:
+    skills:
+      mandibular_bite: {skillchain: []}
+  diremite:
+    skills:
+      double_claw:  {skillchain: []}
+      grapple:      {skillchain: []}
+      spinning_top: {skillchain: []}
+  cactuar:
+    skills:
+      needleshot:     {skillchain: []}
+      random_needles: {skillchain: []}
+  wyvern:
+    skills:
+      healing_breath_iv:  {prepare_time: 3}
+      healing_breath:     {prepare_time: 3}
+      healing_breath_ii:  {prepare_time: 3}
+      healing_breath_iii: {prepare_time: 3}
+      remove_poison:      {prepare_time: 3}
+      remove_blindness:   {prepare_time: 3}
+      remove_paralysis:   {prepare_time: 3}
+      flame_breath:       {prepare_time: 3}
+      frost_breath:       {prepare_time: 3}
+      gust_breath:        {prepare_time: 3}
+      sand_breath:        {prepare_time: 3}
+      lightning_breath:   {prepare_time: 3}
+      hydro_breath:       {prepare_time: 3}
+      remove_curse:       {prepare_time: 3}
+      remove_disease:     {prepare_time: 3}

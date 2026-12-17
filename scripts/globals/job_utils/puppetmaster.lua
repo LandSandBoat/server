@@ -8,6 +8,14 @@ xi.job_utils = xi.job_utils or {}
 xi.job_utils.puppetmaster = xi.job_utils.puppetmaster or {}
 -----------------------------------
 
+local framePetIds =
+{
+    [xi.automaton.frame.HARLEQUIN]  = xi.petId.HARLEQUIN_FRAME,
+    [xi.automaton.frame.VALOREDGE]  = xi.petId.VALOREDGE_FRAME,
+    [xi.automaton.frame.SHARPSHOT]  = xi.petId.SHARPSHOT_FRAME,
+    [xi.automaton.frame.STORMWAKER] = xi.petId.STORMWAKER_FRAME,
+}
+
 local removableEffects =
 {
     -- Songs
@@ -144,7 +152,7 @@ end
 
 -- On Ability Use Activate
 xi.job_utils.puppetmaster.onAbilityUseActivate = function(player, target, ability)
-    xi.pet.spawnPet(player, xi.petId.AUTOMATON)
+    xi.pet.spawnPet(player, framePetIds[player:getAutomatonFrame()])
 
     local pet = player:getPet()
 
@@ -181,7 +189,7 @@ end
 
 -- On Ability Use Deus Ex Automata
 xi.job_utils.puppetmaster.onAbilityUseDeusExAutomata = function(player, target, ability)
-    xi.pet.spawnPet(player, xi.petId.AUTOMATON)
+    xi.pet.spawnPet(player, framePetIds[player:getAutomatonFrame()])
     local pet = player:getPet()
 
     if pet then

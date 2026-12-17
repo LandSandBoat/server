@@ -99,7 +99,7 @@ auto CPetSkillState::init() -> StateErrorOr<void>
 
         // Wyverns immediately emit a skill interrupt packet.
         // This looks like a hack but is retail accurate.
-        if (m_PEntity->petID() == PETID_WYVERN && m_PEntity->getMod(xi::Mod::WYVERN_SHOW_READYING) == 0)
+        if (m_PEntity->getPetType() == xi::PetType::Wyvern && m_PEntity->getMod(xi::Mod::WYVERN_SHOW_READYING) == 0)
         {
             ActionInterrupts::WyvernSkillReady(m_PEntity);
         }
@@ -154,7 +154,18 @@ auto CPetSkillState::Update(const timer::time_point tick) -> bool
             m_skillSuccess = true;
             m_PEntity->loc.zone->PushPacket(m_PEntity, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_BATTLE2>(action));
         }
-        m_finishTime = tick + m_PSkill->getAnimationTime();
+
+        const auto animationLock = [&]() -> timer::duration
+        {
+            if (action.targets.empty() || action.targets.front().results.empty())
+            {
+                return battleutils::GetAnimationLock(m_PSkill->getSkillFinishCategory(), std::to_underlying(m_PSkill->getAnimationID())).value_or(0ms);
+            }
+
+            return battleutils::GetAnimationLock(action.actiontype, std::to_underlying(action.targets.front().results.front().animation)).value_or(0ms);
+        }();
+
+        m_finishTime = tick + animationLock;
         Complete();
     }
 
@@ -186,7 +197,7 @@ auto CPetSkillState::Update(const timer::time_point tick) -> bool
                 PSummoner->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::AvatarsFavor)->SetPower(std::max<uint16>(power, 11));
             }
 
-            if (PTarget && m_PEntity->getPetType() == PET_TYPE::AVATAR && (m_PEntity->petID() != PETID_ALEXANDER && m_PEntity->petID() != PETID_ATOMOS))
+            if (PTarget && m_PEntity->getPetType() == xi::PetType::Avatar && m_PEntity->petID() != xi::PetId::Alexander && m_PEntity->petID() != xi::PetId::Atomos)
             {
                 auto* PBattleTarget = dynamic_cast<CBattleEntity*>(PTarget);
                 if (PBattleTarget &&

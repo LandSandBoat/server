@@ -22,21 +22,11 @@
 #pragma once
 
 #include "common/macros.h"
+#include "data/enums/pet_id.h"
+#include "data/enums/pet_type.h"
 #include "mob_entity.h"
 
 class CPetSkillState;
-
-enum class PET_TYPE : uint8
-{
-    AVATAR             = 0,
-    WYVERN             = 1,
-    JUG_PET            = 2,
-    CHARMED_MOB        = 3,
-    AUTOMATON          = 4,
-    ADVENTURING_FELLOW = 5,
-    CHOCOBO            = 6,
-    LUOPAN             = 7,
-};
 
 enum class WYVERN_TYPE : uint8
 {
@@ -49,19 +39,21 @@ enum class WYVERN_TYPE : uint8
 class CPetEntity : public CMobEntity
 {
 public:
-    CPetEntity(PET_TYPE petType, uint32 petID);
+    CPetEntity(xi::PetType petType, xi::PetId petID);
     ~CPetEntity() override;
 
     DISALLOW_COPY_AND_MOVE(CPetEntity);
 
-    auto petID() const -> uint32;
-    auto getPetType() const -> PET_TYPE;
+    auto petID() const -> xi::PetId;
+    auto getPetType() const -> xi::PetType;
     auto getSpawnLevel() const -> uint8;
     void setSpawnLevel(uint8 level);
     auto getJugSpawnTime() -> timer::time_point;  // initial spawn time of this pet if it's a jug pet
     auto getJugDuration() -> timer::duration;     // duration of this jug pet in seconds
     void setJugDuration(timer::duration seconds); // sets the duration of this jug pet in seconds
     auto isBstPet() const -> bool;
+    auto isAvatar() const -> bool;          // elemental spirits are not avatars
+    auto isTemporaryAvatar() const -> bool; // Alexander, Odin and Atomos
     auto GetScriptName() const -> std::string;
     auto getWyvernType() -> WYVERN_TYPE;
 
@@ -83,8 +75,8 @@ public:
     auto CanAttack(CBattleEntity* PTarget, std::unique_ptr<CBasicPacket>& errMsg) -> bool override;
 
 private:
-    uint32            petID_;
-    PET_TYPE          m_PetType;      // the type of pet e.g. avatar/wyvern/jugpet etc
+    xi::PetId         petID_;
+    xi::PetType       m_PetType;      // the type of pet e.g. avatar/wyvern/jugpet etc
     uint8             m_spawnLevel;   // The level the pet was spawned at
     timer::time_point m_jugSpawnTime; // original spawn time of a jug pet
     timer::duration   m_jugDuration;  // Time before the jug is despawned after being called

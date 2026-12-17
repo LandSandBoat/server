@@ -90,7 +90,7 @@ TEST_CASE("mob_skills: skills read from data/mob_skills.yaml with defaults", "[d
     CHECK(antidote.Target == (xi::TargetType::Self | xi::TargetType::PlayerParty));
 
     CHECK(findSkill(mobSkills, xi::MobSkill::GrimHalo).Knockback == Knockback::Level2);
-    CHECK(findSkill(mobSkills, xi::MobSkill::ArmorPiercerAutomaton).Param == 245);
+    CHECK(findSkill(mobSkills, xi::MobSkill::SpiritAbsorptionGorger).Param == 150);
 }
 
 TEST_CASE("mob_skills: a cone takes its range from the cone distance", "[data][mobskill]")

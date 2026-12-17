@@ -27,148 +27,20 @@
 #include "data/enums/damage_type.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/mob_spell_list.h"
+#include "data/enums/pet_id.h"
+#include "data/enums/pet_skill.h"
+#include "data/enums/pet_type.h"
 #include "data/enums/skill_type.h"
 #include "modifier.h"
 
+#include <map>
 #include <string>
-
-enum PETID
-{
-    PETID_FIRESPIRIT             = 0,
-    PETID_ICESPIRIT              = 1,
-    PETID_AIRSPIRIT              = 2,
-    PETID_EARTHSPIRIT            = 3,
-    PETID_THUNDERSPIRIT          = 4,
-    PETID_WATERSPIRIT            = 5,
-    PETID_LIGHTSPIRIT            = 6,
-    PETID_DARKSPIRIT             = 7,
-    PETID_CARBUNCLE              = 8,
-    PETID_FENRIR                 = 9,
-    PETID_IFRIT                  = 10,
-    PETID_TITAN                  = 11,
-    PETID_LEVIATHAN              = 12,
-    PETID_GARUDA                 = 13,
-    PETID_SHIVA                  = 14,
-    PETID_RAMUH                  = 15,
-    PETID_DIABOLOS               = 16,
-    PETID_ALEXANDER              = 17,
-    PETID_ODIN                   = 18,
-    PETID_ATOMOS                 = 19,
-    PETID_CAIT_SITH              = 20,
-    PETID_SHEEP_FAMILIAR         = 21,
-    PETID_HARE_FAMILIAR          = 22,
-    PETID_CRAB_FAMILIAR          = 23,
-    PETID_COURIER_CARRIE         = 24,
-    PETID_HOMUNCULUS             = 25,
-    PETID_FLYTRAP_FAMILIAR       = 26,
-    PETID_TIGER_FAMILIAR         = 27,
-    PETID_FLOWERPOT_BILL         = 28,
-    PETID_EFT_FAMILIAR           = 29,
-    PETID_LIZARD_FAMILIAR        = 30,
-    PETID_MAYFLY_FAMILIAR        = 31,
-    PETID_FUNGUAR_FAMILIAR       = 32,
-    PETID_BEETLE_FAMILIAR        = 33,
-    PETID_ANTLION_FAMILIAR       = 34,
-    PETID_MITE_FAMILIAR          = 35,
-    PETID_LULLABY_MELODIA        = 36,
-    PETID_KEENEARED_STEFFI       = 37,
-    PETID_FLOWERPOT_BEN          = 38,
-    PETID_SABER_SIRAVARDE        = 39,
-    PETID_COLDBLOOD_COMO         = 40,
-    PETID_SHELLBUSTER_OROB       = 41,
-    PETID_VORACIOUS_AUDREY       = 42,
-    PETID_AMBUSHER_ALLIE         = 43,
-    PETID_LIFEDRINKER_LARS       = 44,
-    PETID_PANZER_GALAHAD         = 45,
-    PETID_CHOPSUEY_CHUCKY        = 46,
-    PETID_AMIGO_SABOTENDER       = 47,
-    PETID_WYVERN                 = 48,
-    PETID_CRAFTY_CLYVONNE        = 49,
-    PETID_BLOODCLAW_SHASRA       = 50,
-    PETID_LUCKY_LULUSH           = 51,
-    PETID_FATSO_FARGANN          = 52,
-    PETID_DISCREET_LOUISE        = 53,
-    PETID_SWIFT_SIEGHARD         = 54,
-    PETID_DIPPER_YULY            = 55,
-    PETID_FLOWERPOT_MERLE        = 56,
-    PETID_NURSERY_NAZUNA         = 57,
-    PETID_MAILBUSTER_CETAS       = 58,
-    PETID_AUDACIOUS_ANNA         = 59,
-    PETID_PRESTO_JULIO           = 60,
-    PETID_BUGEYED_BRONCHA        = 61,
-    PETID_GOOEY_GERARD           = 62,
-    PETID_GOREFANG_HOBS          = 63,
-    PETID_FAITHFUL_FALCOR        = 64,
-    PETID_CRUDE_RAPHIE           = 65,
-    PETID_DAPPER_MAC             = 66,
-    PETID_SLIPPERY_SILAS         = 67,
-    PETID_TURBID_TOLOI           = 68,
-    PETID_HARLEQUINFRAME         = 69,
-    PETID_VALOREDGEFRAME         = 70,
-    PETID_SHARPSHOTFRAME         = 71,
-    PETID_STORMWAKERFRAME        = 72,
-    PETID_ADVENTURING_FELLOW     = 73,
-    PETID_CHOCOBO                = 74,
-    PETID_LUOPAN                 = 75,
-    PETID_SIREN                  = 76,
-    PETID_SWEET_CAROLINE         = 77,
-    PETID_AMIABLE_ROCHE          = 78,
-    PETID_HEADBREAKER_KEN        = 79,
-    PETID_ANKLEBITER_JEDD        = 80,
-    PETID_CURSED_ANNABELLE       = 81,
-    PETID_BRAINY_WALUIS          = 82,
-    PETID_SLIME_FAMILIAR         = 83,
-    PETID_SULTRY_PATRICE         = 84,
-    PETID_GENEROUS_ARTHUR        = 85,
-    PETID_REDOLENT_CANDI         = 86,
-    PETID_ALLURING_HONEY         = 87,
-    PETID_LYNX_FAMILIAR          = 88,
-    PETID_VIVACIOUS_GASTON       = 89,
-    PETID_CARING_KIYOMARU        = 90,
-    PETID_VIVACIOUS_VICKIE       = 91,
-    PETID_SUSPICIOUS_ALICE       = 92,
-    PETID_SURGING_STORM          = 93,
-    PETID_SUBMERGED_IYO          = 94,
-    PETID_WARLIKE_PATRICK        = 95,
-    PETID_RHYMING_SHIZUNA        = 96,
-    PETID_BLACKBEARD_RANDY       = 97,
-    PETID_THREESTAR_LYNN         = 98,
-    PETID_HURLER_PERCIVAL        = 99,
-    PETID_ACUEX_FAMILIAR         = 100,
-    PETID_FLUFFY_BREDO           = 101,
-    PETID_WEEVIL_FAMILIAR        = 102,
-    PETID_STALWART_ANGELINA      = 103,
-    PETID_FLEET_REINHARD         = 104,
-    PETID_SHARPWIT_HERMES        = 105,
-    PETID_PORTER_CRAB_FAMILIAR   = 106,
-    PETID_JOVIAL_EDWIN           = 107,
-    PETID_ATTENTIVE_IBUKI        = 108,
-    PETID_SWOOPING_ZHIVAGO       = 109,
-    PETID_SUNBURST_MALFIK        = 110,
-    PETID_AGED_ANGUS             = 111,
-    PETID_SCISSORLEG_XERIN       = 112,
-    PETID_BOUNCING_BERTHA        = 113,
-    PETID_SPIDER_FAMILIAR        = 114,
-    PETID_GUSSY_HACHIROBE        = 115,
-    PETID_COLIBRI_FAMILIAR       = 116,
-    PETID_CHORAL_LEERA           = 117,
-    PETID_DROOPY_DORTWIN         = 118,
-    PETID_PONDERING_PETER        = 119,
-    PETID_HERALD_HENRY           = 120,
-    PETID_HIPPOGRYPH_FAMILIAR    = 121,
-    PETID_DARING_ROLAND          = 122,
-    PETID_MOSQUITO_FAMILIAR      = 123,
-    PETID_LEFT_HANDED_YOKO       = 124,
-    PETID_BRAVE_HERO_GLENN       = 125,
-    PETID_YELLOW_BEETLE_FAMILIAR = 126,
-    PETID_ENERGIZED_SEFINA       = 127,
-
-    MAX_PETID = 128,
-};
+#include <vector>
 
 struct Pet_t
 {
-    uint16        PetID; // ID in pet_list.sql
+    xi::PetId     id;
+    xi::PetType   type;
     look_t        look;
     std::string   name;
     xi::Ecosystem EcoSystem;
@@ -205,10 +77,11 @@ struct Pet_t
     uint8 evaRank;
     uint8 accRank;
 
-    uint16 m_MobSkillList;
+    uint16                        m_MobSkillList;
+    std::vector<xi::PetSkill>     skills;
+    std::map<uint16, std::string> names; // names a player can give it, keyed by the client name id
 
     // magic stuff
-    bool             hasSpellScript;
     xi::MobSpellList spellList;
 
     // resists
@@ -249,7 +122,8 @@ struct Pet_t
     int8 gravity_res_rank;
 
     Pet_t()
-    : PetID(0)
+    : id(xi::PetId::FireSpirit)
+    , type(xi::PetType::Avatar)
     , EcoSystem(xi::Ecosystem::Unclassified)
     , minLevel(-1)
     , maxLevel(99)
@@ -277,7 +151,6 @@ struct Pet_t
     , evaRank(0)
     , accRank(0)
     , m_MobSkillList(0)
-    , hasSpellScript(false)
     , spellList(xi::MobSpellList::None)
     , slash_sdt(0)
     , pierce_sdt(0)
@@ -322,17 +195,17 @@ namespace petutils
 
 void LoadPetList();
 void FreePetList();
+auto GetPetName(xi::PetId petId, uint16 nameId) -> std::string;
 
-void SpawnPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone);
-void SpawnMobPet(CBattleEntity* PMaster, uint32 PetID, bool preserveName = false);
+void SpawnPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone);
+void SpawnMobPet(CBattleEntity* PMaster, xi::PetId petId, bool preserveName = false);
 void DetachPet(CBattleEntity* PMaster);
 void DespawnPet(CBattleEntity* PMaster);
 void DespawnPetAboveLevelSync(CBattleEntity* PMaster, uint8 syncLevel);
 void AttackTarget(CBattleEntity* PMaster, CBattleEntity* PTarget);
 void RetreatToMaster(CBattleEntity* PMaster);
-auto PerpetuationCost(uint32 id, uint8 level) -> int16;
 void ExtendCharm(CBattleEntity* PPet, uint16 minSeconds, uint16 maxSeconds);
-void LoadPet(CBattleEntity* PMaster, uint32 PetID, bool spawningFromZone);
+void LoadPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone);
 
 void CalculateAvatarStats(CBattleEntity* PMaster, CPetEntity* PPet);
 void CalculateWyvernStats(CBattleEntity* PMaster, CPetEntity* PPet);
@@ -346,6 +219,6 @@ void SetupPetWithMaster(CBattleEntity* PMaster, CPetEntity* PPet);
 auto CheckPetModType(CBattleEntity* PPet, PetModType petmod) -> bool;
 auto IsTandemActive(CBattleEntity* PAttacker) -> bool;
 
-auto GetPetInfo(uint32 PetID) -> Pet_t*;
+auto GetPetInfo(xi::PetId petId) -> Pet_t*;
 
 }; // namespace petutils

@@ -1,0 +1,269 @@
+# Pet skills before the Rhapsodies of Vana'diel updates.
+#
+# Ward blood pacts reached 10 yalms instead of 14 until the March 2015 update.
+# Capture needed
+# https://forum.square-enix.com/ffxi/threads/46531-Mar-26-2015-%28JST%29-Version-Update
+#
+# Blood pacts took 3 seconds to ready.
+# https://wiki.ffo.jp/html/32936.html
+#
+# Jug pets took longer to ready their moves until the January 2020 update.
+# https://wiki.ffo.jp/html/38465.html
+
+pets:
+  carbuncle:
+    skills:
+      healing_ruby:    {prepare_time: 3}
+      poison_nails:    {prepare_time: 3}
+      shining_ruby:    {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      glittering_ruby: {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      meteorite:       {prepare_time: 3}
+      healing_ruby_ii: {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      searing_light:   {prepare_time: 3}
+      soothing_ruby:   {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+  fenrir:
+    skills:
+      moonlit_charge:  {prepare_time: 3}
+      crescent_fang:   {prepare_time: 3}
+      lunar_cry:       {prepare_time: 3}
+      lunar_roar:      {prepare_time: 3}
+      ecliptic_growl:  {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      ecliptic_howl:   {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      eclipse_bite:    {prepare_time: 3}
+      howling_moon:    {prepare_time: 3}
+      heavenward_howl: {aoe: {sphere: {radius: 10}}}
+  ifrit:
+    skills:
+      punch:          {prepare_time: 3}
+      fire_ii:        {prepare_time: 3}
+      burning_strike: {prepare_time: 3}
+      double_punch:   {prepare_time: 3}
+      crimson_howl:   {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      fire_iv:        {prepare_time: 3}
+      flaming_crush:  {prepare_time: 3}
+      meteor_strike:  {prepare_time: 3}
+      inferno:        {prepare_time: 3}
+      inferno_howl:   {aoe: {sphere: {radius: 10}}}
+  titan:
+    skills:
+      rock_throw:      {prepare_time: 3}
+      stone_ii:        {prepare_time: 3}
+      rock_buster:     {prepare_time: 3}
+      megalith_throw:  {prepare_time: 3}
+      earthen_ward:    {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      stone_iv:        {prepare_time: 3}
+      mountain_buster: {prepare_time: 3}
+      geocrush:        {prepare_time: 3}
+      earthen_fury:    {prepare_time: 3}
+  leviathan:
+    skills:
+      barracuda_dive:   {prepare_time: 3}
+      water_ii:         {prepare_time: 3}
+      tail_whip:        {prepare_time: 3}
+      spring_water:     {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      slowga:           {prepare_time: 3}
+      water_iv:         {prepare_time: 3}
+      spinning_dive:    {prepare_time: 3}
+      grand_fall:       {prepare_time: 3}
+      tidal_wave:       {prepare_time: 3}
+      soothing_current: {aoe: {sphere: {radius: 10}}}
+  garuda:
+    skills:
+      claw:            {prepare_time: 3}
+      aero_ii:         {prepare_time: 3}
+      whispering_wind: {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      hastega:         {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      aerial_armor:    {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      aero_iv:         {prepare_time: 3}
+      predator_claws:  {prepare_time: 3}
+      wind_blade:      {prepare_time: 3}
+      aerial_blast:    {prepare_time: 3}
+      fleet_wind:      {aoe: {sphere: {radius: 10}}}
+      hastega_ii:      {aoe: {sphere: {radius: 10}}}
+  shiva:
+    skills:
+      axe_kick:         {prepare_time: 3}
+      blizzard_ii:      {prepare_time: 3}
+      frost_armor:      {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      sleepga:          {prepare_time: 3}
+      double_slap:      {prepare_time: 3}
+      blizzard_iv:      {prepare_time: 3}
+      rush:             {prepare_time: 3}
+      heavenly_strike:  {prepare_time: 3}
+      diamond_dust:     {prepare_time: 3}
+      crystal_blessing: {aoe: {sphere: {radius: 10}}}
+  ramuh:
+    skills:
+      shock_strike:    {prepare_time: 3}
+      thunder_ii:      {prepare_time: 3}
+      rolling_thunder: {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      thunderspark:    {prepare_time: 3}
+      lightning_armor: {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      thunder_iv:      {prepare_time: 3}
+      chaotic_strike:  {prepare_time: 3}
+      thunderstorm:    {prepare_time: 3}
+      judgment_bolt:   {prepare_time: 3}
+  diabolos:
+    skills:
+      camisado:        {prepare_time: 3}
+      somnolence:      {prepare_time: 3}
+      nightmare:       {prepare_time: 3}
+      ultimate_terror: {prepare_time: 3}
+      noctoshield:     {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      dream_shroud:    {aoe: {sphere: {radius: 10}}, prepare_time: 3}
+      nether_blast:    {prepare_time: 3}
+      ruinous_omen:    {prepare_time: 3}
+  sheep:
+    skills:
+      lamb_chop:    {prepare_time: 0.5}
+      rage:         {prepare_time: 0.2}
+      sheep_charge: {prepare_time: 0.5}
+      sheep_song:   {prepare_time:   1}
+  hare:
+    skills:
+      foot_kick:   {prepare_time: 0.2}
+      dust_cloud:  {prepare_time: 0.2}
+      whirl_claws: {prepare_time: 0.2}
+      wild_carrot: {prepare_time:   3}
+  crab:
+    skills:
+      bubble_shower:  {prepare_time: 2}
+      bubble_curtain: {prepare_time: 1}
+      big_scissors:   {prepare_time: 1}
+      scissor_guard:  {prepare_time: 1}
+      metallic_body:  {prepare_time: 1}
+  mandragora:
+    skills:
+      head_butt:    {prepare_time: 0.8}
+      dream_flower: {prepare_time: 1.2}
+      wild_oats:    {prepare_time: 0.8}
+      leaf_dagger:  {prepare_time: 1.2}
+      scream:       {prepare_time: 0.8}
+  flytrap:
+    skills:
+      soporific:    {prepare_time: 1.5}
+      gloeosuccus:  {prepare_time: 1.5}
+      palsy_pollen: {prepare_time: 1.5}
+  tiger:
+    skills:
+      roar:            {prepare_time:   1}
+      razor_fang:      {prepare_time:   1}
+      claw_cyclone:    {prepare_time:   1}
+      crossthrash:     {prepare_time: 1.5}
+      predatory_glare: {prepare_time:   1}
+  eft:
+    skills:
+      geist_wall:    {prepare_time: 1}
+      numbing_noise: {prepare_time: 1}
+      nimble_snap:   {prepare_time: 1}
+      cyclotail:     {prepare_time: 1}
+      toxic_spit:    {prepare_time: 1}
+  lizard:
+    skills:
+      tail_blow:   {prepare_time: 1}
+      fireball:    {prepare_time: 1}
+      blockhead:   {prepare_time: 1}
+      brain_crush: {prepare_time: 1}
+      infrasonics: {prepare_time: 1}
+      secretion:   {prepare_time: 1}
+  fly:
+    skills:
+      cursed_sphere: {prepare_time: 1}
+      venom:         {prepare_time: 1}
+      somersault:    {prepare_time: 1}
+  funguar:
+    skills:
+      frogkick:     {prepare_time: 1.5}
+      spore:        {prepare_time: 1.5}
+      queasyshroom: {prepare_time: 1.5}
+      numbshroom:   {prepare_time: 1.5}
+      shakeshroom:  {prepare_time: 1.5}
+      silence_gas:  {prepare_time: 1.5}
+      dark_spore:   {prepare_time: 1.5}
+  beetle:
+    skills:
+      hi_freq_field: {prepare_time: 1}
+      rhino_attack:  {prepare_time: 1}
+      rhino_guard:   {prepare_time: 1}
+      spoil:         {prepare_time: 1}
+  antlion:
+    skills:
+      sandblast:       {prepare_time: 1}
+      sandpit:         {prepare_time: 1}
+      venom_spray:     {prepare_time: 1}
+      mandibular_bite: {prepare_time: 1}
+  diremite:
+    skills:
+      double_claw:     {prepare_time: 0.8}
+      grapple:         {prepare_time: 1.5}
+      spinning_top:    {prepare_time: 0.8}
+      filamented_hold: {prepare_time: 1.5}
+  cactuar:
+    skills:
+      needleshot:     {prepare_time: 1}
+      random_needles: {prepare_time: 2}
+  coeurl:
+    skills:
+      chaotic_eye: {prepare_time: 1}
+      blaster:     {prepare_time: 1}
+  lynx:
+    skills:
+      charged_whisker: {prepare_time: 2}
+  snow_hare:
+    skills:
+      snow_cloud: {prepare_time: 0.2}
+  leech:
+    skills:
+      suction:      {prepare_time: 1}
+      drainkiss:    {prepare_time: 1}
+      acid_mist:    {prepare_time: 1}
+      tp_drainkiss: {prepare_time: 1}
+  raptor:
+    skills:
+      scythe_tail: {prepare_time: 1}
+      ripper_fang: {prepare_time: 1}
+      chomp_rush:  {prepare_time: 1}
+  ladybug:
+    skills:
+      sudden_lunge:   {prepare_time: 1.8}
+      spiral_spin:    {prepare_time:   1}
+      noisome_powder: {prepare_time:   1}
+  slug:
+    skills:
+      purulent_ooze:  {prepare_time: 1}
+      corrosive_ooze: {prepare_time: 1}
+  hippogryph:
+    skills:
+      back_heel:     {prepare_time: 1.5}
+      jettatura:     {prepare_time: 1.5}
+      choke_breath:  {prepare_time: 1.5}
+      fantod:        {prepare_time: 1.5}
+      hoof_volley:   {prepare_time: 1.5}
+      nihility_song: {prepare_time: 1.5}
+  adamantoise:
+    skills:
+      tortoise_stomp: {prepare_time: 1.5}
+      harden_shell:   {prepare_time: 1.5}
+      aqua_breath:    {prepare_time: 1.5}
+  apkallu:
+    skills:
+      wing_slap:  {prepare_time: 1.5}
+      beak_lunge: {prepare_time: 1.5}
+  pugil:
+    skills:
+      intimidate:  {prepare_time:   1}
+      recoil_dive: {prepare_time: 1.5}
+      water_wall:  {prepare_time:   1}
+  slime:
+    skills:
+      fluid_toss:   {prepare_time: 1}
+      fluid_spread: {prepare_time: 1}
+      digest:       {prepare_time: 1}
+  spider:
+    skills:
+      sickle_slash: {prepare_time: 1.5}
+      acid_spray:   {prepare_time: 1.5}
+      spider_web:   {prepare_time: 1.5}
+  colibri:
+    skills:
+      pecking_flurry: {prepare_time: 1.5}

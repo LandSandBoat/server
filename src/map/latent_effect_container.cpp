@@ -35,6 +35,8 @@
 
 #include "time_server.h"
 
+#include <algorithm>
+
 CLatentEffectContainer::CLatentEffectContainer(CCharEntity* PEntity)
 : m_POwner(PEntity)
 {
@@ -804,7 +806,7 @@ auto CLatentEffectContainer::ProcessLatentEffect(CLatentEffect& latentEffect, bo
             break;
         case xi::Latent::PetId:
             expression =
-                m_POwner->PPet != nullptr && m_POwner->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(m_POwner->PPet)->petID() == latentEffect.GetConditionsValue();
+                m_POwner->PPet != nullptr && m_POwner->PPet->objtype == TYPE_PET && std::to_underlying(static_cast<CPetEntity*>(m_POwner->PPet)->petID()) == latentEffect.GetConditionsValue();
             break;
         case xi::Latent::WeaponDrawn:
             expression = m_POwner->animation == xi::Animation::Attack;
@@ -900,34 +902,29 @@ auto CLatentEffectContainer::ProcessLatentEffect(CLatentEffect& latentEffect, bo
             break;
         }
         case xi::Latent::AvatarInParty:
+        {
+            const auto hasAvatar = [&](const CBattleEntity* PMember) -> bool
+            {
+                const auto* PPet = dynamic_cast<const CPetEntity*>(PMember->PPet);
+                if (PPet == nullptr || PPet->isDead() || PPet->getPetType() != xi::PetType::Avatar)
+                {
+                    return false;
+                }
+
+                return latentEffect.GetConditionsValue() == 21 || // any avatar
+                       latentEffect.GetConditionsValue() == std::to_underlying(PPet->petID());
+            };
+
             if (m_POwner->PParty != nullptr)
             {
-                for (auto* member : m_POwner->PParty->members)
-                {
-                    if (member->PPet != nullptr && member->PPet->objtype == TYPE_PET)
-                    {
-                        auto* PPet = static_cast<CPetEntity*>(member->PPet);
-                        if (
-                            !PPet->isDead() && PPet->petID() < 21 && // is a live avatar
-                            (PPet->petID() == latentEffect.GetConditionsValue() || latentEffect.GetConditionsValue() == 21))
-                        {
-                            expression = true;
-                            break;
-                        }
-                    }
-                }
+                expression = std::ranges::any_of(m_POwner->PParty->members, hasAvatar);
             }
-            else if (m_POwner->PParty == nullptr && m_POwner->PPet != nullptr)
+            else
             {
-                auto* PPet = static_cast<CPetEntity*>(m_POwner->PPet);
-                if (
-                    !PPet->isDead() && PPet->petID() < 21 && // is a live avatar
-                    (PPet->petID() == latentEffect.GetConditionsValue() || latentEffect.GetConditionsValue() == 21))
-                {
-                    expression = true;
-                }
+                expression = hasAvatar(m_POwner);
             }
             break;
+        }
         case xi::Latent::JobInParty:
             if (m_POwner->PParty != nullptr)
             {

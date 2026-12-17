@@ -2119,9 +2119,9 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
 
                 if (!elementValid)
                 {
-                    ShowWarning("CStatusEffectContainer::TickRegen() - Pet %s (PetID %u) has invalid element %u for avatar perpetuation. Check pet_list.sql.",
+                    ShowWarning("CStatusEffectContainer::TickRegen() - Pet %s (PetID %u) has invalid element %u for avatar perpetuation. Check data/pets.yaml.",
                                 PPet->getName(),
-                                PPet->petID(),
+                                std::to_underlying(PPet->petID()),
                                 PPet->m_Element);
                 }
                 else
@@ -2137,7 +2137,7 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
                 bool weatherMatch = elementValid && (weather == weatherStrong[petElementIdx] || weather == static_cast<xi::Weather>(static_cast<uint16_t>(weatherStrong[petElementIdx]) + 1));
 
                 // Halve perpetuation cost before all regular reductions.
-                bool halfFromCarby   = PChar->getMod(xi::Mod::HALF_PERPETUATION_CARBUNCLE) != 0 && PPet->petID() == PETID_CARBUNCLE;
+                bool halfFromCarby   = PChar->getMod(xi::Mod::HALF_PERPETUATION_CARBUNCLE) != 0 && PPet->petID() == xi::PetId::Carbuncle;
                 bool halfFromDay     = PChar->getMod(xi::Mod::HALF_PERPETUATION_DAY) != 0 && dayMatch;
                 bool halfFromWeather = PChar->getMod(xi::Mod::HALF_PERPETUATION_WEATHER) != 0 && weatherMatch;
 
@@ -2168,8 +2168,7 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
                 }
 
                 // Avatar's Favor multiplier after all regular reductions.
-                if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AvatarsFavor) &&
-                    ((PPet->petID() >= PETID_CARBUNCLE && PPet->petID() <= PETID_CAIT_SITH) || PPet->petID() == PETID_SIREN))
+                if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AvatarsFavor) && PPet->isAvatar())
                 {
                     perpetuationCost = static_cast<int16>(perpetuationCost * 1.2); // Confirmed it's floored.
                 }
@@ -2190,7 +2189,7 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
             if (m_POwner->health.mp == 0 && m_POwner->PPet != nullptr && m_POwner->PPet->objtype == TYPE_PET)
             {
                 CPetEntity* PPet = static_cast<CPetEntity*>(m_POwner->PPet);
-                if (PPet->getPetType() == PET_TYPE::AVATAR)
+                if (PPet->getPetType() == xi::PetType::Avatar)
                 {
                     petutils::DespawnPet(m_POwner);
                 }

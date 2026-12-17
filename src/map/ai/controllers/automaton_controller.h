@@ -23,11 +23,14 @@
 
 #include <common/types/maybe.h>
 
+#include "data/datasets/pets/dataset.h"
 #include "entities/automaton_entity.h"
 
 #include "pet_controller.h"
 #include "spell.h"
 #include "status_effect.h"
+
+#include <vector>
 
 struct CurrentManeuvers
 {
@@ -39,21 +42,6 @@ struct CurrentManeuvers
     int water{ 0 };
     int light{ 0 };
     int dark{ 0 };
-};
-
-struct AutomatonAbility
-{
-    uint8  requiredFrame = 0;
-    uint16 skillLevel    = 0;
-};
-
-struct AutomatonSpell
-{
-    uint16                        skilllevel{ 0 };
-    uint8                         heads{ 0 };
-    xi::StatusEffect              enfeeble{ xi::StatusEffect::Ko };
-    xi::Immunity                  immunity{ xi::Immunity::None };
-    std::vector<xi::StatusEffect> removes;
 };
 
 class CAutomatonEntity;
@@ -116,10 +104,10 @@ private:
 namespace automaton
 {
 
-void LoadAutomatonSpellList();
+void LoadAutomatonData();
+auto GetWeaponSkills() -> const std::vector<xi::data::AutomatonWeaponSkillData>&;
 auto CanUseSpell(CAutomatonEntity* PCaster, xi::Spell spellid) -> bool;
 auto CanUseEnfeeble(CBattleEntity* PTarget, xi::Spell spell) -> bool;
 auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<xi::Spell>;
-void LoadAutomatonAbilities();
 
 }; // namespace automaton

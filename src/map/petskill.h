@@ -24,6 +24,7 @@
 #include "ability.h"
 #include "common/cbasetypes.h"
 #include "common/mmo.h"
+#include "data/enums/mob_skill_flag.h"
 #include "data/enums/target_type.h"
 #include "enums/action/knockback.h"
 
@@ -46,8 +47,6 @@ public:
     auto getMobSkillID() const -> uint16;
     auto getAoe() const -> uint8;
     auto getDistance() const -> float;
-    auto getFlag() const -> uint8;
-    auto getAnimationTime() const -> timer::duration;
     auto getActivationTime() const -> timer::duration;
     auto getMsg() const -> xi::MsgBasic;
     auto getSkillFinishCategory() const -> xi::ActionCategory;
@@ -76,8 +75,7 @@ public:
     void setAoe(uint8 aoe);
     void setRadius(uint8 radius);
     void setDistance(float distance);
-    void setFlag(uint8 flag);
-    void setAnimationTime(timer::duration AnimationTime);
+    void setFlag(xi::MobSkillFlag flag);
     void setActivationTime(timer::duration ActivationTime);
     void setMsg(xi::MsgBasic msg);
     void setSkillFinishCategory(uint8 category);
@@ -100,26 +98,25 @@ public:
     void setName(const std::string& name);
 
 private:
-    uint16          m_ID;
-    uint16          m_AnimID;     // animation id
-    uint16          m_MobSkillID; // mobskill id for jug petskill packet to use instead of JA ability ID
-    std::string     m_name;
-    uint8           m_Aoe;
-    uint8           m_Radius{ 0 };
-    float           m_Distance;
-    timer::duration m_AnimationTime;  // how long the tp animation lasts
-    timer::duration m_ActivationTime; // how long the pet prepares the tp move for
-    xi::TargetType  m_ValidTarget;
-    xi::MsgBasic    m_Message; // message param, scripters can edit this depending on self/resist/etc.
-    uint8           m_Flag;
-    int16           m_Param;
-    uint8           m_SkillFinishCategory;
-    uint8           m_knockback;         // knockback value (0-7)
-    uint8           m_primarySkillchain; // weaponskill ID of skillchain properties
-    uint8           m_secondarySkillchain;
-    uint8           m_tertiarySkillchain;
-    xi::AttackType  m_attackType{ xi::AttackType::None };
-    bool            m_isCritical{ false };
+    uint16           m_ID;
+    uint16           m_AnimID;     // animation id
+    uint16           m_MobSkillID; // mobskill id for jug petskill packet to use instead of JA ability ID
+    std::string      m_name;
+    uint8            m_Aoe;
+    uint8            m_Radius{ 0 };
+    float            m_Distance;
+    timer::duration  m_ActivationTime; // how long the pet prepares the tp move for
+    xi::TargetType   m_ValidTarget;
+    xi::MsgBasic     m_Message; // message param, scripters can edit this depending on self/resist/etc.
+    xi::MobSkillFlag m_Flag;
+    int16            m_Param;
+    uint8            m_SkillFinishCategory;
+    uint8            m_knockback;         // knockback value (0-7)
+    uint8            m_primarySkillchain; // weaponskill ID of skillchain properties
+    uint8            m_secondarySkillchain;
+    uint8            m_tertiarySkillchain;
+    xi::AttackType   m_attackType{ xi::AttackType::None };
+    bool             m_isCritical{ false };
 
     int16  m_TP;  // the tp at the time of finish readying (for scripts)
     int32  m_HP;  // HP at the time of using mob skill (for scripts)

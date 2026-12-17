@@ -1,0 +1,4771 @@
+# yaml-language-server: $schema=schemas/pets.schema.json
+#
+# Pets that share skills share a group.
+# A skill has the same id as the player ability that orders it.
+# When two groups use a skill, one defines it and the other lists it in shared_skills.
+
+meta:
+  enum:
+    - section: pets.*.pets
+      cpp:
+        underlying: uint8_t
+        class:      PetId
+      lua:
+        table: xi.petId
+
+    - section: pets.*.skills
+      cpp:
+        underlying: uint16_t
+        class:      PetSkill
+        none:       true
+
+# Times are in seconds. Ranges and radii are in yalms.
+
+pets:
+  # Summoner
+  elementals:
+    type: avatar
+    attributes:
+      jobs: [blm, rdm]
+      render:
+        hitbox: 8
+
+    pets:
+      fire_spirit:
+        id:          0
+        name:        FireSpirit
+        species:     fire_elemental
+        element:     fire
+        damage_type: slashing
+        spell_list:  firespirit
+        attributes:
+          render:
+            look: {type: standard, model: 8}
+
+      ice_spirit:
+        id:          1
+        name:        IceSpirit
+        species:     ice_elemental
+        element:     ice
+        damage_type: slashing
+        spell_list:  icespirit
+        attributes:
+          render:
+            look: {type: standard, model: 9}
+
+      air_spirit:
+        id:          2
+        name:        AirSpirit
+        species:     air_elemental
+        element:     wind
+        damage_type: slashing
+        spell_list:  airspirit
+        attributes:
+          render:
+            look: {type: standard, model: 10}
+
+      earth_spirit:
+        id:          3
+        name:        EarthSpirit
+        species:     earth_elemental
+        element:     earth
+        damage_type: slashing
+        spell_list:  earthspirit
+        attributes:
+          render:
+            look: {type: standard, model: 11}
+
+      thunder_spirit:
+        id:          4
+        name:        ThunderSpirit
+        species:     thunder_elemental
+        element:     thunder
+        damage_type: slashing
+        spell_list:  thunderspirit
+        attributes:
+          render:
+            look: {type: standard, model: 13}
+
+      water_spirit:
+        id:          5
+        name:        WaterSpirit
+        species:     water_elemental
+        element:     water
+        damage_type: slashing
+        spell_list:  waterspirit
+        attributes:
+          render:
+            look: {type: standard, model: 12}
+
+      light_spirit:
+        id:          6
+        name:        LightSpirit
+        species:     light_elemental
+        element:     light
+        damage_type: slashing
+        spell_list:  lightspirit
+        attributes:
+          jobs: [whm, whm]
+          render:
+            look: {type: standard, model: 14}
+
+      dark_spirit:
+        id:          7
+        name:        DarkSpirit
+        species:     dark_elemental
+        element:     dark
+        damage_type: slashing
+        spell_list:  darkspirit
+        attributes:
+          jobs: [drk, drk]
+          render:
+            look: {type: standard, model: 15}
+
+  carbuncle:
+    type:    avatar
+    species: carbuncle
+    attributes:
+      jobs: [whm, blm]
+      render:
+        look:        {type: standard, model: 16}
+        name_prefix: 32
+        hitbox:      8
+      combat:
+        delay: 320
+      resists:
+        dmg_physical:
+          slashing: 0
+          piercing: 0
+          blunt:    0
+        dmg_magic:
+          all: 0
+
+    pets:
+      carbuncle:
+        id:          8
+        name:        Carbuncle
+        element:     light
+        damage_type: slashing
+
+    skills:
+      healing_ruby:
+        id:        512
+        animation: 0
+        range:     20
+        target:    [self, player_party]
+        message:   ja_recovers_hp_2
+        flags:     [bloodpact_ward]
+
+      poison_nails:
+        id:         513
+        animation:  1
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [transfixion]
+
+      shining_ruby:
+        id:        514
+        animation: 2
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      glittering_ruby:
+        id:        515
+        animation: 3
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      meteorite:
+        id:        516
+        animation: 4
+        range:     5
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      healing_ruby_ii:
+        id:        517
+        animation: 5
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: ja_recovers_hp_2
+        flags:   [bloodpact_ward]
+
+      searing_light:
+        id:        518
+        animation:   6
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      holy_mist:
+        id:        519
+        animation: 7
+        range:     5
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      soothing_ruby:
+        id:        520
+        animation: 8
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: ja_no_effect_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      pacifying_ruby:
+        id:        773
+        animation: 9
+        range:     20
+        target:    [self, player_party]
+        message:   ja_no_effect_2
+        flags:     [no_tp_cost, bloodpact_ward]
+
+  fenrir:
+    type:    avatar
+    species: fenrir
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 17}
+        name_prefix: 32
+        hitbox:      25
+      combat:
+        delay: 280
+
+    pets:
+      fenrir:
+        id:          9
+        name:        Fenrir
+        element:     dark
+        damage_type: slashing
+
+    skills:
+      moonlit_charge:
+        id:         528
+        animation:  16
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [compression]
+
+      crescent_fang:
+        id:         529
+        animation:  17
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [transfixion]
+
+      lunar_cry:
+        id:        530
+        animation: 18
+        range:     12
+        message:   acc_eva_down
+        flags:     [no_tp_cost, bloodpact_ward]
+
+      lunar_roar:
+        id:        531
+        animation:  20
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        flags: [no_tp_cost, bloodpact_ward]
+
+      ecliptic_growl:
+        id:        532
+        animation: 19
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: status_boost
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      ecliptic_howl:
+        id:        533
+        animation: 22
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: acc_eva_boost
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      eclipse_bite:
+        id:         534
+        animation:  21
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [gravitation, scission]
+
+      howling_moon:
+        id:        536
+        animation:  24
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      lunar_bay:
+        id:        537
+        animation: 25
+        range:     5
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      heavenward_howl:
+        id:        538
+        animation: 26
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      impact:
+        id:        539
+        animation: 27
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+  ifrit:
+    type:    avatar
+    species: ifrit
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 18}
+        name_prefix: 32
+        hitbox:      30
+      combat:
+        delay: 320
+
+    pets:
+      ifrit:
+        id:          10
+        name:        Ifrit
+        element:     fire
+        damage_type: slashing
+
+    skills:
+      punch:
+        id:         544
+        animation:  32
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [liquefaction]
+
+      fire_ii:
+        id:        545
+        animation: 33
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      burning_strike:
+        id:         546
+        animation:  34
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [impaction]
+
+      double_punch:
+        id:         547
+        animation:  35
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [compression]
+
+      crimson_howl:
+        id:        548
+        animation: 36
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      fire_iv:
+        id:        549
+        animation: 37
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      flaming_crush:
+        id:         550
+        animation:  38
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [fusion, reverberation]
+
+      meteor_strike:
+        id:        551
+        animation: 39
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      inferno:
+        id:        552
+        animation:  40
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      inferno_howl:
+        id:        553
+        animation: 41
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      conflag_strike:
+        id:        554
+        animation: 42
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+  titan:
+    type:    avatar
+    species: titan
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 19}
+        name_prefix: 32
+        hitbox:      30
+      combat:
+        delay: 320
+
+    pets:
+      titan:
+        id:          11
+        name:        Titan
+        element:     earth
+        damage_type: slashing
+
+    skills:
+      rock_throw:
+        id:         560
+        animation:  48
+        range:      12
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [scission]
+
+      stone_ii:
+        id:        561
+        animation: 49
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      rock_buster:
+        id:         562
+        animation:  50
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [reverberation]
+
+      megalith_throw:
+        id:         563
+        animation:  51
+        range:      12
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [induration]
+
+      earthen_ward:
+        id:        564
+        animation: 52
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      stone_iv:
+        id:        565
+        animation: 53
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      mountain_buster:
+        id:         566
+        animation:  54
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [gravitation, induration]
+
+      geocrush:
+        id:        567
+        animation: 55
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      earthen_fury:
+        id:        568
+        animation:  56
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      earthen_armor:
+        id:        569
+        animation: 57
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      crag_throw:
+        id:         570
+        animation:  58
+        range:      12
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [gravitation, scission]
+
+  leviathan:
+    type:    avatar
+    species: leviathan
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 20}
+        name_prefix: 32
+        hitbox:      30
+      combat:
+        delay: 320
+
+    pets:
+      leviathan:
+        id:          12
+        name:        Leviathan
+        element:     water
+        damage_type: slashing
+
+    skills:
+      barracuda_dive:
+        id:         576
+        animation:  64
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [reverberation]
+
+      water_ii:
+        id:        577
+        animation: 65
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      tail_whip:
+        id:         578
+        animation:  66
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [detonation]
+
+      spring_water:
+        id:        579
+        animation: 67
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: ja_recovers_hp_2
+        flags:   [bloodpact_ward]
+
+      slowga:
+        id:        580
+        animation:  68
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: ja_receives_effect_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      water_iv:
+        id:        581
+        animation: 69
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      spinning_dive:
+        id:         582
+        animation:  70
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [distortion, detonation]
+
+      grand_fall:
+        id:        583
+        animation: 71
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      tidal_wave:
+        id:        584
+        animation:  72
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      tidal_roar:
+        id:        585
+        animation:  73
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: ja_receives_effect_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      soothing_current:
+        id:        586
+        animation: 74
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [bloodpact_ward]
+
+  garuda:
+    type:    avatar
+    species: garuda
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 21}
+        name_prefix: 32
+        hitbox:      20
+      combat:
+        delay: 320
+      resists:
+        rank_element:
+          fire:    6
+          ice:     0
+          thunder: 6
+          water:   6
+          light:   6
+          dark:    6
+        rank_status:
+          paralyze:    0
+          bind:        0
+          poison:      6
+          light_sleep: 6
+          dark_sleep:  6
+          blind:       6
+
+    pets:
+      garuda:
+        id:          13
+        name:        Garuda
+        element:     wind
+        damage_type: slashing
+
+    skills:
+      claw:
+        id:         592
+        animation:  80
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [detonation]
+
+      aero_ii:
+        id:        593
+        animation: 81
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      whispering_wind:
+        id:        594
+        animation: 82
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: ja_recovers_hp_2
+        flags:   [bloodpact_ward]
+
+      hastega:
+        id:        595
+        animation: 83
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      aerial_armor:
+        id:        596
+        animation: 84
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      aero_iv:
+        id:        597
+        animation: 85
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      predator_claws:
+        id:         598
+        animation:  86
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [fragmentation, scission]
+
+      wind_blade:
+        id:        599
+        animation: 87
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      aerial_blast:
+        id:        600
+        animation:  88
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      fleet_wind:
+        id:        601
+        animation: 89
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      hastega_ii:
+        id:        602
+        animation: 90
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+  shiva:
+    type:    avatar
+    species: shiva
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 22}
+        name_prefix: 32
+        hitbox:      20
+      combat:
+        delay: 320
+
+    pets:
+      shiva:
+        id:          14
+        name:        Shiva
+        element:     ice
+        damage_type: slashing
+
+    skills:
+      axe_kick:
+        id:         608
+        animation:  96
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [induration]
+
+      blizzard_ii:
+        id:        609
+        animation: 97
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      frost_armor:
+        id:        610
+        animation: 98
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      sleepga:
+        id:        611
+        animation:  99
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: ja_receives_effect_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      double_slap:
+        id:         612
+        animation:  100
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [scission]
+
+      blizzard_iv:
+        id:        613
+        animation: 101
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      rush:
+        id:         614
+        animation:  102
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [distortion, scission]
+
+      heavenly_strike:
+        id:        615
+        animation: 103
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      diamond_dust:
+        id:        616
+        animation: 104
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      diamond_storm:
+        id:        617
+        animation: 105
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: ja_receives_effect_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      crystal_blessing:
+        id:        618
+        animation: 106
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+  ramuh:
+    type:    avatar
+    species: ramuh
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 23}
+        name_prefix: 32
+        hitbox:      20
+      combat:
+        delay: 320
+
+    pets:
+      ramuh:
+        id:          15
+        name:        Ramuh
+        element:     thunder
+        damage_type: slashing
+
+    skills:
+      shock_strike:
+        id:         624
+        animation:  112
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [impaction]
+
+      thunder_ii:
+        id:        625
+        animation: 113
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      rolling_thunder:
+        id:        626
+        animation: 114
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      thunderspark:
+        id:        627
+        animation: 115
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [bloodpact_rage]
+
+      lightning_armor:
+        id:        628
+        animation: 116
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      thunder_iv:
+        id:        629
+        animation: 117
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      chaotic_strike:
+        id:         630
+        animation:  118
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [fragmentation, transfixion]
+
+      thunderstorm:
+        id:        631
+        animation: 119
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      judgment_bolt:
+        id:        632
+        animation: 120
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      shock_squall:
+        id:        633
+        animation: 121
+        range:      12
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: actor_uses_ability_target_status_645
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      volt_strike:
+        id:         634
+        animation:  122
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [fragmentation, scission]
+
+  diabolos:
+    type:    avatar
+    species: diabolos
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 25}
+        name_prefix: 32
+        hitbox:      20
+      combat:
+        delay: 280
+
+    pets:
+      diabolos:
+        id:          16
+        name:        Diabolos
+        element:     dark
+        damage_type: slashing
+
+    skills:
+      camisado:
+        id:         656
+        animation:  141
+        range:      10
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [compression]
+
+      somnolence:
+        id:        657
+        animation: 142
+        range:     5
+        message:   uses_ja_take_damage
+        flags:     [no_tp_cost, bloodpact_ward]
+
+      nightmare:
+        id:        658
+        animation: 146
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: acc_eva_boost
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      # No script yet
+      ultimate_terror:
+        id:        659
+        animation: 144
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: acc_eva_down
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      noctoshield:
+        id:        660
+        animation: 143
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: uses_ability_gains_effect
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      dream_shroud:
+        id:        661
+        animation: 145
+        range:     20
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: ja_receives_mab_mdb_2
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      nether_blast:
+        id:        662
+        animation: 148
+        range:     12
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      ruinous_omen:
+        id:        664
+        animation: 149
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      # No script yet
+      night_terror:
+        id:        665
+        animation: 153
+        range:     5
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      # No script yet
+      pavor_nocturnus:
+        id:        666
+        animation: 155
+        range:     12
+        message:   actor_uses_ability_target_falls_ground
+        flags:     [no_tp_cost, bloodpact_ward]
+
+      # No script yet
+      blindside:
+        id:         667
+        animation:  173
+        range:      10
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [gravitation, transfixion]
+
+  alexander:
+    type:    avatar
+    species: alexander
+    attributes:
+      jobs: [whm, blm]
+      render:
+        look:        {type: standard, model: 27}
+        name_prefix: 32
+        hitbox:      30
+      combat:
+        delay: 320
+
+    pets:
+      alexander:
+        id:          17
+        name:        Alexander
+        element:     light
+        damage_type: slashing
+
+    skills:
+      perfect_defense:
+        id:        671
+        animation: 152
+        range:     0
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 10}
+        message: cant_be_used_in_area
+        flags:   [astral_flow, no_tp_cost, bloodpact_ward]
+
+  odin:
+    type:    avatar
+    species: odin
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 26}
+        name_prefix: 32
+        hitbox:      40
+      combat:
+        delay: 320
+      resists:
+        dmg_physical:
+          slashing: 0
+          piercing: 0
+          blunt:    0
+
+    pets:
+      odin:
+        id:          18
+        name:        Odin
+        element:     dark
+        damage_type: slashing
+
+  atomos:
+    type:    avatar
+    species: atomos
+    attributes:
+      jobs: [blm, blm]
+      render:
+        look:        {type: standard, model: 29}
+        name_prefix: 32
+        hitbox:      15
+      combat:
+        delay: 320
+      resists:
+        rank_element:
+          fire:    5
+          ice:     7
+          wind:    5
+          earth:   7
+          thunder: 5
+          water:   7
+          light:   4
+        rank_status:
+          paralyze:    7
+          bind:        7
+          silence:     5
+          slow:        7
+          poison:      7
+          light_sleep: 4
+
+    pets:
+      atomos:
+        id:          19
+        name:        Atomos
+        element:     dark
+        damage_type: slashing
+
+    skills:
+      deconstruction:
+        id:        668
+        animation: 171
+        range:     21
+        message:   ja_no_effect_2
+        flags:     [bloodpact_rage]
+
+      chronoshift:
+        id:        669
+        animation: 172
+        range:     0
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 14}
+        message: no_effect
+        flags:   [bloodpact_ward]
+
+  cait_sith:
+    type:    avatar
+    species: cait_sith
+    attributes:
+      jobs: [rdm, whm]
+      render:
+        look:        {type: standard, model: 28}
+        name_prefix: 32
+        hitbox:      12
+
+    pets:
+      cait_sith:
+        id:          20
+        name:        Cait Sith
+        element:     light
+        damage_type: blunt
+        spell_list:  beastmen_rdm
+
+    skills:
+      regal_scratch:
+        id:         521
+        animation:  161
+        message:    uses_ja_take_damage
+        flags:      [bloodpact_rage]
+        skillchain: [scission]
+
+      mewing_lullaby:
+        id:        522
+        animation: 162
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      eerie_eye:
+        id:        523
+        animation: 163
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 0}
+        message: uses_ja_take_damage
+        flags:   [no_tp_cost, bloodpact_ward]
+
+      level_qm_holy:
+        id:        524
+        animation: 164 # 164 for a roll of 1, up to 169 for a roll of 6
+        range:      12
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [bloodpact_rage]
+
+      raise_ii:
+        id:        525
+        animation: 159
+        range:     20
+        target:    [player_dead]
+        flags:     [no_tp_cost, bloodpact_ward]
+
+      reraise_ii:
+        id:        526
+        animation: 160
+        range:     20
+        target:    [player]
+        message:   cant_be_used_in_area
+        flags:     [no_tp_cost, bloodpact_ward]
+
+      altanas_favor:
+        id:        527
+        animation: 170
+        range:     20
+        target:    [self, player_party, player_dead]
+        aoe:
+          affects: [self, party, dead]
+          sphere:  {origin: caster, radius: 20}
+        message: cant_be_used_in_area
+        flags:   [astral_flow, no_tp_cost, bloodpact_ward]
+
+      regal_gash:
+        id:           780
+        animation:    174
+        prepare_time: 1.5
+        message:      damage
+        category:     mob_skill_finish
+
+  siren:
+    type:    avatar
+    species: siren
+    attributes:
+      jobs: [drk, blm]
+      render:
+        look:        {type: standard, model: 30}
+        name_prefix: 32
+        hitbox:      20
+      combat:
+        delay: 320
+      resists:
+        dmg_physical:
+          slashing: 0
+          piercing: 0
+          blunt:    0
+
+    pets:
+      siren:
+        id:          76
+        name:        Siren
+        element:     wind
+        damage_type: slashing
+
+    skills:
+      clarsach_call:
+        id:        960
+        animation: 175
+        range:       5
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_ja_take_damage
+        flags:   [astral_flow, no_tp_cost, bloodpact_rage]
+
+      welt:
+        id:        961
+        animation: 176
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      roundhouse:
+        id:        964
+        animation: 179
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      sonic_buffet:
+        id:        967
+        animation: 182
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      tornado_ii:
+        id:        968
+        animation: 183
+        range:     10
+        message:   uses_ja_take_damage
+        flags:     [bloodpact_rage]
+
+      hysteric_assault:
+        id:        970
+        animation: 185
+        message:   actor_uses_ability_number_hp_drained_target_802
+        flags:     [bloodpact_rage]
+
+  # Beastmaster
+  sheep:
+    type:    jug_pet
+    species: sheep
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 340}
+        name_prefix: 32
+        hitbox:      24
+      combat:
+        skill: scythe
+        delay: 320
+
+    pets:
+      sheep_familiar:
+        id:          21
+        name:        SheepFamiliar
+        min_level:   23
+        max_level:   35
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+
+      lullaby_melodia:
+        id:          36
+        name:        LullabyMelodia
+        min_level:   43
+        max_level:   55
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          combat:
+            skill: polearm
+
+      nursery_nazuna:
+        id:          57
+        name:        NurseryNazuna
+        min_level:   76
+        max_level:   86
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            hitbox: 0
+          combat:
+            skill: katana
+            delay: 240
+
+      rhyming_shizuna:
+        id:          96
+        name:        RhymingShizuna
+        min_level:   99
+        max_level:   107
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+    skills:
+      lamb_chop:
+        id:           689
+        mob_skill:    lamb_chop_2
+        animation:    4
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      rage:
+        id:           690
+        mob_skill:    rage_3
+        animation:    5
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      sheep_charge:
+        id:           691
+        mob_skill:    sheep_charge_4
+        animation:    6
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [reverberation]
+
+      sheep_song:
+        id:        692
+        mob_skill: sheep_song_4
+        animation: 8
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  hare:
+    type:    jug_pet
+    species: rabbit
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 268}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+        delay: 320
+
+    pets:
+      hare_familiar:
+        id:          22
+        name:        HareFamiliar
+        min_level:   23
+        max_level:   35
+        duration:    5400
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: scythe
+
+      keeneared_steffi:
+        id:          37
+        name:        KeenearedSteffi
+        min_level:   43
+        max_level:   55
+        duration:    5400
+        damage_type: blunt
+
+      droopy_dortwin:
+        id:          118
+        name:        DroopyDortwin
+        min_level:   99
+        max_level:   103
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 270}
+          combat:
+            delay: 240
+
+      pondering_peter:
+        id:          119
+        name:        PonderingPeter
+        min_level:   99
+        max_level:   103
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 270}
+          combat:
+            delay: 240
+
+    skills:
+      foot_kick:
+        id:           672
+        mob_skill:    foot_kick_3
+        animation:    1
+        prepare_time: 0.2
+        message:      damage
+        skillchain:   [reverberation]
+
+      dust_cloud:
+        id:        673
+        mob_skill: dust_cloud_3
+        animation: 2
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.2
+        message:      damage
+
+      whirl_claws:
+        id:        674
+        mob_skill: whirl_claws_3
+        animation: 3
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.2
+        message:      damage
+        skillchain:   [impaction]
+
+      wild_carrot:
+        id:        735
+        mob_skill: wild_carrot_jugpet
+        animation: 37
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+  crab:
+    type:    jug_pet
+    species: crab
+    attributes:
+      jobs: [pld, pld]
+      render:
+        name_prefix: 32
+        hitbox:      13
+      combat:
+        skill: scythe
+
+    pets:
+      crab_familiar:
+        id:          23
+        name:        CrabFamiliar
+        min_level:   23
+        max_level:   55
+        duration:    1800
+        damage_type: blunt
+        attributes:
+          render:
+            look:        {type: standard, model: 356}
+            name_prefix: 0
+          combat:
+            delay: 320
+
+      courier_carrie:
+        id:          24
+        name:        CourierCarrie
+        min_level:   23
+        max_level:   75
+        duration:    1800
+        damage_type: blunt
+        attributes:
+          render:
+            look:   {type: standard, model: 360}
+            hitbox: 17
+          combat:
+            skill: polearm
+            delay: 320
+
+      sunburst_malfik:
+        id:          110
+        name:        SunburstMalfik
+        min_level:   99
+        max_level:   104
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 357}
+
+      aged_angus:
+        id:          111
+        name:        AgedAngus
+        min_level:   99
+        max_level:   104
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 356}
+
+      herald_henry:
+        id:          120
+        name:        HeraldHenry
+        min_level:   99
+        max_level:   113
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look:   {type: standard, model: 2873}
+            hitbox: 17
+          combat:
+            skill: polearm
+
+    skills:
+      bubble_shower:
+        id:        693
+        mob_skill: bubble_shower_jugpet
+        animation: 186
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      bubble_curtain:
+        id:           694
+        mob_skill:    bubble_curtain_jugpet
+        animation:    187
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      big_scissors:
+        id:           695
+        mob_skill:    big_scissors_jugpet
+        animation:    188
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+      scissor_guard:
+        id:           696
+        mob_skill:    scissor_guard_jugpet
+        animation:    189
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      metallic_body:
+        id:           697
+        mob_skill:    metallic_body_jugpet
+        animation:    192
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+  mandragora:
+    type:    jug_pet
+    species: mandragora
+    attributes:
+      jobs: [mnk, mnk]
+      render:
+        name_prefix: 32
+        hitbox:       8
+      combat:
+        skill: hand_to_hand
+        delay: 320
+
+    pets:
+      homunculus:
+        id:          25
+        name:        Homunculus
+        min_level:   23
+        max_level:   75
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            look:        {type: standard, model: 301}
+            name_prefix: 0
+
+      flowerpot_bill:
+        id:          28
+        name:        FlowerpotBill
+        min_level:   28
+        max_level:   40
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            look: {type: standard, model: 300}
+
+      flowerpot_ben:
+        id:          38
+        name:        FlowerpotBen
+        min_level:   51
+        max_level:   63
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            look: {type: standard, model: 300}
+
+      flowerpot_merle:
+        id:          56
+        name:        FlowerpotMerle
+        min_level:   76
+        duration:    10800
+        damage_type: blunt
+        attributes:
+          render:
+            look: {type: standard, model: 2247}
+
+      sharpwit_hermes:
+        id:          105
+        name:        SharpwitHermes
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: blunt
+        attributes:
+          render:
+            look: {type: standard, model: 301}
+          combat:
+            delay: 480
+
+    skills:
+      head_butt:
+        id:           675
+        mob_skill:    head_butt_jugpet
+        animation:    44
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [detonation]
+
+      dream_flower:
+        id:        676
+        mob_skill: dream_flower_jugpet
+        animation: 45
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      wild_oats:
+        id:           677
+        mob_skill:    wild_oats_jugpet
+        animation:    46
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [transfixion]
+
+      leaf_dagger:
+        id:           678
+        mob_skill:    leaf_dagger_jugpet
+        animation:    49
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+      scream:
+        id:        679
+        mob_skill: scream_jugpet
+        animation: 50
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  flytrap:
+    type:    jug_pet
+    species: flytrap
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 1345}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+        delay: 217
+
+    pets:
+      flytrap_familiar:
+        id:          26
+        name:        FlytrapFamiliar
+        min_level:   28
+        max_level:   40
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+            hitbox:      0
+          combat:
+            skill: scythe
+
+      voracious_audrey:
+        id:          42
+        name:        VoraciousAudrey
+        min_level:   53
+        max_level:   75
+        duration:    3600
+        damage_type: blunt
+
+      presto_julio:
+        id:          60
+        name:        PrestoJulio
+        min_level:   83
+        max_level:   93
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 200
+
+    skills:
+      soporific:
+        id:        718
+        mob_skill: soporific_jugpet
+        animation: 806
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      gloeosuccus:
+        id:        719
+        mob_skill: gloeosuccus_jugpet
+        animation: 808
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      palsy_pollen:
+        id:           720
+        mob_skill:    palsy_pollen_jugpet
+        animation:    807
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+  tiger:
+    type:    jug_pet
+    species: tiger
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 308}
+        name_prefix: 32
+        hitbox:      25
+      combat:
+        skill: great_katana
+        delay: 320
+
+    pets:
+      tiger_familiar:
+        id:          27
+        name:        TigerFamiliar
+        min_level:   28
+        max_level:   40
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: scythe
+
+      saber_siravarde:
+        id:          39
+        name:        SaberSiravarde
+        min_level:   51
+        max_level:   63
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          combat:
+            skill: polearm
+
+      gorefang_hobs:
+        id:          63
+        name:        GorefangHobs
+        min_level:   93
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 2248}
+          combat:
+            delay: 240
+
+      blackbeard_randy:
+        id:          97
+        name:        BlackbeardRandy
+        min_level:   99
+        max_level:   117
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+    skills:
+      roar:
+        id:        680
+        mob_skill: roar_4
+        animation: 14
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      razor_fang:
+        id:           681
+        mob_skill:    razor_fang_3
+        animation:    15
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      claw_cyclone:
+        id:        682
+        mob_skill: claw_cyclone_3
+        animation: 17
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+      crossthrash:
+        id:        795
+        mob_skill: crossthrash_jugpet
+        animation: 17
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 14}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [distortion, detonation]
+
+      predatory_glare:
+        id:        796
+        mob_skill: predatory_glare_jugpet
+        animation: 984
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 14}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+  eft:
+    type:    jug_pet
+    species: eft
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 1349}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+        delay: 262
+
+    pets:
+      eft_familiar:
+        id:          29
+        name:        EftFamiliar
+        min_level:   33
+        max_level:   45
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+
+      ambusher_allie:
+        id:          43
+        name:        AmbusherAllie
+        min_level:   58
+        max_level:   75
+        duration:    3600
+        damage_type: blunt
+
+      bugeyed_broncha:
+        id:          61
+        name:        BugeyedBroncha
+        min_level:   90
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 210
+
+      suspicious_alice:
+        id:          92
+        name:        SuspiciousAlice
+        min_level:   99
+        max_level:   113
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 210
+
+    skills:
+      geist_wall:
+        id:        721
+        mob_skill: geist_wall_jugpet
+        animation: 815
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      numbing_noise:
+        id:        722
+        mob_skill: numbing_noise_jugpet
+        animation: 816
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      nimble_snap:
+        id:           723
+        mob_skill:    nimble_snap_jugpet
+        animation:    817
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      cyclotail:
+        id:        724
+        mob_skill: cyclotail_jugpet
+        animation: 818
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      toxic_spit:
+        id:           725
+        mob_skill:    toxic_spit_jugpet
+        animation:    814
+        prepare_time: 0.25
+        message:      damage
+
+  lizard:
+    type:    jug_pet
+    species: hill_lizard
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 328}
+        name_prefix: 32
+        hitbox:      16
+      combat:
+        skill: polearm
+        delay: 320
+
+    pets:
+      lizard_familiar:
+        id:          30
+        name:        LizardFamiliar
+        min_level:   33
+        max_level:   45
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: scythe
+
+      coldblood_como:
+        id:          40
+        name:        ColdbloodComo
+        min_level:   53
+        max_level:   65
+        duration:    3600
+        damage_type: blunt
+
+      audacious_anna:
+        id:          59
+        name:        AudaciousAnna
+        min_level:   85
+        max_level:   95
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+      warlike_patrick:
+        id:          95
+        name:        WarlikePatrick
+        min_level:   99
+        max_level:   104
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+    skills:
+      tail_blow:
+        id:           683
+        mob_skill:    tail_blow_jugpet
+        animation:    110
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      fireball:
+        id:        684
+        mob_skill: fireball_jugpet
+        animation: 111
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      blockhead:
+        id:           685
+        mob_skill:    blockhead_jugpet
+        animation:    112
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [reverberation]
+
+      brain_crush:
+        id:           686
+        mob_skill:    brain_crush_jugpet
+        animation:    113
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [liquefaction]
+
+      infrasonics:
+        id:        687
+        mob_skill: infrasonics_jugpet
+        animation: 116
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      secretion:
+        id:           688
+        mob_skill:    secretion_jugpet
+        animation:    117
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+  fly:
+    type:    jug_pet
+    species: fly
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 448}
+        name_prefix: 32
+        hitbox:      15
+      combat:
+        skill: polearm
+        delay: 320
+
+    pets:
+      mayfly_familiar:
+        id:          31
+        name:        MayflyFamiliar
+        min_level:   33
+        max_level:   45
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: scythe
+
+      shellbuster_orob:
+        id:          41
+        name:        ShellbusterOrob
+        min_level:   53
+        max_level:   65
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            hitbox: 0
+
+      mailbuster_cetas:
+        id:          58
+        name:        MailbusterCeta
+        min_level:   85
+        max_level:   95
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+      headbreaker_ken:
+        id:          79
+        name:        HeadbreakerKen
+        min_level:   99
+        max_level:   115
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            look: {type: standard, model: 449}
+          combat:
+            delay: 240
+
+    skills:
+      cursed_sphere:
+        id:        712
+        mob_skill: cursed_sphere_jugpet
+        animation: 403
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: target, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      venom:
+        id:        713
+        mob_skill: venom_jugpet
+        animation: 404
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      somersault:
+        id:           772
+        mob_skill:    somersault_jugpet
+        animation:    401
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [compression]
+
+  funguar:
+    type:    jug_pet
+    species: funguar
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 376}
+        name_prefix: 32
+        hitbox:      15
+      combat:
+        skill: katana
+
+    pets:
+      funguar_familiar:
+        id:          32
+        name:        FunguarFamiliar
+        min_level:   33
+        max_level:   65
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            delay: 320
+
+      discreet_louise:
+        id:          53
+        name:        DiscreetLouise
+        min_level:   79
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            skill: club
+
+      brainy_waluis:
+        id:          82
+        name:        BrainyWaluis
+        min_level:   99
+        max_level:   113
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      frogkick:
+        id:           700
+        mob_skill:    frogkick_3
+        animation:    52
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [compression]
+
+      spore:
+        id:           701
+        mob_skill:    spore_2
+        animation:    53
+        prepare_time: 0.25
+        message:      damage
+
+      queasyshroom:
+        id:           702
+        mob_skill:    queasyshroom_3
+        animation:    54
+        prepare_time: 0.25
+        message:      skill_enfeeb
+
+      numbshroom:
+        id:           703
+        mob_skill:    numbshroom_2
+        animation:    55
+        prepare_time: 0.25
+        message:      skill_enfeeb
+
+      shakeshroom:
+        id:           704
+        mob_skill:    shakeshroom_2
+        animation:    56
+        prepare_time: 0.25
+        message:      skill_enfeeb
+
+      silence_gas:
+        id:        705
+        mob_skill: silence_gas_2
+        animation: 58
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      dark_spore:
+        id:        706
+        mob_skill: dark_spore_2
+        animation: 59
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  beetle:
+    type:    jug_pet
+    species: beetle
+    attributes:
+      jobs: [pld, pld]
+      render:
+        look:        {type: standard, model: 408}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+        delay: 320
+
+    pets:
+      beetle_familiar:
+        id:          33
+        name:        BeetleFamiliar
+        min_level:   38
+        max_level:   45
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: scythe
+
+      panzer_galahad:
+        id:          45
+        name:        PanzerGalahad
+        min_level:   63
+        max_level:   75
+        duration:    3600
+        damage_type: blunt
+
+      hurler_percival:
+        id:          99
+        name:        HurlerPercival
+        min_level:   99
+        max_level:   116
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 240
+
+    skills:
+      power_attack:
+        id:           707
+        mob_skill:    power_attack_beetle_jugpet
+        animation:    82
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [reverberation]
+
+      hi_freq_field:
+        id:        708
+        mob_skill: hi_freq_field_jugpet
+        animation: 83
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      rhino_attack:
+        id:           709
+        mob_skill:    rhino_attack_jugpet
+        animation:    84
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [detonation]
+
+      rhino_guard:
+        id:           710
+        mob_skill:    rhino_guard_jugpet
+        animation:    85
+        target:       [self]
+        prepare_time: 0.25
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      spoil:
+        id:           711
+        mob_skill:    spoil_jugpet
+        animation:    87
+        prepare_time: 0.25
+        message:      damage
+
+  antlion:
+    type:    jug_pet
+    species: antlion
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 1347}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+        delay: 262
+
+    pets:
+      antlion_familiar:
+        id:          34
+        name:        AntlionFamiliar
+        min_level:   38
+        max_level:   50
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+
+      chopsuey_chucky:
+        id:          46
+        name:        ChopsueyChucky
+        min_level:   63
+        max_level:   85
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          combat:
+            skill: katana
+
+      cursed_annabelle:
+        id:          81
+        name:        CursedAnnabelle
+        min_level:   99
+        max_level:   118
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          jobs: [drk, drk]
+          combat:
+            delay: 240
+
+    skills:
+      sandblast:
+        id:        714
+        mob_skill: sandblast_3
+        animation: 809
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 8}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      sandpit:
+        id:           715
+        mob_skill:    sandpit_3
+        animation:    810
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      venom_spray:
+        id:        716
+        mob_skill: venom_spray_3
+        animation: 811
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      mandibular_bite:
+        id:           717
+        mob_skill:    mandibular_bite_3
+        animation:    813
+        prepare_time: 1.5
+        message:      damage
+        skillchain:   [detonation]
+
+  diremite:
+    type:    jug_pet
+    species: diremite
+    attributes:
+      jobs: [drk, drk]
+      render:
+        look:        {type: standard, model: 1353}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: katana
+        delay: 230
+
+    pets:
+      mite_familiar:
+        id:          35
+        name:        MiteFamiliar
+        min_level:   43
+        max_level:   55
+        duration:    3600
+        damage_type: blunt
+        attributes:
+          render:
+            name_prefix: 0
+          combat:
+            skill: polearm
+
+      lifedrinker_lars:
+        id:          44
+        name:        LifedrinkerLars
+        min_level:   63
+        max_level:   75
+        duration:    3600
+        damage_type: blunt
+
+      anklebiter_jedd:
+        id:          80
+        name:        AnklebiterJedd
+        min_level:   99
+        max_level:   116
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 210
+
+    skills:
+      double_claw:
+        id:           726
+        mob_skill:    double_claw_jugpet
+        animation:    830
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [liquefaction]
+
+      grapple:
+        id:        727
+        mob_skill: grapple_jugpet
+        animation: 831
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [reverberation]
+
+      spinning_top:
+        id:        728
+        mob_skill: spinning_top_jugpet
+        animation: 833
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      filamented_hold:
+        id:        729
+        mob_skill: filamented_hold_jugpet
+        animation: 832
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+  cactuar:
+    type:    jug_pet
+    species: sabotender
+    attributes:
+      jobs: [war, war]
+      render:
+        look:   {type: standard, model: 372}
+        hitbox: 8
+      combat:
+        skill: katana
+        delay: 320
+
+    pets:
+      amigo_sabotender:
+        id:          47
+        name:        AmigoSabotender
+        min_level:   75
+        max_level:   85
+        duration:    1800
+        damage_type: blunt
+
+    skills:
+      needleshot:
+        id:           698
+        mob_skill:    needleshot_jugpet
+        animation:    65
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [transfixion]
+
+      random_needles:
+        id:        699
+        mob_skill: random_needles_jugpet
+        animation: 66
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [darkness, fragmentation]
+
+  coeurl:
+    type:    jug_pet
+    species: coeurl
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 367}
+        name_prefix: 32
+      combat:
+        skill: polearm
+
+    pets:
+      crafty_clyvonne:
+        id:          49
+        name:        CraftyClyvonne
+        min_level:   76
+        max_level:   90
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      chaotic_eye:
+        id:           730
+        mob_skill:    chaotic_eye_jugpet
+        animation:    397
+        prepare_time: 0.25
+        message:      damage
+
+      blaster:
+        id:           731
+        mob_skill:    blaster_jugpet
+        animation:    396
+        prepare_time: 0.25
+        message:      damage
+
+  lynx:
+    type:    jug_pet
+    species: coeurl
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2246}
+        name_prefix: 32
+        hitbox:      16
+      combat:
+        skill: polearm
+
+    pets:
+      bloodclaw_shasra:
+        id:          50
+        name:        BloodclawShasr
+        min_level:   90
+        duration:    7200
+        damage_type: slashing
+
+      lynx_familiar:
+        id:          88
+        name:        LynxFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      vivacious_gaston:
+        id:          89
+        name:        VivaciousGaston
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    shared_skills: [chaotic_eye, blaster]
+
+    skills:
+      charged_whisker:
+        id:        746
+        mob_skill: charged_whisker_jugpet
+        animation: 291
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      frenzied_rage:
+        id:           790
+        mob_skill:    frenzied_rage_jugpet
+        animation:    289
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+  snow_hare:
+    type:    jug_pet
+    species: rabbit
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 270}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+
+    pets:
+      lucky_lulush:
+        id:          51
+        name:        LuckyLulush
+        min_level:   76
+        duration:    7200
+        damage_type: slashing
+
+    shared_skills: [foot_kick, whirl_claws, wild_carrot]
+
+    skills:
+      snow_cloud:
+        id:        734
+        mob_skill: snow_cloud_jugpet
+        animation: 970
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.2
+        message:      damage
+
+  leech:
+    type:    jug_pet
+    species: leech
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 276}
+        name_prefix: 32
+        hitbox:      11
+      combat:
+        skill: great_katana
+
+    pets:
+      fatso_fargann:
+        id:          52
+        name:        FatsoFargann
+        min_level:   81
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      suction:
+        id:           732
+        mob_skill:    suction_jugpet
+        animation:    158
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [compression]
+
+      drainkiss:
+        id:           733
+        mob_skill:    drainkiss_jugpet
+        animation:    161
+        prepare_time: 0.25
+        message:      uses_skill_hp_drained
+
+      acid_mist:
+        id:        740
+        mob_skill: acid_mist_jugpet
+        animation: 159
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      tp_drainkiss:
+        id:           741
+        mob_skill:    tp_drainkiss_jugpet
+        animation:    164
+        prepare_time: 0.25
+        message:      uses_skill_tp_drained
+
+  raptor:
+    type:    jug_pet
+    species: raptor
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 316}
+        name_prefix: 32
+      combat:
+        skill: katana
+
+    pets:
+      swift_sieghard:
+        id:          54
+        name:        SwiftSieghard
+        min_level:   86
+        max_level:   94
+        duration:    7200
+        damage_type: slashing
+
+      fleet_reinhard:
+        id:          104
+        name:        FleetReinhard
+        min_level:   99
+        max_level:   117
+        duration:    7200
+        damage_type: slashing
+        attributes:
+          render:
+            model_size:  1
+            hitbox:     17
+
+    skills:
+      scythe_tail:
+        id:           743
+        mob_skill:    scythe_tail_jugpet
+        animation:    124
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [liquefaction]
+
+      ripper_fang:
+        id:           744
+        mob_skill:    ripper_fang_jugpet
+        animation:    118
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [induration]
+
+      chomp_rush:
+        id:           745
+        mob_skill:    chomp_rush_jugpet
+        animation:    123
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [darkness, gravitation]
+
+  ladybug:
+    type:    jug_pet
+    species: ladybug
+    attributes:
+      jobs: [thf, thf]
+      render:
+        look:        {type: standard, model: 2018}
+        name_prefix: 32
+        hitbox:      10
+      combat:
+        skill: scythe
+        delay: 130
+      resists:
+        dmg_physical:
+          piercing: 2500
+        rank_element:
+          ice:   4
+          wind:  0
+          earth: 0
+          dark:  4
+        rank_status:
+          paralyze:   4
+          bind:       4
+          silence:    0
+          slow:       0
+          dark_sleep: 4
+          blind:      4
+
+    pets:
+      dipper_yuly:
+        id:          55
+        name:        DipperYuly
+        min_level:   76
+        duration:    7200
+        damage_type: slashing
+
+      threestar_lynn:
+        id:          98
+        name:        ThreestarLynn
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      sudden_lunge:
+        id:           736
+        mob_skill:    sudden_lunge_jugpet
+        animation:    1576
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [impaction]
+
+      spiral_spin:
+        id:        737
+        mob_skill: spiral_spin_jugpet
+        animation: 1579
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 12}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+      noisome_powder:
+        id:        738
+        mob_skill: noisome_powder_jugpet
+        animation: 1577
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+  slug:
+    type:    jug_pet
+    species: slug
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2021}
+        name_prefix: 32
+        hitbox:      17
+      combat:
+        skill: katana
+      resists:
+        dmg_physical:
+          blunt: 0
+
+    pets:
+      gooey_gerard:
+        id:          62
+        name:        GooeyGerard
+        min_level:   95
+        duration:    5400
+        damage_type: slashing
+
+      generous_arthur:
+        id:          85
+        name:        GenerousArthur
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      purulent_ooze:
+        id:        747
+        mob_skill: purulent_ooze_jugpet
+        animation: 1573
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      corrosive_ooze:
+        id:        748
+        mob_skill: corrosive_ooze_jugpet
+        animation: 1574
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  hippogryph:
+    type:    jug_pet
+    species: hippogryph
+    attributes:
+      jobs: [thf, thf]
+      render:
+        look:        {type: standard, model: 1365}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: scythe
+        delay: 150
+      resists:
+        dmg_physical:
+          piercing: 2500
+        rank_element:
+          earth: -2
+        rank_status:
+          slow: -2
+
+    pets:
+      faithful_falcor:
+        id:          64
+        name:        FaithfulFalcor
+        min_level:   86
+        duration:    7200
+        damage_type: slashing
+
+      hippogryph_familiar:
+        id:          121
+        name:        Hip.Familiar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      daring_roland:
+        id:          122
+        name:        DaringRoland
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      back_heel:
+        id:           749
+        mob_skill:    back_heel_jugpet
+        animation:    910
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [reverberation]
+
+      jettatura:
+        id:        750
+        mob_skill: jettatura_jugpet
+        animation: 911
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      skill_enfeeb_is
+
+      choke_breath:
+        id:        751
+        mob_skill: choke_breath_jugpet
+        animation: 913
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      fantod:
+        id:           752
+        mob_skill:    fantod_jugpet
+        animation:    914
+        target:       [self]
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      hoof_volley:
+        id:           797
+        mob_skill:    hoof_volley_jugpet
+        animation:    910
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [fragmentation]
+
+      nihility_song:
+        id:        798
+        mob_skill: nihility_song_jugpet
+        animation: 912
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 12}
+        prepare_time: 0.25
+        message:      skill_erase
+
+  adamantoise:
+    type:    jug_pet
+    species: adamantoise
+    attributes:
+      jobs: [pld, pld]
+      render:
+        look:        {type: standard, model: 2382}
+        name_prefix: 32
+        hitbox:      32
+      combat:
+        skill: katana
+        delay: 340
+
+    pets:
+      crude_raphie:
+        id:          65
+        name:        CrudeRaphie
+        min_level:   96
+        duration:    5400
+        damage_type: slashing
+
+    skills:
+      tortoise_stomp:
+        id:           753
+        mob_skill:    tortoise_stomp_jugpet
+        animation:    478
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [liquefaction]
+
+      harden_shell:
+        id:           754
+        mob_skill:    harden_shell_jugpet
+        animation:    479
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+      aqua_breath:
+        id:        755
+        mob_skill: aqua_breath_jugpet
+        animation: 481
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  apkallu:
+    type:    jug_pet
+    species: apkallu
+    attributes:
+      jobs: [mnk, mnk]
+      render:
+        look:        {type: standard, model: 1723}
+        name_prefix: 32
+        hitbox:      8
+      combat:
+        skill: polearm
+        delay: 340
+      resists:
+        dmg_magic:
+          all: 0
+
+    pets:
+      dapper_mac:
+        id:          66
+        name:        DapperMac
+        min_level:   76
+        duration:    7200
+        damage_type: blunt
+
+      surging_storm:
+        id:          93
+        name:        SurgingStorm
+        min_level:   99
+        max_level:   118
+        duration:    7200
+        damage_type: blunt
+
+      submerged_iyo:
+        id:          94
+        name:        SubmergedIyo
+        min_level:   99
+        max_level:   118
+        duration:    7200
+        damage_type: blunt
+
+    skills:
+      wing_slap:
+        id:           756
+        mob_skill:    wing_slap_jugpet
+        animation:    1160
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [gravitation, liquefaction]
+
+      beak_lunge:
+        id:           757
+        mob_skill:    beak_lunge_jugpet
+        animation:    1161
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+  slippery_silas:
+    type:    jug_pet
+    species: blue_poroggo
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:        {type: standard, model: 2239}
+        name_prefix: 32
+        hitbox:      8
+      combat:
+        skill: polearm
+        delay: 150
+      resists:
+        dmg_magic:
+          all: 0
+
+    pets:
+      slippery_silas:
+        id:          67
+        name:        SlipperySilas
+        min_level:   23
+        duration:    1800
+        damage_type: slashing
+
+  pugil:
+    type:    jug_pet
+    species: pugil
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 350}
+        name_prefix: 32
+        hitbox:      27
+      combat:
+        skill: great_katana
+
+    pets:
+      turbid_toloi:
+        id:          68
+        name:        TurbidToloi
+        min_level:   75
+        duration:    7200
+        damage_type: slashing
+
+      amiable_roche:
+        id:          78
+        name:        AmiableRoche
+        min_level:   99
+        max_level:   110
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      intimidate:
+        id:           758
+        mob_skill:    intimidate_jugpet
+        animation:    193
+        prepare_time: 0.25
+        message:      damage
+
+      recoil_dive:
+        id:        759
+        mob_skill: recoil_dive_jugpet
+        animation: 973
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 7}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [transfixion]
+
+      water_wall:
+        id:           760
+        mob_skill:    water_wall_jugpet
+        animation:    197
+        target:       [self, player_party]
+        master_range: 8
+        prepare_time: 0
+        message:      uses_skill_recovers_hp_area_of_effect
+
+  citrullus:
+    type:    jug_pet
+    species: mandragora
+    attributes:
+      jobs: [mnk, mnk]
+      render:
+        look:        {type: standard, model: 2958}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: hand_to_hand
+        delay: 480
+
+    pets:
+      sweet_caroline:
+        id:          77
+        name:        SweetCaroline
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: blunt
+
+    shared_skills: [head_butt, wild_oats, leaf_dagger, scream]
+
+  slime:
+    type:    jug_pet
+    species: slime
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 292}
+        name_prefix: 32
+        hitbox:      24
+      combat:
+        skill: scythe
+
+    pets:
+      slime_familiar:
+        id:          83
+        name:        SlimeFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      sultry_patrice:
+        id:          84
+        name:        SultryPatrice
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      fluid_toss:
+        id:           792
+        mob_skill:    fluid_toss_jugpet
+        animation:    176
+        prepare_time: 0.25
+        message:      damage
+
+      fluid_spread:
+        id:        793
+        mob_skill: fluid_spread_jugpet
+        animation: 175
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      digest:
+        id:           794
+        mob_skill:    digest_jugpet
+        animation:    177
+        prepare_time: 0.25
+        message:      damage
+
+  snapweed:
+    type:    jug_pet
+    species: snapweed
+    attributes:
+      jobs: [mnk, mnk]
+      render:
+        look:        {type: standard, model: 2550}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+      combat:
+        skill: scythe
+      resists:
+        dmg_physical:
+          piercing: 0
+          blunt:    0
+        dmg_magic:
+          all: 0
+
+    pets:
+      redolent_candi:
+        id:          86
+        name:        RedolentCandi
+        min_level:   99
+        max_level:   115
+        duration:    7200
+        damage_type: slashing
+
+      alluring_honey:
+        id:          87
+        name:        AlluringHoney
+        min_level:   99
+        max_level:   115
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      tickling_tendrils:
+        id:           768
+        mob_skill:    tickling_tendrils_jugpet
+        animation:    2172
+        prepare_time: 0.25
+        message:      damage
+
+      stink_bomb:
+        id:        769
+        mob_skill: stink_bomb_jugpet
+        animation: 2173
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: target, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      nectarous_deluge:
+        id:        770
+        mob_skill: nectarous_deluge_jugpet
+        animation: 2174
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      nepenthic_plunge:
+        id:        771
+        mob_skill: nepenthic_plunge_jugpet
+        animation: 2175
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  raaz:
+    type:    jug_pet
+    species: raaz
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2600}
+        name_prefix: 32
+        hitbox:      10
+      resists:
+        dmg_physical:
+          slashing: 0
+          piercing: 0
+          blunt:    0
+
+    pets:
+      caring_kiyomaru:
+        id:          90
+        name:        CaringKiyomaro
+        min_level:   99
+        max_level:   116
+        duration:    7200
+        damage_type: blunt
+
+      vivacious_vickie:
+        id:          91
+        name:        VivaciousVickie
+        min_level:   99
+        max_level:   116
+        duration:    7200
+        damage_type: blunt
+
+    skills:
+      sweeping_gouge:
+        id:        765
+        mob_skill: sweeping_gouge_jugpet
+        animation: 2275
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 7}
+        prepare_time: 0.25
+        message:      damage
+
+      zealous_snort:
+        id:           766
+        mob_skill:    zealous_snort_jugpet
+        animation:    2276
+        prepare_time: 0
+        message:      damage
+
+  acuex:
+    type:    jug_pet
+    species: acuex
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2570}
+        name_prefix: 32
+        hitbox:      6
+      combat:
+        skill: scythe
+      resists:
+        dmg_physical:
+          slashing: -5000
+          piercing: -5000
+          h2h:      -7500
+        dmg_magic:
+          all: 0
+        rank_element:
+          wind:    0
+          earth:   3
+          thunder: 0
+          water:   5
+        rank_status:
+          silence: 0
+          slow:    3
+          poison:  5
+
+    pets:
+      acuex_familiar:
+        id:          100
+        name:        AcuexFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      fluffy_bredo:
+        id:          101
+        name:        FluffyBredo
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      foul_waters:
+        id:        774
+        mob_skill: foul_waters_jugpet
+        animation: 2189
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 14}
+        prepare_time: 0.25
+        message:      damage
+
+      pestilent_plume:
+        id:        775
+        mob_skill: pestilent_plume_jugpet
+        animation: 2190
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 14}
+        prepare_time: 0.25
+        message:      damage
+
+  lucani:
+    type:    jug_pet
+    species: ladybug
+    attributes:
+      jobs: [thf, thf]
+      render:
+        look:        {type: standard, model: 2943}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      10
+      combat:
+        skill: scythe
+        delay: 220
+      resists:
+        dmg_physical:
+          piercing: 2500
+        rank_element:
+          ice:   4
+          wind:  0
+          earth: 0
+          dark:  4
+        rank_status:
+          paralyze:   4
+          bind:       4
+          silence:    0
+          slow:       0
+          dark_sleep: 4
+          blind:      4
+
+    pets:
+      weevil_familiar:
+        id:          102
+        name:        WeevilFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      stalwart_angelina:
+        id:          103
+        name:        StalwartAngelina
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      disembowel:
+        id:        786
+        mob_skill: disembowel_jugpet
+        animation: 2565
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 14}
+        prepare_time: 0.25
+        message:      damage
+
+      extirpating_salvo:
+        id:           787
+        mob_skill:    extirpating_salvo_jugpet
+        animation:    2567
+        prepare_time: 0.25
+        message:      damage
+
+  porter_crab:
+    type:    jug_pet
+    species: crab
+    attributes:
+      jobs: [pld, pld]
+      render:
+        look:        {type: standard, model: 358}
+        name_prefix: 32
+        hitbox:      17
+      combat:
+        skill: polearm
+
+    pets:
+      porter_crab_familiar:
+        id:          106
+        name:        P.CrabFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      jovial_edwin:
+        id:          107
+        name:        JovialEdwin
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    shared_skills: [bubble_curtain, scissor_guard, metallic_body]
+
+    skills:
+      venom_shower:
+        id:        788
+        mob_skill: venom_shower_jugpet
+        animation: 1778
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      mega_scissors:
+        id:           789
+        mob_skill:    mega_scissors_jugpet
+        animation:    1781
+        prepare_time: 0.25
+        message:      damage
+
+  tulfaire:
+    type:    jug_pet
+    species: tulfaire
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2595}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+      combat:
+        skill: dagger
+      resists:
+        dmg_physical:
+          slashing:    0
+          piercing: 2500
+
+    pets:
+      attentive_ibuki:
+        id:          108
+        name:        AttentiveIbuki
+        min_level:   99
+        max_level:   109
+        duration:    7200
+        damage_type: slashing
+
+      swooping_zhivago:
+        id:          109
+        name:        SwoopingZhivago
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      molting_plumage:
+        id:        763
+        mob_skill: molting_plumage_jugpet
+        animation: 2233
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      swooping_frenzy:
+        id:        764
+        mob_skill: swooping_frenzy_jugpet
+        animation: 2235
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [fusion, reverberation]
+
+      pentapeck:
+        id:           767
+        mob_skill:    pentapeck_jugpet
+        animation:    2234
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [light, distortion]
+
+  chapuli:
+    type:    jug_pet
+    species: chapuli
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2545}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+      combat:
+        skill: scythe
+
+    pets:
+      scissorleg_xerin:
+        id:          112
+        name:        ScissorlegXerin
+        min_level:   99
+        max_level:   105
+        duration:    7200
+        damage_type: slashing
+
+      bouncing_bertha:
+        id:          113
+        name:        BouncingBertha
+        min_level:   99
+        max_level:   105
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      sensilla_blades:
+        id:        761
+        mob_skill: sensilla_blades_jugpet
+        animation: 2168
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [scission]
+
+      tegmina_buffet:
+        id:        762
+        mob_skill: tegmina_buffet_jugpet
+        animation: 2169
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 6}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [distortion, detonation]
+
+  spider:
+    type:    jug_pet
+    species: spider
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 310}
+        name_prefix: 32
+        hitbox:      11
+      combat:
+        skill: scythe
+
+    pets:
+      spider_familiar:
+        id:          114
+        name:        SpiderFamiliar
+        min_level:   99
+        max_level:   118
+        duration:    7200
+        damage_type: slashing
+
+      gussy_hachirobe:
+        id:          115
+        name:        GussyHachirobe
+        min_level:   99
+        max_level:   118
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      sickle_slash:
+        id:           777
+        mob_skill:    sickle_slash_jugpet
+        animation:    482
+        prepare_time: 0.25
+        message:      damage
+
+      acid_spray:
+        id:           778
+        mob_skill:    acid_spray_jugpet
+        animation:    483
+        prepare_time: 0.25
+        message:      damage
+
+      spider_web:
+        id:        779
+        mob_skill: spider_web_jugpet
+        animation: 484
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  colibri:
+    type:    jug_pet
+    species: colibri
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 1720}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+      combat:
+        skill: dagger
+        delay: 220
+
+    pets:
+      colibri_familiar:
+        id:          116
+        name:        ColibriFamiliar
+        min_level:   99
+        max_level:   117
+        duration:    7200
+        damage_type: slashing
+
+      choral_leera:
+        id:          117
+        name:        ChoralLeera
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      pecking_flurry:
+        id:           776
+        mob_skill:    pecking_flurry_jugpet
+        animation:    1176
+        prepare_time: 0.25
+        message:      damage
+
+  mosquito:
+    type:    jug_pet
+    species: yellow_bee
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2919}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      10
+      combat:
+        skill: dagger
+
+    pets:
+      mosquito_familiar:
+        id:          123
+        name:        MosquitoFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      left_handed_yoko:
+        id:          124
+        name:        Left-HandedYoko
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    skills:
+      infected_leech:
+        id:        781
+        mob_skill: infected_leech_jugpet
+        animation: 2509
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+      gloom_spray:
+        id:        782
+        mob_skill: gloom_spray_jugpet
+        animation: 2510
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+
+  brave_hero_glenn:
+    type:    jug_pet
+    species: toad
+    attributes:
+      jobs: [war, war]
+      render:
+        look:        {type: standard, model: 2666}
+        name_prefix: 32
+        hitbox:      6
+      combat:
+        skill: axe
+        delay: 150
+      resists:
+        dmg_magic:
+          all: 0
+
+    pets:
+      brave_hero_glenn:
+        id:          125
+        name:        BraveHeroGlenn
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+  yellow_beetle:
+    type:    jug_pet
+    species: beetle
+    attributes:
+      jobs: [pld, pld]
+      render:
+        look:        {type: standard, model: 410}
+        name_prefix: 32
+        hitbox:      12
+      combat:
+        skill: polearm
+
+    pets:
+      yellow_beetle_familiar:
+        id:          126
+        name:        Y.BeetleFamiliar
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+      energized_sefina:
+        id:          127
+        name:        EnergizedSefina
+        min_level:   99
+        max_level:   119
+        duration:    7200
+        damage_type: slashing
+
+    shared_skills: [power_attack, hi_freq_field, rhino_attack, rhino_guard, spoil]
+
+    skills:
+      rhinowrecker:
+        id:        791
+        mob_skill: rhinowrecker_jugpet
+        animation: 1986
+        aoe:
+          affects: [hostile]
+          cone:    {origin: front, distance: 10}
+        prepare_time: 0.25
+        message:      damage
+        skillchain:   [fusion, scission]
+
+  # Dragoon
+  wyvern:
+    type:    wyvern
+    species: blue_wyvern
+    attributes:
+      jobs: [drg, war]
+      render:
+        look:        {type: standard, model: 24}
+        name_prefix: 32
+        hitbox:      8
+      combat:
+        delay: 320
+
+    pets:
+      wyvern:
+        id:          48
+        name:        Wyvern
+        damage_type: slashing
+
+    names:
+      1:   Azure
+      2:   Cerulean
+      3:   Rygor
+      4:   Firewing
+      5:   Delphyne
+      6:   Ember
+      7:   Rover
+      8:   Max
+      9:   Buster
+      10:  Duke
+      11:  Oscar
+      12:  Maggie
+      13:  Jessie
+      14:  Lady
+      15:  Hien
+      16:  Raiden
+      17:  Lumiere
+      18:  Eisenzahn
+      19:  Pfeil
+      20:  Wuffi
+      21:  George
+      22:  Donryu
+      23:  Qiqiru
+      24:  Karav-Marav
+      25:  Oboro
+      26:  Darug-Borug
+      27:  Mikan
+      28:  Vhiki
+      29:  Sasavi
+      30:  Tatang
+      31:  Nanaja
+      32:  Khocha
+      33:  Dino
+      34:  Chomper
+      35:  Huffy
+      36:  Pouncer
+      37:  Fido
+      38:  Lucy
+      39:  Jake
+      40:  Rocky
+      41:  Rex
+      42:  Rusty
+      43:  Himmelskralle
+      44:  Gizmo
+      45:  Spike
+      46:  Sylvester
+      47:  Milo
+      48:  Tom
+      49:  Toby
+      50:  Felix
+      51:  Komet
+      52:  Bo
+      53:  Molly
+      54:  Unryu
+      55:  Daisy
+      56:  Baron
+      57:  Ginger
+      58:  Muffin
+      59:  Lumineux
+      60:  Quatrevents
+      61:  Toryu
+      62:  Tataba
+      63:  Etoilazuree
+      64:  Grisnuage
+      65:  Belorage
+      66:  Centonnerre
+      67:  Nouvellune
+      68:  Missy
+      69:  Amedeo
+      70:  Tranchevent
+      71:  Soufflefeu
+      72:  Etoile
+      73:  Tonnerre
+      74:  Nuage
+      75:  Foudre
+      76:  Hyuh
+      77:  Orage
+      78:  Lune
+      79:  Astre
+      80:  Waffenzahn
+      81:  Soleil
+      82:  Courageux
+      83:  Koffla-Paffla
+      84:  Venteuse
+      85:  Lunaire
+      86:  Tora
+      87:  Celeste
+      88:  Galja-Mogalja
+      89:  Gaboh
+      90:  Vhyun
+      91:  Orageuse
+      92:  Stellaire
+      93:  Solaire
+      94:  Wirbelwind
+      95:  Blutkralle
+      96:  Bogen
+      97:  Junker
+      98:  Flink
+      99:  Knirps
+      100: Bodo
+      101: Soryu
+      102: Wawaro
+      103: Totona
+      104: Levian-Movian
+      105: Kagero
+      106: Joseph
+      107: Paparal
+      108: Coco
+      109: Ringo
+      110: Nonomi
+      111: Teter
+      112: Gigima
+      113: Gogodavi
+      114: Rurumo
+      115: Tupah
+      116: Jyubih
+      117: Majha
+
+    skills:
+      healing_breath_iv:
+        id:           639
+        animation:    156
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_recovers_hp_2
+        flags:        [no_tp_cost]
+
+      healing_breath:
+        id:           640
+        animation:    128
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_recovers_hp_2
+        flags:        [no_tp_cost]
+
+      healing_breath_ii:
+        id:           641
+        animation:    129
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_recovers_hp_2
+        flags:        [no_tp_cost]
+
+      healing_breath_iii:
+        id:           642
+        animation:    130
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_recovers_hp_2
+        flags:        [no_tp_cost]
+
+      remove_poison:
+        id:           643
+        animation:    131
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_remove_effect
+        flags:        [no_tp_cost]
+
+      remove_blindness:
+        id:           644
+        animation:    132
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_remove_effect
+        flags:        [no_tp_cost]
+
+      remove_paralysis:
+        id:           645
+        animation:    133
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_remove_effect
+        flags:        [no_tp_cost]
+
+      flame_breath:
+        id:           646
+        animation:    134
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      frost_breath:
+        id:           647
+        animation:    135
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      gust_breath:
+        id:           648
+        animation:    136
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      sand_breath:
+        id:           649
+        animation:    137
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      lightning_breath:
+        id:           650
+        animation:    138
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      hydro_breath:
+        id:           651
+        animation:    139
+        range:        8
+        prepare_time: 1.5
+        message:      uses_ja_take_damage
+        flags:        [no_tp_cost]
+
+      super_climb:
+        id:           652
+        animation:    140
+        range:        0
+        target:       [self]
+        prepare_time: 0
+        message:      uses_ja
+        flags:        [no_tp_cost]
+
+      remove_curse:
+        id:           653
+        animation:    157
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_remove_effect
+        flags:        [no_tp_cost]
+
+      remove_disease:
+        id:           654
+        animation:    158
+        range:        12
+        target:       [self, player_party]
+        prepare_time: 1.5
+        message:      ja_remove_effect
+        flags:        [no_tp_cost]
+
+  # Puppetmaster
+  automaton:
+    type:    automaton
+    species: automaton
+    attributes:
+      jobs: [war, war]
+      render:
+        name_prefix: 32
+        hitbox:       8
+      combat:
+        delay: 400
+
+    pets:
+      harlequin_frame:
+        id:          69
+        damage_type: blunt
+        attributes:
+          combat:
+            delay: 320
+
+      valoredge_frame:
+        id:          70
+        damage_type: slashing
+        attributes:
+          combat:
+            delay: 360
+
+      sharpshot_frame:
+        id:          71
+        damage_type: blunt
+
+      stormwaker_frame:
+        id:          72
+        damage_type: blunt
+
+    names:
+      118: Luron
+      119: Drille
+      120: Tournefoux
+      121: Chafouin
+      122: Plaisantin
+      123: Loustic
+      124: Histrion
+      125: Bobeche
+      126: Bougrion
+      127: Rouleteau
+      128: Allouette
+      129: Serenade
+      130: Ficelette
+      131: Tocadie
+      132: Caprice
+      133: Foucade
+      134: Capillotte
+      135: Quenotte
+      136: Pacotille
+      137: Comedie
+      138: Kagekiyo
+      139: Toraoh
+      140: Genta
+      141: Kintoki
+      142: Koumei
+      143: Pamama
+      144: Lobo
+      145: Tsukushi
+      146: Oniwaka
+      147: Kenbishi
+      148: Hannya
+      149: Mashira
+      150: Nadeshiko
+      151: E100
+      152: Koume
+      153: X-32
+      154: Poppo
+      155: Asuka
+      156: Sakura
+      157: Tao
+      158: Mao
+      159: Gadget
+      160: Marion
+      161: Widget
+      162: Quirk
+      163: Sprocket
+      164: Cogette
+      165: Lecter
+      166: Coppelia
+      167: Sparky
+      168: Clank
+      169: Calcobrena
+      170: Crackle
+      171: Ricochet
+      172: Josette
+      173: Fritz
+      174: Skippy
+      175: Pino
+      176: Mandarin
+      177: Jackstraw
+      178: Guignol
+      179: Moppet
+      180: Nutcracker
+      181: Erwin
+      182: Otto
+      183: Gustav
+      184: Muffin
+      185: Xaver
+      186: Toni
+      187: Ina
+      188: Gerda
+      189: Petra
+      190: Verena
+      191: Rosi
+      192: Schatzi
+      193: Warashi
+      194: Klingel
+      195: Clochette
+      196: Campanello
+      197: Kaiserin
+      198: Principessa
+      199: Butler
+      200: Graf
+      201: Caro
+      202: Cara
+      203: Mademoiselle
+      204: Herzog
+      205: Tramp
+      206: V-1000
+      207: Hikozaemon
+      208: Nine
+      209: Acht
+      210: Quattro
+      211: Zero
+      212: Dreizehn
+      213: Seize
+      214: Fukusuke
+      215: Mataemon
+      216: Kansuke
+      217: Polichinelle
+      218: Tobisuke
+      219: Sasuke
+      220: Shijimi
+      221: Chobi
+      222: Aurelie
+      223: Magalie
+      224: Aurore
+      225: Caroline
+      226: Andrea
+      227: Machinette
+      228: Clarine
+      229: Armelle
+      230: Reinette
+      231: Dorlote
+      232: Turlupin
+      233: Klaxon
+      234: Bambino
+      235: Potiron
+      236: Fustige
+      237: Amidon
+      238: Machin
+      239: Bidulon
+      240: Tandem
+      241: Prestidige
+      242: Purute-Porute
+      243: Bito-Rabito
+      244: Cocoa
+      245: Totomo
+      246: Centurion
+      247: A7V
+      248: Scipio
+      249: Sentinel
+      250: Pioneer
+      251: Seneschal
+      252: Ginjin
+      253: Amagatsu
+      254: Dolly
+      255: Fantoccini
+      256: Joe
+      257: Kikizaru
+      258: Whippet
+      259: Punchinello
+      260: Charlie
+      261: Midge
+      262: Petrouchka
+      263: Schneider
+      264: Ushabti
+      265: Noel
+      266: Yajirobe
+      267: Hina
+      268: Nora
+      269: Shoki
+      270: Kobina
+      271: Kokeshi
+      272: Mame
+      273: Bishop
+      274: Marvin
+      275: Dora
+      276: Data
+      277: Robin
+      278: Robby
+      279: Porlo-Moperlo
+      280: Paroko-Puronko
+      281: Pipima
+      282: Gagaja
+      283: Mobil
+      284: Donzel
+      285: Archer
+      286: Shooter
+      287: Stephen
+      288: Mk.IV
+      289: Conjurer
+      290: Footman
+      291: Tokotoko
+      292: Sancho
+      293: Sarumaro
+      294: Picket
+      295: Mushroom
+
+    weapon_skills:
+      slapstick_automaton:       {frames: [harlequin, stormwaker]}
+      knockout_automaton:        {skill_level: 145, frames: [harlequin, stormwaker]}
+      magic_mortar_automaton:    {skill_level: 225, frames: [harlequin, stormwaker]}
+      chimera_ripper_automaton:  {frames: [valoredge]}
+      string_clipper_automaton:  {frames: [valoredge]}
+      cannibal_blade_automaton:  {skill_level: 150, frames: [valoredge]}
+      bone_crusher_automaton:    {skill_level: 245, frames: [valoredge]}
+      string_shredder_automaton: {skill_level: 324, frames: [valoredge]}
+      arcuballista_automaton:    {frames: [sharpshot]}
+      daze_automaton:            {skill_level: 150, frames: [sharpshot]}
+      armor_piercer_automaton:   {skill_level: 245, frames: [sharpshot]}
+      armor_shatterer_automaton: {skill_level: 324, frames: [sharpshot]}
+
+    spells:
+      # Healing
+      cure:      {skill_level: 12, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother], removes: [lullaby, sleep_ii, sleep_i]}
+      cure_ii:   {skill_level: 45, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_iii:  {skill_level: 81, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_iv:   {skill_level: 147, heads: [harlequin, valoredge, sharpshot, stormwaker, soulsoother]}
+      cure_v:    {skill_level: 207, heads: [soulsoother]}
+      cure_vi:   {skill_level: 313, heads: [soulsoother]}
+      regen:     {skill_level: 66, heads: [soulsoother]}
+      regen_ii:  {skill_level: 135, heads: [soulsoother]}
+      regen_iii: {skill_level: 232, heads: [soulsoother]}
+      regen_iv:  {skill_level: 337, heads: [soulsoother]}
+
+      # Status removal
+      poisona:  {skill_level: 27, heads: [soulsoother], removes: [poison]}
+      paralyna: {skill_level: 36, heads: [soulsoother], removes: [paralysis]}
+      blindna:  {skill_level: 45, heads: [soulsoother], removes: [blindness]}
+      silena:   {skill_level: 60, heads: [soulsoother], removes: [silence]}
+      stona:    {skill_level: 120, heads: [soulsoother], removes: [petrification]}
+      viruna:   {skill_level: 105, heads: [soulsoother], removes: [plague, disease]}
+      cursna:   {skill_level: 90, heads: [soulsoother], removes: [bane, curse_ii, curse_i]}
+      erase:    {skill_level: 99, heads: [soulsoother]}
+
+      # Enhancing
+      protect:     {skill_level: 24, heads: [stormwaker, soulsoother]}
+      protect_ii:  {skill_level: 84, heads: [stormwaker, soulsoother]}
+      protect_iii: {skill_level: 144, heads: [stormwaker, soulsoother]}
+      protect_iv:  {skill_level: 217, heads: [stormwaker, soulsoother]}
+      protect_v:   {skill_level: 281, heads: [soulsoother]}
+      shell:       {skill_level: 54, heads: [stormwaker, soulsoother]}
+      shell_ii:    {skill_level: 114, heads: [stormwaker, soulsoother]}
+      shell_iii:   {skill_level: 188, heads: [stormwaker, soulsoother]}
+      shell_iv:    {skill_level: 241, heads: [stormwaker, soulsoother]}
+      shell_v:     {skill_level: 347, heads: [stormwaker, soulsoother]}
+      stoneskin:   {skill_level: 105, heads: [stormwaker]}
+      haste:       {skill_level: 147, heads: [stormwaker, soulsoother]}
+      phalanx:     {skill_level: 99, heads: [stormwaker]}
+      protectra_v: {skill_level: 425, heads: [soulsoother]}
+      shellra_v:   {skill_level: 434, heads: [soulsoother]}
+      haste_ii:    {skill_level: 410, heads: [stormwaker]}
+
+      # Enfeebling
+      dia:       {heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: dia}
+      dia_ii:    {skill_level: 96, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: dia}
+      slow:      {skill_level: 42, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: slow, immunity: slow}
+      paralyze:  {skill_level: 21, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: paralysis, immunity: paralyze}
+      silence:   {skill_level: 57, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: silence, immunity: silence}
+      poison:    {skill_level: 18, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: poison, immunity: poison}
+      poison_ii: {skill_level: 141, heads: [harlequin, stormwaker, soulsoother, spiritreaver], enfeeble: poison, immunity: poison}
+      bio:       {skill_level: 33, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: bio}
+      bio_ii:    {skill_level: 111, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: bio}
+      blind:     {skill_level: 27, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: blindness, immunity: blind}
+      dispel:    {skill_level: 105, heads: [stormwaker]}
+      addle:     {skill_level: 337, heads: [harlequin, sharpshot, stormwaker, soulsoother, spiritreaver], enfeeble: addle}
+
+      # Elemental
+      fire:         {skill_level: 60, heads: [stormwaker, spiritreaver]}
+      fire_ii:      {skill_level: 153, heads: [stormwaker, spiritreaver]}
+      fire_iii:     {skill_level: 251, heads: [stormwaker, spiritreaver]}
+      fire_iv:      {skill_level: 281, heads: [stormwaker, spiritreaver]}
+      fire_v:       {skill_level: 349, heads: [spiritreaver]}
+      blizzard:     {skill_level: 75, heads: [stormwaker, spiritreaver]}
+      blizzard_ii:  {skill_level: 178, heads: [stormwaker, spiritreaver]}
+      blizzard_iii: {skill_level: 256, heads: [stormwaker, spiritreaver]}
+      blizzard_iv:  {skill_level: 286, heads: [stormwaker, spiritreaver]}
+      blizzard_v:   {skill_level: 368, heads: [spiritreaver]}
+      aero:         {skill_level: 45, heads: [stormwaker, spiritreaver]}
+      aero_ii:      {skill_level: 138, heads: [stormwaker, spiritreaver]}
+      aero_iii:     {skill_level: 246, heads: [stormwaker, spiritreaver]}
+      aero_iv:      {skill_level: 276, heads: [stormwaker, spiritreaver]}
+      aero_v:       {skill_level: 331, heads: [spiritreaver]}
+      stone:        {skill_level: 15, heads: [stormwaker, spiritreaver]}
+      stone_ii:     {skill_level: 108, heads: [stormwaker, spiritreaver]}
+      stone_iii:    {skill_level: 227, heads: [stormwaker, spiritreaver]}
+      stone_iv:     {skill_level: 266, heads: [stormwaker, spiritreaver]}
+      stone_v:      {skill_level: 296, heads: [spiritreaver]}
+      thunder:      {skill_level: 90, heads: [stormwaker, spiritreaver]}
+      thunder_ii:   {skill_level: 203, heads: [stormwaker, spiritreaver]}
+      thunder_iii:  {skill_level: 261, heads: [stormwaker, spiritreaver]}
+      thunder_iv:   {skill_level: 291, heads: [stormwaker, spiritreaver]}
+      thunder_v:    {skill_level: 389, heads: [spiritreaver]}
+      water:        {skill_level: 30, heads: [stormwaker, spiritreaver]}
+      water_ii:     {skill_level: 123, heads: [stormwaker, spiritreaver]}
+      water_iii:    {skill_level: 236, heads: [stormwaker, spiritreaver]}
+      water_iv:     {skill_level: 271, heads: [stormwaker, spiritreaver]}
+      water_v:      {skill_level: 313, heads: [spiritreaver]}
+
+      # Dark
+      drain:        {skill_level: 45, heads: [spiritreaver]}
+      aspir:        {skill_level: 78, heads: [spiritreaver]}
+      aspir_ii:     {skill_level: 331, heads: [spiritreaver]}
+      absorb_int:   {skill_level: 120, heads: [spiritreaver], enfeeble: int_down}
+      dread_spikes: {skill_level: 256, heads: [spiritreaver]}
+      absorb_attri: {skill_level: 368, heads: [spiritreaver]}
+
+  # Geomancer
+  luopan:
+    type:    luopan
+    species: unclassified
+    attributes:
+      jobs: [geo, geo]
+      render:
+        look:        {type: standard, model: 2856}
+        name_prefix: 8
+        model_size:  1
+        hitbox:      80
+
+    pets:
+      luopan:
+        id:   75
+        name: Luopan
+
+    skills:
+      concentric_pulse:
+        id:        353
+        mob_skill: concentric_pulse
+        animation: 2213
+        range:     10
+        aoe:
+          affects: [hostile]
+          sphere:  {origin: caster, radius: 10}
+        message: damage
+
+      mending_halation:
+        id:        354
+        mob_skill: mending_halation
+        animation: 2211
+        range:     0
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 10}
+        message: uses_skill_recovers_hp_area_of_effect
+
+      radial_arcana:
+        id:        355
+        mob_skill: radial_arcana
+        animation: 2212
+        range:     0
+        target:    [self, player_party]
+        aoe:
+          affects: [self, party]
+          sphere:  {origin: caster, radius: 10}
+        message: skill_recovers_mp
