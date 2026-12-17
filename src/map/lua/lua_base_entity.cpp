@@ -7234,6 +7234,7 @@ void CLuaBaseEntity::changeJob(uint8 newJob)
                 break;
         }
 
+        destroy(PMob->m_Weapons[SLOT_MAIN]);
         PMob->m_Weapons[SLOT_MAIN] = PWeapon;
         mobutils::CalculateMobStats(PMob);
     }
