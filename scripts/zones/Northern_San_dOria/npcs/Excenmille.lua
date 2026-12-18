@@ -11,17 +11,30 @@ local entity = {}
 
 local trustMemory = function(player)
     local memories = 0
-    if player:hasKeyItem(xi.keyItem.BALLISTA_LICENSE) then
+
+    -- Stood out in Ballista.
+    -- TODO: Needs captures, Excenmille bit 1 needs a Ballista match played or distinguished, not just the licence
+    local ballistaStandout = false
+    if ballistaStandout then
         memories = memories + 2
     end
 
-    -- 4 - Chocobo racing
-    --  memories = memories + 4
+    -- Won a chocobo race.
+    -- TODO: Chocobo Circuit races don't exist yet
+    local chocoboCircuitWin = false
+    if chocoboCircuitWin then
+        memories = memories + 4
+    end
+
+    -- Met him when he was a boy.
+    -- TODO: Needs captures, Claws of the Griffon is guessed over Gifts of the Griffon
     if player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.CLAWS_OF_THE_GRIFFON) then
         memories = memories + 8
     end
 
-    if player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.BLOOD_OF_HEROES) then
+    -- Fought beside him and his younger self.
+    -- TODO: Needs captures, Face of the Future is guessed over Blood of Heroes
+    if player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.FACE_OF_THE_FUTURE) then
         memories = memories + 16
     end
 
@@ -34,18 +47,22 @@ entity.onTrigger = function(player, npc)
     local trustWindurst = player:getQuestStatus(xi.questLog.WINDURST, xi.quest.id.windurst.TRUST_WINDURST)
     local sandoriaFirstTrust = player:getCharVar('SandoriaFirstTrust')
     local excenmilleTrustChatFlag = player:getLocalVar('ExcenmilleTrustChatFlag')
+    -- 0 adds Curilla's refusal of those who have done her no favours.
     local rank3 = player:getRank(player:getNation()) >= 3 and 1 or 0
+    -- 1 says "your home nation" instead of San d'Oria.
+    -- TODO: Needs captures, the nation flag is guessed in 893
+    local foreignerFlag = player:getNation() ~= xi.nation.SANDORIA and 1 or 0
 
     if
         trustSandoria == xi.questStatus.QUEST_ACCEPTED and
         (trustWindurst == xi.questStatus.QUEST_COMPLETED or trustBastok == xi.questStatus.QUEST_COMPLETED)
     then
-        player:startEvent(897, 0, 0, 0, trustMemory(player), 0, 0, 0, rank3)
+        player:startEvent(897, 0, 0, 0, trustMemory(player), foreignerFlag, 0, 0, rank3)
     elseif
         trustSandoria == xi.questStatus.QUEST_ACCEPTED and
         sandoriaFirstTrust == 0
     then
-        player:startEvent(893, 0, 0, 0, trustMemory(player), 0, 0, 0, rank3)
+        player:startEvent(893, 0, 0, 0, trustMemory(player), foreignerFlag, 0, 0, rank3)
     elseif
         trustSandoria == xi.questStatus.QUEST_ACCEPTED and
         sandoriaFirstTrust == 1 and
