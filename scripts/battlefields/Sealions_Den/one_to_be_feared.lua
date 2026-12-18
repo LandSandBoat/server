@@ -26,23 +26,26 @@ local content = BattlefieldMission:new({
     title   = xi.title.ULTIMA_UNDERTAKER,
 })
 
--- NOTE: Mob spawning for phase changes in this battlefield is triggered
--- by the airship door, which is also the battlefield exit.  Exit has been
--- purposefully omitted from this to allow that function.
+-- NOTE: Mob spawning for phase changes in this battlefield is triggered by the airship door, which is also the battlefield exit.
+-- Exit has been purposefully omitted from this to allow that function.
 
 local function healCharacter(player)
-    if player:isAlive() then
-        player:setHP(player:getMaxHP())
-        player:setMP(player:getMaxMP())
-        player:setTP(0)
-
-        if player:getPet() ~= nil then
-            local pet = player:getPet()
-            pet:setHP(pet:getMaxHP())
-            pet:setMP(pet:getMaxMP())
-            pet:setTP(0)
-        end
+    if player:isDead() then
+        return
     end
+
+    player:setHP(player:getMaxHP())
+    player:setMP(player:getMaxMP())
+    player:setTP(0)
+
+    local pet = player:getPet()
+    if not pet then
+        return
+    end
+
+    pet:setHP(pet:getMaxHP())
+    pet:setMP(pet:getMaxMP())
+    pet:setTP(0)
 end
 
 local function returnToAirship(player)
@@ -62,28 +65,32 @@ local function returnToAirship(player)
 end
 
 function content.onExitTrigger(player, npc)
-    return content:progressEvent(32003, npc:getID() - sealionsDenID.npc.AIRSHIP_DOOR_OFFSET + 1, player:getLocalVar('[OTBF]battleCompleted') * 2):setPriority(1001)
+    local battlefield = player:getBattlefield()
+
+    return content:progressEvent(32003, npc:getID() - sealionsDenID.npc.AIRSHIP_DOOR_OFFSET + 1, battlefield:getLocalVar('[OTBF]Stage') * 2):setPriority(1001)
 end
 
 function content:onEventFinishExit(player, csid, option, npc)
+    local battlefield = player:getBattlefield()
+
+    -- Start next battle.
     if option >= 100 and option <= 102 then
         local party = player:getParty()
 
-        if party ~= nil then
-            for _, v in pairs(party) do
-                if v:hasStatusEffect(xi.effect.BATTLEFIELD) then
-                    v:startEvent(v:getLocalVar('[OTBF]battleCompleted'), option - 99)
+        if party then
+            for _, member in pairs(party) do
+                if member:hasStatusEffect(xi.effect.BATTLEFIELD) then
+                    member:startEvent(battlefield:getLocalVar('[OTBF]Stage'), option - 99)
                 end
             end
         else
-            player:startEvent(player:getLocalVar('[OTBF]battleCompleted'), option - 99)
+            player:startEvent(battlefield:getLocalVar('[OTBF]Stage'), option - 99)
         end
 
     -- Leave battlefield.
     elseif option == 4 then
-        if player:getBattlefield() then
+        if battlefield then
             player:leaveBattlefield(1)
-            player:setLocalVar('[OTBF]battleCompleted', 0)
         end
     end
 end
@@ -120,20 +127,18 @@ content.sections =
 
             onEventFinish =
             {
+                -- All Mammets dead CS.
                 [10] = function(player, csid, option, npc)
                     player:addTitle(xi.title.BRANDED_BY_LIGHTNING)
                     healCharacter(player)
                     returnToAirship(player)
-
-                    player:setLocalVar('[OTBF]battleCompleted', 1)
                 end,
 
+                -- Omega dead CS.
                 [11] = function(player, csid, option, npc)
                     player:addTitle(xi.title.OMEGA_OSTRACIZER)
                     healCharacter(player)
                     returnToAirship(player)
-
-                    player:setLocalVar('[OTBF]battleCompleted', 2)
                 end,
             },
         },
@@ -171,8 +176,11 @@ content.groups =
         },
 
         allDeath = function(battlefield, mob)
-            local players = battlefield:getPlayers()
+            -- Mark battlefield as "Mammets defeated"
+            battlefield:setLocalVar('[OTBF]Stage', 1)
 
+            -- Return players to lobby airship.
+            local players = battlefield:getPlayers()
             for _, player in pairs(players) do
                 player:startEvent(10)
             end
@@ -189,8 +197,11 @@ content.groups =
 
         spawned  = false,
         allDeath = function(battlefield, mob)
-            local players = battlefield:getPlayers()
+            -- Mark battlefield as "Omega defeated"
+            battlefield:setLocalVar('[OTBF]Stage', 2)
 
+            -- Return players to lobby airship.
+            local players = battlefield:getPlayers()
             for _, player in pairs(players) do
                 player:startEvent(11)
             end
