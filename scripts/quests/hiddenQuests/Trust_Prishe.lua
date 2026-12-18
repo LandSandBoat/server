@@ -11,33 +11,23 @@ local quest = HiddenQuest:new('TrustPrishe')
 local trustMemory = function(player)
     local memories = 0
 
-    -- Now that I think about it, I remember a time when some old jeweler over in Jeuno was going on and on about what "love" really is.
-    -- You know what I learned from him? That love ain't something you know about until it hits you. So that means I don't know what love is?
+    -- Heard the old jeweller in Jeuno on what love is.
     if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.IN_THE_MOOD_FOR_LOVE) then
         memories = memories + 2
     end
 
-    -- But I recall sharing something with a certain young girl...
-    -- Animals have hearts and souls, just like people do, and their hearts are much more pure than ours.
-    -- Now if only I were as pure as a moogle, then maybe...
-    -- Ah, screw it all! What's this weird heat coming from my cheeks?
+    -- Learned from a young girl that animals have pure hearts.
     if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.A_CHOCOBOS_TALE) then
         memories = memories + 4
     end
 
-    -- [Well, then/Hmm... Come to think of it], the two of us make one hell of a team, don't you agree?
-    -- Although a certain someone yelled at me not to leap without looking all the time.
-    -- Let me share with you a little something. There's this geezer over in Jeuno, always with his fishing rod by the docks, who musta stared daggers at me for hours on end.
-    -- You'd picture he'd've just told me to be careful, but oh no!
-    -- If it were you in a pit of snakes, though, I wouldn't care what any old fart would have to say! I'd throw myself in after you in a heartbeat!
-    if player:hasCompletedMission(xi.questLog.JEUNO, xi.quest.id.jeuno.HOOK_LINE_AND_SINKER) then
+    -- Got glared at by the old fisherman on the Jeuno docks.
+    if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.HOOK_LINE_AND_SINKER) then
         memories = memories + 8
     end
 
-    -- The Shadow Lord, Kam'lanaut, Eald'narche, Nag'Molada...doesn't matter one bit to me.
-    -- They may have succumbed--but we didn't. And you remember why, don't you?
-    -- The light that brought us into this world shines brighter than the sun, and continues to bless the world, its people, and our hearts.
-    if player:hasCompletedMission(xi.questLog.JEUNO, xi.quest.id.jeuno.APOCALYPSE_NIGH) then
+    -- Outlasted the Shadow Lord, Kam'lanaut, Eald'narche and Nag'Molada.
+    if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.APOCALYPSE_NIGH) then
         memories = memories + 16
     end
 
@@ -61,8 +51,12 @@ quest.sections =
             -- Walnut Door
             ['_0qa'] =
             {
-                onTrigger = function(player, npc, trade)
-                    return quest:progressEvent(633, 0, 0, 0, trustMemory(player))
+                onTrigger = function(player, npc)
+                    -- Nonzero has her cheer that Ulmia went along with it. The race picks the camera.
+                    -- TODO: Needs captures, race or 1 when Ulmia is known
+                    local ulmiaFlag = player:hasSpell(xi.magic.spell.ULMIA) and player:getRace() or 0
+
+                    return quest:progressEvent(633, { [3] = trustMemory(player), [7] = ulmiaFlag })
                 end,
             },
 
