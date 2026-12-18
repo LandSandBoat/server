@@ -10,32 +10,38 @@ local ID = zones[xi.zone.CHATEAU_DORAGUILLE]
 ---@type TNpcEntity
 local entity = {}
 
-local function TrustMemory(player)
+local function trustMemory(player)
     local memories = 0
-    -- 2 - LIGHTBRINGER
-    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.LIGHTBRINGER) then
+
+    -- Brought peace to San d'Oria after the Lightbringer incident.
+    -- TODO: Needs captures, 9-2 or 8-2 for Trion memory
+    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.THE_HEIR_TO_THE_LIGHT) then
         memories = memories + 2
     end
 
-    -- 4 - IMMORTAL_SENTRIES
-    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.IMMORTAL_SENTRIES) then
+    -- Did good work in Aht Urhgan.
+    -- TODO: Needs captures, ToAU mission for Trion memory
+    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.THE_EMPRESS_CROWNED) then
         memories = memories + 4
     end
 
-    -- 8 - UNDER_OATH
+    -- Helped the knights hunt down Vilbert.
     if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.UNDER_OATH) then
         memories = memories + 8
     end
 
-    -- 16 - FIT_FOR_A_PRINCE
+    -- Brought him a woman who would make a perfect queen.
     if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.FIT_FOR_A_PRINCE) then
         memories = memories + 16
     end
 
-    -- 32 - Hero's Combat BCNM
-    -- if (playervar for Hero's Combat) then
-    --  memories = memories + 32
-    -- end
+    -- Beat him in Hero's Combat.
+    -- TODO: Hero's Combat doesn't exist yet
+    local herosCombatWin = false
+    if herosCombatWin then
+        memories = memories + 32
+    end
+
     return memories
 end
 
@@ -59,7 +65,7 @@ entity.onTrigger = function(player, npc)
         player:hasKeyItem(xi.keyItem.SAN_DORIA_TRUST_PERMIT) and
         not player:hasSpell(xi.magic.spell.TRION)
     then
-        player:startEvent(574, 0, 0, 0, TrustMemory(player))
+        player:startEvent(574, 0, 0, 0, trustMemory(player))
 
     -- "A Boy's Dream" (PLD AF Feet)
     elseif player:getCharVar('aBoysDreamCS') == 8 then
