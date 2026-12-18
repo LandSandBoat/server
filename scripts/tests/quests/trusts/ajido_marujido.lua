@@ -9,8 +9,6 @@ local packetReader = require('scripts.tests.helpers.packet_reader')
 local function trialParams(player)
     player:gotoZone(xi.zone.WINDURST_WOODS)
     player.packets:clear()
-    -- The default line alternates with the script, so the first talk plays the default.
-    player.entities:gotoAndTrigger('Apururu', { finishOption = 0 })
     player.entities:gotoAndTrigger('Apururu', { eventId = 866, finishOption = 1 })
 
     return packetReader.lastEventStart(player).params
@@ -26,7 +24,7 @@ describe('Trust: Ajido-Marujido', function()
         -- Skips the Rhapsodies of Vana'diel and Seekers of Adoulin cutscenes on entering a city.
         player:addMission(xi.mission.log_id.ROV, xi.mission.id.rov.RESONANCE)
         player:addMission(xi.mission.log_id.SOA, xi.mission.id.soa.ABOMINATION)
-        player:addKeyItem(xi.keyItem.WINDURST_TRUST_PERMIT)
+        player:completeQuest(xi.questLog.WINDURST, xi.quest.id.windurst.TRUST_WINDURST)
         player:setNation(xi.nation.BASTOK)
         player:setRank(6)
     end)
@@ -103,8 +101,6 @@ describe('Trust: Ajido-Marujido', function()
 
     it('teaches the trust when the trial succeeds', function()
         player:gotoZone(xi.zone.WINDURST_WOODS)
-        -- The default line alternates with the script, so the first talk plays the default.
-        player.entities:gotoAndTrigger('Apururu', { finishOption = 0 })
         player.entities:gotoAndTrigger('Apururu', { eventId = 866, finishOption = 2 })
 
         assert(player:hasSpell(xi.magic.spell.AJIDO_MARUJIDO), 'Expected to learn Trust: Ajido-Marujido')
