@@ -98,4 +98,54 @@ describe('Soultrapper', function()
         xi.test.world:tickEntity(player)
         player.assert:hasItem(xi.item.SOUL_PLATE)
     end)
+
+    describe('refusals', function()
+        local function assertRefused(target, messageId)
+            local soultrapperItem = player:findItem(xi.item.SOULTRAPPER_2000)
+            assert(soultrapperItem)
+
+            local charges = soultrapperItem:getCurrentCharges()
+            local blanks  = player:getItemCount(xi.item.BLANK_SOUL_PLATE)
+
+            xi.test.world:skipTime(31)
+            player.packets:clear()
+            player.actions:useItem(target, soultrapperItem:getSlotID())
+
+            local messages = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x029 then
+                    messages[bit.band(packet.data[0x18] + packet.data[0x19] * 256, 0x7FFF)] = true
+                end
+            end
+
+            assert(messages[messageId], string.format('expected message %d', messageId))
+
+            xi.test.world:skipTime(1)
+            xi.test.world:tickEntity(player)
+
+            player.assert.no:hasItem(xi.item.SOUL_PLATE)
+            assert(soultrapperItem:getCurrentCharges() == charges, 'expected no charge to be spent')
+            assert(player:getItemCount(xi.item.BLANK_SOUL_PLATE) == blanks, 'expected no blank plate to be spent')
+        end
+
+        it('refuses a mob claimed by another player', function()
+            local outsider = xi.test.world:spawnPlayer({ zone = xi.zone.ALTAIEU })
+            euvhi:updateClaim(outsider)
+
+            assertRefused(euvhi, xi.msg.basic.ALREADY_CLAIMED)
+        end)
+
+        it('accepts a mob claimed by a party member', function()
+            local ally = xi.test.world:spawnPlayer({ zone = xi.zone.ALTAIEU })
+            player.actions:inviteToParty(ally)
+            ally.actions:acceptPartyInvite()
+            euvhi:updateClaim(ally)
+
+            xi.test.world:skipTime(31)
+            player.actions:useItem(euvhi, soultrapper:getSlotID())
+            xi.test.world:skipTime(1)
+            xi.test.world:tickEntity(player)
+            player.assert:hasItem(xi.item.SOUL_PLATE)
+        end)
+    end)
 end)
