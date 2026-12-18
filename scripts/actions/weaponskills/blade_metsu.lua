@@ -2,8 +2,7 @@
 -- Blade Metsu
 -- Katana weapon skill
 -- Skill Level: N/A
--- Additional effect: Paralysis
--- Hidden effect: temporarily enhances Subtle Blow xi.effect.
+-- Kikoku/Yoshimitsu: Aftermath temporarily enhances Subtle Blow.
 -- One hit weapon skill, despite non single-hit animation.
 -- This weapon skill is only available with the stage 5 relic Katana Kikoku or within Dynamis with the stage 4 Yoshimitsu.
 -- Weaponskill is also available with the Sekirei Katana obtained from Abyssea NM Sedna.
@@ -32,13 +31,6 @@ weaponskillObject.onUseWeaponSkill = function(player, target, wsID, tp, primary,
     xi.aftermath.addStatusEffect(player, tp, xi.slot.MAIN, xi.aftermath.type.RELIC)
 
     local damage, criticalHit, tpHits, extraHits = xi.weaponskills.doPhysicalWeaponskill(player, target, wsID, params, tp, action, primary, taChar)
-
-    -- Handle status effect
-    local effectId      = xi.effect.PARALYSIS
-    local actionElement = xi.element.ICE
-    local power         = 10
-    local duration      = math.floor(60 * applyResistanceAddEffect(player, target, actionElement, 0))
-    xi.weaponskills.handleWeaponskillEffect(player, target, effectId, actionElement, damage, power, duration)
 
     return tpHits, extraHits, criticalHit, damage
 end
