@@ -5013,4 +5013,26 @@ mob_skill_lists:
       - double_whammy
       - gilded_torpor
 
-  # Next ID : 2115
+  # Lamia No.13 adds. Retail sends these skill ids.
+  fallen:
+    id: 2115
+    skills:
+      - grim_halo
+      - netherspikes_1
+      - carnal_nightmare_1
+      - aegis_schism_1
+      - dancing_chains_1
+      - barbed_crescent_1
+
+  # foxfire.lua lets the Volunteer use Foxfire but not the Trooper, a DRK.
+  fallen_one_handed:
+    id: 2116
+    skills:
+      - foxfire
+      - netherspikes_1
+      - carnal_nightmare_1
+      - aegis_schism_1
+      - dancing_chains_1
+      - barbed_crescent_1
+
+  # Next ID : 2117

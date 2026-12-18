@@ -14,3 +14,4 @@ values:
   bloodpact_rage: 0x040
   bloodpact_ward: 0x080
   always_animate: 0x100 # the animation completes even with no targets in range
+  match_control:  0x200 # an area hits only targets that match the primary target in being player controlled or not

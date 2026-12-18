@@ -10483,6 +10483,11 @@ INSERT INTO `mob_droplist` VALUES (3409,0,0,1000,5384,@ALWAYS); -- Spissatus Cel
 INSERT INTO `mob_droplist` VALUES (3409,0,0,1000,5384,@ALWAYS); -- Spissatus Cell (Very Common, 24%)
 INSERT INTO `mob_droplist` VALUES (3409,0,0,1000,5384,@ALWAYS); -- Spissatus Cell (Very Common, 24%)
 
+-- ZoneID:  55 - Lamia No.13
+-- Capture needed. 15 retail kills dropped Chimera Blood 3 times and Lamia Skin twice.
+INSERT INTO `mob_droplist` VALUES (3410,0,0,1000,2229,@COMMON);   -- Chimera Blood (Common, 15%)
+INSERT INTO `mob_droplist` VALUES (3410,0,0,1000,1869,@UNCOMMON); -- Lamia Skin (Uncommon, 10%)
+
 -- ZoneID:  78 - Dark Elemental
 -- ZoneID:  78 - Rotting Huskarl
 -- ZoneID:  78 - Craven Einherjar

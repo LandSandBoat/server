@@ -2892,6 +2892,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     // Self-centered AoEs (sphere around the caster) don't have a "primary target" concept
     // They should find targets around the mob regardless of where any specific entity is
     const bool isSelfCenteredAoE = PSkill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER);
+    const bool matchControl      = PSkill->hasFlag(xi::MobSkillFlag::MatchControl);
 
     // For non-self-centered skills, check if the primary target is within range
     if (!isSelfCenteredAoE && !PAI->TargetFind->isWithinRange(&PTarget->loc.p, distance))
@@ -2905,8 +2906,9 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     {
         // For self-centered AoE damaging moves (TARGET_ENEMY), use battle target for allegiance
         // For self-centered AoE buffs (TARGET_SELF), use self/state target
+        // A move that matches control finds its side through its own target
         CBattleEntity* PFindTarget = PTarget;
-        if (isSelfCenteredAoE && (PSkill->getValidTargets() & xi::TargetType::Enemy) != xi::TargetType::None)
+        if (isSelfCenteredAoE && (PSkill->getValidTargets() & xi::TargetType::Enemy) != xi::TargetType::None && !matchControl)
         {
             PFindTarget = GetBattleTarget();
             if (!PFindTarget)
@@ -2933,6 +2935,11 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
         }
 
         PAI->TargetFind->findSingleTarget(PTarget, findFlags, PSkill->getValidTargets());
+    }
+
+    if (matchControl)
+    {
+        PAI->TargetFind->keepMatchingControl(PTarget);
     }
 
     uint16 targets = static_cast<uint16>(PAI->TargetFind->m_targets.size());

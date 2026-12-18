@@ -19,7 +19,11 @@ local validJobs = set{
 }
 
 mobskillObject.onMobSkillCheck = function(target, mob, skill)
-    if validJobs[mob:getMainJob()] then -- TODO: Set Proper skill lists
+    -- Fallen Volunteer is a WAR and still uses it.
+    if
+        validJobs[mob:getMainJob()] or -- TODO: Set Proper skill lists
+        mob:getPool() == xi.mobPool.FALLEN_VOLUNTEER
+    then
         return 0
     end
 

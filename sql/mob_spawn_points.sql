@@ -48,10 +48,10 @@ INSERT INTO `mob_spawn_points` VALUES (17002515,0,'Cursed_Chest','Cursed Chest',
 INSERT INTO `mob_spawn_points` VALUES (17002516,0,'Cursed_Chest','Cursed Chest',2,73,75,1.000,0.000,0.000,0,NULL,NULL);
 
 -- lamia 13
-INSERT INTO `mob_spawn_points` VALUES (17002517,0,'Lamia_No13','Lamia No.13',3,77,78,24.381,-4.094,-209.261,42,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17002518,0,'Fallen_Volunteer','Fallen Volunteer',4,77,78,23.354,-4.243,-208.151,39,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17002519,0,'Fallen_Imperial_Wizard','Fallen Imperial Wizard',5,77,78,23.197,-4.286,-206.899,41,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17002520,0,'Fallen_Imperial_Trooper','Fallen Imperial Trooper',6,77,78,23.439,-4.264,-206.303,43,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17002517,0,'Lamia_No13','Lamia No.13',3,79,80,24.381,-4.094,-209.261,42,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17002518,0,'Fallen_Volunteer','Fallen Volunteer',4,72,73,23.354,-4.243,-208.151,39,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17002519,0,'Fallen_Imperial_Wizard','Fallen Imperial Wizard',5,72,73,23.197,-4.286,-206.899,41,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17002520,0,'Fallen_Imperial_Trooper','Fallen Imperial Trooper',6,72,73,23.439,-4.264,-206.303,43,NULL,NULL);
 
 -- extermination
 INSERT INTO `mob_spawn_points` VALUES (17002521,0,'Carrion_Crab','Carrion Crab',7,77,78,224.089,-8.515,139.960,223,NULL,NULL);

@@ -111,6 +111,9 @@ public:
     void addAllInRange(CBattleEntity* PTarget, float radius, xi::Allegiance allegiance);
     void addEntity(CBattleEntity* PTarget, bool withPet);
 
+    // drop targets that differ from PTarget in being player controlled
+    void keepMatchingControl(CBattleEntity* PTarget);
+
     // helpers
     auto isMobOwner(CBattleEntity* PTarget) -> bool;
     auto findMaster(CBattleEntity* PTarget) -> CBattleEntity*;
