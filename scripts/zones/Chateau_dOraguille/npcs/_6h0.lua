@@ -10,41 +10,6 @@ local ID = zones[xi.zone.CHATEAU_DORAGUILLE]
 ---@type TNpcEntity
 local entity = {}
 
-local function trustMemory(player)
-    local memories = 0
-
-    -- Brought peace to San d'Oria after the Lightbringer incident.
-    -- TODO: Needs captures, 9-2 or 8-2 for Trion memory
-    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.THE_HEIR_TO_THE_LIGHT) then
-        memories = memories + 2
-    end
-
-    -- Did good work in Aht Urhgan.
-    -- TODO: Needs captures, ToAU mission for Trion memory
-    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.THE_EMPRESS_CROWNED) then
-        memories = memories + 4
-    end
-
-    -- Helped the knights hunt down Vilbert.
-    if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.UNDER_OATH) then
-        memories = memories + 8
-    end
-
-    -- Brought him a woman who would make a perfect queen.
-    if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.FIT_FOR_A_PRINCE) then
-        memories = memories + 16
-    end
-
-    -- Beat him in Hero's Combat.
-    -- TODO: Hero's Combat doesn't exist yet
-    local herosCombatWin = false
-    if herosCombatWin then
-        memories = memories + 32
-    end
-
-    return memories
-end
-
 entity.onTrigger = function(player, npc)
     local mLvl = player:getMainLvl()
     local aBoysDream = player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.A_BOYS_DREAM)
@@ -58,14 +23,6 @@ entity.onTrigger = function(player, npc)
         aBoysDream == xi.questStatus.QUEST_COMPLETED and underOath == xi.questStatus.QUEST_AVAILABLE
     then
         player:startEvent(90) -- Start
-
-    -- Trust: San d'Oria (Trion)
-    elseif
-        player:getRank(player:getNation()) >= 6 and
-        player:hasKeyItem(xi.keyItem.SAN_DORIA_TRUST_PERMIT) and
-        not player:hasSpell(xi.magic.spell.TRION)
-    then
-        player:startEvent(574, 0, 0, 0, trustMemory(player))
 
     -- "A Boy's Dream" (PLD AF Feet)
     elseif player:getCharVar('aBoysDreamCS') == 8 then
@@ -110,9 +67,6 @@ entity.onEventFinish = function(player, csid, option, npc)
             player:setTitle(xi.title.PARAGON_OF_PALADIN_EXCELLENCE)
             player:completeQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.UNDER_OATH)
         end
-    elseif csid == 574 and option == 2 then
-        player:addSpell(xi.magic.spell.TRION, { silentLog = true })
-        player:messageSpecial(ID.text.YOU_LEARNED_TRUST, 0, xi.magic.spell.TRION)
     end
 end
 
