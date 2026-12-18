@@ -14,6 +14,7 @@ end
 
 xi.server.onTimeServerTick = function()
     xi.rentalChocobo.onTimeServerTick()
+    xi.events.starlightCelebration.onTimeServerTick()
 end
 
 -- Message for use with SmallPacket0x04B

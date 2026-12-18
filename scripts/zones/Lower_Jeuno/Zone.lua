@@ -11,6 +11,7 @@ require('scripts/quests/jeuno/Community_Service')
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     zone:registerCuboidTriggerArea(1, 23, 0, -43, 44, 7, -39) -- Inside Tenshodo HQ. TODO: Find out if this is used other than in ZM 17 (not anymore). Remove if not.
     xi.rentalChocobo.initZone(zone)
 end
@@ -20,9 +21,10 @@ zoneObject.onZoneIn = function(player, prevZone)
     local day   = JstDayOfTheMonth()
 
     -- Retail start/end dates vary, I am going with Dec 5th through Jan 5th.
+    -- The 2007 edition follows its own published dates instead.
     if
-        (month == 12 and day >= 5) or
-        (month == 1 and day <= 5)
+        xi.settings.main.STARLIGHT_YEAR == 0 and
+        ((month == 12 and day >= 5) or (month == 1 and day <= 5))
     then
         player:changeMusic(xi.musicSlot.ZONE_DAY, 239)
         player:changeMusic(xi.musicSlot.ZONE_NIGHT, 239)

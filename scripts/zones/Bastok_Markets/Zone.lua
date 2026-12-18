@@ -5,6 +5,7 @@
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     xi.events.harvestFestival.applyHalloweenNpcCostumes(zone:getID())
 end
 
