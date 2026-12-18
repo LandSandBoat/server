@@ -12,17 +12,30 @@ local entity = {}
 
 local trustMemory = function(player)
     local memories = 0
+
+    -- Went to Jeuno for The Three Kingdoms and brought her no present.
     if player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.THE_THREE_KINGDOMS) then
         memories = memories + 2
     end
 
-    -- 4 - nothing
+    -- Made up for it with rolanberries.
+    -- TODO: Needs captures, whether a berry traded before Written in the Stars counts
+    if player:hasKeyItem(xi.keyItem.PORTAL_CHARM) then
+        memories = memories + 4
+    end
+
+    -- Saw her vanish looking for the rank 10 documents.
     if player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.MOON_READING) then
         memories = memories + 8
     end
 
-    -- 16 - chocobo racing
-    --  memories = memories + 16
+    -- Beat her chocobo Starlight at the Chocobo Races.
+    -- TODO: Chocobo Circuit races don't exist yet
+    local chocoboRaceWin = false
+    if chocoboRaceWin then
+        memories = memories + 16
+    end
+
     return memories
 end
 
@@ -32,18 +45,22 @@ entity.onTrigger = function(player, npc)
     local trustWindurst = player:getQuestStatus(xi.questLog.WINDURST, xi.quest.id.windurst.TRUST_WINDURST)
     local windurstFirstTrust = player:getCharVar('WindurstFirstTrust')
     local kupipiTrustChatFlag = player:getLocalVar('KupipiTrustChatFlag')
-    local rank3 = player:getRank(player:getNation()) >= 3 and 1 or 0
+
+    -- 1 swaps the cat burglar warning for encouragement once Nanaa Mihgo's trust is in reach.
+    -- TODO: Needs captures, whether both rank 3 and Mihgo's Amigo are needed
+    local nanaaFlag = player:getRank(player:getNation()) >= 3 and
+        player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.MIHGOS_AMIGO) and 1 or 0
 
     if
         trustWindurst == xi.questStatus.QUEST_ACCEPTED and
         (trustSandoria == xi.questStatus.QUEST_COMPLETED or trustBastok == xi.questStatus.QUEST_COMPLETED)
     then
-        player:startEvent(439, 0, 0, 0, trustMemory(player), 0, 0, 0, rank3)
+        player:startEvent(439, 0, 0, 0, trustMemory(player), 0, 0, 0, nanaaFlag)
     elseif
         trustWindurst == xi.questStatus.QUEST_ACCEPTED and
         windurstFirstTrust == 0
     then
-        player:startEvent(435, 0, 0, 0, trustMemory(player), 0, 0, 0, rank3)
+        player:startEvent(435, 0, 0, 0, trustMemory(player))
     elseif
         trustWindurst == xi.questStatus.QUEST_ACCEPTED and
         windurstFirstTrust == 1 and
@@ -55,13 +72,13 @@ entity.onTrigger = function(player, npc)
         trustWindurst == xi.questStatus.QUEST_ACCEPTED and
         windurstFirstTrust == 2
     then
-        player:startEvent(437)
+        player:startEvent(437, 0, 0, 0, 0, 0, 0, 0, nanaaFlag)
     elseif
         trustWindurst == xi.questStatus.QUEST_COMPLETED and
         not player:hasSpell(xi.magic.spell.NANAA_MIHGO) and
         kupipiTrustChatFlag == 0
     then
-        player:startEvent(438)
+        player:startEvent(438, 0, 0, 0, 0, 0, 0, 0, nanaaFlag)
         player:setLocalVar('KupipiTrustChatFlag', 1)
     elseif player:getNation() == xi.nation.WINDURST then
         if player:getRank(player:getNation()) == 10 then
