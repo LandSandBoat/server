@@ -118,6 +118,12 @@ CZoneEntities::CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone
 
 CZoneEntities::~CZoneEntities()
 {
+    // An enmity entry can point at an entity destroyed before its holder, so every list is cleared first.
+    FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PMob, m_mobList)
+    {
+        PMob->PEnmityContainer->Clear();
+    }
+
     for (auto ally : m_allyList)
     {
         destroy(ally.second);
