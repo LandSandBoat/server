@@ -11,31 +11,37 @@ local entity = {}
 
 local trustMemory = function(player)
     local memories = 0
-    -- 2 - Saw him at the start of the game
-    if player:getNation() == xi.nation.WINDURST then
+
+    -- Showed you around Windurst when you first arrived.
+    -- TODO: Needs captures, Ajido bit 1 never seen set, and whether Port Windurst 305 counts
+    if player:hasCompletedUniqueEvent(xi.uniqueEvent.WINDURST_WATERS_ARRIVAL) then
         memories = memories + 2
     end
 
-    -- 4 - WONDER_WANDS
+    -- The Orastery mages owe you for the wands.
     if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.WONDER_WANDS) then
         memories = memories + 4
     end
 
-    -- 8 - THE_TIGRESS_STIRS
+    -- Met your double years ago, back in the Crystal War.
+    -- TODO: Needs captures, The Tigress Stirs completed is guessed over seeing the Waters [S] meeting
     if player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.THE_TIGRESS_STIRS) then
         memories = memories + 8
     end
 
-    -- 16 - I_CAN_HEAR_A_RAINBOW
+    -- Brought Carbuncle's Ruby to Karaha-Baruha's abode.
     if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.I_CAN_HEAR_A_RAINBOW) then
         memories = memories + 16
     end
 
-    -- 32 - Hero's Combat (BCNM)
-    -- if (playervar for Hero's Combat) then
-    --  memories = memories + 32
-    -- end
-    -- 64 - MOON_READING
+    -- Beat him in Hero's Combat.
+    -- TODO: Hero's Combat doesn't exist yet
+    local herosCombatWin = false
+    if herosCombatWin then
+        memories = memories + 32
+    end
+
+    -- Brought the blessings of the moon and stars back to Windurst.
     if player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.MOON_READING) then
         memories = memories + 64
     end
