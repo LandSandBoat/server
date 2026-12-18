@@ -304,9 +304,11 @@ auto CMagicState::Update(timer::time_point tick) -> bool
         {
             m_PEntity->OnCastFinished(*this, action);
             m_PEntity->PAI->EventHandler.triggerListener("MAGIC_USE", m_PEntity, PTarget, m_PSpell.get(), &action);
-            for (auto& actionTarget : action.targets)
+            // Listeners can add targets to the action, which reallocates the list.
+            const auto targetCount = action.targets.size();
+            for (size_t i = 0; i < targetCount; ++i)
             {
-                auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(actionTarget.actorId));
+                auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(action.targets[i].actorId));
                 if (PActionTarget)
                 {
                     PActionTarget->PAI->EventHandler.triggerListener("MAGIC_TAKE", PActionTarget, m_PEntity, m_PSpell.get(), &action);

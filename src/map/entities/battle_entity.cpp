@@ -3913,9 +3913,12 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
             battleutils::HandleParrySpikesDamage(this, PTarget, &actionResult, attack.GetDamage());
         }
 
+        // AddAttackSwing can reallocate the swing list and leave attack dangling.
         const auto currentAttackType = attack.GetAttackType();
+        const auto isFirstSwing      = attack.IsFirstSwing();
+
         // try zanshin only on single swing attack rounds - it is last priority in the multi-hit order
-        if (attack.IsFirstSwing() && attackRound.GetAttackSwingCount() == 1)
+        if (isFirstSwing && attackRound.GetAttackSwingCount() == 1)
         {
             uint16 zanshinChance = this->getMod(xi::Mod::ZANSHIN) + battleutils::GetMeritValue(this, xi::Merit::ZanshinAttackRate);
             zanshinChance        = std::clamp<uint16>(zanshinChance, 0, 100);
@@ -3951,7 +3954,7 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
             }
         }
 
-        if (attack.IsFirstSwing())
+        if (isFirstSwing)
         {
             StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::SneakAttack);
             StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::TrickAttack);
