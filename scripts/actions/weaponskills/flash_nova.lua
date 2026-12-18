@@ -30,6 +30,14 @@ weaponskillObject.onUseWeaponSkill = function(player, target, wsID, tp, primary,
     end
 
     local damage, criticalHit, tpHits, extraHits = xi.weaponskills.doMagicWeaponskill(player, target, wsID, params, tp, action, primary)
+
+    -- Handle status effect
+    local effectId      = xi.effect.FLASH
+    local actionElement = xi.element.LIGHT
+    local power         = 0 -- Accuracy penalty scales with remaining duration, see getFlashPenalty
+    local duration      = math.floor(15 * applyResistanceAddEffect(player, target, actionElement, 0)) -- TODO: Chance of effect varies with TP.
+    xi.weaponskills.handleWeaponskillEffect(player, target, effectId, actionElement, damage, power, duration)
+
     return tpHits, extraHits, criticalHit, damage
 end
 
