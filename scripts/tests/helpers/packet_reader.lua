@@ -41,7 +41,8 @@ function packetReader.lastEventStart(player)
     local start
     for _, packet in ipairs(player.packets:getIncoming()) do
         if packet.type == 0x032 then
-            start = { actor = packetReader.readU32(packet.data, 0x04), eventId = packetReader.readU16(packet.data, 0x0C), params = {} }
+            -- 0x032 carries no params, which the client reads as zeros.
+            start = { actor = packetReader.readU32(packet.data, 0x04), eventId = packetReader.readU16(packet.data, 0x0C), params = { [0] = 0, 0, 0, 0, 0, 0, 0, 0 } }
         elseif packet.type == 0x033 then
             local strings = {}
             for i = 0, 3 do
