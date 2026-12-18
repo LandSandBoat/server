@@ -16,6 +16,8 @@ templates:
         hitbox:        27
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -35,6 +37,8 @@ templates:
         hitbox:         8
       behaviors:
         links: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 

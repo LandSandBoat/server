@@ -165,10 +165,9 @@ xi.znm.soultrapper = xi.znm.soultrapper or {}
 -----------------------------------
 
 xi.znm.soultrapper.onItemCheck = function(target, item, caster)
-    -- can not be used on non mobs or Structure type mobs
     if
         not target:isMob() or
-        (target:getSpecies() >= 370 and target:getSpecies() <= 379) -- All structures
+        target:getMobMod(xi.mobMod.NO_SOULTRAPPER) > 0
     then
         return xi.msg.basic.ITEM_CANNOT_USE_TARGET
     end

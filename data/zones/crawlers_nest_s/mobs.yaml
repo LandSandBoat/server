@@ -421,6 +421,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -446,6 +448,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -471,6 +475,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -498,6 +504,8 @@ templates:
         hitbox:          3
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -525,6 +533,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -550,6 +560,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -574,6 +586,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -597,6 +611,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -622,6 +638,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -649,6 +667,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -676,6 +696,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -700,6 +722,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -724,6 +748,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -751,6 +777,8 @@ templates:
         hitbox:          3
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -775,6 +803,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2256,6 +2286,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2281,6 +2313,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2306,6 +2340,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2329,6 +2365,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2356,6 +2394,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2380,6 +2420,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:
@@ -2404,6 +2446,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 960
       stats:

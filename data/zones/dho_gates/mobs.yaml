@@ -19,6 +19,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -37,6 +39,8 @@ templates:
         entity_flags: 131
         model_size:     1
         hitbox:        13
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -57,6 +61,8 @@ templates:
         hitbox:        16
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -74,6 +80,8 @@ templates:
         hitbox:        27
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 

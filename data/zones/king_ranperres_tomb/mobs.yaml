@@ -945,6 +945,8 @@ templates:
         hitbox:        14
       behaviors:
         links: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -980,6 +982,8 @@ templates:
         hitbox:        32
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1016,6 +1020,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1046,6 +1052,8 @@ templates:
         hitbox:        28
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1079,6 +1087,8 @@ templates:
         hitbox:         9
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
     loot:
@@ -1109,6 +1119,8 @@ templates:
         hitbox:        13
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1150,6 +1162,8 @@ templates:
         hitbox:        13
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1185,6 +1199,8 @@ templates:
         hitbox:        13
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:
@@ -1214,6 +1230,8 @@ templates:
         entity_flags: 1157
         model_size:      2
         hitbox:         14
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:

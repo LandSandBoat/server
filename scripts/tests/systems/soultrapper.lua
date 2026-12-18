@@ -147,5 +147,11 @@ describe('Soultrapper', function()
             xi.test.world:tickEntity(player)
             player.assert:hasItem(xi.item.SOUL_PLATE)
         end)
+
+        it('refuses a mob that cannot be photographed', function()
+            player:gotoZone(xi.zone.BHAFLAU_THICKETS)
+
+            assertRefused(player.entities:moveTo('Locus_Colibri'), xi.msg.basic.ITEM_CANNOT_USE_TARGET)
+        end)
     end)
 end)

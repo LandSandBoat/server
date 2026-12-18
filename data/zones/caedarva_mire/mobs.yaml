@@ -1307,6 +1307,8 @@ templates:
       behaviors:
         aggressive:     true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
       stats:

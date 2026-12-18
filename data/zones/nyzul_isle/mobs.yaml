@@ -3321,6 +3321,8 @@ templates:
         hitbox:        32
       behaviors:
         flags: [no_turn]
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         type: [scripted]
     loot:
