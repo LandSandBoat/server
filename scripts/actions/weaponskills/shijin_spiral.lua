@@ -33,7 +33,7 @@ weaponskillObject.onUseWeaponSkill = function(player, target, wsID, tp, primary,
     local effectId      = xi.effect.PLAGUE
     local actionElement = xi.element.FIRE
     local power         = 5
-    local duration      = math.floor(15 + 3 * tp / 1000)
+    local duration      = math.floor(30 * applyResistanceAddEffect(player, target, actionElement, 0)) -- TODO: Chance of effect varies with TP.
     xi.weaponskills.handleWeaponskillEffect(player, target, effectId, actionElement, damage, power, duration)
 
     return tpHits, extraHits, criticalHit, damage
