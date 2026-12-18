@@ -33,45 +33,43 @@ end
 
 local trustMemory = function(player)
     local memories = 0
-    --[[ TODO
-    -- 2 - The Three Kingdoms
-    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.JOURNEY_TO_BASTOK2) or player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.THE_THREE_KINGDOMS_BASTOK2) then
+
+    -- Saved the Star Sibyl.
+    if player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.MOON_READING) then
         memories = memories + 2
     end
-    -- 4 - Where Two Paths Converge
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.WHERE_TWO_PATHS_CONVERGE) then
+
+    -- Brought Prishe back and cleared Yoran-Oran's name.
+    -- TODO: Needs captures, the whole of The Road Forks is guessed
+    if player:hasCompletedMission(xi.mission.log_id.COP, xi.mission.id.cop.THE_ROAD_FORKS) then
         memories = memories + 4
     end
-    -- 8 - The Pirate's Cove
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.THE_PIRATES_COVE) then
+
+    -- Stopped the second coming of Ragnarok.
+    -- TODO: Needs captures, the ToAU mission is guessed
+    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.THE_EMPRESS_CROWNED) then
         memories = memories + 8
     end
-    -- 16 - Ayame and Kaede
-    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.AYAME_AND_KAEDE) then
+
+    -- Beat her custom Cardians at the Chocobo Circuit.
+    -- TODO: Chocobo Circuit races don't exist yet
+    local chocoboCircuitWin = false
+    if chocoboCircuitWin then
         memories = memories + 16
     end
-    -- 32 - Light of Judgement
-    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.LIGHT_OF_JUDGMENT) then
+
+    -- Beat her in Heroine's Combat.
+    -- TODO: Heroine's Combat doesn't exist yet
+    local heroinesCombatWin = false
+    if heroinesCombatWin then
         memories = memories + 32
     end
-    -- 64 - True Strength
-    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.TRUE_STRENGTH) then
+
+    -- Saved the Star Tree.
+    if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.THE_ROOT_OF_THE_PROBLEM) then
         memories = memories + 64
     end
-    ]]--
 
-    -- Kill a Taru under the gun
-    -- Defeated Shadowlord
-    -- Saving Star Sibyl
-    -- Grade, came up in spades
-    -- Bring back Prishe
-    -- Yoran Oran: No Heir
-    -- Incident with Ragnarok
-    -- Chocobo Races
-    -- Markovich
-    -- Puppet Twin battle
-    -- Yoran-Oran and Koru-Moru
-    -- Grimy Hat
     return memories
 end
 
@@ -93,7 +91,10 @@ quest.sections =
                         player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.CURSES_FOILED_A_GOLEM) and
                         hasRequiredTrusts(player)
                     then
-                        return quest:progressEvent(529, { [3] = trustMemory(player), [7] = 1 })
+                        -- 2 adds her complaint about the impostors from A Shantotto Ascension.
+                        local ritualFlag = player:hasCompletedMission(xi.mission.log_id.ASA, xi.mission.id.asa.AN_UNEASY_PEACE) and 2 or 1
+
+                        return quest:progressEvent(529, { [3] = trustMemory(player), [7] = ritualFlag })
                     else
                         return quest:event(529):importantEvent()
                     end
