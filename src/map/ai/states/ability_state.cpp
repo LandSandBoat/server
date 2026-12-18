@@ -218,9 +218,11 @@ auto CAbilityState::Update(const timer::time_point tick) -> bool
             m_PEntity->loc.zone->PushPacket(m_PEntity, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_BATTLE2>(action));
         }
 
-        for (auto& actionTarget : action.targets)
+        // Listeners can add targets to the action, which reallocates the list.
+        const auto targetCount = action.targets.size();
+        for (size_t i = 0; i < targetCount; ++i)
         {
-            auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(actionTarget.actorId));
+            auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(action.targets[i].actorId));
             if (PActionTarget)
             {
                 PActionTarget->PAI->EventHandler.triggerListener("ABILITY_TAKE", m_PEntity, PActionTarget, m_PAbility.get(), &action);

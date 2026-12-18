@@ -168,9 +168,11 @@ auto CWeaponSkillState::Update(const timer::time_point tick) -> bool
                 uint32       weaponskillDamage = weaponskillVar & 0xFFFFFF;
 
                 m_PEntity->PAI->EventHandler.triggerListener("WEAPONSKILL_USE", m_PEntity, PTarget, m_PSkill.get(), m_spent, &action, weaponskillDamage);
-                for (const auto& actionTarget : action.targets)
+                // Listeners can add targets to the action, which reallocates the list.
+                const auto targetCount = action.targets.size();
+                for (size_t i = 0; i < targetCount; ++i)
                 {
-                    auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(actionTarget.actorId));
+                    auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(action.targets[i].actorId));
                     if (PActionTarget)
                     {
                         PActionTarget->PAI->EventHandler.triggerListener("WEAPONSKILL_TAKE", m_PEntity, PActionTarget, m_PSkill.get(), m_spent, &action);
