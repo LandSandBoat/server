@@ -1,5 +1,5 @@
 -----------------------------------
--- Area: Windurst Walls
+-- Area: Windurst Woods
 --  NPC: Nanaa Mihgo
 -- Starts and Finishes Quest: Mihgo's Amigo (R), The Tenshodo Showdown (start), Rock Racketeer (start)
 -- Involved In Quest: Crying Over Onions
@@ -13,32 +13,43 @@ local entity = {}
 
 local trustMemory = function(player)
     local memories = 0
-    -- 2 - Saw her at the start of the game
-    if player:getNation() == xi.nation.WINDURST then
+
+    -- Met her when you first came to Windurst.
+    if player:hasCompletedUniqueEvent(xi.uniqueEvent.WINDURST_WOODS_ARRIVAL) then
         memories = memories + 2
     end
 
-    -- 4 - ROCK_RACKETEER
+    -- Sold her sharp stone to the visitor from Bastok.
     if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.ROCK_RACKETEER) then
         memories = memories + 4
     end
 
-    -- 8 - HITTING_THE_MARQUISATE
+    -- Split the treasure trove of Atarefaunet's Band with her.
+    -- TODO: Needs captures, the THF AF quest is guessed
     if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.HITTING_THE_MARQUISATE) then
         memories = memories + 8
     end
 
-    -- 16 - CRYING_OVER_ONIONS
+    -- Sided with the Star Onion Brigade and spoiled her big chance.
     if player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.CRYING_OVER_ONIONS) then
         memories = memories + 16
     end
 
-    -- 32 - hasItem(286) Nanaa Mihgo statue
-    if player:hasItem(xi.item.NANAA_MIHGO_STATUE) then
+    -- Keeps a likeness of her.
+    -- TODO: Needs captures, one statue held may be enough
+    local statueOne = player:findItem(xi.item.NANAA_MIHGO_STATUE)
+    local statueTwo = player:findItem(xi.item.NANAA_MIHGO_STATUE_II)
+    if
+        statueOne and
+        statueOne:isInstalled() and
+        statueTwo and
+        statueTwo:isInstalled()
+    then
         memories = memories + 32
     end
 
-    -- 64 - ROAR_A_CAT_BURGLAR_BARES_HER_FANGS
+    -- Nearly shredded her while tussling with her Goblins.
+    -- TODO: Needs captures, the AMK mission is guessed
     if player:hasCompletedMission(xi.mission.log_id.AMK, xi.mission.id.amk.ROAR_A_CAT_BURGLAR_BARES_HER_FANGS) then
         memories = memories + 64
     end
@@ -47,15 +58,23 @@ local trustMemory = function(player)
 end
 
 entity.onTrigger = function(player, npc)
-    local mihgosAmigo = player:getQuestStatus(xi.questLog.WINDURST, xi.quest.id.windurst.MIHGOS_AMIGO)
-
-    -- TRUST
     if
         player:hasKeyItem(xi.keyItem.WINDURST_TRUST_PERMIT) and
         not player:hasSpell(xi.magic.spell.NANAA_MIHGO) and
         player:getLocalVar('TrustDialogue') == 0
     then
-        local trustFlag = (player:getRank(player:getNation()) >= 3 and 1 or 0) + (mihgosAmigo == xi.questStatus.QUEST_COMPLETED and 2 or 0)
+        local hasRank  = player:getRank(player:getNation()) >= 3
+        local hasAmigo = player:hasCompletedQuest(xi.questLog.WINDURST, xi.quest.id.windurst.MIHGOS_AMIGO)
+
+        -- 0 refuses for rank, 1 for Mihgo's Amigo, 2 for both, 3 offers the trust.
+        local trustFlag = 2
+        if hasRank and hasAmigo then
+            trustFlag = 3
+        elseif hasRank then
+            trustFlag = 1
+        elseif hasAmigo then
+            trustFlag = 0
+        end
 
         player:setLocalVar('TrustDialogue', 1)
 
