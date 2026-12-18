@@ -5,6 +5,23 @@
 ---@type TNpcEntity
 local entity = {}
 
+-- Retail sends this cutscene before the bridge rises, and the cutscene raises it itself
+local clearBridge = function(npc)
+    for _, player in pairs(npc:getZone():getPlayers()) do
+        if
+            player:isPlayerInTriggerArea(2) and
+            not player:isInEvent()
+        then
+            player:startEvent(70, {
+                flags = bit.bor(
+                    xi.cutsceneFlag.SEND_POSITION,
+                    xi.cutsceneFlag.NO_IDLE_WAIT
+                ),
+            })
+        end
+    end
+end
+
 entity.onSpawn = function(npc)
     --Triggers to open the drawbridge
     npc:addPeriodicTrigger(0, 360, 4)
@@ -17,6 +34,10 @@ entity.onSpawn = function(npc)
     --Triggers to re-open the walkway
     npc:addPeriodicTrigger(4, 360, 13)
     npc:addPeriodicTrigger(5, 360, 89)
+
+    --Triggers to clear the bridge a minute before it opens
+    npc:addPeriodicTrigger(6, 360, 3)
+    npc:addPeriodicTrigger(7, 360, 79)
 end
 
 entity.onTimeTrigger = function(npc, triggerID)
@@ -29,16 +50,13 @@ entity.onTimeTrigger = function(npc, triggerID)
         return
     end
 
-    if triggerID == 0 or triggerID == 2 then
-        --drawbridge needs to open
-        local players = npc:getZone():getPlayers()
+    if triggerID == 6 or triggerID == 7 then
+        clearBridge(npc)
 
-        --If a player is on the bridge, kick them off
-        for _, player in pairs(players) do
-            if player:isPlayerInTriggerArea(2) then
-                player:startEvent(70)
-            end
-        end
+    elseif triggerID == 0 or triggerID == 2 then
+        --drawbridge needs to open
+        --Anyone who stepped on after the warning still has to be moved off
+        clearBridge(npc)
 
         bridge:updateToEntireZone(xi.status.NORMAL, xi.animation.CLOSE_DOOR, true)
         upperDoor:setAnimation(xi.animation.CLOSE_DOOR)
