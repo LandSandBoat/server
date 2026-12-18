@@ -280,6 +280,11 @@ quest.sections =
 
                     quest:setVar(player, 'notSeen', 0)
                     local nationsSeen = quest:getVar(player, 'nations')
+                    -- Trust memories only count the first opening in Windurst.
+                    if not utils.mask.getBit(nationsSeen, xi.nation.WINDURST) then
+                        player:setUniqueEvent(xi.uniqueEvent.WINDURST_WATERS_ARRIVAL)
+                    end
+
                     quest:setVar(player, 'nations', utils.mask.setBit(nationsSeen, xi.nation.WINDURST, true))
                 end,
             },
@@ -315,6 +320,11 @@ quest.sections =
 
                     quest:setVar(player, 'notSeen', 0)
                     local nationsSeen = quest:getVar(player, 'nations')
+                    -- Trust memories only count the first opening in Windurst.
+                    if not utils.mask.getBit(nationsSeen, xi.nation.WINDURST) then
+                        player:setUniqueEvent(xi.uniqueEvent.WINDURST_WOODS_ARRIVAL)
+                    end
+
                     quest:setVar(player, 'nations', utils.mask.setBit(nationsSeen, xi.nation.WINDURST, true))
                 end,
             },
