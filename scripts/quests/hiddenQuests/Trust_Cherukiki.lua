@@ -11,7 +11,29 @@ local quest = HiddenQuest:new('TrustCherukiki')
 local trustMemory = function(player)
     local memories = 0
 
-    -- TODO: Does she have these?
+    -- Gathered trinkets for the Duke's guests.
+    if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.DUCAL_HOSPITALITY) then
+        memories = memories + 2
+    end
+
+    -- Her brothers will be the backup dancers.
+    -- TODO: Needs captures, Cherukiki bit 2 (brothers as backup dancers) condition unknown
+    local brothersBackupDancers = false
+    if brothersBackupDancers then
+        memories = memories + 4
+    end
+
+    -- Met Papa and his ultimate magic in A Meteoric Reunion.
+    local copMission = player:getCurrentMission(xi.mission.log_id.COP)
+    local dawnStatus = xi.mission.getVar(player, xi.mission.log_id.COP, xi.mission.id.cop.DAWN, 'Status')
+    local dawnOption = xi.mission.getVar(player, xi.mission.log_id.COP, xi.mission.id.cop.DAWN, 'Option')
+    -- The Dawn epilogues start at Status 4, and A Meteoric Reunion clears Option bit 1.
+    if
+        copMission > xi.mission.id.cop.DAWN or
+        (copMission == xi.mission.id.cop.DAWN and dawnStatus >= 4 and not utils.mask.getBit(dawnOption, 1))
+    then
+        memories = memories + 8
+    end
 
     return memories
 end
@@ -41,8 +63,9 @@ quest.sections =
         {
             ['Taillegeas'] =
             {
-                onTrigger = function(player, npc, trade)
-                    return quest:progressEvent(10235, 0, 0, 0, trustMemory(player))
+                onTrigger = function(player, npc)
+                    -- Retail sends 1 in slot 7 whatever the race or gender.
+                    return quest:progressEvent(10235, { [3] = trustMemory(player), [7] = 1 })
                 end,
             },
 
