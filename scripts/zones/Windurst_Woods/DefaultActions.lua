@@ -71,5 +71,6 @@ return {
     ['Two_of_Spades']      = { event = 271 },
     ['Uuroro']             = { event = 272 },
     ['Varun']              = { event = 432 },
+    ['Wetata']             = { event = 868 },
     ['Zahsa_Syalmhaia']    = { event = 797 },
 }

@@ -10,35 +10,6 @@ local ID = zones[xi.zone.CHATEAU_DORAGUILLE]
 ---@type TNpcEntity
 local entity = {}
 
-local function TrustMemory(player)
-    local memories = 0
-    -- 2 - LIGHTBRINGER
-    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.LIGHTBRINGER) then
-        memories = memories + 2
-    end
-
-    -- 4 - IMMORTAL_SENTRIES
-    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.IMMORTAL_SENTRIES) then
-        memories = memories + 4
-    end
-
-    -- 8 - UNDER_OATH
-    if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.UNDER_OATH) then
-        memories = memories + 8
-    end
-
-    -- 16 - FIT_FOR_A_PRINCE
-    if player:hasCompletedQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.FIT_FOR_A_PRINCE) then
-        memories = memories + 16
-    end
-
-    -- 32 - Hero's Combat BCNM
-    -- if (playervar for Hero's Combat) then
-    --  memories = memories + 32
-    -- end
-    return memories
-end
-
 entity.onTrigger = function(player, npc)
     local mLvl = player:getMainLvl()
     local aBoysDream = player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.A_BOYS_DREAM)
@@ -52,14 +23,6 @@ entity.onTrigger = function(player, npc)
         aBoysDream == xi.questStatus.QUEST_COMPLETED and underOath == xi.questStatus.QUEST_AVAILABLE
     then
         player:startEvent(90) -- Start
-
-    -- Trust: San d'Oria (Trion)
-    elseif
-        player:getRank(player:getNation()) >= 6 and
-        player:hasKeyItem(xi.keyItem.SAN_DORIA_TRUST_PERMIT) and
-        not player:hasSpell(xi.magic.spell.TRION)
-    then
-        player:startEvent(574, 0, 0, 0, TrustMemory(player))
 
     -- "A Boy's Dream" (PLD AF Feet)
     elseif player:getCharVar('aBoysDreamCS') == 8 then
@@ -104,9 +67,6 @@ entity.onEventFinish = function(player, csid, option, npc)
             player:setTitle(xi.title.PARAGON_OF_PALADIN_EXCELLENCE)
             player:completeQuest(xi.questLog.SANDORIA, xi.quest.id.sandoria.UNDER_OATH)
         end
-    elseif csid == 574 and option == 2 then
-        player:addSpell(xi.magic.spell.TRION, { silentLog = true })
-        player:messageSpecial(ID.text.YOU_LEARNED_TRUST, 0, xi.magic.spell.TRION)
     end
 end
 

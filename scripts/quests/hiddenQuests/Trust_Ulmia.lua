@@ -11,9 +11,7 @@ local quest = HiddenQuest:new('TrustUlmia')
 local trustMemory = function(player)
     local memories = 0
 
-    -- When I sang the Lay of the Immortals before the fifth crystal, it stirred up emotions within me.
-    -- It dawned on me that it was not the oppressive weight of darkness that brought us together, but the holy light of the crystals.
-    -- So now...
+    -- Heard her sing the Lay of the Immortals before the fifth crystal.
     if player:hasCompletedQuest(xi.questLog.JEUNO, xi.quest.id.jeuno.APOCALYPSE_NIGH) then
         memories = memories + 2
     end
@@ -40,7 +38,7 @@ quest.sections =
             ['_0p0'] =
             {
                 onTrigger = function(player, npc, trade)
-                    return quest:progressEvent(560, 0, 0, 0, trustMemory(player))
+                    return quest:progressEvent(560, { [0] = xi.zone.MISAREAUX_COAST, [3] = trustMemory(player) })
                 end,
             },
 

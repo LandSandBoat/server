@@ -18,7 +18,7 @@ quest.reward =
 local function trustMemoryAyame(player)
     local memories = 0
 
-    -- 2 - The Three Kingdoms
+    -- Rescued her from the dragon in Waughroon Shrine.
     if
         player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.JOURNEY_TO_BASTOK2) or
         player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.THE_THREE_KINGDOMS_BASTOK2)
@@ -26,29 +26,44 @@ local function trustMemoryAyame(player)
         memories = memories + 2
     end
 
-    -- 4 - Where Two Paths Converge
+    -- Stood by her when Volker gave up the Musketeers to Zeid.
     if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.WHERE_TWO_PATHS_CONVERGE) then
         memories = memories + 4
     end
 
-    -- 8 - The Pirate's Cove
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.THE_PIRATES_COVE) then
+    -- Helped her with Viresefilant in Norg.
+    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.FADED_PROMISES) then
         memories = memories + 8
     end
 
-    -- 16 - Ayame and Kaede
+    -- Guided her sister Kaede down her path.
     if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.AYAME_AND_KAEDE) then
         memories = memories + 16
     end
 
-    -- 32 - Light of Judgement
+    -- Survived the airship crash in Aht Urhgan with Naji.
+    -- TODO: Needs captures, ToAU mission for Ayame memory
     if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.LIGHT_OF_JUDGMENT) then
         memories = memories + 32
     end
 
-    -- 64 - True Strength
+    -- Beat Huu Xalmo the Savage.
     if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.TRUE_STRENGTH) then
         memories = memories + 64
+    end
+
+    -- Beat her Infinity XIII at the Chocobo Circuit.
+    -- TODO: Chocobo Circuit races don't exist yet
+    local chocoboCircuitWin = false
+    if chocoboCircuitWin then
+        memories = memories + 128
+    end
+
+    -- Beat her in Heroine's Combat.
+    -- TODO: Heroine's Combat doesn't exist yet
+    local heroinesCombatWin = false
+    if heroinesCombatWin then
+        memories = memories + 256
     end
 
     return memories
@@ -56,42 +71,37 @@ end
 
 local function trustMemoryIronEater(player)
     local memories = 0
-    --[[ TODO
-    -- 2 - The Three Kingdoms
-    if player:hasCompletedMission(xi.mission.log_id.SANDORIA, xi.mission.id.sandoria.JOURNEY_TO_BASTOK2) or player:hasCompletedMission(xi.mission.log_id.WINDURST, xi.mission.id.windurst.THE_THREE_KINGDOMS_BASTOK2) then
+
+    -- Brought the Mythril Musketeers back together after Volker and Zeid.
+    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.WHERE_TWO_PATHS_CONVERGE) then
         memories = memories + 2
     end
-    -- 4 - Where Two Paths Converge
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.WHERE_TWO_PATHS_CONVERGE) then
+
+    -- Heard how his master Werei set him on the great axe.
+    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.THE_WEIGHT_OF_YOUR_LIMITS) then
         memories = memories + 4
     end
-    -- 8 - The Pirate's Cove
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.THE_PIRATES_COVE) then
+
+    -- Found the piece of wood Werei left behind.
+    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.ENTER_THE_TALEKEEPER) then
         memories = memories + 8
     end
-    -- 16 - Ayame and Kaede
-    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.AYAME_AND_KAEDE) then
+
+    -- Renewed his ties with Raogrimm and Deidogg.
+    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.THE_TALEKEEPERS_TRUTH) then
         memories = memories + 16
     end
-    -- 32 - Light of Judgement
-    if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.LIGHT_OF_JUDGMENT) then
+
+    -- Met him as a child who dreamt of adventure.
+    -- TODO: Needs captures, bit 5 condition (JP wiki marks Fires of Discontent with ?)
+    if player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.FIRES_OF_DISCONTENT) then
         memories = memories + 32
     end
-    -- 64 - True Strength
-    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.TRUE_STRENGTH) then
+
+    -- Answered Zazarg's question in Aht Urhgan.
+    if player:hasCompletedQuest(xi.questLog.AHT_URHGAN, xi.quest.id.ahtUrhgan.FIST_OF_THE_PEOPLE) then
         memories = memories + 64
     end
-    ]]--
-
-    -- Incident with Volker and Zeid
-    -- Bring together Mythril Musketeers
-    -- Mastery over the way of the axe
-    -- Galka grieving over the loss of their homeland
-    -- Piece of wood Werei left behind
-    -- Help nenew ties with Raogrimm and Deidogg
-    -- Chose to become an adventurer in the past
-    -- Aht Urhgan, Zazarg
-    -- Republican Iron Medal
 
     return memories
 end
@@ -99,20 +109,28 @@ end
 local function trustMemoryNaji(player)
     local memories = 0
 
+    -- Went to San d'Oria and Windurst for President Karst.
     if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.THE_EMISSARY) then
         memories = memories + 2
     end
 
+    -- Reforged his father's sword for his grandmother.
     if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.THE_DOORMAN) then
         memories = memories + 4
     end
 
+    -- Got him out of the King of Hearts debacle in Aht Urhgan.
+    -- TODO: Needs captures, ToAU mission for Naji memory
     if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.LIGHT_OF_JUDGMENT) then
         memories = memories + 8
     end
 
-    -- 16 - Chocobo racing
-    --  memories = memories + 16
+    -- Beat him at the Chocobo Circuit.
+    -- TODO: Chocobo Circuit races don't exist yet
+    local chocoboCircuitWin = false
+    if chocoboCircuitWin then
+        memories = memories + 16
+    end
 
     return memories
 end
@@ -120,25 +138,28 @@ end
 local function trustMemoryVolker(player)
     local memories = 0
 
-    -- 2 - Darkness Rising (Bastok Mission)
-    if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.DARKNESS_RISING) then
+    -- Heard what went on between him and Werei.
+    if player:hasCompletedQuest(xi.questLog.BASTOK, xi.quest.id.bastok.BLADE_OF_DARKNESS) then
         memories = memories + 2
     end
 
-    -- 4 - Where Two Paths Converge (Bastok Mission)
+    -- Helped him face his past in Xarcabard.
     if player:hasCompletedMission(xi.mission.log_id.BASTOK, xi.mission.id.bastok.WHERE_TWO_PATHS_CONVERGE) then
         memories = memories + 4
     end
 
-    -- 8 - Light of Judgment (Aht Urhgan Mission)
+    -- Looked after Naji in Aht Urhgan.
+    -- TODO: Needs captures, ToAU mission for Volker memory
     if player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.LIGHT_OF_JUDGMENT) then
         memories = memories + 8
     end
 
-    -- 16 - Hero's Combat (BCNM)
-    -- if (playervar for Hero's Combat) then
-    --  memories = memories + 16
-    -- end
+    -- Beat him in Hero's Combat.
+    -- TODO: Hero's Combat doesn't exist yet
+    local herosCombatWin = false
+    if herosCombatWin then
+        memories = memories + 16
+    end
 
     return memories
 end
@@ -211,13 +232,17 @@ quest.sections =
                     local rank3 = player:getRank(player:getNation()) >= 3 and 1 or 0
                     local bastokFirstTrust = quest:getVar(player, 'Prog')
 
+                    -- 1 swaps "crying street urchin" for "interesting times together".
+                    -- TODO: Needs captures, p5 nation flag inferred from Ayame text and sibling events
+                    local foreignerFlag = player:getNation() ~= xi.nation.BASTOK and 1 or 0
+
                     if
                         player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.TRUST_SANDORIA) == xi.questStatus.QUEST_COMPLETED or
                         player:getQuestStatus(xi.questLog.WINDURST, xi.quest.id.windurst.TRUST_WINDURST) == xi.questStatus.QUEST_COMPLETED
                     then
-                        return quest:progressEvent(984, 0, 0, 0, trustMemoryNaji(player), 0, 0, 0, rank3)
+                        return quest:progressEvent(984, { [3] = trustMemoryNaji(player), [5] = foreignerFlag, [7] = rank3 })
                     elseif bastokFirstTrust == 0 then
-                        return quest:progressEvent(980, 0, 0, 0, trustMemoryNaji(player), 0, 0, 0, rank3)
+                        return quest:progressEvent(980, { [3] = trustMemoryNaji(player), [5] = foreignerFlag, [7] = rank3 })
                     elseif bastokFirstTrust == 1 then
                         return quest:progressEvent(981):oncePerZone()
                     elseif bastokFirstTrust == 2 then
@@ -280,8 +305,12 @@ quest.sections =
                 onTrigger = function(player, npc)
                     local rank3 = player:getRank(player:getNation()) >= 3 and 1 or 0
 
+                    -- 1 says "your homeland" instead of Bastok when she refuses.
+                    -- TODO: Needs captures, p5 nation flag inferred from one Windurst capture
+                    local foreignerFlag = player:getNation() ~= xi.nation.BASTOK and 1 or 0
+
                     if not player:hasSpell(xi.magic.spell.AYAME) then
-                        return quest:event(985, 0, 0, 0, trustMemoryAyame(player), 0, 0, 0, rank3)
+                        return quest:event(985, { [3] = trustMemoryAyame(player), [5] = foreignerFlag, [7] = rank3 })
                     end
                 end,
             },
@@ -295,7 +324,7 @@ quest.sections =
                         player:hasSpell(xi.magic.spell.VOLKER) and
                         not player:hasSpell(xi.magic.spell.IRON_EATER)
                     then
-                        return quest:progressEvent(988, 0, 0, 0, trustMemoryIronEater(player)):oncePerZone()
+                        return quest:progressEvent(988, { [3] = trustMemoryIronEater(player) }):oncePerZone()
                     end
                 end,
             },
@@ -306,7 +335,7 @@ quest.sections =
                     local rank6 = player:getRank(player:getNation()) >= 6 and 1 or 0
 
                     if not player:hasSpell(xi.magic.spell.VOLKER) then
-                        return quest:event(986, 0, 0, 0, trustMemoryVolker(player), 0, 0, 0, rank6)
+                        return quest:event(986, { [3] = trustMemoryVolker(player), [7] = rank6 })
                     end
                 end,
             },

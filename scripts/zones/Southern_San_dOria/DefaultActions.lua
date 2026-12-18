@@ -26,6 +26,7 @@ return {
     ['Femitte']              = { event = 661 },
     ['Foletta']              = { event = 666 },
     ['Gizel']                = { event = 676 },
+    ['Gondebaud']            = { event = 3505 },
     ['Guilboire']            = { event = 657 },
     ['Hae_Jakhya']           = { event = 610 },
     ['Helbort']              = { text = ID.text.HELBORT_DIALOG },
