@@ -41,6 +41,15 @@ zones[xi.zone.RABAO] =
         LUCKY_ROLL_CLOSE              = 10343, -- And for bringing the total so close to 400, here is your extra prize!
         LUCKY_ROLL_GAMEOVER           = 10344, -- I'm sorry, but that's it for today's game of Lucky Roll. Come by tomorrow, and maybe Lady Luck will be waiting for you!
         RETRIEVE_DIALOG_ID            = 10786, -- You retrieve <item> from the porter moogle's care.
+        WAYPOINT_EXAMINE              = 11689, -- An enigmatic contrivance hovers in silence...
+        EXPENDED_KINETIC_UNITS        = 11692, -- You have expended <number> kinetic unit[/s] and will be transported to another locale.
+        INSUFFICIENT_UNITS            = 11693, -- Your stock of kinetic units is insufficient.
+        REACHED_KINETIC_UNIT_LIMIT    = 11694, -- You have reached your limit of kinetic units and cannot charge your artifact any further.
+        CANNOT_RECEIVE_KINETIC        = 11695, -- There is no response. You apparently cannot receive kinetic units from this item.
+        ARTIFACT_HAS_BEEN_CHARGED     = 11696, -- Your artifact has been charged with <number> kinetic unit[/s]. Your current stock of kinetic units totals <number>.
+        ARTIFACT_TERMINAL_VOLUME      = 11697, -- Your artifact has been charged to its terminal volume of kinetic units.
+        SURPLUS_LOST_TO_AETHER        = 11698, -- A surplus of <number> kinetic unit[/s] has been lost to the aether.
+        MAY_NOW_TRAVEL                = 11713, -- You may now travel to [Selbina/Mhaura/Rabao/Norg] via waypoints!
         COMMON_SENSE_SURVIVAL         = 11864, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
     },
     mob =

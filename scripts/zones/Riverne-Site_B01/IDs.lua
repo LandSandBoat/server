@@ -32,6 +32,10 @@ zones[xi.zone.RIVERNE_SITE_B01] =
         MONUMENT                      = 7619, -- Something has been engraved on this stone, but the message is too difficult to make out.
         GROUND_GIVING_HEAT            = 7621, -- The ground here is giving off heat.
         BAHAMUT_TAUNT                 = 7689, -- Children of Vana'diel, what do you think to accomplish by fighting for your lives? You know your efforts are futile, yet still you resist...
+        FOUNT_PALPABLE_FORCE          = 7713,  -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 7714,  -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 7719,  -- Your <keyitem> has been attuned to a geomagnetic fount[ in Davoi/ in Beadeaux/ in Castle Oztroja/ in the Quicksand Caves/ in Sea Serpent Grotto/ in the Temple of Uggalepih/ in the Boyahda Tree/ in Oldton Movalpolos/ in Riverne - Site #B01/ in Castle Zvahl Keep]!
+        MAY_NOW_TRAVEL                = 7722,  -- You may now travel to [Davoi/Beadeaux/Castle Oztroja/the Quicksand Caves/Sea Serpent Grotto/the Temple of Uggalepih/the Boyahda Tree/Oldton Movalpolos/Riverne - Site #B01/Castle Zvahl Keep] via waypoints!
         HOMEPOINT_SET                 = 7725, -- Home point set!
         UNITY_WANTED_BATTLE_INTERACT  = 7783, -- Those who have accepted % must pay # Unity accolades to participate. The content for this Wanted battle is #. [Ready to begin?/You do not have the appropriate object set, so your rewards will be limited.]
     },
