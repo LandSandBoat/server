@@ -32,6 +32,7 @@
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <vector>
 
 namespace
 {
@@ -52,12 +53,12 @@ auto slurp(const std::string& path) -> std::string
 
 auto findRank(const xi::data::Traits& traits, const xi::Job job, const xi::Trait trait, const uint8 rank) -> const xi::data::TraitData&
 {
-    const auto it = std::ranges::find_if(traits,
+    const auto it = std::ranges::find_if(traits.Jobs,
                                          [&](const xi::data::TraitData& entry)
                                          {
                                              return entry.Job == job && entry.Id == trait && entry.Rank == rank;
                                          });
-    REQUIRE(it != traits.end());
+    REQUIRE(it != traits.Jobs.end());
     return *it;
 }
 
@@ -87,7 +88,7 @@ TEST_CASE("traits: a lone rank keeps its number", "[data][trait]")
 
 TEST_CASE("traits: higher ranks come first", "[data][trait]")
 {
-    const auto& entries = *traitRecords();
+    const auto& entries = traitRecords()->Jobs;
     for (std::size_t index = 1; index < entries.size(); ++index)
     {
         const auto& previous = entries[index - 1];
@@ -146,11 +147,28 @@ TEST_CASE("traits: a module patch adds a rank and drops another", "[data][trait]
     CHECK(war.Mod == xi::Mod::ACC);
     CHECK(war.Value == 10);
     CHECK(findRank(traits, xi::Job::DRG, xi::Trait::AccuracyBonus, 2).Level == 60);
-    CHECK(std::ranges::none_of(traits,
+    CHECK(std::ranges::none_of(traits.Jobs,
                                [](const xi::data::TraitData& entry)
                                {
                                    return entry.Job == xi::Job::DRG && entry.Id == xi::Trait::AccuracyBonus && entry.Rank == 3;
                                }));
+}
+
+TEST_CASE("traits: blue magic Triple Attack replaces Double Attack", "[data][trait]")
+{
+    std::vector<xi::data::BlueTraitData> steps;
+    std::ranges::copy_if(traitRecords()->Blue,
+                         std::back_inserter(steps),
+                         [](const xi::data::BlueTraitData& entry)
+                         {
+                             return entry.Category == xi::Trait::DoubleAttack;
+                         });
+
+    REQUIRE(steps.size() == 2);
+    CHECK(steps[0].Id == xi::Trait::DoubleAttack);
+    CHECK(steps[0].Points == 8);
+    CHECK(steps[1].Id == xi::Trait::TripleAttack);
+    CHECK(steps[1].Points == 16);
 }
 
 TEST_CASE("traits: a rank at level 0 is rejected", "[data][trait]")

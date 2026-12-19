@@ -60,7 +60,7 @@ void LoadTraitsList()
 {
     const auto records = xi::data::loadDataset<xi::data::datasets::traits::Dataset>();
 
-    for (const auto& entry : records)
+    for (const auto& entry : records.Jobs)
     {
         if (!luautils::IsContentEnabled(entry.Content))
         {

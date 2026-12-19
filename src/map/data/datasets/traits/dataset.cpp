@@ -42,7 +42,9 @@ namespace xi::data::datasets::traits
 namespace
 {
 
-constexpr std::size_t kTraitMaskBits = 18 * 8; // CCharEntity::m_TraitList, sent in 0x0AC
+constexpr uint8       kPointsPerBlueRank = 8;
+constexpr uint8       kGiftRanks         = 2;
+constexpr std::size_t kTraitMaskBits     = 18 * 8; // CCharEntity::m_TraitList, sent in 0x0AC
 
 auto resolveMods(const wire::Mods& mods) -> std::vector<std::pair<xi::Mod, int16>>
 {
@@ -64,6 +66,81 @@ auto resolveJobRank(const wire::JobRankEntry& entry) -> wire::JobRank
     }
 
     return std::get<wire::JobRank>(entry);
+}
+
+auto resolveBlueMagic(const wire::Document& document, const std::string& name, const wire::JobTrait& trait, const wire::BlueMagic& source) -> std::vector<BlueTraitData>
+{
+    const auto category = static_cast<xi::Trait>(trait.id);
+
+    if (!trait.ranks || !trait.ranks->contains(source.max_rank))
+    {
+        throw std::runtime_error(fmt::format("trait '{}' blue_magic max_rank has no entry under ranks", name));
+    }
+
+    const auto gifts = source.gifts.value_or(true);
+
+    if (gifts && source.replaced_by)
+    {
+        throw std::runtime_error(fmt::format("trait '{}' blue_magic has replaced_by but not gifts: false", name));
+    }
+
+    const auto lastRank = [&]() -> uint8
+    {
+        if (!gifts)
+        {
+            return source.max_rank;
+        }
+
+        return std::min<uint8>(trait.ranks->rbegin()->first, source.max_rank + kGiftRanks);
+    }();
+
+    std::vector<BlueTraitData> records;
+
+    uint8      points  = 0;
+    const auto addRank = [&](const xi::Trait id, const uint8 rank, const wire::Mods& mods, const bool giftOnly)
+    {
+        points += kPointsPerBlueRank;
+        for (const auto& [mod, value] : resolveMods(mods))
+        {
+            records.emplace_back(BlueTraitData{
+                .Category = category,
+                .Id       = id,
+                .Rank     = rank,
+                .Points   = points,
+                .GiftOnly = giftOnly,
+                .Mod      = mod,
+                .Value    = value,
+            });
+        }
+    };
+
+    for (const auto& [rank, mods] : *trait.ranks)
+    {
+        if (rank <= lastRank)
+        {
+            addRank(category, rank, mods, rank > source.max_rank);
+        }
+    }
+
+    if (source.replaced_by)
+    {
+        const auto next = document.traits.find(source.replaced_by->Value);
+        if (next == document.traits.end())
+        {
+            throw std::runtime_error(fmt::format("trait '{}' blue_magic replaced_by '{}' has no ranks", name, source.replaced_by->Value));
+        }
+
+        const auto& replacement = next->second;
+        if (!replacement.ranks || replacement.ranks->empty())
+        {
+            throw std::runtime_error(fmt::format("trait '{}' blue_magic replaced_by '{}' has no ranks", name, source.replaced_by->Value));
+        }
+
+        const auto& [rank, mods] = *replacement.ranks->begin();
+        addRank(static_cast<xi::Trait>(replacement.id), rank, mods, false);
+    }
+
+    return records;
 }
 
 } // namespace
@@ -122,7 +199,7 @@ auto Dataset::decode(const std::string_view text) -> Records
 
                 for (const auto& [mod, value] : mods)
                 {
-                    records.emplace_back(TraitData{
+                    records.Jobs.emplace_back(TraitData{
                         .Id      = static_cast<xi::Trait>(trait.id),
                         .Job     = job,
                         .Level   = entry.level,
@@ -136,24 +213,44 @@ auto Dataset::decode(const std::string_view text) -> Records
             }
         }
 
+        if (trait.blue_magic)
+        {
+            for (const auto& entry : resolveBlueMagic(document, name, trait, *trait.blue_magic))
+            {
+                if (entry.Id == entry.Category)
+                {
+                    usedRanks.insert(entry.Rank);
+                }
+
+                records.Blue.emplace_back(entry);
+            }
+        }
+
         if (trait.ranks)
         {
             for (const auto& rank : *trait.ranks | std::views::keys)
             {
                 if (!usedRanks.contains(rank))
                 {
-                    throw std::runtime_error(fmt::format("trait '{}' rank {} is not given to any job", name, rank));
+                    throw std::runtime_error(fmt::format("trait '{}' rank {} is not given to any job or blue magic", name, rank));
                 }
             }
         }
     }
 
     // battleutils::AddTraits keeps the first rank it meets, so higher ranks come first
-    std::ranges::sort(records,
+    std::ranges::sort(records.Jobs,
                       {},
                       [](const TraitData& entry)
                       {
                           return std::tuple{ entry.Job, entry.Id, -static_cast<int>(entry.Rank), entry.Mod };
+                      });
+
+    std::ranges::sort(records.Blue,
+                      {},
+                      [](const BlueTraitData& entry)
+                      {
+                          return std::tuple{ entry.Category, entry.Points, entry.Mod };
                       });
 
     return records;
