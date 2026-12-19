@@ -126,6 +126,24 @@ TEST_CASE("spells: reads blue magic data", "[data][spell]")
     CHECK_FALSE(find(spells, xi::Spell::CureIi).BlueMagic);
 }
 
+TEST_CASE("spells: every blue spell that can be set has a cost", "[data][spell]")
+{
+    const auto spells = SpellsDataset::decode(slurp("data/spells.yaml"));
+
+    for (const auto& spell : spells)
+    {
+        if (spell.Group == xi::SpellGroup::Blue && spell.Requirements != xi::SpellRequirement::UnbridledLearning)
+        {
+            INFO(spell.Name);
+            REQUIRE(spell.BlueMagic);
+            CHECK(spell.BlueMagic->SetPoints > 0);
+        }
+    }
+
+    CHECK(find(spells, xi::Spell::GlutinousDart).BlueMagic->SetPoints == 2);
+    CHECK(find(spells, xi::Spell::TenebralCrush).BlueMagic->SetPoints == 8);
+}
+
 TEST_CASE("spells: blue magic only counts toward traits that blue magic gives", "[data][spell]")
 {
     const auto spells = SpellsDataset::decode(slurp("data/spells.yaml"));

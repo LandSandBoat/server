@@ -8931,7 +8931,7 @@ spells:
     jobs:          {blu: 8}
     content:       toau
     mp_cost:       19
-    cast_time:     3
+    cast_time:     2.5
     recast_time:   60
     targets:       [self]
     aoe_ability:   diffusion
@@ -9265,7 +9265,7 @@ spells:
     content:       toau
     mp_cost:       46
     cast_time:     3.5
-    recast_time:   56
+    recast_time:   120
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
@@ -9327,7 +9327,7 @@ spells:
     content:     toau
     mp_cost:     25
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -9350,7 +9350,7 @@ spells:
     content:             toau
     mp_cost:             20
     cast_time:           4
-    recast_time:         26
+    recast_time:         90
     targets:             [enemy]
     range:               3
     message:             magic_drains_hp
@@ -9738,7 +9738,7 @@ spells:
     content:             toau
     mp_cost:             10
     cast_time:           4
-    recast_time:         26
+    recast_time:         90
     targets:             [enemy]
     range:               3
     message:             magic_drains_hp
@@ -9782,7 +9782,7 @@ spells:
     content:     toau
     mp_cost:     48
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       8
     aoe_ability: diffusion
@@ -9802,7 +9802,7 @@ spells:
     content:       toau
     mp_cost:       29
     cast_time:     2
-    recast_time:   56
+    recast_time:   120
     targets:       [self]
     message:       magic_gain_effect
     animation:     731
@@ -9822,7 +9822,7 @@ spells:
     content:     toau
     mp_cost:     37
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       8
     aoe:
@@ -9910,7 +9910,7 @@ spells:
     content:     toau
     mp_cost:     72
     cast_time:   10
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       10
     message:     magic_starts_casting_target
@@ -10045,7 +10045,7 @@ spells:
     content:     toau
     mp_cost:     66
     cast_time:   7
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -10171,7 +10171,7 @@ spells:
     content:     toau
     mp_cost:     350
     cast_time:   12
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -10234,7 +10234,7 @@ spells:
     content:     toau
     mp_cost:     38
     cast_time:   3
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -10242,7 +10242,7 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:             is_paralyzed_2
     magic_burst_message: magic_burst_enfeeb_is
-    animation:           682
+    animation:           938
     enmity:              {cumulative: 320, volatile: 320}
     blue_magic:
       learned_from: [soporific]
@@ -10298,7 +10298,7 @@ spells:
     content:     toau
     mp_cost:     212
     cast_time:   8.75
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       12
     aoe:
@@ -10401,7 +10401,7 @@ spells:
       cone:    {origin: front, distance: 5}
     message:             magic_enfeeb
     magic_burst_message: magic_burst_enfeeb
-    animation:           633
+    animation:           658
     enmity:              {cumulative: 1, volatile: 320}
     blue_magic:
       learned_from: [infrasonics_1]
@@ -10525,7 +10525,7 @@ spells:
     content:     toau
     mp_cost:     48
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -10539,7 +10539,7 @@ spells:
       learned_from: [temporal_shift]
       set_points:   5
       trait:        attack_bonus
-      mods:         {hp: 20, mp: 15}
+      mods:         {hp: 10, mp: 15}
 
   vertical_cleave:
     id:          617
@@ -10616,7 +10616,7 @@ spells:
     content:     toau
     mp_cost:     43
     cast_time:   3
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -10771,7 +10771,7 @@ spells:
     content:     toau
     mp_cost:     99
     cast_time:   7
-    recast_time: 26
+    recast_time: 90
     targets:     [self]
     range:       10
     aoe:
@@ -10838,8 +10838,8 @@ spells:
     jobs:          {blu: 68}
     content:       toau
     mp_cost:       59
-    cast_time:     3
-    recast_time:   56
+    cast_time:     2.5
+    recast_time:   120
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
@@ -10943,8 +10943,8 @@ spells:
     jobs:          {blu: 70}
     content:       toau
     mp_cost:       48
-    cast_time:     4
-    recast_time:   56
+    cast_time:     3.5
+    recast_time:   120
     targets:       [self]
     range:         20
     aoe_ability:   diffusion
@@ -11047,7 +11047,7 @@ spells:
     jobs:          {blu: 65}
     content:       toau
     mp_cost:       31
-    cast_time:     4
+    cast_time:     3.5
     recast_time:   60
     targets:       [self]
     aoe_ability:   diffusion
@@ -11197,9 +11197,9 @@ spells:
     skill:         blue_magic
     jobs:          {blu: 71}
     content:       toau
-    mp_cost:       36
-    cast_time:     1.75
-    recast_time:   26
+    mp_cost:       24
+    cast_time:     0.5
+    recast_time:   90
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
@@ -11354,7 +11354,7 @@ spells:
     content:       abyssea
     mp_cost:       50
     cast_time:     3.5
-    recast_time:   11
+    recast_time:   75
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
@@ -11375,7 +11375,7 @@ spells:
     content:     abyssea
     mp_cost:     132
     cast_time:   6
-    recast_time: 1
+    recast_time: 65
     targets:     [enemy]
     range:       10
     aoe:
@@ -11419,7 +11419,7 @@ spells:
     content:     abyssea
     mp_cost:     88
     cast_time:   5
-    recast_time: 11
+    recast_time: 75
     targets:     [enemy]
     range:       5
     message:     magic_dmg
@@ -11469,6 +11469,7 @@ spells:
       learned_from: [vanity_dive]
       set_points:   2
       trait:        accuracy_bonus
+      skillchain:   [scission, transfixion]
       mods:         {agi: 3, chr: -2}
 
   magic_barrier:
@@ -11520,9 +11521,9 @@ spells:
     skill:       blue_magic
     jobs:        {blu: 83}
     content:     abyssea
-    mp_cost:     56
+    mp_cost:     43
     cast_time:   0.5
-    recast_time: 48
+    recast_time: 51
     targets:     [enemy]
     range:       5
     aoe:
@@ -11570,7 +11571,7 @@ spells:
     content:     abyssea
     mp_cost:     47
     cast_time:   6
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       20
     message:     magic_drains_hp
@@ -11630,7 +11631,7 @@ spells:
     content:     abyssea
     mp_cost:     151
     cast_time:   5.5
-    recast_time: 8
+    recast_time: 72
     targets:     [enemy]
     range:       10
     aoe:
@@ -11699,7 +11700,7 @@ spells:
     content:       abyssea
     mp_cost:       138
     cast_time:     1.5
-    recast_time:   26
+    recast_time:   90
     targets:       [self]
     range:         5
     aoe_ability:   diffusion
@@ -11721,7 +11722,7 @@ spells:
     content:     abyssea
     mp_cost:     183
     cast_time:   5
-    recast_time: 23
+    recast_time: 87
     targets:     [enemy]
     range:       10
     aoe:
@@ -11787,7 +11788,7 @@ spells:
     content:     abyssea
     mp_cost:     185
     cast_time:   6
-    recast_time: 18.5
+    recast_time: 82.5
     targets:     [enemy]
     range:       20
     message:     magic_dmg
@@ -11808,7 +11809,7 @@ spells:
     content:     abyssea
     mp_cost:     84
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       10
     aoe:
@@ -11850,7 +11851,7 @@ spells:
     content:     abyssea
     mp_cost:     267
     cast_time:   8.5
-    recast_time: 22
+    recast_time: 150
     targets:     [enemy]
     range:       5
     message:     is_paralyzed_2
@@ -11914,7 +11915,7 @@ spells:
     content:     abyssea
     mp_cost:     124
     cast_time:   7
-    recast_time: 8
+    recast_time: 72
     targets:     [enemy]
     range:       20
     message:     magic_dmg
@@ -11998,7 +11999,7 @@ spells:
     content:     abyssea
     mp_cost:     172
     cast_time:   3
-    recast_time: 19
+    recast_time: 83
     targets:     [enemy]
     range:       12
     aoe:
@@ -12021,7 +12022,7 @@ spells:
     content:     abyssea
     mp_cost:     193
     cast_time:   7
-    recast_time: 48
+    recast_time: 112
     targets:     [enemy]
     range:       12
     aoe:
@@ -12044,7 +12045,7 @@ spells:
     content:     abyssea
     mp_cost:     18
     cast_time:   4
-    recast_time: 11
+    recast_time: 75
     targets:     [self]
     message:     magic_gain_effect
     animation:   851
@@ -12071,7 +12072,7 @@ spells:
       set_points:   4
       trait:        gilfinder
       trait_points: 6
-      skillchain:   [gravitation]
+      skillchain:   [gravitation, transfixion]
       mods:         {int: 5, mnd: 2}
 
   wind_breath:
@@ -12132,7 +12133,10 @@ spells:
     message:     magic_gain_effect
     animation:   907
     blue_magic:
-      mods: {dex: 6}
+      set_points:   6
+      trait:        accuracy_bonus
+      trait_points: 8
+      mods:         {dex: 6}
 
   tempestuous_upheaval:
     id:          701        # Capture needed
@@ -12152,7 +12156,10 @@ spells:
     message:   magic_dmg
     animation: 908
     blue_magic:
-      mods: {agi: 6}
+      set_points:   6
+      trait:        evasion_bonus
+      trait_points: 8
+      mods:         {agi: 6}
 
   rending_deluge:
     id:          702        # Capture needed
@@ -12172,7 +12179,10 @@ spells:
     message:   magic_dmg
     animation: 909
     blue_magic:
-      mods: {vit: 6}
+      set_points:   6
+      trait:        magic_defense_bonus
+      trait_points: 8
+      mods:         {vit: 6}
 
   embalming_earth:
     id:          703        # Capture needed
@@ -12192,7 +12202,10 @@ spells:
     message:   magic_dmg
     animation: 910
     blue_magic:
-      mods: {str: 6}
+      set_points:   6
+      trait:        attack_bonus
+      trait_points: 8
+      mods:         {str: 6}
 
   paralyzing_triad:
     id:          704        # Capture needed
@@ -12208,7 +12221,11 @@ spells:
     message:     magic_dmg
     animation:   911
     blue_magic:
-      mods: {hp: -10, str: 4, dex: 4}
+      set_points:   6
+      trait:        skillchain_bonus
+      trait_points: 8
+      skillchain:   [gravitation, scission]
+      mods:         {hp: -10, str: 4, dex: 4}
 
   foul_waters:
     id:          705        # Capture needed
@@ -12228,7 +12245,10 @@ spells:
     message:   magic_dmg
     animation: 912
     blue_magic:
-      mods: {hp: 10, vit: 4}
+      set_points:   4
+      trait:        resist_silence
+      trait_points: 8
+      mods:         {hp: 10, vit: 4}
 
   glutinous_dart:
     id:          706        # Capture needed
@@ -12244,7 +12264,10 @@ spells:
     message:     magic_dmg
     animation:   913
     blue_magic:
-      mods: {hp: 15, str: 3, dex: 3, int: -3}
+      set_points: 2
+      trait:      max_hp_boost
+      skillchain: [fragmentation, transfixion]
+      mods:       {hp: 15, str: 3, dex: 3, int: -3}
 
   retinal_glare:
     id:          707        # Capture needed
@@ -12264,7 +12287,10 @@ spells:
     message:   magic_dmg
     animation: 914
     blue_magic:
-      mods: {mp: 15, int: 3}
+      set_points:   5
+      trait:        conserve_mp
+      trait_points: 8
+      mods:         {mp: 15, int: 3}
 
   subduction:
     id:          708        # Capture needed
@@ -12284,6 +12310,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           925
+    blue_magic:
+      set_points:   6
+      trait:        magic_attack_bonus
+      trait_points: 8
+      mods:         {mp: 25, vit: 6, int: 6}
 
   thrashing_assault:
     id:          709        # Capture needed
@@ -12298,6 +12329,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   926
+    blue_magic:
+      set_points:   7
+      trait:        double_attack
+      trait_points: 8
+      skillchain:   [fusion, impaction]
+      mods:         {hp: 20, dex: 8}
 
   erratic_flutter:
     id:          710               # Capture needed
@@ -12313,6 +12350,11 @@ spells:
     aoe_ability: diffusion
     message:     magic_gain_effect
     animation:   937
+    blue_magic:
+      set_points:   6
+      trait:        fast_cast
+      trait_points: 8
+      mods:         {hp: 15, mp: 15, agi: 5, chr: 5}
 
   restoral:
     id:          711               # Capture needed
@@ -12327,6 +12369,11 @@ spells:
     targets:     [self]
     message:     magic_recovers_hp
     animation:   940
+    blue_magic:
+      set_points:   7
+      trait:        max_hp_boost
+      trait_points: 8
+      mods:         {hp: 15, mp: 15}
 
   rail_cannon:
     id:          712        # Capture needed
@@ -12337,11 +12384,16 @@ spells:
     content:     abyssea
     mp_cost:     200
     cast_time:   2.5
-    recast_time: 52
+    recast_time: 180
     targets:     [enemy]
     range:       20
     message:     magic_dmg
     animation:   941
+    blue_magic:
+      set_points:   6
+      trait:        magic_burst_bonus
+      trait_points: 8
+      mods:         {int: 6, mnd: 6}
 
   diffusion_ray:
     id:          713        # Capture needed
@@ -12361,6 +12413,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           942
+    blue_magic:
+      set_points:   6
+      trait:        store_tp
+      trait_points: 8
+      mods:         {str: 5, vit: 7}
 
   sinker_drill:
     id:          714        # Capture needed
@@ -12375,6 +12432,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   943
+    blue_magic:
+      set_points:   6
+      trait:        critical_attack_bonus
+      trait_points: 8
+      skillchain:   [gravitation, reverberation]
+      mods:         {str: 4, dex: 4, vit: 4}
 
   molting_plumage:
     id:          715        # Capture needed
@@ -12392,6 +12455,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 947
+    blue_magic:
+      set_points:   6
+      trait:        dual_wield
+      trait_points: 8
+      mods:         {agi: 8}
 
   nectarous_deluge:
     id:          716        # Capture needed
@@ -12409,6 +12477,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 948
+    blue_magic:
+      set_points:   6
+      trait:        beast_killer
+      trait_points: 8
+      mods:         {mnd: 8}
 
   sweeping_gouge:
     id:          717        # Capture needed
@@ -12417,11 +12490,17 @@ spells:
     jobs:        {blu: 99}
     mp_cost:     29
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     message:     magic_dmg
     animation:   949
+    blue_magic:
+      set_points:   6
+      trait:        lizard_killer
+      trait_points: 8
+      skillchain:   [fragmentation, scission]
+      mods:         {hp: 25, vit: 5}
 
   atramentous_libations:
     id:          718        # Capture needed
@@ -12431,7 +12510,7 @@ spells:
     jobs:        {blu: 99}
     mp_cost:     164
     cast_time:   4
-    recast_time: 52
+    recast_time: 180
     targets:     [enemy]
     range:       5
     aoe:
@@ -12439,6 +12518,11 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_drains_hp
     animation: 950
+    blue_magic:
+      set_points:   6
+      trait:        defense_bonus
+      trait_points: 8
+      mods:         {vit: 8}
 
   searing_tempest:
     id:          719        # Capture needed
@@ -12456,6 +12540,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 996
+    blue_magic:
+      set_points:   8
+      trait:        attack_bonus
+      trait_points: 8
+      mods:         {mp: 30, str: 8}
 
   spectral_floe:
     id:          720        # Capture needed
@@ -12474,6 +12563,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           997
+    blue_magic:
+      set_points:   8
+      trait:        magic_attack_bonus
+      trait_points: 8
+      mods:         {mp: 30, int: 8}
 
   anvil_lightning:
     id:          721        # Capture needed
@@ -12491,6 +12585,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 998
+    blue_magic:
+      set_points:   8
+      trait:        accuracy_bonus
+      trait_points: 8
+      mods:         {mp: 30, dex: 8}
 
   entomb:
     id:          722        # Capture needed
@@ -12508,6 +12607,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 999
+    blue_magic:
+      set_points:   8
+      trait:        defense_bonus
+      trait_points: 8
+      mods:         {mp: 30, vit: 8}
 
   saurian_slide:
     id:          723        # Capture needed
@@ -12521,6 +12625,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   1000
+    blue_magic:
+      set_points:   7
+      trait:        inquartata
+      trait_points: 8
+      skillchain:   [fragmentation, distortion]
+      mods:         {hp: 50, vit: 6, int: -3}
 
   palling_salvo:
     id:          724        # Capture needed
@@ -12537,6 +12647,11 @@ spells:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
     animation: 0 # Capture needed
+    blue_magic:
+      set_points:   7
+      trait:        tenacity
+      trait_points: 8
+      mods:         {dex: 6, agi: 6}
 
   blinding_fulgor:
     id:          725        # Capture needed
@@ -12554,6 +12669,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1006
+    blue_magic:
+      set_points:   8
+      trait:        magic_evasion_bonus
+      trait_points: 8
+      mods:         {hp: 40, str: 4, dex: 4, agi: 4}
 
   scouring_spate:
     id:          726        # Capture needed
@@ -12571,6 +12691,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1007
+    blue_magic:
+      set_points:   8
+      trait:        magic_defense_bonus
+      trait_points: 8
+      mods:         {mp: 30, mnd: 8}
 
   silent_storm:
     id:          727        # Capture needed
@@ -12588,6 +12713,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1008
+    blue_magic:
+      set_points:   8
+      trait:        evasion_bonus
+      trait_points: 8
+      mods:         {mp: 30, agi: 8}
 
   tenebral_crush:
     id:          728        # Capture needed
@@ -12606,6 +12736,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           1009
+    blue_magic:
+      set_points:   8
+      trait:        magic_accuracy_bonus
+      trait_points: 8
+      mods:         {mp: 30, vit: 4, int: 4, mnd: 4}
 
   thunderbolt:
     id:           736
@@ -12836,8 +12971,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 944
+    message:    magic_dmg
+    animation:  944
+    blue_magic: {}        # Capture needed
 
   crashing_thunder:
     id:           748                  # Capture needed
@@ -12854,8 +12990,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 945
+    message:    magic_dmg
+    animation:  945
+    blue_magic: {}        # Capture needed
 
   polar_roar:
     id:           749                  # Capture needed
@@ -12872,8 +13009,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 946
+    message:    magic_dmg
+    animation:  946
+    blue_magic: {}        # Capture needed
 
   mighty_guard:
     id:           750                  # Capture needed
@@ -12889,6 +13027,7 @@ spells:
     aoe_ability:  diffusion
     message:      magic_gain_effect
     animation:    1002
+    blue_magic:   {}                   # Capture needed
 
   cruel_joke:
     id:           751                  # Capture needed
@@ -12905,8 +13044,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   no_effect
-    animation: 1003
+    message:    no_effect
+    animation:  1003
+    blue_magic: {}        # Capture needed
 
   cesspool:
     id:           752                  # Capture needed
@@ -12923,7 +13063,8 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    animation: 0 # Capture needed
+    animation:  0  # Capture needed
+    blue_magic: {} # Capture needed
 
   tearing_gust:
     id:           753                  # Capture needed
@@ -12940,7 +13081,8 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    animation: 0 # Capture needed
+    animation:  0  # Capture needed
+    blue_magic: {} # Capture needed
 
   indi_regen:
     id:            768
