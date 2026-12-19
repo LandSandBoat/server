@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
 type: [outdoors]
-misc: [mazurka, tractor, pet, trust]
+misc: [mazurka, tractor, pet, trust, no_soultrapper]
 music:
   day:          80
   night:        80
