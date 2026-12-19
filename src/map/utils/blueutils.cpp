@@ -426,13 +426,13 @@ void ValidateBlueSpells(CCharEntity* PChar)
 // then loops over all blue traits to see if they match the eligible traits
 // each eligible blue trait is compared against existing job traits
 // if a higher-tier blue trait is found to be valid, lower is removed
-// ***note*** this function assumes Blue Traits are added with `tier` in ascending order to reduce complexity
+// ***note*** this function assumes Blue Traits are added with points in ascending order to reduce complexity
 void CalculateTraits(CCharEntity* PChar)
 {
-    TraitList_t*           PTraitsList = traits::GetTraits(xi::Job::BLU);
-    std::map<uint8, uint8> points;
-    std::vector<CTrait*>   traitsToAdd;
-    auto                   traitTierBonus = PChar->getMod(xi::Mod::BLUE_JOB_TRAIT_BONUS);
+    TraitList_t*               PTraitsList = traits::GetTraits(xi::Job::BLU);
+    std::map<xi::Trait, uint8> points;
+    std::vector<CTrait*>       traitsToAdd;
+    auto                       traitTierBonus = PChar->getMod(xi::Mod::BLUE_JOB_TRAIT_BONUS);
 
     for (unsigned char m_SetBlueSpell : PChar->m_SetBlueSpells)
     {
@@ -442,18 +442,7 @@ void CalculateTraits(CCharEntity* PChar)
 
             if (PSpell)
             {
-                uint8                            category = PSpell->getTraitCategory();
-                uint8                            weight   = PSpell->getTraitWeight();
-                std::map<uint8, uint8>::iterator iter     = points.find(category);
-
-                if (iter != points.end())
-                {
-                    iter->second += weight;
-                }
-                else
-                {
-                    points.insert(std::make_pair(category, weight));
-                }
+                points[PSpell->getTrait()] += PSpell->getTraitPoints();
             }
         }
     }
@@ -468,12 +457,12 @@ void CalculateTraits(CCharEntity* PChar)
     }
 
     // Add BLU traits that are eligible
-    for (const auto& [category, totalWeight] : points)
+    for (const auto& [category, totalPoints] : points)
     {
         const CBlueTrait* PStep = nullptr;
         for (const auto* PTrait : blueTraits)
         {
-            if (PTrait->getCategory() == category && totalWeight >= PTrait->getPoints() && !PTrait->getJobPointsOnly())
+            if (PTrait->getCategory() == category && totalPoints >= PTrait->getPoints() && !PTrait->isGiftOnly())
             {
                 PStep = PTrait;
             }

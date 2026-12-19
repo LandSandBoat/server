@@ -26,12 +26,14 @@
 #include "map/utils/dataset_loader.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace
@@ -169,6 +171,53 @@ TEST_CASE("traits: blue magic Triple Attack replaces Double Attack", "[data][tra
     CHECK(steps[0].Points == 8);
     CHECK(steps[1].Id == xi::Trait::TripleAttack);
     CHECK(steps[1].Points == 16);
+}
+
+TEST_CASE("traits: blue magic ranks past max_rank need gifts", "[data][trait]")
+{
+    for (const auto& entry : traitRecords()->Blue)
+    {
+        if (entry.Category == xi::Trait::ClearMind)
+        {
+            CHECK(entry.Points == entry.Rank * 8);
+            CHECK(entry.GiftOnly == (entry.Rank > 4));
+        }
+    }
+}
+
+TEST_CASE("traits: gifts raise blue magic ranks by 2 except where gifts is false", "[data][trait]")
+{
+    const auto highest = [](const xi::Trait category)
+    {
+        std::pair<uint8, uint8> ranks{};
+        for (const auto& entry : traitRecords()->Blue)
+        {
+            if (entry.Category == category)
+            {
+                auto& rank = entry.GiftOnly ? ranks.second : ranks.first;
+                rank       = std::max(rank, entry.Rank);
+            }
+        }
+
+        return ranks;
+    };
+
+    CHECK(highest(xi::Trait::Zanshin) == std::pair<uint8, uint8>{ 1, 3 });
+    CHECK(highest(xi::Trait::BeastKiller) == std::pair<uint8, uint8>{ 1, 3 });
+    CHECK(highest(xi::Trait::MaxMpBoost) == std::pair<uint8, uint8>{ 2, 4 });
+    CHECK(highest(xi::Trait::AutoRefresh) == std::pair<uint8, uint8>{ 1, 0 });
+}
+
+TEST_CASE("traits: bad blue magic ranks are rejected", "[data][trait]")
+{
+    const auto patch = GENERATE(
+        "traits: {clear_mind: {blue_magic: {max_rank: 7}}}",
+        "traits: {double_attack: {blue_magic: {gifts: null}}}",
+        "traits: {double_attack: {blue_magic: {replaced_by: stealth}}}");
+    const auto modules = std::array{ std::string{ patch } };
+
+    INFO(patch);
+    CHECK_THROWS(TraitsDataset::decode(xi::data::mergeYaml(slurp("data/traits.yaml"), modules)));
 }
 
 TEST_CASE("traits: a rank at level 0 is rejected", "[data][trait]")
