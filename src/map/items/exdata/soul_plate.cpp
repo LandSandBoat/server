@@ -22,17 +22,24 @@
 #include "soul_plate.h"
 
 #include "base.h"
+#include "utils/mobutils.h"
 
 void Exdata::SoulPlate::toTable(sol::table& table) const
 {
     table["signature"]   = UnpackSoultrapperName(this->Signature);
     table["zoneId"]      = this->ZoneId;
-    table["familyId"]    = this->FamilyId;
-    table["poolId"]      = this->PoolId;
+    table["speciesId"]   = this->SpeciesId;
+    table["templateId"]  = this->TemplateId;
     table["level"]       = this->Level;
     table["feralSkill"]  = this->FeralSkill;
     table["feralPoints"] = this->FeralPoints;
     table["quality"]     = this->Quality;
+
+    if (const auto* species = mobutils::FindSpeciesData(this->SpeciesId))
+    {
+        table["familyId"]  = static_cast<uint16>(species->Family);
+        table["ecosystem"] = static_cast<uint8>(species->Ecosystem);
+    }
 }
 
 void Exdata::SoulPlate::fromTable(const sol::table& data)
@@ -44,8 +51,8 @@ void Exdata::SoulPlate::fromTable(const sol::table& data)
     }
 
     this->ZoneId      = Exdata::get_or<uint16_t>(data, "zoneId", this->ZoneId);
-    this->FamilyId    = Exdata::get_or<uint16_t>(data, "familyId", this->FamilyId);
-    this->PoolId      = Exdata::get_or<uint16_t>(data, "poolId", this->PoolId);
+    this->SpeciesId   = Exdata::get_or<uint16_t>(data, "speciesId", this->SpeciesId);
+    this->TemplateId  = Exdata::get_or<uint16_t>(data, "templateId", this->TemplateId);
     this->Level       = Exdata::get_or<uint32_t>(data, "level", this->Level);
     this->FeralSkill  = Exdata::get_or<uint32_t>(data, "feralSkill", this->FeralSkill);
     this->FeralPoints = Exdata::get_or<uint32_t>(data, "feralPoints", this->FeralPoints);
