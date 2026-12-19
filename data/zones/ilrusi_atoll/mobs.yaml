@@ -272,11 +272,12 @@ templates:
   Fallen_Imperial_Trooper:
     id:         1285
     species:    fallen
-    spell_list: beastmen_drk
-    skill_list: fomor_1
+    spell_list: default_no_buff
+    skill_list: fallen_one_handed
     attributes:
       combat:
-        skill: sword
+        skill:    sword
+        dmg_mult: 35
       jobs: [drk, drk]
       render:
         look:
@@ -293,11 +294,12 @@ templates:
   Fallen_Imperial_Wizard:
     id:         1286
     species:    fallen
-    spell_list: beastmen_blm
-    skill_list: fomor_1
+    spell_list: default_no_buff
+    skill_list: fallen
     attributes:
       combat:
-        skill: staff
+        skill:    staff
+        dmg_mult: 35
       jobs: [blm, blm]
       render:
         look:
@@ -314,10 +316,11 @@ templates:
   Fallen_Volunteer:
     id:         1292
     species:    fallen
-    skill_list: fomor_1
+    skill_list: fallen_one_handed
     attributes:
       combat:
-        skill: sword
+        skill:    sword
+        dmg_mult: 35
       render:
         look:
           type:  misc
@@ -545,6 +548,7 @@ templates:
     attributes:
       combat:
         skill: axe
+        delay: 200
       jobs: [rng, rng]
       render:
         look:
@@ -559,6 +563,13 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+    # Capture needed. 15 retail kills dropped Chimera Blood 3 times and Lamia Skin twice.
+    loot:
+      drops:
+        - chance: common
+          item:   vial_of_chimera_blood
+        - chance: uncommon
+          item:   lamia_skin
 
   Martial_Maestro_Megomak:
     id:         2582
@@ -862,19 +873,19 @@ spawns:
   17002517:
     template: Lamia_No13
     at:       [24.381, -4.094, -209.261, 42]
-    level:    [77, 78]
+    level:    [79, 80]
   17002518:
     template: Fallen_Volunteer
     at:       [23.354, -4.243, -208.151, 39]
-    level:    [77, 78]
+    level:    [72, 73]
   17002519:
     template: Fallen_Imperial_Wizard
     at:       [23.197, -4.286, -206.899, 41]
-    level:    [77, 78]
+    level:    [72, 73]
   17002520:
     template: Fallen_Imperial_Trooper
     at:       [23.439, -4.264, -206.303, 43]
-    level:    [77, 78]
+    level:    [72, 73]
   17002521:
     template: Carrion_Crab
     at:       [224.089, -8.515, 139.960, 223]

@@ -35,6 +35,7 @@
 #include "map/entities/base_entity.h"
 #include "map/entities/char_entity.h"
 #include "map/entities/mob_entity.h"
+#include "map/instance.h"
 #include "map/lua/lua_base_entity.h"
 #include "map/lua/luautils.h"
 #include "map/map_constants.h"
@@ -526,6 +527,9 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             // Generic zone tick. Advances all AIs etc.
             timer::add_offset(kLogicUpdateInterval);
             const auto timePoint = timer::now() + 1ms;
+
+            // An instance zone keeps its players in each instance, so its own player list stays empty.
+            auto instances = std::vector<CInstance*>{};
             for (auto* PZone : g_PZoneList | std::views::values)
             {
                 if (!PZone->GetZoneEntities()->CharListEmpty()) // Only tick zones with players
@@ -533,6 +537,20 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
                     // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
                     engine_->scheduler().blockOnMainThread(PZone->ZoneServer(timePoint));
                 }
+
+                PZone->ForEachChar([&](CCharEntity* PChar)
+                                   {
+                                       if (PChar->PInstance && !std::ranges::contains(instances, PChar->PInstance))
+                                       {
+                                           instances.push_back(PChar->PInstance);
+                                       }
+                                   });
+            }
+
+            for (auto* PInstance : instances)
+            {
+                engine_->scheduler().blockOnMainThread(PInstance->ZoneServer(timePoint));
+                PInstance->CheckTime(timePoint);
             }
         }
         break;

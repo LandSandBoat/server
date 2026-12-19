@@ -45,6 +45,9 @@ zones[xi.zone.ILRUSI_ATOLL] =
         CURSED_CHEST    = GetFirstID('Cursed_Chest'),
         PERCIPIENT_FISH = GetFirstID('Percipient_Fish'),
 
+        -- Lamia No.13.
+        LAMIA_NO13      = GetFirstID('Lamia_No13'),
+
         -- TODO: Convert and destroy tabled pattern.
         [43] =
         {
@@ -77,11 +80,14 @@ zones[xi.zone.ILRUSI_ATOLL] =
 
     npc =
     {
+        _1jd                       = GetFirstID('_1jd'), -- Zone obstacle.
         _1ji                       = GetFirstID('_1ji'), -- Zone obstacle.
         _1jj                       = GetFirstID('_1jj'), -- Zone obstacle.
         _1jo                       = GetFirstID('_1jo'), -- Zone obstacle.
         _1jp                       = GetFirstID('_1jp'), -- Zone obstacle.
         _1jq                       = GetFirstID('_1jq'), -- Zone obstacle.
+        _jj1                       = GetFirstID('_jj1'), -- Zone obstacle.
+        _jj2                       = GetFirstID('_jj2'), -- Zone obstacle.
         _jj3                       = GetFirstID('_jj3'), -- Zone obstacle.
         _jj5                       = GetFirstID('_jj5'), -- Zone obstacle.
         _jja                       = GetFirstID('_jja'), -- Zone obstacle.

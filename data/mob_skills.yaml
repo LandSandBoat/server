@@ -12066,6 +12066,17 @@ mob_skills:
     range:      25
     flags:      [no_tp_cost]
 
+  belly_dance_1950:
+    id:         1950
+    name:       belly_dance
+    animation:  1193
+    ready_time: 2000
+    range:      15
+    flags:      [match_control]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
   magma_fan:
     id:         1951
     animation:  1345

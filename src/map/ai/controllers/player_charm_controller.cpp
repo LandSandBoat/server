@@ -55,7 +55,10 @@ auto CPlayerCharmController::Tick(const timer::time_point tick) -> Task<void>
     auto* PMaster = charmer_.resolve<CBattleEntity>();
     if (PMaster == nullptr || !PMaster->isAlive())
     {
-        POwner->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::CharmI);
+        // Removing the charm destroys this controller, so only the local is used after it.
+        auto* const PStatusEffects = POwner->StatusEffectContainer.get();
+        PStatusEffects->DelStatusEffect(xi::StatusEffect::CharmI);
+        PStatusEffects->DelStatusEffect(xi::StatusEffect::CharmIi);
         co_return;
     }
 

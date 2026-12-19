@@ -8,6 +8,11 @@
 local mobskillObject = {}
 
 mobskillObject.onMobSkillCheck = function(target, mob, skill)
+    -- Lamia No.13 uses it once her weapon is broken.
+    if mob:getPool() == xi.mobPool.LAMIA_NO13 then
+        return mob:getAnimationSub() == 13 and 0 or 1
+    end
+
     if mob:getAnimationSub() == 1 then
         return 0
     else
