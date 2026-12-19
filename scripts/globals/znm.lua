@@ -96,31 +96,27 @@ xi.znm.isCurrentEcosystem = function(plateData)
         (plateData.familyId == xi.mobFamily.DEMON or plateData.familyId == xi.mobFamily.FROG)
 end
 
-xi.znm.calculatePlateZeni = function(player, plateData)
-    -- Cache the soulplate value on the player
-    local zeni  = plateData.quality
-    local bonus = 'none'
+xi.znm.calculatePlateZeni = function(plateData)
+    local level  = plateData.level
+    local factor = xi.znm.SOULPLATE_FAMILY_FACTOR[plateData.familyId] or 1
 
-    if xi.znm.isCurrentFauna(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_FAUNA
-        bonus = 'Fauna'
-    elseif xi.znm.isCurrentFamily(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_INTEREST
-        bonus = 'family'
+    -- Fitted to retail quotes, off by 15 zeni on about one in eight
+    if xi.znm.isCurrentFamily(plateData) then
+        level  = math.min(level + 20, 92)
+        factor = factor + 2
     elseif xi.znm.isCurrentEcosystem(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_ECOSYSTEM
-        bonus = 'ecoSystem'
+        level  = math.min(level + 10, 92)
+        factor = factor + 1
     end
 
-    utils.unused(bonus)
+    if xi.znm.isCurrentFauna(plateData) then
+        factor = factor + xi.znm.SOULPLATE_FAUNA
+    end
 
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
+    local quality = math.floor(plateData.quality * 5 / 3)
+    local base    = math.floor((level * quality * 3 - 100) / 250)
 
-    -- if player:getDebugMode() then
-    --     player:printToPlayer(string.format('name: %s zeni %i, bonus: %s', plateData.signature, zeni, bonus))
-    -- end
-
-    return zeni
+    return math.max(1, 15 * math.ceil(base * factor / 5))
 end
 
 -----------------------------------
@@ -247,7 +243,7 @@ xi.znm.ryo.onTrade = function(player, npc, trade)
     if npcUtil.tradeHasExactly(trade, xi.item.SOUL_PLATE) then
         -- Cache the soulplate value on the player
         local item = trade:getItem(0)
-        local zeni = xi.znm.calculatePlateZeni(player, item:getExData())
+        local zeni = xi.znm.calculatePlateZeni(item:getExData())
         xi.znm.ryo.setTradedPlateValue(player, zeni)
 
         player:startEvent(914)
@@ -370,7 +366,7 @@ xi.znm.sanraku.handleTradeWithPlate = function(player, npc, item)
     end
 
     -- Cache the soulplate value on the player
-    local zeni = xi.znm.calculatePlateZeni(player, item:getExData())
+    local zeni = xi.znm.calculatePlateZeni(item:getExData())
     xi.znm.sanraku.setTradedPlateValue(player, zeni)
     xi.znm.serverPlateTrades()
 
