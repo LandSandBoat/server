@@ -35,8 +35,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      mob_mods:
-        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -59,8 +57,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      mob_mods:
-        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -81,8 +77,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      mob_mods:
-        no_soultrapper: 1
       spawn:
         respawn: 300
 

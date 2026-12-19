@@ -24,3 +24,4 @@ values:
   los_player_block: 0x1000 # Players can't use magic/JAs through walls if this is set
   los_off:          0x2000 # Zone should not have LoS checks
   assist:           0x4000 # Send and receive /assiste, /assistj commands
+  no_soultrapper:   0x8000 # Mobs refuse the Soultrapper

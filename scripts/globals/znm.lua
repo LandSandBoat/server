@@ -132,7 +132,8 @@ xi.znm.soultrapper = xi.znm.soultrapper or {}
 xi.znm.soultrapper.onItemCheck = function(target, item, caster)
     if
         not target:isMob() or
-        target:getMobMod(xi.mobMod.NO_SOULTRAPPER) > 0
+        target:getMobMod(xi.mobMod.NO_SOULTRAPPER) > 0 or
+        caster:canUseMisc(xi.zoneMisc.NO_SOULTRAPPER)
     then
         return xi.msg.basic.ITEM_CANNOT_USE_TARGET
     end

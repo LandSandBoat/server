@@ -190,6 +190,12 @@ describe('Soultrapper', function()
 
             assertRefused(player.entities:moveTo('Locus_Colibri'), xi.msg.basic.ITEM_CANNOT_USE_TARGET)
         end)
+
+        it('refuses every mob in a zone that forbids it', function()
+            player:gotoZone(xi.zone.CEIZAK_BATTLEGROUNDS)
+
+            assertRefused(player.entities:moveTo('Careening_Twitherym'), xi.msg.basic.ITEM_CANNOT_USE_TARGET)
+        end)
     end)
 
     describe('plate quality', function()
