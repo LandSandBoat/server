@@ -446,8 +446,8 @@ describe('Exdata', function()
             {
                 signature   = 'Goblin_Bounty_Hunter',
                 zoneId      = xi.zone.QUFIM_ISLAND,
-                familyId    = xi.mobFamily.GOBLIN,
-                poolId      = xi.mobPool.BUGBEAR_MATMAN,
+                speciesId   = xi.mobSpecies.GOBLIN,
+                templateId  = 1234,
                 level       = 12,
                 feralSkill  = xi.pankration.feralSkill.MAIN_JOB_WARRIOR,
                 feralPoints = 50,
@@ -457,8 +457,10 @@ describe('Exdata', function()
         local ex = item:getExData()
         assert(ex.signature == 'GoblinBountyH')
         assert(ex.zoneId == xi.zone.QUFIM_ISLAND)
+        assert(ex.speciesId == xi.mobSpecies.GOBLIN)
         assert(ex.familyId == xi.mobFamily.GOBLIN)
-        assert(ex.poolId == xi.mobPool.BUGBEAR_MATMAN)
+        assert(ex.ecosystem == xi.ecosystem.BEASTMEN)
+        assert(ex.templateId == 1234)
         assert(ex.level == 12)
         assert(ex.feralSkill == xi.pankration.feralSkill.MAIN_JOB_WARRIOR)
         assert(ex.feralPoints == 50)

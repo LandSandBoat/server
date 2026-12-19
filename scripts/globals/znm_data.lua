@@ -43,72 +43,72 @@ xi.znm.ZNM_POP_COSTS =
 -----------------------------------
 --- Sanraku's "Subjects of Interest" and "Recommended Fauna"
 --- Their order matches Ryo's csid (913) 'eventUpdate' value
---- 61 "Subjects of Interest", 54 "Recommended Fauna"
+--- 62 "Subjects of Interest", 54 "Recommended Fauna"
 -----------------------------------
 xi.znm.SANRAKUS_INTEREST =
-{ -- [interest ID] = {family ID, ecoSystem, optional Name},
-  -- TODO: Verify family IDs. Note: "ecoSystem" is the family IDs of secondary interest targets.
-    [1]  = { family = 113, ecoSystem = { 48, 108, 113, 124, 130, 142, 160, 169, 170 } },                                       -- Pugil, Aquans
-    [2]  = { family = 130, ecoSystem = { 48, 108, 113, 124, 130, 142, 160, 169, 170 } },                                       -- Sea Monk
-    [3]  = { family = 108, ecoSystem = { 48, 108, 113, 124, 130, 142, 160, 169, 170 } },                                       -- Verified Orobon
-    [4]  = { family = 148, ecoSystem = { 42, 65, 82, 95, 127, 132, 148, 161 } },                                               -- Worm, Amorph
-    [5]  = { family = 95, ecoSystem = { 42, 65, 82, 95, 127, 132, 148, 161 } },                                                -- Leech, Amorph
-    [6]  = { family = 42, ecoSystem = { 42, 65, 82, 95, 127, 132, 148, 161 } },                                                -- Slime, Amorph
-    [7]  = { family = 65, ecoSystem = { 42, 65, 82, 95, 127, 132, 148, 161 } },                                                -- Flan, Amorph
-    [8]  = { family = 32, ecoSystem = { 1, 6, 29, 32, 37, 53, 79, 91, 97, 102, 134, 159, 164, 168, 183, 194, } },              -- Bomb, Arcana
-    [9]  = { family = 194, ecoSystem = { 1, 6, 29, 32, 37, 53, 79, 91, 97, 102, 134, 159, 164, 168, 183, 194, } },             -- Cluster Bomb, Arcana
-    [10] = { family = 28, ecoSystem = { 28, 46, 47, 54, 56, 68, 84, 86, 91, 109, 118, 143, 154, 167, 186 } },                  -- Ghost, Undead
-    [11] = { family = 91, ecoSystem = { 28, 46, 47, 54, 56, 68, 84, 86, 91, 109, 118, 143, 154, 167, 186 } },                  -- Skeleton, Undead
-    [12] = { family = 54, ecoSystem = { 28, 46, 47, 54, 56, 68, 84, 86, 91, 109, 118, 143, 154, 167, 186 } },                  -- Doomed, Undead
-    [13] = { family = 40, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },         -- Chigoe, Vermin
-    [14] = { family = 135, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },        -- Spider, Vermin
-    [15] = { family = 26, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },         -- Verified Bee, Vermin
-    [16] = { family = 63, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },         -- Verified Crawler, Vermin
-    [17] = { family = 196, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },        -- Wamoura Larvae, Vermin
-    [18] = { family = 66, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },         -- Fly, Vermin
-    [19] = { family = 52, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },         -- Verified Diremite, Vermin
-    [20] = { family = 129, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },        -- Scorpion, Vermin
-    [21] = { family = 144, ecoSystem = { 9, 26, 27, 40, 52, 63, 66, 75, 93, 129, 135, 144, 155, 156, 157, 173, 196 } },        -- Wamoura, Vermin
-    [22] = { family = 89, ecoSystem = { 4, 57, 58, 70, 78, 89, 92, 133, 135, 182, 189, 190 } },                                -- Imp, Demon
-    [23] = { family = 114, ecoSystem = { 55, 78, 88, 109, 114, 149, 184, 192 } },                                              -- Puk, Dragon
-    [24] = { family = 109, ecoSystem = { 55, 78, 88, 109, 114, 149, 184, 192 } },                                              -- Wyvern, Dragon
-    [25] = { family = 55, ecoSystem = { 55, 78, 88, 109, 114, 149, 184, 192 } },                                               -- Dragon, Dragon
-    [26] = { family = 25, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                 -- Bat, Bird
-    [27] = { family = 197, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                -- Bat Trio, Bird
-    [28] = { family = 45, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                 -- Colibri, Bird
-    [29] = { family = 31, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                 -- Bird, Bird
-    [30] = { family = 10, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                 -- Apkallu, Bird
-    [31] = { family = 43, ecoSystem = { 6, 10, 25, 31, 43, 45, 73, 83, 171, 177, 185, 197 } },                                 -- Cockatrice, Bird
-    [32] = { family = 90, ecoSystem = { 27, 28, 33, 38, 44, 51, 90, 100, 101, 106, 119, 121, 137, 174, 175, 176 } },           -- Sheep, Beast
-    [33] = { family = 137, ecoSystem = { 27, 28, 33, 38, 44, 51, 90, 100, 101, 106, 119, 121, 137, 174, 175, 176 } },          -- Tiger, Beast
-    [34] = { family = 101, ecoSystem = { 27, 28, 33, 38, 44, 51, 90, 100, 101, 106, 119, 121, 137, 174, 175, 176 } },          -- Marid, Beast
-    [35] = { family = 121, ecoSystem = { 27, 28, 33, 38, 44, 51, 90, 100, 101, 106, 119, 121, 137, 174, 175, 176 } },          -- Ram, Beast
-    [36] = { family = 128, ecoSystem = { 67, 69, 80, 99, 104, 120, 125, 128, 139, 172, 179, 180, 181 } },                      -- Verified Sapling, Plantoid
-    [37] = { family = 67, ecoSystem = { 67, 69, 80, 99, 104, 120, 125, 128, 139, 172, 179, 180, 181 } },                       -- Flytrap, Plantoid
-    [38] = { family = 69, ecoSystem = { 67, 69, 80, 99, 104, 120, 125, 128, 139, 172, 179, 180, 181 } },                       -- Funguar, Plantoid
-    [39] = { family = 139, ecoSystem = { 67, 69, 80, 99, 104, 120, 125, 128, 139, 172, 179, 180, 181 } },                      -- Treant, Plantoid
-    [40] = { family = 104, ecoSystem = { 67, 69, 80, 99, 104, 120, 125, 128, 139, 172, 179, 180, 181 } },                      -- Verified Morbol, Plantoid
-    [41] = { family = 60, ecoSystem = { 2, 34, 60, 61, 109, 123, 147, 163, 178 } },                                            -- Lizard, Lizard
-    [42] = { family = 123, ecoSystem = { 2, 34, 60, 61, 109, 123, 147, 163, 178 } },                                           -- Raptor, Lizard
-    [43] = { family = 34, ecoSystem = { 2, 34, 60, 61, 109, 123, 147, 163, 178 } },                                            -- Bugard, Lizard
-    [44] = { family = 147, ecoSystem = { 2, 34, 60, 61, 109, 123, 147, 163, 178 } },                                           -- Verified Wivre, Lizard
-    [45] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'FireElemental' },                                                -- Fire Elemental, Elemental
-    [46] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'IceElemental' },                                                 -- Ice Elemental, Elemental
-    [47] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'AirElemental' },                                                 -- Air Elemental, Elemental
-    [48] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'EarthElemental' },                                               -- Earth Elemental, Elemental
-    [49] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'ThunderElement`' },                                              -- Thunder Elemental, Elemental
-    [50] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'WaterElemental' },                                               -- Water Elemental, Elemental
-    [51] = { family = 62, ecoSystem = { 11, 62, 87 }, name = 'DarkElemental' },                                                -- Verified Dark Elemental, Elemental
-    [52] = { family = 195, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Moblin, Beastman
-    [53] = { family = 112, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Poroggo, Beastmen
-    [54] = { family = 126, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Sahagin, Beastmen
-    [55] = { family = 98, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } },  -- Mamool Ja, Beastmen
-    [56] = { family = 94, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } },  -- Lamiae, Beastmen
-    [57] = { family = 193, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Merrow, Beastmen
-    [58] = { family = 115, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Qiqirn, beastmen
-    [59] = { family = 140, ecoSystem = { 8, 35, 74, 76, 77, 94, 98, 107, 112, 115, 116, 126, 138, 140, 151, 158, 193, 195 } }, -- Verified Troll, Beastmen
-    [60] = { family = 118, ecoSystem = { 28, 46, 47, 54, 56, 68, 84, 86, 91, 109, 118, 143, 154, 167, 186 } },                 -- Qutrub, Undead
-    [61] = { family = 133, ecoSystem = { 4, 57, 58, 70, 78, 89, 92, 133, 135, 182, 189, 190 } },                               -- Soulflayer, Demon
+{ -- Rows with a species only match that species, the rest of its family counts as the ecosystem
+    [0]  = { ecosystem = xi.ecosystem.AQUAN,     family = xi.mobFamily.CRAB                                                    },
+    [1]  = { ecosystem = xi.ecosystem.AQUAN,     family = xi.mobFamily.PUGIL                                                   },
+    [2]  = { ecosystem = xi.ecosystem.AQUAN,     family = xi.mobFamily.SEA_MONK                                                },
+    [3]  = { ecosystem = xi.ecosystem.AQUAN,     family = xi.mobFamily.OROBON                                                  },
+    [4]  = { ecosystem = xi.ecosystem.AMORPH,    family = xi.mobFamily.WORM                                                    },
+    [5]  = { ecosystem = xi.ecosystem.AMORPH,    family = xi.mobFamily.LEECH                                                   },
+    [6]  = { ecosystem = xi.ecosystem.AMORPH,    family = xi.mobFamily.SLIME                                                   },
+    [7]  = { ecosystem = xi.ecosystem.AMORPH,    family = xi.mobFamily.FLAN                                                    },
+    [8]  = { ecosystem = xi.ecosystem.ARCANA,    family = xi.mobFamily.BOMB                                                    },
+    [9]  = { ecosystem = xi.ecosystem.ARCANA,    family = xi.mobFamily.CLUSTER                                                 },
+    [10] = { ecosystem = xi.ecosystem.UNDEAD,    family = xi.mobFamily.GHOST                                                   },
+    [11] = { ecosystem = xi.ecosystem.UNDEAD,    family = xi.mobFamily.SKELETON                                                },
+    [12] = { ecosystem = xi.ecosystem.UNDEAD,    family = xi.mobFamily.DOOMED                                                  },
+    [13] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.CHIGOE                                                  },
+    [14] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.SPIDER                                                  },
+    [15] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.BEE                                                     },
+    [16] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.CRAWLER                                                 },
+    [17] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.WAMOURACAMPA                                            },
+    [18] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.FLY                                                     },
+    [19] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.DIREMITE                                                },
+    [20] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.SCORPION                                                },
+    [21] = { ecosystem = xi.ecosystem.VERMIN,    family = xi.mobFamily.WAMOURA                                                 },
+    [22] = { ecosystem = xi.ecosystem.DEMON,     family = xi.mobFamily.IMP                                                     },
+    [23] = { ecosystem = xi.ecosystem.DRAGON,    family = xi.mobFamily.PUK                                                     },
+    [24] = { ecosystem = xi.ecosystem.DRAGON,    family = xi.mobFamily.WYVERN                                                  },
+    [25] = { ecosystem = xi.ecosystem.DRAGON,    family = xi.mobFamily.DRAGON                                                  },
+    [26] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.BAT                                                     },
+    [27] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.FLOCK_BAT                                               },
+    [28] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.COLIBRI                                                 },
+    [29] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.BIRD                                                    },
+    [30] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.APKALLU                                                 },
+    [31] = { ecosystem = xi.ecosystem.BIRD,      family = xi.mobFamily.COCKATRICE                                              },
+    [32] = { ecosystem = xi.ecosystem.BEAST,     family = xi.mobFamily.SHEEP                                                   },
+    [33] = { ecosystem = xi.ecosystem.BEAST,     family = xi.mobFamily.TIGER                                                   },
+    [34] = { ecosystem = xi.ecosystem.BEAST,     family = xi.mobFamily.MARID                                                   },
+    [35] = { ecosystem = xi.ecosystem.BEAST,     family = xi.mobFamily.RAM                                                     },
+    [36] = { ecosystem = xi.ecosystem.PLANTOID,  family = xi.mobFamily.SAPLING                                                 },
+    [37] = { ecosystem = xi.ecosystem.PLANTOID,  family = xi.mobFamily.FLYTRAP                                                 },
+    [38] = { ecosystem = xi.ecosystem.PLANTOID,  family = xi.mobFamily.FUNGUAR                                                 },
+    [39] = { ecosystem = xi.ecosystem.PLANTOID,  family = xi.mobFamily.TREANT                                                  },
+    [40] = { ecosystem = xi.ecosystem.PLANTOID,  family = xi.mobFamily.MORBOL                                                  },
+    [41] = { ecosystem = xi.ecosystem.LIZARD,    family = xi.mobFamily.LIZARD                                                  },
+    [42] = { ecosystem = xi.ecosystem.LIZARD,    family = xi.mobFamily.RAPTOR                                                  },
+    [43] = { ecosystem = xi.ecosystem.LIZARD,    family = xi.mobFamily.BUGARD                                                  },
+    [44] = { ecosystem = xi.ecosystem.LIZARD,    family = xi.mobFamily.WIVRE                                                   },
+    [45] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.FIRE_ELEMENTAL    },
+    [46] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.ICE_ELEMENTAL     },
+    [47] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.AIR_ELEMENTAL     },
+    [48] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.EARTH_ELEMENTAL   },
+    [49] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.THUNDER_ELEMENTAL },
+    [50] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.WATER_ELEMENTAL   },
+    [51] = { ecosystem = xi.ecosystem.ELEMENTAL, family = xi.mobFamily.ELEMENTAL,    species = xi.mobSpecies.DARK_ELEMENTAL    },
+    [52] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.GOBLIN,       species = xi.mobSpecies.MOBLIN            },
+    [53] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.POROGGO                                                 },
+    [54] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.SAHAGIN                                                 },
+    [55] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.MAMOOL_JA                                               },
+    [56] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.LAMIAE,       species = xi.mobSpecies.LAMIAE            },
+    [57] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.LAMIAE,       species = xi.mobSpecies.MERROW            },
+    [58] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.QIQIRN                                                  },
+    [59] = { ecosystem = xi.ecosystem.BEASTMEN,  family = xi.mobFamily.TROLL                                                   },
+    [60] = { ecosystem = xi.ecosystem.UNDEAD,    family = xi.mobFamily.QUTRUB                                                  },
+    [61] = { ecosystem = xi.ecosystem.DEMON,     family = xi.mobFamily.SOULFLAYER                                              },
 }
 
 xi.znm.SANRAKUS_FAUNA =

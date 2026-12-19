@@ -87,6 +87,7 @@ void ApplyStatRanks(T& out, const xi::data::StatRanksData& stats)
 }
 
 void LoadSpeciesData();
+auto FindSpeciesData(uint16 speciesId) -> const SpeciesInfo*;
 auto GetSpeciesData(uint16 speciesId) -> const SpeciesInfo&;
 void ApplySpecies(CMobEntity* PMob);
 void ApplySpecies(CMobEntity* PMob, const xi::data::MobAttributesData& attributes);

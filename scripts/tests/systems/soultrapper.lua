@@ -273,4 +273,67 @@ describe('Soultrapper', function()
             assert(plate:getExData().quality == 13, 'expected the idle quality on the plate')
         end)
     end)
+
+    describe('payout', function()
+        local species = xi.mobSpecies
+
+        -- The family and ecosystem come from the species
+        local function getPlateData(speciesId, level, quality)
+            local plate = player:addItem({ id = xi.item.SOUL_PLATE, silent = true })
+            assert(plate)
+
+            plate:setExData({ signature = 'Test', speciesId = speciesId, level = level, quality = quality })
+
+            local plateData = plate:getExData()
+            player:delItem(xi.item.SOUL_PLATE, 1, xi.inv.INVENTORY)
+
+            return plateData
+        end
+
+        it('stores the template of the photographed mob, reads its family and ecosystem', function()
+            xi.test.world:skipTime(31)
+            takePicture(euvhi)
+
+            local plate = player:findItem(xi.item.SOUL_PLATE)
+            assert(plate)
+
+            local plateData = plate:getExData()
+            assert(plateData.zoneId == euvhi:getZoneID(), 'expected the zone of the mob')
+            assert(plateData.templateId == euvhi:getPool(), 'expected the template of the mob')
+            assert(plateData.speciesId == euvhi:getSpecies(), 'expected the species of the mob')
+            assert(plateData.familyId == euvhi:getFamily(), 'expected the family of the mob')
+            assert(plateData.ecosystem == euvhi:getEcosystem(), 'expected the ecosystem of the mob')
+        end)
+
+        it('matches subjects of interest by family, species and ecosystem', function()
+            -- subject, species, same family, same ecosystem
+            local cases =
+            {
+                {  0, species.CRAB,              true,  true  },
+                {  0, species.PUGIL,             false, true  },
+                { 15, species.YELLOW_BEE,        true,  true  },
+                { 15, species.WARRIOR,           false, false },
+                { 49, species.THUNDER_ELEMENTAL, true,  true  },
+                { 51, species.DARK_ELEMENTAL,    true,  true  },
+                { 51, species.EARTH_ELEMENTAL,   false, true  },
+                { 52, species.MOBLIN,            true,  true  },
+                { 52, species.GOBLIN,            false, true  },
+                { 55, species.WARRIOR,           true,  true  },
+                { 55, species.DEMON,             false, true  },
+                { 55, species.TOAD,              false, true  },
+                { 55, species.IMP,               false, false },
+                { 56, species.LAMIAE,            true,  true  },
+                { 56, species.MERROW,            false, true  },
+                { 57, species.MERROW,            true,  true  },
+            }
+
+            for _, case in ipairs(cases) do
+                SetServerVariable('[ZNM][Sanraku]Interest', case[1])
+
+                local plateData = getPlateData(case[2], 75, 12)
+                assert(xi.znm.isCurrentFamily(plateData) == case[3], string.format('subject %d species %d: wrong family match', case[1], case[2]))
+                assert(xi.znm.isCurrentEcosystem(plateData) == case[4], string.format('subject %d species %d: wrong ecosystem match', case[1], case[2]))
+            end
+        end)
+    end)
 end)
