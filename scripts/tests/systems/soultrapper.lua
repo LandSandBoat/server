@@ -240,12 +240,8 @@ describe('Soultrapper', function()
         end)
 
         it('ignores the player level', function()
-            local plateData = { quality = 39, familyId = euvhi:getFamily(), signature = euvhi:getName() }
-            local payout    = xi.znm.calculatePlateZeni(player, plateData)
-
             player:setLevel(10)
             assertQuality(13)
-            assert(xi.znm.calculatePlateZeni(player, plateData) == payout, 'expected the same payout at level 10')
         end)
 
         it('is high for a mob fighting and claimed by a party member', function()
@@ -275,6 +271,7 @@ describe('Soultrapper', function()
     end)
 
     describe('payout', function()
+        local family  = xi.mobFamily
         local species = xi.mobSpecies
 
         -- The family and ecosystem come from the species
@@ -288,6 +285,11 @@ describe('Soultrapper', function()
             player:delItem(xi.item.SOUL_PLATE, 1, xi.inv.INVENTORY)
 
             return plateData
+        end
+
+        local function assertPayout(name, plateData, expected)
+            local zeni = xi.znm.calculatePlateZeni(plateData)
+            assert(zeni == expected, string.format('%s level %d quality %d: expected %d zeni, got %d', name, plateData.level, plateData.quality, expected, zeni))
         end
 
         it('stores the template of the photographed mob, reads its family and ecosystem', function()
@@ -334,6 +336,87 @@ describe('Soultrapper', function()
                 assert(xi.znm.isCurrentFamily(plateData) == case[3], string.format('subject %d species %d: wrong family match', case[1], case[2]))
                 assert(xi.znm.isCurrentEcosystem(plateData) == case[4], string.format('subject %d species %d: wrong ecosystem match', case[1], case[2]))
             end
+        end)
+
+        it('matches retail quotes outside of the interest', function()
+            stub('xi.znm.isCurrentFauna', false)
+            stub('xi.znm.isCurrentFamily', false)
+            stub('xi.znm.isCurrentEcosystem', false)
+
+            -- family, level, quality, zeni
+            local quotes =
+            {
+                { family.ELEMENTAL,     4, 11,    1 },
+                { family.RABBIT,        2, 39,   15 },
+                { family.RABBIT,       28, 40,   75 },
+                { family.RABBIT,       74, 12,   60 },
+                { family.RABBIT,       84, 39,  195 },
+                { family.RABBIT,       86, 51,  270 },
+                { family.CRAB,         64, 55,  210 },
+                { family.BEE,          40, 38,   90 },
+                { family.BEE,          63, 55,  210 },
+                { family.COLIBRI,      63, 12,   75 },
+                { family.LIZARD,       65, 51,  300 },
+                { family.BIRD,         93, 46,  390 },
+                { family.CRAWLER,      74, 45,  300 },
+                { family.BEETLE,       85, 50,  390 },
+                { family.MARID,        78, 13,  150 },
+                { family.MARID,        80, 45,  540 },
+                { family.TIGER,        67, 48,  390 },
+                { family.DRAGON,       82, 35,  420 },
+                { family.AMPHIPTERE,   82, 48,  945 },
+                { family.ADAMANTOISE, 103, 43, 1185 },
+                { family.WYRM,         84, 41, 1020 },
+            }
+
+            for _, quote in ipairs(quotes) do
+                assertPayout(string.format('family %d', quote[1]), { familyId = quote[1], level = quote[2], quality = quote[3] }, quote[4])
+            end
+        end)
+
+        it('matches retail quotes for the subject of interest', function()
+            stub('xi.znm.isCurrentFauna', false)
+
+            -- subject, species, level, quality, zeni
+            local quotes =
+            {
+                { 15, species.YELLOW_BEE,      40, 38,  405 },
+                { 15, species.YELLOW_BEE,      40, 39,  420 },
+                { 15, species.YELLOW_BEE,      63, 55,  810 },
+                { 51, species.DARK_ELEMENTAL,  65, 41,  720 },
+                { 51, species.DARK_ELEMENTAL,  76, 50,  960 },
+                { 51, species.DARK_ELEMENTAL,  79, 47,  900 },
+                { 51, species.EARTH_ELEMENTAL, 79, 43,  570 },
+                { 51, species.WATER_ELEMENTAL, 28, 45,  255 },
+                { 51, species.WATER_ELEMENTAL, 70, 58,  690 },
+                { 55, species.WARRIOR,         73, 40,  870 },
+                { 55, species.WARRIOR,         81, 48, 1050 },
+                { 55, species.DEMON,           71, 59,  855 },
+                { 55, species.RED_POROGGO,     99, 46,  750 },
+                { 55, species.HEAVY_TROLL,     73, 47,  705 },
+            }
+
+            for _, quote in ipairs(quotes) do
+                SetServerVariable('[ZNM][Sanraku]Interest', quote[1])
+                assertPayout(string.format('subject %d species %d', quote[1], quote[2]), getPlateData(quote[2], quote[3], quote[4]), quote[5])
+            end
+        end)
+
+        it('pays Sanraku\'s quote in zeni', function()
+            SetServerVariable('[ZNM][Sanraku]Interest', 55)
+
+            player:gotoZone(xi.zone.AHT_URHGAN_WHITEGATE)
+            player:addItem({ id = xi.item.SOUL_PLATE, silent = true }):setExData(
+            {
+                signature = 'MamoolJaZenis',
+                speciesId = species.WARRIOR,
+                level     = 73,
+                quality   = 40,
+            })
+
+            player.actions:tradeNpc('Sanraku', { xi.item.SOUL_PLATE }, { eventId = 910 })
+            player.assert.no:hasItem(xi.item.SOUL_PLATE)
+            assert(player:getCurrency('zeni_point') == 870, string.format('expected 870 zeni, got %d', player:getCurrency('zeni_point')))
         end)
     end)
 end)
