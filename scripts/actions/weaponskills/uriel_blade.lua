@@ -28,7 +28,7 @@ weaponskillObject.onUseWeaponSkill = function(player, target, wsID, tp, primary,
     -- Handle status effect
     local effectId      = xi.effect.FLASH
     local actionElement = xi.element.LIGHT
-    local power         = 200
+    local power         = 0 -- Accuracy penalty scales with remaining duration, see getFlashPenalty
     local duration      = math.floor(15 * applyResistanceAddEffect(player, target, actionElement, 0))
     xi.weaponskills.handleWeaponskillEffect(player, target, effectId, actionElement, damage, power, duration)
 
