@@ -417,11 +417,6 @@ void CItem::setDirty(const bool dirty)
     dirty_ = dirty;
 }
 
-auto CItem::isSoultrapper() const -> bool
-{
-    return m_id == 18721 || m_id == 18724;
-}
-
 auto CItem::isMannequin() const -> bool
 {
     return m_id >= 256 && m_id <= 263;

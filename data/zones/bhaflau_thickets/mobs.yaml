@@ -1463,6 +1463,8 @@ templates:
         hitbox:        13
       behaviors:
         links: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
     loot:
@@ -1493,6 +1495,8 @@ templates:
         hitbox:        32
       behaviors:
         flags: [no_turn]
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 60
     loot:

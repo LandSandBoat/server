@@ -19,6 +19,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -41,6 +43,8 @@ templates:
       behaviors:
         aggressive:     true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -61,6 +65,8 @@ templates:
         hitbox:        12
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -84,6 +90,8 @@ templates:
         hitbox:        12
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -106,6 +114,8 @@ templates:
       behaviors:
         aggressive:     true
         true_detection: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -129,6 +139,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -148,6 +160,8 @@ templates:
         hitbox:        25
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -169,6 +183,8 @@ templates:
         hitbox:          8
       behaviors:
         aggressive: true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 
@@ -193,6 +209,8 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
 

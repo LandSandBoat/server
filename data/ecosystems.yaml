@@ -16728,6 +16728,8 @@ ecosystems:
         attributes:
           detects:
             - hearing
+          mob_mods:
+            no_soultrapper: 1
         species:
           belfrys:
             id: 370
@@ -16999,6 +17001,9 @@ ecosystems:
                 mdef: 60
       tubes:
         id: 155
+        attributes:
+          mob_mods:
+            no_soultrapper: 1
         species:
           tubes:
             id: 379

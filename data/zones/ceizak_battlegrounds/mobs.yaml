@@ -165,6 +165,8 @@ templates:
         entity_flags: 129
         name_prefix:   64
         hitbox:         6
+      mob_mods:
+        no_soultrapper: 1
       spawn:
         respawn: 300
     loot:

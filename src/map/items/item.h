@@ -119,8 +119,6 @@ public:
     auto isDirty() const -> bool;
     void setDirty(bool dirty);
 
-    auto isSoultrapper() const -> bool;
-
     auto isMannequin() const -> bool;
 
     auto state() const -> xi::ItemState;

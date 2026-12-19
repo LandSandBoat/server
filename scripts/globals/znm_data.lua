@@ -11,19 +11,19 @@ xi.znm = xi.znm or {}
 -----------------------------------
 
 -- Soultrapper Variables
-xi.znm.SOULTRAPPER_SUCCESS     = 70   -- Base success rate (%)
-xi.znm.SOULPLATE_HPP_MULT      = 1.5  -- Zeni multiplier for low hp %
+xi.znm.SOULTRAPPER_SUCCESS     = 95   -- Success rate (%) when facing the target, falls to 0 at 90 degrees
 xi.znm.SOULPLATE_ECOSYSTEM     = 25   -- Sanraku subject of interest ecosystem bonus
 xi.znm.SOULPLATE_INTEREST      = 40   -- Sanraku subject of interest family bonus
 xi.znm.SOULPLATE_FAUNA         = 50   -- Sanraku recommended fauna bonus
-xi.znm.SOULPLATE_NM_MULT       = 1.5  -- Generic NM multiplier
-xi.znm.SOULPLATE_HNM_MULT      = 1.75 -- HNM multiplier
-xi.znm.SOULPLATE_FACING_MULT   = 1.05 -- Soultrapper used while facing the target
-xi.znm.SOULPLATE_HS_MULT       = 1.25 -- Using a High Speed soul plate (success rate bonus only)
 xi.znm.SOULPLATE_TRADE_LIMIT   = 10   -- The number of soul plates players can trade per day
 xi.znm.SOULPLATE_MIN_VALUE     = 5    -- The minimum amount of zeni per plate
 xi.znm.SOULPLATE_MAX_VALUE     = 150  -- The maximum amount of zeni per plate
-xi.znm.SOULPLATE_UNIQUE_AMOUNT = 30   -- Certain special mobs get bonus
+xi.znm.SOULPLATE_BASE_QUALITY  = 43   -- Plate quality before any adjustment
+xi.znm.SOULPLATE_IDLE_DIVISOR  = 3    -- Target is not fighting the player or their alliance
+xi.znm.SOULPLATE_HP_BONUS      = 0.5  -- Share gained as the target goes from full to no HP
+xi.znm.SOULPLATE_HEADING_LOSS  = 0.3  -- Share lost when the target faces directly away
+xi.znm.SOULPLATE_DISTANCE_LOSS = 0.02 -- Share lost per yalm
+xi.znm.SOULPLATE_MAX_QUALITY   = 63   -- Largest quality a plate can store
 
 -----------------------------------
 ---- ZNM Pop-Item Prices

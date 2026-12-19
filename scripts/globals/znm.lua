@@ -139,12 +139,6 @@ xi.znm.calculatePlateZeni = function(player, plateData)
 
     utils.unused(bonus)
 
-    -- to avoid pictures being handed to low level chars, adding this check
-    -- low level chars get 1/3 less when they take the pic, customizing to also affect trade in.
-    if player:getMainLvl() <= 10 then
-        zeni = zeni / 3
-    end
-
     zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
 
     -- if player:getDebugMode() then
@@ -165,10 +159,9 @@ xi.znm.soultrapper = xi.znm.soultrapper or {}
 -----------------------------------
 
 xi.znm.soultrapper.onItemCheck = function(target, item, caster)
-    -- can not be used on non mobs or Structure type mobs
     if
         not target:isMob() or
-        (target:getSpecies() >= 370 and target:getSpecies() <= 379) -- All structures
+        target:getMobMod(xi.mobMod.NO_SOULTRAPPER) > 0
     then
         return xi.msg.basic.ITEM_CANNOT_USE_TARGET
     end
@@ -203,9 +196,9 @@ end
 -----------------------------------
 
 xi.znm.soultrapper.onItemUse = function(target, player, item)
-    -- Soul plate not guaranteed
-    -- to validate long term: some posts hint at level correction on success rate vs. higher level mobs.
-    if math.randomInt(1, 100) > xi.znm.SOULTRAPPER_SUCCESS * xi.znm.SOULPLATE_HS_MULT then
+    local headingAway = math.abs(player:getFacingAngle(target)) / 64
+
+    if math.randomInt(1, 100) > xi.znm.SOULTRAPPER_SUCCESS * (1 - headingAway) then
         -- todo, message should show to all in area
         player:timer(4000, function(playerArg)
             playerArg:messageBasic(xi.msg.basic.SOULTRAPPER_FAILED)
@@ -217,7 +210,7 @@ xi.znm.soultrapper.onItemUse = function(target, player, item)
         player:removeAmmo(1)
 
         -- Determine quality starting value
-        local quality = xi.znm.soultrapper.getZeniValue(target, player)
+        local quality = xi.znm.soultrapper.getPlateQuality(target, player)
 
         -- Pick a skill totally at random...
         local skillIndex, skillEntry = xi.pankration.getRandomFeralSkill(target)
@@ -248,76 +241,21 @@ end
 -- onItemUse Helpers
 -----------------------------------
 
-xi.znm.soultrapper.getZeniValue = function(target, player)
-    local hpp      = target:getHPP()
-    local isNM     = target:isNM()
-    local distance = player:checkDistance(target)
-    local isFacing = target:isFacing(player)
-    local level    = target:getMainLvl()
+xi.znm.soultrapper.getPlateQuality = function(target, player)
+    local mobTarget   = target:getTarget()
+    local isOnPlayer  = mobTarget ~= nil and mobTarget:getID() == player:getID()
+    local isEngaged   = target:isEngaged() and (isOnPlayer or player:hasClaim(target))
+    local hpLost      = (100 - target:getHPP()) / 100
+    local headingAway = math.abs(target:getFacingAngle(player)) / 128
 
-    -- Starting value
-    local zeni = 10
+    local quality = xi.znm.SOULPLATE_BASE_QUALITY
+    quality = quality / (isEngaged and 1 or xi.znm.SOULPLATE_IDLE_DIVISOR)
+    quality = quality * (1 + xi.znm.SOULPLATE_HP_BONUS * hpLost)
+    quality = quality * (1 - xi.znm.SOULPLATE_HEADING_LOSS * headingAway)
+    quality = quality * (1 - xi.znm.SOULPLATE_DISTANCE_LOSS * player:checkDistance(target))
+    quality = math.min(quality, xi.znm.SOULPLATE_MAX_QUALITY)
 
-    -- Distance Component
-    zeni = zeni * utils.clamp((1 / distance) * 8, 1, 1.5)
-
-    -- Size Component
-    zeni = zeni + (target:getHitboxSize() * 5) -- needs verification
-
-    -- Angle/Facing Component
-    if isFacing then
-        zeni = zeni * xi.znm.SOULPLATE_FACING_MULT
-    end
-
-    -- HP% Component
-    zeni = zeni * 1 + math.abs(hpp - 100) / 6
-
-    if
-        target:getSpecies() == xi.mobSpecies.EUVHI and
-        target:getZoneID() == 33
-    then -- Dahak and Aw'euvhi
-        zeni = zeni + xi.znm.SOULPLATE_UNIQUE_AMOUNT
-    elseif
-        target:getSpecies() == xi.mobSpecies.CHIGOE or
-        target:getSpecies() == xi.mobSpecies.DJIGGA
-    then -- chigoe penalty
-        zeni = zeni - xi.znm.SOULPLATE_UNIQUE_AMOUNT
-    -- Generic NM/Rarity Component
-    elseif isNM then
-        if level >= 80 then
-            zeni = zeni * xi.znm.SOULPLATE_HNM_MULT
-        else
-            zeni = zeni * xi.znm.SOULPLATE_NM_MULT
-        end
-    end
-
-    -- level component. dependent on mob level, not player. need to validate level above 75 to see if the values are the same to prove/disprove
-    if level < 75 then
-        zeni = zeni - (75 - level)
-    else
-        zeni = zeni + (level - 75)
-    end
-
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
-
-    -- Add a little randomness
-    zeni = zeni + math.randomInt(1, 6)
-
-    -- Having claim on the mob you take pictures of increases Zeni reward significantly.
-    -- If another party has claim on the mob, you will only receive 1-5 Zeni for the pictures you take, even in the best possible situation.
-    if not player:hasClaim(target) then
-        zeni = math.max(1, zeni * 0.01)
-    end
-
-    if player:getMainLvl() <= 10 then
-        zeni = zeni / 3
-    end
-
-    -- Sanitize Zeni
-    zeni = math.floor(zeni) -- Remove any floating point information
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
-
-    return zeni
+    return math.floor(quality)
 end
 
 -----------------------------------
