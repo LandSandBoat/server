@@ -12,12 +12,15 @@ xi.znm = xi.znm or {}
 
 -- Soultrapper Variables
 xi.znm.SOULTRAPPER_SUCCESS     = 95   -- Success rate (%) when facing the target, falls to 0 at 90 degrees
+xi.znm.SOULTRAPPER_NEAR_RANGE  = 2.5  -- Yalms past the target's hitbox before the success rate drops
+xi.znm.SOULTRAPPER_FAR_RATE    = 0.64 -- Share of the success rate left past that range
 xi.znm.SOULPLATE_FAUNA         = 0    -- Sanraku recommended fauna bonus. TODO: Capture needed
 xi.znm.SOULPLATE_TRADE_LIMIT   = 10   -- The number of soul plates players can trade per day
 xi.znm.SOULPLATE_BASE_QUALITY  = 43   -- Plate quality before any adjustment
 xi.znm.SOULPLATE_IDLE_DIVISOR  = 3    -- Target is not fighting the player or their alliance
 xi.znm.SOULPLATE_HP_BONUS      = 0.5  -- Share gained as the target goes from full to no HP
 xi.znm.SOULPLATE_HEADING_LOSS  = 0.3  -- Share lost when the target faces directly away
+xi.znm.SOULPLATE_AIM_LOSS      = 0.14 -- Share lost when the player faces 90 degrees away
 xi.znm.SOULPLATE_DISTANCE_LOSS = 0.02 -- Share lost per yalm
 xi.znm.SOULPLATE_MAX_QUALITY   = 63   -- Largest quality a plate can store
 
