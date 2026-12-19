@@ -146,6 +146,7 @@ templates:
     id:         3199
     species:    elvaan
     type:       [battlefield]
+    level:      [75, 75]
     spell_list: prishe
     skill_list: prishe
     attributes:
@@ -247,6 +248,7 @@ templates:
     display_name: Selh'teus
     species:      humes
     type:         [battlefield]
+    level:        [75, 75]
     skill_list:   selhteus
     attributes:
       combat:

@@ -451,7 +451,7 @@ describe('A.M.A.N. Trove', function()
             assert(dummy, 'failed to insert the dummy')
 
             dummy:spawn()
-            battlefield:insertEntity(dummy:getTargID(), false, true)
+            battlefield:insertEntity(dummy:getTargID(), true)
             xi.test.world:tick()
 
             player:changeJob(xi.job.BLM)

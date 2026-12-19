@@ -366,6 +366,7 @@ templates:
     display_name: Qiqirn Mine
     species:      bomb
     type:         [unused, event]
+    level:        [75, 75]
     attributes:
       combat:
         skill: hand_to_hand

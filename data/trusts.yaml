@@ -1,0 +1,3205 @@
+# yaml-language-server: $schema=schemas/trusts.schema.json
+#
+# Trusts, keyed by the name of the spell that calls them.
+# A trust's script is scripts/actions/spells/trust/<name>.lua.
+
+trusts:
+
+  shantotto:
+    name:         Shantotto
+    species:      tarutaru
+    message_page: 0
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill:    dagger
+        dmg_mult: 40
+      render:
+        look:        {type: standard, model: 3000}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  naji:
+    name:         Naji
+    species:      humes
+    message_page: 1
+    skills:
+      - burning_blade_1
+      - red_lotus_blade_1
+      - vorpal_blade_1
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: dagger
+      render:
+        look:        {type: standard, model: 3001}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  kupipi:
+    name:         Kupipi
+    species:      tarutaru
+    message_page: 2
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      slow:          {min_level: 13}
+      paralyze:      {min_level: 6}
+      flash:         {min_level: 45}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+    skills:
+      - starlight
+      - moonlight
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill:    club
+        delay:    230
+        dmg_mult: 40
+      render:
+        look:        {type: standard, model: 3002}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      17
+
+  excenmille:
+    name:         Excenmille
+    species:      elvaan
+    message_page: 3
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      flash:    {min_level: 45}
+    skills:
+      - double_thrust
+      - leg_sweep
+      - penta_thrust
+    attributes:
+      jobs: [pld, none]
+      combat:
+        skill:    polearm
+        delay:    390
+        dmg_mult: 150
+      render:
+        look:        {type: standard, model: 3003}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  ayame:
+    name:         Ayame
+    species:      humes
+    message_page: 4
+    skills:
+      - tachi_enpi
+      - tachi_hobaku
+      - tachi_goten_1
+      - tachi_kagero
+      - tachi_jinpu
+      - tachi_yukikaze_1
+      - tachi_gekko_151
+      - tachi_kasha_152
+    attributes:
+      jobs: [sam, none]
+      combat:
+        skill:    great_katana
+        delay:    440
+        dmg_mult: 150
+      render:
+        look:        {type: standard, model: 3004}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  nanaa_mihgo:
+    name:         NanaaMihgo
+    species:      mithra
+    message_page: 5
+    skills:
+      - wasp_sting_1
+      - dancing_edge
+      - king_cobra_clamp
+    attributes:
+      jobs: [thf, none]
+      combat:
+        skill:    dagger
+        delay:    190
+        dmg_mult: 60
+      render:
+        look:        {type: standard, model: 3005}
+        name_prefix: 32
+        hitbox:      15
+
+  curilla:
+    name:         Curilla
+    species:      elvaan
+    message_page: 6
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      flash:    {min_level: 45}
+    skills:
+      - red_lotus_blade_1
+      - seraph_blade_1
+      - vorpal_blade_1
+      - swift_blade
+    attributes:
+      jobs: [pld, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3006}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  volker:
+    name:         Volker
+    species:      humes
+    message_page: 7
+    skills:
+      - red_lotus_blade_1
+      - spirits_within_1
+      - vorpal_blade_1
+      - savage_blade_1
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3007}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  ajido_marujido:
+    name:         Ajido-Marujido
+    species:      tarutaru
+    message_page: 8
+    spells:
+      cure:         {}
+      cure_ii:      {min_level: 11}
+      cure_iii:     {min_level: 21}
+      cure_iv:      {min_level: 41}
+      cure_v:       {min_level: 61}
+      cure_vi:      {min_level: 80}
+      slow:         {min_level: 26}
+      paralyze:     {min_level: 12}
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      dispel:       {min_level: 64}
+    attributes:
+      jobs: [blm, rdm]
+      combat:
+        skill:    hand_to_hand
+        delay:    400
+        dmg_mult: 40
+      render:
+        look:        {type: standard, model: 3008}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  trion:
+    name:         Trion
+    species:      elvaan
+    message_page: 9
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      flash:    {min_level: 37}
+    skills:
+      - trion_red_lotus_blade
+      - trion_savage_blade
+      - royal_bash_trust
+      - royal_savior_trust
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3009}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  zeid:
+    name:         Zeid
+    species:      galks
+    message_page: 10
+    spells:
+      absorb_acc: {min_level: 61}
+      drain:      {min_level: 10}
+      drain_ii:   {min_level: 62}
+      aspir:      {min_level: 20}
+      aspir_ii:   {min_level: 78}
+      stun:       {min_level: 37}
+      absorb_str: {min_level: 43}
+      absorb_dex: {min_level: 41}
+      absorb_vit: {min_level: 35}
+      absorb_agi: {min_level: 37}
+      absorb_int: {min_level: 39}
+      absorb_mnd: {min_level: 31}
+      absorb_chr: {min_level: 33}
+      absorb_tp:  {min_level: 45}
+    attributes:
+      jobs: [drk, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3010}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      27
+
+  lion:
+    name:         Lion
+    species:      humes
+    message_page: 11
+    skills:
+      - grapeshot_3198
+      - pirate_pummel_3199
+      - powder_keg_3200
+      - walk_the_plank_3201
+    attributes:
+      jobs: [thf, nin]
+      combat:
+        skill:    sword
+        dmg_mult: 125
+      render:
+        look:        {type: standard, model: 3011}
+        name_prefix: 32
+        hitbox:      12
+
+  tenzen:
+    name:         Tenzen
+    species:      humes
+    message_page: 12
+    skills:
+      - amatsu_torimai
+      - amatsu_kazakiri
+      - amatsu_yukiarashi
+      - amatsu_tsukioboro
+      - amatsu_hanaikusa
+      - amatsu_tsukikage
+    attributes:
+      jobs: [sam, none]
+      combat:
+        skill:    great_katana
+        delay:    440
+        dmg_mult: 200
+      render:
+        look:        {type: standard, model: 3012}
+        name_prefix: 32
+        hitbox:      8
+
+  mihli_aliapoh:
+    name:         MihliAliapoh
+    species:      mithra
+    message_page: 13
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      protect:       {min_level: 7}
+      protect_ii:    {min_level: 27}
+      protect_iii:   {min_level: 47}
+      protect_iv:    {min_level: 63}
+      protect_v:     {min_level: 76}
+      shell:         {min_level: 17}
+      shell_ii:      {min_level: 37}
+      shell_iii:     {min_level: 57}
+      shell_iv:      {min_level: 68}
+      shell_v:       {min_level: 76}
+      slow:          {min_level: 13}
+      paralyze:      {min_level: 4}
+      esuna:         {min_level: 32}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+    skills:
+      - brainshaker_1
+      - true_strike_1
+      - hexa_strike
+      - scouring_bubbles_3203
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3013}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      20
+
+  valaineral:
+    name:         Valaineral
+    species:      elvaan
+    message_page: 14
+    spells:
+      cure:        {min_level:  5}
+      cure_ii:     {min_level: 17}
+      cure_iii:    {min_level: 30}
+      cure_iv:     {min_level: 55}
+      protect:     {min_level:  7}
+      protect_ii:  {min_level: 27}
+      protect_iii: {min_level: 47}
+      protect_iv:  {min_level: 63}
+      protect_v:   {min_level: 77}
+      reprisal:    {min_level: 61}
+      phalanx:     {min_level: 77}
+      flash:       {min_level: 37}
+      enlight:     {min_level: 85}
+    skills:
+      - circle_blade_1
+      - savage_blade_1
+      - sanguine_blade
+      - uriel_blade_1
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3014}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  joachim:
+    name:         Joachim
+    species:      humes
+    message_page: 15
+    spells:
+      cure:              {min_level:  2}
+      cure_ii:           {min_level: 22}
+      cure_iii:          {min_level: 42}
+      cure_iv:           {min_level: 82}
+      poisona:           {min_level: 12}
+      paralyna:          {min_level: 18}
+      blindna:           {min_level: 28}
+      silena:            {min_level: 38}
+      stona:             {min_level: 78}
+      viruna:            {min_level: 68}
+      cursna:            {min_level: 58}
+      armys_paeon:       {min_level:  5}
+      armys_paeon_ii:    {min_level: 15}
+      armys_paeon_iii:   {min_level: 35}
+      armys_paeon_iv:    {min_level: 45}
+      armys_paeon_v:     {min_level: 65}
+      armys_paeon_vi:    {min_level: 78}
+      mages_ballad:      {min_level: 25}
+      mages_ballad_ii:   {min_level: 55}
+      mages_ballad_iii:  {min_level: 85}
+      sword_madrigal:    {min_level: 11}
+      blade_madrigal:    {min_level: 51}
+      advancing_march:   {min_level: 29}
+      victory_march:     {min_level: 60}
+      battlefield_elegy: {min_level: 39}
+      carnage_elegy:     {min_level: 59}
+    attributes:
+      jobs: [brd, whm]
+      combat:
+        skill:    sword
+        delay:    500
+        dmg_mult: 25
+      render:
+        look:        {type: standard, model: 3015}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  naja_salaheem:
+    name:         NajaSalaheem
+    species:      mithra
+    message_page: 16
+    skills:
+      # - 0 # TODO: Justice Breaker (mob skill 0 is not defined)
+      - true_strike_1
+      - hexa_strike
+      - black_halo
+      - peacebreaker
+    attributes:
+      jobs: [mnk, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3016}
+        name_prefix: 32
+        hitbox:      15
+
+  prishe:
+    name:         Prishe
+    species:      elvaan
+    message_page: 17
+    spells:
+      cure:     {min_level:  2}
+      cure_ii:  {min_level: 22}
+      cure_iii: {min_level: 42}
+      cure_iv:  {min_level: 82}
+    skills:
+      - nullifying_dropkick
+      - auroral_uppercut
+      - knuckle_sandwich_3236
+    attributes:
+      jobs: [mnk, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3017}
+        name_prefix: 32
+        hitbox:      12
+
+  ulmia:
+    name:         Ulmia
+    species:      elvaan
+    message_page: 18
+    spells:
+      mages_ballad:      {min_level: 25}
+      mages_ballad_ii:   {min_level: 55}
+      mages_ballad_iii:  {min_level: 85}
+      knights_minne:     {}
+      knights_minne_ii:  {min_level: 21}
+      knights_minne_iii: {min_level: 41}
+      knights_minne_iv:  {min_level: 61}
+      knights_minne_v:   {min_level: 80}
+      valor_minuet:      {min_level: 3}
+      valor_minuet_ii:   {min_level: 23}
+      valor_minuet_iii:  {min_level: 43}
+      valor_minuet_iv:   {min_level: 63}
+      valor_minuet_v:    {min_level: 87}
+      sword_madrigal:    {min_level: 11}
+      blade_madrigal:    {min_level: 51}
+      archers_prelude:   {min_level: 71}
+      advancing_march:   {min_level: 29}
+      victory_march:     {min_level: 60}
+      sentinels_scherzo: {min_level: 82}
+    attributes:
+      jobs: [brd, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3018}
+        name_prefix: 32
+        hitbox:      15
+
+  shikaree_z:
+    name:         ShikareeZ
+    species:      mithra
+    message_page: 19
+    spells:
+      cure:     {min_level:  2}
+      cure_ii:  {min_level: 22}
+      cure_iii: {min_level: 42}
+      cure_iv:  {min_level: 82}
+      poisona:  {min_level: 12}
+      paralyna: {min_level: 18}
+      blindna:  {min_level: 28}
+      silena:   {min_level: 38}
+      stona:    {min_level: 78}
+      viruna:   {min_level: 68}
+      cursna:   {min_level: 58}
+      haste:    {min_level: 80}
+      erase:    {min_level: 64}
+    skills:
+      - raiden_thrust_1
+      - skewer
+      - wheeling_thrust
+      - impulse_drive
+    attributes:
+      jobs: [drg, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3019}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      20
+      mods:
+        mpp: 100
+
+  cherukiki:
+    name:         Cherukiki
+    species:      tarutaru
+    message_page: 20
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      slow:          {min_level: 13}
+      haste:         {min_level: 40}
+      paralyze:      {min_level: 4}
+      silence:       {min_level: 4}
+      regen:         {min_level: 21}
+      regen_ii:      {min_level: 44}
+      regen_iii:     {min_level: 66}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      regen_iv:      {min_level: 86}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3020}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      11
+
+  iron_eater:
+    name:         IronEater
+    species:      galks
+    message_page: 21
+    skills:
+      - shield_break
+      - armor_break
+      - steel_cyclone
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill:    sword
+        dmg_mult: 150
+      render:
+        look:        {type: standard, model: 3021}
+        name_prefix: 32
+        hitbox:      20
+
+  gessho:
+    name:         Gessho
+    species:      yagudo
+    message_page: 22
+    spells:
+      utsusemi_ichi: {min_level: 12}
+      utsusemi_ni:   {min_level: 37}
+      hojo_ichi:     {min_level: 23}
+      hojo_ni:       {min_level: 48}
+      kurayami_ichi: {min_level: 19}
+      kurayami_ni:   {min_level: 44}
+    skills:
+      - hane_fubuki_3256
+      - shibaraku_trust
+      - shiko_no_mitate_trust
+      - happobarai_3259
+      - rinpyotosha_trust
+    attributes:
+      jobs: [nin, war]
+      combat:
+        skill:    katana
+        delay:    195
+        dmg_mult: 80
+      render:
+        look:        {type: standard, model: 3022}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  gadalar:
+    name:         Gadalar
+    species:      humes
+    message_page: 23
+    spells:
+      firaga:       {min_level: 28}
+      firaga_ii:    {min_level: 53}
+      firaga_iii:   {min_level: 69}
+      blaze_spikes: {min_level: 10}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3023}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  rainemard:
+    name:         Rainemard
+    species:      elvaan
+    message_page: 24
+    spells:
+      protect:     {min_level:  7}
+      protect_ii:  {min_level: 27}
+      protect_iii: {min_level: 47}
+      protect_iv:  {min_level: 63}
+      protect_v:   {min_level: 77}
+      shell:       {min_level: 17}
+      shell_ii:    {min_level: 37}
+      shell_iii:   {min_level: 57}
+      shell_iv:    {min_level: 68}
+      shell_v:     {min_level: 87}
+      haste:       {min_level: 40}
+      enfire:      {min_level: 24}
+      enblizzard:  {min_level: 22}
+      enaero:      {min_level: 20}
+      enstone:     {min_level: 18}
+      enthunder:   {min_level: 16}
+      enwater:     {min_level: 27}
+      phalanx:     {min_level: 33}
+      phalanx_ii:  {min_level: 33}
+      refresh:     {min_level: 41}
+      refresh_ii:  {min_level: 82}
+      haste_ii:    {min_level: 96}
+      distract:    {min_level: 35}
+      distract_ii: {min_level: 85}
+      frazzle:     {min_level: 42}
+      frazzle_ii:  {min_level: 92}
+    skills:
+      - burning_blade_1
+      - red_lotus_blade_1
+      - vorpal_blade_1
+      - savage_blade_1
+    attributes:
+      jobs: [rdm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3024}
+        name_prefix: 32
+        hitbox:      17
+
+  ingrid:
+    name:         Ingrid
+    species:      humes
+    message_page: 25
+    spells:
+      cursna:     {min_level: 29}
+      banish:     {min_level:  5}
+      banish_ii:  {min_level: 30}
+      banish_iii: {min_level: 65}
+      haste:      {min_level: 40}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3025}
+        name_prefix: 32
+        hitbox:      15
+
+  lehko_habhoka:
+    name:         LehkoHabhoka
+    species:      mithra
+    message_page: 26
+    spells:
+      fire:        {min_level: 26}
+      fire_ii:     {min_level: 76}
+      blizzard:    {min_level: 34}
+      blizzard_ii: {min_level: 84}
+      aero:        {min_level: 18}
+      aero_ii:     {min_level: 68}
+      stone:       {min_level:  2}
+      stone_ii:    {min_level: 52}
+      thunder:     {min_level: 42}
+      thunder_ii:  {min_level: 92}
+      water:       {min_level: 10}
+      water_ii:    {min_level: 60}
+    skills:
+      - inspirit
+      - debonair_rush
+      - iridal_pierce
+      - lunar_revolution
+    attributes:
+      jobs: [thf, blm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3026}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+      mods:
+        mpp: 150
+
+  nashmeira:
+    name:         Nashmeira
+    species:      humes
+    message_page: 27
+    spells:
+      cure:     {min_level:  2}
+      cure_ii:  {min_level: 22}
+      cure_iii: {min_level: 42}
+      cure_iv:  {min_level: 82}
+      poisona:  {min_level: 12}
+      paralyna: {min_level: 18}
+      blindna:  {min_level: 28}
+      silena:   {min_level: 38}
+      stona:    {min_level: 78}
+      viruna:   {min_level: 68}
+      cursna:   {min_level: 58}
+      erase:    {min_level: 64}
+    skills:
+      - imperial_authority
+    attributes:
+      jobs: [pup, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3027}
+        name_prefix: 32
+        hitbox:      11
+
+  zazarg:
+    name:         Zazarg
+    species:      galks
+    message_page: 28
+    attributes:
+      jobs: [mnk, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3028}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      20
+
+  ovjang:
+    name:         Ovjang
+    species:      automaton
+    message_page: 29
+    spells:
+      slow:         {min_level: 13}
+      paralyze:     {min_level:  6}
+      silence:      {min_level: 18}
+      fire:         {min_level: 19}
+      fire_ii:      {min_level: 50}
+      fire_iii:     {min_level: 71}
+      fire_iv:      {min_level: 86}
+      blizzard:     {min_level: 24}
+      blizzard_ii:  {min_level: 55}
+      blizzard_iii: {min_level: 73}
+      blizzard_iv:  {min_level: 89}
+      aero:         {min_level: 14}
+      aero_ii:      {min_level: 45}
+      aero_iii:     {min_level: 69}
+      aero_iv:      {min_level: 83}
+      stone:        {min_level:  4}
+      stone_ii:     {min_level: 35}
+      stone_iii:    {min_level: 65}
+      stone_iv:     {min_level: 77}
+      thunder:      {min_level: 29}
+      thunder_ii:   {min_level: 60}
+      thunder_iii:  {min_level: 75}
+      thunder_iv:   {min_level: 92}
+      water:        {min_level:  9}
+      water_ii:     {min_level: 40}
+      water_iii:    {min_level: 67}
+      water_iv:     {min_level: 80}
+      dispel:       {min_level: 32}
+    attributes:
+      jobs: [rdm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3029}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  mnejing:
+    name:         Mnejing
+    species:      automaton
+    message_page: 30
+    skills:
+      - chimera_ripper_automaton
+      - string_clipper_automaton
+      - shield_subverter
+    attributes:
+      jobs: [pld, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3030}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  sakura:
+    name:         Sakura
+    species:      bird
+    passive:      true
+    message_page: 31
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3031}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  luzaf:
+    name:         Luzaf
+    species:      elvaan
+    message_page: 32
+    attributes:
+      jobs: [cor, nin]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3032}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      22
+
+  najelith:
+    name:         Najelith
+    species:      humes
+    message_page: 33
+    attributes:
+      jobs: [rng, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3033}
+        name_prefix: 32
+        hitbox:      15
+
+  aldo:
+    name:         Aldo
+    species:      humes
+    message_page: 34
+    attributes:
+      jobs: [thf, none]
+      combat:
+        skill: hand_to_hand
+      render:
+        look:        {type: standard, model: 3034}
+        name_prefix: 32
+        hitbox:      15
+
+  moogle:
+    name:         Moogle
+    species:      moogle
+    passive:      true
+    message_page: 35
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3035}
+        name_prefix: 32
+        hitbox:      8
+
+  fablinix:
+    name:         Fablinix
+    species:      goblin
+    message_page: 36
+    spells:
+      cure:     {min_level:  8}
+      cure_ii:  {min_level: 26}
+      cure_iii: {min_level: 52}
+      cure_iv:  {min_level: 96}
+      enwater:  {min_level: 27}
+      stun:     {min_level: 45}
+    skills:
+      - bomb_toss_3261
+      - goblin_rush_3262
+    attributes:
+      jobs: [thf, rdm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3036}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      10
+      mods:
+        mpp: 250
+
+  maat:
+    name:         Maat
+    species:      humes
+    message_page: 37
+    skills:
+      - bear_killer
+      - combo # (Maat)
+      - one_ilm_punch # One Inch Punch (Maat)
+      - howling_fist # (Maat)
+      - dragon_kick # (Maat)
+      - asuran_fists_3417 # (Maat)
+    attributes:
+      jobs: [mnk, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3037}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  domina_shantotto:
+    name:         D.Shantotto
+    species:      tarutaru
+    message_page: 38
+    spells:
+      fire:         {min_level: 9}
+      fire_ii:      {min_level: 34}
+      fire_iii:     {min_level: 59}
+      fire_iv:      {min_level: 72}
+      fire_v:       {min_level: 83}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+    attributes:
+      jobs: [blm, drk]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3038}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  star_sibyl:
+    name:         StarSibyl
+    species:      tarutaru
+    passive:      true
+    message_page: 39
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3039}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  karaha_baruha:
+    name:         Karaha-Baruha
+    species:      tarutaru
+    message_page: 40
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      haste:         {min_level: 40}
+      barthunder:    {min_level: 25}
+      barwater:      {min_level: 5}
+      barfira:       {min_level: 17}
+      barblizzara:   {min_level: 21}
+      baraera:       {min_level: 13}
+      barstonra:     {min_level: 5}
+      barthundra:    {min_level: 25}
+      barwatera:     {min_level: 9}
+      protect:       {min_level: 7}
+      protect_ii:    {min_level: 27}
+      protect_iii:   {min_level: 47}
+      protect_iv:    {min_level: 63}
+      protect_v:     {min_level: 75}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shell:         {min_level: 17}
+      shell_ii:      {min_level: 37}
+      shell_iii:     {min_level: 57}
+      shell_iv:      {min_level: 68}
+      shell_v:       {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+    skills:
+      - starburst
+      - sunburst
+      - spirit_taker
+      - howling_moon_4
+      # - lunar_bay # Lunar Bay,disable wrong animation
+    attributes:
+      jobs: [whm, smn]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3040}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+      mods:
+        hpp: -10
+        mpp:  20
+
+  cid:
+    name:         Cid
+    species:      humes
+    message_page: 41
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3041}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  gilgamesh:
+    name:         Gilgamesh
+    species:      humes
+    message_page: 42
+    attributes:
+      jobs: [sam, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3042}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  areuhat:
+    name:         Areuhat
+    species:      elvaan
+    message_page: 43
+    skills:
+      - seraph_blade_1
+      - vorpal_blade_1
+      - savage_blade_1
+      - dragon_breath_3 # (Areuhat)
+      - hurricane_wing_3439 # (Areuhat)
+    attributes:
+      jobs: [war, pld]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3043}
+        name_prefix: 32
+        hitbox:      15
+      mods:
+        enhances_blood_rage: 30
+        demon_killer:         8
+
+  semih_lafihna:
+    name:         SemihLafihna
+    species:      mithra
+    message_page: 44
+    skills:
+      - sidewinder # (Semih Lafihna)
+      - arching_arrow_3488 # (Semih Lafihna)
+      - stellar_arrow # Lux Arrow
+      - lux_arrow # Stellar Arrow
+    attributes:
+      jobs: [rng, war]
+      combat:
+        skill:    archery
+        delay:    500
+        dmg_mult: 200
+      render:
+        look:        {type: standard, model: 3044}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      20
+
+  elivira:
+    name:         Elivira
+    species:      humes
+    message_page: 45
+    attributes:
+      jobs: [rng, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3045}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  noillurie:
+    name:         Noillurie
+    species:      elvaan
+    message_page: 46
+    spells:
+      cure:     {min_level:  2}
+      cure_ii:  {min_level: 22}
+      cure_iii: {min_level: 42}
+      cure_iv:  {min_level: 82}
+    attributes:
+      jobs: [sam, pld]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3046}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  lhu_mhakaracca:
+    name:         LhuMhakaracca
+    species:      mithra
+    message_page: 47
+    attributes:
+      jobs: [bst, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3047}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  ferreous_coffin:
+    name:         FerreousCoffin
+    species:      galks
+    message_page: 48
+    spells:
+      cure:      {}
+      cure_ii:   {min_level: 11}
+      cure_iii:  {min_level: 21}
+      cure_iv:   {min_level: 41}
+      cure_v:    {min_level: 61}
+      cure_vi:   {min_level: 80}
+      raise:     {min_level: 25}
+      raise_ii:  {min_level: 56}
+      paralyna:  {min_level: 9}
+      blindna:   {min_level: 14}
+      silena:    {min_level: 19}
+      stona:     {min_level: 39}
+      viruna:    {min_level: 34}
+      cursna:    {min_level: 29}
+      haste:     {min_level: 40}
+      raise_iii: {min_level: 70}
+      erase:     {min_level: 32}
+    skills:
+      - randgrith_1
+    attributes:
+      jobs: [whm, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3048}
+        name_prefix: 32
+        hitbox:      20
+      mods:
+        hpp: -10
+        mpp:  35
+
+  lilisette:
+    name:         Lilisette
+    species:      humes
+    message_page: 49
+    attributes:
+      jobs: [dnc, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3049}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  mumor:
+    name:         Mumor
+    species:      humes
+    message_page: 50
+    skills:
+      - skullbreaker_1
+    attributes:
+      jobs: [dnc, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3050}
+        name_prefix: 32
+        hitbox:      15
+
+  uka_totlihn:
+    name:         UkaTotlihn
+    species:      mithra
+    message_page: 51
+    skills:
+      - judgment # Judgement
+    attributes:
+      jobs: [dnc, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3051}
+        name_prefix: 32
+        hitbox:      15
+
+  klara:
+    name:         Klara
+    species:      humes
+    message_page: 53
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3053}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  romaa_mihgo:
+    name:         RomaaMihgo
+    species:      mithra
+    message_page: 54
+    attributes:
+      jobs: [thf, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3054}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  kuyin_hathdenna:
+    name:         KuyinHathdenna
+    species:      mithra
+    passive:      true
+    message_page: 55
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3055}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      8
+
+  rahal:
+    name:         Rahal
+    species:      elvaan
+    message_page: 56
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      phalanx:  {min_level: 77}
+      flash:    {min_level: 37}
+      enlight:  {min_level: 85}
+    skills:
+      - fast_blade_1
+      - seraph_blade_1
+      - swift_blade
+      - savage_blade_1
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3056}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+      mods:
+        dragon_killer: 8
+
+  koru_moru:
+    name:         Koru-Moru
+    species:      tarutaru
+    message_page: 57
+    spells:
+      cure:        {min_level: 3}
+      cure_ii:     {min_level: 14}
+      cure_iii:    {min_level: 26}
+      cure_iv:     {min_level: 48}
+      dia:         {}
+      dia_ii:      {min_level: 31}
+      dia_iii:     {min_level: 75}
+      protect:     {min_level: 7}
+      protect_ii:  {min_level: 27}
+      protect_iii: {min_level: 47}
+      protect_iv:  {min_level: 63}
+      protect_v:   {min_level: 77}
+      shell:       {min_level: 17}
+      shell_ii:    {min_level: 37}
+      shell_iii:   {min_level: 57}
+      shell_iv:    {min_level: 68}
+      shell_v:     {min_level: 87}
+      slow:        {min_level: 13}
+      haste:       {min_level: 40}
+      slow_ii:     {min_level: 75}
+      phalanx_ii:  {min_level: 75}
+      refresh:     {min_level: 41}
+      dispel:      {min_level: 32}
+      refresh_ii:  {min_level: 82}
+      haste_ii:    {min_level: 96}
+      distract:    {min_level: 35}
+      distract_ii: {min_level: 85}
+      flurry:      {min_level: 48}
+      flurry_ii:   {min_level: 96}
+    attributes:
+      jobs: [rdm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3057}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  pieuje_uc:
+    name:         Pieuje
+    species:      elvaan
+    message_page: 58
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      haste:         {min_level: 40}
+      esuna:         {min_level: 32}
+      auspice:       {min_level: 55}
+      regen:         {min_level: 21}
+      regen_ii:      {min_level: 44}
+      regen_iii:     {min_level: 66}
+      flash:         {min_level: 45}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+      regen_iv:      {min_level: 86}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3058}
+        name_prefix: 32
+
+  invincible_shield_uc:
+    name:         InvincibleShld
+    species:      galks
+    message_page: 60
+    attributes:
+      jobs: [war, mnk]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3060}
+        name_prefix: 32
+
+  apururu_uc:
+    name:         Apururu
+    species:      tarutaru
+    message_page: 61
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      curaga:        {min_level: 16}
+      curaga_ii:     {min_level: 31}
+      curaga_iii:    {min_level: 51}
+      curaga_iv:     {min_level: 71}
+      curaga_v:      {min_level: 91}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      protect:       {min_level: 7}
+      protect_ii:    {min_level: 27}
+      protect_iii:   {min_level: 47}
+      protect_iv:    {min_level: 63}
+      protect_v:     {min_level: 76}
+      shell:         {min_level: 17}
+      shell_ii:      {min_level: 37}
+      shell_iii:     {min_level: 57}
+      shell_iv:      {min_level: 68}
+      shell_v:       {min_level: 76}
+      stoneskin:     {min_level: 28}
+      haste:         {min_level: 40}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+    attributes:
+      jobs: [whm, rdm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3061}
+        name_prefix: 32
+        hitbox:      12
+
+  jakoh_uc:
+    name:         JakohWahcondalo
+    species:      mithra
+    message_page: 62
+    attributes:
+      jobs: [thf, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3062}
+        name_prefix: 32
+
+  flaviria_uc:
+    name:         Flaviria
+    species:      elvaan
+    message_page: 59
+    attributes:
+      jobs: [drg, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3059}
+        name_prefix: 32
+
+  babban:
+    name:         Babban
+    species:      mandragora
+    message_page: 67
+    attributes:
+      jobs: [mnk, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3067}
+        name_prefix: 32
+        hitbox:      6
+
+  abenzio:
+    name:         Abenzio
+    species:      goobbue
+    message_page: 68
+    attributes:
+      jobs: [mnk, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 296}
+        name_prefix: 32
+        hitbox:      25
+
+  rughadjeen:
+    name:         Rughadjeen
+    species:      elvaan
+    message_page: 69
+    spells:
+      cure:     {}
+      cure_ii:  {min_level: 11}
+      cure_iii: {min_level: 21}
+      cure_iv:  {min_level: 41}
+      raise:    {min_level: 50}
+      holy:     {min_level: 55}
+      flash:    {min_level: 37}
+    skills:
+      - power_slash_1
+      - sickle_moon_1
+      - ground_strike
+      - victory_beacon_trust
+    attributes:
+      jobs: [pld, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3069}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      22
+
+  kukki_chebukki:
+    name:         Kukki-Chebukki
+    species:      tarutaru
+    message_page: 70
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72, max_level: 82}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      firaga:       {min_level: 28}
+      firaga_ii:    {min_level: 53}
+      firaga_iii:   {min_level: 69}
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      aeroga:       {min_level: 23}
+      aeroga_ii:    {min_level: 48}
+      aeroga_iii:   {min_level: 67}
+      stonega:      {min_level: 15}
+      stonega_ii:   {min_level: 40}
+      stonega_iii:  {min_level: 63}
+      thundaga:     {min_level: 36}
+      thundaga_ii:  {min_level: 61}
+      thundaga_iii: {min_level: 73}
+      waterga:      {min_level: 19}
+      waterga_ii:   {min_level: 44}
+      waterga_iii:  {min_level: 65}
+      burn:         {min_level: 24}
+      frost:        {min_level: 22}
+      choke:        {min_level: 20}
+      rasp:         {min_level: 18}
+      shock:        {min_level: 16}
+      drown:        {min_level: 27}
+      sleepga:      {min_level: 31}
+      sleepga_ii:   {min_level: 56}
+      firaja:       {min_level: 90}
+      blizzaja:     {min_level: 93}
+      aeroja:       {min_level: 87}
+      stoneja:      {min_level: 81}
+      thundaja:     {min_level: 87}
+      waterja:      {min_level: 84}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3070}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      11
+
+  margret:
+    name:         Margret
+    species:      humes
+    message_page: 71
+    attributes:
+      jobs: [rng, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3071}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  chacharoon:
+    name:         Chacharoon
+    species:      qiqirn
+    message_page: 72
+    attributes:
+      jobs: [thf, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3072}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      6
+
+  lhe_lhangavo:
+    name:         LheLhangavo
+    species:      elvaan
+    message_page: 73
+    attributes:
+      jobs: [mnk, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3073}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  arciela:
+    name:         Arciela
+    species:      humes
+    message_page: 74
+    spells:
+      protect:     {min_level:  7}
+      protect_ii:  {min_level: 27}
+      protect_iii: {min_level: 47}
+      protect_iv:  {min_level: 63}
+      protect_v:   {min_level: 77}
+      shell:       {min_level: 17}
+      shell_ii:    {min_level: 37}
+      shell_iii:   {min_level: 57}
+      shell_iv:    {min_level: 68}
+      shell_v:     {min_level: 87}
+      slow:        {min_level: 13}
+      haste:       {min_level: 40}
+      paralyze:    {min_level:  4}
+      slow_ii:     {min_level: 75}
+      paralyze_ii: {min_level: 75}
+      refresh:     {min_level: 41}
+      refresh_ii:  {min_level: 82}
+      haste_ii:    {min_level: 96}
+    attributes:
+      jobs: [rdm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3074}
+        name_prefix: 32
+        hitbox:      12
+
+  mayakov:
+    name:         Mayakov
+    species:      humes
+    message_page: 75
+    attributes:
+      jobs: [dnc, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3075}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  qultada:
+    name:         Qultada
+    species:      elvaan
+    message_page: 76
+    skills:
+      - burning_blade_1
+      - savage_blade_1
+      - sniper_shot_1
+      - detonator_1
+    attributes:
+      jobs: [cor, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3076}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  adelheid:
+    name:         Adelheid
+    species:      humes
+    message_page: 77
+    spells:
+      cure:         {min_level:  5}
+      cure_ii:      {min_level: 17}
+      cure_iii:     {min_level: 30}
+      cure_iv:      {min_level: 55}
+      sandstorm:    {min_level: 41}
+      rainstorm:    {min_level: 42}
+      windstorm:    {min_level: 43}
+      firestorm:    {min_level: 44}
+      hailstorm:    {min_level: 45}
+      thunderstorm: {min_level: 46}
+      voidstorm:    {min_level: 47}
+      aurorastorm:  {min_level: 48}
+      fire:         {min_level: 16}
+      fire_ii:      {min_level: 42}
+      fire_iii:     {min_level: 63}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 91}
+      blizzard:     {min_level: 20}
+      blizzard_ii:  {min_level: 46}
+      blizzard_iii: {min_level: 66}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 95}
+      aero:         {min_level: 12}
+      aero_ii:      {min_level: 38}
+      aero_iii:     {min_level: 60}
+      aero_iv:      {min_level: 72}
+      aero_v:       {min_level: 87}
+      stone:        {min_level:  4}
+      stone_ii:     {min_level: 30}
+      stone_iii:    {min_level: 54}
+      stone_iv:     {min_level: 70}
+      stone_v:      {min_level: 79}
+      thunder:      {min_level: 24}
+      thunder_ii:   {min_level: 51}
+      thunder_iii:  {min_level: 69}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 99}
+      water:        {min_level:  8}
+      water_ii:     {min_level: 34}
+      water_iii:    {min_level: 57}
+      water_iv:     {min_level: 71}
+      water_v:      {min_level: 83}
+      stun:         {min_level: 45}
+      geohelix:     {min_level: 18}
+      hydrohelix:   {min_level: 20}
+      anemohelix:   {min_level: 22}
+      pyrohelix:    {min_level: 24}
+      cryohelix:    {min_level: 26}
+      ionohelix:    {min_level: 28}
+      noctohelix:   {min_level: 30}
+      luminohelix:  {min_level: 32}
+    skills:
+      - paralyzing_microtube
+      - silencing_microtube
+      - binding_microtube
+      - twirling_dervish
+    attributes:
+      jobs: [sch, blm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3077}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  amchuchu:
+    name:         Amchuchu
+    species:      tarutaru
+    message_page: 78
+    spells:
+      protect:     {min_level: 20}
+      protect_ii:  {min_level: 40}
+      protect_iii: {min_level: 60}
+      protect_iv:  {min_level: 80}
+      shell:       {min_level: 10}
+      shell_ii:    {min_level: 30}
+      shell_iii:   {min_level: 50}
+      shell_iv:    {min_level: 70}
+      shell_v:     {min_level: 90}
+      stoneskin:   {min_level: 55}
+      phalanx:     {min_level: 68}
+      regen:       {min_level: 23}
+      refresh:     {min_level: 62}
+      regen_ii:    {min_level: 48}
+      regen_iii:   {min_level: 70}
+      flash:       {min_level: 45}
+      regen_iv:    {min_level: 99}
+      foil:        {min_level: 58}
+      barfire:     {min_level: 16}
+      barblizzard: {min_level: 20}
+      baraero:     {min_level: 12}
+      barstone:    {min_level:  4}
+      barthunder:  {min_level: 24}
+      barwater:    {min_level:  8}
+      barsleep:    {min_level:  6}
+      barblind:    {min_level: 17}
+      barsilence:  {min_level: 22}
+      barpetrify:  {min_level: 42}
+      barvirus:    {min_level: 38}
+      baramnesia:  {min_level: 76}
+    skills:
+      - power_slash_1
+      - sickle_moon_1
+      - dimidiation_1
+    attributes:
+      jobs: [run, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3078}
+        name_prefix: 32
+        hitbox:      12
+
+  brygid:
+    name:         Brygid
+    species:      humes
+    passive:      true
+    message_page: 79
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3079}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  mildaurion:
+    name:         Mildaurion
+    species:      humes
+    message_page: 80
+    skills:
+      - great_wheel
+      - light_blade_3
+      - vortex
+      - stellar_burst_3473
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3080}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  halver:
+    name:         Halver
+    species:      elvaan
+    message_page: 87
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      flash:    {min_level: 37}
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3087}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  rongelouts:
+    name:         Rongelouts
+    species:      elvaan
+    message_page: 88
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3088}
+        name_prefix: 32
+        hitbox:      17
+
+  leonoyne:
+    name:         Leonoyne
+    species:      elvaan
+    message_page: 89
+    spells:
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      ice_spikes:   {min_level: 20}
+    attributes:
+      jobs: [blm, drk]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3089}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  maximilian:
+    name:         Maximilian
+    species:      humes
+    message_page: 90
+    attributes:
+      jobs: [thf, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3090}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  kayeel_payeel:
+    name:         Kayeel-Payeel
+    species:      tarutaru
+    message_page: 91
+    spells:
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      thundaga:     {min_level: 36}
+      thundaga_ii:  {min_level: 61}
+      thundaga_iii: {min_level: 73}
+      freeze:       {min_level: 50}
+      freeze_ii:    {min_level: 75}
+      burst:        {min_level: 56}
+      burst_ii:     {min_level: 75}
+      blizzaja:     {min_level: 93}
+      thundaja:     {min_level: 87}
+    attributes:
+      jobs: [blm, smn]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3091}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  robel_akbel:
+    name:         Robel-Akbel
+    species:      tarutaru
+    message_page: 92
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72, max_level: 82}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      firaga:       {min_level: 28}
+      firaga_ii:    {min_level: 53}
+      firaga_iii:   {min_level: 69}
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      aeroga:       {min_level: 23}
+      aeroga_ii:    {min_level: 48}
+      aeroga_iii:   {min_level: 67}
+      stonega:      {min_level: 15}
+      stonega_ii:   {min_level: 40}
+      stonega_iii:  {min_level: 63}
+      thundaga:     {min_level: 36}
+      thundaga_ii:  {min_level: 61}
+      thundaga_iii: {min_level: 73}
+      waterga:      {min_level: 19}
+      waterga_ii:   {min_level: 44}
+      waterga_iii:  {min_level: 65}
+      stun:         {min_level: 45}
+      firaja:       {min_level: 90}
+      blizzaja:     {min_level: 93}
+      aeroja:       {min_level: 87}
+      stoneja:      {min_level: 81}
+      thundaja:     {min_level: 87}
+      waterja:      {min_level: 84}
+    attributes:
+      jobs: [blm, smn]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3092}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      17
+
+  kupofried:
+    name:         Kupofried
+    species:      moogle
+    passive:      true
+    message_page: 93
+    attributes:
+      jobs: [geo, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3093}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  selhteus:
+    name:         Selh'teus
+    species:      humes
+    message_page: 94
+    attributes:
+      jobs: [pld, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3094}
+        name_prefix: 32
+        hitbox:      40
+
+  yoran_oran_uc:
+    name:         Yoran-Oran
+    species:      tarutaru
+    message_page: 95
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      haste:         {min_level: 40}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3095}
+        name_prefix: 32
+        hitbox:      12
+
+  sylvie_uc:
+    name:         Sylvie
+    species:      humes
+    message_page: 96
+    spells:
+      cure:           {min_level:  2}
+      cure_ii:        {min_level: 22}
+      cure_iii:       {min_level: 42}
+      cure_iv:        {min_level: 82}
+      poisona:        {min_level: 12}
+      paralyna:       {min_level: 18}
+      blindna:        {min_level: 28}
+      silena:         {min_level: 38}
+      stona:          {min_level: 78}
+      viruna:         {min_level: 68}
+      cursna:         {min_level: 58}
+      haste:          {min_level: 80}
+      indi_regen:     {min_level: 15}
+      indi_refresh:   {min_level: 30}
+      indi_haste:     {min_level: 93}
+      indi_fury:      {min_level: 34}
+      indi_acumen:    {min_level: 46}
+      indi_precision: {min_level: 10}
+      indi_frailty:   {min_level: 76}
+    attributes:
+      jobs: [geo, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3096}
+        name_prefix: 32
+        hitbox:      15
+
+  abquhbah:
+    name:         Abquhbah
+    species:      humes
+    message_page: 98
+    skills:
+      - combo_1
+      - backhand_blow_1
+      - salaheem_spirit
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3098}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      17
+
+  balamor:
+    name:         Balamor
+    species:      defiant
+    message_page: 99
+    spells:
+      absorb_str: {min_level: 43}
+      absorb_dex: {min_level: 41}
+      absorb_vit: {min_level: 35}
+      absorb_agi: {min_level: 37}
+      absorb_int: {min_level: 39}
+      absorb_mnd: {min_level: 31}
+      absorb_chr: {min_level: 33}
+    attributes:
+      jobs: [drk, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3099}
+        name_prefix: 32
+        hitbox:      21
+
+  august:
+    name:         August
+    species:      humes
+    message_page: 100
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      holy:     {min_level: 55}
+      holy_ii:  {min_level: 99}
+      reprisal: {min_level: 61}
+      flash:    {min_level: 37}
+    skills:
+      - tartaric_sigil_trust
+      - null_field_trust
+      - alabaster_burst_trust
+      - noble_frenzy_trust
+      - fulminous_fury_trust
+      - no_quarter_trust
+    attributes:
+      jobs: [pld, war]
+      combat:
+        skill: sword
+        delay: 180
+      render:
+        look:        {type: standard, model: 3100}
+        name_prefix: 32
+        hitbox:      17
+
+  rosulatia:
+    name:         Rosulatia
+    species:      leafkin
+    message_page: 101
+    spells:
+      stone:       {}
+      stone_ii:    {min_level: 26}
+      stone_iii:   {min_level: 51}
+      stone_iv:    {min_level: 68}
+      stone_v:     {min_level: 77}
+      stonega:     {min_level: 15}
+      stonega_ii:  {min_level: 40}
+      stonega_iii: {min_level: 63}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3101}
+        name_prefix: 32
+        hitbox:      10
+
+  teodor:
+    name:         Teodor
+    species:      humes
+    message_page: 103
+    spells:
+      firaga:       {min_level: 28}
+      firaga_ii:    {min_level: 53}
+      firaga_iii:   {min_level: 69}
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      aeroga:       {min_level: 23}
+      aeroga_ii:    {min_level: 48}
+      aeroga_iii:   {min_level: 67}
+      stonega:      {min_level: 15}
+      stonega_ii:   {min_level: 40}
+      stonega_iii:  {min_level: 63}
+      thundaga:     {min_level: 36}
+      thundaga_ii:  {min_level: 61}
+      thundaga_iii: {min_level: 73}
+      waterga:      {min_level: 19}
+      waterga_ii:   {min_level: 44}
+      waterga_iii:  {min_level: 65}
+      firaja:       {min_level: 90}
+      blizzaja:     {min_level: 93}
+      aeroja:       {min_level: 87}
+      stoneja:      {min_level: 81}
+      thundaja:     {min_level: 87}
+      waterja:      {min_level: 84}
+    attributes:
+      jobs: [blm, thf]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3103}
+        name_prefix: 32
+        hitbox:      12
+
+  ullegore:
+    name:         Ullegore
+    species:      corse
+    message_page: 105
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72, max_level: 82}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      comet:        {min_level: 94}
+      stun:         {min_level: 45}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3105}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  makki_chebukki:
+    name:         Makki-Chebukki
+    species:      tarutaru
+    message_page: 106
+    attributes:
+      jobs: [rng, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3106}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      11
+
+  king_of_hearts:
+    name:         KingOfHearts
+    species:      batons
+    message_page: 107
+    spells:
+      cure:        {min_level: 2}
+      cure_ii:     {min_level: 22}
+      cure_iii:    {min_level: 42}
+      cure_iv:     {min_level: 82}
+      poisona:     {min_level: 12}
+      paralyna:    {min_level: 18}
+      blindna:     {min_level: 28}
+      silena:      {min_level: 38}
+      stona:       {min_level: 78}
+      viruna:      {min_level: 68}
+      cursna:      {min_level: 58}
+      dia:         {}
+      dia_ii:      {min_level: 31}
+      dia_iii:     {min_level: 75}
+      protect:     {min_level: 7}
+      protect_ii:  {min_level: 27}
+      protect_iii: {min_level: 47}
+      protect_iv:  {min_level: 63}
+      protect_v:   {min_level: 77}
+      shell:       {min_level: 17}
+      shell_ii:    {min_level: 37}
+      shell_iii:   {min_level: 57}
+      shell_iv:    {min_level: 68}
+      shell_v:     {min_level: 87}
+      haste:       {min_level: 40}
+      phalanx:     {min_level: 33}
+      phalanx_ii:  {min_level: 75}
+      refresh:     {min_level: 41}
+      erase:       {min_level: 64}
+      firaga:      {min_level: 28}
+      firaga_ii:   {min_level: 53}
+      firaga_iii:  {min_level: 69}
+      firaga_iv:   {min_level: 90}
+      dispel:      {min_level: 32}
+      refresh_ii:  {min_level: 82}
+      temper:      {min_level: 95}
+      haste_ii:    {min_level: 96}
+    attributes:
+      jobs: [rdm, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3107}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      10
+
+  morimar:
+    name:         Morimar
+    species:      humes
+    message_page: 108
+    attributes:
+      jobs: [bst, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3108}
+        name_prefix: 32
+        hitbox:      12
+
+  darrcuiln:
+    name:         Darrcuiln
+    species:      collared_lynx
+    message_page: 109
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3109}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      25
+
+  aahm:
+    name:         ArkHM
+    species:      humes
+    message_page: 113
+    spells:
+      utsusemi_ichi: {min_level: 12}
+      utsusemi_ni:   {min_level: 37}
+      hojo_ichi:     {min_level: 23}
+      hojo_ni:       {min_level: 48}
+      kurayami_ichi: {min_level: 19}
+      kurayami_ni:   {min_level: 44}
+      migawari_ichi: {min_level: 88}
+    skills:
+      - cross_reaver_3
+      - swift_blade_3708
+      - chant_du_cygne_3709
+    attributes:
+      jobs: [war, nin]
+      combat:
+        skill: hand_to_hand
+      render:
+        look:        {type: standard, model: 3113}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      16
+
+  aaev:
+    name:         ArkEV
+    species:      elvaan
+    message_page: 114
+    spells:
+      cure:     {min_level:  5}
+      cure_ii:  {min_level: 17}
+      cure_iii: {min_level: 30}
+      cure_iv:  {min_level: 55}
+      holy:     {min_level: 55}
+      holy_ii:  {min_level: 99}
+      reprisal: {min_level: 61}
+      phalanx:  {min_level: 77}
+      flash:    {min_level: 37}
+      enlight:  {min_level: 85}
+    skills:
+      - arrogance_incarnate_trust
+      - vorpal_blade_3711
+      - dominion_slash_trust
+      - chant_du_cygne_3713
+    attributes:
+      jobs: [pld, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3114}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      16
+
+  aamr:
+    name:         ArkMR
+    species:      mithra
+    message_page: 115
+    skills:
+      - rampage_3715
+      - calamity_3716
+      - havoc_spiral_3717
+      - cloudsplitter_3718
+    attributes:
+      jobs: [bst, thf]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3115}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  aatt:
+    name:         ArkTT
+    species:      tarutaru
+    message_page: 116
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72, max_level: 82}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      poison:       {min_level: 3, max_level: 41}
+      poison_ii:    {min_level: 42}
+      bio:          {min_level: 10, max_level: 34}
+      bio_ii:       {min_level: 35}
+      aspir:        {min_level: 20}
+      aspir_ii:     {min_level: 20}
+      stun:         {min_level: 45}
+      sleepga:      {min_level: 31, max_level: 55}
+      sleepga_ii:   {min_level: 56}
+    skills:
+      - amon_drive_3720
+      - guillotine_3721
+    attributes:
+      jobs: [blm, drk]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3116}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  aagk:
+    name:         ArkGK
+    species:      galks
+    message_page: 117
+    skills:
+      - tachi_yukikaze_3722
+      - tachi_gekko_3723
+      - dragonfall_3724
+      - tachi_kasha_3725
+      - tachi_fudo_3726
+    attributes:
+      jobs: [sam, drg]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3117}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      15
+
+  iroha:
+    name:         Iroha
+    species:      humes
+    message_page: 110
+    spells:
+      protectra:     {min_level:  7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+    attributes:
+      jobs: [sam, blm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3111}
+        name_prefix: 32
+        hitbox:      12
+
+  ygnas:
+    name:         Ygnas
+    species:      leafkin
+    message_page: 118
+    spells:
+      cure:          {}
+      cure_ii:       {min_level: 11}
+      cure_iii:      {min_level: 21}
+      cure_iv:       {min_level: 41}
+      cure_v:        {min_level: 61}
+      cure_vi:       {min_level: 80}
+      poisona:       {min_level: 6}
+      paralyna:      {min_level: 9}
+      blindna:       {min_level: 14}
+      silena:        {min_level: 19}
+      stona:         {min_level: 39}
+      viruna:        {min_level: 34}
+      cursna:        {min_level: 29}
+      protect:       {min_level: 7}
+      protect_ii:    {min_level: 27}
+      protect_iii:   {min_level: 47}
+      protect_iv:    {min_level: 63}
+      protect_v:     {min_level: 76}
+      shell:         {min_level: 17}
+      shell_ii:      {min_level: 37}
+      shell_iii:     {min_level: 57}
+      shell_iv:      {min_level: 68}
+      shell_v:       {min_level: 76}
+      haste:         {min_level: 40}
+      protectra:     {min_level: 7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      erase:         {min_level: 32}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3118}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      8
+
+  monberaux:
+    name:         Monberaux
+    species:      elvaan
+    message_page: 120
+    attributes:
+      jobs: [pld, run]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3120}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      20
+
+  cornelia:
+    name:         Cornelia
+    species:      humes
+    passive:      true
+    message_page: 119
+    attributes:
+      jobs: [geo, brd]
+      render:
+        look:        {type: standard, model: 3119}
+        name_prefix: 32
+        hitbox:      12
+
+  matsui_p:
+    name:         Matsui-P
+    species:      tarutaru
+    message_page: 121
+    attributes:
+      jobs: [nin, blm]
+      combat:
+        skill: hand_to_hand
+      render:
+        look:        {type: standard, model: 3121}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  excenmille_s:
+    name:         Excenmille
+    species:      elvaan
+    message_page: 52
+    attributes:
+      jobs: [war, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3052}
+        name_prefix: 32
+
+  ayame_uc:
+    name:         Ayame
+    species:      humes
+    message_page: 63
+    attributes:
+      jobs: [sam, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3063}
+        name_prefix: 32
+
+  maat_uc:
+    name:         Maat
+    species:      humes
+    message_page: 64
+    skills:
+      - hollow_smite
+    attributes:
+      jobs: [mnk, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3064}
+        name_prefix: 32
+
+  aldo_uc:
+    name:         Aldo
+    species:      humes
+    message_page: 65
+    attributes:
+      jobs: [thf, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3065}
+        name_prefix: 32
+
+  naja_uc:
+    name:         NajaSalaheem
+    species:      mithra
+    message_page: 66
+    attributes:
+      jobs: [thf, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3066}
+        name_prefix: 32
+
+  lion_ii:
+    name:         Lion
+    species:      humes
+    message_page: 81
+    spells:
+      utsusemi_ichi: {min_level: 12}
+      utsusemi_ni:   {min_level: 37}
+    skills:
+      - grapeshot_3491
+      - pirate_pummel_3492
+      - powder_keg_3493
+      - walk_the_plank_3494
+    attributes:
+      jobs: [thf, nin]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3081}
+        name_prefix: 32
+        hitbox:      12
+
+  zeid_ii:
+    name:         Zeid
+    species:      galks
+    message_page: 86
+    spells:
+      absorb_attri: {min_level: 91}
+      stun:         {min_level: 37}
+    skills:
+      - ground_strike
+    attributes:
+      jobs: [drk, war]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3086}
+        name_prefix: 32
+        model_size:  2
+        hitbox:      27
+
+  prishe_ii:
+    name:         Prishe
+    species:      elvaan
+    message_page: 82
+    spells:
+      curaga:     {min_level: 16}
+      curaga_ii:  {min_level: 31}
+      curaga_iii: {min_level: 51}
+      curaga_iv:  {min_level: 71}
+      curaga_v:   {min_level: 91}
+    skills:
+      - nullifying_dropkick
+      - auroral_uppercut
+      - knuckle_sandwich_3236
+    attributes:
+      jobs: [whm, mnk]
+      combat:
+        skill: hand_to_hand
+        delay: 480
+      render:
+        look:        {type: standard, model: 3082}
+        name_prefix: 32
+        hitbox:      12
+      mods:
+        crithitrate: 25
+
+  nashmeira_ii:
+    name:         Nashmeira
+    species:      humes
+    message_page: 83
+    spells:
+      cure:       {}
+      cure_ii:    {min_level: 11}
+      cure_iii:   {min_level: 21}
+      cure_iv:    {min_level: 41}
+      cure_v:     {min_level: 61}
+      cure_vi:    {min_level: 80}
+      curaga:     {min_level: 16}
+      curaga_ii:  {min_level: 31}
+      curaga_iii: {min_level: 51}
+      curaga_iv:  {min_level: 71}
+      curaga_v:   {min_level: 91}
+      poisona:    {min_level: 6}
+      paralyna:   {min_level: 9}
+      blindna:    {min_level: 14}
+      silena:     {min_level: 19}
+      stona:      {min_level: 39}
+      viruna:     {min_level: 34}
+      cursna:     {min_level: 29}
+      erase:      {min_level: 32}
+    skills:
+      - imperial_authority
+    attributes:
+      jobs: [whm, pup]
+      combat:
+        skill: hand_to_hand
+        delay: 480
+      render:
+        look:        {type: standard, model: 3083}
+        name_prefix: 32
+        hitbox:      11
+
+  lilisette_ii:
+    name:         Lilisette
+    species:      humes
+    message_page: 84
+    attributes:
+      jobs: [dnc, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3084}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  tenzen_ii:
+    name:         Tenzen
+    species:      humes
+    message_page: 97
+    skills:
+      - oisoya_3542
+    attributes:
+      jobs: [sam, rng]
+      combat:
+        skill: archery
+        delay: 500
+      render:
+        look:        {type: standard, model: 3097}
+        name_prefix: 32
+        hitbox:      8
+
+  mumor_ii:
+    name:         Mumor
+    species:      humes
+    message_page: 104
+    spells:
+      fire:         {min_level: 13}
+      fire_ii:      {min_level: 38}
+      fire_iii:     {min_level: 62}
+      fire_iv:      {min_level: 73}
+      fire_v:       {min_level: 86}
+      blizzard:     {min_level: 17}
+      blizzard_ii:  {min_level: 42}
+      blizzard_iii: {min_level: 64}
+      blizzard_iv:  {min_level: 74}
+      blizzard_v:   {min_level: 89}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72, max_level: 82}
+      aero_v:       {min_level: 83}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 77}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 92}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 80}
+      firaga:       {min_level: 28}
+      firaga_ii:    {min_level: 53}
+      firaga_iii:   {min_level: 69}
+      blizzaga:     {min_level: 32}
+      blizzaga_ii:  {min_level: 57}
+      blizzaga_iii: {min_level: 71}
+      aeroga:       {min_level: 23}
+      aeroga_ii:    {min_level: 48}
+      aeroga_iii:   {min_level: 67}
+      stonega:      {min_level: 15}
+      stonega_ii:   {min_level: 40}
+      stonega_iii:  {min_level: 63}
+      thundaga:     {min_level: 36}
+      thundaga_ii:  {min_level: 61}
+      thundaga_iii: {min_level: 73}
+      waterga:      {min_level: 19}
+      waterga_ii:   {min_level: 44}
+      waterga_iii:  {min_level: 65}
+      stun:         {min_level: 45}
+      firaja:       {min_level: 90}
+      blizzaja:     {min_level: 93}
+      aeroja:       {min_level: 87}
+      stoneja:      {min_level: 81}
+      thundaja:     {min_level: 87}
+      waterja:      {min_level: 84}
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3104}
+        name_prefix: 32
+        hitbox:      11
+
+  ingrid_ii:
+    name:         Ingrid
+    species:      humes
+    message_page: 102
+    spells:
+      cursna:     {min_level: 29}
+      holy:       {min_level: 50, max_level: 94}
+      holy_ii:    {min_level: 95}
+      banish:     {min_level: 5, max_level: 29}
+      banish_ii:  {min_level: 30, max_level: 64}
+      banish_iii: {min_level: 65, max_level: 89}
+    attributes:
+      jobs: [whm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3102}
+        name_prefix: 32
+        hitbox:      15
+
+  arciela_ii:
+    name:         Arciela
+    species:      humes
+    message_page: 85
+    spells:
+      slow:         {min_level: 13}
+      haste:        {min_level: 40}
+      paralyze:     {min_level: 4}
+      slow_ii:      {min_level: 75}
+      paralyze_ii:  {min_level: 75}
+      refresh:      {min_level: 41}
+      fire:         {min_level: 9}
+      fire_ii:      {min_level: 34}
+      fire_iii:     {min_level: 59}
+      fire_iv:      {min_level: 72}
+      fire_v:       {min_level: 99}
+      blizzard:     {min_level: 24}
+      blizzard_ii:  {min_level: 56}
+      blizzard_iii: {min_level: 73}
+      blizzard_iv:  {min_level: 89}
+      blizzard_v:   {min_level: 99}
+      aero:         {min_level: 9}
+      aero_ii:      {min_level: 34}
+      aero_iii:     {min_level: 59}
+      aero_iv:      {min_level: 72}
+      aero_v:       {min_level: 99}
+      stone:        {}
+      stone_ii:     {min_level: 26}
+      stone_iii:    {min_level: 51}
+      stone_iv:     {min_level: 68}
+      stone_v:      {min_level: 99}
+      thunder:      {min_level: 21}
+      thunder_ii:   {min_level: 46}
+      thunder_iii:  {min_level: 66}
+      thunder_iv:   {min_level: 75}
+      thunder_v:    {min_level: 99}
+      water:        {min_level: 5}
+      water_ii:     {min_level: 30}
+      water_iii:    {min_level: 55}
+      water_iv:     {min_level: 70}
+      water_v:      {min_level: 99}
+      dispel:       {min_level: 64}
+      addle:        {min_level: 83}
+      refresh_ii:   {min_level: 82}
+      haste_ii:     {min_level: 96}
+      flurry:       {min_level: 48}
+      flurry_ii:    {min_level: 96}
+    attributes:
+      jobs: [rdm, none]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3085}
+        name_prefix: 32
+        model_size:  1
+        hitbox:      12
+
+  iroha_ii:
+    name:         Iroha
+    species:      humes
+    message_page: 111
+    spells:
+      protectra:     {min_level:  7}
+      protectra_ii:  {min_level: 27}
+      protectra_iii: {min_level: 47}
+      protectra_iv:  {min_level: 63}
+      protectra_v:   {min_level: 75}
+      shellra:       {min_level: 17}
+      shellra_ii:    {min_level: 37}
+      shellra_iii:   {min_level: 57}
+      shellra_iv:    {min_level: 68}
+      shellra_v:     {min_level: 75}
+      flare_ii:      {min_level: 75}
+    attributes:
+      jobs: [sam, whm]
+      combat:
+        skill: sword
+      render:
+        look:        {type: standard, model: 3112}
+        name_prefix: 32
+        hitbox:      12
+
+  shantotto_ii:
+    name:         Shantotto
+    species:      tarutaru
+    message_page: 112
+    spells:
+      fire:     {min_level: 9}
+      blizzard: {min_level: 17}
+      aero:     {min_level: 9}
+      stone:    {}
+      thunder:  {min_level: 21}
+      water:    {min_level: 5}
+    skills:
+      - final_exam
+      - doctors_orders
+      - empirical_research
+      - lesson_in_pain
+    attributes:
+      jobs: [blm, none]
+      combat:
+        skill: dagger
+      render:
+        look:        {type: standard, model: 3110}
+        name_prefix: 32
+        hitbox:      15
+      mods:
+        hpp: -10

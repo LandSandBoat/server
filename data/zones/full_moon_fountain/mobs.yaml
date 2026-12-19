@@ -234,6 +234,7 @@ templates:
     id:         75
     species:    tarutaru
     type:       [battlefield]
+    level:      [75, 75]
     spell_list: ajido_marujido
     skill_list: ajido_marujido
     attributes:

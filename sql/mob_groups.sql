@@ -47,13 +47,6 @@ LOCK TABLES `mob_groups` WRITE;
 INSERT INTO `mob_groups` VALUES (27,7057,34,'Quasilumin',0,128,0,1000,0,0,NULL);
 
 -- ------------------------------------------------------------
--- Empyreal_Paradox (Zone 36)
--- ------------------------------------------------------------
-
-INSERT INTO `mob_groups` VALUES (11,3199,36,'Prishe',0,128,0,2200,0,1,NULL); -- ally
-INSERT INTO `mob_groups` VALUES (12,5417,36,'Selhteus',0,128,0,0,0,1,NULL); -- ally
-
--- ------------------------------------------------------------
 -- Abdhaljs_Isle-Purgonorgo (Zone 44)
 -- ------------------------------------------------------------
 
@@ -195,17 +188,10 @@ INSERT INTO `mob_groups` VALUES (18,4281,63,'Wamouracampa',0,128,0,0,0,0,NULL); 
 -- 20 free
 INSERT INTO `mob_groups` VALUES (21,438,63,'Black_Shuck',0,128,0,25000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (22,2903,63,'Nocuous_Inferno',0,128,0,0,0,0,NULL); -- TODO: capture level from retail
-INSERT INTO `mob_groups` VALUES (100,5872,63,'Qiqirn_Mine',0,128,0,0,0,1,NULL); -- Qiqirn Mine
 INSERT INTO `mob_groups` VALUES (101,2291,63,'Kudjreel',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (102,4465,63,'Yanshaal',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (103,1070,63,'Djahama',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (104,2177,63,'Kadjaya',0,128,0,0,0,1,NULL);
-
--- ------------------------------------------------------------
--- Navukgo_Execution_Chamber (Zone 64)
--- ------------------------------------------------------------
-
-INSERT INTO `mob_groups` VALUES (8,2189,64,'Karababa',0,128,0,1000,1000,1,NULL); -- ally
 
 -- ------------------------------------------------------------
 -- Mamool_Ja_Training_Grounds (Zone 66)
@@ -1490,29 +1476,6 @@ INSERT INTO `mob_groups` VALUES (87,8166,133,'Zisurru',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (5,1280,154,'Fafnir',0,128,805,60000,0,0,NULL);
 
 -- ------------------------------------------------------------
--- Throne_Room (Zone 165)
--- ------------------------------------------------------------
-
--- 4 free
--- 20 free
--- 21 free
--- 25 free
-INSERT INTO `mob_groups` VALUES (28,4249,165,'Volker',0,128,0,1300,0,1,NULL); -- ally
-
--- ------------------------------------------------------------
--- Full_Moon_Fountain (Zone 170)
--- ------------------------------------------------------------
-
--- 18 free
--- 20 free
--- 22 free
--- 24 free
--- 26 free
--- 28 free
--- 30 free
-INSERT INTO `mob_groups` VALUES (33,75,170,'Ajido-Marujido',0,128,0,600,10000,1,NULL); -- ally TODO: Verify HP
-
--- ------------------------------------------------------------
 -- Maquette_Abdhaljs-Legion_A (Zone 183)
 -- ------------------------------------------------------------
 
@@ -1630,14 +1593,6 @@ INSERT INTO `mob_groups` VALUES (84,8165,189,'Triboulex',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (85,7658,189,'Waktza',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (86,7657,189,'Yggdreant',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (87,8166,189,'Zisurru',0,128,0,0,0,0,NULL);
-
--- ------------------------------------------------------------
--- QuBia_Arena (Zone 206)
--- ------------------------------------------------------------
-
--- 63 free
--- 64 free
-INSERT INTO `mob_groups` VALUES (75,4006,206,'Trion',0,128,0,1400,0,1,NULL); -- ally
 
 -- ------------------------------------------------------------
 -- GM Zone (Zone 210)

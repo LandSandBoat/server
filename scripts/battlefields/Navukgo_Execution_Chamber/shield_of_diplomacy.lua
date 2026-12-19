@@ -37,10 +37,9 @@ function content:setupBattlefield(battlefield)
         [3] = {       0,        0,       0, 0 },
     }
 
-    local karababa = battlefield:insertEntity(8, true, true)
+    local karababa = battlefield:insertAlly('Karababa')
     karababa:setSpawn(unpack(karababaCoords[battlefield:getArea()]))
     karababa:spawn()
-    karababa:setMobLevel(75)
 end
 
 content.groups =

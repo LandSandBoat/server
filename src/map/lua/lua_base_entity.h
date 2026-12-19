@@ -821,6 +821,7 @@ public:
     auto spawnTrust(uint16 trustId) -> CBaseEntity*;
     void clearTrusts();
     auto getTrustID() -> uint32;
+    auto getTrustMessagePage() -> std::optional<uint8>;
     void trustPartyMessage(uint32 message_id) const;
     auto addGambit(uint16 targ, const sol::table& predicates, const sol::table& reactions, const sol::object& retry) -> std::string;
     void removeGambit(const std::string& id);
@@ -910,8 +911,6 @@ public:
     auto getRespawnTime() const -> uint32;
     void setRespawnTime(uint32 seconds) const;
     auto getSpawnSlotMobs() -> sol::table;
-
-    void instantiateMob(uint32 groupID);
 
     auto hasTrait(xi::Trait trait) -> bool;
     auto hasImmunity(xi::Immunity immunityID) -> bool; // Check if the mob has immunity for a type of spell (immunity list in mobentity.h)

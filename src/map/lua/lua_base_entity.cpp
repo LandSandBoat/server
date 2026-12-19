@@ -16304,6 +16304,23 @@ auto CLuaBaseEntity::getTrustID() -> uint32
 }
 
 /************************************************************************
+ *  Function: getTrustMessagePage()
+ *  Purpose : Returns the page of client messages that holds this trust's lines
+ *  Example : trust:getTrustMessagePage()
+ ************************************************************************/
+
+auto CLuaBaseEntity::getTrustMessagePage() -> std::optional<uint8>
+{
+    if (m_PBaseEntity->objtype != TYPE_TRUST)
+    {
+        ShowWarning("Invalid Entity calling function (%s).", m_PBaseEntity->getName());
+        return std::nullopt;
+    }
+
+    return trustutils::GetMessagePage(static_cast<CTrustEntity*>(m_PBaseEntity)->trustID());
+}
+
+/************************************************************************
  *  Function: trustPartyMessage()
  *  Purpose :
  *  Example : mob:trustPartyMessage(message_id)
@@ -18405,28 +18422,6 @@ auto CLuaBaseEntity::getSpawnSlotMobs() -> sol::table
     }
 
     return table;
-}
-
-/************************************************************************
- *  Function: instantiateMob()
- *  Purpose : Used for spawning a new mob - is this for Monstrosity prep?
- *  Example : None available
- *  Notes   : Not currently implemented
- ************************************************************************/
-
-void CLuaBaseEntity::instantiateMob(uint32 groupID)
-{
-    if (m_PBaseEntity->objtype != TYPE_PC)
-    {
-        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
-        return;
-    }
-
-    CMobEntity* newMob = mobutils::InstantiateAlly(groupID, m_PBaseEntity->getZone());
-
-    newMob->loc.p        = m_PBaseEntity->loc.p;
-    newMob->m_SpawnPoint = newMob->loc.p;
-    newMob->Spawn();
 }
 
 /************************************************************************
@@ -21445,6 +21440,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("spawnTrust", CLuaBaseEntity::spawnTrust);
     SOL_REGISTER("clearTrusts", CLuaBaseEntity::clearTrusts);
     SOL_REGISTER("getTrustID", CLuaBaseEntity::getTrustID);
+    SOL_REGISTER("getTrustMessagePage", CLuaBaseEntity::getTrustMessagePage);
     SOL_REGISTER("trustPartyMessage", CLuaBaseEntity::trustPartyMessage);
     SOL_REGISTER("addGambit", CLuaBaseEntity::addGambit);
     SOL_REGISTER("removeGambit", CLuaBaseEntity::removeGambit);
@@ -21479,8 +21475,6 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getRespawnTime", CLuaBaseEntity::getRespawnTime);
     SOL_REGISTER("setRespawnTime", CLuaBaseEntity::setRespawnTime);
     SOL_REGISTER("getSpawnSlotMobs", CLuaBaseEntity::getSpawnSlotMobs);
-
-    SOL_REGISTER("instantiateMob", CLuaBaseEntity::instantiateMob);
 
     SOL_REGISTER("hasTrait", CLuaBaseEntity::hasTrait);
     SOL_REGISTER("hasImmunity", CLuaBaseEntity::hasImmunity);

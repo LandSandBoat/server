@@ -213,6 +213,17 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         throw std::runtime_error(fmt::format("template '{}' has a skills list that names nothing", key));
     }
 
+    const auto level = source.level.value_or(std::array<uint8, 2>{});
+    if (source.level && level[0] == 0)
+    {
+        throw std::runtime_error(fmt::format("template '{}' has a level of 0", key));
+    }
+
+    if (level[0] > level[1])
+    {
+        throw std::runtime_error(fmt::format("template '{}' has a minimum level above its maximum", key));
+    }
+
     std::vector<xi::MobSkill> skills;
     for (const auto& token : source.skills.value_or(std::vector<yaml::EnumToken<xi::MobSkill>>{}))
     {
@@ -234,6 +245,8 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .RoamFlags   = yaml::resolveFlags(source.roam),
         .SpellList   = yaml::resolveEnum(source.spell_list),
         .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
+        .MinLevel    = level[0],
+        .MaxLevel    = level[1],
         .Spells      = spells,
         .Skills      = std::move(skills),
         .Attributes  = convertAttributes(source.attributes, key),

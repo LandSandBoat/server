@@ -89,6 +89,7 @@ templates:
     id:         2189
     species:    tarutaru
     type:       [battlefield]
+    level:      [75, 75]
     spell_list: default_no_buff
     attributes:
       jobs: [blm, blm]

@@ -27,6 +27,7 @@
 #include <common/types/hash_map.h>
 
 #include "data/datasets/ecosystems/dataset.h"
+#include "data/datasets/zones/mobs/dataset.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/family.h"
 #include "data/enums/mob_spell_list.h"
@@ -57,6 +58,9 @@ using ModsMap_t = HashMap<uint32, ModsList_t*>;
 
 namespace mobutils
 {
+
+constexpr uint16 kDefaultMobDelay            = 240;
+constexpr uint16 kDefaultMobDamageMultiplier = 100;
 
 // A species with the attributes of its family and ecosystem already folded in.
 struct SpeciesInfo
@@ -116,7 +120,10 @@ auto GetMobSpawnMods(uint32 mobId, bool create = false) -> ModsList_t*;
 void AddSqlModifiers(CMobEntity* PMob);
 
 void SetSpellList(CMobEntity*, xi::MobSpellList);
-auto InstantiateAlly(uint32 groupid, xi::ZoneId zoneID, CInstance* = nullptr) -> CMobEntity*;
+void SetSpellList(CMobEntity*, CMobSpellList*);
+auto ApplyTemplate(CMobEntity* PMob, const xi::data::MobTemplateData& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes) -> xi::data::MobAttributesData;
+void LoadAllyTemplates(xi::ZoneId zoneId, const xi::data::Mobs& mobs);
+auto InstantiateAlly(xi::ZoneId zoneId, const std::string& name, CInstance* = nullptr) -> CMobEntity*;
 auto InstantiateDynamicMob(uint32 groupid, xi::ZoneId groupZoneId, xi::ZoneId targetZoneId) -> CMobEntity*;
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level);
 

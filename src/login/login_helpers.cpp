@@ -31,6 +31,7 @@
 
 #include "common/enum_traits.h"
 #include "data/datasets/pets/dataset.h"
+#include "data/datasets/trusts/dataset.h"
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/datasets/zones/settings/dataset.h"
@@ -197,8 +198,8 @@ auto comparableName(const std::string_view name) -> std::string
 
 // Every name the client can see on an npc or a mob, read once.
 // Zone entities come from the zone files.
-// Pet names come from data/pets.yaml.
-// Names of trusts and instance-only entities are still in SQL.
+// Pet and trust names come from data/pets.yaml and data/trusts.yaml.
+// Names of instance-only entities are still in SQL.
 auto entityNames() -> const std::unordered_set<std::string>&
 {
     static const auto names = []
@@ -221,6 +222,11 @@ auto entityNames() -> const std::unordered_set<std::string>&
         for (const auto& pet : pets.List)
         {
             collected.emplace(comparableName(pet.Name));
+        }
+
+        for (const auto& trust : xi::data::loadDataset<xi::data::datasets::trusts::Dataset>())
+        {
+            collected.emplace(comparableName(trust.DisplayName));
         }
 
         for (const auto& [key, zoneId] : xi::data::EnumTraits<xi::ZoneId>::kEntries)

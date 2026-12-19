@@ -429,7 +429,7 @@ xi.amanTrove.setupBattlefield = function(battlefield)
 
     -- Observed on retail: the Terminal Coffer is there and clickable from the start.
     local coffer = getCoffer(battlefield)
-    battlefield:insertEntity(coffer:getTargID(), false, true)
+    battlefield:insertEntity(coffer:getTargID(), true)
     npcUtil.showCrate(coffer)
 end
 

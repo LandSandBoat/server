@@ -3500,6 +3500,11 @@ end
 function CBaseEntity:getTrustID()
 end
 
+---@nodiscard
+---@return integer?
+function CBaseEntity:getTrustMessagePage()
+end
+
 ---@param messageId integer
 ---@return nil
 function CBaseEntity:trustPartyMessage(messageId)
@@ -3923,11 +3928,6 @@ end
 ---@nodiscard
 ---@return table
 function CBaseEntity:getSpawnSlotMobs()
-end
-
----@param groupID integer
----@return nil
-function CBaseEntity:instantiateMob(groupID)
 end
 
 ---@nodiscard

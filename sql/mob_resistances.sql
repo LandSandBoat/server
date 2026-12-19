@@ -70,7 +70,6 @@ INSERT INTO `mob_resistances` VALUES (56,'Bomb',0,0,0,0,0,0,0,0,0,0,0,0,0,-3,4,4
 INSERT INTO `mob_resistances` VALUES (57,'Buffalo',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,2,-1,-1,-1,-2,-1,-1,2,2,-1,-1,-2,-1,-1,-1,0,0);
 INSERT INTO `mob_resistances` VALUES (58,'Bugard',0,0,0,0,0,0,0,0,0,0,0,0,0,2,-2,-1,-1,-1,-1,2,-1,-2,-2,-1,-1,-1,2,-1,-1,0,0);
 INSERT INTO `mob_resistances` VALUES (60,'Cait_Sith',0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,8,-1,2,2,2,2,2,8,-1,-1,0,0);
-INSERT INTO `mob_resistances` VALUES (61,'Cardian',0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,0,0);
 INSERT INTO `mob_resistances` VALUES (62,'Cerberus',0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,10,10,0,0,0,0,0,10,10,10,0,0);
 INSERT INTO `mob_resistances` VALUES (63,'Chariot',0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,5,-1,6,1,1,1,1,1,-1,6,1,1,0,0);
 INSERT INTO `mob_resistances` VALUES (64,'Chigoe',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,1,2,1,-1,1,1,1,1,1,2,-1,1,1,1,0,0);
@@ -139,7 +138,6 @@ INSERT INTO `mob_resistances` VALUES (180,'Marid',0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1
 INSERT INTO `mob_resistances` VALUES (182,'Lamiae-Merrow',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-2,-1,-1,-2,3,-2,2,-2,-2,-1,-1,3,-2,2,2,0,0);
 INSERT INTO `mob_resistances` VALUES (183,'Mimic',-5000,-5000,-5000,-5000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
 INSERT INTO `mob_resistances` VALUES (184,'Moblin',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,-1,0,-1,-1,-3,2,-1,-1,-1,0,-1,-3,2,2,0,0);
-INSERT INTO `mob_resistances` VALUES (185,'Henchman Moogle',0,0,0,0,0,0,0,0,0,0,0,0,0,11,11,11,-3,11,11,11,11,11,11,11,-3,11,11,11,11,0,0);
 INSERT INTO `mob_resistances` VALUES (186,'Morbol',0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-2,-2,-2,-2,4,-2,4,-2,-2,-2,-2,4,-2,4,4,0,0);
 INSERT INTO `mob_resistances` VALUES (188,'Opo-opo',0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-3,-1,0,0,-2,0,-2,-3,-3,-1,0,-2,0,-2,-2,0,0);
 INSERT INTO `mob_resistances` VALUES (189,'Orc',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-3,-2,-2,0,0,-2,-2,-3,-2,-2,-2,0,0);
@@ -203,13 +201,10 @@ INSERT INTO `mob_resistances` VALUES (309,'Vampyre - Nosferatu - ZNM Tier 3',0,0
 INSERT INTO `mob_resistances` VALUES (316,'Dvergr - Pandemonium - ZNM Tier 4',0,0,0,0,0,0,0,0,0,0,0,0,0,4,6,4,6,4,6,2,11,6,6,4,6,6,2,11,11,0,0);
 -- 317 free
 -- 318 free
-INSERT INTO `mob_resistances` VALUES (327,'Goblin - Dynamis',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-2,1,-1,-1,-1,-1,-1,-2,1,1,0,0);
 INSERT INTO `mob_resistances` VALUES (334,'Orc-NM',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-3,-2,-2,0,0,-2,-2,-3,-2,-2,-2,0,0);
 INSERT INTO `mob_resistances` VALUES (340,'Mantid',0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,4,4,0,-2,2,2,-1,-1,4,4,-2,2,2,2,0,0);
 INSERT INTO `mob_resistances` VALUES (350,'Iron_Giant',0,0,0,0,0,0,0,0,0,0,0,0,0,4,6,4,4,0,2,4,4,6,6,4,4,2,4,4,4,0,0);
 INSERT INTO `mob_resistances` VALUES (360,'Yagudo-NM',0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-3,0,0,-2,-2,-2,-2,-3,-3,0,0,-2,-2,-2,-2,0,0);
-INSERT INTO `mob_resistances` VALUES (364,'Automaton_Valoredge',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0);
-INSERT INTO `mob_resistances` VALUES (366,'Automaton_Stormwaker',0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0);
 -- 370 free
 INSERT INTO `mob_resistances` VALUES (371,'Marid',0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,2,-1,0,-1,-1,-1,-1,-1,2,0,-1,-1,-1,0,0);
 INSERT INTO `mob_resistances` VALUES (398,'Sheep-Slumbering_Samwell',0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,-2,-2,-3,-3,-2,-2,0,0,-2,-2,-3,-2,-2,-2,0,0);
@@ -219,7 +214,6 @@ INSERT INTO `mob_resistances` VALUES (398,'Sheep-Slumbering_Samwell',0,0,0,0,0,0
 INSERT INTO `mob_resistances` VALUES (437,'Sapling-Ghillie_Dhu',0,0,0,0,0,0,0,0,0,0,0,0,0,-3,-2,-2,0,-2,0,0,-3,-2,-2,-2,0,0,0,-3,-3,0,0);
 -- 439 to 443 free
 INSERT INTO `mob_resistances` VALUES (447,'Dullahan',-2500,-2500,-5000,-5000,0,0,0,0,0,0,0,0,0,-2,6,2,3,2,3,-2,9,6,6,2,3,3,-2,9,9,0,0);
-INSERT INTO `mob_resistances` VALUES (455,'Leafkin',0,0,0,0,0,0,0,0,0,0,0,0,0,-3,4,2,4,2,8,11,4,4,4,2,4,8,11,4,4,0,0);
 INSERT INTO `mob_resistances` VALUES (456,'Bztavian-Colkhab',0,2500,0,0,0,0,0,0,0,0,0,0,0,2,2,9,9,4,4,6,4,2,2,9,9,4,6,4,4,0,0);
 INSERT INTO `mob_resistances` VALUES (457,'Cehuetzi-Kumhau',0,0,0,0,0,0,0,0,0,0,0,0,0,2,9,9,4,4,4,6,2,9,9,9,4,4,6,2,2,0,0);
 INSERT INTO `mob_resistances` VALUES (460,'Waktza',0,2500,0,0,0,0,0,0,0,0,0,0,0,4,2,9,2,9,4,4,6,2,2,9,2,4,4,6,6,0,0);
@@ -230,9 +224,6 @@ INSERT INTO `mob_resistances` VALUES (467,'Gallu',0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,
 INSERT INTO `mob_resistances` VALUES (470,'Zilant-Yilbegan',0,0,0,0,0,0,0,0,0,0,0,0,0,2,4,2,4,2,4,0,11,4,4,2,4,4,0,11,11,0,0);
 INSERT INTO `mob_resistances` VALUES (471,'Harpeia',-2500,2500,0,-2500,0,0,0,0,0,0,0,0,0,1,0,9,5,1,1,1,1,0,0,9,5,1,1,1,1,0,0);
 INSERT INTO `mob_resistances` VALUES (472,'Naraka',-2500,-2500,-5000,-5000,0,0,0,0,0,0,0,0,0,0,5,2,3,2,2,0,9,5,5,2,3,2,0,9,9,0,0);
-INSERT INTO `mob_resistances` VALUES (476,'Prishe',0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0);
-INSERT INTO `mob_resistances` VALUES (477,'Selh\'teus',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
-INSERT INTO `mob_resistances` VALUES (481,'Ajido-Marujido',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
 INSERT INTO `mob_resistances` VALUES (482,'Volker',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
 INSERT INTO `mob_resistances` VALUES (483,'Trion',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);
 INSERT INTO `mob_resistances` VALUES (484,'Lilisette',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);

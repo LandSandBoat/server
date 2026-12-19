@@ -27,7 +27,7 @@ local function spawnArkAngelPet(mob)
     if xi.mob.callPets(mob, petId, callPetParams) then
         local pet = GetMobByID(petId)
         if pet then
-            battlefield:insertEntity(pet:getTargID(), false, true)
+            battlefield:insertEntity(pet:getTargID(), true)
 
             pet:addListener('DEATH', 'AAGK_PET_DEATH', function(petArg)
                 local petBattlefield = petArg:getBattlefield()

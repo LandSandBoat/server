@@ -75,6 +75,8 @@ struct MobTemplateData
     xi::RoamFlag     RoamFlags{};
     xi::MobSpellList SpellList{};
     uint16           SkillList{}; // the zone loader fills this in for a template with its own Skills
+    uint8            MinLevel{};  // only for an ally a script spawns
+    uint8            MaxLevel{};
 
     std::vector<MobSpellData> Spells;
     std::vector<xi::MobSkill> Skills;
