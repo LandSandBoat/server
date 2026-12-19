@@ -169,8 +169,13 @@ end
 
 xi.znm.soultrapper.onItemUse = function(target, player, item)
     local headingAway = math.abs(player:getFacingAngle(target)) / 64
+    local hitRate     = xi.znm.SOULTRAPPER_SUCCESS * (1 - headingAway)
 
-    if math.randomInt(1, 100) > xi.znm.SOULTRAPPER_SUCCESS * (1 - headingAway) then
+    if player:checkDistance(target) > target:getHitboxSize() + xi.znm.SOULTRAPPER_NEAR_RANGE then
+        hitRate = hitRate * xi.znm.SOULTRAPPER_FAR_RATE
+    end
+
+    if math.randomInt(1, 100) > hitRate then
         -- todo, message should show to all in area
         player:timer(4000, function(playerArg)
             playerArg:messageBasic(xi.msg.basic.SOULTRAPPER_FAILED)
@@ -219,11 +224,13 @@ xi.znm.soultrapper.getPlateQuality = function(target, player)
     local isEngaged   = target:isEngaged() and (isOnPlayer or player:hasClaim(target))
     local hpLost      = (100 - target:getHPP()) / 100
     local headingAway = math.abs(target:getFacingAngle(player)) / 128
+    local aimedAway   = math.abs(player:getFacingAngle(target)) / 64
 
     local quality = xi.znm.SOULPLATE_BASE_QUALITY
     quality = quality / (isEngaged and 1 or xi.znm.SOULPLATE_IDLE_DIVISOR)
     quality = quality * (1 + xi.znm.SOULPLATE_HP_BONUS * hpLost)
     quality = quality * (1 - xi.znm.SOULPLATE_HEADING_LOSS * headingAway)
+    quality = quality * (1 - xi.znm.SOULPLATE_AIM_LOSS * aimedAway)
     quality = quality * (1 - xi.znm.SOULPLATE_DISTANCE_LOSS * player:checkDistance(target))
     quality = math.min(quality, xi.znm.SOULPLATE_MAX_QUALITY)
 

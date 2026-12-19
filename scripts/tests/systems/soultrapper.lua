@@ -34,8 +34,8 @@ describe('Soultrapper', function()
     end)
 
     -- turn is how far the player faces away from the target, 64 is 90 degrees
-    local function takePicture(target, turn)
-        player:setPos(target:getXPos() - 4, target:getYPos(), target:getZPos(), turn or 0)
+    local function takePicture(target, turn, pastHitbox)
+        player:setPos(target:getXPos() - target:getHitboxSize() - (pastHitbox or 1), target:getYPos(), target:getZPos(), turn or 0)
         player.actions:useItem(target, player:findItem(xi.item.SOULTRAPPER_2000):getSlotID())
         xi.test.world:skipTime(1)
         xi.test.world:tickEntity(player)
@@ -131,6 +131,27 @@ describe('Soultrapper', function()
             assert(player:getItemCount(xi.item.BLANK_SOUL_PLATE) == blanks - 1, 'expected a blank plate to be spent')
         end)
 
+        it('drops past 2.5 yalms from the hitbox', function()
+            local roll = 65
+
+            stub('math.randomInt', function(low, high)
+                return high == 100 and roll or low
+            end)
+
+            takePicture(euvhi, 0, 2.4)
+            player.assert:hasItem(xi.item.SOUL_PLATE)
+            player:delItem(xi.item.SOUL_PLATE, 1, xi.inv.INVENTORY)
+
+            xi.test.world:skipTime(31)
+            takePicture(euvhi, 0, 2.6)
+            player.assert.no:hasItem(xi.item.SOUL_PLATE)
+
+            roll = 64
+            xi.test.world:skipTime(31)
+            takePicture(euvhi, 0, 2.6)
+            player.assert:hasItem(xi.item.SOUL_PLATE)
+        end)
+
         it('is zero when facing away', function()
             stubRoll(1)
             takePicture(euvhi, 128)
@@ -206,6 +227,7 @@ describe('Soultrapper', function()
 
         before_each(function()
             player:setPos(euvhi:getXPos() + 4, euvhi:getYPos(), euvhi:getZPos())
+            player:lookAt(euvhi:getXPos(), euvhi:getYPos(), euvhi:getZPos())
             euvhi:lookAt(player:getXPos(), player:getYPos(), player:getZPos())
         end)
 
@@ -216,6 +238,16 @@ describe('Soultrapper', function()
         it('drops when the mob faces away', function()
             euvhi:lookAt(euvhi:getXPos() - 4, euvhi:getYPos(), euvhi:getZPos())
             assertQuality(9)
+        end)
+
+        it('drops when the player faces away', function()
+            euvhi:engage(player:getTargID())
+            player:setPos(euvhi:getXPos() - 4, euvhi:getYPos(), euvhi:getZPos(), 0)
+            euvhi:lookAt(player:getXPos(), player:getYPos(), player:getZPos())
+            assertQuality(39)
+
+            player:setPos(euvhi:getXPos() - 4, euvhi:getYPos(), euvhi:getZPos(), 32)
+            assertQuality(36)
         end)
 
         it('drops with distance', function()
