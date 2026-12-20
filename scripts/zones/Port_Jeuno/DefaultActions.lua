@@ -39,7 +39,7 @@ return {
     ['Pitantimand']      = { event = 62 },
     ['Pranab']           = { text = ID.text.DEPARTURE_NPC },
     ['Puhn_Dapojal']     = { text = ID.text.ARRIVAL_NPC },
-    ['qm1']              = { text = ID.text.OLD_BOX },
+    ['qm1']              = { messageSpecial = ID.text.OLD_BOX },
     ['Rachocho']         = { event = 47 },
     ['Ramicharaux']      = { event = 60 },
     ['Red_Ghost']        = { event = 34 },
