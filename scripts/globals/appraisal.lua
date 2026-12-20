@@ -1532,7 +1532,7 @@ xi.appraisal.appraisalItems =
 xi.appraisal.appraiseItem = function(player, npc, trade, gil, appraisalCsid)
     if player:getGil() >= gil then
         for _, tradedItem in pairs(xi.appraisal.unappraisedItems) do
-            if trade:getItemQty(tradedItem) == 1 then
+            if npcUtil.tradeMatches(trade, { { tradedItem, 1 } }) then
                 local tradeID        = trade:getItemId()
                 local info           = xi.appraisal.appraisalItems[tradeID]
                 local appraisalID    = trade:getItem():getAppraisalID()

@@ -157,9 +157,8 @@ entity.onMobFight = function(mob, target)
     -- Main target is out of range. Check additional targets.
     for _, hateEntry in pairs(mob:getEnmityList()) do
         if
-            hateEntry and
-            not hateEntry:isDead() and
-            mob:checkDistance(hateEntry) < 30
+            not hateEntry.entity:isDead() and
+            mob:checkDistance(hateEntry.entity) < 30
         then
             mob:setLocalVar('[Timer]NoTarget', 0)
             return
