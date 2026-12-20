@@ -3222,6 +3222,7 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
     bool  wasCritical  = false; // Track if the hit was critical
     bool  isBarrage    = StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barrage, 0);
     bool  isSange      = isChar && StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sange) && getMod(xi::Mod::SANGE_MULTI_HIT) > 0; // Pre-SoA Sange logic check, applied in SoA module
+    bool  anticipated  = false;
 
     // Player Barrage check. Mobs and trusts have barrage.
     if ((isChar && !ammoThrowing && !rangedThrowing && isBarrage) || (!isChar && isBarrage))
@@ -3249,6 +3250,27 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
         hitCount = 2;
     }
 
+    // Third Eye can anticipate ranged attacks. Mob ranged skills check this in mobskills.lua,
+    // but entities using this auto ranged attack (players, trusts, Fomors, etc.) need it checked here.
+    auto checkThirdEye = [&]() -> bool
+    {
+        if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::ThirdEye))
+        {
+            return false;
+        }
+
+        auto checkAnticipated = lua["xi"]["combat"]["physicalHitRate"]["checkAnticipated"];
+        auto result           = checkAnticipated(this, PTarget);
+        if (!result.valid())
+        {
+            sol::error err = result;
+            ShowError("battleentity::OnRangedAttack: %s", err.what());
+            return false;
+        }
+
+        return result.get_type() == sol::type::boolean && result.get<bool>(0);
+    };
+
     // Loop for barrage hits. Once there is a miss the loop ends
     for (uint8 i = 1; i <= hitCount; ++i)
     {
@@ -3259,6 +3281,12 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
             if (battleutils::IsAbsorbByShadow(PTarget, this))
             {
                 shadowsTaken++;
+            }
+            // Anticipated by Third Eye. Blocks the remainder of the attack (Barrage, multi-shot, etc.)
+            else if (checkThirdEye())
+            {
+                anticipated = true;
+                hitCount    = i;
             }
             else
             {
@@ -3461,6 +3489,13 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
                 actionResult.addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
             }
         }
+    }
+    else if (anticipated)
+    {
+        // Third Eye anticipated the attack
+        actionResult.messageID  = xi::MsgBasic::TargetAnticipates;
+        actionResult.resolution = ActionResolution::Miss;
+        actionResult.param      = 0;
     }
     else if (shadowsTaken > 0)
     {
