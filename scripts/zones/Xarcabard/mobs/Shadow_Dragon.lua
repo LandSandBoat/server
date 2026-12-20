@@ -11,6 +11,11 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobDespawn = function(mob)
+    -- Only a killed Shadow Dragon rolls Biast.
+    if mob:getHP() > 0 then
+        return
+    end
+
     local biastTimeOfDeath = GetServerVariable('[POP]Biast')
     local xPos = mob:getXPos()
     local yPos = mob:getYPos()

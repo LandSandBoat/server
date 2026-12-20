@@ -14,6 +14,11 @@ entity.onMobSpawn = function(mob)
 end
 
 entity.onMobDespawn = function(mob)
+    -- Only a killed Ship Wight calls Blackbeard.
+    if mob:getHP() > 0 then
+        return
+    end
+
     local zone = mob:getZone()
     if not zone then
         return

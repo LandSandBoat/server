@@ -88,8 +88,6 @@ end
 entity.onMobDespawn = function(mob)
     local kingArthroID = mob:getID()
 
-    GetMobByID(kingArthroID):setLocalVar('[POP]King_Arthro', 0)
-
     -- Set respawn of 21:05 to 24:05
     local respawnTime = 75900 + math.randomInt(0, 6) * 1800 -- 21:05 to 24:05 respawn timer in 30 minute intervals
     for offset = 1, 10 do

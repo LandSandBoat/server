@@ -13,10 +13,10 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    -- If respawn and variable is not 0, then it respawned before someone killed all 10 crabs
+    -- A crab that is back up no longer counts toward King Arthro.
     local kingArthro = GetMobByID(ID.mob.KING_ARTHRO)
-    if kingArthro and kingArthro:getLocalVar('[POP]King_Arthro') > 0 then
-        kingArthro:setLocalVar('[POP]King_Arthro', kingArthro:getLocalVar('[POP]King_Arthro')  - 1)
+    if kingArthro then
+        kingArthro:setLocalVar(string.format('[POP]Knight_Crab_%d', ID.mob.KING_ARTHRO - mob:getID()), 0)
     end
 
     -- 5 minute rage timer (ffxiah says 5, ffxiclopedia says 5-10, bg doesn't say at all)
@@ -24,17 +24,25 @@ entity.onMobSpawn = function(mob)
 end
 
 entity.onMobDespawn = function(mob)
+    -- Only a crab that was killed counts toward King Arthro.
+    if mob:getHP() > 0 then
+        return
+    end
+
     local kingArthro = GetMobByID(ID.mob.KING_ARTHRO)
     if not kingArthro then
         return
     end
 
-    kingArthro:setLocalVar('[POP]King_Arthro', kingArthro:getLocalVar('[POP]King_Arthro') + 1)
+    kingArthro:setLocalVar(string.format('[POP]Knight_Crab_%d', ID.mob.KING_ARTHRO - mob:getID()), 1)
 
-    if kingArthro:getLocalVar('[POP]King_Arthro') == 10 then
-        kingArthro:setLocalVar('[POP]King_Arthro', 0)
-        SpawnMob(ID.mob.KING_ARTHRO) -- Pop King Arthro !
+    for offset = 1, 10 do
+        if kingArthro:getLocalVar(string.format('[POP]Knight_Crab_%d', offset)) == 0 then
+            return
+        end
     end
+
+    SpawnMob(ID.mob.KING_ARTHRO) -- Pop King Arthro !
 end
 
 return entity
