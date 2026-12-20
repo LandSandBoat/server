@@ -11,8 +11,8 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.PETRIFY)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.DARK_SLEEP)
-    --50% fast cast, no standback
-    mob:setMod(xi.mod.UFASTCAST, 50)
+    --40% fast cast, no standback
+    mob:setMod(xi.mod.UFASTCAST, 40)
     mob:setMobMod(xi.mobMod.NO_STANDBACK, 1)
 end
 
