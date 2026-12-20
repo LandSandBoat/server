@@ -73,6 +73,7 @@ public:
     auto getJob(xi::Job JobID) -> uint8;
     auto getMPCost() const -> uint16;
     auto getCastTime() const -> timer::duration;
+    auto getMobCastTime() const -> timer::duration;
     auto getRecastTime() const -> timer::duration;
     auto getValidTarget() const -> xi::TargetType;
     auto getAnimationID() const -> ActionAnimation;
@@ -112,6 +113,7 @@ public:
     void setJob(const std::map<xi::Job, uint8>& jobs);
     void setMPCost(uint16 MP);
     void setCastTime(timer::duration CastTime);
+    void setMobCastTime(timer::duration castTime);
     void setRecastTime(timer::duration RecastTime);
     void setValidTarget(xi::TargetType ValidTarget);
     void setAnimationID(uint16 AnimationID);
@@ -153,6 +155,7 @@ private:
     xi::Spell                      m_ID;                // spell id
     uint32                         m_primaryTargetID{}; // primary target ID
     timer::duration                m_castTime{};        // time to cast spell
+    timer::duration                m_mobCastTime{};     // time for a mob to cast spell
     timer::duration                m_recastTime{};      // recast time
     uint16                         m_animation{};       // animation for spell
     timer::duration                m_animationTime{};

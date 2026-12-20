@@ -263,21 +263,22 @@ spells:
     enmity:       {cumulative: 1, volatile: 165}
 
   blindna:
-    id:           16
-    group:        white
-    family:       na
-    element:      light
-    skill:        healing_magic
-    jobs:         {whm: 14, sch: 17}
-    requirements: [addendum_white]
-    mp_cost:      16
-    cast_time:    1
-    recast_time:  10
-    targets:      [self, player_party, player_alliance, player, npc]
-    range:        20
-    aoe_ability:  accession
-    animation:    16
-    enmity:       {cumulative: 1, volatile: 165}
+    id:            16
+    group:         white
+    family:        na
+    element:       light
+    skill:         healing_magic
+    jobs:          {whm: 14, sch: 17}
+    requirements:  [addendum_white]
+    mp_cost:       16
+    cast_time:     1
+    mob_cast_time: 3
+    recast_time:   10
+    targets:       [self, player_party, player_alliance, player, npc]
+    range:         20
+    aoe_ability:   accession
+    animation:     16
+    enmity:        {cumulative: 1, volatile: 165}
 
   silena:
     id:           17
@@ -331,21 +332,22 @@ spells:
     enmity:       {cumulative: 1, volatile: 165}
 
   cursna:
-    id:           20
-    group:        white
-    family:       na
-    element:      light
-    skill:        healing_magic
-    jobs:         {whm: 29, sch: 32}
-    requirements: [addendum_white]
-    mp_cost:      30
-    cast_time:    1
-    recast_time:  10
-    targets:      [self, player_party, player_alliance, player, npc]
-    range:        20
-    aoe_ability:  accession
-    animation:    20
-    enmity:       {cumulative: 1, volatile: 165}
+    id:            20
+    group:         white
+    family:        na
+    element:       light
+    skill:         healing_magic
+    jobs:          {whm: 29, sch: 32}
+    requirements:  [addendum_white]
+    mp_cost:       30
+    cast_time:     1
+    mob_cast_time: 3
+    recast_time:   10
+    targets:       [self, player_party, player_alliance, player, npc]
+    range:         20
+    aoe_ability:   accession
+    animation:     20
+    enmity:        {cumulative: 1, volatile: 165}
 
   holy:
     id:                  21
@@ -373,6 +375,7 @@ spells:
     content:             abyssea
     mp_cost:             150
     cast_time:           1
+    mob_cast_time:       1.25
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -2269,16 +2272,17 @@ spells:
     status_effect_tier: 2
 
   protectra_iii:
-    id:          127
-    group:       white
-    family:      protectra
-    element:     light
-    skill:       enhancing_magic
-    jobs:        {whm: 47}
-    mp_cost:     46
-    cast_time:   1.5
-    recast_time: 17
-    targets:     [self]
+    id:            127
+    group:         white
+    family:        protectra
+    element:       light
+    skill:         enhancing_magic
+    jobs:          {whm: 47}
+    mp_cost:       46
+    cast_time:     1.5
+    mob_cast_time: 4.5
+    recast_time:   17
+    targets:       [self]
     aoe:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
@@ -2288,16 +2292,17 @@ spells:
     status_effect_tier: 3
 
   protectra_iv:
-    id:          128
-    group:       white
-    family:      protectra
-    element:     light
-    skill:       enhancing_magic
-    jobs:        {whm: 63}
-    mp_cost:     65
-    cast_time:   1.75
-    recast_time: 18
-    targets:     [self]
+    id:            128
+    group:         white
+    family:        protectra
+    element:       light
+    skill:         enhancing_magic
+    jobs:          {whm: 63}
+    mp_cost:       65
+    cast_time:     1.75
+    mob_cast_time: 5.25
+    recast_time:   18
+    targets:       [self]
     aoe:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
@@ -2307,18 +2312,19 @@ spells:
     status_effect_tier: 4
 
   protectra_v:
-    id:           129
-    group:        white
-    family:       protectra
-    element:      light
-    skill:        enhancing_magic
-    jobs:         {whm: 75}
-    requirements: [merit]
-    content:      toau
-    mp_cost:      84
-    cast_time:    2
-    recast_time:  19
-    targets:      [self]
+    id:            129
+    group:         white
+    family:        protectra
+    element:       light
+    skill:         enhancing_magic
+    jobs:          {whm: 75}
+    requirements:  [merit]
+    content:       toau
+    mp_cost:       84
+    cast_time:     2
+    mob_cast_time: 6
+    recast_time:   19
+    targets:       [self]
     aoe:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
@@ -2385,16 +2391,17 @@ spells:
     status_effect_tier: 3
 
   shellra_iv:
-    id:          133
-    group:       white
-    family:      shellra
-    element:     light
-    skill:       enhancing_magic
-    jobs:        {whm: 68}
-    mp_cost:     75
-    cast_time:   1.75
-    recast_time: 18
-    targets:     [self]
+    id:            133
+    group:         white
+    family:        shellra
+    element:       light
+    skill:         enhancing_magic
+    jobs:          {whm: 68}
+    mp_cost:       75
+    cast_time:     1.75
+    mob_cast_time: 5.25
+    recast_time:   18
+    targets:       [self]
     aoe:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
@@ -2404,18 +2411,19 @@ spells:
     status_effect_tier: 4
 
   shellra_v:
-    id:           134
-    group:        white
-    family:       shellra
-    element:      light
-    skill:        enhancing_magic
-    jobs:         {whm: 75}
-    requirements: [merit]
-    content:      toau
-    mp_cost:      93
-    cast_time:    2
-    recast_time:  19
-    targets:      [self]
+    id:            134
+    group:         white
+    family:        shellra
+    element:       light
+    skill:         enhancing_magic
+    jobs:          {whm: 75}
+    requirements:  [merit]
+    content:       toau
+    mp_cost:       93
+    cast_time:     2
+    mob_cast_time: 6
+    recast_time:   19
+    targets:       [self]
     aoe:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
@@ -2580,6 +2588,7 @@ spells:
     jobs:                {blm: 13, rdm: 19, drk: 23, sch: 16, geo: 19}
     mp_cost:             7
     cast_time:           0.5
+    mob_cast_time:       2.25
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -2596,6 +2605,7 @@ spells:
     jobs:                {blm: 38, rdm: 50, drk: 60, sch: 42, geo: 46}
     mp_cost:             26
     cast_time:           1.5
+    mob_cast_time:       4.25
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -2612,6 +2622,7 @@ spells:
     jobs:                {blm: 62, rdm: 71, drk: 88, sch: 63, geo: 67}
     mp_cost:             63
     cast_time:           3
+    mob_cast_time:       6
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -2629,6 +2640,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             135
     cast_time:           5
+    mob_cast_time:       8
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -2647,6 +2659,7 @@ spells:
     content:             abyssea
     mp_cost:             228
     cast_time:           7.5
+    mob_cast_time:       9.75
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -2663,6 +2676,7 @@ spells:
     jobs:                {blm: 17, rdm: 24, drk: 29, sch: 20, geo: 24}
     mp_cost:             8
     cast_time:           0.5
+    mob_cast_time:       2.5
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -2679,6 +2693,7 @@ spells:
     jobs:                {blm: 42, rdm: 55, drk: 66, sch: 46, geo: 50}
     mp_cost:             31
     cast_time:           1.5
+    mob_cast_time:       4.5
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -2695,6 +2710,7 @@ spells:
     jobs:                {blm: 64, rdm: 73, drk: 92, sch: 66, geo: 70}
     mp_cost:             75
     cast_time:           3
+    mob_cast_time:       6.25
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -2712,6 +2728,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             162
     cast_time:           5
+    mob_cast_time:       8.25
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -2730,6 +2747,7 @@ spells:
     content:             abyssea
     mp_cost:             267
     cast_time:           7.5
+    mob_cast_time:       10
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -2746,6 +2764,7 @@ spells:
     jobs:                {blm: 9, rdm: 14, drk: 17, sch: 12, geo: 14}
     mp_cost:             6
     cast_time:           0.5
+    mob_cast_time:       2
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -2762,6 +2781,7 @@ spells:
     jobs:                {blm: 34, rdm: 45, drk: 54, sch: 38, geo: 42}
     mp_cost:             22
     cast_time:           1.5
+    mob_cast_time:       3.75
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -2778,6 +2798,7 @@ spells:
     jobs:                {blm: 59, rdm: 69, drk: 84, sch: 60, geo: 64}
     mp_cost:             54
     cast_time:           3
+    mob_cast_time:       5.75
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -2795,6 +2816,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             115
     cast_time:           5
+    mob_cast_time:       7.5
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -2813,6 +2835,7 @@ spells:
     content:             abyssea
     mp_cost:             198
     cast_time:           7.5
+    mob_cast_time:       9.5
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -2829,6 +2852,7 @@ spells:
     jobs:                {blm: 1, rdm: 4, drk: 5, sch: 4, geo: 4}
     mp_cost:             4
     cast_time:           0.5
+    mob_cast_time:       1.5
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -2845,6 +2869,7 @@ spells:
     jobs:                {blm: 26, rdm: 35, drk: 42, sch: 30, geo: 34}
     mp_cost:             16
     cast_time:           1.5
+    mob_cast_time:       3.25
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -2861,6 +2886,7 @@ spells:
     jobs:                {blm: 51, rdm: 65, drk: 76, sch: 54, geo: 58}
     mp_cost:             40
     cast_time:           3
+    mob_cast_time:       5.25
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -2878,6 +2904,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             88
     cast_time:           5
+    mob_cast_time:       7
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -2896,6 +2923,7 @@ spells:
     content:             abyssea
     mp_cost:             156
     cast_time:           7.5
+    mob_cast_time:       8.75
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -2912,6 +2940,7 @@ spells:
     jobs:                {blm: 21, rdm: 29, drk: 35, sch: 24, geo: 29}
     mp_cost:             9
     cast_time:           0.5
+    mob_cast_time:       3
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -2928,6 +2957,7 @@ spells:
     jobs:                {blm: 46, rdm: 60, drk: 72, sch: 51, geo: 54}
     mp_cost:             37
     cast_time:           1.5
+    mob_cast_time:       4.75
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -2944,6 +2974,7 @@ spells:
     jobs:                {blm: 66, rdm: 75, drk: 96, sch: 69, geo: 73}
     mp_cost:             91
     cast_time:           3
+    mob_cast_time:       6.75
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -2961,6 +2992,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             195
     cast_time:           5
+    mob_cast_time:       8.5
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -2979,6 +3011,7 @@ spells:
     content:             abyssea
     mp_cost:             306
     cast_time:           7.5
+    mob_cast_time:       10.25
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -2995,6 +3028,7 @@ spells:
     jobs:                {blm: 5, rdm: 9, drk: 11, sch: 8, geo: 9}
     mp_cost:             5
     cast_time:           0.5
+    mob_cast_time:       1.75
     recast_time:         2
     targets:             [enemy]
     range:               20
@@ -3011,6 +3045,7 @@ spells:
     jobs:                {blm: 30, rdm: 40, drk: 48, sch: 34, geo: 38}
     mp_cost:             19
     cast_time:           1.5
+    mob_cast_time:       3.5
     recast_time:         6
     targets:             [enemy]
     range:               20
@@ -3027,6 +3062,7 @@ spells:
     jobs:                {blm: 55, rdm: 67, drk: 80, sch: 57, geo: 61}
     mp_cost:             46
     cast_time:           3
+    mob_cast_time:       5.5
     recast_time:         15
     targets:             [enemy]
     range:               20
@@ -3044,6 +3080,7 @@ spells:
     requirements:        [addendum_black]
     mp_cost:             99
     cast_time:           5
+    mob_cast_time:       7.25
     recast_time:         30
     targets:             [enemy]
     range:               20
@@ -3062,6 +3099,7 @@ spells:
     content:             abyssea
     mp_cost:             175
     cast_time:           7.5
+    mob_cast_time:       9.25
     recast_time:         45
     targets:             [enemy]
     range:               20
@@ -3070,17 +3108,18 @@ spells:
     animation:           173
 
   firaga:
-    id:          174
-    group:       black
-    family:      firaga
-    element:     fire
-    skill:       elemental_magic
-    jobs:        {blm: 28}
-    mp_cost:     57
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            174
+    group:         black
+    family:        firaga
+    element:       fire
+    skill:         elemental_magic
+    jobs:          {blm: 28}
+    mp_cost:       57
+    cast_time:     2
+    mob_cast_time: 3.5
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3089,17 +3128,18 @@ spells:
     animation:           174
 
   firaga_ii:
-    id:          175
-    group:       black
-    family:      firaga
-    element:     fire
-    skill:       elemental_magic
-    jobs:        {blm: 53}
-    mp_cost:     153
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            175
+    group:         black
+    family:        firaga
+    element:       fire
+    skill:         elemental_magic
+    jobs:          {blm: 53}
+    mp_cost:       153
+    cast_time:     4
+    mob_cast_time: 5.25
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3108,17 +3148,18 @@ spells:
     animation:           175
 
   firaga_iii:
-    id:          176
-    group:       black
-    family:      firaga
-    element:     fire
-    skill:       elemental_magic
-    jobs:        {blm: 69}
-    mp_cost:     263
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            176
+    group:         black
+    family:        firaga
+    element:       fire
+    skill:         elemental_magic
+    jobs:          {blm: 69}
+    mp_cost:       263
+    cast_time:     7
+    mob_cast_time: 7.25
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3127,16 +3168,17 @@ spells:
     animation:           176
 
   firaga_iv:
-    id:          177
-    group:       black
-    family:      firaga
-    element:     fire
-    skill:       elemental_magic
-    mp_cost:     428
-    cast_time:   9.25
-    recast_time: 39.75
-    targets:     [enemy]
-    range:       20
+    id:            177
+    group:         black
+    family:        firaga
+    element:       fire
+    skill:         elemental_magic
+    mp_cost:       428
+    cast_time:     9.25
+    mob_cast_time: 9
+    recast_time:   39.75
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3145,16 +3187,17 @@ spells:
     animation:           177
 
   firaga_v:
-    id:          178
-    group:       black
-    family:      firaga
-    element:     fire
-    skill:       elemental_magic
-    mp_cost:     610
-    cast_time:   10.5
-    recast_time: 48.5
-    targets:     [enemy]
-    range:       20
+    id:            178
+    group:         black
+    family:        firaga
+    element:       fire
+    skill:         elemental_magic
+    mp_cost:       610
+    cast_time:     10.5
+    mob_cast_time: 11
+    recast_time:   48.5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3163,17 +3206,18 @@ spells:
     animation:           178
 
   blizzaga:
-    id:          179
-    group:       black
-    family:      blizzaga
-    element:     ice
-    skill:       elemental_magic
-    jobs:        {blm: 32}
-    mp_cost:     80
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            179
+    group:         black
+    family:        blizzaga
+    element:       ice
+    skill:         elemental_magic
+    jobs:          {blm: 32}
+    mp_cost:       80
+    cast_time:     2
+    mob_cast_time: 3.75
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3182,17 +3226,18 @@ spells:
     animation:           179
 
   blizzaga_ii:
-    id:          180
-    group:       black
-    family:      blizzaga
-    element:     ice
-    skill:       elemental_magic
-    jobs:        {blm: 57}
-    mp_cost:     175
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            180
+    group:         black
+    family:        blizzaga
+    element:       ice
+    skill:         elemental_magic
+    jobs:          {blm: 57}
+    mp_cost:       175
+    cast_time:     4
+    mob_cast_time: 5.5
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3201,17 +3246,18 @@ spells:
     animation:           180
 
   blizzaga_iii:
-    id:          181
-    group:       black
-    family:      blizzaga
-    element:     ice
-    skill:       elemental_magic
-    jobs:        {blm: 71}
-    mp_cost:     297
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            181
+    group:         black
+    family:        blizzaga
+    element:       ice
+    skill:         elemental_magic
+    jobs:          {blm: 71}
+    mp_cost:       297
+    cast_time:     7
+    mob_cast_time: 7.5
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3256,17 +3302,18 @@ spells:
     animation:           183
 
   aeroga:
-    id:          184
-    group:       black
-    family:      aeroga
-    element:     wind
-    skill:       elemental_magic
-    jobs:        {blm: 23}
-    mp_cost:     45
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            184
+    group:         black
+    family:        aeroga
+    element:       wind
+    skill:         elemental_magic
+    jobs:          {blm: 23}
+    mp_cost:       45
+    cast_time:     2
+    mob_cast_time: 3
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3275,17 +3322,18 @@ spells:
     animation:           184
 
   aeroga_ii:
-    id:          185
-    group:       black
-    family:      aeroga
-    element:     wind
-    skill:       elemental_magic
-    jobs:        {blm: 48}
-    mp_cost:     131
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            185
+    group:         black
+    family:        aeroga
+    element:       wind
+    skill:         elemental_magic
+    jobs:          {blm: 48}
+    mp_cost:       131
+    cast_time:     4
+    mob_cast_time: 5
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3294,17 +3342,18 @@ spells:
     animation:           185
 
   aeroga_iii:
-    id:          186
-    group:       black
-    family:      aeroga
-    element:     wind
-    skill:       elemental_magic
-    jobs:        {blm: 67}
-    mp_cost:     232
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            186
+    group:         black
+    family:        aeroga
+    element:       wind
+    skill:         elemental_magic
+    jobs:          {blm: 67}
+    mp_cost:       232
+    cast_time:     7
+    mob_cast_time: 6.75
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3349,17 +3398,18 @@ spells:
     animation:           188
 
   stonega:
-    id:          189
-    group:       black
-    family:      stonega
-    element:     earth
-    skill:       elemental_magic
-    jobs:        {blm: 15}
-    mp_cost:     24
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            189
+    group:         black
+    family:        stonega
+    element:       earth
+    skill:         elemental_magic
+    jobs:          {blm: 15}
+    mp_cost:       24
+    cast_time:     2
+    mob_cast_time: 2.5
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3368,17 +3418,18 @@ spells:
     animation:           189
 
   stonega_ii:
-    id:          190
-    group:       black
-    family:      stonega
-    element:     earth
-    skill:       elemental_magic
-    jobs:        {blm: 40}
-    mp_cost:     93
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            190
+    group:         black
+    family:        stonega
+    element:       earth
+    skill:         elemental_magic
+    jobs:          {blm: 40}
+    mp_cost:       93
+    cast_time:     4
+    mob_cast_time: 4.25
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3387,17 +3438,18 @@ spells:
     animation:           190
 
   stonega_iii:
-    id:          191
-    group:       black
-    family:      stonega
-    element:     earth
-    skill:       elemental_magic
-    jobs:        {blm: 63}
-    mp_cost:     175
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            191
+    group:         black
+    family:        stonega
+    element:       earth
+    skill:         elemental_magic
+    jobs:          {blm: 63}
+    mp_cost:       175
+    cast_time:     7
+    mob_cast_time: 6.25
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3406,16 +3458,17 @@ spells:
     animation:           191
 
   stonega_iv:
-    id:          192
-    group:       black
-    family:      stonega
-    element:     earth
-    skill:       elemental_magic
-    mp_cost:     345
-    cast_time:   8.25
-    recast_time: 34.75
-    targets:     [enemy]
-    range:       20
+    id:            192
+    group:         black
+    family:        stonega
+    element:       earth
+    skill:         elemental_magic
+    mp_cost:       345
+    cast_time:     8.25
+    mob_cast_time: 8
+    recast_time:   34.75
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3424,16 +3477,17 @@ spells:
     animation:           192
 
   stonega_v:
-    id:          193
-    group:       black
-    family:      stonega
-    element:     earth
-    skill:       elemental_magic
-    mp_cost:     512
-    cast_time:   10.25
-    recast_time: 41.75
-    targets:     [enemy]
-    range:       20
+    id:            193
+    group:         black
+    family:        stonega
+    element:       earth
+    skill:         elemental_magic
+    mp_cost:       512
+    cast_time:     10.25
+    mob_cast_time: 10
+    recast_time:   41.75
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3442,17 +3496,18 @@ spells:
     animation:           193
 
   thundaga:
-    id:          194
-    group:       black
-    family:      thundaga
-    element:     thunder
-    skill:       elemental_magic
-    jobs:        {blm: 36}
-    mp_cost:     105
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            194
+    group:         black
+    family:        thundaga
+    element:       thunder
+    skill:         elemental_magic
+    jobs:          {blm: 36}
+    mp_cost:       105
+    cast_time:     2
+    mob_cast_time: 4
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3461,17 +3516,18 @@ spells:
     animation:           194
 
   thundaga_ii:
-    id:          195
-    group:       black
-    family:      thundaga
-    element:     thunder
-    skill:       elemental_magic
-    jobs:        {blm: 61}
-    mp_cost:     200
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            195
+    group:         black
+    family:        thundaga
+    element:       thunder
+    skill:         elemental_magic
+    jobs:          {blm: 61}
+    mp_cost:       200
+    cast_time:     4
+    mob_cast_time: 6
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3480,17 +3536,18 @@ spells:
     animation:           195
 
   thundaga_iii:
-    id:          196
-    group:       black
-    family:      thundaga
-    element:     thunder
-    skill:       elemental_magic
-    jobs:        {blm: 73}
-    mp_cost:     332
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            196
+    group:         black
+    family:        thundaga
+    element:       thunder
+    skill:         elemental_magic
+    jobs:          {blm: 73}
+    mp_cost:       332
+    cast_time:     7
+    mob_cast_time: 7.75
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3535,17 +3592,18 @@ spells:
     animation:           198
 
   waterga:
-    id:          199
-    group:       black
-    family:      waterga
-    element:     water
-    skill:       elemental_magic
-    jobs:        {blm: 19}
-    mp_cost:     34
-    cast_time:   2
-    recast_time: 5
-    targets:     [enemy]
-    range:       20
+    id:            199
+    group:         black
+    family:        waterga
+    element:       water
+    skill:         elemental_magic
+    jobs:          {blm: 19}
+    mp_cost:       34
+    cast_time:     2
+    mob_cast_time: 2.75
+    recast_time:   5
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3554,17 +3612,18 @@ spells:
     animation:           199
 
   waterga_ii:
-    id:          200
-    group:       black
-    family:      waterga
-    element:     water
-    skill:       elemental_magic
-    jobs:        {blm: 44}
-    mp_cost:     112
-    cast_time:   4
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            200
+    group:         black
+    family:        waterga
+    element:       water
+    skill:         elemental_magic
+    jobs:          {blm: 44}
+    mp_cost:       112
+    cast_time:     4
+    mob_cast_time: 4.5
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3573,17 +3632,18 @@ spells:
     animation:           200
 
   waterga_iii:
-    id:          201
-    group:       black
-    family:      waterga
-    element:     water
-    skill:       elemental_magic
-    jobs:        {blm: 65}
-    mp_cost:     202
-    cast_time:   7
-    recast_time: 25
-    targets:     [enemy]
-    range:       20
+    id:            201
+    group:         black
+    family:        waterga
+    element:       water
+    skill:         elemental_magic
+    jobs:          {blm: 65}
+    mp_cost:       202
+    cast_time:     7
+    mob_cast_time: 6.5
+    recast_time:   25
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -3636,6 +3696,7 @@ spells:
     jobs:                {blm: 60}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       19
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3654,6 +3715,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3670,6 +3732,7 @@ spells:
     jobs:                {blm: 50}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       17.75
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3687,6 +3750,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3703,6 +3767,7 @@ spells:
     jobs:                {blm: 52}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       18
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3720,6 +3785,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3736,6 +3802,7 @@ spells:
     jobs:                {blm: 54}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       18.25
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3753,6 +3820,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3769,6 +3837,7 @@ spells:
     jobs:                {blm: 56}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       18.5
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3786,6 +3855,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3802,6 +3872,7 @@ spells:
     jobs:                {blm: 58}
     mp_cost:             315
     cast_time:           8.5
+    mob_cast_time:       18.75
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -3819,6 +3890,7 @@ spells:
     content:             toau
     mp_cost:             280
     cast_time:           7
+    mob_cast_time:       10
     recast_time:         60
     targets:             [enemy]
     range:               20
@@ -4256,38 +4328,40 @@ spells:
     enmity:      {cumulative: 1, volatile: 165}
 
   absorb_acc:
-    id:          242
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 61}
-    content:     wotg
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   285
-    enmity:      {cumulative: 1, volatile: 640}
+    id:            242
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 61}
+    content:       wotg
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     285
+    enmity:        {cumulative: 1, volatile: 640}
 
   absorb_attri:
-    id:          243
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 91}
-    content:     soa
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   285
-    enmity:      {cumulative: 1, volatile: 640}
+    id:            243
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 91}
+    content:       soa
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     285
+    enmity:        {cumulative: 1, volatile: 640}
 
   meteor_ii:
     id:          244
@@ -4364,6 +4438,7 @@ spells:
     content:             abyssea
     mp_cost:             5
     cast_time:           3
+    mob_cast_time:       5
     recast_time:         75
     targets:             [enemy]
     range:               20
@@ -4499,7 +4574,7 @@ spells:
     element:     fire
     skill:       enfeebling_magic
     mp_cost:     39
-    cast_time:   3
+    cast_time:   1.5
     recast_time: 30
     targets:     [enemy]
     range:       20
@@ -4642,123 +4717,130 @@ spells:
     animation:   262
 
   absorb_str:
-    id:          266
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 43}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   278
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            266
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 43}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     278
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_dex:
-    id:          267
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 41}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   275
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            267
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 41}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     275
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_vit:
-    id:          268
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 35}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   279
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            268
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 35}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     279
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_agi:
-    id:          269
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 37}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   273
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            269
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 37}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     273
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_int:
-    id:          270
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 39}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   276
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            270
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 39}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     276
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_mnd:
-    id:          271
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 31}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   277
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            271
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 31}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     277
+    enmity:        {cumulative: 1, volatile: 352}
 
   absorb_chr:
-    id:          272
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 33}
-    content:     rotz
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   274
-    enmity:      {cumulative: 1, volatile: 352}
+    id:            272
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 33}
+    content:       rotz
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     274
+    enmity:        {cumulative: 1, volatile: 352}
 
   sleepga:
     id:          273
@@ -4799,21 +4881,22 @@ spells:
     enmity:    {cumulative: 180}
 
   absorb_tp:
-    id:          275
-    group:       black
-    family:      absorb
-    element:     dark
-    skill:       dark_magic
-    jobs:        {drk: 45}
-    content:     toau
-    mp_cost:     33
-    cast_time:   0.5
-    recast_time: 60
-    targets:     [enemy]
-    range:       20
-    aoe_ability: manifestation
-    animation:   125
-    enmity:      {cumulative: 1, volatile: 320}
+    id:            275
+    group:         black
+    family:        absorb
+    element:       dark
+    skill:         dark_magic
+    jobs:          {drk: 45}
+    content:       toau
+    mp_cost:       33
+    cast_time:     0.5
+    mob_cast_time: 2
+    recast_time:   60
+    targets:       [enemy]
+    range:         20
+    aoe_ability:   manifestation
+    animation:     125
+    enmity:        {cumulative: 1, volatile: 320}
 
   blind_ii:
     id:           276
@@ -6168,16 +6251,17 @@ spells:
     animation: 491
 
   dispelga:
-    id:          360
-    group:       black
-    element:     dark
-    skill:       enfeebling_magic
-    jobs:        {whm: 99, blm: 99, rdm: 99, brd: 99, smn: 99, dnc: 99, sch: 99}
-    mp_cost:     200
-    cast_time:   3
-    recast_time: 10
-    targets:     [enemy]
-    range:       20
+    id:            360
+    group:         black
+    element:       dark
+    skill:         enfeebling_magic
+    jobs:          {whm: 99, blm: 99, rdm: 99, brd: 99, smn: 99, dnc: 99, sch: 99}
+    mp_cost:       200
+    cast_time:     3
+    mob_cast_time: 5
+    recast_time:   10
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -8577,18 +8661,19 @@ spells:
     enmity:      {cumulative: 1, volatile: 165}
 
   firaja:
-    id:          496
-    group:       black
-    family:      ja
-    element:     fire
-    skill:       elemental_magic
-    jobs:        {blm: 90}
-    content:     abyssea
-    mp_cost:     358
-    cast_time:   7
-    recast_time: 45
-    targets:     [enemy]
-    range:       20
+    id:            496
+    group:         black
+    family:        ja
+    element:       fire
+    skill:         elemental_magic
+    jobs:          {blm: 90}
+    content:       abyssea
+    mp_cost:       358
+    cast_time:     7
+    mob_cast_time: 7.75
+    recast_time:   45
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -8597,18 +8682,19 @@ spells:
     animation:           821
 
   blizzaja:
-    id:          497
-    group:       black
-    family:      ja
-    element:     ice
-    skill:       elemental_magic
-    jobs:        {blm: 93}
-    content:     abyssea
-    mp_cost:     378
-    cast_time:   7
-    recast_time: 45
-    targets:     [enemy]
-    range:       20
+    id:            497
+    group:         black
+    family:        ja
+    element:       ice
+    skill:         elemental_magic
+    jobs:          {blm: 93}
+    content:       abyssea
+    mp_cost:       378
+    cast_time:     7
+    mob_cast_time: 8
+    recast_time:   45
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -8617,18 +8703,19 @@ spells:
     animation:           823
 
   aeroja:
-    id:          498
-    group:       black
-    family:      ja
-    element:     wind
-    skill:       elemental_magic
-    jobs:        {blm: 87}
-    content:     abyssea
-    mp_cost:     338
-    cast_time:   7
-    recast_time: 45
-    targets:     [enemy]
-    range:       20
+    id:            498
+    group:         black
+    family:        ja
+    element:       wind
+    skill:         elemental_magic
+    jobs:          {blm: 87}
+    content:       abyssea
+    mp_cost:       338
+    cast_time:     7
+    mob_cast_time: 7.5
+    recast_time:   45
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -8657,18 +8744,19 @@ spells:
     animation:           819
 
   thundaja:
-    id:          500
-    group:       black
-    family:      ja
-    element:     thunder
-    skill:       elemental_magic
-    jobs:        {blm: 96}
-    content:     abyssea
-    mp_cost:     398
-    cast_time:   7
-    recast_time: 45
-    targets:     [enemy]
-    range:       20
+    id:            500
+    group:         black
+    family:        ja
+    element:       thunder
+    skill:         elemental_magic
+    jobs:          {blm: 96}
+    content:       abyssea
+    mp_cost:       398
+    cast_time:     7
+    mob_cast_time: 8.25
+    recast_time:   45
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}
@@ -8677,18 +8765,19 @@ spells:
     animation:           824
 
   waterja:
-    id:          501
-    group:       black
-    family:      ja
-    element:     water
-    skill:       elemental_magic
-    jobs:        {blm: 84}
-    content:     abyssea
-    mp_cost:     318
-    cast_time:   7
-    recast_time: 45
-    targets:     [enemy]
-    range:       20
+    id:            501
+    group:         black
+    family:        ja
+    element:       water
+    skill:         elemental_magic
+    jobs:          {blm: 84}
+    content:       abyssea
+    mp_cost:       318
+    cast_time:     7
+    mob_cast_time: 7.25
+    recast_time:   45
+    targets:       [enemy]
+    range:         20
     aoe:
       affects: [hostile]
       sphere:  {origin: target, radius: 10}

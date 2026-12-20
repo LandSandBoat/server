@@ -76,6 +76,7 @@ struct SpellData
     xi::Content                     Content{};
     uint16                          MpCost{};
     std::chrono::milliseconds       CastTime{};
+    std::chrono::milliseconds       MobCastTime{};
     std::chrono::milliseconds       RecastTime{};
     xi::TargetType                  Targets{};
     uint8                           Range{};
