@@ -44,8 +44,14 @@ describe('Ranged attack vs Third Eye', function()
 
         shotMessage = nil
         mob:addListener('RANGE_STATE_EXIT', 'TEST_RANGED_THIRD_EYE', function(_, target, action)
-            if target and shotMessage == nil then
-                shotMessage = action:getMsg(target:getID())
+            if not target or shotMessage ~= nil then
+                return
+            end
+
+            -- The 95% hit rate cap still lets a shot miss, and a miss leaves Third Eye up.
+            local message = action:getMsg(target:getID())
+            if message ~= xi.msg.basic.RANGED_ATTACK_MISS then
+                shotMessage = message
             end
         end)
     end)
