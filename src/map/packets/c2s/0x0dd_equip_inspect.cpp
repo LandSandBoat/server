@@ -34,7 +34,6 @@
 #include "packets/s2c/0x0c9_equip_inspect_general.h"
 #include "packets/s2c/0x0ca_inspect_message.h"
 #include "utils/charutils.h"
-#include "utils/jailutils.h"
 
 auto GP_CLI_COMMAND_EQUIP_INSPECT::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
 {
@@ -45,7 +44,7 @@ auto GP_CLI_COMMAND_EQUIP_INSPECT::validate(MapSession* PSession, const CCharEnt
 
 void GP_CLI_COMMAND_EQUIP_INSPECT::process(MapSession* PSession, CCharEntity* PChar) const
 {
-    if (jailutils::InPrison(PChar))
+    if (PChar->isJailed())
     {
         PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CantBeUsedInArea);
         return;

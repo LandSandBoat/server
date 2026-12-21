@@ -405,6 +405,7 @@ public:
     auto hasAutoTargetEnabled() const -> bool; // has autotarget enabled
     auto isCrafting() const -> bool;           // is currently synthesizing
     auto isFishing() const -> bool;            // is currently fishing
+    auto isJailed() const -> bool;             // non-GM in Mordion Gaol
 
     profile_t       profile{};
     capacityChain_t capacityChain{};

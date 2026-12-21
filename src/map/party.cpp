@@ -32,7 +32,6 @@
 #include "treasure_pool.h"
 #include "utils/blueutils.h"
 #include "utils/charutils.h"
-#include "utils/jailutils.h"
 #include "utils/petutils.h"
 #include "utils/zoneutils.h"
 
@@ -1287,7 +1286,7 @@ void CParty::PushPacket(uint32 senderID, xi::ZoneId ZoneID, const std::unique_pt
             continue;
         }
 
-        if (member->id != senderID && member->status != xi::Status::Disappear && !jailutils::InPrison(member))
+        if (member->id != senderID && member->status != xi::Status::Disappear && !member->isJailed())
         {
             if (ZoneID == xi::ZoneId::Unknown || member->getZone() == ZoneID)
             {

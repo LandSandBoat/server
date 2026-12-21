@@ -602,6 +602,11 @@ auto CCharEntity::isFishing() const -> bool
            animation == xi::Animation::NewFishingStart;
 }
 
+auto CCharEntity::isJailed() const -> bool
+{
+    return m_GMlevel == 0 && getZone() == xi::ZoneId::MordionGaol;
+}
+
 void CCharEntity::setPetZoningInfo()
 {
     if (PPet == nullptr || PPet->objtype != TYPE_PET)

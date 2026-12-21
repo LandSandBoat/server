@@ -30,7 +30,6 @@
 #include "map_session.h"
 #include "packets/c2s/validation.h"
 #include "packets/s2c/0x029_battle_message.h"
-#include "utils/jailutils.h"
 
 namespace
 {
@@ -65,7 +64,7 @@ auto GP_CLI_COMMAND_CHAT_NAME::validate(MapSession* PSession, const CCharEntity*
 
 void GP_CLI_COMMAND_CHAT_NAME::process(MapSession* PSession, CCharEntity* PChar) const
 {
-    if (jailutils::InPrison(PChar))
+    if (PChar->isJailed())
     {
         PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CantBeUsedInArea);
         return;

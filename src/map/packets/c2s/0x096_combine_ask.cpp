@@ -30,7 +30,6 @@
 #include "packets/s2c/0x022_item_trade_res.h"
 #include "packets/s2c/0x029_battle_message.h"
 #include "universal_container.h"
-#include "utils/jailutils.h"
 #include "utils/synthutils.h"
 
 #include <array>
@@ -78,7 +77,7 @@ auto GP_CLI_COMMAND_COMBINE_ASK::validate(MapSession* PSession, const CCharEntit
 
 void GP_CLI_COMMAND_COMBINE_ASK::process(MapSession* PSession, CCharEntity* PChar) const
 {
-    if (jailutils::InPrison(PChar))
+    if (PChar->isJailed())
     {
         // Prevent crafting in prison
         PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CantBeUsedInArea);

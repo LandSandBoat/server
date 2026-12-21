@@ -42,7 +42,6 @@
 #include "packets/s2c/0x0cc_linkshell_message.h"
 #include "utils/charutils.h"
 #include "utils/itemutils.h"
-#include "utils/jailutils.h"
 
 CLinkshell::CLinkshell(uint32 id)
 : m_postRights(GP_CLI_COMMAND_SET_LSMSG_WRITELEVEL::Linkshell)
@@ -360,7 +359,7 @@ void CLinkshell::PushPacket(uint32 senderID, const std::unique_ptr<CBasicPacket>
 {
     for (auto& member : members)
     {
-        if (member->id != senderID && member->status != xi::Status::Disappear && !jailutils::InPrison(member))
+        if (member->id != senderID && member->status != xi::Status::Disappear && !member->isJailed())
         {
             auto newPacket = packet->copy();
             if (member->PLinkshell2 == this)

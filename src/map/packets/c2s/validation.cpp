@@ -27,7 +27,6 @@
 #include "items/item_linkshell.h"
 #include "status_effect_container.h"
 #include "utils/charutils.h"
-#include "utils/jailutils.h"
 
 auto PacketValidator::blockedBy(const magic_enum::containers::bitset<BlockedState> states) -> PacketValidator&
 {
@@ -38,7 +37,7 @@ auto PacketValidator::blockedBy(const magic_enum::containers::bitset<BlockedStat
 
     // Checks do short-circuit, keep more expensive ones at the tail end
     // clang-format off
-    CHECK_BLOCKED(BlockedState::Jailed,         jailutils::InPrison(PChar_))
+    CHECK_BLOCKED(BlockedState::Jailed,         PChar_->isJailed())
     CHECK_BLOCKED(BlockedState::Dead,           PChar_->isDead())
     CHECK_BLOCKED(BlockedState::Crafting,       PChar_->isCrafting())
     CHECK_BLOCKED(BlockedState::Fishing,        PChar_->isFishing())

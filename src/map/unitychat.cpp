@@ -16,7 +16,6 @@
 
 #include "unitychat.h"
 #include "entities/char_entity.h"
-#include "utils/jailutils.h"
 
 CUnityChat::CUnityChat(uint32 leader)
 : m_leader(leader)
@@ -54,7 +53,7 @@ void CUnityChat::PushPacket(uint32 senderID, const std::unique_ptr<CBasicPacket>
 {
     for (auto& member : members)
     {
-        if (member->id != senderID && member->status != xi::Status::Disappear && !jailutils::InPrison(member))
+        if (member->id != senderID && member->status != xi::Status::Disappear && !member->isJailed())
         {
             member->pushPacket(packet->copy());
         }

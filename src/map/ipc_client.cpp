@@ -54,7 +54,6 @@
 #include "packets/c2s/0x0b7_assist_channel.h"
 
 #include "utils/charutils.h"
-#include "utils/jailutils.h"
 #include "utils/serverutils.h"
 #include "utils/zoneutils.h"
 
@@ -240,7 +239,7 @@ void IPCClient::handleMessage_ChatMessageTell(const IPP& ipp, const ipc::ChatMes
     TracyZoneScoped;
 
     CCharEntity* PChar = zoneutils::GetCharByName(message.recipientName);
-    if (PChar && PChar->status != xi::Status::Disappear && !jailutils::InPrison(PChar))
+    if (PChar && PChar->status != xi::Status::Disappear && !PChar->isJailed())
     {
         const auto gmSent = message.gmLevel > 0;
 
@@ -434,7 +433,7 @@ void IPCClient::handleMessage_ChatMessageCustom(const IPP& ipp, const ipc::ChatM
     TracyZoneScoped;
 
     CCharEntity* PChar = zoneutils::GetChar(message.recipientId);
-    if (PChar && PChar->status != xi::Status::Disappear && !jailutils::InPrison(PChar))
+    if (PChar && PChar->status != xi::Status::Disappear && !PChar->isJailed())
     {
         PChar->pushPacket(std::make_unique<GP_SERV_COMMAND_CHAT_STD>(PChar, message.messageType, message.message, message.senderName));
     }
@@ -448,7 +447,7 @@ void IPCClient::handleMessage_PartyInvite(const IPP& ipp, const ipc::PartyInvite
     {
         // make sure invitee isn't dead or in jail, they aren't a party member and don't already have an invite pending, and your party is not full
         if (PInvitee->isDead() ||
-            jailutils::InPrison(PInvitee) ||
+            PInvitee->isJailed() ||
             PInvitee->InvitePending.entity.UniqueNo != 0 ||
             !monstrosity::CanParty(PInvitee) ||
             (PInvitee->PParty && message.inviteType == PartyKind::Party) ||

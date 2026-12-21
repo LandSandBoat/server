@@ -26,7 +26,6 @@
 #include "packets/c2s/validation.h"
 #include "packets/s2c/0x029_battle_message.h"
 #include "packets/s2c/0x11e_jump.h"
-#include "utils/jailutils.h"
 #include "zone.h"
 
 auto GP_CLI_COMMAND_JUMP::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
@@ -39,7 +38,7 @@ auto GP_CLI_COMMAND_JUMP::validate(MapSession* PSession, const CCharEntity* PCha
 
 void GP_CLI_COMMAND_JUMP::process(MapSession* PSession, CCharEntity* PChar) const
 {
-    if (jailutils::InPrison(PChar))
+    if (PChar->isJailed())
     {
         PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CantBeUsedInArea);
         return;
