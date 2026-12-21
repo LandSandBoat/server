@@ -1,6 +1,6 @@
 -----------------------------------
 -- TOAU-44: Nashmeira's Plea
--- !instance 7701
+-- !instance 77 nashmeiras_plea
 -----------------------------------
 local ID = zones[xi.zone.NYZUL_ISLE]
 -----------------------------------

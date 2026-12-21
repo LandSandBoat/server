@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Seagull Grounded
--- Instance 5601
 -- Objective: Escort the prisoner Excaliace to the holding area in F-11.
 -----------------------------------
 local ID = zones[xi.zone.PERIQIA]
@@ -10,7 +9,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.PERIQIA,
     assaultID        = xi.assault.mission.SEAGULL_GROUNDED,
-    instanceID       = xi.assault.instance.SEAGULL_GROUNDED,
+    instanceName     = 'seagull_grounded',
     assaultArea      = xi.assault.assaultArea.PERIQIA,
     requiredOrders   = xi.keyItem.PERIQIA_ASSAULT_ORDERS,
 
@@ -24,7 +23,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.SEAGULL_GROUNDED,
         entryEvent   = { 143, 31, -4, 0, 70, xi.assault.assaultArea.PERIQIA, 1 },
         confirmEvent = { 143, 4 },
         memberEvent  = { 147, 0 },

@@ -12481,11 +12481,11 @@ void CLuaBaseEntity::setInstance(CLuaInstance* PLuaInstance)
 /************************************************************************
  *  Function: createInstance()
  *  Purpose : Creates a new instance for a PC
- *  Example : player:createInstance(player:getCurrentAssault())
+ *  Example : player:createInstance(xi.zone.PERIQIA, 'requiem')
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::createInstance(uint16 instanceID)
+void CLuaBaseEntity::createInstance(const xi::ZoneId zoneId, const std::string& name)
 {
     if (m_PBaseEntity->objtype != TYPE_PC)
     {
@@ -12493,13 +12493,7 @@ void CLuaBaseEntity::createInstance(uint16 instanceID)
         return;
     }
 
-    if (!instanceutils::IsValidInstanceID(instanceID))
-    {
-        ShowError("CLuaBaseEntity::createInstance: Invalid instanceID: %d", instanceID);
-        return;
-    }
-
-    instanceutils::LoadInstance(instanceID, static_cast<CCharEntity*>(m_PBaseEntity));
+    instanceutils::RequestInstance(zoneId, name, static_cast<CCharEntity*>(m_PBaseEntity));
 }
 
 /************************************************************************

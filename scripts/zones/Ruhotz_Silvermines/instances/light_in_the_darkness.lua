@@ -1,6 +1,6 @@
 -----------------------------------
 -- light_in_the_darkness
--- !instance 9300
+-- !instance 93 light_in_the_darkness
 -- MINE_SHAFT_KEY : !addkeyitem 961
 --
 -- WIKI:

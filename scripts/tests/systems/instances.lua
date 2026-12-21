@@ -2,11 +2,11 @@ describe('Instances', function()
     it('Waking the Colossus spawns Alexander', function()
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.ALZADAAL_UNDERSEA_RUINS })
 
-        player:createInstance(7702)
+        player:createInstance(xi.zone.NYZUL_ISLE, 'waking_the_colossus')
         xi.test.world:tick(xi.tick.TIME)
 
         local instance = player:getInstance()
-        assert(instance and instance:getID() == 7702)
+        assert(instance and instance:getName() == 'waking_the_colossus')
 
         for _, mob in pairs(instance:getMobs()) do
             if mob:getName() == 'Alexander_WTC' then
@@ -20,7 +20,7 @@ describe('Instances', function()
     it('respawns an instanced mob after its timer expires', function()
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.ALZADAAL_UNDERSEA_RUINS })
 
-        player:createInstance(7702)
+        player:createInstance(xi.zone.NYZUL_ISLE, 'waking_the_colossus')
         xi.test.world:tick(xi.tick.TIME)
 
         local alexander

@@ -29,7 +29,6 @@
 #include "lua_base_entity.h"
 #include "lua_zone.h"
 #include "luautils.h"
-#include "utils/instanceutils.h"
 #include "utils/mobutils.h"
 
 CLuaInstance::CLuaInstance(CInstance* PInstance)
@@ -39,11 +38,6 @@ CLuaInstance::CLuaInstance(CInstance* PInstance)
     {
         ShowError("CLuaInstance created with nullptr instead of valid CInstance*!");
     }
-}
-
-auto CLuaInstance::getID() -> uint16
-{
-    return m_PLuaInstance->GetID();
 }
 
 auto CLuaInstance::getName() -> const std::string&
@@ -56,9 +50,9 @@ auto CLuaInstance::getZone() -> CLuaZone
     return CLuaZone(m_PLuaInstance->GetZone());
 }
 
-auto CLuaInstance::getEntranceZoneID() -> uint32
+auto CLuaInstance::getEntranceZoneID() -> xi::ZoneId
 {
-    return instanceutils::GetInstanceData(m_PLuaInstance->GetID()).entrance_zone;
+    return m_PLuaInstance->entranceZone();
 }
 
 auto CLuaInstance::getAllies() -> sol::table
@@ -250,7 +244,6 @@ auto CLuaInstance::insertDynamicEntity(sol::table table) -> CBaseEntity*
 void CLuaInstance::Register()
 {
     SOL_USERTYPE("CInstance", CLuaInstance);
-    SOL_REGISTER("getID", CLuaInstance::getID);
     SOL_REGISTER("getName", CLuaInstance::getName);
     SOL_REGISTER("getZone", CLuaInstance::getZone);
     SOL_REGISTER("getEntranceZoneID", CLuaInstance::getEntranceZoneID);
@@ -285,8 +278,17 @@ void CLuaInstance::Register()
 
 auto operator<<(std::ostream& os, const CLuaInstance& instance) -> std::ostream&
 {
-    std::string id = instance.m_PLuaInstance ? std::to_string(instance.m_PLuaInstance->GetID()) : "nullptr";
-    return os << "CLuaInstance(" << id << ")";
+    const auto name = [&]
+    {
+        if (instance.m_PLuaInstance)
+        {
+            return instance.m_PLuaInstance->GetName();
+        }
+
+        return std::string("nullptr");
+    }();
+
+    return os << "CLuaInstance(" << name << ")";
 }
 
 //======================================================//

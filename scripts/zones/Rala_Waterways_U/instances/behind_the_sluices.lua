@@ -1,6 +1,6 @@
 -----------------------------------
 -- behind_the_sluices
--- !instance 25900
+-- !instance 259 behind_the_sluices
 -----------------------------------
 local ID = zones[xi.zone.RALA_WATERWAYS_U]
 -----------------------------------

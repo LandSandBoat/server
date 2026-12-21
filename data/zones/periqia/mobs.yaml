@@ -436,6 +436,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mob_mods:
+        always_aggro: 1
 
   Karazahm:
     id:      2192
@@ -884,7 +886,7 @@ spawns:
     level:    [72, 74]
   17006597:
     template: Arrapago_Crab
-    at:       [-296.028, -15.806, 26.763, 255]
+    at:       [-296.028, -15.806, 266.763, 255]
     level:    [72, 74]
   17006598:
     template: Arrapago_Crab

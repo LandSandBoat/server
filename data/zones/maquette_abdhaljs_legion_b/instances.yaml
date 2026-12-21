@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  ambuscade:
+    entrance:   mhaura
+    time_limit: 30
+    start:      [137.000, 12.500, -137.000, 32]

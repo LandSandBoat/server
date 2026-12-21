@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Excavation Duty
--- Instance 6300
 -- Objective: Destroy the 5 Brittle Rocks
 -----------------------------------
 local ID = zones[xi.zone.LEBROS_CAVERN]
@@ -10,7 +9,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.LEBROS_CAVERN,
     assaultID        = xi.assault.mission.EXCAVATION_DUTY,
-    instanceID       = xi.assault.instance.EXCAVATION_DUTY,
+    instanceName     = 'excavation_duty',
     assaultArea      = xi.assault.assaultArea.LEBROS_CAVERN,
     requiredOrders   = xi.keyItem.LEBROS_ASSAULT_ORDERS,
 
@@ -24,7 +23,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.EXCAVATION_DUTY,
         entryEvent   = { 203, 21, -4, 0, 50, xi.assault.assaultArea.LEBROS_CAVERN, 1 },
         confirmEvent = { 203, 4 },
         memberEvent  = { 208, 0 },

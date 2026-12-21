@@ -28,6 +28,7 @@
 #include "battleutils.h"
 #include "data/enums/mob_mod.h"
 #include "data/enums/mob_skill_list.h"
+#include "data/loader.h"
 #include "grades.h"
 #include "instance.h"
 #include "items/item_weapon.h"
@@ -38,8 +39,11 @@
 #include "status_effect_container.h"
 #include "trait.h"
 #include "utils/dataset_loader.h"
+#include "utils/itemutils.h"
 #include "zone_entities.h"
 #include "zoneutils.h"
+
+#include <deque>
 
 namespace mobutils
 {
@@ -54,8 +58,67 @@ using EcosystemsDataset = xi::data::datasets::ecosystems::Dataset;
 
 HashMap<uint16, SpeciesInfo> speciesData;
 
-// the second member is the spell list built from the template's own spells, or nullptr
-HashMap<xi::ZoneId, HashMap<std::string, std::pair<xi::data::MobTemplateData, CMobSpellList*>>> allyTemplates;
+HashMap<xi::ZoneId, HashMap<std::string, MobTemplate>> templates;
+
+// Loot names items, so it resolves here, after the item table loads.
+auto buildDropList(const xi::ZoneId zoneId, const xi::data::MobTemplateData& mobTemplate) -> const DropList_t*
+{
+    // every mob holds a pointer, so a deque keeps the earlier entries put
+    static std::deque<DropList_t> ownedDropLists;
+
+    const auto& loot = mobTemplate.Loot;
+    if (loot.empty())
+    {
+        return nullptr;
+    }
+
+    const auto resolve = [&](const std::string& name) -> uint16
+    {
+        if (name == "nothing")
+        {
+            return 0;
+        }
+
+        const auto itemId = xi::items::lookupIdByName(name);
+        if (!itemId)
+        {
+            ShowCriticalFmt("buildDropList: template '{}' in zone {} names unknown or ambiguous item '{}'", mobTemplate.Name, static_cast<uint32>(zoneId), name);
+            std::exit(-1);
+        }
+
+        return *itemId;
+    };
+
+    DropList_t dropList;
+
+    for (const auto& roll : loot.Drops)
+    {
+        if (roll.OneOf.empty())
+        {
+            dropList.Items.emplace_back(DROP_NORMAL, resolve(roll.Item), roll.Chance);
+            continue;
+        }
+
+        auto& group = dropList.Groups.emplace_back(roll.Chance);
+        for (const auto& [name, weight] : roll.OneOf)
+        {
+            group.Items.emplace_back(DROP_GROUPED, resolve(name), weight);
+        }
+    }
+
+    for (const auto& name : loot.Steal)
+    {
+        dropList.Items.emplace_back(DROP_STEAL, resolve(name), 0);
+    }
+
+    // Despoil keeps its weights, though the engine picks uniformly.
+    for (const auto& [name, weight] : loot.Despoil)
+    {
+        dropList.Items.emplace_back(DROP_DESPOIL, resolve(name), weight);
+    }
+
+    return &ownedDropLists.emplace_back(std::move(dropList));
+}
 
 } // namespace
 
@@ -1749,16 +1812,18 @@ void AddSqlModifiers(CMobEntity* PMob)
     }
 }
 
-auto ApplyTemplate(CMobEntity* PMob, const xi::data::MobTemplateData& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes) -> xi::data::MobAttributesData
+void ApplyTemplate(CMobEntity* PMob, const MobTemplate& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes)
 {
-    PMob->packetName = mobTemplate.DisplayName;
-    PMob->m_Type     = mobTemplate.Type;
-    PMob->m_Species  = static_cast<uint16>(mobTemplate.Species);
+    const auto& data = mobTemplate.Data;
+
+    PMob->packetName = data.DisplayName;
+    PMob->m_Type     = data.Type;
+    PMob->m_Species  = static_cast<uint16>(data.Species);
 
     // Merge the whole chain of attributes:
     // Ecosystem -> Family -> Species -> Templates -> Spawn
     auto attributes = GetSpeciesData(PMob->m_Species).MobAttributes;
-    xi::data::applyOverrides(attributes, mobTemplate.Attributes);
+    xi::data::applyOverrides(attributes, data.Attributes);
     xi::data::applyOverrides(attributes, spawnAttributes);
 
     ApplySpecies(PMob, attributes);
@@ -1799,98 +1864,23 @@ auto ApplyTemplate(CMobEntity* PMob, const xi::data::MobTemplateData& mobTemplat
         PMob->setMobMod(xi::MobMod::SpawnAnimationsub, PMob->animationsub);
     }
 
-    PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(mobTemplate.SpellList);
+    PMob->m_DropList           = mobTemplate.Loot;
+    PMob->m_SpellListContainer = mobTemplate.Spells;
+    if (!PMob->m_SpellListContainer)
+    {
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(data.SpellList);
+    }
 
-    PMob->m_Pool  = mobTemplate.Id;
-    PMob->m_Title = mobTemplate.Title;
+    PMob->m_Pool  = data.Id;
+    PMob->m_Title = data.Title;
 
-    PMob->allegiance      = mobTemplate.Allegiance;
+    PMob->allegiance      = data.Allegiance;
     PMob->namevis         = static_cast<xi::NameVis>(attributes.NameVis.value_or(0));
     PMob->modelHitboxSize = std::max<float>(0.0f, attributes.Hitbox.value_or(0) / 10.0f);
     PMob->modelSize       = attributes.ModelSize.value_or(0);
 
-    PMob->m_roamFlags    = mobTemplate.RoamFlags;
-    PMob->m_MobSkillList = mobTemplate.SkillList;
-
-    return attributes;
-}
-
-void LoadAllyTemplates(const xi::ZoneId zoneId, const xi::data::Mobs& mobs)
-{
-    auto& templates = allyTemplates[zoneId];
-    templates.clear();
-
-    for (const auto& [name, mobTemplate] : mobs.Templates)
-    {
-        if (mobTemplate.MaxLevel == 0)
-        {
-            continue;
-        }
-
-        auto* spellList = [&]() -> CMobSpellList*
-        {
-            if (mobTemplate.Spells.empty())
-            {
-                return nullptr;
-            }
-
-            return mobSpellList::AddMobSpellList(mobTemplate.Spells);
-        }();
-
-        templates.emplace(name, std::pair{ mobTemplate, spellList });
-    }
-}
-
-auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance* instance) -> CMobEntity*
-{
-    const auto zoneTemplates = allyTemplates.find(zoneId);
-    if (zoneTemplates == allyTemplates.end())
-    {
-        ShowErrorFmt("InstantiateAlly: zone {} has no ally templates", static_cast<uint16>(zoneId));
-        return nullptr;
-    }
-
-    const auto allyTemplate = zoneTemplates->second.find(name);
-    if (allyTemplate == zoneTemplates->second.end())
-    {
-        ShowErrorFmt("InstantiateAlly: zone {} has no ally template '{}'", static_cast<uint16>(zoneId), name);
-        return nullptr;
-    }
-
-    const auto& [mobTemplate, spellList] = allyTemplate->second;
-
-    auto* PMob      = new CMobEntity();
-    PMob->PInstance = instance;
-    PMob->name      = mobTemplate.Name;
-
-    PMob->m_minLevel = mobTemplate.MinLevel;
-    PMob->m_maxLevel = mobTemplate.MaxLevel;
-
-    const auto attributes = ApplyTemplate(PMob, mobTemplate, {});
-    if (spellList)
-    {
-        PMob->m_SpellListContainer = spellList;
-    }
-
-    PMob->setMobMod(xi::MobMod::Charmable, 0); // Allies are never charmable
-
-    if (instance)
-    {
-        instance->AssignDynamicTargIDandLongID(PMob);
-        instance->InsertMOB(PMob);
-    }
-    else if (CZone* PZone = zoneutils::GetZone(zoneId))
-    {
-        PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
-        PZone->GetZoneEntities()->InsertMOB(PMob);
-    }
-    else
-    {
-        ShowError("Mobutils::InstantiateAlly failed to get zone from zoneutils::GetZone(zoneID)");
-    }
-
-    // Ensure dynamic targid is released on death
-    PMob->m_bReleaseTargIDOnDisappear = true;
+    PMob->m_roamFlags    = data.RoamFlags;
+    PMob->m_MobSkillList = data.SkillList;
 
     // must be here first to define mobmods
     InitializeMob(PMob);
@@ -1904,19 +1894,110 @@ auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance
     {
         PMob->setMobMod(id, value);
     }
+}
 
-    luautils::OnEntityLoad(PMob);
-
-    luautils::OnMobInitialize(PMob);
-    if (CZone* PZone = zoneutils::GetZone(zoneId))
+void LoadTemplates(const xi::ZoneId zoneId, HashMap<std::string, xi::data::MobTemplateData> zoneTemplates)
+{
+    auto [entry, inserted] = templates.try_emplace(zoneId);
+    if (!inserted)
     {
-        PZone->FindPartyForMob(PMob);
+        return;
     }
+
+    for (auto& [name, data] : zoneTemplates)
+    {
+        // a template with its own skills gets a list ID
+        if (!data.Skills.empty())
+        {
+            data.SkillList = battleutils::AddMobSkillList(data.Skills);
+        }
+
+        MobTemplate mobTemplate{ .Loot = buildDropList(zoneId, data) };
+        if (!data.Spells.empty())
+        {
+            mobTemplate.Spells = mobSpellList::AddMobSpellList(data.Spells);
+        }
+
+        mobTemplate.Data = std::move(data);
+        entry->second.emplace(name, std::move(mobTemplate));
+    }
+}
+
+auto GetTemplates(const xi::ZoneId zoneId) -> const HashMap<std::string, MobTemplate>&
+{
+    // a zone not loaded on this process reads its file on first use; main thread only, since this inserts into templates
+    if (!templates.contains(zoneId))
+    {
+        auto mobs = xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId).value_or(xi::data::Mobs{});
+        LoadTemplates(zoneId, std::move(mobs.Templates));
+    }
+
+    return templates.at(zoneId);
+}
+
+auto GetTemplate(const xi::ZoneId zoneId, const std::string& name) -> const MobTemplate*
+{
+    const auto& zoneTemplates = GetTemplates(zoneId);
+    if (const auto found = zoneTemplates.find(name); found != zoneTemplates.end())
+    {
+        return &found->second;
+    }
+
+    return nullptr;
+}
+
+void RunInitScripts(CMobEntity* PMob)
+{
+    luautils::OnMobInitialize(PMob);
+    PMob->loc.zone->FindPartyForMob(PMob);
     luautils::ApplyMixins(PMob);
     luautils::ApplyZoneMixins(PMob);
 
     PMob->saveModifiers();
     PMob->saveMobModifiers();
+}
+
+auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance* instance) -> CMobEntity*
+{
+    const auto* mobTemplate = GetTemplate(zoneId, name);
+    if (!mobTemplate || mobTemplate->Data.MaxLevel == 0)
+    {
+        ShowErrorFmt("InstantiateAlly: zone {} has no template '{}', or it has no max level", static_cast<uint16>(zoneId), name);
+        return nullptr;
+    }
+
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        ShowErrorFmt("InstantiateAlly: zone {} is not loaded", static_cast<uint16>(zoneId));
+        return nullptr;
+    }
+
+    auto* PMob       = new CMobEntity();
+    PMob->PInstance  = instance;
+    PMob->name       = mobTemplate->Data.Name;
+    PMob->m_minLevel = mobTemplate->Data.MinLevel;
+    PMob->m_maxLevel = mobTemplate->Data.MaxLevel;
+
+    ApplyTemplate(PMob, *mobTemplate);
+    PMob->setMobMod(xi::MobMod::Charmable, 0); // Allies are never charmable
+
+    // Ensure dynamic targid is released on death
+    PMob->m_bReleaseTargIDOnDisappear = true;
+
+    if (instance)
+    {
+        instance->AssignDynamicTargIDandLongID(PMob);
+    }
+    else
+    {
+        PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
+    }
+
+    PZone->InsertMOB(PMob);
+
+    luautils::OnEntityLoad(PMob);
+    RunInitScripts(PMob);
 
     return PMob;
 }

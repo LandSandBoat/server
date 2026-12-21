@@ -598,11 +598,11 @@ void CZoneInstance::ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEnt
     }
 }
 
-auto CZoneInstance::CreateInstance(uint32 instanceid) -> CInstance*
+auto CZoneInstance::CreateInstance(const InstanceRecord& record) -> CInstance*
 {
     TracyZoneScoped;
 
-    m_InstanceList.emplace_back(std::make_unique<CInstance>(scheduler_, config_, this, instanceid));
+    m_InstanceList.emplace_back(std::make_unique<CInstance>(scheduler_, config_, this, record));
 
     auto* PInstance = m_InstanceList.back().get();
     instancesByRun_.emplace(PInstance->runId(), PInstance);

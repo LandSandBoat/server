@@ -1,6 +1,6 @@
 -----------------------------------
 -- Waking the Colossus/Divine Interference
--- !instance 7702
+-- !instance 77 waking_the_colossus
 -----------------------------------
 local ID = zones[xi.zone.NYZUL_ISLE]
 -----------------------------------

@@ -137,7 +137,7 @@ end
 
 xi.ambuscade.onEventFinishTome = function(player, csid, option, npc)
     if csid == 374 and option == 5 then
-        player:createInstance(30000)
+        player:createInstance(xi.zone.MAQUETTE_ABDHALJS_LEGION_B, 'ambuscade')
     elseif csid == 378 then
         -- TODO
     end

@@ -21,7 +21,6 @@
 
 #include <algorithm>
 #include <atomic>
-#include <filesystem>
 #include <thread>
 
 #include "instance.h"
@@ -29,25 +28,25 @@
 #include "ai/ai_container.h"
 #include "entities/char_entity.h"
 #include "lua/luautils.h"
+#include "utils/instanceutils.h"
 #include "zone.h"
 
 #include "common/timer.h"
 
-CInstance::CInstance(Scheduler& scheduler, MapConfig config, CZone* zone, uint32 instanceid)
+CInstance::CInstance(Scheduler& scheduler, MapConfig config, CZone* zone, const InstanceRecord& record)
 : CZoneEntities(scheduler, config, zone)
-, m_instanceid(instanceid)
-, m_zone(zone)
+, record_(record)
+, m_timeLimit(std::chrono::minutes(record.Data.TimeLimit))
 , m_startTime(timer::now())
 , m_lastTimeCheck(m_startTime)
 , m_wipeTimer(m_startTime)
+, m_entryloc(record.Data.Start)
 {
     TracyZoneScoped;
 
     static std::atomic<uint32> nextRunId{ 1 };
 
     runId_ = nextRunId.fetch_add(1, std::memory_order_relaxed);
-
-    LoadInstance();
 }
 
 CInstance::~CInstance()
@@ -55,14 +54,19 @@ CInstance::~CInstance()
     TracyZoneScoped;
 }
 
-auto CInstance::GetID() const -> uint16
-{
-    return m_instanceid;
-}
-
 auto CInstance::runId() const -> uint32
 {
     return runId_;
+}
+
+auto CInstance::scriptPath() const -> const std::string&
+{
+    return record_.ScriptPath;
+}
+
+auto CInstance::entranceZone() const -> xi::ZoneId
+{
+    return record_.Data.Entrance;
 }
 
 auto CInstance::GetProgress() const -> uint32
@@ -73,71 +77,6 @@ auto CInstance::GetProgress() const -> uint32
 auto CInstance::GetStage() const -> uint32
 {
     return m_stage;
-}
-
-/************************************************************************
- *                                                                       *
- *  Loads instances settings from instance_list                          *
- *                                                                       *
- ************************************************************************/
-
-void CInstance::LoadInstance()
-{
-    TracyZoneScoped;
-
-    const auto rset = db::preparedStmt("SELECT "
-                                       "instance_name, "
-                                       "time_limit, "
-                                       "entrance_zone, "
-                                       "overlay_id, "
-                                       "start_x, "
-                                       "start_y, "
-                                       "start_z, "
-                                       "start_rot, "
-                                       "music_day, "
-                                       "music_night, "
-                                       "battlesolo, "
-                                       "battlemulti "
-                                       "FROM instance_list "
-                                       "WHERE instanceid = ? "
-                                       "LIMIT 1",
-                                       m_instanceid);
-
-    if (rset && rset->rowsCount() && rset->next())
-    {
-        m_instanceName = rset->get<std::string>("instance_name");
-
-        m_timeLimit                       = std::chrono::minutes(rset->get<uint32>("time_limit"));
-        m_entrance                        = rset->get<uint16>("entrance_zone");
-        overlayId_                        = rset->getOrDefault("overlay_id", 0);
-        m_entryloc.x                      = rset->get<float>("start_x");
-        m_entryloc.y                      = rset->get<float>("start_y");
-        m_entryloc.z                      = rset->get<float>("start_z");
-        m_entryloc.rotation               = rset->get<uint8>("start_rot");
-        m_zone_music_override.m_songDay   = !rset->isNull("music_day") ? Maybe<uint16>(rset->get<uint16>("music_day")) : std::nullopt;
-        m_zone_music_override.m_songNight = !rset->isNull("music_night") ? Maybe<uint16>(rset->get<uint16>("music_night")) : std::nullopt;
-        m_zone_music_override.m_bSongS    = !rset->isNull("battlesolo") ? Maybe<uint16>(rset->get<uint16>("battlesolo")) : std::nullopt;
-        m_zone_music_override.m_bSongM    = !rset->isNull("battlemulti") ? Maybe<uint16>(rset->get<uint16>("battlemulti")) : std::nullopt;
-
-        // Add to Lua cache
-        // TODO: This will happen more often than needed, but not so often that it's a performance concern
-        const auto zone        = m_zone->getName();
-        const auto name        = m_instanceName;
-        const auto assaultPath = fmt::format("./scripts/assaults/{}/{}.lua", zone, name);
-        if (std::filesystem::exists(assaultPath))
-        {
-            luautils::LoadLuaObjectFromFile(assaultPath, true);
-        }
-        else
-        {
-            luautils::LoadLuaObjectFromFile(fmt::format("./scripts/zones/{}/instances/{}.lua", zone, name));
-        }
-    }
-    else
-    {
-        ShowCritical("CZone::LoadInstance: Cannot load instance %u", m_instanceid);
-        Fail();
-    }
 }
 
 /************************************************************************
@@ -160,9 +99,9 @@ auto CInstance::GetLevelCap() const -> uint8
     return m_levelcap;
 }
 
-auto CInstance::GetName() -> const std::string&
+auto CInstance::GetName() const -> const std::string&
 {
-    return m_instanceName;
+    return record_.Data.Name;
 }
 
 auto CInstance::GetEntryLoc() -> position_t
@@ -345,22 +284,22 @@ auto CInstance::CheckFirstEntry(uint32 id) -> bool
 
 auto CInstance::GetSoloBattleMusic() -> uint16
 {
-    return m_zone_music_override.m_bSongS ? *m_zone_music_override.m_bSongS : GetZone()->GetSoloBattleMusic();
+    return record_.Data.Music.BattleSolo.value_or(GetZone()->GetSoloBattleMusic());
 }
 
 auto CInstance::GetPartyBattleMusic() -> uint16
 {
-    return m_zone_music_override.m_bSongM ? *m_zone_music_override.m_bSongM : GetZone()->GetPartyBattleMusic();
+    return record_.Data.Music.BattleParty.value_or(GetZone()->GetPartyBattleMusic());
 }
 
 auto CInstance::GetBackgroundMusicDay() -> uint16
 {
-    return m_zone_music_override.m_songDay ? *m_zone_music_override.m_songDay : GetZone()->GetBackgroundMusicDay();
+    return record_.Data.Music.Day.value_or(GetZone()->GetBackgroundMusicDay());
 }
 
 auto CInstance::GetBackgroundMusicNight() -> uint16
 {
-    return m_zone_music_override.m_songNight ? *m_zone_music_override.m_songNight : GetZone()->GetBackgroundMusicNight();
+    return record_.Data.Music.Night.value_or(GetZone()->GetBackgroundMusicNight());
 }
 
 // Certain instances with multiple sub-maps use alternative entity lists replacing the base list

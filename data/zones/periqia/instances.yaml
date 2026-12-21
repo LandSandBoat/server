@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  shades_of_vengeance:
+    entrance:   caedarva_mire
+    time_limit: 30
+    start:      [127.000, -15.000, -303.000]
+    mobs:
+      - K23H1-LAMIA
+
+  seagull_grounded:
+    entrance:   caedarva_mire
+    time_limit: 30
+    start:      [-350.000, -15.245, 380.000]
+    mobs:
+      - Excaliace
+      - Arrapago_Crab
+      - Debaucher
+      - Periqia_Pugil: [17006604, 17006605, 17006606, 17006607, 17006608]
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - Moogle: [17006837]
+      - _1k2
+      - _1k3
+      - _1k4
+      - _1k6
+      - _1k7
+      - _1k9
+      - _1kd
+      - _1kt
+      - _1kv
+      - _1kx
+      - _1kz
+      - _jk1
+      - _jk3
+
+  requiem:
+    entrance:   caedarva_mire
+    time_limit: 30
+    start:      [-470.000, -9.964, -325.000, 190]
+    mobs:
+      - Putrid_Immortal_Guard
+      - Batteilant_Bhoot
+      - Darkling_Draugar
+      - Draconic_Draugar
+      - Draugars_Wyvern
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1kh
+      - _1kt
+      - _jk5
+      - _jk6
+      - _jk7
+      - _jkh
+      - _jki

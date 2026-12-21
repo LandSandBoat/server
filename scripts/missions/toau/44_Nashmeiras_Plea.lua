@@ -75,9 +75,11 @@ mission.sections =
                 -- TODO: This is a workaround for _20m (Runic Seal) NPC onEventFinish not being called during event 116.
                 -- This will finish things up and send the player to the instance.
                 [116] = function(player, csid, option, npc)
+                    local instance = player:getInstance()
                     if
                         option == 1 and
-                        player:getLocalVar('INSTANCE_ID') == 7701
+                        instance and
+                        instance:getName() == 'nashmeiras_plea'
                     then
                         xi.instance.onEventFinish(player, csid, option, npc)
                     end

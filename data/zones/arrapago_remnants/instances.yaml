@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  arrapago_remnants:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 100
+    start:      [340.000, 0.000, -246.000, 63]
+    mobs:
+      - Archaic_Rampart
+      - Sabotender_Maestro
+      - Qutrub
+      - Lamia_Graverobber
+      - Lamia_Dartist
+      - Lamia_Dancer
+      - Lamias_Elemental
+      - Lamia_Fatedealer
+      - Merrow_Shadowdancer
+      - Reserve_Draugar
+      - Merrow_Kabukidancer
+      - Merrow_Icedancer
+      - Draugars_Wyvern
+      - Merrow_Chantress
+      - Gespenst
+      - Qiqirn_Astrologer
+      - Psycheflayer
+      - Qiqirn_Treasure_Hunter
+      - Qiqirn_Mine
+      - Deviate_Bhoot
+      - Archaic_Gear
+      - Archaic_Rampart_1
+      - Nipper
+      - Archaic_Rampart_2
+      - Migrant_Russula
+      - Demonic_Rose
+      - Devil_Manta
+      - Archaic_Gears
+      - Archaic_Rampart_3
+      - Demonic_Pugil
+      - Orobon
+      - Archaic_Chariot
+      - Mourioche
+      - Goobbue_Wanderer
+      - Seasonal_Treant
+      - Staggering_Sapling
+      - Korrigan
+      - Armored_Chariot
+      - Vile_Wahzil
+      - Princess_Pudding
+    npcs:
+      - Armoury_Crate
+      - Socket
+      - Slot
+      - Moogle: [17080970, 17080971, 17080972, 17080973]
+      - _220
+      - _221
+      - _222
+      - _223
+      - _224
+      - _225
+      - _226
+      - _227
+      - _228
+      - _229
+      - _22a
+      - _22b
+      - _22c
+      - _22d
+      - _22e
+      - _22f
+      - _22g
+      - _22h
+      - _22i
