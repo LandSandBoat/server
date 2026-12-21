@@ -166,7 +166,6 @@
 #include "utils/guildutils.h"
 #include "utils/instanceutils.h"
 #include "utils/itemutils.h"
-#include "utils/jailutils.h"
 #include "utils/mobutils.h"
 #include "utils/mountutils.h"
 #include "utils/petutils.h"
@@ -6898,7 +6897,7 @@ auto CLuaBaseEntity::isJailed() -> bool
         return false;
     }
 
-    return jailutils::InPrison(static_cast<CCharEntity*>(m_PBaseEntity));
+    return static_cast<CCharEntity*>(m_PBaseEntity)->isJailed();
 }
 
 /************************************************************************
@@ -6915,7 +6914,7 @@ void CLuaBaseEntity::jail()
         return;
     }
 
-    jailutils::Add(static_cast<CCharEntity*>(m_PBaseEntity));
+    m_PBaseEntity->PAI->SetController(nullptr);
 }
 
 /************************************************************************

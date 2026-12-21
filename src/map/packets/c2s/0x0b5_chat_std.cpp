@@ -37,7 +37,6 @@
 #include "packets/s2c/0x029_battle_message.h"
 #include "roe.h"
 #include "unitychat.h"
-#include "utils/jailutils.h"
 
 namespace
 {
@@ -122,7 +121,7 @@ void GP_CLI_COMMAND_CHAT_STD::process(MapSession* PSession, CCharEntity* PChar) 
     const auto rawMessageWithoutFirstChar = rawMessage.empty() ? std::string() : rawMessage.substr(1);
 
     // Handle possible !commands
-    if (firstChar == '!' && !jailutils::InPrison(PChar))
+    if (firstChar == '!' && !PChar->isJailed())
     {
         // TODO: Don't pass around Scheduler& through PSession
         auto& scheduler = *PSession->scheduler;
@@ -149,7 +148,7 @@ void GP_CLI_COMMAND_CHAT_STD::process(MapSession* PSession, CCharEntity* PChar) 
     }
 
     // If you're jailed, you can only use /say
-    if (jailutils::InPrison(PChar))
+    if (PChar->isJailed())
     {
         if (this->Kind == static_cast<uint8_t>(GP_CLI_COMMAND_CHAT_STD_KIND::Say))
         {
