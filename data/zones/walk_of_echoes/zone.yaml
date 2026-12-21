@@ -4,3 +4,4 @@ misc: [pet, los_player_block]
 music:
   battle_solo:  215
   battle_party: 215
+weather: zilart_02

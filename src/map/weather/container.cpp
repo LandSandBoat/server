@@ -19,46 +19,25 @@
 ===========================================================================
 */
 
-#include "weather_container.h"
-
-#include "data/enums/weather.h"
+#include "container.h"
 
 auto WeatherContainer::current() const -> xi::Weather
 {
-    return current_;
+    return latest_.weather;
 }
 
-auto WeatherContainer::changeTime() const -> uint32
+auto WeatherContainer::latest() const -> const xi::weather::WeatherChange&
 {
-    return changeTime_;
+    return latest_;
 }
 
-void WeatherContainer::set(xi::Weather weather, uint32 changeTime)
+auto WeatherContainer::previous() const -> const xi::weather::WeatherChange&
 {
-    current_    = weather;
-    changeTime_ = changeTime;
+    return previous_;
 }
 
-auto WeatherContainer::isStatic() const -> bool
+void WeatherContainer::set(const xi::weather::WeatherChange& change)
 {
-    return probabilities_.empty() || probabilities_.size() == 1;
-}
-
-void WeatherContainer::addEntry(uint16 day, ZoneWeather entry)
-{
-    probabilities_.insert(std::make_pair(day, entry));
-}
-
-auto WeatherContainer::entryForDay(uint16 day) const -> ZoneWeather
-{
-    ZoneWeather entry(xi::Weather::None, xi::Weather::None, xi::Weather::None);
-    for (const auto& [entryDay, probabilities] : probabilities_)
-    {
-        if (entryDay > day)
-        {
-            break;
-        }
-        entry = probabilities;
-    }
-    return entry;
+    previous_ = latest_;
+    latest_   = change;
 }

@@ -41,7 +41,7 @@
 #include "spawn_slot.h"
 #include "trigger_area.h"
 
-#include <map/weather_container.h>
+#include <map/weather/container.h>
 
 #include <map/navmesh/navmesh.h>
 #include <map/navmesh/navmesh_config.h>
@@ -62,6 +62,7 @@
 #include "data/enums/nation.h"
 #include "data/enums/region.h"
 #include "data/enums/weather.h"
+#include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
@@ -177,6 +178,7 @@ public:
 
     auto weather() -> WeatherContainer&;
     auto weather() const -> const WeatherContainer&;
+    auto weatherPool() const -> xi::WeatherPool;
 
     auto getName() -> const std::string&;
     auto GetZoneLine(uint32 zoneLineID) -> zoneLine_t*;
@@ -206,7 +208,7 @@ public:
 
     auto CanUseMisc(xi::ZoneMisc misc) const -> bool;
     void SetWeather(xi::Weather weather);
-    void UpdateWeather();
+    void StartWeather(const xi::weather::WeatherSchedule& schedule);
 
     virtual void SpawnPCs(CCharEntity* PChar);
     virtual void SpawnMOBs(CCharEntity* PChar);
@@ -301,7 +303,8 @@ private:
     void LoadZoneSettings(const std::optional<xi::data::ZoneSettings>& settings);
     void applyNavMeshOverrides(NavMeshConfig& config) const;
     void LoadZoneLines(const std::optional<xi::data::ZoneSettings>& settings);
-    void LoadZoneWeather();
+    void applyWeather(const xi::weather::WeatherChange& change);
+    auto followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>;
 
     std::unique_ptr<NavMesh> navMesh_;
     std::unique_ptr<XiMesh>  xiMesh_;
@@ -317,6 +320,7 @@ private:
     uint16        m_zonePort{};
     uint32        m_zoneIP{};
 
+    xi::WeatherPool  weatherPool_{};
     WeatherContainer weather_;
 
     CZoneEntities* m_zoneEntities;

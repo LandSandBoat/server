@@ -6,6 +6,7 @@ music:
   night:        155
   battle_solo:  119
   battle_party: 119
+weather: base_15
 
 zonelines:
 

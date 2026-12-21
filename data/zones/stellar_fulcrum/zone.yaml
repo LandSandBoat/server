@@ -4,3 +4,4 @@ misc: [escape, mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  193
   battle_party: 193
+weather: base_20
