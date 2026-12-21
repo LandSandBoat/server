@@ -33,7 +33,7 @@ entity.onMobDeath = function(mob, player, optParams)
 
         if instance then
             if xi.salvage.groupKilled(instance, ID.mob.ZIZ) then
-                SpawnMob(ID.mob.POROGGO_GENT[2], instance):setDropID(2016)
+                SpawnMob(ID.mob.POROGGO_GENT[2], instance)
             end
         end
     end

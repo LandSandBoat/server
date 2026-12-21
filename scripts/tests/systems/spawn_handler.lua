@@ -609,6 +609,18 @@ describe('Spawn Handler', function()
             assert(not mob, 'A mob was inserted')
         end)
 
+        it('drops nothing from the Fafnir of the GM command', function()
+            require('scripts/commands/fafnir').onTrigger(player)
+
+            local fafnir = player:getZone():queryEntitiesByName('DE_Fafnir')[1]
+            assert(fafnir and fafnir:isAlive(), 'Fafnir did not spawn')
+
+            local freeSlots = player:getFreeSlotsCount()
+            player:claimAndKillMob(fafnir)
+            xi.test.world:skipTime(5)
+            assert(player:getFreeSlotsCount() == freeSlots, 'Fafnir dropped something')
+        end)
+
         it('respawns a killed dynamic entity after its timer expires', function()
             local mob = insertDe('Respawning_DE', 300)
             player:claimAndKillMob(mob)
