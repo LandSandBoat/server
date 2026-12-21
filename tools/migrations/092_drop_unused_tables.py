@@ -36,6 +36,7 @@ DROPPED_TABLES = [
     "transport",
     "water_points",
     "weapon_skills",
+    "zone_weather",
     "zonelines",
 ]
 
