@@ -428,7 +428,7 @@ describe('Spawn Handler', function()
         end)
     end)
 
-    -- Per-mob spawn windows: spawnHour/despawnHour on mob_spawn_points.
+    -- Per-mob spawn windows: spawn.window in mobs.yaml.
     describe('per-mob spawn windows', function()
         -- Carpenters' Landing slot 3: two Bulldog Bats, 20:00-06:00, nothing else in the slot.
         local batSlot = 3

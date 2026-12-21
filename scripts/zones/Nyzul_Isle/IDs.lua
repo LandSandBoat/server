@@ -173,7 +173,7 @@ zones[xi.zone.NYZUL_ISLE] =
         -- Other instances
         WEATHER    = GetFirstID('_k5y'), -- Unused?
 
-        -- This NPCs aren't even enabled in the sql (pos 0, 0, 0). Leaving them here for now.
+        -- These NPCs have no position yet. Leaving them here for now.
         -- QM1        = GetFirstID('17093473'),
         -- BLANK1     = GetFirstID('17093474'),
         -- BLANK2     = GetFirstID('17093475'),

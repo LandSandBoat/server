@@ -27,7 +27,7 @@ spellObject.onMobSpawn = function(mob)
         [xi.magic.spell.EXCENMILLE_S] = xi.trust.messageOffset.TEAMWORK_4,
     })
 
-    -- Dragon Killer handled in mob_pool_mods
+    -- Dragon Killer is in data/trusts.yaml
     mob:addMod(xi.mod.ENMITY, 10)
     mob:addMod(xi.mod.DMG, -500) -- Damage Taken -5%
     mob:addMod(xi.mod.HPP, 10)

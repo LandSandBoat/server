@@ -794,13 +794,13 @@ Our SQL tables are big and confusing, and they are also modified by hand. It can
 Without a comment, this entry is not easily human-readable:
 
 ```sql
-INSERT INTO `mob_droplist` VALUES (504,0,0,1000,888,340);
+INSERT INTO `item_mods` VALUES (10250,1,1);
 ```
 
 So we instead store it as:
 
 ```sql
-INSERT INTO `mob_droplist` VALUES (504,0,0,1000,888,340); -- (Colossal Calamari) seashell
+INSERT INTO `item_mods` VALUES (10250,1,1); -- DEF: 1
 ```
 
 Conversely, the `Fire Crystal` item doesn't need any additional comments because it has a name field:
