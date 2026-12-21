@@ -26,6 +26,18 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
+    if mob:getID() == ID.mob.POROGGO_MADAME[3] then
+        mob:addListener('ITEM_DROPS', 'THIRD_FLOOR_LOOT', function(mobArg, loot)
+            if mobArg:getLocalVar('dropsCells') == 1 then
+                loot:addItem(xi.item.HUMILUS_CELL, xi.drop_rate.GUARANTEED, 5)
+                loot:addItem(xi.item.SPISSATUS_CELL, xi.drop_rate.GUARANTEED, 5)
+            else
+                loot:addItem(xi.item.ENYOS_GAUNTLETS, xi.drop_rate.GUARANTEED)
+                loot:addItem(xi.item.NEMAINS_CUFFS, xi.drop_rate.GUARANTEED)
+            end
+        end)
+    end
+
     local instance = mob:getInstance()
 
     if instance then
@@ -61,7 +73,6 @@ entity.onMobDeath = function(mob, player, optParams)
             if instance:getStage() == 2 then
                 xi.salvage.handleSocketCells(mob, player)
             elseif mob:getID() == ID.mob.POROGGO_MADAME[4] then
-                mob:setDropID(0)
                 xi.salvage.spawnTempChest(mob, { rate = 1000 })
             end
         end

@@ -79,9 +79,11 @@ commandObj.onTrigger = function(player)
 
     -- Use the mob object as you normally would
     mob:setSpawn(player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos())
+    mob:spawn()
+
+    -- Spawning resets mob mods, so set them after it
     mob:setMobMod(xi.mobMod.NO_DROPS, 1)
     mob:setMobMod(xi.mobMod.NO_DESPAWN, 1)
-    mob:spawn()
 
     player:printToPlayer(string.format('Spawning Fafnir (Lv: %i, HP: %i)\n%s', mob:getMainLvl(), mob:getMaxHP(), mob))
 end

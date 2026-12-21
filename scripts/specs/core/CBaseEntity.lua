@@ -4241,16 +4241,6 @@ end
 function CBaseEntity:getPool()
 end
 
----@nodiscard
----@return integer
-function CBaseEntity:getDropID()
-end
-
----@param dropID integer
----@return nil
-function CBaseEntity:setDropID(dropID)
-end
-
 ---@param itemID integer
 ---@param arg1 CBaseEntity?
 ---@param arg2 integer?

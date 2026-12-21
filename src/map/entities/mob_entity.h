@@ -172,7 +172,6 @@ public:
     timer::duration   m_FishingRespawnDuration{}; // Armed when a timed NM is landed
     timer::time_point m_FishingRespawnAt{ timer::time_point::min() };
 
-    uint32            m_DropID;     // global drop list from SQL. To be deprecated
     const DropList_t* m_DropList{}; // shared by every spawn of one template, null when the template has no loot
 
     uint8  m_minLevel; // lowest possible level of the mob

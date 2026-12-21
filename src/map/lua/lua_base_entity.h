@@ -981,8 +981,6 @@ public:
     void tryHitInterrupt(CLuaBaseEntity* attacker);
 
     auto getPool() -> uint32; // Returns a mobs pool ID. If entity is not a mob, returns nil.
-    auto getDropID() -> uint32;
-    void setDropID(uint32 dropID);
     void addTreasure(uint16 itemID, const sol::object& arg1, const sol::object& arg2);
     auto getTreasurePool() -> CTreasurePool*;
     auto getStealItem() -> uint16;

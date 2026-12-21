@@ -2183,12 +2183,6 @@ templates:
         type: [scripted]
       stats:
         hp: 3960
-    loot:
-      drops:
-        - chance: uncommon
-          item:   cumulus_cell
-        - chance: uncommon
-          item:   radiatus_cell
 
   Mamool_Ja_Zenist_2:
     id:           2545
@@ -2607,9 +2601,9 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   praecipitatio_cell
+          item:   incus_cell
         - chance: always
-          item:   praecipitatio_cell
+          item:   incus_cell
 
   Poroggo_Gent_10:
     id:           3181
@@ -2735,9 +2729,9 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   incus_cell
+          item:   praecipitatio_cell
         - chance: always
-          item:   incus_cell
+          item:   praecipitatio_cell
 
   Poroggo_Gent_3:
     id:           3181
@@ -2767,9 +2761,9 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   duplicatus_cell
+          item:   opacus_cell
         - chance: always
-          item:   duplicatus_cell
+          item:   opacus_cell
 
   Poroggo_Gent_4:
     id:           3181
@@ -2799,9 +2793,9 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   opacus_cell
+          item:   duplicatus_cell
         - chance: always
-          item:   opacus_cell
+          item:   duplicatus_cell
 
   Poroggo_Gent_5:
     id:           3181
