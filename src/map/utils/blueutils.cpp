@@ -426,13 +426,13 @@ void ValidateBlueSpells(CCharEntity* PChar)
 // then loops over all blue traits to see if they match the eligible traits
 // each eligible blue trait is compared against existing job traits
 // if a higher-tier blue trait is found to be valid, lower is removed
-// ***note*** this function assumes Blue Traits are added with `tier` in ascending order to reduce complexity
+// ***note*** this function assumes Blue Traits are added with points in ascending order to reduce complexity
 void CalculateTraits(CCharEntity* PChar)
 {
-    TraitList_t*           PTraitsList = traits::GetTraits(xi::Job::BLU);
-    std::map<uint8, uint8> points;
-    std::vector<CTrait*>   traitsToAdd;
-    auto                   traitTierBonus = PChar->getMod(xi::Mod::BLUE_JOB_TRAIT_BONUS);
+    TraitList_t*               PTraitsList = traits::GetTraits(xi::Job::BLU);
+    std::map<xi::Trait, uint8> points;
+    std::vector<CTrait*>       traitsToAdd;
+    auto                       traitTierBonus = PChar->getMod(xi::Mod::BLUE_JOB_TRAIT_BONUS);
 
     for (unsigned char m_SetBlueSpell : PChar->m_SetBlueSpells)
     {
@@ -442,144 +442,53 @@ void CalculateTraits(CCharEntity* PChar)
 
             if (PSpell)
             {
-                uint8                            category = PSpell->getTraitCategory();
-                uint8                            weight   = PSpell->getTraitWeight();
-                std::map<uint8, uint8>::iterator iter     = points.find(category);
-
-                if (iter != points.end())
-                {
-                    iter->second += weight;
-                }
-                else
-                {
-                    points.insert(std::make_pair(category, weight));
-                }
+                points[PSpell->getTrait()] += PSpell->getTraitPoints();
             }
+        }
+    }
+
+    std::vector<CBlueTrait*> blueTraits;
+    for (auto* PTrait : *PTraitsList)
+    {
+        if (PTrait->getLevel() == 0)
+        {
+            blueTraits.emplace_back(static_cast<CBlueTrait*>(PTrait));
         }
     }
 
     // Add BLU traits that are eligible
-    for (auto& point : points)
+    for (const auto& [category, totalPoints] : points)
     {
-        uint8 category    = point.first;
-        uint8 totalWeight = point.second;
-
-        for (auto& i : *PTraitsList)
+        const CBlueTrait* PStep = nullptr;
+        for (const auto* PTrait : blueTraits)
         {
-            if (i->getLevel() == 0)
+            if (PTrait->getCategory() == category && totalPoints >= PTrait->getPoints() && !PTrait->isGiftOnly())
             {
-                CBlueTrait* PTrait = static_cast<CBlueTrait*>(i);
-
-                // Player is eligible for this Blue Trait
-                if (PTrait && PTrait->getCategory() == category && totalWeight >= PTrait->getPoints() && !PTrait->getJobPointsOnly())
-                {
-                    // Check all the eligible Blue Traits for conflicts
-                    for (auto it = traitsToAdd.begin(); it != traitsToAdd.end();)
-                    {
-                        auto currentTrait = *it;
-
-                        // Same trait ID, trait mod, and is weaker than new trait
-                        if (currentTrait->getID() == PTrait->getID() && currentTrait->getRank() <= PTrait->getRank() && currentTrait->getMod() == PTrait->getMod())
-                        {
-                            // Erase lower tier trait
-                            it = traitsToAdd.erase(it);
-                        }
-                        else
-                        {
-                            ++it;
-                        }
-                    }
-
-                    traitsToAdd.emplace_back((CBlueTrait*)PTrait);
-                }
+                PStep = PTrait;
             }
         }
-    }
 
-    std::vector<CTrait*> upgradedTraits;
-
-    auto isSameBluTrait = [](CBlueTrait* PBluTraitA, CBlueTrait* PBluTraitB) -> bool
-    {
-        if (PBluTraitA->getCategory() != PBluTraitB->getCategory())
+        if (!PStep)
         {
-            return false;
+            continue;
         }
 
-        // Edge case
-        // Double Attack upgrades to Triple Attack
-        // Gilfinder upgrades to Treasure Hunter
-        if (PBluTraitA->getMod() != PBluTraitB->getMod())
+        const auto maxRank = PStep->getRank() + traitTierBonus;
+        for (const auto* PTrait : blueTraits)
         {
-            if (PBluTraitA->getMod() == xi::Mod::DOUBLE_ATTACK && PBluTraitB->getMod() == xi::Mod::TRIPLE_ATTACK)
+            if (PTrait->getCategory() == category && PTrait->getID() == PStep->getID() && PTrait->getRank() <= maxRank)
             {
-                return true;
+                PStep = PTrait;
             }
-
-            if (PBluTraitA->getMod() == xi::Mod::TRIPLE_ATTACK && PBluTraitB->getMod() == xi::Mod::DOUBLE_ATTACK)
-            {
-                return true;
-            }
-
-            if (PBluTraitA->getMod() == xi::Mod::GILFINDER && PBluTraitB->getMod() == xi::Mod::TREASURE_HUNTER)
-            {
-                return true;
-            }
-
-            if (PBluTraitA->getMod() == xi::Mod::TREASURE_HUNTER && PBluTraitB->getMod() == xi::Mod::GILFINDER)
-            {
-                return true;
-            }
-
-            return false;
         }
 
-        // Must be after mod ID check due to edge case. They have different trait IDs. "Gilfinder" and "Treasure hunter" etc are different in the menus
-        if (PBluTraitA->getID() != PBluTraitB->getID())
+        for (auto* PTrait : blueTraits)
         {
-            return false;
-        }
-
-        return true;
-    };
-
-    // Search for higher tier bonuses to boost them before we check if existing traits are stronger
-    if (traitTierBonus > 0)
-    {
-        for (auto it = traitsToAdd.begin(); it != traitsToAdd.end();)
-        {
-            auto        currentTrait = static_cast<CBlueTrait*>(*it);
-            auto        newRank      = currentTrait->getRank() + traitTierBonus;
-            CBlueTrait* newTrait     = nullptr;
-
-            for (auto& i : *PTraitsList)
+            if (PTrait->getCategory() == category && PTrait->getPoints() == PStep->getPoints())
             {
-                if (i->getLevel() == 0)
-                {
-                    CBlueTrait* PTrait = static_cast<CBlueTrait*>(i);
-
-                    if (isSameBluTrait(PTrait, currentTrait) && newRank >= PTrait->getRank())
-                    {
-                        newTrait = PTrait;
-                    }
-                }
-            }
-
-            if (newTrait)
-            {
-                it = traitsToAdd.erase(it);
-                upgradedTraits.push_back(newTrait);
-            }
-            else
-            {
-                ++it;
+                traitsToAdd.emplace_back(PTrait);
             }
         }
-    }
-
-    // Append in upgraded traits in place of ones that were removed in the search for upgraded traits, if any
-    if (!upgradedTraits.empty())
-    {
-        traitsToAdd.insert(traitsToAdd.end(), upgradedTraits.begin(), upgradedTraits.end());
     }
 
     // Remove weaker BLU traits

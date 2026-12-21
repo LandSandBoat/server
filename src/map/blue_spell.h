@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "data/enums/trait.h"
 #include "enums/action/knockback.h"
 #include "spell.h"
 
@@ -30,21 +31,19 @@ public:
     CBlueSpell(xi::Spell id);
     auto clone() -> std::unique_ptr<CSpell> override;
 
-    auto getMonsterSkillId() const -> uint16;
     auto getSetPoints() const -> uint8;
     auto getEcosystem() const -> uint8;
-    auto getTraitCategory() const -> uint8;
-    auto getTraitWeight() const -> uint8;
+    auto getTrait() const -> xi::Trait;
+    auto getTraitPoints() const -> uint8;
     auto getPrimarySkillchain() const -> uint8;
     auto getSecondarySkillchain() const -> uint8;
     auto getTertiarySkillchain() const -> uint8;
     auto getKnockback() const -> Knockback;
 
-    void setMonsterSkillId(uint16 skillid);
     void setSetPoints(uint8 setpoints);
     void setEcosystem(uint8 ecosystem);
-    void setTraitCategory(uint8 category);
-    void setTraitWeight(uint8 weight);
+    void setTrait(xi::Trait trait);
+    void setTraitPoints(uint8 points);
     void setPrimarySkillchain(uint8 sc);
     void setSecondarySkillchain(uint8 sc);
     void setTertiarySkillchain(uint8 sc);
@@ -54,11 +53,10 @@ public:
     std::vector<CModifier> modList; // modifiers added when blue spell is equipped
 
 private:
-    uint16    m_monsterSkillId{}; // matching skill for a blue spell
     uint8     m_setPoints{};
     uint8     m_ecosystem{};
-    uint8     m_traitCategory{};
-    uint8     m_traitWeight{};
+    xi::Trait m_trait{};
+    uint8     m_traitPoints{};
     uint8     m_PrimarySkillchain{};
     uint8     m_SecondarySkillchain{};
     uint8     m_TertiarySkillchain{};

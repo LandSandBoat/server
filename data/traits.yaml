@@ -12,6 +12,10 @@ meta:
 traits:
   # Ids are offset by 1536 from ROM/181/72.dat.
   # ranks holds what each rank grants. jobs holds the level each job gets each rank at.
+  # blue_magic holds the highest rank set blue spells give.
+  # Each rank costs 8 trait points.
+  # Job Trait Bonus gifts add up to 2 more ranks, except on traits with gifts: false.
+  # replaced_by names the trait that replaces this one at the next 8 points.
   accuracy_bonus:
     id: 1
     ranks:
@@ -21,6 +25,7 @@ traits:
       4: {acc: 48, racc: 48}
       5: {acc: 60, racc: 60}
       6: {acc: 73, racc: 73}
+    blue_magic: {max_rank: 4}
     jobs:
       rng:
         1: 10
@@ -51,6 +56,7 @@ traits:
       4: {eva: 48}
       5: {eva: 60}
       6: {eva: 72}
+    blue_magic: {max_rank: 3}
     jobs:
       thf:
         1: 10
@@ -81,6 +87,7 @@ traits:
       6: {att: 72, ratt: 72}
       7: {att: 84, ratt: 84}
       8: {att: 96, ratt: 96}
+    blue_magic: {max_rank: 4}
     jobs:
       war:
         1: 30
@@ -108,6 +115,7 @@ traits:
       4: {def: 48}
       5: {def: 60}
       6: {def: 72}
+    blue_magic: {max_rank: 4}
     jobs:
       war:
         1: 10
@@ -130,6 +138,7 @@ traits:
       4: {matt: 32}
       5: {matt: 36}
       6: {matt: 40}
+    blue_magic: {max_rank: 4}
     jobs:
       blm:
         1: 10
@@ -153,6 +162,7 @@ traits:
       5: {mdef: 18}
       6: {mdef: 20}
       7: {mdef: 22}
+    blue_magic: {max_rank: 3}
     jobs:
       whm:
         1: 10
@@ -183,6 +193,7 @@ traits:
       4: {base_hp: 180}
       5: {base_hp: 240}
       6: {base_hp: 280}
+    blue_magic: {max_rank: 4}
     jobs:
       war:
         1: {level: 30, content: soa}
@@ -221,6 +232,7 @@ traits:
       4: {base_mp:  60}
       5: {base_mp:  80}
       6: {base_mp: 100}
+    blue_magic: {max_rank: 2}
     jobs:
       smn:
         1: 10
@@ -243,6 +255,7 @@ traits:
       1: {regen: 1}
       2: {regen: 2}
       3: {regen: 3}
+    blue_magic: {max_rank: 1}
     jobs:
       whm:
         1: 25
@@ -257,6 +270,7 @@ traits:
     ranks:
       1: {refresh: 1}
       2: {refresh: 2}
+    blue_magic: {max_rank: 1, gifts: false}
     jobs:
       pld:
         1: {level: 35, content: toau}
@@ -269,6 +283,8 @@ traits:
     ranks:
       1: {rapid_shot: 25}
       2: {rapid_shot: 30}
+      3: {rapid_shot: 35} # Value is guessed
+    blue_magic: {max_rank: 1}
     jobs:
       rng:
         1: 15
@@ -280,11 +296,13 @@ traits:
   fast_cast:
     id: 12
     ranks:
+      0: {fastcast:  5}
       1: {fastcast: 10}
       2: {fastcast: 15}
       3: {fastcast: 20}
       4: {fastcast: 25}
       5: {fastcast: 30}
+    blue_magic: {max_rank: 2}
     jobs:
       rdm:
         1: 15
@@ -303,6 +321,7 @@ traits:
       5: {conserve_mp: 37}
       6: {conserve_mp: 40}
       7: {conserve_mp: 43}
+    blue_magic: {max_rank: 3}
     jobs:
       blm:
         1: 20
@@ -327,6 +346,7 @@ traits:
       3: {storetp: 20}
       4: {storetp: 25}
       5: {storetp: 30}
+    blue_magic: {max_rank: 3}
     jobs:
       sam:
         1: 10
@@ -338,11 +358,13 @@ traits:
   double_attack:
     id: 15
     ranks:
+      0: {double_attack:  7}
       1: {double_attack: 10}
       2: {double_attack: 12}
       3: {double_attack: 14}
       4: {double_attack: 16}
       5: {double_attack: 18}
+    blue_magic: {max_rank: 0, gifts: false, replaced_by: triple_attack}
     jobs:
       war:
         1: 25
@@ -366,6 +388,9 @@ traits:
     ranks:
       1: {counter: 10}
       2: {counter: 12}
+      3: {counter: 14}
+      4: {counter: 16}
+    blue_magic: {max_rank: 2}
     jobs:
       mnk:
         1: 10
@@ -379,6 +404,8 @@ traits:
       3: {dual_wield: 25}
       4: {dual_wield: 30}
       5: {dual_wield: 35}
+      6: {dual_wield: 40}
+    blue_magic: {max_rank: 4}
     jobs:
       thf:
         1: {level: 83, content: abyssea}
@@ -409,6 +436,7 @@ traits:
     ranks:
       1: {gilfinder: 1}
       2: {gilfinder: 2}
+    blue_magic: {max_rank: 1, gifts: false, replaced_by: treasure_hunter}
     jobs:
       thf:
         1:  5
@@ -463,6 +491,7 @@ traits:
       4: {mpheal: 12, clear_mind: 1}
       5: {mpheal: 15, clear_mind: 2}
       6: {mpheal: 18, clear_mind: 3}
+    blue_magic: {max_rank: 4}
     jobs:
       whm:
         1: 20
@@ -530,6 +559,8 @@ traits:
     ranks:
       1: {beast_killer:  8}
       2: {beast_killer: 10}
+      3: {beast_killer: 12}
+    blue_magic: {max_rank: 1}
     jobs:
       bst:
         1: 70
@@ -540,6 +571,8 @@ traits:
     ranks:
       1: {plantoid_killer:  8}
       2: {plantoid_killer: 10}
+      3: {plantoid_killer: 12}
+    blue_magic: {max_rank: 1}
     jobs:
       bst:
         1: 60
@@ -560,6 +593,8 @@ traits:
     ranks:
       1: {lizard_killer:  8}
       2: {lizard_killer: 10}
+      3: {lizard_killer: 12}
+    blue_magic: {max_rank: 1}
     jobs:
       bst:
         1: 40
@@ -600,6 +635,8 @@ traits:
     ranks:
       1: {undead_killer:  8}
       2: {undead_killer: 10}
+      3: {undead_killer: 12}
+    blue_magic: {max_rank: 1}
     jobs:
       pld:
         1: 5
@@ -643,6 +680,7 @@ traits:
       3: {sleepres: 20}
       4: {sleepres: 25}
       5: {sleepres: 30}
+    blue_magic: {max_rank: 1}
     jobs:
       pld:
         1: 20
@@ -711,6 +749,7 @@ traits:
       3: {silenceres: 20}
       4: {silenceres: 25}
       5: {silenceres: 30}
+    blue_magic: {max_rank: 1}
     jobs:
       brd:
         1: 5
@@ -786,6 +825,7 @@ traits:
       3: {gravityres: 20}
       4: {gravityres: 25}
       5: {gravityres: 30}
+    blue_magic: {max_rank: 1}
     jobs:
       thf:
         1: 20
@@ -931,6 +971,7 @@ traits:
       3: {zanshin: 35}
       4: {zanshin: 45}
       5: {zanshin: 50}
+    blue_magic: {max_rank: 1}
     jobs:
       sam:
         1: {level: 20, content:     cop}
@@ -1160,6 +1201,7 @@ traits:
       2: {crit_dmg_increase:  8}
       3: {crit_dmg_increase: 11}
       4: {crit_dmg_increase: 14}
+    blue_magic: {max_rank: 1}
     jobs:
       war:
         1: {level: 78, content: abyssea}
@@ -1305,6 +1347,7 @@ traits:
       3: {skillchainbonus: 16}
       4: {skillchainbonus: 20}
       5: {skillchainbonus: 23}
+    blue_magic: {max_rank: 3}
     jobs:
       mnk:
         1: {level: 85, content: abyssea}
@@ -1400,6 +1443,7 @@ traits:
       3: {magic_burst_bonus_uncapped:  9}
       4: {magic_burst_bonus_uncapped: 11}
       5: {magic_burst_bonus_uncapped: 13}
+    blue_magic: {max_rank: 3}
     jobs:
       blm:
         1: {level: 45, content: abyssea}
@@ -1519,6 +1563,7 @@ traits:
       4: {sleepres: 11, poisonres: 11, paralyzeres: 11, blindres: 11, silenceres: 11, virusres: 11, petrifyres: 11, bindres: 11, curseres: 11}
       5: {sleepres: 13, poisonres: 13, paralyzeres: 13, blindres: 13, silenceres: 13, virusres: 13, petrifyres: 13, bindres: 13, curseres: 13}
       6: {sleepres: 15, poisonres: 15, paralyzeres: 15, blindres: 15, silenceres: 15, virusres: 15, petrifyres: 15, bindres: 15, curseres: 15}
+    blue_magic: {max_rank: 1}
     jobs:
       run:
         1: {level:  5, content: soa}
@@ -1535,6 +1580,7 @@ traits:
       2: {inquartata:  7}
       3: {inquartata:  9}
       4: {inquartata: 11}
+    blue_magic: {max_rank: 1}
     jobs:
       run:
         1: {level: 15, content: soa}
@@ -1587,9 +1633,19 @@ traits:
 
   magic_accuracy_bonus:
     id: 125
+    ranks:
+      1: {macc: 10}
+      2: {macc: 22}
+      3: {macc: 22} # Capture needed
+    blue_magic: {max_rank: 1}
 
   magic_evasion_bonus:
     id: 126
+    ranks:
+      1: {meva: 10}
+      2: {meva: 22}
+      3: {meva: 22} # Capture needed
+    blue_magic: {max_rank: 1}
 
   smite:
     id: 127

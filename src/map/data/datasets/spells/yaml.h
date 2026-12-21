@@ -25,8 +25,11 @@
 #include "data/enums/content.h"
 #include "data/enums/element.h"
 #include "data/enums/job.h"
+#include "data/enums/mob_skill.h"
+#include "data/enums/mod.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/skill_type.h"
+#include "data/enums/skillchain_type.h"
 #include "data/enums/spell.h"
 #include "data/enums/spell_aoe_ability.h"
 #include "data/enums/spell_family.h"
@@ -34,6 +37,7 @@
 #include "data/enums/spell_requirement.h"
 #include "data/enums/status_effect.h"
 #include "data/enums/target_type.h"
+#include "data/enums/trait.h"
 #include "data/enums/zone_misc.h"
 #include "data/shared_types/action_area/yaml.h"
 #include "data/shared_types/enmity.h"
@@ -50,6 +54,17 @@
 
 namespace xi::data::datasets::spells::wire
 {
+
+struct BlueMagic
+{
+    std::optional<std::vector<yaml::EnumToken<xi::MobSkill>>>       learned_from;
+    std::optional<uint8>                                            set_points;
+    std::optional<yaml::EnumToken<xi::Trait>>                       trait;
+    std::optional<uint8>                                            trait_points;
+    std::optional<std::vector<yaml::EnumToken<xi::SkillchainType>>> skillchain;
+    std::optional<uint8>                                            knockback;
+    std::optional<yaml::EnumKeyedMap<xi::Mod, int16>>               mods;
+};
 
 struct Spell
 {
@@ -75,6 +90,7 @@ struct Spell
     std::optional<shared::Enmity>                                     enmity;
     std::optional<yaml::EnumToken<xi::StatusEffect>>                  status_effect;
     std::optional<uint8>                                              status_effect_tier;
+    std::optional<BlueMagic>                                          blue_magic;
 };
 
 struct Document
@@ -85,6 +101,18 @@ struct Document
 };
 
 } // namespace xi::data::datasets::spells::wire
+
+template <>
+struct glz::json_schema<xi::data::datasets::spells::wire::BlueMagic>
+{
+    glz::schema learned_from{ .description = "Mob skills that teach the spell.", .minItems = 1UL, .uniqueItems = true };
+    glz::schema set_points{ .description = "Points it costs to set.", .defaultValue = 0, .minimum = 0L, .maximum = 255L };
+    glz::schema trait{ .description = "Trait it adds points to. The trait needs blue_magic in data/traits.yaml." };
+    glz::schema trait_points{ .description = "Points it adds to the trait, as shown in the spell's help text.", .defaultValue = 4, .minimum = 1L, .maximum = 255L };
+    glz::schema skillchain{ .description = "Skillchain properties, highest priority first.", .maxItems = 3UL, .uniqueItems = true };
+    glz::schema knockback{ .description = "Knockback level.", .defaultValue = 0, .minimum = 0L, .maximum = 7L };
+    glz::schema mods{ .description = "Modifiers the player gets while it is set." };
+};
 
 template <>
 struct glz::json_schema<xi::data::datasets::spells::wire::Spell>
@@ -111,6 +139,7 @@ struct glz::json_schema<xi::data::datasets::spells::wire::Spell>
     glz::schema enmity{ .description = "Enmity it generates." };
     glz::schema status_effect{ .description = "Effect a mob checks on its target before casting this buff. Omit to always cast it." };
     glz::schema status_effect_tier{ .description = "Tier it gives that effect.", .defaultValue = 0, .minimum = 0L, .maximum = 255L };
+    glz::schema blue_magic{ .description = "What teaches the spell, and what setting it costs and gives. Blue spells only." };
 };
 
 template <>

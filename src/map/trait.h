@@ -29,8 +29,6 @@
 
 #include "modifier.h"
 
-#define MAX_TRAIT_ID 139
-
 class CTrait
 {
 public:
@@ -123,5 +121,6 @@ void LoadTraitsList();
 void ClearTraitsList();
 
 auto GetTraits(xi::Job JobID) -> TraitList_t*;
+auto HasBlueTrait(xi::Trait category) -> bool;
 
 }; // namespace traits

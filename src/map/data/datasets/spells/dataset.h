@@ -25,8 +25,11 @@
 #include "data/enums/content.h"
 #include "data/enums/element.h"
 #include "data/enums/job.h"
+#include "data/enums/mob_skill.h"
+#include "data/enums/mod.h"
 #include "data/enums/msg_basic.h"
 #include "data/enums/skill_type.h"
+#include "data/enums/skillchain_type.h"
 #include "data/enums/spell.h"
 #include "data/enums/spell_aoe.h"
 #include "data/enums/spell_family.h"
@@ -34,17 +37,31 @@
 #include "data/enums/spell_requirement.h"
 #include "data/enums/status_effect.h"
 #include "data/enums/target_type.h"
+#include "data/enums/trait.h"
 #include "data/enums/zone_misc.h"
+#include "enums/action/knockback.h"
 
 #include <chrono>
 #include <map>
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace xi::data
 {
+
+struct BlueMagicData
+{
+    std::vector<xi::MobSkill>              LearnedFrom{};
+    uint8                                  SetPoints{};
+    xi::Trait                              Trait{};
+    uint8                                  TraitPoints{};
+    std::vector<xi::SkillchainType>        Skillchain{};
+    ::Knockback                            Knockback{};
+    std::vector<std::pair<xi::Mod, int16>> Mods{};
+};
 
 struct SpellData
 {
@@ -72,6 +89,7 @@ struct SpellData
     int32                           VolatileEnmity{};
     std::optional<xi::StatusEffect> StatusEffect{};
     uint8                           StatusEffectTier{};
+    std::optional<BlueMagicData>    BlueMagic{};
 };
 
 using Spells = std::vector<SpellData>; // ordered by id
@@ -95,7 +113,7 @@ struct Dataset
 
     static constexpr std::string_view kDataPath{ "spells" };
     static constexpr std::string_view kTitle{ "Spells" };
-    static constexpr std::string_view kDescription{ "Spells, who can cast them, and their costs and timings." };
+    static constexpr std::string_view kDescription{ "Spells, who can cast them, their costs and timings, and blue magic data." };
 
     static auto decode(std::string_view text) -> Records;
 };

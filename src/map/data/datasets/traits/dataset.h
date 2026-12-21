@@ -28,6 +28,7 @@
 #include "data/enums/mod.h"
 #include "data/enums/trait.h"
 
+#include <cstddef>
 #include <string_view>
 #include <vector>
 
@@ -47,7 +48,28 @@ struct TraitData
     xi::Content Content{};
 };
 
-using Traits = std::vector<TraitData>; // by job, then trait id, then rank descending
+// one modifier of one trait rank from set blue spells; a category only gives its highest rank
+struct BlueTraitData
+{
+    xi::Trait Category{}; // trait the spells name
+    xi::Trait Id{};       // differs from Category once another trait replaces it
+    uint8     Rank{};
+    uint8     Points{};
+    bool      GiftOnly{};
+    xi::Mod   Mod{};
+    int16     Value{};
+};
+
+struct Traits
+{
+    std::vector<TraitData>     Jobs{}; // by job, then trait id, then rank descending
+    std::vector<BlueTraitData> Blue{}; // by category, then points
+
+    auto size() const -> std::size_t
+    {
+        return Jobs.size() + Blue.size();
+    }
+};
 
 } // namespace xi::data
 
@@ -68,7 +90,7 @@ struct Dataset
 
     static constexpr std::string_view kDataPath{ "traits" };
     static constexpr std::string_view kTitle{ "Traits" };
-    static constexpr std::string_view kDescription{ "Job traits by job and level." };
+    static constexpr std::string_view kDescription{ "Job traits, the levels jobs get them at, and the ranks blue magic reaches." };
 
     static auto decode(std::string_view text) -> Records;
 };

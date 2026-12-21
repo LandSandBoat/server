@@ -33,16 +33,6 @@ auto CBlueSpell::clone() -> std::unique_ptr<CSpell>
     return std::make_unique<CBlueSpell>(*this);
 }
 
-auto CBlueSpell::getMonsterSkillId() const -> uint16
-{
-    return m_monsterSkillId;
-}
-
-void CBlueSpell::setMonsterSkillId(uint16 skillid)
-{
-    m_monsterSkillId = skillid;
-}
-
 auto CBlueSpell::getSetPoints() const -> uint8
 {
     return m_setPoints;
@@ -63,24 +53,24 @@ void CBlueSpell::setEcosystem(uint8 ecosystem)
     m_ecosystem = ecosystem;
 }
 
-auto CBlueSpell::getTraitCategory() const -> uint8
+auto CBlueSpell::getTrait() const -> xi::Trait
 {
-    return m_traitCategory;
+    return m_trait;
 }
 
-void CBlueSpell::setTraitCategory(uint8 category)
+void CBlueSpell::setTrait(const xi::Trait trait)
 {
-    m_traitCategory = category;
+    m_trait = trait;
 }
 
-auto CBlueSpell::getTraitWeight() const -> uint8
+auto CBlueSpell::getTraitPoints() const -> uint8
 {
-    return m_traitWeight;
+    return m_traitPoints;
 }
 
-void CBlueSpell::setTraitWeight(uint8 weight)
+void CBlueSpell::setTraitPoints(const uint8 points)
 {
-    m_traitWeight = weight;
+    m_traitPoints = points;
 }
 
 auto CBlueSpell::getPrimarySkillchain() const -> uint8

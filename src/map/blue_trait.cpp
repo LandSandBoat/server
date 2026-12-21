@@ -21,15 +21,15 @@
 
 #include "blue_trait.h"
 
-CBlueTrait::CBlueTrait(uint8 category, uint8 id, bool jobPointsOnly)
-: CTrait(id)
-, m_points(0)
+CBlueTrait::CBlueTrait(const xi::Trait category, const xi::Trait id, const uint8 points, const bool giftOnly)
+: CTrait(std::to_underlying(id))
 , m_category(category)
-, m_jobPointsOnly(jobPointsOnly)
+, m_points(points)
+, m_giftOnly(giftOnly)
 {
 }
 
-auto CBlueTrait::getCategory() const -> uint8
+auto CBlueTrait::getCategory() const -> xi::Trait
 {
     return m_category;
 }
@@ -39,12 +39,7 @@ auto CBlueTrait::getPoints() const -> uint8
     return m_points;
 }
 
-auto CBlueTrait::getJobPointsOnly() const -> uint8
+auto CBlueTrait::isGiftOnly() const -> bool
 {
-    return m_jobPointsOnly;
-}
-
-void CBlueTrait::setPoints(uint8 points)
-{
-    m_points = points;
+    return m_giftOnly;
 }

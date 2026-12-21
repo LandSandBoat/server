@@ -37,6 +37,7 @@
 #include "entities/pet_entity.h"
 #include "enums/four_cc.h"
 #include "status_effect_container.h"
+#include "trait.h"
 #include "utils/blueutils.h"
 #include "utils/dataset_loader.h"
 
@@ -466,6 +467,50 @@ namespace
 std::array<CSpell*, MAX_SPELL_ID> PSpellList;           // spell list
 std::map<uint16, uint16>          PMobSkillToBlueSpell; // maps the skill id (key) to spell id (value).
 
+void SetBlueMagic(CBlueSpell* PSpell, const xi::data::BlueMagicData& data)
+{
+    if (data.Trait != xi::Trait::None && !traits::HasBlueTrait(data.Trait))
+    {
+        throw std::runtime_error(fmt::format("spell '{}' counts toward trait '{}', which has no blue_magic in data/traits.yaml",
+                                             PSpell->getName(),
+                                             xi::data::EnumTraits<xi::Trait>::toName(data.Trait)));
+    }
+
+    for (const auto& [mod, value] : data.Mods)
+    {
+        PSpell->addModifier(CModifier(mod, value));
+    }
+
+    if (!luautils::IsContentEnabled(PSpell->getContent()))
+    {
+        return;
+    }
+
+    PSpell->setSetPoints(data.SetPoints);
+    PSpell->setTrait(data.Trait);
+    PSpell->setTraitPoints(data.TraitPoints);
+    PSpell->setKnockback(data.Knockback);
+
+    const auto skillchain = [&](const std::size_t index) -> uint8
+    {
+        if (index < data.Skillchain.size())
+        {
+            return std::to_underlying(data.Skillchain[index]);
+        }
+
+        return 0;
+    };
+
+    PSpell->setPrimarySkillchain(skillchain(0));
+    PSpell->setSecondarySkillchain(skillchain(1));
+    PSpell->setTertiarySkillchain(skillchain(2));
+
+    for (const auto mobSkill : data.LearnedFrom)
+    {
+        PMobSkillToBlueSpell.emplace(std::to_underlying(mobSkill), std::to_underlying(PSpell->getID()));
+    }
+}
+
 } // namespace
 
 // Load a list of spells
@@ -514,6 +559,11 @@ void LoadSpellList()
 
         PSpell->setStatusEffect(entry.StatusEffect);
         PSpell->setStatusEffectTier(entry.StatusEffectTier);
+
+        if (entry.BlueMagic)
+        {
+            SetBlueMagic(static_cast<CBlueSpell*>(PSpell), *entry.BlueMagic);
+        }
 
         PSpellList[std::to_underlying(entry.Id)] = PSpell;
 
@@ -569,48 +619,6 @@ void LoadSpellList()
 
         const auto filename = fmt::format("./scripts/actions/spells/{}/{}.lua", switchKey, PSpell->getName());
         luautils::LoadLuaObjectFromFile(filename);
-    }
-
-    auto rset = db::preparedStmt("SELECT spellid, mob_skill_id, set_points, trait_category, trait_category_weight, "
-                                 "primary_sc, secondary_sc, tertiary_sc, knockback "
-                                 "FROM blue_spell_list");
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        const auto spellId = rset->get<uint16>("spellid");
-        if (spellId >= MAX_SPELL_ID || PSpellList[spellId] == nullptr || PSpellList[spellId]->getSpellGroup() != xi::SpellGroup::Blue)
-        {
-            continue;
-        }
-
-        if (!luautils::IsContentEnabled(PSpellList[spellId]->getContent()))
-        {
-            continue;
-        }
-
-        auto* PBlueSpell = static_cast<CBlueSpell*>(PSpellList[spellId]);
-
-        PBlueSpell->setMonsterSkillId(rset->get<uint16>("mob_skill_id"));
-        PBlueSpell->setSetPoints(rset->get<uint16>("set_points"));
-        PBlueSpell->setTraitCategory(rset->get<uint16>("trait_category"));
-        PBlueSpell->setTraitWeight(rset->get<uint16>("trait_category_weight"));
-        PBlueSpell->setPrimarySkillchain(rset->get<uint16>("primary_sc"));
-        PBlueSpell->setSecondarySkillchain(rset->get<uint16>("secondary_sc"));
-        PBlueSpell->setTertiarySkillchain(rset->get<uint16>("tertiary_sc"));
-        PBlueSpell->setKnockback(rset->getOrDefault<Knockback>("knockback", Knockback::None));
-        PMobSkillToBlueSpell.insert(std::make_pair(rset->get<uint16>("mob_skill_id"), spellId));
-    }
-
-    rset = db::preparedStmt("SELECT spellId, modId, value FROM blue_spell_mods");
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        const auto spellId = rset->get<uint16>("spellId");
-        const auto modID   = rset->get<xi::Mod>("modId");
-        const auto value   = rset->get<int16>("value");
-
-        if (spellId < MAX_SPELL_ID && PSpellList[spellId] && PSpellList[spellId]->getSpellGroup() == xi::SpellGroup::Blue)
-        {
-            static_cast<CBlueSpell*>(PSpellList[spellId])->addModifier(CModifier(modID, value));
-        }
     }
 }
 

@@ -39,6 +39,9 @@ namespace xi::data::datasets::spells
 namespace
 {
 
+constexpr uint8 kDefaultTraitPoints{ 4 };
+constexpr uint8 kMaxKnockback{ 7 };
+
 auto toMilliseconds(const std::optional<double>& seconds) -> std::chrono::milliseconds
 {
     return std::chrono::milliseconds{ std::llround(seconds.value_or(0.0) * 1000.0) };
@@ -89,14 +92,62 @@ auto toSpellAoe(const wire::Spell& source, const std::string_view key) -> std::p
     }
 }
 
+auto toBlueMagic(const wire::BlueMagic& source, const std::string_view key) -> BlueMagicData
+{
+    const auto knockback = source.knockback.value_or(0);
+    if (knockback > kMaxKnockback)
+    {
+        throw std::runtime_error(fmt::format("{} knockback {} is above {}", key, knockback, kMaxKnockback));
+    }
+
+    BlueMagicData record{
+        .SetPoints = source.set_points.value_or(0),
+        .Trait     = yaml::resolveEnum(source.trait),
+        .Knockback = static_cast<Knockback>(knockback),
+    };
+
+    if (record.Trait != xi::Trait::None)
+    {
+        record.TraitPoints = source.trait_points.value_or(kDefaultTraitPoints);
+    }
+    else if (source.trait_points)
+    {
+        throw std::runtime_error(fmt::format("{} has trait_points but no trait", key));
+    }
+
+    for (const auto& mobSkill : source.learned_from.value_or(std::vector<yaml::EnumToken<xi::MobSkill>>{}))
+    {
+        record.LearnedFrom.emplace_back(yaml::resolveEnum(mobSkill));
+    }
+
+    for (const auto& skillchain : source.skillchain.value_or(std::vector<yaml::EnumToken<xi::SkillchainType>>{}))
+    {
+        record.Skillchain.emplace_back(yaml::resolveEnum(skillchain));
+    }
+
+    if (record.Skillchain.size() > 3)
+    {
+        throw std::runtime_error(fmt::format("{} has more than three skillchain properties", key));
+    }
+
+    for (const auto& [mod, value] : yaml::resolveKeys(source.mods))
+    {
+        record.Mods.emplace_back(mod, value);
+    }
+
+    std::ranges::sort(record.Mods);
+    return record;
+}
+
 } // namespace
 
 auto Dataset::decode(const std::string_view text) -> Records
 {
     const auto document = yaml::read<YamlDocument>(text);
 
-    Records                    records;
-    std::unordered_set<uint16> ids;
+    Records                          records;
+    std::unordered_set<uint16>       ids;
+    std::unordered_set<xi::MobSkill> taughtBy;
 
     for (const auto& [key, source] : document.spells)
     {
@@ -165,6 +216,23 @@ auto Dataset::decode(const std::string_view text) -> Records
         if (source.status_effect)
         {
             record.StatusEffect = yaml::resolveEnum(*source.status_effect);
+        }
+
+        if (source.blue_magic)
+        {
+            if (record.Group != xi::SpellGroup::Blue)
+            {
+                throw std::runtime_error(fmt::format("{} has blue_magic but is not a blue spell", key));
+            }
+
+            record.BlueMagic = toBlueMagic(*source.blue_magic, key);
+            for (const auto mobSkill : record.BlueMagic->LearnedFrom)
+            {
+                if (!taughtBy.insert(mobSkill).second)
+                {
+                    throw std::runtime_error(fmt::format("{} is learned from mob skill {}, which is already listed", key, EnumTraits<xi::MobSkill>::toName(mobSkill)));
+                }
+            }
         }
 
         records.emplace_back(std::move(record));

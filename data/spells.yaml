@@ -8894,6 +8894,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           700
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [venom_shell_1]
+      set_points:   3
+      trait:        clear_mind
+      mods:         {mnd: 2}
 
   maelstrom:
     id:          515
@@ -8913,6 +8918,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           690
+    blue_magic:
+      learned_from: [maelstrom_1]
+      set_points:   5
+      trait:        clear_mind
+      mods:         {mnd: 2}
 
   metallic_body:
     id:            517
@@ -8921,7 +8931,7 @@ spells:
     jobs:          {blu: 8}
     content:       toau
     mp_cost:       19
-    cast_time:     3
+    cast_time:     2.5
     recast_time:   60
     targets:       [self]
     aoe_ability:   diffusion
@@ -8929,6 +8939,10 @@ spells:
     animation:     638
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: stoneskin
+    blue_magic:
+      learned_from: [metallic_body_1]
+      set_points:   1
+      trait:        max_mp_boost
 
   screwdriver:
     id:          519
@@ -8943,6 +8957,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   642
+    blue_magic:
+      learned_from: [screwdriver]
+      set_points:   3
+      trait:        evasion_bonus
+      skillchain:   [transfixion, scission]
+      mods:         {hp: 10, vit: 1, chr: 1}
 
   mp_drainkiss:
     id:                  521
@@ -8960,6 +8980,10 @@ spells:
     magic_burst_message: magic_burst_mp_drain
     animation:           664
     enmity:              {cumulative: 320}
+    blue_magic:
+      learned_from: [mp_drainkiss]
+      set_points:   4
+      mods:         {mp: 5}
 
   death_ray:
     id:                  522
@@ -8976,6 +9000,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           701
+    blue_magic:
+      learned_from: [death_ray]
+      set_points:   2
+      mods:         {hp: -5, mp: 5}
 
   sandspin:
     id:          524
@@ -8995,6 +9023,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           631
+    blue_magic:
+      learned_from: [sandspin]
+      set_points:   2
+      mods:         {vit: 1}
 
   smite_of_rage:
     id:          527
@@ -9009,6 +9041,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   683
+    blue_magic:
+      learned_from: [smite_of_rage]
+      set_points:   3
+      trait:        undead_killer
+      skillchain:   [detonation]
+      mods:         {agi: 3}
 
   bludgeon:
     id:          529
@@ -9023,6 +9061,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   643
+    blue_magic:
+      learned_from: [bludgeon]
+      set_points:   2
+      trait:        undead_killer
+      skillchain:   [liquefaction]
+      mods:         {str: 1}
 
   refueling:
     id:            530
@@ -9039,6 +9083,10 @@ spells:
     animation:     718
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: haste
+    blue_magic:
+      learned_from: [refueling_1]
+      set_points:   4
+      mods:         {agi: 2}
 
   ice_break:
     id:          531
@@ -9058,6 +9106,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           721
+    blue_magic:
+      learned_from: [ice_break_1]
+      set_points:   3
+      trait:        magic_defense_bonus
+      mods:         {int: 1}
 
   blitzstrahl:
     id:                  532
@@ -9074,6 +9127,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           697
+    blue_magic:
+      learned_from: [blitzstrahl]
+      set_points:   4
+      mods:         {dex: 3}
 
   self_destruct:
     id:          533
@@ -9093,6 +9150,12 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           673
+    blue_magic:
+      learned_from: [self_destruct_bomb]
+      set_points:   3
+      trait:        auto_refresh
+      trait_points: 2
+      mods:         {str: 2}
 
   mysterious_light:
     id:          534
@@ -9112,6 +9175,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           695
+    blue_magic:
+      learned_from: [mysterious_light]
+      set_points:   4
+      trait:        max_mp_boost
+      mods:         {agi: 3}
 
   cold_wave:
     id:          535
@@ -9132,6 +9200,12 @@ spells:
     magic_burst_message: magic_burst_damage
     animation:           726
     enmity:              {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [cold_wave_1]
+      set_points:   1
+      trait:        auto_refresh
+      trait_points: 1
+      mods:         {int: -1}
 
   poison_breath:
     id:          536
@@ -9151,6 +9225,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           660
+    blue_magic:
+      learned_from: [poison_breath_hound]
+      set_points:   1
+      trait:        clear_mind
+      mods:         {mnd: 1}
 
   stinking_gas:
     id:          537
@@ -9171,6 +9250,12 @@ spells:
     magic_burst_message: magic_burst_enfeeb
     animation:           715
     enmity:              {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [stinking_gas]
+      set_points:   2
+      trait:        auto_refresh
+      trait_points: 1
+      mods:         {agi: 1}
 
   memento_mori:
     id:            538
@@ -9180,13 +9265,18 @@ spells:
     content:       toau
     mp_cost:       46
     cast_time:     3.5
-    recast_time:   56
+    recast_time:   120
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
     animation:     735
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: magic_atk_boost
+    blue_magic:
+      learned_from: [memento_mori]
+      set_points:   4
+      trait:        magic_attack_bonus
+      mods:         {int: 1}
 
   terror_touch:
     id:          539
@@ -9201,6 +9291,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   677
+    blue_magic:
+      learned_from: [terror_touch]
+      set_points:   3
+      trait:        defense_bonus
+      skillchain:   [compression, reverberation]
+      mods:         {hp: -5, mp: 10}
 
   spinal_cleave:
     id:          540
@@ -9215,6 +9311,12 @@ spells:
     range:       8
     message:     magic_dmg
     animation:   757
+    blue_magic:
+      learned_from: [spinal_cleave]
+      set_points:   4
+      trait:        attack_bonus
+      skillchain:   [scission, detonation]
+      mods:         {vit: 2, int: 1, mnd: 1}
 
   blood_saber:
     id:          541
@@ -9225,7 +9327,7 @@ spells:
     content:     toau
     mp_cost:     25
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -9234,6 +9336,10 @@ spells:
     message:             magic_drains_hp
     magic_burst_message: magic_burst_drains_hp
     animation:           661
+    blue_magic:
+      learned_from: [blood_saber]
+      set_points:   2
+      mods:         {hp: -5, mp: 5}
 
   digest:
     id:                  542
@@ -9244,12 +9350,16 @@ spells:
     content:             toau
     mp_cost:             20
     cast_time:           4
-    recast_time:         26
+    recast_time:         90
     targets:             [enemy]
     range:               3
     message:             magic_drains_hp
     magic_burst_message: magic_burst_drains_hp
     animation:           662
+    blue_magic:
+      learned_from: [digest]
+      set_points:   2
+      mods:         {hp: -5, mp: 5}
 
   mandibular_bite:
     id:          543
@@ -9264,6 +9374,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   719
+    blue_magic:
+      learned_from: [mandibular_bite_1]
+      set_points:   2
+      trait:        plantoid_killer
+      skillchain:   [induration]
+      mods:         {int: 1}
 
   cursed_sphere:
     id:          544
@@ -9283,6 +9399,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           685
+    blue_magic:
+      learned_from: [cursed_sphere_1]
+      set_points:   2
+      trait:        magic_attack_bonus
+      mods:         {mnd: 1}
 
   sickle_slash:
     id:          545
@@ -9297,6 +9418,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   698
+    blue_magic:
+      learned_from: [sickle_slash_810]
+      set_points:   4
+      trait:        store_tp
+      skillchain:   [compression]
+      mods:         {hp: -5, mp: 15}
 
   cocoon:
     id:            547
@@ -9313,6 +9440,10 @@ spells:
     animation:     654
     enmity:        {cumulative: 1, volatile: 80}
     status_effect: defense_boost
+    blue_magic:
+      learned_from: [cocoon]
+      set_points:   1
+      mods:         {vit: 3}
 
   filamented_hold:
     id:          548
@@ -9333,6 +9464,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           723
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [filamented_hold]
+      set_points:   3
+      trait:        clear_mind
+      mods:         {vit: 1}
 
   pollen:
     id:          549
@@ -9346,6 +9482,11 @@ spells:
     targets:     [self]
     message:     magic_recovers_hp
     animation:   650
+    blue_magic:
+      learned_from: [pollen]
+      set_points:   1
+      trait:        resist_sleep
+      mods:         {hp: 5, chr: 1}
 
   power_attack:
     id:          551
@@ -9360,6 +9501,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   675
+    blue_magic:
+      learned_from: [power_attack_1]
+      set_points:   1
+      trait:        plantoid_killer
+      skillchain:   [reverberation]
+      mods:         {mnd: 1}
 
   death_scissors:
     id:          554
@@ -9374,6 +9521,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   681
+    blue_magic:
+      learned_from: [death_scissors]
+      set_points:   5
+      trait:        attack_bonus
+      skillchain:   [compression, reverberation]
+      mods:         {hp: 5, mnd: 2, chr: 2}
 
   magnetite_cloud:
     id:          555
@@ -9393,6 +9546,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           711
+    blue_magic:
+      learned_from: [magnetite_cloud]
+      set_points:   3
+      trait:        magic_defense_bonus
+      mods:         {vit: 2}
 
   eyes_on_me:
     id:                  557
@@ -9409,6 +9567,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           704
+    blue_magic:
+      learned_from: [eyes_on_me_1]
+      set_points:   4
+      trait:        magic_attack_bonus
+      mods:         {hp: -5, mp: 15}
 
   frenetic_rip:
     id:          560
@@ -9423,6 +9586,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   748
+    blue_magic:
+      learned_from: [frenetic_rip]
+      set_points:   3
+      trait:        accuracy_bonus
+      skillchain:   [induration]
+      mods:         {int: 1}
 
   frightful_roar:
     id:          561
@@ -9443,6 +9612,12 @@ spells:
     magic_burst_message: magic_burst_enfeeb
     animation:           716
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [frightful_roar_1]
+      set_points:   3
+      trait:        auto_refresh
+      trait_points: 2
+      mods:         {agi: 2}
 
   hecatomb_wave:
     id:          563
@@ -9462,6 +9637,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           732
+    blue_magic:
+      learned_from: [hecatomb_wave]
+      set_points:   3
+      trait:        max_mp_boost
+      mods:         {agi: 1}
 
   body_slam:
     id:          564
@@ -9479,6 +9659,12 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_dmg
     animation: 733
+    blue_magic:
+      learned_from: [body_slam]
+      set_points:   4
+      trait:        max_hp_boost
+      skillchain:   [impaction]
+      mods:         {mp: 5, vit: 1}
 
   radiant_breath:
     id:          565
@@ -9498,6 +9684,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           722
+    blue_magic:
+      learned_from: [radiant_breath]
+      set_points:   4
+      mods:         {hp: 5, chr: 1}
 
   helldive:
     id:          567
@@ -9512,6 +9702,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   652
+    blue_magic:
+      learned_from: [helldive_1]
+      set_points:   2
+      skillchain:   [transfixion]
+      knockback:    1
+      mods:         {hp: 5, chr: 1}
 
   jet_stream:
     id:          569
@@ -9526,6 +9722,12 @@ spells:
     range:       12
     message:     magic_dmg
     animation:   634
+    blue_magic:
+      learned_from: [jet_stream_1]
+      set_points:   4
+      trait:        rapid_shot
+      skillchain:   [impaction]
+      mods:         {dex: 2}
 
   blood_drain:
     id:                  570
@@ -9536,12 +9738,16 @@ spells:
     content:             toau
     mp_cost:             10
     cast_time:           4
-    recast_time:         26
+    recast_time:         90
     targets:             [enemy]
     range:               3
     message:             magic_drains_hp
     magic_burst_message: magic_burst_drains_hp
     animation:           635
+    blue_magic:
+      learned_from: [blood_drain_1]
+      set_points:   2
+      mods:         {hp: -5, mp: 5}
 
   sound_blast:
     id:          572
@@ -9562,6 +9768,10 @@ spells:
     magic_burst_message: magic_burst_enfeeb
     animation:           761
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [sound_blast]
+      set_points:   1
+      trait:        magic_attack_bonus
 
   feather_tickle:
     id:          573
@@ -9572,12 +9782,17 @@ spells:
     content:     toau
     mp_cost:     48
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       8
     aoe_ability: diffusion
     animation:   746
     enmity:      {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [feather_tickle]
+      set_points:   3
+      trait:        clear_mind
+      mods:         {agi: 1}
 
   feather_barrier:
     id:            574
@@ -9587,12 +9802,16 @@ spells:
     content:       toau
     mp_cost:       29
     cast_time:     2
-    recast_time:   56
+    recast_time:   120
     targets:       [self]
     message:       magic_gain_effect
     animation:     731
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: evasion_boost
+    blue_magic:
+      learned_from: [feather_barrier]
+      set_points:   2
+      trait:        resist_gravity
 
   jettatura:
     id:          575
@@ -9603,7 +9822,7 @@ spells:
     content:     toau
     mp_cost:     37
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       8
     aoe:
@@ -9613,6 +9832,10 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           720
     enmity:              {cumulative: 180, volatile: 1020}
+    blue_magic:
+      learned_from: [jettatura_1]
+      set_points:   4
+      mods:         {mp: 15}
 
   yawn:
     id:          576
@@ -9633,6 +9856,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           749
     enmity:              {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [yawn]
+      set_points:   3
+      trait:        resist_sleep
+      mods:         {hp: 5, chr: 1}
 
   foot_kick:
     id:          577
@@ -9647,6 +9875,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   639
+    blue_magic:
+      learned_from: [foot_kick_1]
+      set_points:   2
+      trait:        lizard_killer
+      skillchain:   [detonation]
+      mods:         {agi: 1}
 
   wild_carrot:
     id:          578
@@ -9661,6 +9895,11 @@ spells:
     range:       20
     message:     magic_recovers_hp
     animation:   640
+    blue_magic:
+      learned_from: [wild_carrot_1]
+      set_points:   3
+      trait:        resist_sleep
+      mods:         {hp: 5}
 
   voracious_trunk:
     id:          579
@@ -9671,12 +9910,18 @@ spells:
     content:     toau
     mp_cost:     72
     cast_time:   10
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       10
     message:     magic_starts_casting_target
     animation:   747
     enmity:      {cumulative: 320, volatile: 640}
+    blue_magic:
+      learned_from: [voracious_trunk]
+      set_points:   4
+      trait:        auto_refresh
+      trait_points: 3
+      mods:         {agi: 2}
 
   healing_breeze:
     id:          581
@@ -9694,6 +9939,11 @@ spells:
       sphere:  {origin: target, radius: 10}
     message:   magic_recovers_hp
     animation: 679
+    blue_magic:
+      learned_from: [healing_breeze]
+      set_points:   4
+      trait:        auto_regen
+      mods:         {hp: 10, chr: 2}
 
   chaotic_eye:
     id:                  582
@@ -9711,6 +9961,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           691
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [chaotic_eye_1]
+      set_points:   2
+      trait:        conserve_mp
+      mods:         {agi: 1}
 
   sheep_song:
     id:          584
@@ -9731,6 +9986,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           672
     enmity:              {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [sheep_song_1]
+      set_points:   2
+      trait:        auto_regen
+      mods:         {hp: 5, chr: 1}
 
   ram_charge:
     id:          585
@@ -9745,6 +10005,13 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   743
+    blue_magic:
+      learned_from: [ram_charge]
+      set_points:   4
+      trait:        lizard_killer
+      skillchain:   [fragmentation]
+      knockback:    2
+      mods:         {hp: 5}
 
   claw_cyclone:
     id:          587
@@ -9762,6 +10029,12 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 687
+    blue_magic:
+      learned_from: [claw_cyclone_1]
+      set_points:   2
+      trait:        lizard_killer
+      skillchain:   [scission]
+      mods:         {vit: 1}
 
   lowing:
     id:          588
@@ -9772,7 +10045,7 @@ spells:
     content:     toau
     mp_cost:     66
     cast_time:   7
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -9781,6 +10054,11 @@ spells:
     message:   is_paralyzed_2
     animation: 734
     enmity:    {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [lowing]
+      set_points:   2
+      trait:        clear_mind
+      mods:         {hp: -5}
 
   dimensional_death:
     id:          589
@@ -9795,6 +10073,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   745
+    blue_magic:
+      learned_from: [dimensional_death]
+      set_points:   5
+      trait:        accuracy_bonus
+      skillchain:   [transfixion, impaction]
+      mods:         {hp: 5, dex: 1, chr: 1}
 
   heat_breath:
     id:          591
@@ -9814,6 +10098,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           729
+    blue_magic:
+      learned_from: [heat_breath_1]
+      set_points:   4
+      trait:        magic_attack_bonus
+      mods:         {str: 3}
 
   blank_gaze:
     id:          592
@@ -9829,6 +10118,9 @@ spells:
     range:       12
     animation:   707
     enmity:      {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [blank_gaze_dispel]
+      set_points:   2
 
   magic_fruit:
     id:          593
@@ -9843,6 +10135,11 @@ spells:
     range:       20
     message:     magic_recovers_hp
     animation:   708
+    blue_magic:
+      learned_from: [magic_fruit]
+      set_points:   3
+      trait:        resist_sleep
+      mods:         {hp: 5, chr: 1}
 
   uppercut:
     id:          594
@@ -9857,6 +10154,13 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   692
+    blue_magic:
+      learned_from: [uppercut]
+      set_points:   3
+      trait:        attack_bonus
+      skillchain:   [liquefaction, impaction]
+      knockback:    2
+      mods:         {str: 2, dex: 1}
 
   thousand_needles:
     id:          595
@@ -9867,7 +10171,7 @@ spells:
     content:     toau
     mp_cost:     350
     cast_time:   12
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -9876,6 +10180,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           724
+    blue_magic:
+      learned_from: [thousand_needles_1]
+      set_points:   5
+      trait:        beast_killer
+      mods:         {vit: 3, agi: 3}
 
   pinecone_bomb:
     id:          596
@@ -9890,6 +10199,11 @@ spells:
     range:       20
     message:     magic_dmg
     animation:   710
+    blue_magic:
+      learned_from: [pinecone_bomb]
+      set_points:   2
+      skillchain:   [liquefaction]
+      mods:         {str: 1}
 
   sprout_smack:
     id:          597
@@ -9904,6 +10218,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   653
+    blue_magic:
+      learned_from: [sprout_smack]
+      set_points:   2
+      trait:        beast_killer
+      skillchain:   [reverberation]
+      mods:         {mnd: 1}
 
   soporific:
     id:          598
@@ -9914,7 +10234,7 @@ spells:
     content:     toau
     mp_cost:     38
     cast_time:   3
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -9922,8 +10242,13 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:             is_paralyzed_2
     magic_burst_message: magic_burst_enfeeb_is
-    animation:           682
+    animation:           938
     enmity:              {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [soporific]
+      set_points:   4
+      trait:        clear_mind
+      mods:         {hp: -5, mp: 5}
 
   queasyshroom:
     id:          599
@@ -9938,6 +10263,11 @@ spells:
     range:       12
     message:     magic_dmg
     animation:   669
+    blue_magic:
+      learned_from: [queasyshroom_1]
+      set_points:   2
+      skillchain:   [compression]
+      mods:         {hp: -5, mp: 5}
 
   wild_oats:
     id:          603
@@ -9952,6 +10282,12 @@ spells:
     range:       12
     message:     magic_dmg
     animation:   656
+    blue_magic:
+      learned_from: [wild_oats_1]
+      set_points:   3
+      trait:        beast_killer
+      skillchain:   [transfixion]
+      mods:         {hp: 10, chr: 1}
 
   bad_breath:
     id:          604
@@ -9962,7 +10298,7 @@ spells:
     content:     toau
     mp_cost:     212
     cast_time:   8.75
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       12
     aoe:
@@ -9971,6 +10307,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           694
+    blue_magic:
+      learned_from: [bad_breath_1]
+      set_points:   5
+      trait:        fast_cast
+      mods:         {int: 2, mnd: 2}
 
   geist_wall:
     id:          605
@@ -9989,6 +10330,10 @@ spells:
       sphere:  {origin: caster, radius: 5}
     animation: 703
     enmity:    {cumulative: 320, volatile: 320}
+    blue_magic:
+      learned_from: [geist_wall]
+      set_points:   3
+      mods:         {hp: -5, mp: 10}
 
   awful_eye:
     id:          606
@@ -10009,6 +10354,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb
     animation:           709
     enmity:              {cumulative: 1, volatile: 180}
+    blue_magic:
+      learned_from: [awful_eye]
+      set_points:   2
+      trait:        clear_mind
+      mods:         {mnd: 1}
 
   frost_breath:
     id:          608
@@ -10028,6 +10378,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           688
+    blue_magic:
+      learned_from: [frost_breath_1]
+      set_points:   3
+      trait:        conserve_mp
+      mods:         {int: -2}
 
   infrasonics:
     id:          610
@@ -10046,8 +10401,12 @@ spells:
       cone:    {origin: front, distance: 5}
     message:             magic_enfeeb
     magic_burst_message: magic_burst_enfeeb
-    animation:           633
+    animation:           658
     enmity:              {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [infrasonics_1]
+      set_points:   4
+      mods:         {int: 1}
 
   disseverment:
     id:          611
@@ -10062,6 +10421,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   738
+    blue_magic:
+      learned_from: [disseverment]
+      set_points:   5
+      trait:        accuracy_bonus
+      skillchain:   [distortion]
+      mods:         {int: 1, mnd: -1}
 
   actinic_burst:
     id:          612
@@ -10082,6 +10447,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb
     animation:           741
     enmity:              {cumulative: 180, volatile: 1020}
+    blue_magic:
+      learned_from: [actinic_burst]
+      set_points:   4
+      trait:        auto_refresh
+      mods:         {hp: 20, chr: 2}
 
   reactor_cool:
     id:            613
@@ -10098,6 +10468,11 @@ spells:
     animation:     742
     enmity:        {cumulative: 1, volatile: 480}
     status_effect: defense_boost
+    blue_magic:
+      learned_from: [reactor_cool]
+      set_points:   5
+      trait:        magic_attack_bonus
+      mods:         {int: 3, mnd: 3}
 
   saline_coat:
     id:            614
@@ -10114,6 +10489,11 @@ spells:
     animation:     737
     enmity:        {cumulative: 1, volatile: 480}
     status_effect: magic_def_boost
+    blue_magic:
+      learned_from: [saline_coat]
+      set_points:   3
+      trait:        defense_bonus
+      mods:         {mp: 10, vit: 2, agi: 2}
 
   plasma_charge:
     id:            615
@@ -10130,6 +10510,11 @@ spells:
     animation:     740
     enmity:        {cumulative: 1, volatile: 480}
     status_effect: shock_spikes
+    blue_magic:
+      learned_from: [plasma_charge]
+      set_points:   5
+      trait:        auto_refresh
+      mods:         {str: 3, dex: 3}
 
   temporal_shift:
     id:          616
@@ -10140,7 +10525,7 @@ spells:
     content:     toau
     mp_cost:     48
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     aoe:
@@ -10150,6 +10535,11 @@ spells:
     magic_burst_message: magic_burst_enfeeb_is
     animation:           736
     enmity:              {cumulative: 180, volatile: 1020}
+    blue_magic:
+      learned_from: [temporal_shift]
+      set_points:   5
+      trait:        attack_bonus
+      mods:         {hp: 10, mp: 15}
 
   vertical_cleave:
     id:          617
@@ -10164,6 +10554,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   739
+    blue_magic:
+      learned_from: [vertical_cleave]
+      set_points:   3
+      trait:        defense_bonus
+      skillchain:   [gravitation]
+      mods:         {hp: -5, mp: 5, vit: 1}
 
   blastbomb:
     id:          618
@@ -10183,6 +10579,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           674
+    blue_magic:
+      learned_from: [blastbomb]
+      set_points:   2
+      mods:         {str: 1}
 
   battle_dance:
     id:          620
@@ -10200,6 +10600,12 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_dmg
     animation: 668
+    blue_magic:
+      learned_from: [battle_dance]
+      set_points:   3
+      trait:        attack_bonus
+      skillchain:   [impaction]
+      mods:         {dex: 2}
 
   sandspray:
     id:          621
@@ -10210,7 +10616,7 @@ spells:
     content:     toau
     mp_cost:     43
     cast_time:   3
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       5
     aoe:
@@ -10219,6 +10625,11 @@ spells:
     message:             is_paralyzed_2
     magic_burst_message: magic_burst_enfeeb_is
     animation:           751
+    blue_magic:
+      learned_from: [sandspray]
+      set_points:   2
+      trait:        clear_mind
+      mods:         {vit: 1}
 
   grand_slam:
     id:          622
@@ -10236,6 +10647,12 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_dmg
     animation: 696
+    blue_magic:
+      learned_from: [grand_slam_1]
+      set_points:   2
+      trait:        defense_bonus
+      skillchain:   [induration]
+      mods:         {int: 1}
 
   head_butt:
     id:          623
@@ -10250,6 +10667,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   665
+    blue_magic:
+      learned_from: [head_butt_quadav]
+      set_points:   3
+      skillchain:   [impaction]
+      knockback:    1
+      mods:         {dex: 2}
 
   bomb_toss:
     id:          626
@@ -10269,6 +10692,10 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           645
+    blue_magic:
+      learned_from: [bomb_toss_1]
+      set_points:   3
+      mods:         {str: 2}
 
   frypan:
     id:          628
@@ -10286,6 +10713,12 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_dmg
     animation: 646
+    blue_magic:
+      learned_from: [frypan_1]
+      set_points:   3
+      trait:        max_hp_boost
+      skillchain:   [impaction]
+      mods:         {dex: 2}
 
   flying_hip_press:
     id:          629
@@ -10304,6 +10737,11 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_dmg
     animation: 725
+    blue_magic:
+      learned_from: [flying_hip_press]
+      set_points:   3
+      trait:        max_hp_boost
+      mods:         {agi: 1}
 
   hydro_shot:
     id:          631
@@ -10318,6 +10756,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   714
+    blue_magic:
+      learned_from: [hydro_shot]
+      set_points:   3
+      trait:        rapid_shot
+      skillchain:   [reverberation]
+      mods:         {mnd: 2}
 
   diamondhide:
     id:          632
@@ -10327,7 +10771,7 @@ spells:
     content:     toau
     mp_cost:     99
     cast_time:   7
-    recast_time: 26
+    recast_time: 90
     targets:     [self]
     range:       10
     aoe:
@@ -10337,6 +10781,10 @@ spells:
     animation:     753
     enmity:        {cumulative: 1, volatile: 300}
     status_effect: stoneskin
+    blue_magic:
+      learned_from: [diamondhide_1897]
+      set_points:   3
+      mods:         {vit: 1}
 
   enervation:
     id:          633
@@ -10356,6 +10804,11 @@ spells:
     message:   magic_enfeeb
     animation: 754
     enmity:    {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [enervation]
+      set_points:   5
+      trait:        counter
+      mods:         {hp: -5, mp: 5}
 
   light_of_penance:
     id:          634
@@ -10371,6 +10824,12 @@ spells:
     range:       12
     animation:   727
     enmity:      {cumulative: 1, volatile: 640}
+    blue_magic:
+      learned_from: [light_of_penance]
+      set_points:   5
+      trait:        auto_refresh
+      trait_points: 2
+      mods:         {hp: 15, chr: 1}
 
   warm_up:
     id:            636
@@ -10379,14 +10838,19 @@ spells:
     jobs:          {blu: 68}
     content:       toau
     mp_cost:       59
-    cast_time:     3
-    recast_time:   56
+    cast_time:     2.5
+    recast_time:   120
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
     animation:     752
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: accuracy_boost
+    blue_magic:
+      learned_from: [warm_up_1]
+      set_points:   4
+      trait:        clear_mind
+      mods:         {vit: 1}
 
   firespit:
     id:                  637
@@ -10403,6 +10867,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           758
+    blue_magic:
+      learned_from: [firespit]
+      set_points:   5
+      trait:        conserve_mp
+      mods:         {str: 3}
 
   feather_storm:
     id:          638
@@ -10417,6 +10886,12 @@ spells:
     range:       12
     message:     magic_dmg
     animation:   648
+    blue_magic:
+      learned_from: [feather_storm]
+      set_points:   3
+      trait:        rapid_shot
+      skillchain:   [transfixion]
+      mods:         {hp: 5, chr: 2}
 
   tail_slap:
     id:          640
@@ -10434,6 +10909,12 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 756
+    blue_magic:
+      learned_from: [tail_slap_1771]
+      set_points:   4
+      trait:        store_tp
+      skillchain:   [reverberation]
+      mods:         {mnd: 2}
 
   hysteric_barrage:
     id:          641
@@ -10448,6 +10929,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   755
+    blue_magic:
+      learned_from: [hysteric_barrage]
+      set_points:   5
+      trait:        evasion_bonus
+      skillchain:   [detonation]
+      mods:         {dex: 2, agi: 1}
 
   amplification:
     id:            642
@@ -10456,8 +10943,8 @@ spells:
     jobs:          {blu: 70}
     content:       toau
     mp_cost:       48
-    cast_time:     4
-    recast_time:   56
+    cast_time:     3.5
+    recast_time:   120
     targets:       [self]
     range:         20
     aoe_ability:   diffusion
@@ -10465,6 +10952,10 @@ spells:
     animation:     760
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: magic_atk_boost
+    blue_magic:
+      learned_from: [amplification]
+      set_points:   3
+      mods:         {hp: -5, mp: 5}
 
   cannonball:
     id:          643
@@ -10479,6 +10970,11 @@ spells:
     range:       20
     message:     magic_dmg
     animation:   759
+    blue_magic:
+      learned_from: [cannonball]
+      set_points:   3
+      skillchain:   [fusion]
+      mods:         {str: 1, dex: 1}
 
   mind_blast:
     id:                  644
@@ -10495,6 +10991,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           762
+    blue_magic:
+      learned_from: [mind_blast]
+      set_points:   4
+      trait:        clear_mind
+      mods:         {mp: 5, mnd: 1}
 
   exuviation:
     id:          645
@@ -10511,6 +11012,11 @@ spells:
     message:     magic_recovers_hp
     animation:   763
     enmity:      {cumulative: 640, volatile: 640}
+    blue_magic:
+      learned_from: [exuviation]
+      set_points:   4
+      trait:        resist_sleep
+      mods:         {hp: 5, mp: 5, chr: 1}
 
   magic_hammer:
     id:                  646
@@ -10527,6 +11033,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           764
+    blue_magic:
+      learned_from: [magic_hammer]
+      set_points:   4
+      trait:        magic_attack_bonus
+      mods:         {mp: -5, mnd: 2}
 
   zephyr_mantle:
     id:            647
@@ -10536,7 +11047,7 @@ spells:
     jobs:          {blu: 65}
     content:       toau
     mp_cost:       31
-    cast_time:     4
+    cast_time:     3.5
     recast_time:   60
     targets:       [self]
     aoe_ability:   diffusion
@@ -10544,6 +11055,11 @@ spells:
     animation:     765
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: blink
+    blue_magic:
+      learned_from: [zephyr_mantle]
+      set_points:   2
+      trait:        conserve_mp
+      mods:         {agi: 2}
 
   regurgitation:
     id:                  648
@@ -10561,6 +11077,12 @@ spells:
     magic_burst_message: magic_burst_damage
     animation:           770
     enmity:              {cumulative: 1, volatile: 640}
+    blue_magic:
+      learned_from: [regurgitation]
+      set_points:   1
+      trait:        resist_gravity
+      knockback:    3
+      mods:         {mp: 3, int: 1, mnd: 1}
 
   seedspray:
     id:          650
@@ -10577,6 +11099,12 @@ spells:
     message:     magic_dmg
     animation:   771
     enmity:      {cumulative: 1, volatile: 640}
+    blue_magic:
+      learned_from: [seedspray]
+      set_points:   2
+      trait:        beast_killer
+      skillchain:   [induration, detonation]
+      mods:         {vit: 1}
 
   corrosive_ooze:
     id:                  651
@@ -10593,6 +11121,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           768
+    blue_magic:
+      learned_from: [corrosive_ooze]
+      set_points:   4
+      trait:        clear_mind
+      mods:         {hp: -10, mp: 10}
 
   spiral_spin:
     id:          652
@@ -10607,6 +11140,12 @@ spells:
     range:       12
     message:     magic_dmg
     animation:   772
+    blue_magic:
+      learned_from: [spiral_spin]
+      set_points:   3
+      trait:        plantoid_killer
+      skillchain:   [transfixion]
+      mods:         {hp: 5, str: 1}
 
   asuran_claws:
     id:          653
@@ -10621,6 +11160,12 @@ spells:
     range:       3
     message:     magic_dmg
     animation:   769
+    blue_magic:
+      learned_from: [asuran_claws]
+      set_points:   2
+      trait:        counter
+      skillchain:   [liquefaction, impaction]
+      mods:         {agi: 3}
 
   sub_zero_smash:
     id:          654
@@ -10638,6 +11183,12 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 790
+    blue_magic:
+      learned_from: [sub_zero_smash]
+      set_points:   4
+      trait:        fast_cast
+      skillchain:   [fragmentation]
+      mods:         {hp: 10, vit: 3}
 
   triumphant_roar:
     id:            655
@@ -10646,15 +11197,19 @@ spells:
     skill:         blue_magic
     jobs:          {blu: 71}
     content:       toau
-    mp_cost:       36
-    cast_time:     1.75
-    recast_time:   26
+    mp_cost:       24
+    cast_time:     0.5
+    recast_time:   90
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
     animation:     789
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: attack_boost
+    blue_magic:
+      learned_from: [triumphant_roar]
+      set_points:   3
+      mods:         {str: 3}
 
   acrid_stream:
     id:          656
@@ -10673,6 +11228,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 791
+    blue_magic:
+      learned_from: [acrid_stream]
+      set_points:   3
+      trait:        double_attack
+      mods:         {dex: 2, mnd: 2}
 
   blazing_bound:
     id:          657
@@ -10688,6 +11248,11 @@ spells:
     range:       20
     message:     magic_dmg
     animation:   792
+    blue_magic:
+      learned_from: [blazing_bound]
+      set_points:   3
+      trait:        dual_wield
+      mods:         {vit: 2, agi: 1}
 
   plenilune_embrace:
     id:            658
@@ -10704,6 +11269,10 @@ spells:
     message:       magic_recovers_hp
     animation:     793
     status_effect: attack_boost
+    blue_magic:
+      learned_from: [plenilune_embrace_up, plenilune_embrace_down]
+      set_points:   4
+      mods:         {mp: 5, str: 2}
 
   demoralizing_roar:
     id:          659
@@ -10723,6 +11292,11 @@ spells:
     message:   magic_enfeeb
     animation: 794
     enmity:    {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [demoralizing_roar]
+      set_points:   4
+      trait:        double_attack
+      mods:         {str: -2, vit: 3}
 
   cimicine_discharge:
     id:          660
@@ -10742,6 +11316,12 @@ spells:
     message:   magic_enfeeb
     animation: 795
     enmity:    {cumulative: 1, volatile: 320}
+    blue_magic:
+      learned_from: [cimicine_discharge]
+      set_points:   3
+      trait:        magic_burst_bonus
+      trait_points: 6
+      mods:         {dex: 1, agi: 2}
 
   animating_wail:
     id:            661
@@ -10759,6 +11339,11 @@ spells:
     animation:     799
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: haste
+    blue_magic:
+      learned_from: [animating_wail]
+      set_points:   5
+      trait:        dual_wield
+      mods:         {hp: 20}
 
   battery_charge:
     id:            662
@@ -10769,13 +11354,17 @@ spells:
     content:       abyssea
     mp_cost:       50
     cast_time:     3.5
-    recast_time:   11
+    recast_time:   75
     targets:       [self]
     aoe_ability:   diffusion
     message:       magic_gain_effect
     animation:     798
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: refresh
+    blue_magic:
+      learned_from: [battery_charge]
+      set_points:   3
+      mods:         {mp: 10, mnd: 1}
 
   leafstorm:
     id:          663
@@ -10786,7 +11375,7 @@ spells:
     content:     abyssea
     mp_cost:     132
     cast_time:   6
-    recast_time: 1
+    recast_time: 65
     targets:     [enemy]
     range:       10
     aoe:
@@ -10794,6 +11383,12 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 796
+    blue_magic:
+      learned_from: [leafstorm]
+      set_points:   4
+      trait:        magic_burst_bonus
+      trait_points: 6
+      mods:         {mp: 3, mnd: 1, chr: 1}
 
   regeneration:
     id:            664
@@ -10811,6 +11406,10 @@ spells:
     animation:     797
     enmity:        {cumulative: 320, volatile: 320}
     status_effect: regen
+    blue_magic:
+      learned_from: [regeneration_1]
+      set_points:   2
+      mods:         {mnd: 2}
 
   final_sting:
     id:          665
@@ -10820,11 +11419,17 @@ spells:
     content:     abyssea
     mp_cost:     88
     cast_time:   5
-    recast_time: 11
+    recast_time: 75
     targets:     [enemy]
     range:       5
     message:     magic_dmg
     animation:   651
+    blue_magic:
+      learned_from: [final_sting]
+      set_points:   1
+      trait:        zanshin
+      skillchain:   [fusion]
+      mods:         {hp: -20, agi: 5}
 
   goblin_rush:
     id:          666
@@ -10839,6 +11444,13 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   644
+    blue_magic:
+      learned_from: [goblin_rush]
+      set_points:   3
+      trait:        skillchain_bonus
+      trait_points: 6
+      skillchain:   [fusion, impaction]
+      mods:         {hp: 10, dex: 2, mnd: -3}
 
   vanity_dive:
     id:          667
@@ -10853,6 +11465,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   802
+    blue_magic:
+      learned_from: [vanity_dive]
+      set_points:   2
+      trait:        accuracy_bonus
+      skillchain:   [scission, transfixion]
+      mods:         {agi: 3, chr: -2}
 
   magic_barrier:
     id:          668
@@ -10868,6 +11486,11 @@ spells:
     aoe_ability: diffusion
     message:     magic_gain_effect
     animation:   803
+    blue_magic:
+      learned_from: [magic_barrier_1]
+      set_points:   3
+      trait:        max_mp_boost
+      mods:         {mp: 7, int: 2}
 
   whirl_of_rage:
     id:          669
@@ -10885,6 +11508,12 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 684
+    blue_magic:
+      learned_from: [whirl_of_rage]
+      set_points:   2
+      trait:        zanshin
+      skillchain:   [scission, detonation]
+      mods:         {str: 2, dex: 2}
 
   benthic_typhoon:
     id:          670
@@ -10892,9 +11521,9 @@ spells:
     skill:       blue_magic
     jobs:        {blu: 83}
     content:     abyssea
-    mp_cost:     56
+    mp_cost:     43
     cast_time:   0.5
-    recast_time: 48
+    recast_time: 51
     targets:     [enemy]
     range:       5
     aoe:
@@ -10902,6 +11531,13 @@ spells:
       cone:    {origin: front, distance: 10}
     message:   magic_dmg
     animation: 801
+    blue_magic:
+      learned_from: [benthic_typhoon]
+      set_points:   4
+      trait:        skillchain_bonus
+      trait_points: 6
+      skillchain:   [gravitation, transfixion]
+      mods:         {str: 2, dex: -1, vit: 2, agi: -1}
 
   auroral_drape:
     id:          671
@@ -10920,6 +11556,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   is_paralyzed_2
     animation: 804
+    blue_magic:
+      learned_from: [auroral_drape]
+      set_points:   4
+      trait:        fast_cast
+      mods:         {int: 3, chr: -2}
 
   osmosis:
     id:          672
@@ -10930,11 +11571,16 @@ spells:
     content:     abyssea
     mp_cost:     47
     cast_time:   6
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       20
     message:     magic_drains_hp
     animation:   800
+    blue_magic:
+      learned_from: [osmosis]
+      set_points:   5
+      trait:        magic_defense_bonus
+      mods:         {mnd: 3, chr: -2}
 
   quadratic_continuum:
     id:          673
@@ -10949,6 +11595,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   805
+    blue_magic:
+      learned_from: [quadratic_continuum]
+      set_points:   4
+      trait:        dual_wield
+      skillchain:   [distortion, scission]
+      mods:         {dex: 3, chr: -2}
 
   fantod:
     id:          674
@@ -10964,6 +11616,11 @@ spells:
     aoe_ability: diffusion
     message:     magic_gain_effect
     animation:   806
+    blue_magic:
+      learned_from: [fantod_1]
+      set_points:   1
+      trait:        store_tp
+      mods:         {hp: -10, dex: 2, agi: 2}
 
   thermal_pulse:
     id:          675
@@ -10974,7 +11631,7 @@ spells:
     content:     abyssea
     mp_cost:     151
     cast_time:   5.5
-    recast_time: 8
+    recast_time: 72
     targets:     [enemy]
     range:       10
     aoe:
@@ -10982,6 +11639,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 827
+    blue_magic:
+      learned_from: [thermal_pulse]
+      set_points:   3
+      trait:        attack_bonus
+      mods:         {vit: 2}
 
   empty_thrash:
     id:          677
@@ -10999,6 +11661,12 @@ spells:
       cone:    {origin: front, distance: 10}
     message:   magic_dmg
     animation: 828
+    blue_magic:
+      learned_from: [empty_thrash_1230]
+      set_points:   3
+      trait:        double_attack
+      skillchain:   [compression, scission]
+      mods:         {str: 3, chr: -2}
 
   dream_flower:
     id:          678
@@ -11017,6 +11685,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   is_paralyzed_2
     animation: 655
+    blue_magic:
+      learned_from: [dream_flower_1]
+      set_points:   3
+      trait:        magic_attack_bonus
+      mods:         {hp: 5, mp: 5, chr: 2}
 
   occultation:
     id:            679
@@ -11027,13 +11700,18 @@ spells:
     content:       abyssea
     mp_cost:       138
     cast_time:     1.5
-    recast_time:   26
+    recast_time:   90
     targets:       [self]
     range:         5
     aoe_ability:   diffusion
     message:       magic_gain_effect
     animation:     829
     status_effect: blink
+    blue_magic:
+      learned_from: [occultation]
+      set_points:   3
+      trait:        evasion_bonus
+      mods:         {vit: 3, chr: -2}
 
   charged_whisker:
     id:          680
@@ -11044,7 +11722,7 @@ spells:
     content:     abyssea
     mp_cost:     183
     cast_time:   5
-    recast_time: 23
+    recast_time: 87
     targets:     [enemy]
     range:       10
     aoe:
@@ -11052,6 +11730,12 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 830
+    blue_magic:
+      learned_from: [charged_whisker]
+      set_points:   4
+      trait:        gilfinder
+      trait_points: 6
+      mods:         {hp: -10, dex: 2, int: 2}
 
   winds_of_promyvion:
     id:          681
@@ -11069,6 +11753,11 @@ spells:
       affects: [self, party]
       sphere:  {origin: target, radius: 10}
     animation: 831
+    blue_magic:
+      learned_from: [winds_of_promyvion_1]
+      set_points:   5
+      trait:        auto_refresh
+      mods:         {mnd: 3, chr: -2}
 
   delta_thrust:
     id:          682
@@ -11083,8 +11772,14 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   832
+    blue_magic:
+      learned_from: [delta_thrust]
+      set_points:   2
+      trait:        dual_wield
+      skillchain:   [liquefaction, detonation]
+      mods:         {hp: 15, mp: -5, int: -1}
 
-  evryones_grudge:
+  everyones_grudge:
     id:          683
     group:       blue
     element:     dark
@@ -11093,11 +11788,17 @@ spells:
     content:     abyssea
     mp_cost:     185
     cast_time:   6
-    recast_time: 18.5
+    recast_time: 82.5
     targets:     [enemy]
     range:       20
     message:     magic_dmg
     animation:   728
+    blue_magic:
+      learned_from: [everyones_grudge]
+      set_points:   4
+      trait:        gilfinder
+      trait_points: 6
+      mods:         {str: -1, vit: -1, int: 2, mnd: 2}
 
   reaving_wind:
     id:          684
@@ -11108,13 +11809,19 @@ spells:
     content:     abyssea
     mp_cost:     84
     cast_time:   4
-    recast_time: 26
+    recast_time: 90
     targets:     [enemy]
     range:       10
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
     animation: 833
+    blue_magic:
+      learned_from: [reaving_wind]
+      set_points:   4
+      trait:        magic_burst_bonus
+      trait_points: 6
+      mods:         {str: 2, agi: 2}
 
   barrier_tusk:
     id:          685
@@ -11129,6 +11836,11 @@ spells:
     targets:     [self]
     message:     magic_gain_effect
     animation:   837
+    blue_magic:
+      learned_from: [barrier_tusk]
+      set_points:   3
+      trait:        max_hp_boost
+      mods:         {hp: 15, mp: -15, vit: 3}
 
   mortal_ray:
     id:          686
@@ -11139,11 +11851,16 @@ spells:
     content:     abyssea
     mp_cost:     267
     cast_time:   8.5
-    recast_time: 22
+    recast_time: 150
     targets:     [enemy]
     range:       5
     message:     is_paralyzed_2
     animation:   838
+    blue_magic:
+      learned_from: [mortal_ray_1]
+      set_points:   4
+      trait:        dual_wield
+      mods:         {str: 2, mnd: 2}
 
   water_bomb:
     id:          687
@@ -11162,6 +11879,11 @@ spells:
       sphere:  {origin: target, radius: 5}
     message:   magic_dmg
     animation: 843
+    blue_magic:
+      learned_from: [water_bomb]
+      set_points:   2
+      trait:        conserve_mp
+      mods:         {mp: 20, str: -3, vit: -3, int: 4, mnd: 2}
 
   heavy_strike:
     id:          688
@@ -11176,6 +11898,13 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   842
+    blue_magic:
+      learned_from: [heavy_strike]
+      set_points:   2
+      trait:        double_attack
+      skillchain:   [fragmentation, transfixion]
+      knockback:    4
+      mods:         {str: 2}
 
   dark_orb:
     id:          689
@@ -11186,11 +11915,16 @@ spells:
     content:     abyssea
     mp_cost:     124
     cast_time:   7
-    recast_time: 8
+    recast_time: 72
     targets:     [enemy]
     range:       20
     message:     magic_dmg
     animation:   841
+    blue_magic:
+      learned_from: [dark_orb]
+      set_points:   3
+      trait:        counter
+      mods:         {agi: 2, mnd: 2}
 
   white_wind:
     id:          690
@@ -11209,6 +11943,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_recovers_hp
     animation: 750
+    blue_magic:
+      learned_from: [white_wind]
+      set_points:   5
+      trait:        auto_regen
+      mods:         {hp: 5, agi: 1}
 
   sudden_lunge:
     id:          692
@@ -11223,6 +11962,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   840
+    blue_magic:
+      learned_from: [sudden_lunge]
+      set_points:   4
+      trait:        store_tp
+      skillchain:   [detonation]
+      mods:         {hp: -5, mp: -5, dex: 1, agi: 1}
 
   quadrastrike:
     id:          693
@@ -11237,6 +11982,13 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   848
+    blue_magic:
+      learned_from: [quadrastrike]
+      set_points:   5
+      trait:        skillchain_bonus
+      trait_points: 6
+      skillchain:   [liquefaction, scission, impaction]
+      mods:         {str: 3, chr: 3}
 
   vapor_spray:
     id:          694
@@ -11247,7 +11999,7 @@ spells:
     content:     abyssea
     mp_cost:     172
     cast_time:   3
-    recast_time: 19
+    recast_time: 83
     targets:     [enemy]
     range:       12
     aoe:
@@ -11255,6 +12007,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 849
+    blue_magic:
+      learned_from: [vapor_spray]
+      set_points:   3
+      trait:        max_mp_boost
+      mods:         {hp: 15, vit: 4}
 
   thunder_breath:
     id:          695
@@ -11265,7 +12022,7 @@ spells:
     content:     abyssea
     mp_cost:     193
     cast_time:   7
-    recast_time: 48
+    recast_time: 112
     targets:     [enemy]
     range:       12
     aoe:
@@ -11273,6 +12030,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 850
+    blue_magic:
+      learned_from: [thunder_breath]
+      set_points:   4
+      trait:        max_hp_boost
+      mods:         {str: 2, dex: 2}
 
   orcish_counterstance:
     id:          696
@@ -11283,10 +12045,14 @@ spells:
     content:     abyssea
     mp_cost:     18
     cast_time:   4
-    recast_time: 11
+    recast_time: 75
     targets:     [self]
     message:     magic_gain_effect
     animation:   851
+    blue_magic:
+      set_points: 5
+      trait:      counter
+      mods:       {hp: 10, str: 3, dex: -2, vit: 3, agi: -2}
 
   amorphic_spikes:
     id:          697
@@ -11301,6 +12067,13 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   852
+    blue_magic:
+      learned_from: [amorphic_spikes]
+      set_points:   4
+      trait:        gilfinder
+      trait_points: 6
+      skillchain:   [gravitation, transfixion]
+      mods:         {int: 5, mnd: 2}
 
   wind_breath:
     id:          698
@@ -11319,6 +12092,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 853
+    blue_magic:
+      learned_from: [wind_breath]
+      set_points:   2
+      trait:        fast_cast
+      mods:         {str: 2, agi: 2}
 
   barbed_crescent:
     id:          699
@@ -11333,6 +12111,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   854
+    blue_magic:
+      learned_from: [barbed_crescent]
+      set_points:   2
+      trait:        dual_wield
+      skillchain:   [distortion, scission]
+      mods:         {str: -3, dex: 4}
 
   natures_meditation:
     id:          700               # Capture needed
@@ -11348,6 +12132,11 @@ spells:
     aoe_ability: diffusion
     message:     magic_gain_effect
     animation:   907
+    blue_magic:
+      set_points:   6
+      trait:        accuracy_bonus
+      trait_points: 8
+      mods:         {dex: 6}
 
   tempestuous_upheaval:
     id:          701        # Capture needed
@@ -11366,6 +12155,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 908
+    blue_magic:
+      set_points:   6
+      trait:        evasion_bonus
+      trait_points: 8
+      mods:         {agi: 6}
 
   rending_deluge:
     id:          702        # Capture needed
@@ -11384,6 +12178,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 909
+    blue_magic:
+      set_points:   6
+      trait:        magic_defense_bonus
+      trait_points: 8
+      mods:         {vit: 6}
 
   embalming_earth:
     id:          703        # Capture needed
@@ -11402,6 +12201,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 910
+    blue_magic:
+      set_points:   6
+      trait:        attack_bonus
+      trait_points: 8
+      mods:         {str: 6}
 
   paralyzing_triad:
     id:          704        # Capture needed
@@ -11416,6 +12220,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   911
+    blue_magic:
+      set_points:   6
+      trait:        skillchain_bonus
+      trait_points: 8
+      skillchain:   [gravitation, scission]
+      mods:         {hp: -10, str: 4, dex: 4}
 
   foul_waters:
     id:          705        # Capture needed
@@ -11434,6 +12244,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 912
+    blue_magic:
+      set_points:   4
+      trait:        resist_silence
+      trait_points: 8
+      mods:         {hp: 10, vit: 4}
 
   glutinous_dart:
     id:          706        # Capture needed
@@ -11448,6 +12263,11 @@ spells:
     range:       20
     message:     magic_dmg
     animation:   913
+    blue_magic:
+      set_points: 2
+      trait:      max_hp_boost
+      skillchain: [fragmentation, transfixion]
+      mods:       {hp: 15, str: 3, dex: 3, int: -3}
 
   retinal_glare:
     id:          707        # Capture needed
@@ -11466,6 +12286,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 914
+    blue_magic:
+      set_points:   5
+      trait:        conserve_mp
+      trait_points: 8
+      mods:         {mp: 15, int: 3}
 
   subduction:
     id:          708        # Capture needed
@@ -11485,6 +12310,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           925
+    blue_magic:
+      set_points:   6
+      trait:        magic_attack_bonus
+      trait_points: 8
+      mods:         {mp: 25, vit: 6, int: 6}
 
   thrashing_assault:
     id:          709        # Capture needed
@@ -11499,6 +12329,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   926
+    blue_magic:
+      set_points:   7
+      trait:        double_attack
+      trait_points: 8
+      skillchain:   [fusion, impaction]
+      mods:         {hp: 20, dex: 8}
 
   erratic_flutter:
     id:          710               # Capture needed
@@ -11514,6 +12350,11 @@ spells:
     aoe_ability: diffusion
     message:     magic_gain_effect
     animation:   937
+    blue_magic:
+      set_points:   6
+      trait:        fast_cast
+      trait_points: 8
+      mods:         {hp: 15, mp: 15, agi: 5, chr: 5}
 
   restoral:
     id:          711               # Capture needed
@@ -11528,6 +12369,11 @@ spells:
     targets:     [self]
     message:     magic_recovers_hp
     animation:   940
+    blue_magic:
+      set_points:   7
+      trait:        max_hp_boost
+      trait_points: 8
+      mods:         {hp: 15, mp: 15}
 
   rail_cannon:
     id:          712        # Capture needed
@@ -11538,11 +12384,16 @@ spells:
     content:     abyssea
     mp_cost:     200
     cast_time:   2.5
-    recast_time: 52
+    recast_time: 180
     targets:     [enemy]
     range:       20
     message:     magic_dmg
     animation:   941
+    blue_magic:
+      set_points:   6
+      trait:        magic_burst_bonus
+      trait_points: 8
+      mods:         {int: 6, mnd: 6}
 
   diffusion_ray:
     id:          713        # Capture needed
@@ -11562,6 +12413,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           942
+    blue_magic:
+      set_points:   6
+      trait:        store_tp
+      trait_points: 8
+      mods:         {str: 5, vit: 7}
 
   sinker_drill:
     id:          714        # Capture needed
@@ -11576,6 +12432,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   943
+    blue_magic:
+      set_points:   6
+      trait:        critical_attack_bonus
+      trait_points: 8
+      skillchain:   [gravitation, reverberation]
+      mods:         {str: 4, dex: 4, vit: 4}
 
   molting_plumage:
     id:          715        # Capture needed
@@ -11593,6 +12455,11 @@ spells:
       cone:    {origin: front, distance: 5}
     message:   magic_dmg
     animation: 947
+    blue_magic:
+      set_points:   6
+      trait:        dual_wield
+      trait_points: 8
+      mods:         {agi: 8}
 
   nectarous_deluge:
     id:          716        # Capture needed
@@ -11610,6 +12477,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 948
+    blue_magic:
+      set_points:   6
+      trait:        beast_killer
+      trait_points: 8
+      mods:         {mnd: 8}
 
   sweeping_gouge:
     id:          717        # Capture needed
@@ -11618,11 +12490,17 @@ spells:
     jobs:        {blu: 99}
     mp_cost:     29
     cast_time:   0.5
-    recast_time: 56
+    recast_time: 120
     targets:     [enemy]
     range:       5
     message:     magic_dmg
     animation:   949
+    blue_magic:
+      set_points:   6
+      trait:        lizard_killer
+      trait_points: 8
+      skillchain:   [fragmentation, scission]
+      mods:         {hp: 25, vit: 5}
 
   atramentous_libations:
     id:          718        # Capture needed
@@ -11632,7 +12510,7 @@ spells:
     jobs:        {blu: 99}
     mp_cost:     164
     cast_time:   4
-    recast_time: 52
+    recast_time: 180
     targets:     [enemy]
     range:       5
     aoe:
@@ -11640,6 +12518,11 @@ spells:
       sphere:  {origin: caster, radius: 5}
     message:   magic_drains_hp
     animation: 950
+    blue_magic:
+      set_points:   6
+      trait:        defense_bonus
+      trait_points: 8
+      mods:         {vit: 8}
 
   searing_tempest:
     id:          719        # Capture needed
@@ -11657,6 +12540,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 996
+    blue_magic:
+      set_points:   8
+      trait:        attack_bonus
+      trait_points: 8
+      mods:         {mp: 30, str: 8}
 
   spectral_floe:
     id:          720        # Capture needed
@@ -11675,6 +12563,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           997
+    blue_magic:
+      set_points:   8
+      trait:        magic_attack_bonus
+      trait_points: 8
+      mods:         {mp: 30, int: 8}
 
   anvil_lightning:
     id:          721        # Capture needed
@@ -11692,6 +12585,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 998
+    blue_magic:
+      set_points:   8
+      trait:        accuracy_bonus
+      trait_points: 8
+      mods:         {mp: 30, dex: 8}
 
   entomb:
     id:          722        # Capture needed
@@ -11709,6 +12607,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 999
+    blue_magic:
+      set_points:   8
+      trait:        defense_bonus
+      trait_points: 8
+      mods:         {mp: 30, vit: 8}
 
   saurian_slide:
     id:          723        # Capture needed
@@ -11722,6 +12625,12 @@ spells:
     range:       5
     message:     magic_dmg
     animation:   1000
+    blue_magic:
+      set_points:   7
+      trait:        inquartata
+      trait_points: 8
+      skillchain:   [fragmentation, distortion]
+      mods:         {hp: 50, vit: 6, int: -3}
 
   palling_salvo:
     id:          724        # Capture needed
@@ -11738,6 +12647,11 @@ spells:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
     animation: 0 # Capture needed
+    blue_magic:
+      set_points:   7
+      trait:        tenacity
+      trait_points: 8
+      mods:         {dex: 6, agi: 6}
 
   blinding_fulgor:
     id:          725        # Capture needed
@@ -11755,6 +12669,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1006
+    blue_magic:
+      set_points:   8
+      trait:        magic_evasion_bonus
+      trait_points: 8
+      mods:         {hp: 40, str: 4, dex: 4, agi: 4}
 
   scouring_spate:
     id:          726        # Capture needed
@@ -11772,6 +12691,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1007
+    blue_magic:
+      set_points:   8
+      trait:        magic_defense_bonus
+      trait_points: 8
+      mods:         {mp: 30, mnd: 8}
 
   silent_storm:
     id:          727        # Capture needed
@@ -11789,6 +12713,11 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 1008
+    blue_magic:
+      set_points:   8
+      trait:        evasion_bonus
+      trait_points: 8
+      mods:         {mp: 30, agi: 8}
 
   tenebral_crush:
     id:          728        # Capture needed
@@ -11807,6 +12736,11 @@ spells:
     message:             magic_dmg
     magic_burst_message: magic_burst_damage
     animation:           1009
+    blue_magic:
+      set_points:   8
+      trait:        magic_accuracy_bonus
+      trait_points: 8
+      mods:         {mp: 30, vit: 4, int: 4, mnd: 4}
 
   thunderbolt:
     id:           736
@@ -11826,6 +12760,8 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 844
+    blue_magic:
+      learned_from: [thunderbolt_behemoth]
 
   harden_shell:
     id:           737
@@ -11841,6 +12777,8 @@ spells:
     targets:      [self]
     message:      magic_gain_effect
     animation:    845
+    blue_magic:
+      learned_from: [harden_shell_1]
 
   absolute_terror:
     id:           738
@@ -11857,6 +12795,8 @@ spells:
     range:        5
     message:      is_paralyzed_2
     animation:    855
+    blue_magic:
+      learned_from: [absolute_terror_1305]
 
   gates_of_hades:
     id:           739
@@ -11876,6 +12816,8 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 856
+    blue_magic:
+      learned_from: [gates_of_hades]
 
   tourbillion:
     id:           740
@@ -11894,6 +12836,9 @@ spells:
       sphere:  {origin: target, radius: 10}
     message:   magic_dmg
     animation: 857
+    blue_magic:
+      learned_from: [tourbillion]
+      skillchain:   [light, fragmentation]
 
   pyric_bulwark:
     id:           741
@@ -11909,6 +12854,8 @@ spells:
     targets:      [self]
     message:      magic_gain_effect
     animation:    858
+    blue_magic:
+      learned_from: [polar_bulwark]
 
   bilgestorm:
     id:           742
@@ -11927,6 +12874,9 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 859
+    blue_magic:
+      learned_from: [bilgestorm]
+      skillchain:   [darkness, gravitation]
 
   bloodrake:
     id:           743
@@ -11942,6 +12892,9 @@ spells:
     range:        5
     message:      magic_dmg
     animation:    860
+    blue_magic:
+      learned_from: [bloodrake]
+      skillchain:   [darkness, distortion]
 
   droning_whirlwind:
     id:           744                  # Capture needed
@@ -11961,6 +12914,8 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_dmg
     animation: 915
+    blue_magic:
+      learned_from: [droning_whirlwind]
 
   carcharian_verve:
     id:           745                  # Capture needed
@@ -11977,6 +12932,8 @@ spells:
     aoe_ability:  diffusion
     message:      magic_gain_effect
     animation:    916
+    blue_magic:
+      learned_from: [carcharian_verve]
 
   blistering_roar:
     id:           746                  # Capture needed
@@ -11996,6 +12953,8 @@ spells:
       sphere:  {origin: caster, radius: 10}
     message:   magic_enfeeb
     animation: 917
+    blue_magic:
+      learned_from: [blistering_roar]
 
   uproot:
     id:           747                  # Capture needed
@@ -12012,8 +12971,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 944
+    message:    magic_dmg
+    animation:  944
+    blue_magic: {}        # Capture needed
 
   crashing_thunder:
     id:           748                  # Capture needed
@@ -12030,8 +12990,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 945
+    message:    magic_dmg
+    animation:  945
+    blue_magic: {}        # Capture needed
 
   polar_roar:
     id:           749                  # Capture needed
@@ -12048,8 +13009,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   magic_dmg
-    animation: 946
+    message:    magic_dmg
+    animation:  946
+    blue_magic: {}        # Capture needed
 
   mighty_guard:
     id:           750                  # Capture needed
@@ -12065,6 +13027,7 @@ spells:
     aoe_ability:  diffusion
     message:      magic_gain_effect
     animation:    1002
+    blue_magic:   {}                   # Capture needed
 
   cruel_joke:
     id:           751                  # Capture needed
@@ -12081,8 +13044,9 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    message:   no_effect
-    animation: 1003
+    message:    no_effect
+    animation:  1003
+    blue_magic: {}        # Capture needed
 
   cesspool:
     id:           752                  # Capture needed
@@ -12099,7 +13063,8 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    animation: 0 # Capture needed
+    animation:  0  # Capture needed
+    blue_magic: {} # Capture needed
 
   tearing_gust:
     id:           753                  # Capture needed
@@ -12116,7 +13081,8 @@ spells:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 10}
-    animation: 0 # Capture needed
+    animation:  0  # Capture needed
+    blue_magic: {} # Capture needed
 
   indi_regen:
     id:            768

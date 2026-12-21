@@ -28,15 +28,21 @@
 #include "data/enums/spell_family.h"
 #include "data/enums/spell_group.h"
 #include "data/enums/target_type.h"
+#include "data/enums/trait.h"
 #include "map/data/datasets/spells/dataset.h"
+#include "map/data/datasets/traits/dataset.h"
+#include "map/data/yaml/merge.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <vector>
 
 namespace
 {
@@ -97,4 +103,71 @@ TEST_CASE("spells: fields read from data/spells.yaml", "[data][spell]")
     CHECK(find(spells, xi::Spell::RecallJugner).Name == "recall_jugner");
     CHECK(find(spells, xi::Spell::ThousandNeedles).Name == "thousand_needles");
     CHECK(find(spells, xi::Spell::HonorMarch).Name == "honor_march");
+}
+
+TEST_CASE("spells: reads blue magic data", "[data][spell]")
+{
+    const auto spells = SpellsDataset::decode(slurp("data/spells.yaml"));
+
+    const auto& goblinRush = find(spells, xi::Spell::GoblinRush).BlueMagic;
+    REQUIRE(goblinRush);
+    CHECK(goblinRush->LearnedFrom == std::vector{ xi::MobSkill::GoblinRush });
+    CHECK(goblinRush->SetPoints == 3);
+    CHECK(goblinRush->Trait == xi::Trait::SkillchainBonus);
+    CHECK(goblinRush->TraitPoints == 6);
+    CHECK(goblinRush->Skillchain == std::vector{ xi::SkillchainType::Fusion, xi::SkillchainType::Impaction });
+    CHECK(goblinRush->Mods.size() == 3);
+
+    const auto& heavyStrike = find(spells, xi::Spell::HeavyStrike).BlueMagic;
+    REQUIRE(heavyStrike);
+    CHECK(heavyStrike->TraitPoints == 4);
+    CHECK(heavyStrike->Knockback == Knockback::Level4);
+
+    CHECK_FALSE(find(spells, xi::Spell::CureIi).BlueMagic);
+}
+
+TEST_CASE("spells: every blue spell that can be set has a cost", "[data][spell]")
+{
+    const auto spells = SpellsDataset::decode(slurp("data/spells.yaml"));
+
+    for (const auto& spell : spells)
+    {
+        if (spell.Group == xi::SpellGroup::Blue && spell.Requirements != xi::SpellRequirement::UnbridledLearning)
+        {
+            INFO(spell.Name);
+            REQUIRE(spell.BlueMagic);
+            CHECK(spell.BlueMagic->SetPoints > 0);
+        }
+    }
+
+    CHECK(find(spells, xi::Spell::GlutinousDart).BlueMagic->SetPoints == 2);
+    CHECK(find(spells, xi::Spell::TenebralCrush).BlueMagic->SetPoints == 8);
+}
+
+TEST_CASE("spells: blue magic only counts toward traits that blue magic gives", "[data][spell]")
+{
+    const auto spells = SpellsDataset::decode(slurp("data/spells.yaml"));
+    const auto traits = xi::data::datasets::traits::Dataset::decode(slurp("data/traits.yaml"));
+
+    for (const auto& spell : spells)
+    {
+        if (spell.BlueMagic && spell.BlueMagic->Trait != xi::Trait::None)
+        {
+            INFO(spell.Name);
+            CHECK(std::ranges::contains(traits.Blue, spell.BlueMagic->Trait, &xi::data::BlueTraitData::Category));
+        }
+    }
+}
+
+TEST_CASE("spells: bad blue magic data is rejected", "[data][spell]")
+{
+    const auto patch = GENERATE(
+        "spells: {cure_ii: {blue_magic: {set_points: 1}}}",
+        "spells: {venom_shell: {blue_magic: {learned_from: [goblin_rush]}}}",
+        "spells: {venom_shell: {blue_magic: {trait: null, trait_points: 6}}}",
+        "spells: {venom_shell: {blue_magic: {knockback: 8}}}");
+    const auto modules = std::array{ std::string{ patch } };
+
+    INFO(patch);
+    CHECK_THROWS(SpellsDataset::decode(xi::data::mergeYaml(slurp("data/spells.yaml"), modules)));
 }

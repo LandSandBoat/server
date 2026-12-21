@@ -26,16 +26,14 @@
 class CBlueTrait : public CTrait
 {
 public:
-    CBlueTrait(uint8 category, uint8 id, bool jobPointsOnly);
+    CBlueTrait(xi::Trait category, xi::Trait id, uint8 points, bool giftOnly);
 
-    void setPoints(uint8 points);
-
-    auto getCategory() const -> uint8;
+    auto getCategory() const -> xi::Trait;
     auto getPoints() const -> uint8;
-    auto getJobPointsOnly() const -> uint8;
+    auto isGiftOnly() const -> bool;
 
 private:
-    uint8 m_points;
-    uint8 m_category;
-    bool  m_jobPointsOnly;
+    xi::Trait m_category{};
+    uint8     m_points{};
+    bool      m_giftOnly{};
 };

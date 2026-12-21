@@ -60,7 +60,7 @@ void LoadTraitsList()
 {
     const auto records = xi::data::loadDataset<xi::data::datasets::traits::Dataset>();
 
-    for (const auto& entry : records)
+    for (const auto& entry : records.Jobs)
     {
         if (!luautils::IsContentEnabled(entry.Content))
         {
@@ -79,23 +79,27 @@ void LoadTraitsList()
         PTraitsList[std::to_underlying(entry.Job)].emplace_back(PTrait);
     }
 
-    auto rset = db::preparedStmt("SELECT trait_category, trait_points_needed, traitid, modifier, value, tier, job_points_only "
-                                 "FROM blue_traits "
-                                 "WHERE traitid < ? "
-                                 "ORDER BY tier ASC",
-                                 MAX_TRAIT_ID);
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    for (const auto& entry : records.Blue)
     {
-        auto* PTrait = new CBlueTrait(rset->get<uint8>("trait_category"), rset->get<uint8>("traitid"), rset->get<bool>("job_points_only"));
+        auto* PTrait = new CBlueTrait(entry.Category, entry.Id, entry.Points, entry.GiftOnly);
 
         PTrait->setJob(xi::Job::BLU);
-        PTrait->setRank(rset->get<uint8>("tier"));
-        PTrait->setPoints(rset->get<uint8>("trait_points_needed"));
-        PTrait->setMod(rset->get<xi::Mod>("modifier"));
-        PTrait->setValue(rset->get<int16>("value"));
+        PTrait->setRank(entry.Rank);
+        PTrait->setMod(entry.Mod);
+        PTrait->setValue(entry.Value);
 
-        PTraitsList[static_cast<uint8>(xi::Job::BLU)].emplace_back(PTrait);
+        PTraitsList[std::to_underlying(xi::Job::BLU)].emplace_back(PTrait);
     }
+}
+
+auto HasBlueTrait(const xi::Trait category) -> bool
+{
+    return std::ranges::any_of(PTraitsList[std::to_underlying(xi::Job::BLU)],
+                               [&](const CTrait* PTrait)
+                               {
+                                   const auto* PBlueTrait = dynamic_cast<const CBlueTrait*>(PTrait);
+                                   return PBlueTrait && PBlueTrait->getCategory() == category;
+                               });
 }
 
 void ClearTraitsList()
