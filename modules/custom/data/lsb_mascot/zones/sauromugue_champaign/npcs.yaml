@@ -1,0 +1,6 @@
+# Enables the LandSandBoat
+npcs:
+  17269227:
+    look_at: 0
+    render:
+      door_id: 4

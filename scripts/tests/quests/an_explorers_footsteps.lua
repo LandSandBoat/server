@@ -5,7 +5,7 @@
 -- "[S]") zones don't respond to the Lump of Selbina Clay, even though retail lets
 -- you press the same monument in the past and turn the tablet in for credit.
 --
--- Retail model (ffxiclopedia / bg-wiki, cross-checked against npc_list.sql coords):
+-- Retail model (ffxiclopedia / bg-wiki, cross-checked against npcs.yaml coords):
 --   * 17 present-day monuments = the 17 quest slots.
 --   * 8 [S] zones hold the SAME monument as a present-day slot; Abelard credits
 --     them identically (Batallia Downs [S] -> slot 5, the zone in the issue).

@@ -77,7 +77,6 @@ namespace
 
 std::map<xi::ZoneId, uint16>                          MessageOffset;
 std::map<uint32, fish_t*>                             FishList;
-std::map<xi::ZoneId, std::vector<uint32>>             ChestList;
 std::map<uint16, rod_t*>                              FishingRods;
 std::map<uint16, bait_t*>                             FishingBaits;
 std::map<xi::ZoneId, std::map<uint32, fishmob_t*>>    FishZoneMobList;       // zoneid, mobid, mob
@@ -1317,12 +1316,16 @@ auto GetChestPool(const xi::ZoneId zoneId) -> std::vector<uint32>
 {
     std::vector<uint32> pool;
 
-    if (!ChestList[zoneId].empty())
+    if (auto* PZone = zoneutils::GetZone(zoneId))
     {
-        for (uint32 chestId : ChestList[zoneId])
-        {
-            pool.emplace_back(chestId);
-        }
+        PZone->ForEachNpc(
+            [&](const CNpcEntity* PNpc)
+            {
+                if (PNpc->name == "Jade_Etui")
+                {
+                    pool.emplace_back(PNpc->id);
+                }
+            });
     }
 
     return pool;
@@ -3358,20 +3361,6 @@ void LoadFishItems()
     }
 }
 
-void LoadChests()
-{
-    const auto rset = db::preparedStmt("SELECT distinct "
-                                       "npcid, (npcid & 0xFFF000) >> 12 as zoneid "
-                                       "FROM npc_list "
-                                       "WHERE name = 'Jade_Etui'");
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        uint32 chestId = rset->get<uint32>("npcid");
-        auto   zoneId  = rset->get<xi::ZoneId>("zoneid");
-        ChestList[zoneId].emplace_back(chestId);
-    }
-}
-
 void LoadFishMobs()
 {
     const auto rset = db::preparedStmt("SELECT mobid, name, level, difficulty, "
@@ -3515,7 +3504,6 @@ void InitializeFishingSystem()
     LoadFishingMessages();
     LoadFishItems();
     LoadFishMobs();
-    LoadChests();
     LoadFishingRods();
     LoadFishingBaits();
     LoadFishingBaitAffinities();

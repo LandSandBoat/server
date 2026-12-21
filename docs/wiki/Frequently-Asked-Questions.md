@@ -150,4 +150,4 @@ See below: [Why did the airship in Sauromugue Champaign used to skid along the g
 
 When incorrectly reading binary data from the database, it caused the airship in Sauromugue Champaign to skate along the ground like an air-hockey puck. It's the project namesake. It's a feature, not a bug. 👀
 
-You can re-enable this using the [lsb_mascot.sql](https://github.com/LandSandBoat/server/blob/base/modules/custom/sql/lsb_mascot.sql) module.
+You can re-enable this by adding `custom/data/lsb_mascot` to `modules/init.txt`.
