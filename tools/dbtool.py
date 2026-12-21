@@ -449,12 +449,11 @@ def fetch_files(express=False):
             sql_diffs = repo.commit(db_ver).diff(
                 release_version, paths=from_server_path("sql/")
             )
-            if len(sql_diffs) > 0:
-                for diff in sql_diffs:
-                    if os.path.exists(from_server_path(diff.b_path)):
-                        import_files.append(from_server_path(diff.b_path))
-                if len(import_files) > 0:
-                    express_enabled = True
+            for diff in sql_diffs:
+                if os.path.exists(from_server_path(diff.b_path)):
+                    import_files.append(from_server_path(diff.b_path))
+            if len(import_files) > 0:
+                express_enabled = True
             else:
                 express_enabled = False
                 if (
