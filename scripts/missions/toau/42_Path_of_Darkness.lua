@@ -109,9 +109,11 @@ mission.sections =
                 -- called during event 116.  This will finish things up and send the player to the
                 -- instance.
                 [116] = function(player, csid, option, npc)
+                    local instance = player:getInstance()
                     if
                         option == 1 and
-                        player:getLocalVar('INSTANCE_ID') == 7700
+                        instance and
+                        instance:getName() == 'path_of_darkness'
                     then
                         xi.instance.onEventFinish(player, csid, option, npc)
                     end

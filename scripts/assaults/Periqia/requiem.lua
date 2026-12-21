@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Requiem
--- Instance 5602
 -- Objective: Destroy the undead
 -----------------------------------
 local ID = zones[xi.zone.PERIQIA]
@@ -10,7 +9,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.PERIQIA,
     assaultID        = xi.assault.mission.REQUIEM,
-    instanceID       = xi.assault.instance.REQUIEM,
+    instanceName     = 'requiem',
     assaultArea      = xi.assault.assaultArea.PERIQIA,
     requiredOrders   = xi.keyItem.PERIQIA_ASSAULT_ORDERS,
 
@@ -26,7 +25,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.REQUIEM,
         entryEvent   = { 143, 32, -4, 0, 70, xi.assault.assaultArea.PERIQIA, 1 },
         confirmEvent = { 143, 4 },
         memberEvent  = { 147, 0 },

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  imperial_agent_rescue:
+    entrance:   bhaflau_thickets
+    time_limit: 30
+    start:      [-20.000, 2.276, -405.000, 63]
+    mobs:
+      - Mamool_Ja_Warder_whm
+      - Mamool_Ja_Warder_bst
+      - Mamool_Jas_Lizard: [17047555, 17047558, 17047562]
+      - Mamool_Ja_Warder_nin
+      - Dilapidated_Gate
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - Brujeel
+      - Supplies_Crate: [17047815]
+      - Zahakahm
+      - _1u4
+      - _1u5
+      - _1u6
+      - _1u7
+      - _ju0
+      - _ju1
+      - _ju2
+      - _ju3
+      - _ju4
+      - _ju5
+      - _ju6
+      - _ju7
+      - _jul
+      - _jum
+      - _jun
+
+  preemptive_strike:
+    entrance:   bhaflau_thickets
+    time_limit: 30
+    start:      [-60.350, -5.000, 27.670, 46]
+    mobs:
+      - Puk_Executioner
+      - Mamool_Ja_Executioner
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - NPC[11e]: [17047836]
+      - _1u9
+      - _1ua
+      - _1ub
+      - _1uf
+      - _1ug

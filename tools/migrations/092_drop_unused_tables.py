@@ -11,6 +11,8 @@ DROPPED_TABLES = [
     "cheat_types",
     "exp_base",
     "guild_shops",
+    "instance_entities",
+    "instance_list",
     "job_point_gifts",
     "job_points",
     "merits",

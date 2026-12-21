@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  golden_salvage:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:      [386.000, -12.000, 17.000, 46]
+    mobs:
+      - Percipient_Fish
+      - Cursed_Chest
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1jd
+      - _1jh
+      - _1ji
+      - _1jj
+      - _1jo
+      - _1jp
+      - _1jq
+      - _jj9
+      - _jja
+      - _jjb
+
+  lamia_no_13:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:      [155.000, -7.000, -175.000, 47]
+    mobs:
+      - Lamia_No13
+      - Fallen_Volunteer
+      - Fallen_Imperial_Wizard
+      - Fallen_Imperial_Trooper
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1jc
+      - _1jd
+      - _jj1
+      - _jj2
+
+  extermination:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:      [298.099, -3.943, 135.234, 149]
+    mobs:
+      - Carrion_Crab
+      - Carrion_Leech
+      - Carrion_Slime
+      - Carrion_Toad
+      - Undead_Crab
+      - Undead_Leech
+      - Undead_Slime
+      - Undead_Toad
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1jc
+      - _1jj
+      - _1jo
+      - _1jq
+      - _1jr
+      - _jj3
+      - _jj5
+      - _jjc

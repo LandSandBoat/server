@@ -34,6 +34,10 @@
 #include "entities/mob_entity.h"
 #include "modifier.h"
 
+class CInstance;
+class CMobSpellList;
+struct DropList_t;
+
 struct ModsList_t
 {
     uint32                  id;
@@ -68,6 +72,14 @@ struct SpeciesInfo
     xi::Ecosystem               Ecosystem{};
     xi::Family                  Family{};
     xi::data::MobAttributesData MobAttributes{};
+};
+
+// A template from a zone's mobs.yaml, with its loot and its own spells built.
+struct MobTemplate
+{
+    xi::data::MobTemplateData Data;
+    const DropList_t*         Loot{ nullptr };
+    CMobSpellList*            Spells{ nullptr };
 };
 
 template <class T>
@@ -122,8 +134,11 @@ void AddSqlModifiers(CMobEntity* PMob);
 
 void SetSpellList(CMobEntity*, xi::MobSpellList);
 void SetSpellList(CMobEntity*, CMobSpellList*);
-auto ApplyTemplate(CMobEntity* PMob, const xi::data::MobTemplateData& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes) -> xi::data::MobAttributesData;
-void LoadAllyTemplates(xi::ZoneId zoneId, const xi::data::Mobs& mobs);
+void LoadTemplates(xi::ZoneId zoneId, HashMap<std::string, xi::data::MobTemplateData> zoneTemplates);
+auto GetTemplates(xi::ZoneId zoneId) -> const HashMap<std::string, MobTemplate>&;
+auto GetTemplate(xi::ZoneId zoneId, const std::string& name) -> const MobTemplate*;                                                 // nullptr when the zone has no such template
+void ApplyTemplate(CMobEntity* PMob, const MobTemplate& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes = {}); // every mob is built here
+void RunInitScripts(CMobEntity* PMob);                                                                                              // call once the mob is in its zone or instance
 auto InstantiateAlly(xi::ZoneId zoneId, const std::string& name, CInstance* = nullptr) -> CMobEntity*;
 auto InstantiateDynamicMob(uint32 groupid, xi::ZoneId groupZoneId, xi::ZoneId targetZoneId) -> CMobEntity*;
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level);

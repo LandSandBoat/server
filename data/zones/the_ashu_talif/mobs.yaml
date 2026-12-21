@@ -238,6 +238,8 @@ templates:
         type: [scripted]
       stats:
         hp: 1500
+      mob_mods:
+        always_aggro: 1
     allegiance: player
 
   Gowam:
@@ -275,6 +277,8 @@ templates:
       stats:
         hp: 5750
         mp: 3000
+      mob_mods:
+        always_aggro: 1
 
   Swiftwinged_Gekko:
     id:         3826
@@ -367,6 +371,8 @@ templates:
         type: [scripted]
       stats:
         hp: 6750
+      mob_mods:
+        always_aggro: 1
 
 spawns:
   17022977:

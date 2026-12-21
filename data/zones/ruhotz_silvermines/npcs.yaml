@@ -1051,18 +1051,21 @@ npcs:
     content:  wotg
 
   17158394:
+    script: blank
     render:
       look:
         type:  standard
         model: 50
 
   17158395:
+    script: blank
     render:
       look:
         type:  standard
         model: 50
 
   17158396:
+    script: blank
     render:
       look:
         type:  standard

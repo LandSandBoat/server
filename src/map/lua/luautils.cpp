@@ -1321,78 +1321,60 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
     // Load all Name/ID pairs from mobs and npcs
     HashMap<std::string, std::vector<uint32>> lookup;
 
-    std::vector<uint16> effectiveZones;
-    effectiveZones.push_back(static_cast<uint16>(zoneId));
-
-    const auto overlayRset = db::preparedStmt("SELECT overlay_id FROM instance_list "
-                                              "WHERE instance_zone = ? AND overlay_id IS NOT NULL AND overlay_id != 0",
-                                              zoneId);
-    FOR_DB_MULTIPLE_RESULTS(overlayRset)
+    // startup and reloads pass no records, so they read the files
+    const auto fallbackMobs = [&]() -> std::optional<xi::data::Mobs>
     {
-        effectiveZones.push_back(overlayRset->get<uint16>("overlay_id"));
-    }
-
-    for (auto effectiveZone : effectiveZones)
-    {
-        const auto zone = static_cast<xi::ZoneId>(effectiveZone);
-
-        // startup and reloads pass no records, so they read the files
-        const auto handedIn = zone == zoneId;
-
-        const auto fallbackMobs = [&]() -> std::optional<xi::data::Mobs>
+        if (preloaded.Mobs)
         {
-            if (handedIn && preloaded.Mobs)
-            {
-                return std::nullopt;
-            }
-
-            return xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zone);
-        }();
-
-        const auto fallbackNpcs = [&]() -> std::optional<xi::data::Npcs>
-        {
-            if (handedIn && preloaded.Npcs)
-            {
-                return std::nullopt;
-            }
-
-            return xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zone);
-        }();
-
-        const auto* mobs = [&]() -> const xi::data::Mobs*
-        {
-            if (fallbackMobs)
-            {
-                return &*fallbackMobs;
-            }
-
-            return handedIn ? preloaded.Mobs : nullptr;
-        }();
-
-        const auto* npcs = [&]() -> const xi::data::Npcs*
-        {
-            if (fallbackNpcs)
-            {
-                return &*fallbackNpcs;
-            }
-
-            return handedIn ? preloaded.Npcs : nullptr;
-        }();
-
-        if (mobs)
-        {
-            for (const auto& spawn : mobs->Spawns)
-            {
-                lookup[spawn.Script].emplace_back(spawn.Id);
-            }
+            return std::nullopt;
         }
 
-        if (npcs)
+        return xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId);
+    }();
+
+    const auto fallbackNpcs = [&]() -> std::optional<xi::data::Npcs>
+    {
+        if (preloaded.Npcs)
         {
-            for (const auto& npc : *npcs)
-            {
-                lookup[npc.Script].emplace_back(npc.Id);
-            }
+            return std::nullopt;
+        }
+
+        return xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId);
+    }();
+
+    const auto* mobs = [&]() -> const xi::data::Mobs*
+    {
+        if (fallbackMobs)
+        {
+            return &*fallbackMobs;
+        }
+
+        return preloaded.Mobs;
+    }();
+
+    const auto* npcs = [&]() -> const xi::data::Npcs*
+    {
+        if (fallbackNpcs)
+        {
+            return &*fallbackNpcs;
+        }
+
+        return preloaded.Npcs;
+    }();
+
+    if (mobs)
+    {
+        for (const auto& spawn : mobs->Spawns)
+        {
+            lookup[spawn.Script].emplace_back(spawn.Id);
+        }
+    }
+
+    if (npcs)
+    {
+        for (const auto& npc : *npcs)
+        {
+            lookup[npc.Script].emplace_back(npc.Id);
         }
     }
 
@@ -5231,16 +5213,14 @@ void Terminate()
     std::exit(1);
 }
 
-auto GetCachedInstanceScript(uint16 instanceId) -> sol::table
+auto GetCachedInstanceScript(const xi::ZoneId zoneId, const std::string& name) -> sol::table
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(instanceId);
-
-    auto instanceScript = GetLuaObjectFromFilename(instanceData.filename);
+    auto instanceScript = GetLuaObjectFromFilename(instanceutils::GetScriptPath(zoneId, name));
     if (!instanceScript.valid())
     {
-        ShowError("luautils::GetCachedInstanceScript: Could not retrieve Lua object for instance %d", instanceId);
+        ShowErrorFmt("GetCachedInstanceScript: Could not retrieve Lua object for instance '{}' in zone {}", name, static_cast<uint16>(zoneId));
         return sol::lua_nil;
     }
 
@@ -5279,8 +5259,7 @@ void AfterInstanceRegister(CBaseEntity* PChar)
 
     TracyZoneScoped;
 
-    auto instanceData          = instanceutils::GetInstanceData(PChar->PInstance->GetID());
-    auto afterInstanceRegister = getCachedFileFunction(instanceData.filename, "afterInstanceRegister");
+    auto afterInstanceRegister = getCachedFileFunction(PChar->PInstance->scriptPath(), "afterInstanceRegister");
     if (!afterInstanceRegister.valid())
     {
         return;
@@ -5321,9 +5300,7 @@ void OnInstanceTimeUpdate(CZone* PZone, CInstance* PInstance, uint32 seconds)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceTimeUpdate = getCachedFileFunction(instanceData.filename, "onInstanceTimeUpdate");
+    auto onInstanceTimeUpdate = getCachedFileFunction(PInstance->scriptPath(), "onInstanceTimeUpdate");
     if (!onInstanceTimeUpdate.valid())
     {
         return;
@@ -5341,9 +5318,7 @@ void OnInstanceFailure(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceFailure = getCachedFileFunction(instanceData.filename, "onInstanceFailure");
+    auto onInstanceFailure = getCachedFileFunction(PInstance->scriptPath(), "onInstanceFailure");
     if (!onInstanceFailure.valid())
     {
         return;
@@ -5367,9 +5342,7 @@ void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceCreatedCallback = getCachedFileFunction(instanceData.filename, "onInstanceCreatedCallback");
+    auto onInstanceCreatedCallback = getCachedFileFunction(PInstance->scriptPath(), "onInstanceCreatedCallback");
     if (!onInstanceCreatedCallback.valid())
     {
         ShowError("luautils::OnInstanceCreatedCallback: undefined procedure onInstanceCreatedCallback");
@@ -5388,8 +5361,7 @@ void OnInstanceCreated(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData      = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceCreated = getCachedFileFunction(instanceData.filename, "onInstanceCreated");
+    auto onInstanceCreated = getCachedFileFunction(PInstance->scriptPath(), "onInstanceCreated");
     if (!onInstanceCreated.valid())
     {
         return;
@@ -5407,8 +5379,7 @@ void OnInstanceProgressUpdate(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData             = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceProgressUpdate = getCachedFileFunction(instanceData.filename, "onInstanceProgressUpdate");
+    auto onInstanceProgressUpdate = getCachedFileFunction(PInstance->scriptPath(), "onInstanceProgressUpdate");
     if (!onInstanceProgressUpdate.valid())
     {
         return;
@@ -5427,8 +5398,7 @@ void OnInstanceStageChange(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData          = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceStageChange = getCachedFileFunction(instanceData.filename, "onInstanceStageChange");
+    auto onInstanceStageChange = getCachedFileFunction(PInstance->scriptPath(), "onInstanceStageChange");
     if (!onInstanceStageChange.valid())
     {
         return;
@@ -5446,8 +5416,7 @@ void OnInstanceComplete(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData       = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceComplete = getCachedFileFunction(instanceData.filename, "onInstanceComplete");
+    auto onInstanceComplete = getCachedFileFunction(PInstance->scriptPath(), "onInstanceComplete");
     if (!onInstanceComplete.valid())
     {
         return;

@@ -2621,9 +2621,10 @@ end
 function CBaseEntity:setInstance(PLuaInstance)
 end
 
----@param instanceID integer
+---@param zoneId xi.zone
+---@param name string
 ---@return nil
-function CBaseEntity:createInstance(instanceID)
+function CBaseEntity:createInstance(zoneId, name)
 end
 
 ---@param PLuaBaseEntity CBaseEntity

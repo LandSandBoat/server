@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  behind_the_sluices:
+    entrance:   rala_waterways
+    time_limit: 30
+    start:      [-153.000, -5.700, -380.000]
+    mobs:
+      - Arciela: [17838146]
+      - The_Keeper
+      - Mistdagger
+      - The_Briars

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  the_black_coffin:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:      [0.000, -22.000, 24.000, 64]
+    mobs:
+      - Gessho
+      - Ashu_Talif_Crew_mnk
+      - Ashu_Talif_Crew_rdm
+      - Ashu_Talif_Crew_rng
+      - Ashu_Talif_Captain
+
+  against_all_odds:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:      [-9.000, -22.000, 17.000, 252]
+    mobs:
+      - Gowam
+      - Yazquhl
