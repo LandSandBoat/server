@@ -27,6 +27,7 @@
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/enums/zone.h"
+#include "data/enums/zone_overlay.h"
 
 #include <string>
 #include <string_view>
@@ -53,6 +54,7 @@ struct InstanceData
 {
     std::string                     Name;
     xi::ZoneId                      Entrance{};
+    xi::ZoneOverlay                 Overlay{};   // None uses the zone's own entities
     uint8                           TimeLimit{}; // minutes
     position_t                      Start{};
     InstanceMusicData               Music{};

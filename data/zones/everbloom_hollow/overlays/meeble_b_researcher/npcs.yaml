@@ -1,0 +1,572 @@
+# yaml-language-server: $schema=../../../../schemas/npcs.schema.json
+
+# Capture needed
+npcs:
+
+  20947057:
+    script:       qm1
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947058:
+    script:       Achieve_Master
+    display_name: Achieve Master
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947064:
+    script:       TestNPC
+    display_name: TestNPC
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947066:
+    script:       _2e0
+    display_name: _2e0
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947067:
+    script:       _2e1
+    display_name: _2e1
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947068:
+    script:       _2e2
+    display_name: _2e2
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947069:
+    script:       _2e3
+    display_name: _2e3
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947070:
+    script:       _2e4
+    display_name: _2e4
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947071:
+    script:       _2e5
+    display_name: _2e5
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947072:
+    script:       _2e6
+    display_name: _2e6
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947073:
+    script:       _2e7
+    display_name: _2e7
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947074:
+    script:       _2e8
+    display_name: _2e8
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947075:
+    script:       _2e9
+    display_name: _2e9
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947076:
+    script:       _2ea
+    display_name: _2ea
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947077:
+    script:       _2eb
+    display_name: _2eb
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947078:
+    script:       _2ec
+    display_name: _2ec
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947079:
+    script:       _2ed
+    display_name: _2ed
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947080:
+    script:       _2ee
+    display_name: _2ee
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947081:
+    script:       _2ef
+    display_name: _2ef
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947082:
+    script:       _2eg
+    display_name: _2eg
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947083:
+    script:       _2eh
+    display_name: _2eh
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947084:
+    script:       _2ei
+    display_name: _2ei
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947085:
+    script:       _2ej
+    display_name: _2ej
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947086:
+    script:       _2ek
+    display_name: _2ek
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947087:
+    script:       _2el
+    display_name: _2el
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947088:
+    script:       _2em
+    display_name: _2em
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947089:
+    script:       _2en
+    display_name: _2en
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947090:
+    script:       _2eo
+    display_name: _2eo
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947091:
+    script:       _2ep
+    display_name: _2ep
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947092:
+    script:       _2eq
+    display_name: _2eq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947093:
+    script:       _2er
+    display_name: _2er
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947094:
+    script:       _2es
+    display_name: _2es
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947095:
+    script:       _2et
+    display_name: _2et
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947096:
+    script:       _2eu
+    display_name: _2eu
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947097:
+    script:       _2ev
+    display_name: _2ev
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947098:
+    script:       _2ew
+    display_name: _2ew
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947099:
+    script:       _2ex
+    display_name: _2ex
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947100:
+    script:       _2ey
+    display_name: _2ey
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947101:
+    script:       _2ez
+    display_name: _2ez
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947102:
+    script:       _ke0
+    display_name: _ke0
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947103:
+    script:       _ke1
+    display_name: _ke1
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947104:
+    script:       _ke2
+    display_name: _ke2
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947105:
+    script:       _ke3
+    display_name: _ke3
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947106:
+    script:       _ke4
+    display_name: _ke4
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947107:
+    script:       _ke5
+    display_name: _ke5
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947108:
+    script:       _ke6
+    display_name: _ke6
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947109:
+    script:       _ke7
+    display_name: _ke7
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947110:
+    script:       _ke8
+    display_name: _ke8
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947111:
+    script:       _ke9
+    display_name: _ke9
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947112:
+    script:       _kea
+    display_name: _kea
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947113:
+    script:       _keb
+    display_name: _keb
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947114:
+    script:       _kec
+    display_name: _kec
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947115:
+    script:       _ked
+    display_name: _ked
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947116:
+    script:       _kee
+    display_name: _kee
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947117:
+    script:       _kef
+    display_name: _kef
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947118:
+    script:       _keg
+    display_name: _keg
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947119:
+    script:       _keh
+    display_name: _keh
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947120:
+    script:       _kei
+    display_name: _kei
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947121:
+    script:       _kej
+    display_name: _kej
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947122:
+    script:       _kek
+    display_name: _kek
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947123:
+    script:       _kel
+    display_name: _kel
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947124:
+    script:       _kem
+    display_name: _kem
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947125:
+    script:       _ken
+    display_name: _ken
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947126:
+    script:       _keo
+    display_name: _keo
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947127:
+    script:       _kep
+    display_name: _kep
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947128:
+    script:       _keq
+    display_name: _keq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947129:
+    script:       _ker
+    display_name: _ker
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947130:
+    script:       _kes
+    display_name: _kes
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947131:
+    script:       Speleological_Handbook
+    display_name: Speleological Handbook
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947132:
+    script:       Soothing_Strongbox
+    display_name: Soothing Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20947133:
+    script:       Soothing_Strongbox
+    display_name: Soothing Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50

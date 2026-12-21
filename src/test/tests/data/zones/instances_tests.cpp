@@ -20,6 +20,7 @@
 */
 
 #include "data/enums/zone.h"
+#include "data/enums/zone_overlay.h"
 #include "map/data/datasets/zones/instances/dataset.h"
 #include "map/data/loader.h"
 
@@ -84,10 +85,10 @@ TEST_CASE("instances: every listed entity exists", "[data][instance]")
             continue;
         }
 
-        const auto mobs = xi::data::loadZoneFile<MobsDataset>(zoneId);
-        const auto npcs = xi::data::loadZoneFile<NpcsDataset>(zoneId);
         for (const auto& instance : *instances)
         {
+            const auto mobs = xi::data::loadZoneFile<MobsDataset>(zoneId, instance.Overlay);
+            const auto npcs = xi::data::loadZoneFile<NpcsDataset>(zoneId, instance.Overlay);
             INFO(key << " " << instance.Name);
             CHECK_NOTHROW(xi::data::pickMobs(instance, mobs.value_or(xi::data::Mobs{})));
             CHECK_NOTHROW(xi::data::pickNpcs(instance, npcs.value_or(xi::data::Npcs{})));
@@ -140,4 +141,56 @@ instances:
     time_limit: 0
     start: [1, 2, 3]
 )"));
+}
+
+TEST_CASE("overlays: every one has a zone", "[data][instance]")
+{
+    size_t overlays = 0;
+    for (const auto& [key, zoneId] : xi::data::EnumTraits<xi::ZoneId>::kEntries)
+    {
+        for (const auto overlay : xi::data::zoneOverlays(zoneId))
+        {
+            INFO(key << " " << xi::data::EnumTraits<xi::ZoneOverlay>::toName(overlay));
+            const auto npcs = xi::data::loadZoneFile<NpcsDataset>(zoneId, overlay);
+            REQUIRE(npcs.has_value());
+            REQUIRE_FALSE(npcs->empty());
+            CHECK(npcs->front().Id >> 12 == (0x1000 | static_cast<uint32>(overlay)));
+            ++overlays;
+        }
+    }
+
+    CHECK(overlays == xi::data::EnumTraits<xi::ZoneOverlay>::kEntries.size() - 1);
+}
+
+TEST_CASE("overlays: an instance reads the entities of its overlay", "[data][instance]")
+{
+    const auto  instances = InstancesDataset::decode(R"(
+instances:
+  sanitization_alpha:
+    entrance: rolanberry_fields
+    overlay: sanitization_alpha
+    time_limit: 30
+    start: [1, 2, 3]
+    mobs: [Bomb]
+    npcs:
+      - Lockbox
+      - Triggered_Bomb: [20873364]
+)");
+    const auto& instance  = instances.front();
+    CHECK(instance.Overlay == xi::ZoneOverlay::SanitizationAlpha);
+    CHECK_NOTHROW(InstancesDataset::verifyZone(instances, xi::ZoneId::EverbloomHollow));
+
+    const auto npcs = xi::data::loadZoneFile<NpcsDataset>(xi::ZoneId::EverbloomHollow, instance.Overlay);
+    REQUIRE(npcs.has_value());
+    CHECK(xi::data::pickNpcs(instance, *npcs).size() == 2);
+
+    const auto mobs = MobsDataset::decode(R"(
+templates:
+  Bomb:
+    id: 1
+    species: bomb
+spawns:
+  20873217: { template: Bomb, at: [1, 2, 3], level: [75, 75] }
+)");
+    CHECK(xi::data::pickMobs(instance, mobs).size() == 1);
 }

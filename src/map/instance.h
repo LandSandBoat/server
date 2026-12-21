@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "data/enums/zone_overlay.h"
 #include "zone_entities.h"
 #include <common/macros.h>
 
@@ -86,7 +87,7 @@ public:
     auto GetBackgroundMusicDay() -> uint16;
     auto GetBackgroundMusicNight() -> uint16;
 
-    auto overlayId() const -> uint32;
+    auto overlay() const -> xi::ZoneOverlay;
 
 private:
     const InstanceRecord& record_; // owned by instanceutils, which keeps it for the life of the process
@@ -104,7 +105,6 @@ private:
     INSTANCE_STATUS       m_status{ INSTANCE_NORMAL };
     std::vector<uint32>   m_registeredChars;
     std::set<uint32>      m_enteredChars;
-    uint32                overlayId_{ 0 };
 
     HashMap<std::string, uint64_t> localVars_;
 };

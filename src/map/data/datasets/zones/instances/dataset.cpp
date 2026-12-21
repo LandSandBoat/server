@@ -22,6 +22,7 @@
 #include "data/datasets/zones/instances/dataset.h"
 
 #include "data/datasets/zones/instances/yaml.h"
+#include "data/loader.h"
 #include "data/shared_types/position.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/read.h"
@@ -150,6 +151,7 @@ auto convertInstance(const std::string& name, const wire::Instance& source) -> I
     return {
         .Name      = name,
         .Entrance  = yaml::resolveEnum(source.entrance),
+        .Overlay   = yaml::resolveEnum(source.overlay),
         .TimeLimit = source.time_limit,
         .Start     = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
         .Music     = {
@@ -184,6 +186,8 @@ void Dataset::verifyZone(const Records& records, const xi::ZoneId zoneId)
 {
     for (const auto& instance : records)
     {
+        const auto expected = static_cast<uint32>(entityZone(zoneId, instance.Overlay));
+
         for (const auto* entities : { &instance.Mobs, &instance.Npcs })
         {
             for (const auto& entity : *entities)
@@ -191,9 +195,9 @@ void Dataset::verifyZone(const Records& records, const xi::ZoneId zoneId)
                 for (const auto id : entity.Ids)
                 {
                     const auto owner = (id >> 12) & 0xFFF;
-                    if (owner != static_cast<uint32>(zoneId))
+                    if (owner != expected)
                     {
-                        throw std::runtime_error(fmt::format("instance '{}' lists {}, which belongs to zone {}, not {}", instance.Name, id, owner, static_cast<uint32>(zoneId)));
+                        throw std::runtime_error(fmt::format("instance '{}' lists {}, which belongs to zone {}, not {}", instance.Name, id, owner, expected));
                     }
                 }
             }

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  cpp:
+    underlying: uint16_t
+
+# Client entity lists that replace a zone's own list. The number is the zone part of their entity ids.
+values:
+  none:                             0
+  sanitization_alpha:            1000 # Moblin Maze: Sanitization Alpha
+  sanitization_beta:             1001 # Moblin Maze: Sanitization Beta
+  sanitization_gamma:            1002 # Moblin Maze: Sanitization Gamma
+  materialization:               1003 # Moblin Maze: Materialization
+  actualization:                 1004 # Moblin Maze: Actualization
+  appropriation:                 1005 # Moblin Maze: Appropriation
+  liquidation:                   1006 # Moblin Maze: Liquidation
+  aquatic_depopulation:          1007 # Moblin Maze: Aquatic Depopulation
+  revitalization:                1008 # Moblin Maze: Revitalization
+  meeble_s_adjunct:              1009 # Meeble Burrows: S-Adjunct
+  meeble_s_assistant:            1010 # Meeble Burrows: S-Assistant
+  meeble_s_instructor:           1011 # Meeble Burrows: S-Instructor and S-Researcher Emeritus
+  meeble_s_associate_researcher: 1012 # Meeble Burrows: S-Associate Researcher
+  meeble_s_researcher:           1013 # Meeble Burrows: S-Researcher
+  meeble_b_adjunct:              1014 # Meeble Burrows: B-Adjunct and B-Researcher Emeritus
+  meeble_b_assistant:            1015 # Meeble Burrows: B-Assistant
+  meeble_b_instructor:           1016 # Meeble Burrows: B-Instructor
+  meeble_b_associate_researcher: 1017 # Meeble Burrows: B-Associate Researcher
+  meeble_b_researcher:           1018 # Meeble Burrows: B-Researcher
+  odyssey_sheol_a_p1:            1019 # Odyssey: Sheol A
+  odyssey_sheol_a_p2:            1020 # Odyssey: Sheol A
+  odyssey_sheol_b_p1:            1021 # Odyssey: Sheol B
+  odyssey_sheol_b_p2:            1022 # Odyssey: Sheol B
+  odyssey_sheol_c_p1:            1023 # Odyssey: Sheol C
+  odyssey_sheol_c_p2:            1024 # Odyssey: Sheol C
+  odyssey_sheol_gaol_p1:         1025 # Odyssey: Sheol Gaol
+  odyssey_sheol_gaol_p2:         1026 # Odyssey: Sheol Gaol
+  niis_last_stand:               1027 # TVR 6-2: Nii's Last Stand
+  dance_of_the_tengu_1:          1028 # TVR 6-3: Dance of the Tengu, phase 1
+  dance_of_the_tengu_2:          1029 # TVR 6-3: Dance of the Tengu, phase 2
+  sortie_u1:                     1030 # Sortie
+  sortie_u2:                     1031 # Sortie
+  sortie_u3:                     1032 # Sortie

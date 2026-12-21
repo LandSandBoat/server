@@ -1,0 +1,1980 @@
+# yaml-language-server: $schema=../../../../schemas/npcs.schema.json
+
+# Capture needed
+npcs:
+
+  20885641:
+    script:       Hoardbox
+    display_name: Hoardbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885642:
+    script:       Hoardbox
+    display_name: Hoardbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885643:
+    script:       Hoardbox
+    display_name: Hoardbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885644:
+    script:       Lockbox
+    display_name: Lockbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885645:
+    script:       qm1
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885646:
+    script:       qm2
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885647:
+    script:       qm3
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885648:
+    script:       qm4
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885649:
+    script:       qm5
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885650:
+    script:       qm6
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885651:
+    script:       qm7
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885652:
+    script:       qm8
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885653:
+    script:       qm9
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885654:
+    script:       qm10
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885655:
+    script:       qm11
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885656:
+    script:       qm12
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885657:
+    script:       qm13
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885658:
+    script:       qm14
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885659:
+    script:       qm15
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885660:
+    script:       qm16
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885661:
+    script:       qm17
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885662:
+    script:       qm18
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885663:
+    script:       qm19
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885664:
+    script:       qm20
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885665:
+    script:       qm21
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885666:
+    script:       qm22
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885667:
+    script:       qm23
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885668:
+    script:       qm24
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885669:
+    script:       qm25
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885670:
+    script:       qm26
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885671:
+    script:       qm27
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885672:
+    script:       qm28
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885673:
+    script:       qm29
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885674:
+    script:       qm30
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885675:
+    script:       qm31
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885676:
+    script:       qm32
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885677:
+    script:       qm33
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885678:
+    script:       qm34
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885679:
+    script:       qm35
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885680:
+    script:       qm36
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885681:
+    script:       qm37
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885682:
+    script:       qm38
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885683:
+    script:       qm39
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885684:
+    script:       qm40
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885685:
+    script:       qm41
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885686:
+    script:       qm42
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885687:
+    script:       qm43
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885688:
+    script:       qm44
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885689:
+    script:       qm45
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885690:
+    script:       qm46
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885691:
+    script:       qm47
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885692:
+    script:       qm48
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885693:
+    script:       qm49
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885694:
+    script:       qm50
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885695:
+    script:       qm51
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885696:
+    script:       qm52
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885697:
+    script:       qm53
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885698:
+    script:       qm54
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885699:
+    script:       qm55
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885700:
+    script:       qm56
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885701:
+    script:       qm57
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885702:
+    script:       qm58
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885703:
+    script:       qm59
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885704:
+    script:       qm60
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885705:
+    script:       qm61
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885706:
+    script:       qm62
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885707:
+    script:       qm63
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885708:
+    script:       qm64
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885709:
+    script:       qm65
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885710:
+    script:       qm66
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885711:
+    script:       qm67
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885712:
+    script:       qm68
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885713:
+    script:       qm69
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885714:
+    script:       qm70
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885715:
+    script:       qm71
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885716:
+    script:       qm72
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885717:
+    script:       qm73
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885718:
+    script:       qm74
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885719:
+    script:       qm75
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885720:
+    script:       qm76
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885721:
+    script:       qm77
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885722:
+    script:       qm78
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885723:
+    script:       qm79
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885724:
+    script:       qm80
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885725:
+    script:       qm81
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885726:
+    script:       qm82
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885727:
+    script:       qm83
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885728:
+    script:       qm84
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885729:
+    script:       qm85
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885730:
+    script:       qm86
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885731:
+    script:       qm87
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885732:
+    script:       qm88
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885733:
+    script:       qm89
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885734:
+    script:       qm90
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885735:
+    script:       qm91
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885736:
+    script:       qm92
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885737:
+    script:       qm93
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885738:
+    script:       qm94
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885739:
+    script:       qm95
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885740:
+    script:       qm96
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885741:
+    script:       qm97
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885742:
+    script:       qm98
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885743:
+    script:       qm99
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885744:
+    script:       qm100
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885745:
+    script:       qm101
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885746:
+    script:       qm102
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885747:
+    script:       qm103
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885748:
+    script:       qm104
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885749:
+    script:       qm105
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885750:
+    script:       qm106
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885751:
+    script:       qm107
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885752:
+    script:       qm108
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885753:
+    script:       qm109
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885754:
+    script:       qm110
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885755:
+    script:       qm111
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885756:
+    script:       qm112
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885757:
+    script:       qm113
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885758:
+    script:       qm114
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885759:
+    script:       qm115
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885760:
+    script:       qm116
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885761:
+    script:       qm117
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885762:
+    script:       qm118
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885763:
+    script:       qm119
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885764:
+    script:       qm120
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885765:
+    script:       qm121
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885766:
+    script:       qm122
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885767:
+    script:       qm123
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885768:
+    script:       qm124
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885769:
+    script:       qm125
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885770:
+    script:       qm126
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885771:
+    script:       qm127
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885772:
+    script:       qm128
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885773:
+    script:       qm129
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885774:
+    script:       qm130
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885775:
+    script:       qm131
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885776:
+    script:       qm132
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885777:
+    script:       qm133
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885778:
+    script:       qm134
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885779:
+    script:       qm135
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885780:
+    script:       qm136
+    display_name: ???
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885781:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885782:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885783:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885784:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885785:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885786:
+    script:       Mining_Point
+    display_name: Mining Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885787:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885788:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885789:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885790:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885791:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885792:
+    script:       Harvesting_Point
+    display_name: Harvesting Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885793:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885794:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885795:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885796:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885797:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885798:
+    script:       Logging_Point
+    display_name: Logging Point
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885804:
+    script:       DOOR_MASTER
+    display_name: DOOR_MASTER
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885805:
+    script:       _3l0
+    display_name: _3l0
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885806:
+    script:       _3l1
+    display_name: _3l1
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885807:
+    script:       _3l2
+    display_name: _3l2
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885808:
+    script:       _3l3
+    display_name: _3l3
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885809:
+    script:       _3l4
+    display_name: _3l4
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885810:
+    script:       _3l5
+    display_name: _3l5
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885811:
+    script:       _3l6
+    display_name: _3l6
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885812:
+    script:       _3l7
+    display_name: _3l7
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885813:
+    script:       _3l8
+    display_name: _3l8
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885814:
+    script:       _3l9
+    display_name: _3l9
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885815:
+    script:       _3la
+    display_name: _3la
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885816:
+    script:       _3lb
+    display_name: _3lb
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885817:
+    script:       _3lc
+    display_name: _3lc
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885818:
+    script:       _3ld
+    display_name: _3ld
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885819:
+    script:       _3le
+    display_name: _3le
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885820:
+    script:       _3lf
+    display_name: _3lf
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885821:
+    script:       _3lg
+    display_name: _3lg
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885822:
+    script:       _3lh
+    display_name: _3lh
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885823:
+    script:       _3li
+    display_name: _3li
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885824:
+    script:       _3lj
+    display_name: _3lj
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885825:
+    script:       _3lk
+    display_name: _3lk
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885826:
+    script:       _3ll
+    display_name: _3ll
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885827:
+    script:       _3lm
+    display_name: _3lm
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885828:
+    script:       _3ln
+    display_name: _3ln
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885829:
+    script:       _3lo
+    display_name: _3lo
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885830:
+    script:       _3lp
+    display_name: _3lp
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885831:
+    script:       _3lq
+    display_name: _3lq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885832:
+    script:       _3lr
+    display_name: _3lr
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885833:
+    script:       _3ls
+    display_name: _3ls
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885834:
+    script:       _3lt
+    display_name: _3lt
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885835:
+    script:       _3lu
+    display_name: _3lu
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885836:
+    script:       _3lv
+    display_name: _3lv
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885837:
+    script:       _3lw
+    display_name: _3lw
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885838:
+    script:       _3lx
+    display_name: _3lx
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885839:
+    script:       _3ly
+    display_name: _3ly
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885840:
+    script:       _3lz
+    display_name: _3lz
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885841:
+    script:       _ll0
+    display_name: _ll0
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885842:
+    script:       _ll1
+    display_name: _ll1
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885843:
+    script:       _ll2
+    display_name: _ll2
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885844:
+    script:       _ll3
+    display_name: _ll3
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885845:
+    script:       _ll4
+    display_name: _ll4
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885846:
+    script:       _ll5
+    display_name: _ll5
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885847:
+    script:       _ll6
+    display_name: _ll6
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885848:
+    script:       _ll7
+    display_name: _ll7
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885849:
+    script:       _ll8
+    display_name: _ll8
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885850:
+    script:       _ll9
+    display_name: _ll9
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885851:
+    script:       _lla
+    display_name: _lla
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885852:
+    script:       _llb
+    display_name: _llb
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885853:
+    script:       _llc
+    display_name: _llc
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885854:
+    script:       _lld
+    display_name: _lld
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885855:
+    script:       _lle
+    display_name: _lle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885856:
+    script:       _llf
+    display_name: _llf
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885857:
+    script:       _llg
+    display_name: _llg
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885858:
+    script:       _llh
+    display_name: _llh
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885859:
+    script:       _lli
+    display_name: _lli
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885860:
+    script:       _llj
+    display_name: _llj
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885861:
+    script:       _llk
+    display_name: _llk
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885862:
+    script:       _lll
+    display_name: _lll
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885863:
+    script:       _llm
+    display_name: _llm
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885864:
+    script:       _lln
+    display_name: _lln
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885865:
+    script:       _llo
+    display_name: _llo
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885866:
+    script:       _llp
+    display_name: _llp
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885867:
+    script:       _llq
+    display_name: _llq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885868:
+    script:       _llr
+    display_name: _llr
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885869:
+    script:       _lls
+    display_name: _lls
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885870:
+    script:       SystemMaster
+    display_name: SystemMaster
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885871:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885872:
+    script:       Packapic
+    display_name: Packapic
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885873:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885874:
+    script:       test
+    display_name: test
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885875:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885876:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885877:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885878:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885879:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885880:
+    script:       Rediroq
+    display_name: Rediroq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885881:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885882:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885883:
+    script:       Flaraflic
+    display_name: Flaraflic
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885884:
+    script:       Game_Master
+    display_name: Game Master
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885885:
+    script:       Fabricant_Idol
+    display_name: Fabricant Idol
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885886:
+    script:       Doledriq
+    display_name: Doledriq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885887:
+    script:       Stowastiq
+    display_name: Stowastiq
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885895:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885896:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885897:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885898:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885899:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885900:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20885901:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
