@@ -62,6 +62,24 @@ CASES = {
           whm: {hp: e, mp:    c}
         """,
     ),
+    "aligns columns of number lists under integer keys": (
+        """
+        weights:
+          0: [22, 5, 101]
+          120: [9, 14, 3]
+        named:
+          from: [22, 5]
+          to: [9, 14]
+        """,
+        """
+        weights:
+          0:   [22,  5, 101]
+          120: [ 9, 14,   3]
+        named:
+          from: [22, 5]
+          to:   [9, 14]
+        """,
+    ),
     "collapses blank lines, trims trailing ws": (
         "a: 1   \n\n\n\nb: 2\n",
         "a: 1\n\nb: 2\n",
