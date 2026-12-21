@@ -1,0 +1,81 @@
+import mariadb
+
+DROPPED_TABLES = [
+    "abilities",
+    "abilities_charges",
+    "automaton_abilities",
+    "automaton_spells",
+    "blue_spell_list",
+    "blue_spell_mods",
+    "blue_traits",
+    "cheat_types",
+    "exp_base",
+    "guild_shops",
+    "job_point_gifts",
+    "job_points",
+    "merits",
+    "mob_skill_lists",
+    "mob_skills",
+    "mob_spawn_slots",
+    "mob_species_mods",
+    "mob_species_system",
+    "mob_spell_lists",
+    "monstrosity_exp_table",
+    "monstrosity_instinct_mods",
+    "monstrosity_instincts",
+    "monstrosity_species",
+    "monstrosity_tp_skills",
+    "pet_list",
+    "pet_name",
+    "pet_skills",
+    "skill_caps",
+    "skill_ranks",
+    "spell_list",
+    "status_effects",
+    "traits",
+    "transport",
+    "water_points",
+    "weapon_skills",
+    "zonelines",
+]
+
+DROPPED_ZONE_SETTINGS_COLUMNS = [
+    "zonetype",
+    "music_day",
+    "music_night",
+    "battlesolo",
+    "battlemulti",
+    "restriction",
+    "tax",
+    "misc",
+]
+
+
+def migration_name():
+    return "Drop tables and zone_settings columns the server no longer reads"
+
+
+def check_preconditions(cur):
+    return
+
+
+def needs_to_run(cur):
+    cur.execute("SHOW TABLES;")
+    if any(row[0] in DROPPED_TABLES for row in cur.fetchall()):
+        return True
+
+    cur.execute("SHOW COLUMNS FROM `zone_settings`;")
+    return any(row[0] in DROPPED_ZONE_SETTINGS_COLUMNS for row in cur.fetchall())
+
+
+def migrate(cur, db):
+    try:
+        for table in DROPPED_TABLES:
+            cur.execute(f"DROP TABLE IF EXISTS `{table}`;")
+
+        for column in DROPPED_ZONE_SETTINGS_COLUMNS:
+            cur.execute(f"ALTER TABLE `zone_settings` DROP COLUMN IF EXISTS `{column}`;")
+
+        db.commit()
+    except mariadb.Error as err:
+        print("Something went wrong: {}".format(err))
