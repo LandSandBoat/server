@@ -25,6 +25,7 @@ zones[xi.zone.MOUNT_ZHAYOLM] =
         CANNOT_LEAVE                  = 7341, -- You cannot leave this area while in the possession of <keyitem>.
         RESPONSE                      = 7350, -- There is no response...
         YOU_HAVE_A_BADGE              = 7363, -- You have a %? Let me have a closer look at that...
+        NOTHING_OUT_OF_ORDINARY_2     = 7384, -- There is nothing out of the ordinary here.
         NOTHING_OUT_OF_ORDINARY       = 7386, -- There is nothing out of the ordinary here.
         LARGE_KEYHOLE_HERE            = 7387, -- There is a large keyhole here. It seems to be a very simple mechanism.
         FITS_LARGE_KEYHOLE            = 7388, -- Obtained key item: %. You think it may fit the large keyhole.
