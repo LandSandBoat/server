@@ -82,6 +82,51 @@ auto findRecord(const xi::ZoneId zoneId, const std::string& name) -> const Insta
     return &record->second;
 }
 
+auto makeRecord(const xi::ZoneId zoneId, const xi::data::InstanceData& instance, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs) -> InstanceRecord
+{
+    try
+    {
+        InstanceRecord record{
+            .Data       = instance,
+            .ScriptPath = GetScriptPath(zoneId, instance.Name),
+            .Mobs       = xi::data::pickMobs(instance, mobs),
+            .Npcs       = xi::data::pickNpcs(instance, npcs),
+        };
+
+        if (!std::filesystem::exists(record.ScriptPath))
+        {
+            throw std::runtime_error(fmt::format("instance '{}' has no script at {}", instance.Name, record.ScriptPath));
+        }
+
+        const auto* PZone = zoneutils::GetZone(zoneId);
+        for (const auto& spawn : record.Mobs)
+        {
+            for (const auto& region : spawn.Regions)
+            {
+                if (!PZone->roamRegion(region))
+                {
+                    throw std::runtime_error(fmt::format("instance '{}' takes mob {}, but the zone has no region '{}'", instance.Name, spawn.Id, region));
+                }
+            }
+        }
+
+        for (const auto& npc : record.Npcs)
+        {
+            if (npc.Elevator)
+            {
+                throw std::runtime_error(fmt::format("instance '{}' takes NPC {}, which is part of an elevator", instance.Name, npc.Id));
+            }
+        }
+
+        return record;
+    }
+    catch (const std::exception& error)
+    {
+        ShowCriticalFmt("{} is not valid: {}", xi::data::zoneFilePath(zoneId, "instances"), error.what());
+        std::exit(-1);
+    }
+}
+
 void createInstance(CZoneInstance* PZone, const InstanceRecord& record, CCharEntity* PRequester)
 {
     TracyZoneScoped;
@@ -134,53 +179,17 @@ void LoadZone(const xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::dat
 
     for (const auto& instance : *instances)
     {
-        try
+        if (instance.Overlay == xi::ZoneOverlay::None)
         {
-            InstanceRecord record{
-                .Data       = instance,
-                .ScriptPath = GetScriptPath(zoneId, instance.Name),
-                .Mobs       = xi::data::pickMobs(instance, mobs),
-                .Npcs       = xi::data::pickNpcs(instance, npcs),
-            };
-
-            if (!std::filesystem::exists(record.ScriptPath))
-            {
-                throw std::runtime_error(fmt::format("instance '{}' has no script at {}", instance.Name, record.ScriptPath));
-            }
-
-            const auto& templates = mobutils::GetTemplates(zoneId);
-            const auto* PZone     = zoneutils::GetZone(zoneId);
-            for (const auto& spawn : record.Mobs)
-            {
-                if (!templates.contains(spawn.TemplateName))
-                {
-                    throw std::runtime_error(fmt::format("instance '{}' takes mob {}, but the zone has no template '{}'", instance.Name, spawn.Id, spawn.TemplateName));
-                }
-
-                for (const auto& region : spawn.Regions)
-                {
-                    if (!PZone->roamRegion(region))
-                    {
-                        throw std::runtime_error(fmt::format("instance '{}' takes mob {}, but the zone has no region '{}'", instance.Name, spawn.Id, region));
-                    }
-                }
-            }
-
-            for (const auto& npc : record.Npcs)
-            {
-                if (npc.Elevator)
-                {
-                    throw std::runtime_error(fmt::format("instance '{}' takes NPC {}, which is part of an elevator", instance.Name, npc.Id));
-                }
-            }
-
-            records[zoneId].insert_or_assign(instance.Name, std::move(record));
+            records[zoneId].emplace(instance.Name, makeRecord(zoneId, instance, mobs, npcs));
+            continue;
         }
-        catch (const std::exception& error)
-        {
-            ShowCriticalFmt("{} is not valid: {}", xi::data::zoneFilePath(zoneId, "instances"), error.what());
-            std::exit(-1);
-        }
+
+        auto       overlayMobs = xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId, instance.Overlay).value_or(xi::data::Mobs{});
+        const auto overlayNpcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, instance.Overlay).value_or(xi::data::Npcs{});
+
+        mobutils::LoadTemplates(xi::data::entityZone(zoneId, instance.Overlay), std::move(overlayMobs.Templates));
+        records[zoneId].emplace(instance.Name, makeRecord(zoneId, instance, overlayMobs, overlayNpcs));
     }
 }
 

@@ -304,7 +304,7 @@ auto CInstance::GetBackgroundMusicNight() -> uint16
 
 // Certain instances with multiple sub-maps use alternative entity lists replacing the base list
 // The client needs it to know which DATs to load.
-auto CInstance::overlayId() const -> uint32
+auto CInstance::overlay() const -> xi::ZoneOverlay
 {
-    return overlayId_;
+    return record_.Data.Overlay;
 }

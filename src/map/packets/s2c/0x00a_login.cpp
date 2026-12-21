@@ -160,8 +160,12 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
     packet.WeatherTime2      = previousWeather.startMinute;
     packet.WeatherOffsetTime = latestWeather.fade | static_cast<uint32_t>(previousWeather.fade) << 16; // latest in the low half, previous in the high half
 
-    packet.ZoneNo        = static_cast<uint16>(PChar->getZone());
-    packet.ZoneSubNo     = PChar->PInstance ? PChar->PInstance->overlayId() : 0;
+    packet.ZoneNo = static_cast<uint16>(PChar->getZone());
+    if (PChar->PInstance)
+    {
+        packet.ZoneSubNo = std::to_underlying(PChar->PInstance->overlay());
+    }
+
     packet.MapNumber     = static_cast<uint16>(PChar->getZone());
     packet.SubMapNumber  = PChar->loc.boundary;
     packet.PlayTime      = static_cast<uint32>(timer::count_seconds(PChar->GetPlayTime()));

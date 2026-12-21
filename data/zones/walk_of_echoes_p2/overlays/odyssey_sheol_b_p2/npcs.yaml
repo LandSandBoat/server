@@ -1,0 +1,714 @@
+# yaml-language-server: $schema=../../../../schemas/npcs.schema.json
+
+# Capture needed
+npcs:
+
+  20963968:
+    script:       Achieve_Master
+    display_name: Achieve Master
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963974:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963984:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963985:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963986:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963987:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963988:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963989:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963990:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963991:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963992:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963993:
+    script:       Translocator_#1
+    display_name: 'Translocator #1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963994:
+    script:       Translocator_#2
+    display_name: 'Translocator #2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963995:
+    script:       Translocator_#3
+    display_name: 'Translocator #3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963996:
+    script:       Veridical_Conflux_#1
+    display_name: 'Veridical Conflux #1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963997:
+    script:       Veridical_Conflux_#2
+    display_name: 'Veridical Conflux #2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963998:
+    script:       Veridical_Conflux_#3
+    display_name: 'Veridical Conflux #3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20963999:
+    script:       Veridical_Conflux_#4
+    display_name: 'Veridical Conflux #4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964000:
+    script:       Veridical_Conflux_#5
+    display_name: 'Veridical Conflux #5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964001:
+    script:       Veridical_Conflux_#6
+    display_name: 'Veridical Conflux #6'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964002:
+    script:       Veridical_Conflux_#7
+    display_name: 'Veridical Conflux #7'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964003:
+    script:       Veridical_Conflux_#8
+    display_name: 'Veridical Conflux #8'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964004:
+    script:       Veridical_Conflux_#9
+    display_name: 'Veridical Conflux #9'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964005:
+    script:       Veridical_Conflux_#10
+    display_name: 'Veridical Conflux #10'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964006:
+    script:       Ethereal_Junction_#1
+    display_name: 'Ethereal Junction #1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964007:
+    script:       Ethereal_Junction_#2
+    display_name: 'Ethereal Junction #2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964008:
+    script:       Ethereal_Junction_#3
+    display_name: 'Ethereal Junction #3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964009:
+    script:       Ethereal_Junction_#4
+    display_name: 'Ethereal Junction #4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964010:
+    script:       Ethereal_Junction_#5
+    display_name: 'Ethereal Junction #5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964011:
+    script:       Ethereal_Junction_#6
+    display_name: 'Ethereal Junction #6'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964012:
+    script:       Ethereal_Junction
+    display_name: Ethereal Junction
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964013:
+    script:       Ethereal_Junction
+    display_name: Ethereal Junction
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964014:
+    script:       Ethereal_Junction
+    display_name: Ethereal Junction
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964015:
+    script:       Ethereal_Junction
+    display_name: Ethereal Junction
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964016:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964017:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964018:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964019:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964020:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964021:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964022:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964023:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964024:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964025:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964026:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964027:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964028:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964029:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964030:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964031:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964032:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964033:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964034:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964035:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964036:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964037:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964038:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964039:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964040:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964041:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964042:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964043:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964044:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964045:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964046:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964047:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964048:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964049:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964050:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964051:
+    script:       Coffer
+    display_name: Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964052:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964053:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964054:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964055:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964056:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964057:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964058:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964059:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964060:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964061:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964062:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964063:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964064:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964065:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964066:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964067:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964068:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964069:
+    script:       Aurum_Strongbox
+    display_name: Aurum Strongbox
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20964070:
+    script:       Otherworldly_Vortex
+    display_name: Otherworldly Vortex
+    render:
+      look:
+        type:  standard
+        model: 50

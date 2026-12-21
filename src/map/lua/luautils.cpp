@@ -1318,131 +1318,112 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
         return;
     }
 
-    // Load all Name/ID pairs from mobs and npcs
-    HashMap<std::string, std::vector<uint32>> lookup;
+    using IdsByName = HashMap<std::string, std::vector<uint32>>;
+
+    const auto addIds = [](IdsByName& ids, const auto& mobs, const auto& npcs)
+    {
+        if (mobs)
+        {
+            for (const auto& spawn : mobs->Spawns)
+            {
+                ids[spawn.Script].emplace_back(spawn.Id);
+            }
+        }
+
+        if (npcs)
+        {
+            for (const auto& npc : *npcs)
+            {
+                ids[npc.Script].emplace_back(npc.Id);
+            }
+        }
+    };
+
+    const auto addFiles = [&](IdsByName& ids, const xi::ZoneOverlay overlay)
+    {
+        addIds(ids, xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId, overlay), xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, overlay));
+    };
+
+    IdsByName zoneIds;
 
     // startup and reloads pass no records, so they read the files
-    const auto fallbackMobs = [&]() -> std::optional<xi::data::Mobs>
+    if (preloaded.Mobs || preloaded.Npcs)
     {
-        if (preloaded.Mobs)
-        {
-            return std::nullopt;
-        }
-
-        return xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId);
-    }();
-
-    const auto fallbackNpcs = [&]() -> std::optional<xi::data::Npcs>
+        addIds(zoneIds, preloaded.Mobs, preloaded.Npcs);
+    }
+    else
     {
-        if (preloaded.Npcs)
-        {
-            return std::nullopt;
-        }
-
-        return xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId);
-    }();
-
-    const auto* mobs = [&]() -> const xi::data::Mobs*
-    {
-        if (fallbackMobs)
-        {
-            return &*fallbackMobs;
-        }
-
-        return preloaded.Mobs;
-    }();
-
-    const auto* npcs = [&]() -> const xi::data::Npcs*
-    {
-        if (fallbackNpcs)
-        {
-            return &*fallbackNpcs;
-        }
-
-        return preloaded.Npcs;
-    }();
-
-    if (mobs)
-    {
-        for (const auto& spawn : mobs->Spawns)
-        {
-            lookup[spawn.Script].emplace_back(spawn.Id);
-        }
+        addFiles(zoneIds, xi::ZoneOverlay::None);
     }
 
-    if (npcs)
-    {
-        for (const auto& npc : *npcs)
-        {
-            lookup[npc.Script].emplace_back(npc.Id);
-        }
-    }
+    HashMap<std::string, IdsByName> overlayIds;
 
-    // Update GetFirstID to use this new lookup
+    const auto findIds = [&](const std::string& name, const Maybe<std::string>& overlay) -> const std::vector<uint32>*
+    {
+        const auto& ids = [&]() -> const IdsByName&
+        {
+            if (!overlay)
+            {
+                return zoneIds;
+            }
+
+            const auto [entry, inserted] = overlayIds.try_emplace(*overlay);
+            if (inserted)
+            {
+                addFiles(entry->second, xi::data::EnumTraits<xi::ZoneOverlay>::fromName(*overlay));
+            }
+
+            return entry->second;
+        }();
+
+        if (const auto found = ids.find(name); found != ids.end())
+        {
+            return &found->second;
+        }
+
+        return nullptr;
+    };
 
     lua.set_function(
         "GetFirstID",
-        [&](const std::string& name) -> Maybe<uint32>
+        [&](const std::string& name, const Maybe<std::string>& overlay) -> Maybe<uint32>
         {
-            if (lookup.contains(name))
-            {
-                return lookup[name].front();
-            }
-            else
+            const auto* ids = findIds(name, overlay);
+            if (!ids)
             {
                 ShowError(fmt::format("GetFirstID({}) in zone {}: Returning nil", name, zoneName));
                 return std::nullopt;
             }
+
+            return ids->front();
         });
 
     HashMap<std::string, sol::table> idLuaTables;
 
     lua.set_function(
         "GetTableOfIDs",
-        [&](const std::string& name) -> sol::table
+        [&](const std::string& name, const Maybe<std::string>& overlay) -> sol::table
         {
-            // Is it already built and cached: return it
-            if (idLuaTables.contains(name))
+            const auto cacheKey = fmt::format("{}/{}", overlay.value_or(""), name);
+            if (const auto cached = idLuaTables.find(cacheKey); cached != idLuaTables.end())
             {
-                return idLuaTables[name];
+                return cached->second;
             }
 
-            // If we have no entries, bail out and return nil
-            if (!lookup.contains(name))
+            const auto* ids = findIds(name, overlay);
+            if (!ids)
             {
                 ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Returning nil", name, zoneName));
                 return sol::lua_nil;
             }
 
-            // Otherwise, let's start building it and then cache it
             auto table = lua.create_table();
-
-            auto entriesVec = lookup[name];
-            if (entriesVec.empty())
+            for (const auto id : *ids)
             {
-                ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Returning empty table", name, zoneName));
-                return table;
+                table.add(id);
             }
 
-            // Look up all that match name
-            for (const auto& [lookupName, lookupVec] : lookup)
-            {
-                if (name == lookupName)
-                {
-                    for (const auto& entryId : lookupVec)
-                    {
-                        table.add(entryId);
-                    }
-                }
-            }
-
-            if (table.empty())
-            {
-                ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Tried to look do ID lookup, but found nothing.", name, zoneName));
-            }
-
-            // Add to cache
-            idLuaTables[name] = table;
+            idLuaTables[cacheKey] = table;
 
             return table;
         });
@@ -1457,14 +1438,14 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
 
     lua.set_function(
         "GetFirstID",
-        [&](const std::string& name) -> void
+        [&](const std::string& name, const Maybe<std::string>& overlay)
         {
             ShowWarning("GetFirstID is designed to be used at load/reload-time only!");
         });
 
     lua.set_function(
         "GetTableOfIDs",
-        [&](const std::string& name, Maybe<int> optRange) -> void
+        [&](const std::string& name, const Maybe<std::string>& overlay)
         {
             ShowWarning("GetTableOfIDs is designed to be used at load/reload-time only!");
         });

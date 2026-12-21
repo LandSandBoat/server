@@ -858,7 +858,9 @@ void InsertInstanceEntities(CInstance* PInstance, const InstanceRecord& record)
 {
     TracyZoneScoped;
 
-    InsertMobs(PInstance->GetZone(), PInstance, mobutils::GetTemplates(PInstance->GetZone()->GetID()), record.Mobs, {});
+    const auto& templates = mobutils::GetTemplates(xi::data::entityZone(PInstance->GetZone()->GetID(), record.Data.Overlay));
+
+    InsertMobs(PInstance->GetZone(), PInstance, templates, record.Mobs, {});
     InsertNPCs(PInstance->GetZone(), PInstance, record.Npcs);
 }
 

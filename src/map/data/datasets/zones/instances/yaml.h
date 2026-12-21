@@ -23,6 +23,7 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/zone.h"
+#include "data/enums/zone_overlay.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/schema_annotations.h"
 
@@ -55,12 +56,13 @@ struct Music
 
 struct Instance
 {
-    yaml::EnumToken<xi::ZoneId> entrance;
-    uint8                       time_limit{};
-    std::vector<float>          start;
-    std::optional<Music>        music;
-    Entities                    mobs;
-    Entities                    npcs;
+    yaml::EnumToken<xi::ZoneId>                     entrance;
+    std::optional<yaml::EnumToken<xi::ZoneOverlay>> overlay;
+    uint8                                           time_limit{};
+    std::vector<float>                              start;
+    std::optional<Music>                            music;
+    Entities                                        mobs;
+    Entities                                        npcs;
 };
 
 struct Document
@@ -85,6 +87,7 @@ template <>
 struct glz::json_schema<xi::data::datasets::zones::instances::wire::Instance>
 {
     glz::schema entrance{ .description = "Zone players enter the instance from." };
+    glz::schema overlay{ .description = "Entity list that replaces the zone's own, from the zone's overlays directory. Omitted means none." };
     glz::schema time_limit{ .description = "Minutes until the instance ends.", .minimum = 1L, .maximum = 255L };
     glz::schema start{ .description = "Where players arrive, as x, y, z and optionally a facing of 0-255." };
     glz::schema music{ .description = "Music that replaces the zone's. Omitted slots keep the zone's music." };
