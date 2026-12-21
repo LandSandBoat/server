@@ -554,9 +554,6 @@ describe('Spawn Handler', function()
     end)
 
     describe('dynamic entities', function()
-        local deGroupId     = 5
-        local deGroupZoneId = 154
-
         local function insertDe(name, respawn)
             local anchor = player.entities:moveTo('Forest_Funguar')
             local zone   = GetZone(xi.zone.WEST_RONFAURE)
@@ -569,8 +566,7 @@ describe('Spawn Handler', function()
                 y                    = anchor:getYPos(),
                 z                    = anchor:getZPos(),
                 rotation             = anchor:getRotPos(),
-                groupId              = deGroupId,
-                groupZoneId          = deGroupZoneId,
+                template             = 'Wild_Rabbit',
                 minLevel             = 1,
                 maxLevel             = 1,
                 respawn              = respawn,
@@ -587,6 +583,31 @@ describe('Spawn Handler', function()
 
             return mob
         end
+
+        it('takes its level and allegiance from the template', function()
+            local volker = assert(GetZone(xi.zone.WEST_RONFAURE):insertDynamicEntity({
+                objtype              = xi.objType.MOB,
+                x                    = 0,
+                y                    = 0,
+                z                    = 0,
+                rotation             = 0,
+                template             = 'Volker',
+                templateZone         = xi.zone.THRONE_ROOM,
+                releaseIdOnDisappear = true,
+            }))
+            volker:spawn()
+
+            assert(volker:getMainLvl() == 75, string.format('Level %d', volker:getMainLvl()))
+            assert(volker:getAllegiance() == xi.allegiance.PLAYER, string.format('Allegiance %d', volker:getAllegiance()))
+        end)
+
+        it('is not inserted when the zone has no such template', function()
+            local mob = GetZone(xi.zone.WEST_RONFAURE):insertDynamicEntity({
+                objtype  = xi.objType.MOB,
+                template = 'No_Such_Template',
+            })
+            assert(not mob, 'A mob was inserted')
+        end)
 
         it('respawns a killed dynamic entity after its timer expires', function()
             local mob = insertDe('Respawning_DE', 300)

@@ -115,12 +115,12 @@ m:addOverride('xi.zones.GM_Home.Zone.onInitialize', function(zone)
 
     for i = 1, #mobInfo do
         local mob = zone:insertDynamicEntity({
-            objtype     = xi.objType.MOB,
-            name        = mobInfo[i][1],
-            groupId     = 5,
-            minLevel    = 90,
-            maxLevel    = 90,
-            groupZoneId = 154,
+            objtype      = xi.objType.MOB,
+            name         = mobInfo[i][1],
+            template     = 'Fafnir',
+            templateZone = xi.zone.DRAGONS_AERY,
+            minLevel     = 90,
+            maxLevel     = 90,
             onMobSpawn = function(mob)
                 mob:setModelId(mobInfo[i][2])
                 mob:setAnimationSub(mobInfo[i][3])

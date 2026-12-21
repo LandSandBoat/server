@@ -97,7 +97,6 @@ MapEngine::~MapEngine()
     battleutils::FreePetSkillList();
     fishingutils::CleanupFishing();
     guildutils::Cleanup();
-    mobutils::Cleanup();
     traits::ClearTraitsList();
 
     petutils::FreePetList();
@@ -204,7 +203,6 @@ auto MapEngine::init() -> Task<void>
     battleutils::LoadPetSkillsList();
     petutils::LoadPetList();
     trustutils::LoadTrustList();
-    mobutils::LoadSqlModifiers();
     jobpointutils::LoadGifts();
     daily::LoadDailyItems();
     roeutils::UpdateUnityRankings();

@@ -6354,21 +6354,25 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
     }
     else
     {
-        auto groupId     = table.get_or<uint32>("groupId", 0);
-        auto groupZoneId = static_cast<xi::ZoneId>(table.get_or<uint32>("groupZoneId", 0));
+        const auto  templateName = table.get_or<std::string>("template", "");
+        const auto  templateZone = static_cast<xi::ZoneId>(table.get_or<uint16>("templateZone", PZone->GetID()));
+        const auto* mobTemplate  = mobutils::GetTemplate(templateZone, templateName);
+        if (!mobTemplate)
+        {
+            ShowErrorFmt("insertDynamicEntity: zone {} has no mob template '{}'", static_cast<uint16>(templateZone), templateName);
+            return nullptr;
+        }
 
-        PEntity = mobutils::InstantiateDynamicMob(groupId, groupZoneId, PZone->GetID());
+        auto* PMob       = new CMobEntity();
+        PMob->name       = mobTemplate->Data.Name;
+        PMob->m_minLevel = mobTemplate->Data.MinLevel;
+        PMob->m_maxLevel = mobTemplate->Data.MaxLevel;
+        mobutils::ApplyTemplate(PMob, *mobTemplate);
+
+        PEntity = PMob;
     }
 
-    // This can happen if the Target's Zone ID is invalid.
-    if (PEntity == nullptr)
-    {
-        ShowWarning("Failed to insert Dynamic Entity.");
-        return nullptr;
-    }
-
-    // NOTE: Mob allegiance is the default for NPCs
-    PEntity->allegiance = static_cast<xi::Allegiance>(table.get_or<uint8>("allegiance", xi::Allegiance::Mob));
+    PEntity->allegiance = static_cast<xi::Allegiance>(table.get_or<uint8>("allegiance", PEntity->allegiance));
 
     if (PInstance)
     {
@@ -6393,7 +6397,7 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
                     PEntity->getName(),
                     PZone->getName());
 
-        // If the name hasn't been provided, use "DefaultName" for NPCs, and whatever comes from the mob_pool for Mobs
+        // If the name hasn't been provided, use "DefaultName" for NPCs, and the template's name for Mobs
         name = PEntity->name;
     }
 
@@ -6466,13 +6470,13 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
         }
 
         // Allow for overrides of defaults on TYPE_MOB
-        // If no value is specified, mob_groups.sql values are used
+        // fields left out keep the template's values
         const auto minLevel = table["minLevel"].get_or<uint8>(0);
         if (minLevel > 0)
         {
             PMob->m_minLevel = minLevel;
         }
-        else
+        else if (PMob->m_minLevel == 0)
         {
             // If there is no level set default to 255
             ShowError("luautils::GenerateDynamicEntity: No minLevel set for mob %s in zone %s. Defaulting to 255.", PMob->name.c_str(), PZone->getName().c_str());
@@ -6484,17 +6488,11 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
         {
             PMob->m_maxLevel = maxLevel;
         }
-        else
+        else if (PMob->m_maxLevel == 0)
         {
             // If there is no level set default to 255
             ShowError("luautils::GenerateDynamicEntity: No maxLevel set for mob %s in zone %s. Defaulting to 255.", PMob->name.c_str(), PZone->getName().c_str());
             PMob->m_maxLevel = 255;
-        }
-
-        const auto dropId = table["dropId"].get_or<uint16>(0);
-        if (dropId > 0)
-        {
-            PMob->m_DropID = dropId;
         }
 
         const auto skillList = table["skillList"].get_or<uint16>(0);
@@ -6548,20 +6546,7 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
 
         luautils::OnEntityLoad(PMob);
 
-        luautils::OnMobInitialize(PMob);
-        if (PInstance)
-        {
-            PInstance->FindPartyForMob(PMob);
-        }
-        else
-        {
-            PZone->FindPartyForMob(PMob);
-        }
-        luautils::ApplyMixins(PMob);
-        luautils::ApplyZoneMixins(PMob);
-
-        PMob->saveModifiers();
-        PMob->saveMobModifiers();
+        mobutils::RunInitScripts(PMob);
 
         PMob->m_isAggroable = table["isAggroable"].get_or(false);
 
