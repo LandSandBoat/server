@@ -89,6 +89,9 @@ constexpr auto CHARACTER_SYNC_PARTY_SIGNIFICANCE      = 100000U;
 constexpr auto CHARACTER_SYNC_ALLI_SIGNIFICANCE       = 10000U;
 constexpr auto INTERMEDIATE_CONTAINER_RESERVE_SIZE    = 16U;
 
+// A mob whose spawn can reach this level aggros whatever the level gap.
+constexpr auto AGGRO_ANY_GAP_SPAWN_LEVEL = 61;
+
 inline auto isWithinVerticalDistance(CBaseEntity* source, CBaseEntity* target) -> bool
 {
     const float verticalDistance = target->loc.p.y - source->loc.p.y - VERTICAL_RENDER_DISTANCE_OFFSET;
@@ -888,8 +891,6 @@ void CZoneEntities::tapMobAggro(CCharEntity* PChar, CMobEntity* PCurrentMob)
     }
 
     // checking monsters night/daytime sleep is already taken into account in the CurrentAction check, because monsters don't move in their sleep
-    const EMobDifficulty mobCheck = charutils::CheckMob(PChar->GetMLevel(), PCurrentMob);
-
     CMobController* PController = static_cast<CMobController*>(PCurrentMob->PAI->GetController());
 
     // Check if this mob follows targets and if so then it should not aggro
@@ -902,7 +903,16 @@ void CZoneEntities::tapMobAggro(CCharEntity* PChar, CMobEntity* PCurrentMob)
         return;
     }
 
-    bool validAggro = mobCheck > EMobDifficulty::TooWeak || PChar->isSitting() || PCurrentMob->getMobMod(xi::MobMod::AlwaysAggro);
+    const auto playerLevel = static_cast<int32>(PChar->GetMLevel());
+    const auto mobLevel    = static_cast<int32>(PCurrentMob->GetMLevel());
+    const auto mobTopLevel = std::max(mobLevel, static_cast<int32>(PCurrentMob->m_maxLevel));
+
+    // 6 levels for a mob whose spawn tops out at 1-10, and 1 more for every 10 levels after that.
+    const auto maxLevelGap = 6 + (mobTopLevel - 1) / 10;
+
+    const bool isInAggroLevelRange = mobTopLevel >= AGGRO_ANY_GAP_SPAWN_LEVEL || mobLevel + maxLevelGap >= playerLevel;
+
+    const bool validAggro = isInAggroLevelRange || PChar->isSitting() || PCurrentMob->getMobMod(xi::MobMod::AlwaysAggro);
     if (validAggro && PController->CanAggroTarget(PChar))
     {
         PCurrentMob->PAI->Engage(PChar->entityId());
