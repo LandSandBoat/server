@@ -126,6 +126,11 @@ end
 ---@param cooldown integer
 ---@param params table?
 xi.mob.phOnDespawn = function(ph, phNmId, chance, cooldown, params)
+    -- Only a killed placeholder rolls.
+    if ph:getHP() > 0 then
+        return false
+    end
+
     params = params or {}
     --[[
         params.immediate          = true    pop NM without waiting for next PH pop time

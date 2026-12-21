@@ -82,6 +82,11 @@ entity.onMobDeath = function(mob, player, optParams)
 end
 
 entity.onMobDespawn = function(mob)
+    -- Only a kill calls Ix'Aern (DRG).
+    if mob:getHP() > 0 then
+        return
+    end
+
     local zone = mob:getZone()
     if not zone then
         return
