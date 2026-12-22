@@ -171,6 +171,14 @@ void NpcTradeTransaction::releaseUnconfirmed()
     }
 }
 
+void NpcTradeTransaction::releaseClaims()
+{
+    for (const auto& slot : this->slots_)
+    {
+        this->release(slot.offered);
+    }
+}
+
 // releaseUnconfirmed may already have dropped the claim, so this re-takes it.
 // Needed when a script opens an event from onTrade and confirms only once that event finishes
 auto NpcTradeTransaction::resolve(Slot& slot) -> CItem*
