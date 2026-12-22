@@ -144,7 +144,7 @@ void GP_CLI_COMMAND_PBX::process(MapSession* PSession, CCharEntity* PChar) const
     {
         case GP_CLI_COMMAND_PBX_COMMAND::Work:
         {
-            dboxutils::SendOldItems(PChar, static_cast<GP_CLI_COMMAND_PBX_BOXNO>(this->BoxNo));
+            dboxutils::SendOldItems(PChar, static_cast<GP_CLI_COMMAND_PBX_BOXNO>(this->BoxNo), this->PostWorkNo);
         }
         break;
         case GP_CLI_COMMAND_PBX_COMMAND::Set:

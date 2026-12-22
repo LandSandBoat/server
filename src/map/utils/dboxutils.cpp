@@ -53,9 +53,9 @@ auto isDeliveryBoxInflightAtCapacity(uint32 charid) -> bool
 
 } // anonymous namespace
 
-void dboxutils::SendOldItems(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO BoxNo)
+void dboxutils::SendOldItems(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO BoxNo, int8_t PostWorkNo)
 {
-    DebugDeliveryBoxFmt("DBOX: SendOldItems: player: {} ({}), BoxNo: {}", PChar->name, PChar->id, static_cast<int8_t>(BoxNo));
+    DebugDeliveryBoxFmt("DBOX: SendOldItems: player: {} ({}), BoxNo: {}, PostWorkNo: {}", PChar->name, PChar->id, static_cast<int8_t>(BoxNo), PostWorkNo);
 
     if (!IsAnyDeliveryBoxOpen(PChar))
     {
@@ -71,6 +71,14 @@ void dboxutils::SendOldItems(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO BoxNo)
                                        BoxNo);
     if (rset)
     {
+        // Reload every slot from the database, freeing what the box held before
+        for (uint8 i = 0; i < 8; ++i)
+        {
+            CItem* POldItem = PChar->UContainer->GetItem(i);
+            PChar->UContainer->SetItem(i, nullptr);
+            destroy(POldItem);
+        }
+
         uint8 items = 0;
 
         if (rset->rowsCount())
@@ -106,6 +114,13 @@ void dboxutils::SendOldItems(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO BoxNo)
                     ++items;
                 }
             }
+        }
+
+        // A request for one slot is answered with that slot only
+        if (PostWorkNo >= 0)
+        {
+            PChar->pushPacket<GP_SERV_COMMAND_PBX_RESULT>(GP_CLI_COMMAND_PBX_COMMAND::Work, BoxNo, PChar->UContainer->GetItem(PostWorkNo), PostWorkNo, items, 1);
+            return;
         }
 
         for (uint8 i = 0; i < 8; ++i)
@@ -323,6 +338,24 @@ void dboxutils::CancelSendingItem(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO B
     {
         CItem* PItem = PChar->UContainer->GetItem(PostWorkNo);
 
+        // The receiver's box already holds the item, so there is nothing left to cancel
+        const auto deliveredRset = db::preparedStmt("DELETE FROM delivery_box WHERE charid = ? AND box = 2 AND slot = ? AND received = 1 LIMIT 1",
+                                                    PChar->id,
+                                                    PostWorkNo);
+        if (deliveredRset && deliveredRset->rowsAffected())
+        {
+            DebugDeliveryBoxFmt("DBOX: player: {} ({}) removed delivered item: {} ({})", PChar->getName(), PChar->id, PItem->getName(), PItem->getID());
+
+            PChar->pushPacket<GP_SERV_COMMAND_PBX_RESULT>(GP_CLI_COMMAND_PBX_COMMAND::Cancel, BoxNo, PItem, PostWorkNo, PChar->UContainer->GetItemsCount(), 0x02);
+
+            PChar->UContainer->SetItem(PostWorkNo, nullptr);
+            destroy(PItem);
+
+            // 0xE0: CANCEL_NOTFOUND, the client then asks for the slot again
+            PChar->pushPacket<GP_SERV_COMMAND_PBX_RESULT>(GP_CLI_COMMAND_PBX_COMMAND::Cancel, BoxNo, nullptr, PostWorkNo, PChar->UContainer->GetItemsCount(), 0xE0);
+            return;
+        }
+
         // clang-format off
         const auto success = db::transaction([&]()
         {
@@ -358,7 +391,7 @@ void dboxutils::CancelSendingItem(CCharEntity* PChar, GP_CLI_COMMAND_PBX_BOXNO B
         if (!success)
         {
             const auto rset = db::preparedStmt(
-                "DELETE FROM delivery_box WHERE box = 2 AND charid = ? AND itemid = ? AND quantity = ? AND slot = ? LIMIT 1",
+                "DELETE FROM delivery_box WHERE box = 2 AND charid = ? AND itemid = ? AND quantity = ? AND slot = ? AND sent = 1 AND received = 0 LIMIT 1",
                 PChar->id, PItem->getID(), PItem->getQuantity(), PostWorkNo);
             if (rset && rset->rowsAffected())
             {
