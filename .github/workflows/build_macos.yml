@@ -1,0 +1,53 @@
+# Split from Builds so a queued or failing macOS runner cannot hold back the Tests workflow.
+
+name: Builds (macOS)
+
+on:
+  push:
+    branches:
+      - base
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  Runner_Build:
+    name: ${{ matrix.save_cache && 'Cache Build' || 'Build' }}
+    # actions: write lets the cache builds delete their superseded sccache entries.
+    permissions:
+      contents: read
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build_type: Release
+            save_cache: false
+            upload_artifact: true
+          - build_type: Debug
+            save_cache: true
+            upload_artifact: false
+    uses: ./.github/workflows/runner_build.yml
+    with:
+      runner: macos-26
+      compiler: appleClang
+      build_type: ${{ matrix.build_type }}
+      build_modules: false
+      tracy: false
+      save_cache: ${{ matrix.save_cache }}
+      upload_artifact: ${{ matrix.upload_artifact }}
+
+  Runner_Test:
+    needs: Runner_Build
+    name: Test
+    uses: ./.github/workflows/runner_test.yml
+    with:
+      runner: macos-26
+      build_type: Release
+      test_modules: false
+      multi_process: true
+      xi_test: true
+      startup_checks: true
+      same_run_artifact: true

@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [windows-2025, macos-26]
+        runner: [windows-2025]
     uses: ./.github/workflows/runner_test.yml
     with:
       runner: ${{ matrix.runner }}
