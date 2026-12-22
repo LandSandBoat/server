@@ -4,6 +4,7 @@ misc: [escape, mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  196
   battle_party: 196
+weather: zilart_12
 
 zonelines:
 

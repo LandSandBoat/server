@@ -4,6 +4,7 @@ misc: [mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  220
   battle_party: 220
+weather: cop_08
 
 zonelines:
 

@@ -1,3 +1,4 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
-misc: [mazurka, tractor, pet, trust, los_player_block]
+misc:    [mazurka, tractor, pet, trust, los_player_block]
+weather: wotg_12

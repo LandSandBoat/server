@@ -5,3 +5,4 @@ misc: [mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  216
   battle_party: 216
+weather: wotg_01

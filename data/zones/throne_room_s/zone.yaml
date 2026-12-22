@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
-misc: [escape, mazurka, tractor, pet, trust, los_player_block]
+misc:    [escape, mazurka, tractor, pet, trust, los_player_block]
+weather: wotg_12
 
 zonelines:
 

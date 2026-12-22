@@ -280,6 +280,7 @@ auto Dataset::decode(const std::string_view text) -> Records
         .Type             = yaml::resolveFlags(document.type),
         .Misc             = yaml::resolveFlags(document.misc),
         .Music            = convertMusic(document.music),
+        .Weather          = yaml::resolveEnum(document.weather),
         .Tax              = document.tax.value_or(0.0f),
         .LevelRestriction = document.level_restriction.value_or(0),
         .ZoneLines        = convertZoneLines(document.zonelines),

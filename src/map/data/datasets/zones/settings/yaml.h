@@ -24,6 +24,7 @@
 #include "common/cbasetypes.h"
 #include "data/enums/animation.h"
 #include "data/enums/transport_state.h"
+#include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
@@ -122,14 +123,15 @@ struct NavMesh
 
 struct Document
 {
-    ZoneType                                       type;
-    ZoneMisc                                       misc;
-    std::optional<Music>                           music;
-    std::optional<float>                           tax;
-    std::optional<uint8>                           level_restriction;
-    std::optional<std::map<std::string, ZoneLine>> zonelines;
-    std::optional<TransportSchedule>               transport;
-    std::optional<NavMesh>                         navmesh;
+    ZoneType                                        type;
+    ZoneMisc                                        misc;
+    std::optional<Music>                            music;
+    std::optional<yaml::EnumToken<xi::WeatherPool>> weather;
+    std::optional<float>                            tax;
+    std::optional<uint8>                            level_restriction;
+    std::optional<std::map<std::string, ZoneLine>>  zonelines;
+    std::optional<TransportSchedule>                transport;
+    std::optional<NavMesh>                          navmesh;
 };
 
 } // namespace xi::data::datasets::zones::settings::wire
@@ -215,6 +217,7 @@ struct glz::json_schema<xi::data::datasets::zones::settings::wire::Document>
         .uniqueItems = true,
     };
     glz::schema music{ .description = "Background and battle music. Omitted slots default to 0." };
+    glz::schema weather{ .description = "The zone's weather pool in data/weather.yaml. Leave out if it has no weather." };
     glz::schema tax{
         .description = "Percent added to bazaar purchases in this zone. Defaults to 0, and every zone reads 0 today.",
         .minimum     = 0.0,

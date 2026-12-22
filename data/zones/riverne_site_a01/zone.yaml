@@ -5,3 +5,4 @@ misc: [escape, mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  115
   battle_party: 218
+weather: cop_04

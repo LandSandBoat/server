@@ -31,12 +31,14 @@
 #include "common/logging.h"
 #include "common/synchronized.h"
 #include "conquest_system.h"
+#include "data/datasets/weather/dataset.h"
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/datasets/zones/regions/dataset.h"
 #include "data/datasets/zones/settings/dataset.h"
 #include "data/enums/mob_mod.h"
 #include "data/enums/weather.h"
+#include "data/enums/weather_pool.h"
 #include "data/loader.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
@@ -52,6 +54,9 @@
 #include "spawn_slot.h"
 #include "spell.h"
 #include "transports/elevator_handler.h"
+#include "utils/dataset_loader.h"
+#include "weather/schedule.h"
+#include "weather/stream.h"
 #include "zone_instance.h"
 
 #include <algorithm>
@@ -66,6 +71,7 @@ std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
 namespace
 {
 
+using WeatherDataset      = xi::data::datasets::weather::Dataset;
 using ZoneSettingsDataset = xi::data::datasets::zones::settings::Dataset;
 using NpcsDataset         = xi::data::datasets::zones::npcs::Dataset;
 using MobsDataset         = xi::data::datasets::zones::mobs::Dataset;
@@ -371,6 +377,8 @@ namespace
 
 detail::LazyLoadState lazyLoad;
 
+std::map<xi::WeatherPool, xi::weather::WeatherSchedule> weatherSchedules;
+
 } // namespace
 
 /************************************************************************
@@ -389,8 +397,7 @@ void TOTDChange(const vanadiel_time::TOTD TOTD)
 
 /************************************************************************
  *                                                                       *
- *  Initialize weather for each zone and launch task if not weather      *
- *  static                                                               *
+ *  Roll the weather of every pool and start it in each zone             *
  *                                                                       *
  ************************************************************************/
 
@@ -398,17 +405,20 @@ void InitializeWeather()
 {
     TracyZoneScoped;
 
+    xi::weather::WeatherStream stream;
+    for (const auto& pool : xi::data::loadDataset<WeatherDataset>())
+    {
+        weatherSchedules.try_emplace(pool.Id, xi::weather::rollCycle(pool, stream));
+    }
+
     for (const auto PZone : g_PZoneList | std::views::values)
     {
-        if (!PZone->weather().isStatic())
+        if (const auto schedule = weatherSchedules.find(PZone->weatherPool()); schedule != weatherSchedules.end())
         {
-            PZone->UpdateWeather();
-        }
-        else
-        {
-            PZone->SetWeather(PZone->weather().entryForDay(0).common);
+            PZone->StartWeather(schedule->second);
         }
     }
+
     ShowDebug("InitializeWeather Finished");
 }
 

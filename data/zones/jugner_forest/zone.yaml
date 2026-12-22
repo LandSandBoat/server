@@ -5,6 +5,7 @@ misc: [fellow, mount, mazurka, tractor, pet, trust]
 music:
   battle_solo:  101
   battle_party: 103
+weather: base_03
 
 zonelines:
 

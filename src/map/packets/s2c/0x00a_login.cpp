@@ -151,9 +151,15 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
         .flags4        = 0x0100,
     };
 
-    // TODO: Previous weather
-    packet.WeatherNumber = static_cast<uint16>(PChar->loc.zone->weather().current());
-    packet.WeatherTime   = PChar->loc.zone->weather().changeTime();
+    const auto& latestWeather   = PChar->loc.zone->weather().latest();
+    const auto& previousWeather = PChar->loc.zone->weather().previous();
+
+    packet.WeatherNumber     = static_cast<uint16>(latestWeather.weather);
+    packet.WeatherNumber2    = static_cast<uint16>(previousWeather.weather);
+    packet.WeatherTime       = latestWeather.startMinute;
+    packet.WeatherTime2      = previousWeather.startMinute;
+    packet.WeatherOffsetTime = latestWeather.fade | static_cast<uint32_t>(previousWeather.fade) << 16; // latest in the low half, previous in the high half
+
     packet.ZoneNo        = static_cast<uint16>(PChar->getZone());
     packet.ZoneSubNo     = PChar->PInstance ? PChar->PInstance->overlayId() : 0;
     packet.MapNumber     = static_cast<uint16>(PChar->getZone());

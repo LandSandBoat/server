@@ -23,6 +23,7 @@ from io import StringIO
 from pathlib import Path
 
 NUMBER = re.compile(r"-?\d+(\.\d+)?$")
+NUMBER_ROW = re.compile(r"\[-?\d+(\.\d+)?(, -?\d+(\.\d+)?)*\]$")
 
 REEXEC_GUARD = "LSB_FORMAT_YAML_REEXEC"
 
@@ -185,6 +186,19 @@ def align_flow(values):
     return padded
 
 
+def align_rows(run):
+    """Pad equal-length number lists under integer keys so their columns line up."""
+    if len(run) < 2 or not all(entry.key.isdigit() and NUMBER_ROW.match(entry.value) for entry in run):
+        return None
+
+    rows = [entry.value[1:-1].split(", ") for entry in run]
+    if len({len(row) for row in rows}) != 1:
+        return None
+
+    widths = [max(len(cell) for cell in column) for column in zip(*rows)]
+    return ["[" + ", ".join(cell.rjust(width) for cell, width in zip(row, widths)) + "]" for row in rows]
+
+
 def align(text):
     out = []
     run = []  # a run of KVs sharing a keycol, aligned together
@@ -193,7 +207,7 @@ def align(text):
         if not run:
             return
         key_width = max(len(entry.key) for entry in run)
-        flow = align_flow([entry.value for entry in run])
+        flow = align_flow([entry.value for entry in run]) or align_rows(run)
         if flow:
             run[:] = [entry._replace(value=value) for entry, value in zip(run, flow)]
         has_comment = any(entry.comment for entry in run)
@@ -251,7 +265,7 @@ def align(text):
 
 def parse_docs(text, what):
     try:
-        return list(pyyaml.safe_load_all(text))
+        return list(pyyaml.load_all(text, Loader=getattr(pyyaml, "CSafeLoader", pyyaml.SafeLoader)))
     except pyyaml.YAMLError as exc:
         raise FormatError(f"{what}: {exc}") from exc
 

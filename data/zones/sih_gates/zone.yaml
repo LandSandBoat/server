@@ -5,6 +5,7 @@ misc: [fellow, mazurka, tractor, pet, trust, los_player_block]
 music:
   battle_solo:  57
   battle_party: 57
+weather: adoulin_06
 
 zonelines:
 

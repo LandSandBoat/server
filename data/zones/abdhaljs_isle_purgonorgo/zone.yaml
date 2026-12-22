@@ -5,3 +5,4 @@ misc: [mazurka, tractor, pet]
 music:
   battle_solo:  226
   battle_party: 226
+weather: base_18

@@ -160,8 +160,12 @@ set(MAP_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/universal_container.h
     ${CMAKE_CURRENT_SOURCE_DIR}/weapon_skill.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/weapon_skill.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/weather_container.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/weather_container.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/container.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/container.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/schedule.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/schedule.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/stream.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/weather/stream.h
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/transformation_matrix.h
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/vector3.h
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/null_ximesh.cpp

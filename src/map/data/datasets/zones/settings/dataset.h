@@ -25,6 +25,7 @@
 #include "common/types/position.h"
 #include "data/enums/animation.h"
 #include "data/enums/transport_state.h"
+#include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
@@ -110,6 +111,7 @@ struct ZoneSettings
     xi::ZoneType               Type{};
     xi::ZoneMisc               Misc{};
     ZoneMusicData              Music{};
+    xi::WeatherPool            Weather{};
     float                      Tax{}; // scaled by the consumer, as the SQL path did
     uint8                      LevelRestriction{};
     std::vector<ZoneLineData>  ZoneLines{};

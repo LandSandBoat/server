@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
+weather: base_18
 
 zonelines:
 
