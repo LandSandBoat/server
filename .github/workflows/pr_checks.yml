@@ -303,11 +303,6 @@ jobs:
             build_modules: false
             upload_artifact: true
           - build_type: Debug
-            runner: macos-26
-            compiler: appleClang
-            build_modules: false
-            upload_artifact: true
-          - build_type: Debug
             runner: ubuntu-26.04
             compiler: gcc
             compiler_version: 15
@@ -328,6 +323,18 @@ jobs:
       build_type: ${{ matrix.build_type }}
       build_modules: ${{ matrix.build_modules }}
       upload_artifact: ${{ matrix.upload_artifact }}
+
+  # Kept out of the Build matrix so a queued or failing macOS runner cannot hold back the other tests.
+  Build_macOS:
+    needs: Sanity_Checks
+    name: Build
+    uses: ./.github/workflows/runner_build.yml
+    with:
+      runner: macos-26
+      compiler: appleClang
+      build_type: Debug
+      build_modules: false
+      upload_artifact: true
 
   # Compiles modules/*/cpp, which no other job builds. Uploads no artifact:
   # REGISTER_CPP_MODULE is a static initializer, so a modules-enabled binary
@@ -358,11 +365,6 @@ jobs:
             multi_process: true
             xi_test: true
             startup_checks: true
-          - runner: macos-26
-            test_modules: false
-            multi_process: false
-            xi_test: true
-            startup_checks: true
           - runner: ubuntu-26.04
             test_modules: false
             multi_process: false
@@ -375,6 +377,17 @@ jobs:
       multi_process: ${{ matrix.multi_process }}
       xi_test: ${{ matrix.xi_test }}
       startup_checks: ${{ matrix.startup_checks }}
+
+  Test_macOS:
+    needs: Build_macOS
+    name: Test
+    uses: ./.github/workflows/runner_test.yml
+    with:
+      runner: macos-26
+      test_modules: false
+      multi_process: false
+      xi_test: true
+      startup_checks: true
 
   # Docker_Build:
   #   needs: Sanity_Checks
