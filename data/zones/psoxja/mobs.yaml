@@ -1685,7 +1685,6 @@ templates:
     id:         2922
     species:    golem
     type:       [notorious]
-    spells:     [dispelga, bindga]
     skill_list: golem
     attributes:
       combat:

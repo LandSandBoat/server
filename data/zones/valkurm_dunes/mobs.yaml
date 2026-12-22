@@ -1715,7 +1715,6 @@ templates:
     id:         3048
     species:    blue_wyvern
     type:       [battlefield]
-    spell_list: default_buff
     skill_list: mob_wyvern
     attributes:
       combat:
