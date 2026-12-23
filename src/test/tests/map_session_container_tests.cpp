@@ -62,3 +62,11 @@ TEST_CASE("Releasing a char closes only a session that is zoning out", "[map][se
     sessions.releaseCharacter(kCharId);
     CHECK(sessions.getSessionByCharId(kCharId) == nullptr);
 }
+
+TEST_CASE("Client sync wraps from 65535 to 1", "[map][session]")
+{
+    CHECK(isNewerSync(1, 65535));
+    CHECK(isNewerSync(2, 65535));
+    CHECK_FALSE(isNewerSync(65535, 1));
+    CHECK_FALSE(isNewerSync(65535, 65535));
+}
