@@ -3346,9 +3346,6 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
                 }
             }
 
-            StatusEffectContainer->DelStatusEffect(xi::StatusEffect::FlashyShot);
-            StatusEffectContainer->DelStatusEffect(xi::StatusEffect::StealthShot);
-
             if (PAmmo != nullptr)
             {
                 const bool recycleProc = xirand::GetRandomNumber(100) < recycleChance;
@@ -3533,6 +3530,9 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
 
     if (isChar)
     {
+        StatusEffectContainer->DelStatusEffect(xi::StatusEffect::FlashyShot);
+        StatusEffectContainer->DelStatusEffect(xi::StatusEffect::StealthShot);
+
         battleutils::RemoveAmmo(PChar, ammoConsumed);
 
         if (getMod(xi::Mod::RETAIN_CAMOUFLAGE) > 0)
