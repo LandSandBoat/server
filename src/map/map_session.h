@@ -32,6 +32,12 @@
 
 #include <array>
 
+// Client sync wraps from 65535 to 1, skipping 0
+constexpr auto isNewerSync(const uint16 sync, const uint16 last) -> bool
+{
+    return static_cast<int16>(sync - last) > 0;
+}
+
 enum class GP_GAME_LOGOUT_STATE : uint8_t;
 class CCharEntity;
 class Scheduler;
