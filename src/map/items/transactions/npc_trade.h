@@ -68,6 +68,9 @@ public:
 
     void releaseUnconfirmed();
 
+    // Gives back every slot, confirmed or not. The offer is kept, so a later consume re-claims it
+    void releaseClaims();
+
     // Consumes what the script confirmed, then closes. All or nothing: false rolls everything back
     [[nodiscard]] auto consumeConfirmed() -> bool;
 

@@ -168,7 +168,15 @@ void GP_CLI_COMMAND_ITEM_TRANSFER::process(MapSession* PSession, CCharEntity* PC
     // looked up again rather than reused: a script can finish the trade from onTrade, which destroys the transaction
     if (auto* offer = PChar->activeTransaction<NpcTradeTransaction>())
     {
-        offer->releaseUnconfirmed();
+        // confirmed slots are only held for an event that can still consume them
+        if (PChar->isInEvent())
+        {
+            offer->releaseUnconfirmed();
+        }
+        else
+        {
+            offer->releaseClaims();
+        }
     }
 
     if (PChar->isInEvent())
