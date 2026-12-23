@@ -776,6 +776,7 @@ templates:
       combat:
         skill: scythe
         delay: 220
+      jobs: [war, blm]
       render:
         look:
           type:  automaton
