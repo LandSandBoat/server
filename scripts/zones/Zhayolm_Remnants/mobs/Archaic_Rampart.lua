@@ -35,7 +35,7 @@ entity.onMobDeath = function(mob, player, optParams)
 
             if stage == 3 then
                 local poroggo    = ID.mob.POROGGO_MADAME[3]
-                local stageBoss  = GetMobByID(mobID, instance)
+                local stageBoss  = GetMobByID(poroggo, instance)
                 local southGroup =
                 {
                     utils.slice(ID.mob.MAMOOL_JA_ZENIST, 6, 12),
