@@ -336,6 +336,8 @@
         "GetSynergyRecipeByTrade",
         "ReloadSynthRecipes",
         "LoadExpDifficultyCurves",
+
+        "ReloadExperienceData",
     ],
     "Lua.diagnostics.disable": [
         "lowercase-global"
@@ -498,4 +500,7 @@
         "__tuple": "cpp",
         "climits": "cpp"
     },
+    "Lua.workspace.library": [
+        "scripts/enum"
+    ],
 }
