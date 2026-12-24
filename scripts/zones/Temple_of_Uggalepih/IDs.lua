@@ -53,6 +53,10 @@ zones[xi.zone.TEMPLE_OF_UGGALEPIH] =
         ALREADY_POSSESS_TEMP          = 8465,  -- You already possess that temporary item.
         NO_COMBINATION                = 8470,  -- You were unable to enter a combination.
         REGIME_REGISTERED             = 10548, -- New training regime registered!
+        FOUNT_PALPABLE_FORCE          = 11598, -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 11599, -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 11604, -- Your <keyitem> has been attuned to a geomagnetic fount[ in Davoi/ in Beadeaux/ in Castle Oztroja/ in the Quicksand Caves/ in Sea Serpent Grotto/ in the Temple of Uggalepih/ in the Boyahda Tree/ in Oldton Movalpolos/ in Riverne - Site #B01/ in Castle Zvahl Keep]!
+        MAY_NOW_TRAVEL                = 11607, -- You may now travel to [Davoi/Beadeaux/Castle Oztroja/the Quicksand Caves/Sea Serpent Grotto/the Temple of Uggalepih/the Boyahda Tree/Oldton Movalpolos/Riverne - Site #B01/Castle Zvahl Keep] via waypoints!
         COMMON_SENSE_SURVIVAL         = 11608, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
         UNITY_WANTED_BATTLE_INTERACT  = 11672, -- Those who have accepted % must pay # Unity accolades to participate. The content for this Wanted battle is #. [Ready to begin?/You do not have the appropriate object set, so your rewards will be limited.]
     },

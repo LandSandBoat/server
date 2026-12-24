@@ -39,6 +39,15 @@ zones[xi.zone.SELBINA] =
         BORIS_DELIVERY_DIALOG         = 7611, -- My independent survey confirms the inn as the preferred location from which adventurers send parcels.
         INSUFFICIENT_GIL              = 7644, -- You don't seem to have enough gil...
         RETRIEVE_DIALOG_ID            = 7771, -- You retrieve <item> from the porter moogle's care.
+        WAYPOINT_EXAMINE              = 7833,  -- An enigmatic contrivance hovers in silence...
+        EXPENDED_KINETIC_UNITS        = 7836,  -- You have expended <number> kinetic unit[/s] and will be transported to another locale.
+        INSUFFICIENT_UNITS            = 7837,  -- Your stock of kinetic units is insufficient.
+        REACHED_KINETIC_UNIT_LIMIT    = 7838,  -- You have reached your limit of kinetic units and cannot charge your artifact any further.
+        CANNOT_RECEIVE_KINETIC        = 7839,  -- There is no response. You apparently cannot receive kinetic units from this item.
+        ARTIFACT_HAS_BEEN_CHARGED     = 7840,  -- Your artifact has been charged with <number> kinetic unit[/s]. Your current stock of kinetic units totals <number>.
+        ARTIFACT_TERMINAL_VOLUME      = 7841,  -- Your artifact has been charged to its terminal volume of kinetic units.
+        SURPLUS_LOST_TO_AETHER        = 7842,  -- A surplus of <number> kinetic unit[/s] has been lost to the aether.
+        MAY_NOW_TRAVEL                = 7857,  -- You may now travel to [Selbina/Mhaura/Rabao/Norg] via waypoints!
     },
     mob =
     {
