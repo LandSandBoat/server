@@ -113,8 +113,10 @@
 ---@class ExdataSoulPlate
 ---@field signature?   string                                  # 14 characters mob name
 ---@field zoneId?      xi.zone
----@field familyId?    xi.mobFamily
----@field poolId?      xi.mobPool
+---@field speciesId?   xi.mobSpecies
+---@field familyId?    xi.mobFamily                            # Read only, from speciesId
+---@field ecosystem?   xi.ecosystem                            # Read only, from speciesId
+---@field templateId?  integer                                 # Template id in the mobs.yaml of zoneId
 ---@field level?       integer
 ---@field feralSkill?  xi.pankration.feralSkill
 ---@field feralPoints? integer

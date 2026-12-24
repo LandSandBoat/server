@@ -1,4 +1,4 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
-misc:    [trust]
+misc:    [trust, no_soultrapper]
 weather: rov_02

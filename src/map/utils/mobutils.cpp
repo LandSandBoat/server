@@ -149,15 +149,26 @@ void ApplySpecies(CMobEntity* PMob, const xi::data::MobAttributesData& attribute
     PMob->m_TrueDetection = attributes.TrueDetection;
 }
 
-auto GetSpeciesData(const uint16 speciesId) -> const SpeciesInfo&
+auto FindSpeciesData(const uint16 speciesId) -> const SpeciesInfo*
 {
     const auto it = speciesData.find(speciesId);
     if (it == speciesData.end())
     {
+        return nullptr;
+    }
+
+    return &it->second;
+}
+
+auto GetSpeciesData(const uint16 speciesId) -> const SpeciesInfo&
+{
+    const auto* species = FindSpeciesData(speciesId);
+    if (!species)
+    {
         throw std::runtime_error(fmt::format("mobutils::GetSpeciesData: unknown speciesID {}", speciesId));
     }
 
-    return it->second;
+    return *species;
 }
 
 /************************************************************************
