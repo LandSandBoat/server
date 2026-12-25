@@ -72,6 +72,7 @@
 #include "map/packets/c2s/0x0ff_myroom_plant_stop.h"
 #include "map/packets/c2s/0x100_myroom_job.h"
 #include "map/packets/c2s/0x102_extended_job.h"
+#include "map/packets/c2s/0x104_bazaar_exit.h"
 #include "map/packets/c2s/0x105_bazaar_list.h"
 #include "map/packets/c2s/0x106_bazaar_buy.h"
 #include "map/packets/c2s/0x109_bazaar_open.h"
@@ -870,6 +871,18 @@ void CLuaClientEntityPairActions::bazaarBuy(const uint8 sellerInvSlot, const uin
 }
 
 /************************************************************************
+ *  Function: bazaarExit()
+ *  Purpose : Emits packet 0x104 to leave the open bazaar.
+ *  Example : buyer.actions:bazaarExit()
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::bazaarExit() const
+{
+    const auto packet = parent_->packets().createPacket<GP_CLI_COMMAND_BAZAAR_EXIT>();
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
  *  Function: tradeRequest()
  *  Purpose : Request a trade with another player.
  *  Example : p1.actions:tradeRequest(p2)
@@ -1421,6 +1434,7 @@ void CLuaClientEntityPairActions::Register()
     SOL_REGISTER("setSearchMessage", CLuaClientEntityPairActions::setSearchMessage);
     SOL_REGISTER("linkshellActive", CLuaClientEntityPairActions::linkshellActive);
     SOL_REGISTER("bazaarBuy", CLuaClientEntityPairActions::bazaarBuy);
+    SOL_REGISTER("bazaarExit", CLuaClientEntityPairActions::bazaarExit);
     SOL_REGISTER("acceptRaise", CLuaClientEntityPairActions::acceptRaise);
     SOL_REGISTER("engage", CLuaClientEntityPairActions::engage);
     SOL_REGISTER("skillchain", CLuaClientEntityPairActions::skillchain);
