@@ -121,6 +121,18 @@ CZoneEntities::CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone
 
 CZoneEntities::~CZoneEntities()
 {
+    // Mobs that fight each other are on each other's enmity list. Clear every list before any mob is deleted.
+    for (const auto* list : { &m_mobList, &m_petList, &m_trustList })
+    {
+        for (const auto& [targId, PEntity] : *list)
+        {
+            if (const auto* PMob = dynamic_cast<CMobEntity*>(PEntity); PMob && PMob->PEnmityContainer)
+            {
+                PMob->PEnmityContainer->Clear();
+            }
+        }
+    }
+
     for (auto mob : m_mobList)
     {
         destroy(mob.second);
