@@ -628,6 +628,17 @@ auto CTargetFind::validEntity(CBattleEntity* PTarget) -> bool
     return false;
 }
 
+void CTargetFind::keepMatchingControl(CBattleEntity* PTarget)
+{
+    const auto isPlayerControlled = checkIsPlayer(PTarget);
+
+    std::erase_if(m_targets,
+                  [&](CBattleEntity* PEntity)
+                  {
+                      return checkIsPlayer(PEntity) != isPlayerControlled;
+                  });
+}
+
 auto CTargetFind::checkIsPlayer(CBattleEntity* PTarget) -> bool
 {
     if (PTarget == nullptr)

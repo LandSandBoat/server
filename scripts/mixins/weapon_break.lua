@@ -63,8 +63,11 @@ local breakChancePerMille =
 -- 0 = main weapon out
 -- 1 = main weapon broken
 local handleBreak = function(mob)
-    if mob:getAnimationSub() ~= 1 then
-        mob:setAnimationSub(1)
+    -- Lamia No.13 uses 12 and 13 in place of 0 and 1.
+    local brokenSub = mob:getPool() == xi.mobPool.LAMIA_NO13 and 13 or 1
+
+    if mob:getAnimationSub() ~= brokenSub then
+        mob:setAnimationSub(brokenSub)
 
         -- 25% Magic and Physical damage reduction
         mob:setMod(xi.mod.POWER_MULTIPLIER_BASIC_ATTACK, -25)

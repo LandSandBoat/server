@@ -2217,7 +2217,8 @@ void CStatusEffectContainer::TickRegen(timer::time_point tick)
 
 auto CStatusEffectContainer::HasPreventActionEffect(bool ignoreCharm) -> bool
 {
-    if (ignoreCharm)
+    // Charm only stops players acting. A charmed mob keeps acting on its new side.
+    if (ignoreCharm || dynamic_cast<const CCharEntity*>(m_POwner) == nullptr)
     {
         return HasStatusEffect(
             { xi::StatusEffect::SleepI, xi::StatusEffect::SleepIi, xi::StatusEffect::Petrification, xi::StatusEffect::Lullaby, xi::StatusEffect::Penalty, xi::StatusEffect::Stun, xi::StatusEffect::Terror });
