@@ -1297,7 +1297,7 @@ templates:
         - chance: common
           item:   sleepshroom
         - chance: uncommon
-          item:   woozyshroom
+          item:   danceshroom
       steal: sleepshroom
       despoil:
         woozyshroom:       0
