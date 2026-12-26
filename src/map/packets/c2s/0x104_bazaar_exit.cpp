@@ -37,6 +37,8 @@ void GP_CLI_COMMAND_BAZAAR_EXIT::process(MapSession* PSession, CCharEntity* PCha
     auto* PEntity = PChar->BazaarID.resolve<CCharEntity>();
     if (!PEntity)
     {
+        // The seller left the zone first. Still forget them, or 0x105 refuses every other bazaar.
+        PChar->BazaarID.clean();
         return;
     }
 

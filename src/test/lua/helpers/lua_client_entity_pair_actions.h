@@ -67,6 +67,7 @@ public:
     void setSearchMessage(const std::string& message, sol::optional<uint32> msgType) const;
     void linkshellActive(uint8 invSlot, uint8 lsNum, bool active, sol::optional<std::string> name) const;
     void bazaarBuy(uint8 sellerInvSlot, uint32 quantity) const;
+    void bazaarExit() const;
     void acceptRaise() const;
     void engage(CLuaBaseEntity* mob) const;
     void skillchain(CLuaBaseEntity* target, sol::variadic_args weaponskillIds) const;
