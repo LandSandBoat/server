@@ -61,6 +61,15 @@ local function returnToAirship(player)
     end
 end
 
+function content:battlefieldEntry(player, battlefield)
+    player:setLocalVar('[OTBF]battleCompleted', 0)
+end
+
+function content:onBattlefieldLeave(player, battlefield, leavecode)
+    Battlefield.onBattlefieldLeave(self, player, battlefield, leavecode)
+    player:setLocalVar('[OTBF]battleCompleted', 0)
+end
+
 function content.onExitTrigger(player, npc)
     return content:progressEvent(32003, npc:getID() - sealionsDenID.npc.AIRSHIP_DOOR_OFFSET + 1, player:getLocalVar('[OTBF]battleCompleted') * 2):setPriority(1001)
 end
