@@ -113,4 +113,24 @@ describe('Instance rules', function()
         xi.test.world:tick(xi.tick.TIME)
         assert(player:getInstance():getLocalVar('test') == 1, 'A second instance was created')
     end)
+
+    it('ends while its mobs fight each other', function()
+        local player   = enterRequiem()
+        local instance = assert(player:getInstance())
+        local fighters = {}
+        for _, mob in pairs(instance:getMobs()) do
+            if mob:isAlive() then
+                table.insert(fighters, mob)
+            end
+        end
+
+        for index, mob in ipairs(fighters) do
+            mob:addEnmity(fighters[index % #fighters + 1], 100, 100)
+        end
+
+        instance:fail()
+        player.events:expect({ eventId = 102 })
+        xi.test.world:skipTime(5)
+        player.assert:inZone(xi.zone.CAEDARVA_MIRE)
+    end)
 end)
