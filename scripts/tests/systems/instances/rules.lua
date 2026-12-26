@@ -102,4 +102,15 @@ describe('Instance rules', function()
 
         alexander.assert:isSpawned()
     end)
+
+    it('creates one instance when the player asks twice', function()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.CAEDARVA_MIRE, level = 75 })
+        player:addAssault(xi.assault.mission.REQUIEM)
+        player:createInstance(xi.zone.PERIQIA, 'requiem')
+
+        local instance = instances.create(player, xi.zone.PERIQIA, 'requiem')
+        instance:setLocalVar('test', 1)
+        xi.test.world:tick(xi.tick.TIME)
+        assert(player:getInstance():getLocalVar('test') == 1, 'A second instance was created')
+    end)
 end)

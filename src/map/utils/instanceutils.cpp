@@ -34,9 +34,10 @@
 #include "zone_instance.h"
 #include "zoneutils.h"
 
+#include <algorithm>
+#include <deque>
 #include <exception>
 #include <filesystem>
-#include <queue>
 #include <stdexcept>
 
 namespace instanceutils
@@ -47,7 +48,7 @@ namespace
 
 HashMap<xi::ZoneId, HashMap<std::string, InstanceRecord>> records;
 HashMap<xi::ZoneId, HashMap<std::string, std::string>>    scriptPaths;
-std::queue<InstanceRequest>                               requests;
+std::deque<InstanceRequest>                               requests;
 
 auto zoneName(const xi::ZoneId zoneId) -> std::string
 {
@@ -216,7 +217,14 @@ auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::str
 
 void RequestInstance(const xi::ZoneId zoneId, const std::string& name, CCharEntity* PRequester)
 {
-    requests.push({ .CharId = PRequester->id, .ZoneId = zoneId, .Name = name });
+    // A second request before the first one is handled would create a second instance.
+    auto request = InstanceRequest{ .CharId = PRequester->id, .ZoneId = zoneId, .Name = name };
+    if (std::ranges::contains(requests, request))
+    {
+        return;
+    }
+
+    requests.push_back(std::move(request));
 }
 
 // NOTE: This used to be multithreaded, but was starting to cause problems with repeated loading
@@ -239,13 +247,13 @@ auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>
         co_return;
     }
 
-    requests.pop();
+    requests.pop_front();
 
-    // looked up last: the player can leave while the zone loads
+    // They can log out while the zone loads.
     auto* PRequester = zoneutils::GetChar(request.CharId);
     if (!PRequester)
     {
-        ShowError("Encountered invalid requester id when loading instance!");
+        ShowInfoFmt("CheckInstance: character {} left before instance '{}' was ready", request.CharId, request.Name);
         co_return;
     }
 

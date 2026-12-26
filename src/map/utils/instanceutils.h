@@ -48,6 +48,8 @@ struct InstanceRequest
     uint32      CharId{};
     xi::ZoneId  ZoneId{};
     std::string Name;
+
+    auto operator==(const InstanceRequest&) const -> bool = default;
 };
 
 void LoadZone(xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs);
