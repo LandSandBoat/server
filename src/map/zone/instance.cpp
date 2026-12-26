@@ -198,7 +198,7 @@ void CInstance::CheckTime(timer::time_point tick)
     }
     if (m_lastTimeCheck + checkFrequency <= tick && !Failed())
     {
-        luautils::OnInstanceTimeUpdate(GetZone(), this, static_cast<uint32>(timer::count_seconds(GetElapsedTime(tick))));
+        luautils::OnInstanceTimeUpdate(this, static_cast<uint32>(timer::count_seconds(GetElapsedTime(tick))));
         m_lastTimeCheck = tick;
     }
 }

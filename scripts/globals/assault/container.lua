@@ -22,8 +22,6 @@ xi.assault.contentsByZone = xi.assault.contentsByZone or {}
 ---@field onInstanceProgressUpdate function
 ---@field onInstanceComplete       function
 ---@field onAssaultFail            function
----@field onEventUpdate            function
----@field onEventFinish            function
 InstanceAssault         = setmetatable({}, { __index = Container })
 InstanceAssault.__index = InstanceAssault
 
@@ -65,8 +63,6 @@ end
 --  - function content:onInstanceCreated(instance)
 --  - function content:onInstanceTimeUpdate(instance, elapsed)
 --  - function content:onInstanceProgressUpdate(instance, progress)
---  - function content:onEventUpdate(player, csid, option, npc)
---  - function content:onEventFinish(player, csid, option, npc)
 --  - function content:onLockboxOpen(player, npc)
 --  - function content:onInstanceComplete(instance)
 --  - function content:onAssaultFail(instance)
@@ -119,12 +115,6 @@ function InstanceAssault:onInstanceProgressUpdate(instance, progress)
     then
         instance:complete()
     end
-end
-
-function InstanceAssault:onEventUpdate(player, csid, option, npc)
-end
-
-function InstanceAssault:onEventFinish(player, csid, option, npc)
 end
 
 function InstanceAssault:onLockboxOpen(player, npc)
@@ -192,14 +182,6 @@ function InstanceAssault:register()
 
     instanceObject.onInstanceComplete = function(instance)
         content:onInstanceComplete(instance)
-    end
-
-    instanceObject.onEventUpdate = function(player, csid, option, npc)
-        content:onEventUpdate(player, csid, option, npc)
-    end
-
-    instanceObject.onEventFinish = function(player, csid, option, npc)
-        content:onEventFinish(player, csid, option, npc)
     end
 
     return instanceObject
