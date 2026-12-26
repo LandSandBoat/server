@@ -19,6 +19,10 @@ describe('AoE Listeners', function()
         mob1 = player.entities:moveTo('Wild_Rabbit')
         mob2 = player.entities:moveTo('Wild_Sheep')
 
+        -- Other mobs can spawn in their place, so they may not be up.
+        mob1:spawn()
+        mob2:spawn()
+
         local pos = player:getPos()
         mob1:setPos(pos.x, pos.y, pos.z)
         mob2:setPos(pos.x, pos.y, pos.z)
