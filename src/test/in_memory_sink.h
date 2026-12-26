@@ -45,6 +45,12 @@ protected:
         spdlog::memory_buf_t formatted;
         formatter_->format(msg, formatted);
         logs_.emplace_back(fmt::to_string(formatted));
+
+        // The log is only in memory, so print this before the process stops.
+        if (msg.level == spdlog::level::critical)
+        {
+            fmt::print(stderr, "{}", logs_.back());
+        }
     }
 
     void flush_() override

@@ -886,6 +886,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
         damage = std::max(damage - PDefender->getMod(xi::Mod::PHALANX), 0);
         damage = HandleOneForAll(PDefender, damage);
         damage = HandleStoneskin(PDefender, damage);
+        damage = CheckAndApplyDamageCap(damage, PDefender);
     }
 
     damage = std::clamp(damage, -99999, 99999);

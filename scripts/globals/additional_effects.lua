@@ -94,6 +94,7 @@ xi.additionalEffect.calcDamage = function(attacker, element, defender, damage)
     damage            = utils.handleOneForAll(defender, damage)
     damage            = utils.handleStoneskin(defender, damage, xi.attackType.MAGICAL)
     damage            = utils.clamp(damage, -99999, 99999)
+    damage            = defender:checkDamageCap(damage)
 
     if damage < 0 then
         damage = -(defender:addHP(-damage))

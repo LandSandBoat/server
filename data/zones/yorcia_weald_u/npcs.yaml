@@ -2,21 +2,6 @@
 
 npcs:
 
-  17859082:
-    script:       _7br
-    display_name: Malicious Tulfaire
-    at:           [-19.985, -3.898, -399.791]
-    render:
-      look:
-        type: door
-      door_id:      1919039327
-      entity_flags: 6147
-      animation:    close_door
-      name_prefix:  8
-      moving:       1
-    status:  normal
-    content: soa
-
   17859286:
     script:       Ygnas
     display_name: Ygnas
@@ -51,6 +36,21 @@ npcs:
         type:  standard
         model: 50
     widescan: true
+
+  17859325:
+    script:       _7br
+    display_name: NPC
+    at:           [-19.985, -3.898, -399.791]
+    render:
+      look:
+        type: door
+      door_id:      1919039327
+      entity_flags: 6147
+      animation:    close_door
+      name_prefix:  8
+      moving:       1
+    status:  normal
+    content: soa
 
   17859353:
     script:       Noetic_Ascension

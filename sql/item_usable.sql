@@ -290,7 +290,7 @@ INSERT INTO `item_usable` VALUES (4347,'serving_of_salmon_meuniere_+1',1,1,25,0,
 INSERT INTO `item_usable` VALUES (4348,'mutton_enchilada',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4349,'bunny_ball',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4350,'dragon_steak',1,1,28,0,0,0,0,0);
-INSERT INTO `item_usable` VALUES (4351,'giddeus_water',1,1,0,0,0,0,0,0); -- TODO: Review animation, charges, delay
+INSERT INTO `item_usable` VALUES (4351,'canteen_of_giddeus_water',1,1,0,0,0,0,0,0); -- TODO: Review animation, charges, delay
 INSERT INTO `item_usable` VALUES (4352,'derfland_pear',1,1,0,26,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4353,'sea_bass_croute',1,1,25,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4354,'shining_trout',1,1,25,0,0,0,0,0);
@@ -545,9 +545,9 @@ INSERT INTO `item_usable` VALUES (4602,'warm_egg',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4603,'cup_of_chamomile_tea',1,1,10,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4604,'rogue_rice_ball',1,1,25,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4605,'naval_rice_ball',1,1,25,0,0,0,0,0);
-INSERT INTO `item_usable` VALUES (4606,'scroll_of_dia',1,1,11,5,0,0,0,0);
-INSERT INTO `item_usable` VALUES (4607,'scroll_of_stone',1,1,12,5,0,0,0,0);
-INSERT INTO `item_usable` VALUES (4608,'scroll_of_cure',1,1,11,5,0,0,0,0);
+INSERT INTO `item_usable` VALUES (4606,'scroll_of_dia_ex',1,1,11,5,0,0,0,0);
+INSERT INTO `item_usable` VALUES (4607,'scroll_of_stone_ex',1,1,12,5,0,0,0,0);
+INSERT INTO `item_usable` VALUES (4608,'scroll_of_cure_ex',1,1,11,5,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4609,'scroll_of_cure',1,1,11,5,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4610,'scroll_of_cure_ii',1,1,11,5,0,0,0,0);
 INSERT INTO `item_usable` VALUES (4611,'scroll_of_cure_iii',1,1,11,5,0,0,0,0);
@@ -1281,7 +1281,7 @@ INSERT INTO `item_usable` VALUES (5409,'dark_card_case',1,1,0,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5410,'virtue_stone_pouch',1,1,55,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5411,'bottle_of_dawn_mulsum',1,1,34,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5412,'scapegoat',1,1,0,0,0,0,0,0);
-INSERT INTO `item_usable` VALUES (5413,'smouldering_lamp',0,0,0,0,0,0,0,0);
+INSERT INTO `item_usable` VALUES (5413,'smoldering_lamp',0,0,0,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5414,'glowing_lamp',1,0.25,0,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5415,'page_from_balrahns_reflections',1,5,34,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5416,'steel_bullet_pouch',1,1,55,0,0,0,0,0);
@@ -1634,7 +1634,7 @@ INSERT INTO `item_usable` VALUES (5764,'black_curry_bun_+1',1,1,24,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5765,'red_curry_bun_+1',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5766,'butter_crepe',1,1,24,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5767,'crepe_delice',1,1,24,0,0,0,0,0);
-INSERT INTO `item_usable` VALUES (5768,'portafurnace',1,1,24,0,0,0,0,0);
+INSERT INTO `item_usable` VALUES (5768,'pair_of_magian_spectacles',1,1,24,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5769,'popper',1,1,107,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5770,'super_reraiser',1,1,33,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (5771,'ham_and_cheese_crepe',1,1,28,0,0,0,0,0);
@@ -2382,7 +2382,7 @@ INSERT INTO `item_usable` VALUES (6561,'worn_sack_of_lo_stones_+1',1,1,0,0,0,0,0
 INSERT INTO `item_usable` VALUES (6562,'worn_sack_of_lo_stones_+2',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6563,'worn_sack_of_do_stones_+1',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6564,'worn_sack_of_do_stones_+2',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6565,'per._snow_cone',1,1,28,1,0,0,0,0);
+INSERT INTO `item_usable` VALUES (6565,'persikos_snow_cone',1,1,28,1,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6566,'bonanza_biscuit',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6567,'tropical_crepe',1,1,28,1,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6568,'crepe_des_rois',1,1,28,1,0,0,0,0);
@@ -2391,40 +2391,37 @@ INSERT INTO `item_usable` VALUES (6570,'scroll_of_paralyze_ii',1,1,11,5,0,0,0,0)
 INSERT INTO `item_usable` VALUES (6571,'scroll_of_phalanx_ii',1,1,11,5,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6572,'coffer_of_swart_astral_detritus',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6573,'coffer_of_murky_astral_detritus',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6574,'coffer_of_beit_astral_detritus',1,10,0,0,0,0,0,0);   -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6574,'veridical_conflux_shard',1,10,0,0,0,0,0,0);   -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6575,'cheesesteak_sandwich',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6576,'turkey_with_rolanberry_sauce',1,1,28,0,0,0,0,0);    -- TODO: verify animation from retail
 INSERT INTO `item_usable` VALUES (6577,'bowl_of_clam_chowder',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6578,'plate_of_biscuits_&_gravy',1,1,0,0,0,0,0,0);        -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6579,'soy_ramen_(survival)',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6580,'miso_ramen_(survival)',1,1,0,0,0,0,0,0);            -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6581,'shoyu_ramen_(survival)',1,1,0,0,0,0,0,0);           -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6582,'shio_ramen_(survival)',1,1,0,0,0,0,0,0);            -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6583,'bowl_of_sutlac_(survival)',1,1,0,0,0,0,0,0);        -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6584,'bowl_of_seafood_stew_(survival)',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6585,'salmon_sub_sandwich',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6586,'prime_beef_stewpot',1,1,0,0,0,0,0,0);              -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6587,'buffalo_stewpot',1,1,0,0,0,0,0,0);                 -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6588,'rabbit_stewpot',1,1,0,0,0,0,0,0);                  -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6589,'sheep_stewpot',1,1,0,0,0,0,0,0);                   -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6590,'cockatrice_stewpot',1,1,0,0,0,0,0,0);              -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6591,'behemoth_stewpot',1,1,0,0,0,0,0,0);                -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6592,'dragon_stewpot',1,1,0,0,0,0,0,0);                  -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6593,'deep_yellow_curry',1,1,0,0,0,0,0,0);               -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6594,'seafood_curry',1,1,0,0,0,0,0,0);                   -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6595,'chicken_curry',1,1,0,0,0,0,0,0);                   -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6596,'duck_curry',1,10,0,0,0,0,0,0);                      -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6597,'mutton_curry',1,1,0,0,0,0,0,0);                    -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6578,'serving_of_popoto_gratin',1,1,0,0,0,0,0,0);        -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6579,'behemoth_sandwich',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6580,'bowl_of_rustic_fish',1,1,0,0,0,0,0,0);            -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6581,'piece_of_cornbread',1,1,0,0,0,0,0,0);           -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6582,'watermelon_snow_cone',1,1,0,0,0,0,0,0);            -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6583,'serving_of_salted_dragonfly_trout',1,1,0,0,0,0,0,0);        -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6584,'serving_of_grilled_dragonfly_trout',1,1,0,0,0,0,0,0);  -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6585,'chacharoons_grab_bag',1,1,0,0,0,0,0,0);             -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6586,'susuroons_gift',1,1,0,0,0,0,0,0);              -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6590,'lustreless_scale_box',1,1,0,0,0,0,0,0);              -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6591,'lustreless_hide_box',1,1,0,0,0,0,0,0);                -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6592,'lustreless_wing_box',1,1,0,0,0,0,0,0);                  -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6593,'large_lustreless_scale_box',1,1,0,0,0,0,0,0);               -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6594,'large_lustreless_hide_box',1,1,0,0,0,0,0,0);                   -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6595,'large_lustreless_wing_box',1,1,0,0,0,0,0,0);                   -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6596,'moglophone',1,10,0,0,0,0,0,0);                      -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6597,'maats_concoction',1,1,0,0,0,0,0,0);                    -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6598,'maats_mix',1,1,0,0,0,0,0,0);                       -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6599,'egg_sandwich',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6600,'egg_sandwich_+1',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6601,'omelette_sandwich',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6602,'omelette_sandwich_+1',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6603,'bottle_of_rolanberry_854',1,1,0,0,0,0,0,0); -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6604,'bottle_of_rolanberry_874',1,1,0,0,0,0,0,0); -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6605,'bottle_of_rolanberry_894',1,1,0,0,0,0,0,0); -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6606,'plate_of_mapo_tofu',1,1,0,0,0,0,0,0);       -- TODO: Not implemented
-INSERT INTO `item_usable` VALUES (6607,'hydra_kofte_(survival)',1,10,0,0,0,0,0,0);   -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6604,'white_rolanberry',1,1,0,0,0,0,0,0); -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6605,'ripe_white_rolanberry',1,1,0,0,0,0,0,0); -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6606,'bottle_of_blazing_buffalo_vintage',1,1,0,0,0,0,0,0);       -- TODO: Not implemented
+INSERT INTO `item_usable` VALUES (6607,'moglophone_ii',1,10,0,0,0,0,0,0);   -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6608,'moogle_amplifier',1,1,0,0,0,0,0,0);         -- TODO: Not implemented
 INSERT INTO `item_usable` VALUES (6609,'serving_of_popotoes_con_queso',1,1,28,0,0,0,0,0);
 INSERT INTO `item_usable` VALUES (6610,'serving_of_popotoes_con_queso_+1',1,1,28,0,0,0,0,0);
@@ -2954,16 +2951,16 @@ INSERT INTO `item_usable` VALUES (21096,'heartbeater_+1',1,2,0,0,1,30,86400,0); 
 INSERT INTO `item_usable` VALUES (21098,'leafkin_bopper_+1',1,2,0,0,1,30,86400,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21117,'hagoita',1,2,0,0,1,30,86400,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21154,'malice_masher_+1',1,1,0,0,1,30,3600,0); -- TODO: verify animation
-INSERT INTO `item_usable` VALUES (21266,'gastraphetes',1,2,55,0,1,10,3600,0);
-INSERT INTO `item_usable` VALUES (21267,'annihilator',1,2,55,0,1,10,3600,0);
-INSERT INTO `item_usable` VALUES (21268,'death_penalty',1,2,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (21266,'gastraphetes_119_iii',1,2,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (21267,'annihilator_119_iii',1,2,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (21268,'death_penalty_119_iii',1,2,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (21269,'armageddon',1,2,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (21280,'decazoom_mk-xi',1,6,0,0,1,30,7200,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21369,'moggie_goodie_bag',1,3,0,0,12,10,259200,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21370,'gobbie_goodie_bag',1,3,0,0,12,10,259200,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21485,'fomalhaut',1,2,0,0,1,10,3600,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (21760,'dispatchers_axe',1,1,0,0,1,30,3600,0);     -- TODO: verify animation
-INSERT INTO `item_usable` VALUES (21868,'sha_wujings_la._+1',1,2,0,0,1,30,72000,0); -- Dispenses: Distilled Water x 12
+INSERT INTO `item_usable` VALUES (21868,'sha_wujings_lance_+1',1,2,0,0,1,30,72000,0); -- Dispenses: Distilled Water x 12
 INSERT INTO `item_usable` VALUES (21951,'shaded_moogle_rod_+1',1,1,0,0,1,30,3600,0);  -- TODO: animation, animationTime, aoe
 INSERT INTO `item_usable` VALUES (21997,'magicians_rod_+1',1,3,0,0,1,30,1800,0);    -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (22003,'arthros_scepter',1,1,0,0,1,30,3600,0);     -- TODO: verify animation
@@ -2978,15 +2975,15 @@ INSERT INTO `item_usable` VALUES (22049,'citrullus_mallet',1,1,0,0,1,30,3600,0);
 INSERT INTO `item_usable` VALUES (22051,'lycopodium_mallet',1,1,0,0,1,30,3600,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (22069,'hapy_staff',1,1,0,0,1,30,3600,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (22101,'pandits_staff',1,1,0,0,1,10,72000,0); -- TODO: verify animation
-INSERT INTO `item_usable` VALUES (22115,'yoichinoyumi',1,2,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (22115,'yoichinoyumi_119_iii',1,2,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22116,'gandiva',1,2,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22117,'fail-not',1,2,55,0,1,10,3600,0);
-INSERT INTO `item_usable` VALUES (22129,'yoichinoyumi',1,1,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (22129,'yoichinoyumi_119_iii_aug',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22130,'gandiva',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22131,'fail-not',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22132,'artemiss_bow_+1',1,8,0,0,1,30,72000,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (22139,'gastraphetes',1,1,55,0,1,10,3600,0);
-INSERT INTO `item_usable` VALUES (22140,'annihilator',1,1,55,0,1,10,3600,0);
+INSERT INTO `item_usable` VALUES (22140,'annihilator_119_iii_aug',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22141,'death_penalty',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22142,'armageddon',1,1,55,0,1,10,3600,0);
 INSERT INTO `item_usable` VALUES (22143,'fomalhaut',1,1,55,0,1,10,3600,0);
@@ -3082,7 +3079,7 @@ INSERT INTO `item_usable` VALUES (27557,'trizek_ring',1,1,76,0,1,5,7200,0);
 INSERT INTO `item_usable` VALUES (27623,'jody_shield',1,8,0,0,1,30,72000,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (27626,'cassies_shield',1,2,0,0,1,30,86400,0); -- TODO: verify animation
 INSERT INTO `item_usable` VALUES (27718,'worm_masque_+1',1,1,0,0,1,30,3600,0); -- TODO: verify animation
-INSERT INTO `item_usable` VALUES (27726,'she_slime_hat',1,2,55,0,1,30,86400,0);
+INSERT INTO `item_usable` VALUES (27726,'she-slime_hat',1,2,55,0,1,30,86400,0);
 INSERT INTO `item_usable` VALUES (27727,'metal_slime_hat',1,2,55,0,1,30,86400,0);
 INSERT INTO `item_usable` VALUES (27756,'slime_cap',1,2,55,0,1,30,86400,0);
 INSERT INTO `item_usable` VALUES (27758,'bomb_masque_+1',1,2,0,0,1,30,86400,0); -- TODO: verify animation

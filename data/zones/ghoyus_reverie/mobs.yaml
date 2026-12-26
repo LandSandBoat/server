@@ -4387,7 +4387,7 @@ spawns:
     level:    [75, 75]
   17305780:
     template: Bloodwing_Maimer
-    at:       [462.000, -0.146, 464.000, 64]
+    at:       [462.000, -0.146, 434.000, 64]
     level:    [75, 75]
   17305781:
     template: Bloodwing_Maimer

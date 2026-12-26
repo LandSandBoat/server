@@ -19,7 +19,7 @@ npcs:
         model: 50
     widescan: true
 
-  17888156:
+  17888157:
     script:       _pi7
     display_name: NPC
     at:           [-20.000, 16.652, 200.000]
@@ -33,7 +33,7 @@ npcs:
     status:   normal
     widescan: true
 
-  17888157:
+  17888158:
     script:       _pi8
     display_name: NPC
     at:           [-140.000, 26.598, 120.000]

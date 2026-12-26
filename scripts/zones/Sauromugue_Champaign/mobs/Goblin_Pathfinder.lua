@@ -16,6 +16,7 @@ entity.onMobDeath = function(mob, player, optParams)
     xi.regime.checkRegime(player, mob, 98, 2, xi.regime.type.FIELDS)
 
     if
+        player and
         xi.settings.main.ENABLE_ACP == 1 and
         not player:hasKeyItem(xi.keyItem.CHUNK_OF_SMOKED_GOBLIN_GRUB) and
         player:getCurrentMission(xi.mission.log_id.ACP) >= xi.mission.id.acp.THE_ECHO_AWAKENS
