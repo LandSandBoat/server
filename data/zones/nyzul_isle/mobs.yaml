@@ -8383,8 +8383,9 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [76, 77]
   17092999:
-    script: Adamantoise
-    at:     [1.000, 1.000, 1.000]
+    template: Adamantoise
+    at:       [1.000, 1.000, 1.000]
+    level:    [80, 80]              # Capture needed
   17093000:
     template: Behemoth
     at:       [1.000, 1.000, 1.000]
