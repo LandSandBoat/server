@@ -23,6 +23,7 @@ return {
     ['Emilia']            = { text = ID.text.EMILIA_DIALOG },
     ['Eperdur']           = { event = 678 },
     ['Esqualea']          = { event = 670 },
+    ['Excenmille']        = { event =  29 },
     ['Fantarviont']       = { event = 671 },
     ['Fittesegat']        = { text = ID.text.FITTESEGAT_DIALOG },
     ['Galahad']           = { text = ID.text.GALAHAD_DIALOG },

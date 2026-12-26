@@ -236,8 +236,8 @@ describe('Quest: Bait and Switch', function()
             return tally
         end)
 
-        -- An event whose params are all 0 is sent without any.
-        assert(not triggerAndGetParams('Salim', 899, 0)[6], 'the first job did not mention a friar')
+        -- An event whose params are all 0 is sent without any, so they read as zeros.
+        assert(triggerAndGetParams('Salim', 899, 0)[6] == 0, 'the first job did not mention a friar')
         player:setCharVar(varPrefix .. 'Prog', 0)
         completeRun(scope)
 

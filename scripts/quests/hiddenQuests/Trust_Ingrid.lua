@@ -1,6 +1,8 @@
 -----------------------------------
 -- Trust: Ingrid
 -----------------------------------
+-- Rigobertine : !pos 68.022 -40.150 10.703 257
+-----------------------------------
 local easternAdoulinID = zones[xi.zone.EASTERN_ADOULIN]
 -----------------------------------
 
@@ -21,11 +23,16 @@ quest.sections =
             ['Rigobertine'] =
             {
                 onTrigger = function(player, npc)
-                    -- TODO: These parameters may have no impact on the event, and were captured
-                    -- immediately after completing "The Merciless One" and receiving eternal flame
-                    -- keyitem.
+                    local afterStonewalled = player:hasCompletedMission(xi.mission.log_id.SOA, xi.mission.id.soa.STONEWALLED)
 
-                    return quest:event(5062, 257, 0, 0, 255, 255, 4352, 1)
+                    -- Came to her in her time of need, and her alter ego tells her to thank the player.
+                    local timeOfNeedFlag = afterStonewalled and 1 or 0
+
+                    -- Insolent from the first time the player opened their mouth.
+                    -- TODO: Needs captures, the flag after Stonewalled is guessed
+                    local insolenceFlag = afterStonewalled and 0 or 1
+
+                    return quest:event(5062, { [3] = timeOfNeedFlag, [7] = insolenceFlag })
                 end,
             },
 
@@ -34,7 +41,6 @@ quest.sections =
                 [5062] = function(player, csid, option, npc)
                     if option == 2 then
                         player:addSpell(xi.magic.spell.INGRID, { silentLog = true })
-
                         player:messageSpecial(easternAdoulinID.text.YOU_LEARNED_TRUST, 0, xi.magic.spell.INGRID)
                     end
                 end,
