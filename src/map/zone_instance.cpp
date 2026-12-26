@@ -435,49 +435,6 @@ auto CZoneInstance::ZoneServer(timer::time_point tick) -> Task<void>
     }
 }
 
-auto CZoneInstance::CheckTriggerAreas() -> Task<void>
-{
-    TracyZoneScoped;
-
-    for (const auto& PInstance : m_InstanceList)
-    {
-        PInstance->ForEachChar(
-            [&](CCharEntity* PChar)
-            {
-                // TODO: When we start to use octrees or spatial hashing to split up zones,
-                //     : use them here to make the search domain smaller.
-
-                // Do not enter trigger areas while loading in. Set in xi.player.onGameIn
-                if (PChar->GetLocalVar("ZoningIn") > 0)
-                {
-                    return;
-                }
-
-                for (const auto& triggerArea : m_triggerAreaList)
-                {
-                    const auto triggerAreaID = triggerArea->getTriggerAreaID();
-                    if (triggerArea->isPointInside(PChar->loc.p))
-                    {
-                        if (!PChar->isInTriggerArea(triggerAreaID))
-                        {
-                            // Add the TriggerArea to the players cache of current TriggerAreas
-                            PChar->onTriggerAreaEnter(triggerAreaID);
-                            luautils::OnTriggerAreaEnter(PChar, triggerArea);
-                        }
-                    }
-                    else if (PChar->isInTriggerArea(triggerAreaID))
-                    {
-                        // Remove the TriggerArea from the players cache of current TriggerAreas
-                        PChar->onTriggerAreaLeave(triggerAreaID);
-                        luautils::OnTriggerAreaLeave(PChar, triggerArea);
-                    }
-                }
-            });
-    }
-
-    co_return;
-}
-
 void CZoneInstance::ForEachChar(FnRef<void(CCharEntity*)> func)
 {
     TracyZoneScoped;
@@ -575,26 +532,6 @@ void CZoneInstance::ForEachPetInstance(CBaseEntity* PEntity, FnRef<void(CPetEnti
     if (PEntity->PInstance)
     {
         PEntity->PInstance->ForEachPet(func);
-    }
-}
-
-void CZoneInstance::ForEachAlly(FnRef<void(CMobEntity*)> func)
-{
-    TracyZoneScoped;
-
-    for (const auto& PInstance : m_InstanceList)
-    {
-        PInstance->ForEachAlly(func);
-    }
-}
-
-void CZoneInstance::ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEntity*)> func)
-{
-    TracyZoneScoped;
-
-    if (PEntity->PInstance)
-    {
-        PEntity->PInstance->ForEachAlly(func);
     }
 }
 

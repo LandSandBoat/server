@@ -50,7 +50,6 @@ public:
     auto getName() -> const std::string&;
     auto getZone() -> CLuaZone;
     auto getEntranceZoneID() -> xi::ZoneId;
-    auto getAllies() -> sol::table;
     auto getChars() -> sol::table;
     auto getMobs() -> sol::table;
     auto getNpcs() -> sol::table;
