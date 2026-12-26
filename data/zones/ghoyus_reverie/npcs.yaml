@@ -1110,7 +1110,7 @@ npcs:
   17305965:
     script:       _ll9
     display_name: _ll9
-    at:           [60.000, -2.000, 40.000]
+    at:           [60.000, -2.000, -40.000]
     render:
       look:
         type: door
