@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  zhayolm_remnants:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 100
+    start:      [340.000, 0.000, -592.000, 192]
+    mobs:
+      - Puk
+      - Mamool_Ja_Zenist
+      - Poroggo_Gent
+      - Ziz
+      - Vagrant_Lindwurm
+      - Bull_Bugard
+      - Poroggo_Madame
+      - Draco_Lizard
+      - Mamool_Ja_Savant
+      - Wyvern
+      - Mamool_Ja_Bounder
+      - Mamool_Ja_Spearman
+      - Mamool_Jas_Wyvern
+      - Jakko
+      - Mamool_Ja_Strapper
+      - Mamool_Ja_s_Lizard
+      - Archaic_Rampart
+      - Wajaom_Tiger
+      - Mamool_Ja_Sophist
+      - Mamool_Ja_Mimicker
+      - First_Rampart
+      - Second_Rampart
+      - Third_Rampart
+      - Fourth_Rampart
+      - Rogue_Marid
+      - Archaic_Gear
+      - Slime_Mold
+      - Archaic_Chariot
+      - Archaic_Gears
+      - Mindgazer
+      - Torama
+      - Greater_Manticore
+      - Battleclad_Chariot
+    npcs:
+      - Armoury_Crate
+      - Socket
+      - Slot
+      - _210
+      - _211
+      - _212
+      - _213
+      - _214
+      - _215
+      - _216
+      - _217
+      - _218
+      - _219
+      - _21a
+      - _21b
+      - _21c
+      - _21d
+      - _21e
+      - _21f
+      - _21g
+      - _21h
+      - _21i
+      - _21j

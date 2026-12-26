@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "data/enums/zone_overlay.h"
 #include "zone_entities.h"
 #include <common/macros.h>
 
@@ -35,29 +36,24 @@ enum INSTANCE_STATUS
     INSTANCE_COMPLETE
 };
 
-struct zoneMusicOverride_t
-{
-    Maybe<uint16> m_songDay;   // music (daytime)
-    Maybe<uint16> m_songNight; // music (nighttime)
-    Maybe<uint16> m_bSongS;    // battle music (solo)
-    Maybe<uint16> m_bSongM;    // battle music (party)
-};
+struct InstanceRecord;
 
 class CInstance : public CZoneEntities
 {
 public:
-    CInstance(Scheduler& scheduler, MapConfig config, CZone* zone, uint32 instanceid);
+    CInstance(Scheduler& scheduler, MapConfig config, CZone* zone, const InstanceRecord& record);
     ~CInstance();
 
     DISALLOW_COPY_AND_MOVE(CInstance);
 
     void RegisterChar(CCharEntity*);
 
-    auto GetID() const -> uint16;
     auto runId() const -> uint32;
+    auto scriptPath() const -> const std::string&;
+    auto entranceZone() const -> xi::ZoneId;
 
     auto GetLevelCap() const -> uint8;
-    auto GetName() -> const std::string&;
+    auto GetName() const -> const std::string&;
     auto GetEntryLoc() -> position_t;                               // Get entry location
     auto GetTimeLimit() -> timer::duration;                         // Get instance time limit
     auto GetLastTimeUpdate() -> timer::duration;                    // Get last time a "Time Remaining:" message was displayed
@@ -91,31 +87,24 @@ public:
     auto GetBackgroundMusicDay() -> uint16;
     auto GetBackgroundMusicNight() -> uint16;
 
-    auto overlayId() const -> uint32;
+    auto overlay() const -> xi::ZoneOverlay;
 
 private:
-    void LoadInstance();
-
-    uint32              runId_{ 0 };
-    uint32              m_instanceid{ 0 };
-    uint16              m_entrance{ 0 };
-    std::string         m_instanceName;
-    CZone*              m_zone;
-    uint32              m_commander{ 0 };
-    uint8               m_levelcap{ 0 };
-    timer::duration     m_timeLimit{ timer::duration::zero() };
-    timer::time_point   m_startTime;
-    timer::duration     m_lastTimeUpdate{ timer::duration::zero() };
-    timer::time_point   m_lastTimeCheck;
-    timer::time_point   m_wipeTimer;
-    uint32              m_progress{ 0 };
-    uint32              m_stage{ 0 };
-    position_t          m_entryloc{};
-    zoneMusicOverride_t m_zone_music_override{};
-    INSTANCE_STATUS     m_status{ INSTANCE_NORMAL };
-    std::vector<uint32> m_registeredChars;
-    std::set<uint32>    m_enteredChars;
-    uint32              overlayId_{ 0 };
+    const InstanceRecord& record_; // owned by instanceutils, which keeps it for the life of the process
+    uint32                runId_{ 0 };
+    uint32                m_commander{ 0 };
+    uint8                 m_levelcap{ 0 };
+    timer::duration       m_timeLimit{ timer::duration::zero() };
+    timer::time_point     m_startTime;
+    timer::duration       m_lastTimeUpdate{ timer::duration::zero() };
+    timer::time_point     m_lastTimeCheck;
+    timer::time_point     m_wipeTimer;
+    uint32                m_progress{ 0 };
+    uint32                m_stage{ 0 };
+    position_t            m_entryloc{};
+    INSTANCE_STATUS       m_status{ INSTANCE_NORMAL };
+    std::vector<uint32>   m_registeredChars;
+    std::set<uint32>      m_enteredChars;
 
     HashMap<std::string, uint64_t> localVars_;
 };

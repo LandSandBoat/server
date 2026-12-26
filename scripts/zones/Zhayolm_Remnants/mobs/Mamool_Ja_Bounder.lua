@@ -60,7 +60,7 @@ entity.onMobDeath = function(mob, player, optParams)
                     local stageBoss = GetMobByID(id, instance)
                     if stageBoss and stageBoss:getLocalVar('spawned') == 0 then
                         SpawnMob(id, instance):setPos(380, -4, 389)
-                        stageBoss:setDropID(3409)
+                        stageBoss:setLocalVar('dropsCells', 1)
                         stageBoss:setLocalVar('spawned', 1)
                     end
                 end

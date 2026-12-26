@@ -309,9 +309,11 @@ xi.nyzul.vigilWeaponDrop = function(player, mob)
 
     local instance = mob:getInstance()
 
+    local currentFloor = instance:getLocalVar('Nyzul_Current_Floor')
+
     -- Only floor 100 Bosses to drop 1 random weapon guarenteed and 1 of the disk holders job
     -- will not drop diskholder's weapon if anyone already has it.
-    if instance:getLocalVar('Nyzul_Current_Floor') == 100 then
+    if currentFloor == 100 then
         local diskHolder = GetPlayerByID(instance:getLocalVar('diskHolder'))
         local chars      = instance:getChars()
 
@@ -327,8 +329,11 @@ xi.nyzul.vigilWeaponDrop = function(player, mob)
 
         player:addTreasure(xi.nyzul.baseWeapons[math.randomInt(1, #xi.nyzul.baseWeapons)], mob)
 
-    -- Every NM can randomly drop a vigil weapon
-    elseif math.randomInt(1, 100) <= 20 and xi.settings.main.ENABLE_VIGIL_DROPS then
+    -- Floor bosses always drop a random vigil weapon, other NMs sometimes do
+    elseif
+        xi.settings.main.ENABLE_VIGIL_DROPS and
+        (currentFloor % 20 == 0 or math.randomInt(1, 100) <= 20)
+    then
         player:addTreasure(xi.nyzul.baseWeapons[math.randomInt(1, #xi.nyzul.baseWeapons)], mob)
     end
 end

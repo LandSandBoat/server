@@ -10,6 +10,10 @@ def check_preconditions(cur):
 
 
 def needs_to_run(cur):
+    cur.execute("SHOW TABLES LIKE 'instance_list'")
+    if not cur.fetchone():
+        return False
+
     # Ensure instance_zone column exists in char_points
     cur.execute("SHOW COLUMNS FROM instance_list LIKE 'instance_zone'")
     if not cur.fetchone():

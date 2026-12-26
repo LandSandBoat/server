@@ -34,7 +34,7 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CZoneInstance);
 
-    auto CreateInstance(uint32 instanceid) -> CInstance*;
+    auto CreateInstance(const InstanceRecord& record) -> CInstance*;
 
     auto GetCharByName(const std::string& name) -> CCharEntity* override; // finds the player if exists in zone
     auto GetCharByID(uint32 id) -> CCharEntity* override;

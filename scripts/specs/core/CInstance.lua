@@ -5,11 +5,6 @@
 local CInstance = {}
 
 ---@nodiscard
----@return integer
-function CInstance:getID()
-end
-
----@nodiscard
 ---@return string
 function CInstance:getName()
 end

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/mobs.schema.json
+
+templates:
+
+  Garrison:
+    id:         7071
+    species:    elvaan
+    allegiance: player
+    attributes:
+      combat:
+        skill: hand_to_hand
+        delay: 220
+      render:
+        look:
+          type:  standard
+          model: 1207
+        entity_flags: 129
+        name_vis:       2
+        name_prefix:    8
+      spawn:
+        type: [scripted]
+
+spawns: {}

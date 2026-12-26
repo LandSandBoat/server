@@ -633,7 +633,7 @@ public:
     // Instances
     auto getInstance() -> CInstance*;
     void setInstance(CLuaInstance* PLuaInstance);
-    void createInstance(uint16 instanceID);
+    void createInstance(xi::ZoneId zoneId, const std::string& name);
     void instanceEntry(CLuaBaseEntity* PLuaBaseEntity, uint32 response);
     // int32 isInAssault(lua_Stat*); // If player is in a Instanced Assault Dungeon returns true --- Not Implemented
 
@@ -981,8 +981,6 @@ public:
     void tryHitInterrupt(CLuaBaseEntity* attacker);
 
     auto getPool() -> uint32; // Returns a mobs pool ID. If entity is not a mob, returns nil.
-    auto getDropID() -> uint32;
-    void setDropID(uint32 dropID);
     void addTreasure(uint16 itemID, const sol::object& arg1, const sol::object& arg2);
     auto getTreasurePool() -> CTreasurePool*;
     auto getStealItem() -> uint16;

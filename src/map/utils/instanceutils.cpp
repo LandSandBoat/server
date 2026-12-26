@@ -21,21 +21,23 @@
 
 #include "instanceutils.h"
 
+#include "common/database.h"
 #include "common/logging.h"
-
-#include <common/types/hash_map.h>
-
-#include "lua/luautils.h"
-
+#include "common/types/hash_map.h"
+#include "data/loader.h"
 #include "entities/char_entity.h"
-#include "instance_loader.h"
+#include "entities/mob_entity.h"
+#include "entities/npc_entity.h"
+#include "instance.h"
+#include "lua/luautils.h"
+#include "mobutils.h"
+#include "zone_instance.h"
 #include "zoneutils.h"
 
-#include <coroutine>
+#include <exception>
 #include <filesystem>
 #include <queue>
-
-#include <fmt/ranges.h>
+#include <stdexcept>
 
 namespace instanceutils
 {
@@ -43,116 +45,183 @@ namespace instanceutils
 namespace
 {
 
-HashMap<uint16, InstanceData_t>       InstanceData;
-std::queue<std::pair<uint32, uint16>> LoadQueue; // player id, instance id
-detail::LazyLoadState                 lazyLoad;
+HashMap<xi::ZoneId, HashMap<std::string, InstanceRecord>> records;
+HashMap<xi::ZoneId, HashMap<std::string, std::string>>    scriptPaths;
+std::queue<InstanceRequest>                               requests;
 
-auto GetInstancesAssignedToThisProcess(IPP mapIPP) -> std::vector<uint16>
+auto zoneName(const xi::ZoneId zoneId) -> std::string
 {
-    std::vector<uint16> result;
-
-    const auto rset = db::preparedStmt("SELECT instanceid FROM instance_list INNER JOIN zone_settings "
-                                       "ON instance_zone = zone_settings.zoneid "
-                                       "WHERE IF(? <> 0, ? = zoneip AND ? = zoneport, TRUE)",
-                                       mapIPP.getIP(),
-                                       mapIPP.getIPString(),
-                                       mapIPP.getPort());
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    if (auto* PZone = zoneutils::GetZone(zoneId))
     {
-        result.emplace_back(rset->get<uint16>("instanceid"));
+        return PZone->getName();
     }
 
-    return result;
+    const auto rset = db::preparedStmt("SELECT name FROM zone_settings WHERE zoneid = ? LIMIT 1", zoneId);
+    if (rset && rset->rowsCount() && rset->next())
+    {
+        return rset->get<std::string>("name");
+    }
+
+    return {};
 }
 
-auto LoadInstances(const std::vector<uint16>& instanceIds) -> void
+auto findRecord(const xi::ZoneId zoneId, const std::string& name) -> const InstanceRecord*
 {
-    if (instanceIds.empty())
+    const auto zoneRecords = records.find(zoneId);
+    if (zoneRecords == records.end())
     {
-        return;
+        return nullptr;
     }
 
-    const auto rset = db::preparedStmt("SELECT instanceid,instance_name,instance_zone,entrance_zone,"
-                                       "time_limit,start_x,start_y,start_z,"
-                                       "start_rot,instance_list.music_day,instance_list.music_night,instance_list.battlesolo,"
-                                       "instance_list.battlemulti,zone_settings.name AS zone_name "
-                                       "FROM instance_list INNER JOIN zone_settings "
-                                       "ON instance_zone = zone_settings.zoneid "
-                                       "WHERE FIND_IN_SET(instanceid, ?)",
-                                       fmt::format("{}", fmt::join(instanceIds, ",")));
-
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    const auto record = zoneRecords->second.find(name);
+    if (record == zoneRecords->second.end())
     {
-        InstanceData_t data;
-
-        // Main data
-        data.id            = rset->get<uint16>("instanceid");
-        data.instance_name = rset->get<std::string>("instance_name");
-        data.instance_zone = rset->get<xi::ZoneId>("instance_zone");
-        data.entrance_zone = rset->get<uint16>("entrance_zone");
-        data.time_limit    = rset->get<uint16>("time_limit");
-        data.start_x       = rset->get<float>("start_x");
-        data.start_y       = rset->get<float>("start_y");
-        data.start_z       = rset->get<float>("start_z");
-        data.start_rot     = rset->get<uint16>("start_rot");
-        if (!rset->isNull("music_day"))
-        {
-            data.music_day = rset->get<uint16>("music_day");
-        }
-
-        if (!rset->isNull("music_night"))
-        {
-            data.music_night = rset->get<uint16>("music_night");
-        }
-
-        if (!rset->isNull("battlesolo"))
-        {
-            data.battlesolo = rset->get<uint16>("battlesolo");
-        }
-
-        if (!rset->isNull("battlemulti"))
-        {
-            data.battlemulti = rset->get<uint16>("battlemulti");
-        }
-
-        // Meta data
-        data.instance_zone_name = rset->get<std::string>("zone_name");
-        data.entrance_zone_name = rset->get<std::string>("zone_name");
-
-        // Determine if instance exists at new assault path
-        data.filename = fmt::format("./scripts/assaults/{}/{}.lua", data.instance_zone_name, data.instance_name);
-        if (std::filesystem::exists(data.filename))
-        {
-            luautils::LoadLuaObjectFromFile(data.filename, true);
-        }
-
-        // If not, fall back to regular instance path
-        else
-        {
-            data.filename = fmt::format("./scripts/zones/{}/instances/{}.lua", data.instance_zone_name, data.instance_name);
-            luautils::LoadLuaObjectFromFile(data.filename);
-        }
-
-        // Add to data cache
-        InstanceData[data.id] = data;
+        return nullptr;
     }
+
+    return &record->second;
+}
+
+auto makeRecord(const xi::ZoneId zoneId, const xi::data::InstanceData& instance, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs) -> InstanceRecord
+{
+    try
+    {
+        InstanceRecord record{
+            .Data       = instance,
+            .ScriptPath = GetScriptPath(zoneId, instance.Name),
+            .Mobs       = xi::data::pickMobs(instance, mobs),
+            .Npcs       = xi::data::pickNpcs(instance, npcs),
+        };
+
+        if (!std::filesystem::exists(record.ScriptPath))
+        {
+            throw std::runtime_error(fmt::format("instance '{}' has no script at {}", instance.Name, record.ScriptPath));
+        }
+
+        const auto* PZone = zoneutils::GetZone(zoneId);
+        for (const auto& spawn : record.Mobs)
+        {
+            for (const auto& region : spawn.Regions)
+            {
+                if (!PZone->roamRegion(region))
+                {
+                    throw std::runtime_error(fmt::format("instance '{}' takes mob {}, but the zone has no region '{}'", instance.Name, spawn.Id, region));
+                }
+            }
+        }
+
+        for (const auto& npc : record.Npcs)
+        {
+            if (npc.Elevator)
+            {
+                throw std::runtime_error(fmt::format("instance '{}' takes NPC {}, which is part of an elevator", instance.Name, npc.Id));
+            }
+        }
+
+        return record;
+    }
+    catch (const std::exception& error)
+    {
+        ShowCriticalFmt("{} is not valid: {}", xi::data::zoneFilePath(zoneId, "instances"), error.what());
+        std::exit(-1);
+    }
+}
+
+void createInstance(CZoneInstance* PZone, const InstanceRecord& record, CCharEntity* PRequester)
+{
+    TracyZoneScoped;
+
+    auto* PInstance = PZone->CreateInstance(record);
+
+    zoneutils::InsertInstanceEntities(PInstance, record);
+
+    // Cache every entity script before running any handler.
+    // Entities may rely on one another.
+    PInstance->ForEachMob(
+        [](CMobEntity* PMob)
+        {
+            luautils::OnEntityLoad(PMob);
+        });
+
+    PInstance->ForEachNpc(
+        [](CNpcEntity* PNpc)
+        {
+            luautils::OnEntityLoad(PNpc);
+        });
+
+    PInstance->ForEachMob(
+        [](CMobEntity* PMob)
+        {
+            mobutils::RunInitScripts(PMob);
+        });
+
+    PInstance->ForEachNpc(
+        [](CNpcEntity* PNpc)
+        {
+            luautils::OnNpcSpawn(PNpc);
+        });
+
+    luautils::OnInstanceCreatedCallback(PRequester, PInstance);
+    luautils::OnInstanceCreated(PInstance);
 }
 
 } // namespace
 
-// Initialize instance loading: immediate (load all now) or lazy (load on first access)
-auto Initialize(MapConfig config) -> void
+void LoadZone(const xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs)
 {
-    const auto instanceIds = GetInstancesAssignedToThisProcess(config.ipp);
+    TracyZoneScoped;
 
-    if (!config.lazyZones)
+    const auto instances = xi::data::loadZoneFile<xi::data::datasets::zones::instances::Dataset>(zoneId);
+    if (!instances)
     {
-        LoadInstances(instanceIds);
         return;
     }
 
-    lazyLoad.enabled          = true;
-    lazyLoad.managedInstances = std::set(instanceIds.begin(), instanceIds.end());
+    for (const auto& instance : *instances)
+    {
+        if (instance.Overlay == xi::ZoneOverlay::None)
+        {
+            records[zoneId].emplace(instance.Name, makeRecord(zoneId, instance, mobs, npcs));
+            continue;
+        }
+
+        auto       overlayMobs = xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId, instance.Overlay).value_or(xi::data::Mobs{});
+        const auto overlayNpcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, instance.Overlay).value_or(xi::data::Npcs{});
+
+        mobutils::LoadTemplates(xi::data::entityZone(zoneId, instance.Overlay), std::move(overlayMobs.Templates));
+        records[zoneId].emplace(instance.Name, makeRecord(zoneId, instance, overlayMobs, overlayNpcs));
+    }
+}
+
+auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::string
+{
+    auto& zonePaths = scriptPaths[zoneId];
+    if (const auto found = zonePaths.find(name); found != zonePaths.end())
+    {
+        return found->second;
+    }
+
+    const auto zone        = zoneName(zoneId);
+    const auto assaultPath = fmt::format("./scripts/assaults/{}/{}.lua", zone, name);
+    const auto isAssault   = std::filesystem::exists(assaultPath);
+    const auto path        = [&]
+    {
+        if (isAssault)
+        {
+            return assaultPath;
+        }
+
+        return fmt::format("./scripts/zones/{}/instances/{}.lua", zone, name);
+    }();
+
+    luautils::LoadLuaObjectFromFile(path, isAssault);
+
+    return zonePaths.emplace(name, path).first->second;
+}
+
+void RequestInstance(const xi::ZoneId zoneId, const std::string& name, CCharEntity* PRequester)
+{
+    requests.push({ .CharId = PRequester->id, .ZoneId = zoneId, .Name = name });
 }
 
 // NOTE: This used to be multithreaded, but was starting to cause problems with repeated loading
@@ -161,77 +230,39 @@ auto Initialize(MapConfig config) -> void
 // TODO: Make this multithreaded and not blocking the main tick loop
 auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>
 {
-    if (LoadQueue.empty())
+    if (requests.empty())
     {
         co_return;
     }
 
-    const auto requestPair = LoadQueue.front();
-    auto*      PRequester  = zoneutils::GetChar(requestPair.first);
-    if (!PRequester)
-    {
-        ShowError("Encountered invalid requester id when loading instance!");
-        LoadQueue.pop();
-        co_return;
-    }
+    const auto request = requests.front();
 
-    const auto instanceId = requestPair.second;
-    const auto data       = GetInstanceData(instanceId);
-
-    // CInstanceLoader requires the instance template zone to be loaded.
-    const bool zoneReady = co_await zoneutils::IsZoneReady(scheduler, config, data.instance_zone);
+    // An instance needs its zone loaded.
+    const bool zoneReady = co_await zoneutils::IsZoneReady(scheduler, config, request.ZoneId);
     if (!zoneReady)
     {
         co_return;
     }
 
-    LoadQueue.pop();
+    requests.pop();
 
-    auto loader = std::make_unique<CInstanceLoader>(instanceId, PRequester);
-    loader->LoadInstance();
-
-    co_return;
-}
-
-auto LoadInstance(uint32 instanceid, CCharEntity* PRequester) -> void
-{
-    LoadQueue.emplace(PRequester->id, instanceid);
-}
-
-auto GetInstanceData(uint32 instanceid) -> InstanceData_t
-{
-    const auto key = static_cast<uint16>(instanceid);
-
-    if (auto it = InstanceData.find(key); it != InstanceData.end())
+    // looked up last: the player can leave while the zone loads
+    auto* PRequester = zoneutils::GetChar(request.CharId);
+    if (!PRequester)
     {
-        return it->second;
+        ShowError("Encountered invalid requester id when loading instance!");
+        co_return;
     }
 
-    if (lazyLoad.enabled && lazyLoad.managedInstances.contains(key))
+    auto*       PZone  = dynamic_cast<CZoneInstance*>(zoneutils::GetZone(request.ZoneId));
+    const auto* record = findRecord(request.ZoneId, request.Name);
+    if (!PZone || !record)
     {
-        LoadInstances({ key });
-
-        if (auto it = InstanceData.find(key); it != InstanceData.end())
-        {
-            return it->second;
-        }
-
-        ShowWarning("instanceutils::GetInstanceData: managed instanceid %u has no row in instance_list", instanceid);
+        ShowErrorFmt("CheckInstance: zone {} is not instanced or has no instance '{}'", static_cast<uint16>(request.ZoneId), request.Name);
+        co_return;
     }
 
-    return {};
-}
-
-auto IsValidInstanceID(uint32 instanceid) -> bool
-{
-    const auto key = static_cast<uint16>(instanceid);
-
-    if (InstanceData.contains(key))
-    {
-        return true;
-    }
-
-    return lazyLoad.enabled && lazyLoad.managedInstances.contains(key);
+    createInstance(PZone, *record, PRequester);
 }
 
 }; // namespace instanceutils

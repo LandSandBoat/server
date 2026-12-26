@@ -1,0 +1,923 @@
+# yaml-language-server: $schema=../../../../schemas/npcs.schema.json
+
+# Capture needed
+npcs:
+
+  21004289:
+    script:       Chest_#A1
+    display_name: 'Chest #A1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004290:
+    script:       Chest_#B1
+    display_name: 'Chest #B1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004291:
+    script:       Chest_#C1
+    display_name: 'Chest #C1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004292:
+    script:       Chest_#D1
+    display_name: 'Chest #D1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004293:
+    script:       Chest_#A2
+    display_name: 'Chest #A2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004294:
+    script:       Chest_#B2
+    display_name: 'Chest #B2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004295:
+    script:       Chest_#C2
+    display_name: 'Chest #C2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004296:
+    script:       Chest_#D2
+    display_name: 'Chest #D2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004297:
+    script:       Chest_#A5
+    display_name: 'Chest #A5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004298:
+    script:       Chest_#B5
+    display_name: 'Chest #B5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004299:
+    script:       Chest_#C5
+    display_name: 'Chest #C5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004300:
+    script:       Chest_#D5
+    display_name: 'Chest #D5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004301:
+    script:       Chest_#A3
+    display_name: 'Chest #A3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004302:
+    script:       Chest_#B3
+    display_name: 'Chest #B3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004303:
+    script:       Chest_#C3
+    display_name: 'Chest #C3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004304:
+    script:       Chest_#D3
+    display_name: 'Chest #D3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004305:
+    script:       Chest_#A4
+    display_name: 'Chest #A4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004306:
+    script:       Chest_#B4
+    display_name: 'Chest #B4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004307:
+    script:       Chest_#C4
+    display_name: 'Chest #C4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004308:
+    script:       Chest_#D4
+    display_name: 'Chest #D4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004309:
+    script:       Chest_#E
+    display_name: 'Chest #E'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004310:
+    script:       Chest_#F
+    display_name: 'Chest #F'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004311:
+    script:       Chest_#G
+    display_name: 'Chest #G'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004312:
+    script:       Chest_#H
+    display_name: 'Chest #H'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004313:
+    script:       Chest
+    display_name: Chest
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004314:
+    script:       Casket_#A1
+    display_name: 'Casket #A1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004315:
+    script:       Casket_#A2
+    display_name: 'Casket #A2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004316:
+    script:       Coffer_#A
+    display_name: 'Coffer #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004317:
+    script:       Casket_#B1
+    display_name: 'Casket #B1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004318:
+    script:       Casket_#B2
+    display_name: 'Casket #B2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004319:
+    script:       Coffer_#B
+    display_name: 'Coffer #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004320:
+    script:       Casket_#C1
+    display_name: 'Casket #C1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004321:
+    script:       Casket_#C2
+    display_name: 'Casket #C2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004322:
+    script:       Coffer_#C
+    display_name: 'Coffer #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004323:
+    script:       Casket_#D1
+    display_name: 'Casket #D1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004324:
+    script:       Casket_#D2
+    display_name: 'Casket #D2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004325:
+    script:       Coffer_#D
+    display_name: 'Coffer #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004326:
+    script:       Aurum_Coffer
+    display_name: Aurum Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004327:
+    script:       Casket_#E1
+    display_name: 'Casket #E1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004328:
+    script:       Casket_#E2
+    display_name: 'Casket #E2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004329:
+    script:       Coffer_#E
+    display_name: 'Coffer #E'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004330:
+    script:       Casket_#F1
+    display_name: 'Casket #F1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004331:
+    script:       Casket_#F2
+    display_name: 'Casket #F2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004332:
+    script:       Coffer_#F
+    display_name: 'Coffer #F'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004333:
+    script:       Casket_#G1
+    display_name: 'Casket #G1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004334:
+    script:       Casket_#G2
+    display_name: 'Casket #G2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004335:
+    script:       Coffer_#G
+    display_name: 'Coffer #G'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004336:
+    script:       Casket_#H1
+    display_name: 'Casket #H1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004337:
+    script:       Casket_#H2
+    display_name: 'Casket #H2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004338:
+    script:       Coffer_#H
+    display_name: 'Coffer #H'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21004339:
+    script:       Aurum_Coffer
+    display_name: Aurum Coffer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005089:
+    script:       Achieve_Master
+    display_name: Achieve Master
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005096:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005097:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005098:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005099:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005100:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005101:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005102:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005103:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005104:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005105:
+    script:       Diaphanous_Device
+    display_name: Diaphanous Device
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005106:
+    script:       Diaphanous_Device_#A
+    display_name: 'Diaphanous Device #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005107:
+    script:       Diaphanous_Device_#B
+    display_name: 'Diaphanous Device #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005108:
+    script:       Diaphanous_Device_#C
+    display_name: 'Diaphanous Device #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005109:
+    script:       Diaphanous_Device_#D
+    display_name: 'Diaphanous Device #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005110:
+    script:       Diaphanous_Gadget_#A
+    display_name: 'Diaphanous Gadget #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005111:
+    script:       Diaphanous_Gadget_#B
+    display_name: 'Diaphanous Gadget #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005112:
+    script:       Diaphanous_Gadget_#C
+    display_name: 'Diaphanous Gadget #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005113:
+    script:       Diaphanous_Gadget_#D
+    display_name: 'Diaphanous Gadget #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005114:
+    script:       Diaphanous_Gadget
+    display_name: Diaphanous Gadget
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005115:
+    script:       Diaphanous_Gadget_#E
+    display_name: 'Diaphanous Gadget #E'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005116:
+    script:       Diaphanous_Gadget_#F
+    display_name: 'Diaphanous Gadget #F'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005117:
+    script:       Diaphanous_Gadget_#G
+    display_name: 'Diaphanous Gadget #G'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005118:
+    script:       Diaphanous_Gadget_#H
+    display_name: 'Diaphanous Gadget #H'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005119:
+    script:       Diaphanous_Gadget_#?
+    display_name: 'Diaphanous Gadget #?'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005120:
+    script:       Diaphanous_Gadget
+    display_name: Diaphanous Gadget
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005121:
+    script:       Diaphanous_Bitzer_#A
+    display_name: 'Diaphanous Bitzer #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005122:
+    script:       Diaphanous_Bitzer_#B
+    display_name: 'Diaphanous Bitzer #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005123:
+    script:       Diaphanous_Bitzer_#C
+    display_name: 'Diaphanous Bitzer #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005124:
+    script:       Diaphanous_Bitzer_#D
+    display_name: 'Diaphanous Bitzer #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005125:
+    script:       Diaphanous_Bitzer
+    display_name: Diaphanous Bitzer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005126:
+    script:       Diaphanous_Bitzer
+    display_name: Diaphanous Bitzer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005127:
+    script:       Diaphanous_Bitzer
+    display_name: Diaphanous Bitzer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005128:
+    script:       Diaphanous_Bitzer
+    display_name: Diaphanous Bitzer
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005134:
+    script:       Gate_#B1
+    display_name: 'Gate #B1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005135:
+    script:       Gate_#B2
+    display_name: 'Gate #B2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005136:
+    script:       Gate_#C1
+    display_name: 'Gate #C1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005137:
+    script:       Gate_#C2
+    display_name: 'Gate #C2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005138:
+    script:       Gate_#B3
+    display_name: 'Gate #B3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005139:
+    script:       Locked_Gate_#A
+    display_name: 'Locked Gate #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005140:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005141:
+    script:       Locked_Gate_#A
+    display_name: 'Locked Gate #A'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005142:
+    script:       Gate_#B4
+    display_name: 'Gate #B4'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005143:
+    script:       Gate_#B5
+    display_name: 'Gate #B5'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005144:
+    script:       Locked_Gate_#B
+    display_name: 'Locked Gate #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005145:
+    script:       Locked_Gate_#C
+    display_name: 'Locked Gate #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005146:
+    script:       Locked_Gate_#C
+    display_name: 'Locked Gate #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005147:
+    script:       Gate_#D1
+    display_name: 'Gate #D1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005148:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005149:
+    script:       Gate_#D2
+    display_name: 'Gate #D2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005151:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005152:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005153:
+    script:       Gate_#A1
+    display_name: 'Gate #A1'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005154:
+    script:       Gate_#A2
+    display_name: 'Gate #A2'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005165:
+    script:       Gate_#B6
+    display_name: 'Gate #B6'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005166:
+    script:       Locked_Gate_#B
+    display_name: 'Locked Gate #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005167:
+    script:       Locked_Gate_#B
+    display_name: 'Locked Gate #B'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005168:
+    script:       Gate_#C3
+    display_name: 'Gate #C3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005169:
+    script:       Locked_Gate_#C
+    display_name: 'Locked Gate #C'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005170:
+    script:       Gate_#A3
+    display_name: 'Gate #A3'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005171:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005172:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005173:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  21005174:
+    script:       Locked_Gate_#D
+    display_name: 'Locked Gate #D'
+    render:
+      look:
+        type:  standard
+        model: 50

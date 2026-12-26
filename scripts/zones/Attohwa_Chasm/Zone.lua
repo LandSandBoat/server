@@ -85,7 +85,7 @@ zoneObject.onGameHour = function()
     --[[
         the hard-coded id that was here was wrong. there are 22 miasmas in attohwa chasm
         starting at ID.npc.MIASMA_OFFSET. some are supposed to toggle open, but need retail test
-        to determine which.  for now, they're just statically set per npc_list.animation
+        to determine which.  for now, they're just statically set per their animation in npcs.yaml
     --]]
 end
 

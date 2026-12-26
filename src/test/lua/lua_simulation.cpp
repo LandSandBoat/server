@@ -81,6 +81,12 @@ auto durationToVanaTime = [](const uint8 vanaHour, const uint8 vanaMinute) -> ea
     return std::chrono::duration_cast<earth_time::duration>(vanaTarget - vanaNow);
 };
 
+// Players in an instanced zone belong to its instances, so the zone itself looks empty.
+auto needsTick(CZone* PZone) -> bool
+{
+    return !PZone->GetZoneEntities()->CharListEmpty() || (PZone->GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown;
+}
+
 } // namespace
 
 CLuaSimulation::CLuaSimulation(MapEngine* _mapServer, const std::shared_ptr<InMemorySink>& _sink)
@@ -528,7 +534,7 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             const auto timePoint = timer::now() + 1ms;
             for (auto* PZone : g_PZoneList | std::views::values)
             {
-                if (!PZone->GetZoneEntities()->CharListEmpty()) // Only tick zones with players
+                if (needsTick(PZone))
                 {
                     // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
                     engine_->scheduler().blockOnMainThread(PZone->ZoneServer(timePoint));
@@ -543,7 +549,7 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             const auto timePoint = timer::now() + 1ms;
             for (auto* PZone : g_PZoneList | std::views::values)
             {
-                if (!PZone->GetZoneEntities()->CharListEmpty())
+                if (needsTick(PZone))
                 {
                     // CheckTriggerAreas _only_ adds a trigger area to the player list.
                     // ZoneServer processes the actual events.

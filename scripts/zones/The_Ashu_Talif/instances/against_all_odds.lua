@@ -1,5 +1,5 @@
 -- COR AF3: Against All Odds
--- !instance 6001
+-- !instance 60 against_all_odds
 -----------------------------------
 local ID = zones[xi.zone.THE_ASHU_TALIF]
 -----------------------------------

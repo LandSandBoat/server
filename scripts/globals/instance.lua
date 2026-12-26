@@ -41,7 +41,7 @@ xi.instance = {}
     [zoneId] =
     {
         {
-            instanceIdInDatabase,
+            instance name in the zone's instances.yaml,
             onTrigger startEvent args (to be unpacked),
             onEventFinish valid entry args for registrant (to be unpacked),
             event args for joining party members (to be unpacked)
@@ -67,7 +67,7 @@ xi.instance.lookup =
 
     [xi.zone.PERIQIA] =
     {
-        { 5600, { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
+        { 'shades_of_vengeance', { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
         -- Assault: Seagull Grounded (scripts/assaults/Periqia/seagull_grounded.lua)
         -- Assault: Requiem (scripts/assaults/Periqia/requiem.lua)
         -- Assault: Saving Private Ryaaf
@@ -81,8 +81,8 @@ xi.instance.lookup =
 
     [xi.zone.THE_ASHU_TALIF] =
     {
-        { 6000, { 221, 53, -6, 0, 99, 6, 0 }, { 221, 4 }, { 222, 6 } }, -- The Black Coffin (TOAU 15)
-        { 6001, { 221, 54, -9, 0, 99, 6, 0 }, { 221, 4 }, { 222, 6 } }, -- Against All Odds
+        { 'the_black_coffin', { 221, 53, -6, 0, 99, 6, 0 }, { 221, 4 }, { 222, 6 } }, -- The Black Coffin (TOAU 15)
+        { 'against_all_odds', { 221, 54, -9, 0, 99, 6, 0 }, { 221, 4 }, { 222, 6 } }, -- Against All Odds
         -- Testing the Waters (TOAU 34)
         -- Legacy of the Lost (TOAU 35)
         -- Assault: Royal Painter Escort
@@ -92,7 +92,7 @@ xi.instance.lookup =
 
     [xi.zone.LEBROS_CAVERN] =
     {
-        { 6300, { 203, 21, -4, 0, 50, 0, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Excavation Duty
+        { 'excavation_duty', { 203, 21, -4, 0, 50, 0, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Excavation Duty
         -- Assault: Lebros Supplies
         -- Assault: Troll Fugitives
         -- Assault: Evade and Escape
@@ -120,7 +120,7 @@ xi.instance.lookup =
 
     [xi.zone.LEUJAOAM_SANCTUM] =
     {
-        { 6900, { 140, 1, -4, 0, 50, 0, 1 }, { 140, 4 }, { 147, 0 } }, -- Assault: Leujaoam Cleansing
+        { 'leujaoam_cleansing', { 140, 1, -4, 0, 50, 0, 1 }, { 140, 4 }, { 147, 0 } }, -- Assault: Leujaoam Cleansing
         -- Assault: Orichalcum Survey
         -- Assault: Escort Professor Chanoix
         -- Assault: Shanarha Grass Conservation
@@ -134,31 +134,31 @@ xi.instance.lookup =
 
     [xi.zone.ZHAYOLM_REMNANTS] =
     {
-        { 7300, { 407, 0, -6, 0, 0, 7 }, { 407, 4 }, { 411, 7 } }, -- Salvage I, Zhayolm Remnants
+        { 'zhayolm_remnants', { 407, 0, -6, 0, 0, 7 }, { 407, 4 }, { 411, 7 } }, -- Salvage I, Zhayolm Remnants
     },
 
     [xi.zone.ARRAPAGO_REMNANTS] =
     {
-        { 7400, { 408, 0, -6, 0, 0, 8 }, { 408, 4 }, { 411, 8 } }, -- Salvage I, Arrapago Remnants
+        { 'arrapago_remnants', { 408, 0, -6, 0, 0, 8 }, { 408, 4 }, { 411, 8 } }, -- Salvage I, Arrapago Remnants
     },
 
     [xi.zone.BHAFLAU_REMNANTS] =
     {
-        { 7500, { 409, 0, -6, 0, 0, 9 }, { 409, 4 }, { 411, 9 } }, -- Salvage I, Bhaflau Remnants
+        { 'bhaflau_remnants', { 409, 0, -6, 0, 0, 9 }, { 409, 4 }, { 411, 9 } }, -- Salvage I, Bhaflau Remnants
     },
 
     [xi.zone.SILVER_SEA_REMNANTS] =
     {
-        { 7600, { 410, 0, -6, 0, 0, 10 }, { 410, 4 }, { 411, 10 } }, -- Salvage I, Silver Sea Remnants
+        { 'silver_sea_remnants', { 410, 0, -6, 0, 0, 10 }, { 410, 4 }, { 411, 10 } }, -- Salvage I, Silver Sea Remnants
     },
 
     [xi.zone.NYZUL_ISLE] =
     {
-        { 7700, { 405, 58,  -6, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Path of Darkness
-        { 7701, { 405, 59, -10, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Nashmeira's Plea
-        { 7702, { 405, 60, -34, 0, 99, 5, 1, 0, 14 }, { 116, 1 }, { 411, 5 } }, -- Waking the Colossus/Divine Interference
+        { 'path_of_darkness',         { 405, 58,  -6, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Path of Darkness
+        { 'nashmeiras_plea',          { 405, 59, -10, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Nashmeira's Plea
+        { 'waking_the_colossus',      { 405, 60, -34, 0, 99, 5, 1, 0, 14 }, { 116, 1 }, { 411, 5 } }, -- Waking the Colossus/Divine Interference
         -- Forging a New Myth
-        { 7704, { 405, 51,  -4, 0, 75, 5, 1 }, { 116, 2 }, { 411, 5 } },        -- Nyzul Isle Investigation
+        { 'nyzul_isle_investigation', { 405, 51,  -4, 0, 75, 5, 1 }, { 116, 2 }, { 411, 5 } },        -- Nyzul Isle Investigation
     },
 
     [xi.zone.EVERBLOOM_HOLLOW] =
@@ -184,8 +184,8 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
-        { 9300, {   3, 0, 0, 19 }, {   3, 4 }, {   4, 1 } }, -- Light in the Darkness (WOTG Bastok Quest 3)
-        { 9301, { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
+        { 'light_in_the_darkness', {   3, 0, 0, 19 }, {   3, 4 }, {   4, 1 } }, -- Light in the Darkness (WOTG Bastok Quest 3)
+        { 'fire_in_the_hole',      { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
         -- { 0, { 0, 23,  0 } }, -- Distorter of Time
         -- Campaign Ops:
@@ -235,7 +235,7 @@ xi.instance.lookup =
         -- {  0, 0 }, -- Endeavoring to Awaken
         -- {  1, 0 }, -- Endeavoring to Awaken
         -- -- Blank
-        { 25900, { 5511, 258, 8 }, { 5511, 8 }, { 258, 8 } }, -- Behind the Sluices
+        { 'behind_the_sluices', { 5511, 258, 8 }, { 5511, 8 }, { 258, 8 } }, -- Behind the Sluices
         -- {  4, 0 }, -- Stonewalled
         -- {  5, 0 }, -- The Gates
         -- {  6, 0 }, -- Saved by the Bell
@@ -291,10 +291,10 @@ xi.instance.lookup =
     },
 }
 
-local getInstanceName = function(player, instanceId)
-    return switch (instanceId) : caseof
+local getInstanceName = function(player, instanceName)
+    return switch (instanceName) : caseof
     {
-        [7702] = function()
+        ['waking_the_colossus'] = function()
             if player:getQuestStatus(xi.questLog.AHT_URHGAN, xi.quest.id.ahtUrhgan.DIVINE_INTERFERENCE) >= xi.questStatus.QUEST_ACCEPTED then
                 return 1 -- Divine Interference
             else
@@ -305,23 +305,23 @@ local getInstanceName = function(player, instanceId)
 end
 
 -- Party leader registering
-local checkRegistryReqs = function(player, instanceId)
-    local instanceObj = GetCachedInstanceScript(instanceId)
+local checkRegistryReqs = function(player, zoneID, instanceName)
+    local instanceObj = GetCachedInstanceScript(zoneID, instanceName)
     if type(instanceObj.registryRequirements) == 'function' then
         return instanceObj.registryRequirements(player)
     else
-        print('xi.instance: checkReqs: registryRequirements function not set for instance: ' .. instanceId)
+        print(fmt('xi.instance: checkReqs: registryRequirements function not set for instance: {}', instanceName))
         return false
     end
 end
 
 -- Further players joining
-local checkEntryReqs = function(player, instanceId)
-    local instanceObj = GetCachedInstanceScript(instanceId)
+local checkEntryReqs = function(player, zoneID, instanceName)
+    local instanceObj = GetCachedInstanceScript(zoneID, instanceName)
     if type(instanceObj.entryRequirements) == 'function' then
         return instanceObj.entryRequirements(player)
     else
-        print('xi.instance: checkReqs: entryRequirements function not set for instance: ' .. instanceId)
+        print(fmt('xi.instance: checkReqs: entryRequirements function not set for instance: {}', instanceName))
         return false
     end
 end
@@ -347,10 +347,7 @@ xi.instance.onTrigger = function(player, npc, instanceZoneID)
     -- TODO: Handle being valid for multiple instances from the same entrance
     local chosenEntry
     for _, entry in ipairs(zoneLookup) do
-        local instanceId    = entry[1]
-        local hasValidEntry = checkRegistryReqs(player, instanceId)
-
-        if hasValidEntry then
+        if checkRegistryReqs(player, instanceZoneID, entry[1]) then
             chosenEntry = entry
             break
         end
@@ -361,14 +358,14 @@ xi.instance.onTrigger = function(player, npc, instanceZoneID)
     end
 
     -- Play the cs + args for that instance
-    local instanceId          = chosenEntry[1]
+    local instanceName        = chosenEntry[1]
     local instanceTriggerArgs = chosenEntry[2]
-    local hasValidEntry       = checkRegistryReqs(player, instanceId)
+    local hasValidEntry       = checkRegistryReqs(player, instanceZoneID, instanceName)
 
     if hasValidEntry then
-        player:setLocalVar('INSTANCE_ID', instanceId)
+        player:getData().requestedInstance = { zoneID = instanceZoneID, name = instanceName }
         if instanceTriggerArgs[8] ~= nil then
-            instanceTriggerArgs[8] = getInstanceName(player, instanceId)
+            instanceTriggerArgs[8] = getInstanceName(player, instanceName)
         end
 
         player:startEvent(unpack(instanceTriggerArgs))
@@ -380,9 +377,13 @@ xi.instance.onTrigger = function(player, npc, instanceZoneID)
 end
 
 xi.instance.onEventUpdate = function(player, csid, option, npc)
-    local instanceId = player:getLocalVar('INSTANCE_ID')
-    local party      = player:getParty()
-    local ID         = zones[player:getZoneID()]
+    local requested = player:getData().requestedInstance
+    if not requested then
+        return false
+    end
+
+    local party = player:getParty()
+    local ID    = zones[player:getZoneID()]
 
     if party ~= nil then
         for _, v in pairs(party) do
@@ -391,7 +392,7 @@ xi.instance.onEventUpdate = function(player, csid, option, npc)
                 v:getZoneID() == player:getZoneID()
             then
                 -- Check entry requirements for party
-                if not checkEntryReqs(v, instanceId) then
+                if not checkEntryReqs(v, requested.zoneID, requested.name) then
                     player:messageText(npc, ID.text.MEMBER_NO_REQS, false)
                     player:instanceEntry(npc, 1)
 
@@ -410,7 +411,7 @@ xi.instance.onEventUpdate = function(player, csid, option, npc)
     end
 
     if player:getLocalVar('INSTANCE_REQUESTED') == 0 then
-        player:createInstance(instanceId)
+        player:createInstance(requested.zoneID, requested.name)
         player:setLocalVar('INSTANCE_REQUESTED', 1)
     end
 
@@ -431,13 +432,10 @@ end
 -- 'Default' behavior. It's up to each instance whether or not they want to use this logic
 -- Can pass instance cutscene information directly if accessible from container, otherwise will try and find it from the player's instance
 xi.instance.onInstanceCreatedCallback = function(player, instance, entryInfo)
-    local instanceId = instance:getID()
-
     if entryInfo == nil then
         -- Collect cs for party members
         for _, entry in ipairs(xi.instance.lookup[instance:getZone():getID()]) do
-            local entryInstanceId = entry[1]
-            if instanceId == entryInstanceId then
+            if entry[1] == instance:getName() then
                 entryInfo = entry
 
                 break

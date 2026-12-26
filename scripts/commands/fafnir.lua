@@ -46,13 +46,12 @@ commandObj.onTrigger = function(player)
         z        = player:getZPos(),
         rotation = player:getRotPos(),
 
-        -- Fafnir's entry in mob_groups:
-        -- INSERT INTO `mob_groups` VALUES (5, 1280, 154, 'Fafnir', 0, 128, 805, 70000, 0, 90, 90, 0)
-        --                       groupId ---^        ^--- groupZoneId
-        groupId     = 5,
-        groupZoneId = 154,
-        minLevel    = 90,
-        maxLevel    = 90,
+        -- template is a name from the mobs.yaml of templateZone, which defaults to the spawn zone
+        template     = 'Fafnir',
+        templateZone = xi.zone.DRAGONS_AERY,
+        minLevel     = 90,
+        maxLevel     = 90,
+
         -- You can provide an onMobDeath function if you want: if you don't
         -- add one, an empty one will be inserted for you behind the scenes.
         onMobDeath = function(mob, playerArg, optParams)
@@ -80,10 +79,11 @@ commandObj.onTrigger = function(player)
 
     -- Use the mob object as you normally would
     mob:setSpawn(player:getXPos(), player:getYPos(), player:getZPos(), player:getRotPos())
-    mob:setDropID(0) -- No loot!
+    mob:spawn()
+
+    -- Spawning resets mob mods, so set them after it
     mob:setMobMod(xi.mobMod.NO_DROPS, 1)
     mob:setMobMod(xi.mobMod.NO_DESPAWN, 1)
-    mob:spawn()
 
     player:printToPlayer(string.format('Spawning Fafnir (Lv: %i, HP: %i)\n%s', mob:getMainLvl(), mob:getMaxHP(), mob))
 end

@@ -56,10 +56,7 @@ auto unarmedH2H() -> CItemWeapon*;
 
 } // namespace xi::items
 
-#define MAX_ITEMID        32768
-#define MAX_DROPID        5000
-#define MAX_LOOTID        1300
-#define MAX_DROP_GROUP_ID 255
+#define MAX_ITEMID 32768
 
 enum DROP_TYPE
 {
@@ -127,8 +124,6 @@ namespace itemutils
 
 void Initialize();
 void FreeItemList();
-
-auto GetDropList(uint16 DropID) -> DropList_t*;
 
 auto TranslateItemName(GP_CLI_COMMAND_TRANSLATE_INDEX fromLang, GP_CLI_COMMAND_TRANSLATE_INDEX toLang, const std::string& name) -> Maybe<std::pair<uint16, std::string>>;
 

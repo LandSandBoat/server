@@ -1318,72 +1318,15 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
         return;
     }
 
-    // Load all Name/ID pairs from mobs and npcs
-    HashMap<std::string, std::vector<uint32>> lookup;
+    using IdsByName = HashMap<std::string, std::vector<uint32>>;
 
-    std::vector<uint16> effectiveZones;
-    effectiveZones.push_back(static_cast<uint16>(zoneId));
-
-    const auto overlayRset = db::preparedStmt("SELECT overlay_id FROM instance_list "
-                                              "WHERE instance_zone = ? AND overlay_id IS NOT NULL AND overlay_id != 0",
-                                              zoneId);
-    FOR_DB_MULTIPLE_RESULTS(overlayRset)
+    const auto addIds = [](IdsByName& ids, const auto& mobs, const auto& npcs)
     {
-        effectiveZones.push_back(overlayRset->get<uint16>("overlay_id"));
-    }
-
-    for (auto effectiveZone : effectiveZones)
-    {
-        const auto zone = static_cast<xi::ZoneId>(effectiveZone);
-
-        // startup and reloads pass no records, so they read the files
-        const auto handedIn = zone == zoneId;
-
-        const auto fallbackMobs = [&]() -> std::optional<xi::data::Mobs>
-        {
-            if (handedIn && preloaded.Mobs)
-            {
-                return std::nullopt;
-            }
-
-            return xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zone);
-        }();
-
-        const auto fallbackNpcs = [&]() -> std::optional<xi::data::Npcs>
-        {
-            if (handedIn && preloaded.Npcs)
-            {
-                return std::nullopt;
-            }
-
-            return xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zone);
-        }();
-
-        const auto* mobs = [&]() -> const xi::data::Mobs*
-        {
-            if (fallbackMobs)
-            {
-                return &*fallbackMobs;
-            }
-
-            return handedIn ? preloaded.Mobs : nullptr;
-        }();
-
-        const auto* npcs = [&]() -> const xi::data::Npcs*
-        {
-            if (fallbackNpcs)
-            {
-                return &*fallbackNpcs;
-            }
-
-            return handedIn ? preloaded.Npcs : nullptr;
-        }();
-
         if (mobs)
         {
             for (const auto& spawn : mobs->Spawns)
             {
-                lookup[spawn.Script].emplace_back(spawn.Id);
+                ids[spawn.Script].emplace_back(spawn.Id);
             }
         }
 
@@ -1391,76 +1334,96 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
         {
             for (const auto& npc : *npcs)
             {
-                lookup[npc.Script].emplace_back(npc.Id);
+                ids[npc.Script].emplace_back(npc.Id);
             }
         }
+    };
+
+    const auto addFiles = [&](IdsByName& ids, const xi::ZoneOverlay overlay)
+    {
+        addIds(ids, xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId, overlay), xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, overlay));
+    };
+
+    IdsByName zoneIds;
+
+    // startup and reloads pass no records, so they read the files
+    if (preloaded.Mobs || preloaded.Npcs)
+    {
+        addIds(zoneIds, preloaded.Mobs, preloaded.Npcs);
+    }
+    else
+    {
+        addFiles(zoneIds, xi::ZoneOverlay::None);
     }
 
-    // Update GetFirstID to use this new lookup
+    HashMap<std::string, IdsByName> overlayIds;
+
+    const auto findIds = [&](const std::string& name, const Maybe<std::string>& overlay) -> const std::vector<uint32>*
+    {
+        const auto& ids = [&]() -> const IdsByName&
+        {
+            if (!overlay)
+            {
+                return zoneIds;
+            }
+
+            const auto [entry, inserted] = overlayIds.try_emplace(*overlay);
+            if (inserted)
+            {
+                addFiles(entry->second, xi::data::EnumTraits<xi::ZoneOverlay>::fromName(*overlay));
+            }
+
+            return entry->second;
+        }();
+
+        if (const auto found = ids.find(name); found != ids.end())
+        {
+            return &found->second;
+        }
+
+        return nullptr;
+    };
 
     lua.set_function(
         "GetFirstID",
-        [&](const std::string& name) -> Maybe<uint32>
+        [&](const std::string& name, const Maybe<std::string>& overlay) -> Maybe<uint32>
         {
-            if (lookup.contains(name))
-            {
-                return lookup[name].front();
-            }
-            else
+            const auto* ids = findIds(name, overlay);
+            if (!ids)
             {
                 ShowError(fmt::format("GetFirstID({}) in zone {}: Returning nil", name, zoneName));
                 return std::nullopt;
             }
+
+            return ids->front();
         });
 
     HashMap<std::string, sol::table> idLuaTables;
 
     lua.set_function(
         "GetTableOfIDs",
-        [&](const std::string& name) -> sol::table
+        [&](const std::string& name, const Maybe<std::string>& overlay) -> sol::table
         {
-            // Is it already built and cached: return it
-            if (idLuaTables.contains(name))
+            const auto cacheKey = fmt::format("{}/{}", overlay.value_or(""), name);
+            if (const auto cached = idLuaTables.find(cacheKey); cached != idLuaTables.end())
             {
-                return idLuaTables[name];
+                return cached->second;
             }
 
-            // If we have no entries, bail out and return nil
-            if (!lookup.contains(name))
+            const auto* ids = findIds(name, overlay);
+            if (!ids)
             {
                 ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Returning nil", name, zoneName));
                 return sol::lua_nil;
             }
 
-            // Otherwise, let's start building it and then cache it
             auto table = lua.create_table();
-
-            auto entriesVec = lookup[name];
-            if (entriesVec.empty())
+            for (const auto id : *ids)
             {
-                ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Returning empty table", name, zoneName));
-                return table;
+                table.add(id);
             }
 
-            // Look up all that match name
-            for (const auto& [lookupName, lookupVec] : lookup)
-            {
-                if (name == lookupName)
-                {
-                    for (const auto& entryId : lookupVec)
-                    {
-                        table.add(entryId);
-                    }
-                }
-            }
-
-            if (table.empty())
-            {
-                ShowError(fmt::format("GetTableOfIDs({}) in zone {}: Tried to look do ID lookup, but found nothing.", name, zoneName));
-            }
-
-            // Add to cache
-            idLuaTables[name] = table;
+            idLuaTables[cacheKey] = table;
 
             return table;
         });
@@ -1475,14 +1438,14 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
 
     lua.set_function(
         "GetFirstID",
-        [&](const std::string& name) -> void
+        [&](const std::string& name, const Maybe<std::string>& overlay)
         {
             ShowWarning("GetFirstID is designed to be used at load/reload-time only!");
         });
 
     lua.set_function(
         "GetTableOfIDs",
-        [&](const std::string& name, Maybe<int> optRange) -> void
+        [&](const std::string& name, const Maybe<std::string>& overlay)
         {
             ShowWarning("GetTableOfIDs is designed to be used at load/reload-time only!");
         });
@@ -5231,16 +5194,14 @@ void Terminate()
     std::exit(1);
 }
 
-auto GetCachedInstanceScript(uint16 instanceId) -> sol::table
+auto GetCachedInstanceScript(const xi::ZoneId zoneId, const std::string& name) -> sol::table
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(instanceId);
-
-    auto instanceScript = GetLuaObjectFromFilename(instanceData.filename);
+    auto instanceScript = GetLuaObjectFromFilename(instanceutils::GetScriptPath(zoneId, name));
     if (!instanceScript.valid())
     {
-        ShowError("luautils::GetCachedInstanceScript: Could not retrieve Lua object for instance %d", instanceId);
+        ShowErrorFmt("GetCachedInstanceScript: Could not retrieve Lua object for instance '{}' in zone {}", name, static_cast<uint16>(zoneId));
         return sol::lua_nil;
     }
 
@@ -5279,8 +5240,7 @@ void AfterInstanceRegister(CBaseEntity* PChar)
 
     TracyZoneScoped;
 
-    auto instanceData          = instanceutils::GetInstanceData(PChar->PInstance->GetID());
-    auto afterInstanceRegister = getCachedFileFunction(instanceData.filename, "afterInstanceRegister");
+    auto afterInstanceRegister = getCachedFileFunction(PChar->PInstance->scriptPath(), "afterInstanceRegister");
     if (!afterInstanceRegister.valid())
     {
         return;
@@ -5321,9 +5281,7 @@ void OnInstanceTimeUpdate(CZone* PZone, CInstance* PInstance, uint32 seconds)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceTimeUpdate = getCachedFileFunction(instanceData.filename, "onInstanceTimeUpdate");
+    auto onInstanceTimeUpdate = getCachedFileFunction(PInstance->scriptPath(), "onInstanceTimeUpdate");
     if (!onInstanceTimeUpdate.valid())
     {
         return;
@@ -5341,9 +5299,7 @@ void OnInstanceFailure(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceFailure = getCachedFileFunction(instanceData.filename, "onInstanceFailure");
+    auto onInstanceFailure = getCachedFileFunction(PInstance->scriptPath(), "onInstanceFailure");
     if (!onInstanceFailure.valid())
     {
         return;
@@ -5367,9 +5323,7 @@ void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData = instanceutils::GetInstanceData(PInstance->GetID());
-
-    auto onInstanceCreatedCallback = getCachedFileFunction(instanceData.filename, "onInstanceCreatedCallback");
+    auto onInstanceCreatedCallback = getCachedFileFunction(PInstance->scriptPath(), "onInstanceCreatedCallback");
     if (!onInstanceCreatedCallback.valid())
     {
         ShowError("luautils::OnInstanceCreatedCallback: undefined procedure onInstanceCreatedCallback");
@@ -5388,8 +5342,7 @@ void OnInstanceCreated(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData      = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceCreated = getCachedFileFunction(instanceData.filename, "onInstanceCreated");
+    auto onInstanceCreated = getCachedFileFunction(PInstance->scriptPath(), "onInstanceCreated");
     if (!onInstanceCreated.valid())
     {
         return;
@@ -5407,8 +5360,7 @@ void OnInstanceProgressUpdate(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData             = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceProgressUpdate = getCachedFileFunction(instanceData.filename, "onInstanceProgressUpdate");
+    auto onInstanceProgressUpdate = getCachedFileFunction(PInstance->scriptPath(), "onInstanceProgressUpdate");
     if (!onInstanceProgressUpdate.valid())
     {
         return;
@@ -5427,8 +5379,7 @@ void OnInstanceStageChange(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData          = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceStageChange = getCachedFileFunction(instanceData.filename, "onInstanceStageChange");
+    auto onInstanceStageChange = getCachedFileFunction(PInstance->scriptPath(), "onInstanceStageChange");
     if (!onInstanceStageChange.valid())
     {
         return;
@@ -5446,8 +5397,7 @@ void OnInstanceComplete(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    auto instanceData       = instanceutils::GetInstanceData(PInstance->GetID());
-    auto onInstanceComplete = getCachedFileFunction(instanceData.filename, "onInstanceComplete");
+    auto onInstanceComplete = getCachedFileFunction(PInstance->scriptPath(), "onInstanceComplete");
     if (!onInstanceComplete.valid())
     {
         return;
@@ -6385,21 +6335,25 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
     }
     else
     {
-        auto groupId     = table.get_or<uint32>("groupId", 0);
-        auto groupZoneId = static_cast<xi::ZoneId>(table.get_or<uint32>("groupZoneId", 0));
+        const auto  templateName = table.get_or<std::string>("template", "");
+        const auto  templateZone = static_cast<xi::ZoneId>(table.get_or<uint16>("templateZone", PZone->GetID()));
+        const auto* mobTemplate  = mobutils::GetTemplate(templateZone, templateName);
+        if (!mobTemplate)
+        {
+            ShowErrorFmt("insertDynamicEntity: zone {} has no mob template '{}'", static_cast<uint16>(templateZone), templateName);
+            return nullptr;
+        }
 
-        PEntity = mobutils::InstantiateDynamicMob(groupId, groupZoneId, PZone->GetID());
+        auto* PMob       = new CMobEntity();
+        PMob->name       = mobTemplate->Data.Name;
+        PMob->m_minLevel = mobTemplate->Data.MinLevel;
+        PMob->m_maxLevel = mobTemplate->Data.MaxLevel;
+        mobutils::ApplyTemplate(PMob, *mobTemplate);
+
+        PEntity = PMob;
     }
 
-    // This can happen if the Target's Zone ID is invalid.
-    if (PEntity == nullptr)
-    {
-        ShowWarning("Failed to insert Dynamic Entity.");
-        return nullptr;
-    }
-
-    // NOTE: Mob allegiance is the default for NPCs
-    PEntity->allegiance = static_cast<xi::Allegiance>(table.get_or<uint8>("allegiance", xi::Allegiance::Mob));
+    PEntity->allegiance = static_cast<xi::Allegiance>(table.get_or<uint8>("allegiance", PEntity->allegiance));
 
     if (PInstance)
     {
@@ -6424,7 +6378,7 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
                     PEntity->getName(),
                     PZone->getName());
 
-        // If the name hasn't been provided, use "DefaultName" for NPCs, and whatever comes from the mob_pool for Mobs
+        // If the name hasn't been provided, use "DefaultName" for NPCs, and the template's name for Mobs
         name = PEntity->name;
     }
 
@@ -6497,13 +6451,13 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
         }
 
         // Allow for overrides of defaults on TYPE_MOB
-        // If no value is specified, mob_groups.sql values are used
+        // fields left out keep the template's values
         const auto minLevel = table["minLevel"].get_or<uint8>(0);
         if (minLevel > 0)
         {
             PMob->m_minLevel = minLevel;
         }
-        else
+        else if (PMob->m_minLevel == 0)
         {
             // If there is no level set default to 255
             ShowError("luautils::GenerateDynamicEntity: No minLevel set for mob %s in zone %s. Defaulting to 255.", PMob->name.c_str(), PZone->getName().c_str());
@@ -6515,17 +6469,11 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
         {
             PMob->m_maxLevel = maxLevel;
         }
-        else
+        else if (PMob->m_maxLevel == 0)
         {
             // If there is no level set default to 255
             ShowError("luautils::GenerateDynamicEntity: No maxLevel set for mob %s in zone %s. Defaulting to 255.", PMob->name.c_str(), PZone->getName().c_str());
             PMob->m_maxLevel = 255;
-        }
-
-        const auto dropId = table["dropId"].get_or<uint16>(0);
-        if (dropId > 0)
-        {
-            PMob->m_DropID = dropId;
         }
 
         const auto skillList = table["skillList"].get_or<uint16>(0);
@@ -6579,20 +6527,7 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
 
         luautils::OnEntityLoad(PMob);
 
-        luautils::OnMobInitialize(PMob);
-        if (PInstance)
-        {
-            PInstance->FindPartyForMob(PMob);
-        }
-        else
-        {
-            PZone->FindPartyForMob(PMob);
-        }
-        luautils::ApplyMixins(PMob);
-        luautils::ApplyZoneMixins(PMob);
-
-        PMob->saveModifiers();
-        PMob->saveMobModifiers();
+        mobutils::RunInitScripts(PMob);
 
         PMob->m_isAggroable = table["isAggroable"].get_or(false);
 

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  silver_sea_remnants:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 100
+    start:      [340.000, 12.000, -165.500, 63]
+    mobs:
+      - Ashu_Talif_Crew
+      - Hammerblow_Majanun
+      - Heraldic_Imp
+      - Deadpan_Devilet
+      - Dekka
+      - Gakke
+      - Devilet
+      - Powderkeg_Yanadahn
+      - Archaic_Rampart
+      - Haunt
+      - Guard_Skeleton
+      - Garm
+      - Doom_Mage
+      - Archaic_Gear
+      - Archaic_Gears
+      - Gyroscopic_Gear
+      - Don_Poroggo
+      - Gyroscopic_Gears
+      - Archaic_Chariot
+      - Night_Eft
+      - Long-Armed_Chariot
+    npcs:
+      - Armoury_Crate
+      - blank: [17089421]
+      - Socket
+      - Slot
+      - _240
+      - _241
+      - _242
+      - _243
+      - _244
+      - _245
+      - _246
+      - _247
+      - _248
+      - _249
+      - _24a
+      - _24b
+      - _24d
+      - _24e
+      - _24f
+      - _24g
+      - _24h
+      - _24i
+      - _24j
+      - _24k
+      - _24l
+      - _24m
+      - _24n
+      - _24o
+      - _24p
+      - _24q
+      - _24r
+      - _24s
+      - _24t
+      - _24u
+      - _24v
+      - _24w
+      - _24x

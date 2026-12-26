@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  bhaflau_remnants:
+    entrance:   alzadaal_undersea_ruins
+    time_limit: 100
+    start:      [340.000, 19.000, -552.000, 191]
+    mobs:
+      - Carmine_Eruca
+      - Bifrons
+      - Troll_Gemologist
+      - Wamouracampa
+      - Troll_Lapidarist
+      - Troll_Ironworker
+      - Wandering_Wamoura
+      - Sulfur_Scorpion
+      - Mad_Bomber
+      - Empathic_Flan
+      - Troll_Smelter
+      - Troll_Stoneworker
+      - Troll_Cameist
+      - Troll_Engraver
+      - Trolls_Automaton
+      - Black_Pudding
+      - Archaic_Gears
+      - Archaic_Gear
+      - Archaic_Chariot
+      - Long-Bowed_Chariot
+      - Reactionary_Rampart
+      - Chigoe
+      - Gate_Widow
+      - Hunting_Wasp
+      - Skirmish_Pephredo
+      - Colibri
+      - Zebra_Zachary
+      - Tragopan
+      - Peryton
+      - Flux_Flan
+      - Demented_Jalaawa
+    npcs:
+      - Armoury_Crate
+      - Dormant_Rampart
+      - Socket
+      - Slot
+      - _230
+      - _231
+      - _232
+      - _233
+      - _234
+      - _235
+      - _236
+      - _237
+      - _238
+      - _239
+      - _23a
+      - _23b
+      - _23c
+      - _23d
+      - _23e
+      - _23f
+      - _23g
+      - _23h
+      - _23i
+      - _23j
+      - _23k
+      - _23l
+      - _23m
+      - _23n
+      - _23o
+      - _23p
+      - _23q
+      - _23r
+      - _23s
+      - _23t
+      - _23u
+      - _23v
+      - _23w
+      - _23x
+      - ''

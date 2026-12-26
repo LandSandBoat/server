@@ -50,8 +50,6 @@ std::array<std::unique_ptr<CItem>, MAX_ITEMID> itemTemplates;
 std::unique_ptr<CItemWeapon>                   unarmedItem;
 std::unique_ptr<CItemWeapon>                   unarmedH2HItem;
 
-std::array<DropList_t*, MAX_DROPID> g_pDropList; // global array of monster droplist items
-
 // Translation lookup: language -> (name -> {item id, translated name})
 std::map<GP_CLI_COMMAND_TRANSLATE_INDEX, HashMap<std::string, std::pair<uint16, std::string>>> g_TranslateMap;
 
@@ -243,18 +241,6 @@ auto unarmedH2H() -> CItemWeapon*
 
 namespace itemutils
 {
-
-auto GetDropList(uint16 DropID) -> DropList_t*
-{
-    if (DropID < MAX_DROPID)
-    {
-        // False positive: this is DropList_t*, so it's OK
-        // cppcheck-suppress CastIntegerToAddressAtReturn
-        return g_pDropList[DropID];
-    }
-    ShowWarning("DropID %u too big", DropID);
-    return nullptr;
-}
 
 namespace
 {
@@ -512,53 +498,6 @@ void LoadItemList()
     }
 }
 
-/************************************************************************
- *                                                                       *
- *  load lists of items monsters drop                                    *
- *                                                                       *
- ************************************************************************/
-
-void LoadDropList()
-{
-    const auto rset = db::preparedStmt("SELECT dropId, itemId, dropType, itemRate, groupId, groupRate "
-                                       "FROM mob_droplist WHERE dropid < ?",
-                                       MAX_DROPID);
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        const auto DropID = rset->get<uint16>("dropId");
-
-        if (g_pDropList[DropID] == nullptr)
-        {
-            g_pDropList[DropID] = new DropList_t;
-        }
-
-        DropList_t* dropList = g_pDropList[DropID];
-
-        auto ItemID   = rset->get<uint16>("itemId");
-        auto DropType = rset->get<uint8>("dropType");
-        auto DropRate = rset->get<uint16>("itemRate");
-
-        if (DropType == DROP_GROUPED)
-        {
-            const auto GroupId   = rset->get<uint8>("groupId");
-            auto       GroupRate = rset->get<uint16>("groupRate");
-            while (GroupId > dropList->Groups.size())
-            {
-                dropList->Groups.emplace_back(GroupRate);
-            }
-            dropList->Groups[GroupId - 1].GroupRate = GroupRate; // a bit redundant but it prevents any ordering issues.
-            dropList->Groups[GroupId - 1].Items.emplace_back(DropType, ItemID, DropRate);
-        }
-        else
-        {
-            dropList->Items.emplace_back(DropType, ItemID, DropRate);
-        }
-    }
-
-    // Populate 0 drop list with an empty list to support mobs that only drop loot through script logic
-    g_pDropList[0] = new DropList_t;
-}
-
 } // namespace
 
 /************************************************************************
@@ -572,7 +511,6 @@ void Initialize()
     TracyZoneScoped;
 
     LoadItemList();
-    LoadDropList();
 
     unarmedItem = std::make_unique<CItemWeapon>(0);
     unarmedItem->setDmgType(xi::DamageType::None);
@@ -609,12 +547,6 @@ void FreeItemList()
     }
     unarmedItem.reset();
     unarmedH2HItem.reset();
-
-    for (int32 DropID = 0; DropID < MAX_DROPID; ++DropID)
-    {
-        destroy(g_pDropList[DropID]);
-        g_pDropList[DropID] = nullptr;
-    }
 }
 
 auto TranslateItemName(GP_CLI_COMMAND_TRANSLATE_INDEX fromLang, GP_CLI_COMMAND_TRANSLATE_INDEX toLang, const std::string& name)

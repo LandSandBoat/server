@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../../../schemas/npcs.schema.json
+
+# Capture needed
+npcs:
+
+  20975691:
+    script:       Achieve_Master
+    display_name: Achieve Master
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975697:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975707:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975708:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975709:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975710:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975711:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975712:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975713:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975714:
+    script:       Moogle
+    display_name: Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975715:
+    script: blank
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975716:
+    script:       Veridical_Conflux
+    display_name: Veridical Conflux
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975717:
+    script:       Pilgrim_Moogle
+    display_name: Pilgrim Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
+
+  20975718:
+    script:       Porter_Moogle
+    display_name: Porter Moogle
+    render:
+      look:
+        type:  standard
+        model: 50
