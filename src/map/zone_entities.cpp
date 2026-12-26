@@ -41,6 +41,7 @@
 #include <common/types/heap.h>
 
 #include <algorithm>
+#include <array>
 #include <tuple>
 
 #include "ai/ai_container.h"
@@ -88,6 +89,21 @@ constexpr auto CHARACTER_SYNC_DISTANCE_SWAP_THRESHOLD = 30U;
 constexpr auto CHARACTER_SYNC_PARTY_SIGNIFICANCE      = 100000U;
 constexpr auto CHARACTER_SYNC_ALLI_SIGNIFICANCE       = 10000U;
 constexpr auto INTERMEDIATE_CONTAINER_RESERVE_SIZE    = 16U;
+
+// An aggressive mob more than this many levels under a player leaves them alone.
+constexpr auto AGGRO_MAX_LEVELS_UNDER = 10;
+
+// A mob whose spawn can reach this level aggros whatever the level gap.
+constexpr auto AGGRO_ANY_GAP_SPAWN_LEVEL = 61;
+
+struct AggroLevelSpan
+{
+    uint8 maxPlayerLevel;
+    uint8 levelsUnder;
+};
+
+// How far under a player, by the player's level, a mob's spawn must be able to reach for it to aggro.
+constexpr auto AGGRO_LEVEL_SPANS = std::array<AggroLevelSpan, 6>{ { { 20, 6 }, { 30, 7 }, { 40, 8 }, { 50, 9 }, { 60, 10 }, { 70, 11 } } };
 
 inline auto isWithinVerticalDistance(CBaseEntity* source, CBaseEntity* target) -> bool
 {
@@ -888,8 +904,6 @@ void CZoneEntities::tapMobAggro(CCharEntity* PChar, CMobEntity* PCurrentMob)
     }
 
     // checking monsters night/daytime sleep is already taken into account in the CurrentAction check, because monsters don't move in their sleep
-    const EMobDifficulty mobCheck = charutils::CheckMob(PChar->GetMLevel(), PCurrentMob);
-
     CMobController* PController = static_cast<CMobController*>(PCurrentMob->PAI->GetController());
 
     // Check if this mob follows targets and if so then it should not aggro
@@ -902,7 +916,30 @@ void CZoneEntities::tapMobAggro(CCharEntity* PChar, CMobEntity* PCurrentMob)
         return;
     }
 
-    bool validAggro = mobCheck > EMobDifficulty::TooWeak || PChar->isSitting() || PCurrentMob->getMobMod(xi::MobMod::AlwaysAggro);
+    const auto playerLevel = static_cast<int32>(PChar->GetMLevel());
+    const auto mobLevel    = static_cast<int32>(PCurrentMob->GetMLevel());
+    const auto mobTopLevel = std::max(mobLevel, static_cast<int32>(PCurrentMob->m_maxLevel));
+
+    const bool isInAggroLevelRange = [&]() -> bool
+    {
+        if (mobTopLevel >= AGGRO_ANY_GAP_SPAWN_LEVEL)
+        {
+            return true;
+        }
+
+        const auto span = std::ranges::find_if(AGGRO_LEVEL_SPANS, [&](const AggroLevelSpan& entry)
+                                               {
+                                                   return playerLevel <= entry.maxPlayerLevel;
+                                               });
+        if (span == AGGRO_LEVEL_SPANS.end())
+        {
+            return false;
+        }
+
+        return mobLevel + AGGRO_MAX_LEVELS_UNDER >= playerLevel && mobTopLevel + span->levelsUnder >= playerLevel;
+    }();
+
+    const bool validAggro = isInAggroLevelRange || PChar->isSitting() || PCurrentMob->getMobMod(xi::MobMod::AlwaysAggro);
     if (validAggro && PController->CanAggroTarget(PChar))
     {
         PCurrentMob->PAI->Engage(PChar->entityId());
