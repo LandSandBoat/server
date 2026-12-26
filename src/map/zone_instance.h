@@ -70,7 +70,6 @@ public:
     void UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask, bool alwaysInclude = false) override;
 
     auto ZoneServer(timer::time_point tick) -> Task<void> override;
-    auto CheckTriggerAreas() -> Task<void> override;
 
     void ForEachChar(FnRef<void(CCharEntity*)> func) override;
     void ForEachCharInstance(CBaseEntity* PEntity, FnRef<void(CCharEntity*)> func) override;
@@ -82,8 +81,6 @@ public:
     void ForEachTrustInstance(CBaseEntity* PEntity, FnRef<void(CTrustEntity*)> func) override;
     void ForEachPet(FnRef<void(CPetEntity*)> func) override;
     void ForEachPetInstance(CBaseEntity* PEntity, FnRef<void(CPetEntity*)> func) override;
-    void ForEachAlly(FnRef<void(CMobEntity*)> func) override;
-    void ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEntity*)> func) override;
 
 private:
     using instanceList_t = std::vector<std::unique_ptr<CInstance>>;

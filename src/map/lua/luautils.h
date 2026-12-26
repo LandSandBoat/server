@@ -521,7 +521,6 @@ void OnInstanceFailure(CInstance* PInstance);                                  /
 void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance);      // triggers when an instance is created (per character - waiting outside for entry)
 void OnInstanceCreated(CInstance* PInstance);                                  // triggers when an instance is created (instance setup)
 void OnInstanceProgressUpdate(CInstance* PInstance);
-void OnInstanceStageChange(CInstance* PInstance);
 void OnInstanceComplete(CInstance* PInstance);
 
 auto GetMobRespawnTime(uint32 mobid) -> uint32;

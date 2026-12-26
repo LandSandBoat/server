@@ -5374,25 +5374,6 @@ void OnInstanceProgressUpdate(CInstance* PInstance)
     }
 }
 
-// TODO: This is currently unused
-void OnInstanceStageChange(CInstance* PInstance)
-{
-    TracyZoneScoped;
-
-    auto onInstanceStageChange = getCachedFileFunction(PInstance->scriptPath(), "onInstanceStageChange");
-    if (!onInstanceStageChange.valid())
-    {
-        return;
-    }
-
-    auto result = onInstanceStageChange(PInstance, PInstance->GetStage());
-    if (!result.valid())
-    {
-        sol::error err = result;
-        ShowError("luautils::onInstanceStageChange %s", err.what());
-    }
-}
-
 void OnInstanceComplete(CInstance* PInstance)
 {
     TracyZoneScoped;

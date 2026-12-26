@@ -1025,20 +1025,6 @@ void CZone::ForEachPetInstance(CBaseEntity* PEntity, FnRef<void(CPetEntity*)> fu
     ForEachPet(func);
 }
 
-void CZone::ForEachAlly(FnRef<void(CMobEntity*)> func)
-{
-    TracyZoneScoped;
-
-    m_zoneEntities->ForEachAlly(func);
-}
-
-void CZone::ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachAlly(func);
-}
-
 void CZone::createZoneTimers()
 {
     TracyZoneScoped;

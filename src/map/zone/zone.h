@@ -265,8 +265,6 @@ public:
     virtual void ForEachTrustInstance(CBaseEntity* PEntity, FnRef<void(CTrustEntity*)> func);
     virtual void ForEachPet(FnRef<void(CPetEntity*)> func);
     virtual void ForEachPetInstance(CBaseEntity* PEntity, FnRef<void(CPetEntity*)> func);
-    virtual void ForEachAlly(FnRef<void(CMobEntity*)> func);
-    virtual void ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEntity*)> func);
 
     auto spawnHandler() const -> SpawnHandler&;
     auto nominateManager() const -> NominateManager&;

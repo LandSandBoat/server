@@ -21,11 +21,6 @@ end
 
 ---@nodiscard
 ---@return table
-function CInstance:getAllies()
-end
-
----@nodiscard
----@return table
 function CInstance:getChars()
 end
 

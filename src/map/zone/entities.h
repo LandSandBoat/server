@@ -80,7 +80,6 @@ public:
 
     void DecreaseZoneCounter(CCharEntity* PChar); // add a character to the zone
 
-    void InsertAlly(CBaseEntity* PMob);
     void InsertPC(CCharEntity* PChar);
     void InsertNPC(CBaseEntity* PNpc);
     void InsertMOB(CBaseEntity* PMob);
@@ -111,7 +110,6 @@ public:
     void ForEachNpc(FnRef<void(CNpcEntity*)> func);
     void ForEachTrust(FnRef<void(CTrustEntity*)> func);
     void ForEachPet(FnRef<void(CPetEntity*)> func);
-    void ForEachAlly(FnRef<void(CMobEntity*)> func);
 
     auto GetNewCharTargID() -> uint16;
     void AssignDynamicTargIDandLongID(CBaseEntity* PEntity);
@@ -145,7 +143,6 @@ private:
     CZone* m_zone;
 
     // NOTE: These are all keyed by targid
-    EntityList_t m_allyList;
     EntityList_t m_mobList;
     EntityList_t m_petList;
     EntityList_t m_trustList;

@@ -55,18 +55,6 @@ auto CLuaInstance::getEntranceZoneID() -> xi::ZoneId
     return m_PLuaInstance->entranceZone();
 }
 
-auto CLuaInstance::getAllies() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachAlly([&](CMobEntity* PAlly)
-    {
-        table.add(CLuaBaseEntity(PAlly));
-    });
-    return table;
-    // clang-format on
-}
-
 auto CLuaInstance::getChars() -> sol::table
 {
     // clang-format off
@@ -248,7 +236,6 @@ void CLuaInstance::Register()
     SOL_REGISTER("getZone", CLuaInstance::getZone);
     SOL_REGISTER("getEntranceZoneID", CLuaInstance::getEntranceZoneID);
     SOL_REGISTER("setLevelCap", CLuaInstance::setLevelCap);
-    SOL_REGISTER("getAllies", CLuaInstance::getAllies);
     SOL_REGISTER("getChars", CLuaInstance::getChars);
     SOL_REGISTER("getMobs", CLuaInstance::getMobs);
     SOL_REGISTER("getNpcs", CLuaInstance::getNpcs);

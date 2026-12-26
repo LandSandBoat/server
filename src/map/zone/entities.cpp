@@ -121,11 +121,6 @@ CZoneEntities::CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone
 
 CZoneEntities::~CZoneEntities()
 {
-    for (auto ally : m_allyList)
-    {
-        destroy(ally.second);
-    }
-
     for (auto mob : m_mobList)
     {
         destroy(mob.second);
@@ -255,19 +250,6 @@ void CZoneEntities::InsertPC(CCharEntity* PChar)
     TryAddToNearbySpawnLists(PChar);
 
     ShowDebug("CZone:: %s IncreaseZoneCounter <%u> %s", m_zone->getName(), m_charList.size(), PChar->getName());
-}
-
-void CZoneEntities::InsertAlly(CBaseEntity* PMob)
-{
-    TracyZoneScoped;
-
-    if (PMob != nullptr && PMob->objtype == TYPE_MOB)
-    {
-        PMob->loc.zone           = m_zone;
-        m_allyList[PMob->targid] = PMob;
-
-        TryAddToNearbySpawnLists(PMob);
-    }
 }
 
 void CZoneEntities::InsertMOB(CBaseEntity* PMob)
@@ -806,14 +788,6 @@ void CZoneEntities::ForEachPet(FnRef<void(CPetEntity*)> func)
     }
 }
 
-void CZoneEntities::ForEachAlly(FnRef<void(CMobEntity*)> func)
-{
-    FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PAlly, m_allyList)
-    {
-        func(PAlly);
-    }
-}
-
 void CZoneEntities::DespawnPC(CCharEntity* PChar)
 {
     TracyZoneScoped;
@@ -863,7 +837,7 @@ void CZoneEntities::rebuildSpatialGrid()
     spatialGrid_.clear();
     alwaysRelevantNpcs_.clear();
 
-    for (const EntityList_t* list : { &m_mobList, &m_petList, &m_trustList, &m_charList, &m_allyList, &m_TransportList })
+    for (const EntityList_t* list : { &m_mobList, &m_petList, &m_trustList, &m_charList, &m_TransportList })
     {
         for (const auto& [_, entity] : *list)
         {
