@@ -1652,7 +1652,7 @@ templates:
   Errand_Imp:
     id:         5234
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -2326,7 +2326,7 @@ templates:
   Keep_Imp:
     id:         5233
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

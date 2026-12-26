@@ -382,8 +382,9 @@ templates:
         type: [scripted]
 
   Apollyon_Imp:
-    id:      7443
-    species: imp
+    id:         7443
+    species:    imp
+    spell_list: imp
     attributes:
       combat:
         skill: hand_to_hand

@@ -975,8 +975,8 @@ templates:
   Jakko:
     id:         2138
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:

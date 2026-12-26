@@ -228,8 +228,8 @@ templates:
   Bukki:
     id:         573
     species:    imp
+    spell_list: imp
     type:       [notorious]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -759,7 +759,7 @@ templates:
   Heraldic_Imp:
     id:         1933
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -2957,7 +2957,7 @@ templates:
     id:           6749
     display_name: Seneschal_Imp
     species:      imp
-    spell_list:   beastmen_blm
+    spell_list:   imp
     skill_list:   imp
     attributes:
       combat:

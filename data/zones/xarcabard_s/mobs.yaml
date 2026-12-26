@@ -2724,7 +2724,7 @@ templates:
   Ruly_Imp:
     id:         3414
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

@@ -222,7 +222,7 @@ templates:
   Imp:
     id:         2065
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

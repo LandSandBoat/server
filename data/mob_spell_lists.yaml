@@ -667,6 +667,33 @@ mob_spell_lists:
       sleepga:      {min_level: 31, max_level: 55}
       sleepga_ii:   {min_level: 56}
 
+  imp:
+    id: 22
+    spells:
+      blaze_spikes: {min_level: 10}
+      aero_iii:     {min_level: 59}
+      poisonga_ii:  {min_level: 64}
+      aspir:        {min_level: 25}
+      thunder_iii:  {min_level: 66}
+      stun:         {min_level: 45}
+      sleep_ii:     {min_level: 41}
+      burn:         {min_level: 24}
+      choke:        {min_level: 20}
+      drown:        {min_level: 27}
+      drain:        {min_level: 12}
+      sleep:        {min_level: 20}
+      blind:        {min_level:  4}
+      bind:         {min_level:  7}
+      fire_iii:     {min_level: 62}
+      blizzard_iii: {min_level: 64}
+      water_iii:    {min_level: 55}
+      firaga_ii:    {min_level: 53}
+      thundaga_ii:  {min_level: 61}
+      frost:        {min_level: 22}
+      sleepga_ii:   {min_level: 56}
+      bio_ii:       {min_level: 35}
+      sleepga:      {min_level: 31}
+
   genbu:
     id:     24
     spells: [water_iv, waterga_iii, flood, poisonga_iii, drown]

@@ -2377,7 +2377,7 @@ templates:
   Seneschal_Imp:
     id:         3541
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

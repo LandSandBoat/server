@@ -135,8 +135,8 @@ templates:
   Imp_Bandsman:
     id:         2071
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara
@@ -166,8 +166,8 @@ templates:
     id:           2071
     display_name: Imp_Bandsman
     species:      imp
+    spell_list:   imp
     type:         [battlefield]
-    spell_list:   beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara

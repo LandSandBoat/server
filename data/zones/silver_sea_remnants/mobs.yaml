@@ -364,7 +364,7 @@ templates:
   Deadpan_Devilet:
     id:         933
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -407,8 +407,8 @@ templates:
   Dekka:
     id:         963
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -441,8 +441,8 @@ templates:
   Devilet:
     id:         1017
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       speed:           250
@@ -520,8 +520,8 @@ templates:
   Gakke:
     id:         1448
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -715,7 +715,7 @@ templates:
   Heraldic_Imp:
     id:         1933
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -738,7 +738,7 @@ templates:
   Imp:
     id:         2065
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
