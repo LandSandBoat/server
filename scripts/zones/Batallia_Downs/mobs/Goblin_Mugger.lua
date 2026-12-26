@@ -8,6 +8,7 @@ local entity = {}
 entity.onMobDeath = function(mob, player, optParams)
     xi.regime.checkRegime(player, mob, 74, 2, xi.regime.type.FIELDS)
     if
+        player and
         xi.settings.main.ENABLE_ACP == 1 and
         not player:hasKeyItem(xi.keyItem.BOWL_OF_BLAND_GOBLIN_SALAD) and
         player:getCurrentMission(xi.mission.log_id.ACP) >= xi.mission.id.acp.THE_ECHO_AWAKENS
