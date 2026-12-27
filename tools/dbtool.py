@@ -1324,18 +1324,11 @@ def update_sql_from_db(table_name):
         ) as file:
             sql_lines = file.readlines()
 
-        sql_variables = {}
         updated_lines = []
         row_index = 0
 
         # Iterate over the lines in the file
         for line in sql_lines:
-            # Scan for variables
-            if line.strip().startswith("SET @"):
-                parts = line.strip().split("=")
-                var_name = parts[0].split()[1]
-                var_value = parts[1].replace(";", "").split("--")[0].strip()
-                sql_variables[var_value] = var_name
             # Scan for INSERT
             lowercase_line = line.strip().lower()
             insert_start = re.match(
@@ -1353,19 +1346,6 @@ def update_sql_from_db(table_name):
                     elif isinstance(value, bytes):
                         if len(value) == 0:
                             updated_values.append(f"''")
-                        # npc_list name field is binary but should be decoded for the sql files
-                        elif table_name == "npc_list" and i == 1:
-                            text = True
-                            for j in value:
-                                if j < 32 or j > 126:  # ascii printable characters
-                                    text = False
-                                    break
-                            if text:
-                                updated_values.append(f"'{value.decode('latin_1')}'")
-                            # If the value contains non-printable characters, use hex instead
-                            else:
-                                hex_value = value.hex().upper()
-                                updated_values.append(f"0x{hex_value}")
                         # Otherwise print binary in 0x hex form
                         else:
                             hex_value = value.hex().upper()
@@ -1376,26 +1356,18 @@ def update_sql_from_db(table_name):
                         updated_values.append(f"'{escaped_value}'")
                     # Number
                     else:
-                        # mob_droplist uses variables for certain fields
+                        # Get float formatting from the cursor description.
+                        # https://github.com/mariadb-corporation/mariadb-connector-python/blob/67d3062ad597cca8d5419b2af2ad8b62528204e5/mariadb/mariadb_cursor.c#L777-L787
                         if (
-                            table_name == "mob_droplist"
-                            and i == 5
-                            and str(value) in sql_variables
+                            cur.description[i][1]
+                            == mariadb.constants.FIELD_TYPE.FLOAT
+                            and cur.description[i][5] > 0
                         ):
-                            updated_values.append(sql_variables[str(value)])
+                            updated_values.append(
+                                f"{value:.{cur.description[i][5]}f}"
+                            )
                         else:
-                            # Get float formatting from the cursor description.
-                            # https://github.com/mariadb-corporation/mariadb-connector-python/blob/67d3062ad597cca8d5419b2af2ad8b62528204e5/mariadb/mariadb_cursor.c#L777-L787
-                            if (
-                                cur.description[i][1]
-                                == mariadb.constants.FIELD_TYPE.FLOAT
-                                and cur.description[i][5] > 0
-                            ):
-                                updated_values.append(
-                                    f"{value:.{cur.description[i][5]}f}"
-                                )
-                            else:
-                                updated_values.append(str(value))
+                            updated_values.append(str(value))
                 values = ",".join(updated_values)
                 # Replace the values in the current line with the values pulled from the database
                 updated_line = line[: insert_start.end()] + f"{values});"

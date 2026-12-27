@@ -201,7 +201,7 @@ entity.onMobSpawn = function(mob)
     mob:setAnimationSub(1)
 
     if xi.av.experimental then
-        mob:setDropID(0) -- No loot!
+        mob:setMobMod(xi.mobMod.NO_DROPS, 1)
     end
 
     xi.av.regen = 250

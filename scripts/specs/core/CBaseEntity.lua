@@ -2621,9 +2621,10 @@ end
 function CBaseEntity:setInstance(PLuaInstance)
 end
 
----@param instanceID integer
+---@param zoneId xi.zone
+---@param name string
 ---@return nil
-function CBaseEntity:createInstance(instanceID)
+function CBaseEntity:createInstance(zoneId, name)
 end
 
 ---@param PLuaBaseEntity CBaseEntity
@@ -4238,16 +4239,6 @@ end
 ---@nodiscard
 ---@return integer
 function CBaseEntity:getPool()
-end
-
----@nodiscard
----@return integer
-function CBaseEntity:getDropID()
-end
-
----@param dropID integer
----@return nil
-function CBaseEntity:setDropID(dropID)
 end
 
 ---@param itemID integer

@@ -32,6 +32,7 @@ class CBaseEntity;
 class CCharEntity;
 class CInstance;
 class CNpcEntity;
+struct InstanceRecord;
 
 namespace zoneutils
 {
@@ -61,6 +62,8 @@ void EnsureZoneLoaded(Scheduler& scheduler, MapConfig config, xi::ZoneId zoneId)
 // This shouldn't have side effects, it should be const and the caller should be responsible
 // for requesting the zone is loaded if it isn't ready.
 auto IsZoneReady(Scheduler& scheduler, MapConfig config, xi::ZoneId zoneId) -> Task<bool>;
+
+void InsertInstanceEntities(CInstance* PInstance, const InstanceRecord& record);
 
 auto GetManagedZones() -> std::vector<std::pair<xi::ZoneId, std::string>>;
 void FreeZoneList();

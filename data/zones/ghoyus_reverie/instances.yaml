@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  doomvoid:
+    entrance:   batallia_downs_s
+    time_limit: 60                             # Capture needed
+    start:      [382.000, 0.000, -191.000, 74]

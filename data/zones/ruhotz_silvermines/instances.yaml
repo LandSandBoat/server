@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  light_in_the_darkness:
+    entrance:   pashhow_marshlands_s
+    time_limit: 30
+    start:      [-22.500, 1.600, 40.000, 192]
+    mobs:
+      - Sapphirine_Quadav
+      - Sapphire_Quadav
+    npcs:
+      - blank: [17158394, 17158395, 17158396]
+      - Volker
+      - csnpc
+
+  fire_in_the_hole:
+    entrance:   north_gustaberg_s
+    time_limit: 30
+    start:      [156.000, 0.000, -60.000]

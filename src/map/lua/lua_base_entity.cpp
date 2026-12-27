@@ -12481,11 +12481,11 @@ void CLuaBaseEntity::setInstance(CLuaInstance* PLuaInstance)
 /************************************************************************
  *  Function: createInstance()
  *  Purpose : Creates a new instance for a PC
- *  Example : player:createInstance(player:getCurrentAssault())
+ *  Example : player:createInstance(xi.zone.PERIQIA, 'requiem')
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::createInstance(uint16 instanceID)
+void CLuaBaseEntity::createInstance(const xi::ZoneId zoneId, const std::string& name)
 {
     if (m_PBaseEntity->objtype != TYPE_PC)
     {
@@ -12493,13 +12493,7 @@ void CLuaBaseEntity::createInstance(uint16 instanceID)
         return;
     }
 
-    if (!instanceutils::IsValidInstanceID(instanceID))
-    {
-        ShowError("CLuaBaseEntity::createInstance: Invalid instanceID: %d", instanceID);
-        return;
-    }
-
-    instanceutils::LoadInstance(instanceID, static_cast<CCharEntity*>(m_PBaseEntity));
+    instanceutils::RequestInstance(zoneId, name, static_cast<CCharEntity*>(m_PBaseEntity));
 }
 
 /************************************************************************
@@ -19818,46 +19812,6 @@ auto CLuaBaseEntity::getPool() -> uint32
 }
 
 /************************************************************************
- *  Function: getDropID()
- *  Purpose : Returns the integer Drop ID assigned to a Mob
- *  Example : local DropID = mob:getDropID()
- ************************************************************************/
-
-auto CLuaBaseEntity::getDropID() -> uint32
-{
-    if (m_PBaseEntity->objtype != TYPE_MOB)
-    {
-        ShowWarning("Attempting to get drop id for invalid entity type (%s).", m_PBaseEntity->getName());
-        return 0;
-    }
-
-    return static_cast<CMobEntity*>(m_PBaseEntity)->m_DropID;
-}
-
-/************************************************************************
- *  DEPRECATED: Use target:addListener("ITEM_DROPS", ...) instead.
- *  Function: setDropID()
- *  Purpose : Permanently changes the Drop ID assigned to a Mob
- *  Example : target:setDropID(2408)
- *  Notes   : Useful for situations where drops only occur from conditions
- ************************************************************************/
-
-void CLuaBaseEntity::setDropID(uint32 dropID)
-{
-    if (m_PBaseEntity->objtype != TYPE_MOB)
-    {
-        ShowWarning("Attempting to set drop id for invalid entity type (%s).", m_PBaseEntity->getName());
-        return;
-    }
-
-    auto* PMob = static_cast<CMobEntity*>(m_PBaseEntity);
-
-    // A numbered list replaces whatever the mob's own data gave it.
-    PMob->m_DropID   = dropID;
-    PMob->m_DropList = nullptr;
-}
-
-/************************************************************************
  *  Function: addTreasure()
  *  Purpose : Manually adds treasure to a party's treasure pool
  *  Example : targ:addTreasure(itemId, dropper)
@@ -19937,7 +19891,7 @@ auto CLuaBaseEntity::getStealItem() -> uint16
     {
         const DropList_t* PDropList = PMob->dropList();
 
-        if (PDropList && !PMob->m_ItemStolen)
+        if (!PMob->m_ItemStolen)
         {
             // Steal item randomly selected from steal drop table
             std::vector<uint16> items;
@@ -19978,7 +19932,7 @@ auto CLuaBaseEntity::getDespoilItem() -> uint16
 
     const DropList_t* PDropList = PMob->dropList();
 
-    if (PDropList && !PMob->m_ItemDespoiled)
+    if (!PMob->m_ItemDespoiled)
     {
         std::vector<DropItem_t> despoilableItems;
 
@@ -21544,8 +21498,6 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("tryHitInterrupt", CLuaBaseEntity::tryHitInterrupt);
 
     SOL_REGISTER("getPool", CLuaBaseEntity::getPool);
-    SOL_REGISTER("getDropID", CLuaBaseEntity::getDropID);
-    SOL_REGISTER("setDropID", CLuaBaseEntity::setDropID);
     SOL_REGISTER("addTreasure", CLuaBaseEntity::addTreasure);
     SOL_REGISTER("getTreasurePool", CLuaBaseEntity::getTreasurePool);
     SOL_REGISTER("getStealItem", CLuaBaseEntity::getStealItem);

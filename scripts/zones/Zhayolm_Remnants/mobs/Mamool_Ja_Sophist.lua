@@ -29,7 +29,6 @@ entity.onMobDeath = function(mob, player, optParams)
                     local stageBoss = GetMobByID(id, instance)
                     if stageBoss and stageBoss:getLocalVar('spawned') == 0 then
                         SpawnMob(id, instance):setPos(300, -4, 526)
-                        stageBoss:setDropID(3408)
                         stageBoss:setMaxHP(10150)
                         stageBoss:updateHealth()
                         stageBoss:setLocalVar('spawned', 1)

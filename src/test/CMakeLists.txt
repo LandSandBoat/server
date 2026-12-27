@@ -73,6 +73,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/traits_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/trusts_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/allies_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/instances_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/mobs_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/npcs_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/regions_tests.cpp

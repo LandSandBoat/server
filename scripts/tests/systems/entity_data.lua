@@ -156,17 +156,16 @@ describe('Entity data store', function()
     end)
 
     it('keeps separate tables for two concurrent instances', function()
-        -- The case that decided the key. Mobs in two runs of the same instance carry identical
-        -- long IDs, because instance_loader reads them from mob_spawn_points, so anything keyed on
-        -- the ID alone would merge these two tables.
+        -- The case that decided the key.
+        -- Mobs in two runs of one instance carry identical long IDs, because both come from the same instances.yaml entry, so anything keyed on the ID alone would merge these two tables.
         local playerOne = xi.test.world:spawnPlayer({ zone = xi.zone.ALZADAAL_UNDERSEA_RUINS })
         local playerTwo = xi.test.world:spawnPlayer({ zone = xi.zone.ALZADAAL_UNDERSEA_RUINS })
 
         -- An instance is not ready until it has been ticked, so tick each one in.
-        playerOne:createInstance(7702)
+        playerOne:createInstance(xi.zone.NYZUL_ISLE, 'waking_the_colossus')
         xi.test.world:tick(xi.tick.TIME)
 
-        playerTwo:createInstance(7702)
+        playerTwo:createInstance(xi.zone.NYZUL_ISLE, 'waking_the_colossus')
         xi.test.world:tick(xi.tick.TIME)
 
         local instanceOne = playerOne:getInstance()

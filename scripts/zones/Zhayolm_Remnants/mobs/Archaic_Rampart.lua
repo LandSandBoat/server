@@ -35,7 +35,7 @@ entity.onMobDeath = function(mob, player, optParams)
 
             if stage == 3 then
                 local poroggo    = ID.mob.POROGGO_MADAME[3]
-                local stageBoss  = GetMobByID(mobID, instance)
+                local stageBoss  = GetMobByID(poroggo, instance)
                 local southGroup =
                 {
                     utils.slice(ID.mob.MAMOOL_JA_ZENIST, 6, 12),
@@ -55,13 +55,12 @@ entity.onMobDeath = function(mob, player, optParams)
                 if xi.salvage.groupKilled(instance, southGroup) then
                     if stageBoss and stageBoss:getLocalVar('spawned') == 0 then
                         SpawnMob(poroggo, instance):setPos(380, -4, 389)
-                        stageBoss:setDropID(3409)
+                        stageBoss:setLocalVar('dropsCells', 1)
                         stageBoss:setLocalVar('spawned', 1)
                     end
                 elseif xi.salvage.groupKilled(instance, northGroup) then
                     if stageBoss and stageBoss:getLocalVar('spawned') == 0 then
                         SpawnMob(poroggo, instance):setPos(300, -4, 526)
-                        stageBoss:setDropID(3408)
                         stageBoss:setMaxHP(10150)
                         stageBoss:updateHealth()
                         stageBoss:setLocalVar('spawned', 1)

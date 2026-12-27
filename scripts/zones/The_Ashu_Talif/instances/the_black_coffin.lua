@@ -1,6 +1,6 @@
 -----------------------------------
 -- TOAU-15: The Black Coffin
--- !instance 6000
+-- !instance 60 the_black_coffin
 -----------------------------------
 local ID = zones[xi.zone.THE_ASHU_TALIF]
 -----------------------------------

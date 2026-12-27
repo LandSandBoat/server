@@ -511,7 +511,7 @@ auto OnFishingCheck(CCharEntity* PChar, uint8 areaId) -> std::vector<uint32>;
 
 auto OnCanUseSpell(CBattleEntity* PChar, CSpell* Spell) -> bool; // triggers when CanUseSpell is invoked on spell.cpp for PCs only
 
-auto GetCachedInstanceScript(uint16 instanceId) -> sol::table;
+auto GetCachedInstanceScript(xi::ZoneId zoneId, const std::string& name) -> sol::table;
 
 void OnInstanceZoneIn(CCharEntity* PChar, CInstance* PInstance);
 void AfterInstanceRegister(CBaseEntity* PChar);                                // triggers after a character is registered and zoned into an instance (the first time)

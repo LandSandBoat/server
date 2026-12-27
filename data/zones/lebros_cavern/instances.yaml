@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  excavation_duty:
+    entrance:   mount_zhayolm
+    time_limit: 30
+    start:      [124.999, -39.309, 19.999]
+    mobs:
+      - Volcanic_Bomb
+      - Qiqirn_Ceramist
+      - Qiqirn_Volcanist
+      - Brittle_Rock
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1rx
+      - _1ry
+      - _1rz
+      - _jr0
+      - _jr1
+
+  lebros_supplies:
+    entrance:   mount_zhayolm
+    time_limit: 30
+    start:      [-333.000, -9.921, -259.999, 255]
+    mobs:
+      - Crimson_Eruca
+    npcs:
+      - Imperial_Stormer
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - Yazuhma
+      - _1ri
+      - _1rp
+
+  troll_fugitives:
+    entrance:   mount_zhayolm
+    time_limit: 30
+    start:      [-459.912, -9.860, 342.319]
+    mobs:
+      - Broken_Troll_Soldier
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release
+      - _1r4
+      - _1r9
+      - _1re
+      - _1rh

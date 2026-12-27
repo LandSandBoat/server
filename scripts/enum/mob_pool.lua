@@ -1,5 +1,5 @@
 -----------------------------------
--- Mob pools, same as the pools in mob_pools.sql
+-- Mob pools, same as the ids of the templates in data/zones/<zone>/mobs.yaml
 -- Usually used for some custom mobskill effects for NMs
 -----------------------------------
 xi = xi or {}

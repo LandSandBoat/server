@@ -128,11 +128,11 @@ templates:
       render:
         look:
           type:  standard
-          model: 960
-        entity_flags:  4227
-        animation_sub:    4
-        model_size:       1
-        hitbox:          12
+          model: 258
+        entity_flags:  131
+        animation_sub:   5
+        model_size:      1
+        hitbox:         12
       behaviors:
         aggressive:     true
         true_detection: true
@@ -813,51 +813,51 @@ spawns:
     level:    [81, 82]
   17002505:
     template: Cursed_Chest
-    at:       [509.000, -7.000, 100.000, 192]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002506:
     template: Cursed_Chest
-    at:       [590.000, -15.000, 103.000, 127]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002507:
     template: Cursed_Chest
-    at:       [346.000, -2.000, 113.000, 49]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002508:
     template: Cursed_Chest
-    at:       [351.000, -15.000, -14.000, 134]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002509:
     template: Cursed_Chest
-    at:       [305.000, -7.000, -56.000, 249]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002510:
     template: Cursed_Chest
-    at:       [288.000, -15.000, -105.000, 248]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002511:
     template: Cursed_Chest
-    at:       [331.000, -15.000, -181.000, 202]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002512:
     template: Cursed_Chest
-    at:       [434.000, -7.000, -123.000, 103]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002513:
     template: Cursed_Chest
-    at:       [330.000, -3.000, -34.000, 163]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002514:
     template: Cursed_Chest
-    at:       [472.000, -7.000, 228.000, 96]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002515:
     template: Cursed_Chest
-    at:       [221.000, -1.000, -32.000, 226]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002516:
     template: Cursed_Chest
-    at:       [546.000, -7.000, 161.000, 156]
+    at:       [1.000, 0.000, 0.000]
     level:    [73, 75]
   17002517:
     template: Lamia_No13

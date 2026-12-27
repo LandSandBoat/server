@@ -1,6 +1,6 @@
 -----------------------------------
 -- Ambuscade
--- !instance 30000
+-- !instance 287 ambuscade
 -----------------------------------
 local ID = zones[xi.zone.MAQUETTE_ABDHALJS_LEGION_B]
 -----------------------------------

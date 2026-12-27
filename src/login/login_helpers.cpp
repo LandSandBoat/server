@@ -199,24 +199,11 @@ auto comparableName(const std::string_view name) -> std::string
 // Every name the client can see on an npc or a mob, read once.
 // Zone entities come from the zone files.
 // Pet and trust names come from data/pets.yaml and data/trusts.yaml.
-// Names of instance-only entities are still in SQL.
 auto entityNames() -> const std::unordered_set<std::string>&
 {
     static const auto names = []
     {
         std::unordered_set<std::string> collected;
-
-        const auto poolNames = db::preparedStmt("SELECT packet_name FROM mob_pools WHERE packet_name != ''");
-        FOR_DB_MULTIPLE_RESULTS(poolNames)
-        {
-            collected.emplace(comparableName(poolNames->get<std::string>("packet_name")));
-        }
-
-        const auto npcNames = db::preparedStmt("SELECT polutils_name FROM npc_list WHERE polutils_name != ''");
-        FOR_DB_MULTIPLE_RESULTS(npcNames)
-        {
-            collected.emplace(comparableName(npcNames->get<std::string>("polutils_name")));
-        }
 
         const auto pets = xi::data::loadDataset<xi::data::datasets::pets::Dataset>();
         for (const auto& pet : pets.List)
@@ -231,13 +218,18 @@ auto entityNames() -> const std::unordered_set<std::string>&
 
         for (const auto& [key, zoneId] : xi::data::EnumTraits<xi::ZoneId>::kEntries)
         {
-            if (const auto npcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId))
+            auto overlays = xi::data::zoneOverlays(zoneId);
+            overlays.emplace_back(xi::ZoneOverlay::None);
+            for (const auto overlay : overlays)
             {
-                for (const auto& npc : *npcs)
+                if (const auto npcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, overlay))
                 {
-                    if (!npc.DisplayName.empty())
+                    for (const auto& npc : *npcs)
                     {
-                        collected.emplace(comparableName(npc.DisplayName));
+                        if (!npc.DisplayName.empty())
+                        {
+                            collected.emplace(comparableName(npc.DisplayName));
+                        }
                     }
                 }
             }

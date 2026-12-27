@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Golden Salvage
--- Instance 5500
 -- Objective: Recover the golden figurehead.
 -----------------------------------
 local ID = zones[xi.zone.ILRUSI_ATOLL]
@@ -10,7 +9,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.ILRUSI_ATOLL,
     assaultID        = xi.assault.mission.GOLDEN_SALVAGE,
-    instanceID       = xi.assault.instance.GOLDEN_SALVAGE,
+    instanceName     = 'golden_salvage',
     assaultArea      = xi.assault.assaultArea.ILRUSI_ATOLL,
     requiredOrders   = xi.keyItem.ILRUSI_ASSAULT_ORDERS,
 
@@ -29,7 +28,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.GOLDEN_SALVAGE,
         entryEvent   = { 219, 41, -4, 0, 60, xi.assault.assaultArea.ILRUSI_ATOLL, 1 },
         confirmEvent = { 219, 4 },
         memberEvent  = { 222, 4 },

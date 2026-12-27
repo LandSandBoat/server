@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Leujaoam Cleansing
--- Instance 6900
 -- Objective: Defeat all 15 Leujaoam Worms
 -----------------------------------
 local ID = zones[xi.zone.LEUJAOAM_SANCTUM]
@@ -10,7 +9,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.LEUJAOAM_SANCTUM,
     assaultID        = xi.assault.mission.LEUJAOAM_CLEANSING,
-    instanceID       = xi.assault.instance.LEUJAOAM_CLEANSING,
+    instanceName     = 'leujaoam_cleansing',
     assaultArea      = xi.assault.assaultArea.LEUJAOAM_SANCTUM,
     requiredOrders   = xi.keyItem.LEUJAOAM_ASSAULT_ORDERS,
 
@@ -24,7 +23,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.LEUJAOAM_CLEANSING,
         entryEvent   = { 140, 1, -4, 0, 50, xi.assault.assaultArea.LEUJAOAM_SANCTUM, 1 },
         confirmEvent = { 140, 4 },
         memberEvent  = { 147, 0 },

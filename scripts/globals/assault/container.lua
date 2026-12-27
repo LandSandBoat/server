@@ -10,7 +10,7 @@ xi.assault.contentsByZone = xi.assault.contentsByZone or {}
 ---@class InstanceAssault : TInteractionContainer
 ---@field id                       integer
 ---@field assaultID                integer
----@field instanceID               integer
+---@field instanceName             string
 ---@field zoneID                   integer
 ---@field suggestedLevel           integer
 ---@field loot                     table
@@ -37,13 +37,12 @@ end
 
 -- Creates a new InstanceAssault container with the following params:
 --  - assaultID:        (required) ID of the assault
---  - instanceID:       (required) ID of the global instance
+--  - instanceName:     (required) Name of the instance in the zone's instances.yaml
 --  - requiredOrders:   (required) Key item orders needed to enter the assault
 --  - zoneID:           (required) ID of the zone
 --  - assaultArea:      (required) Area used for assault point currency
 --  - suggestedLevel:   (required) Recommended level; determines unappraised item eligibility
 --  - entranceParams:   (required) Table of zone-in event parameters
---      - instanceID:   instanceID of the assault
 --      - entryEvent:   { csid, ... } args unpacked into player:startEvent() at the Runic Portal
 --      - confirmEvent: { csid, option } checked in onEventFinish to confirm zone-in
 --      - memberEvent:  { csid, option } args for party members joining the instance
@@ -74,7 +73,7 @@ end
 ---@param data table
 function InstanceAssault:new(data)
     assert(type(data.assaultID) == 'number',        'InstanceAssault: assaultID (number) is required')
-    assert(type(data.instanceID) == 'number',       'InstanceAssault: instanceID (number) is required')
+    assert(type(data.instanceName) == 'string',     'InstanceAssault: instanceName (string) is required')
     assert(type(data.zoneID) == 'number',           'InstanceAssault: zoneID (number) is required')
     assert(type(data.suggestedLevel) == 'number',   'InstanceAssault: suggestedLevel (number) is required')
     assert(type(data.entranceParams) == 'table',    'InstanceAssault: entranceParams (table) is required')
@@ -257,7 +256,7 @@ xi.assault.onRunicTrigger = function(player, npc, zone)
         end
     else
         xi.instance.clearInstance(player)
-        player:setLocalVar('INSTANCE_ID', chosenAssault.instanceID)
+        player:getData().requestedInstance = { zoneID = zone, name = chosenAssault.instanceName }
         player:startEvent(unpack(chosenAssault.entranceParams.entryEvent))
     end
 end

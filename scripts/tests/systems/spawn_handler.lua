@@ -428,7 +428,7 @@ describe('Spawn Handler', function()
         end)
     end)
 
-    -- Per-mob spawn windows: spawnHour/despawnHour on mob_spawn_points.
+    -- Per-mob spawn windows: spawn.window in mobs.yaml.
     describe('per-mob spawn windows', function()
         -- Carpenters' Landing slot 3: two Bulldog Bats, 20:00-06:00, nothing else in the slot.
         local batSlot = 3
@@ -554,9 +554,6 @@ describe('Spawn Handler', function()
     end)
 
     describe('dynamic entities', function()
-        local deGroupId     = 5
-        local deGroupZoneId = 154
-
         local function insertDe(name, respawn)
             local anchor = player.entities:moveTo('Forest_Funguar')
             local zone   = GetZone(xi.zone.WEST_RONFAURE)
@@ -569,8 +566,7 @@ describe('Spawn Handler', function()
                 y                    = anchor:getYPos(),
                 z                    = anchor:getZPos(),
                 rotation             = anchor:getRotPos(),
-                groupId              = deGroupId,
-                groupZoneId          = deGroupZoneId,
+                template             = 'Wild_Rabbit',
                 minLevel             = 1,
                 maxLevel             = 1,
                 respawn              = respawn,
@@ -587,6 +583,43 @@ describe('Spawn Handler', function()
 
             return mob
         end
+
+        it('takes its level and allegiance from the template', function()
+            local volker = assert(GetZone(xi.zone.WEST_RONFAURE):insertDynamicEntity({
+                objtype              = xi.objType.MOB,
+                x                    = 0,
+                y                    = 0,
+                z                    = 0,
+                rotation             = 0,
+                template             = 'Volker',
+                templateZone         = xi.zone.THRONE_ROOM,
+                releaseIdOnDisappear = true,
+            }))
+            volker:spawn()
+
+            assert(volker:getMainLvl() == 75, string.format('Level %d', volker:getMainLvl()))
+            assert(volker:getAllegiance() == xi.allegiance.PLAYER, string.format('Allegiance %d', volker:getAllegiance()))
+        end)
+
+        it('is not inserted when the zone has no such template', function()
+            local mob = GetZone(xi.zone.WEST_RONFAURE):insertDynamicEntity({
+                objtype  = xi.objType.MOB,
+                template = 'No_Such_Template',
+            })
+            assert(not mob, 'A mob was inserted')
+        end)
+
+        it('drops nothing from the Fafnir of the GM command', function()
+            require('scripts/commands/fafnir').onTrigger(player)
+
+            local fafnir = player:getZone():queryEntitiesByName('DE_Fafnir')[1]
+            assert(fafnir and fafnir:isAlive(), 'Fafnir did not spawn')
+
+            local freeSlots = player:getFreeSlotsCount()
+            player:claimAndKillMob(fafnir)
+            xi.test.world:skipTime(5)
+            assert(player:getFreeSlotsCount() == freeSlots, 'Fafnir dropped something')
+        end)
 
         it('respawns a killed dynamic entity after its timer expires', function()
             local mob = insertDe('Respawning_DE', 300)

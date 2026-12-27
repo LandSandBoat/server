@@ -1,6 +1,6 @@
 -----------------------------------
 -- TOAU-42: Path of Darkness
--- !instance 7700
+-- !instance 77 path_of_darkness
 -----------------------------------
 local ID = zones[xi.zone.NYZUL_ISLE]
 -----------------------------------

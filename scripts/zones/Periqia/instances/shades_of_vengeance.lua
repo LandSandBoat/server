@@ -1,6 +1,6 @@
 -----------------------------------
 -- TOAU-31: Shades of Vengeance
--- !instance 5600
+-- !instance 56 shades_of_vengeance
 -----------------------------------
 local ID = zones[xi.zone.PERIQIA]
 -----------------------------------

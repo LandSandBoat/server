@@ -1,6 +1,5 @@
 -----------------------------------
 -- Assault: Imperial Agent Rescue
--- Instance 6600
 -- Objective: Rescue the agent
 -- TODO: Gates should be untargetable.
 -----------------------------------
@@ -11,7 +10,7 @@ local content = InstanceAssault:new(
 {
     zoneID           = xi.zone.MAMOOL_JA_TRAINING_GROUNDS,
     assaultID        = xi.assault.mission.IMPERIAL_AGENT_RESCUE,
-    instanceID       = xi.assault.instance.IMPERIAL_AGENT_RESCUE,
+    instanceName     = 'imperial_agent_rescue',
     assaultArea      = xi.assault.assaultArea.MAMOOL_JA_TRAINING_GROUNDS,
     requiredOrders   = xi.keyItem.MAMOOL_JA_ASSAULT_ORDERS,
 
@@ -25,7 +24,6 @@ local content = InstanceAssault:new(
 
     entranceParams   =
     {
-        instanceID   = xi.assault.instance.IMPERIAL_AGENT_RESCUE,
         entryEvent   = { 505, 11, -4, 0, 60, xi.assault.assaultArea.MAMOOL_JA_TRAINING_GROUNDS, 1 },
         confirmEvent = { 505, 4 },
         memberEvent  = { 511, 0 },

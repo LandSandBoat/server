@@ -22,7 +22,7 @@ end
 spellObject.onMobSpawn = function(mob)
     xi.trust.message(mob, xi.trust.messageOffset.SPAWN)
 
-    -- HPP/MPP mods migrated to sql/mob_pool_mods
+    -- HPP/MPP mods are in data/trusts.yaml
     mob:addMod(xi.mod.REFRESH, 2)
     mob:addMod(xi.mod.ENHANCES_CURSNA, 20)
 
