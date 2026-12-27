@@ -148,7 +148,6 @@ void GP_CLI_COMMAND_MYROOM_PLANT_ADD::process(MapSession* PSession, CCharEntity*
         PPotItem->cleanPot();
         PPotItem->setPlant(CItemFlowerpot::getPlantFromSeed(this->MyroomAddItemNo));
         PPotItem->setPlantTimestamp(earth_time::vanadiel_timestamp());
-        PPotItem->setStrength(xirand::GetRandomNumber(33));
         gardenutils::GrowToNextStage(PPotItem);
         updatedPot = true;
     }
