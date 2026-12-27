@@ -86,11 +86,15 @@ public:
 
 private:
     auto executeSuite(const TestSuite& suite, HookContext context) -> TestResults;
-    void reportSetupTeardownFailure(const TestSuite& suite, const std::string& functionName, const std::string& errorMessage) const;
+    auto takeScriptErrors() const -> std::string;
+    auto reportScriptErrors(const TestSuite& suite, const std::string& functionName, TestResults& results) const -> bool;
     auto executeTestCase(const TestCase& testCase, const HookContext& context, const TestSuite& suite) const -> bool;
     auto runTestCaseOnce(const TestCase& testCase, const HookContext& context, const TestSuite& suite) const -> TestResult;
     auto runBeforeHooks(const HookContext& context, const std::string& testName) const -> Maybe<std::string>;
     void runAfterHooks(const HookContext& context, const std::string& testName) const;
+
+    // Every error a script raises, even when the server only logs it.
+    std::shared_ptr<std::vector<std::string>> scriptErrors_{ std::make_shared<std::vector<std::string>>() };
 
     Application&                        application_;
     Scheduler&                          scheduler_;
