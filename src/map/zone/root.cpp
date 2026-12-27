@@ -50,6 +50,7 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <utility>
 
 namespace
 {
@@ -63,12 +64,13 @@ constexpr uint16 kManualWeatherFade = 6;
 
 } // namespace
 
-ZoneRoot::ZoneRoot(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId, const std::optional<xi::data::ZoneSettings>& settings)
+ZoneRoot::ZoneRoot(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId, xi::data::ZoneSettings settings)
 : scheduler_(scheduler)
 , config_(config)
 , id_(zoneId)
 , region_(zoneutils::GetCurrentRegion(zoneId))
 , continent_(zoneutils::GetCurrentContinent(zoneId))
+, settings_(std::move(settings))
 , navMesh_{ std::make_unique<NullNavMesh>() }
 , xiMesh_{ std::make_unique<NullXiMesh>() }
 {
@@ -89,20 +91,10 @@ ZoneRoot::ZoneRoot(Scheduler& scheduler, MapConfig config, const xi::ZoneId zone
         hasBattlefields_ = !rset->getOrDefault<std::string>("bcnmname", "").empty();
     }
 
-    if (!settings)
+    for (const auto& line : settings_.ZoneLines)
     {
-        return;
+        zoneLines_.push_back({ line });
     }
-
-    type_             = settings->Type;
-    levelRestriction_ = settings->LevelRestriction;
-    misc_             = settings->Misc;
-    tax_              = static_cast<uint16>(settings->Tax * 100); // tax for bazaar
-    weatherPool_      = settings->Weather;
-    navMeshData_      = settings->NavMesh;
-    music_            = settings->Music;
-
-    LoadZoneLines(*settings);
 }
 
 ZoneRoot::~ZoneRoot() = default;
@@ -110,11 +102,6 @@ ZoneRoot::~ZoneRoot() = default;
 auto ZoneRoot::GetID() const -> xi::ZoneId
 {
     return id_;
-}
-
-auto ZoneRoot::GetTypeMask() const -> xi::ZoneType
-{
-    return type_;
 }
 
 auto ZoneRoot::GetRegionID() const -> xi::Region
@@ -137,24 +124,14 @@ auto ZoneRoot::GetPort() const -> uint16
     return port_;
 }
 
-auto ZoneRoot::GetTax() const -> uint16
-{
-    return tax_;
-}
-
 auto ZoneRoot::getName() const -> const std::string&
 {
     return name_;
 }
 
-auto ZoneRoot::getLevelRestriction() const -> uint8
+auto ZoneRoot::settings() const -> const xi::data::ZoneSettings&
 {
-    return levelRestriction_;
-}
-
-auto ZoneRoot::music() const -> const xi::data::ZoneMusicData&
-{
-    return music_;
+    return settings_;
 }
 
 auto ZoneRoot::hasBattlefields() const -> bool
@@ -164,17 +141,12 @@ auto ZoneRoot::hasBattlefields() const -> bool
 
 auto ZoneRoot::isInstanced() const -> bool
 {
-    return (type_ & xi::ZoneType::Instanced) != xi::ZoneType::Unknown;
+    return (settings_.Type & xi::ZoneType::Instanced) != xi::ZoneType::Unknown;
 }
 
-auto ZoneRoot::CanUseMisc(xi::ZoneMisc misc) const -> bool
+auto ZoneRoot::GetZoneLine(uint32 zoneLineID) -> ZoneLine*
 {
-    return (misc_ & misc) == misc;
-}
-
-auto ZoneRoot::GetZoneLine(uint32 zoneLineID) -> zoneLine_t*
-{
-    const auto it = std::ranges::find(zoneLines_, zoneLineID, &zoneLine_t::zoneLineId);
+    const auto it = std::ranges::find(zoneLines_, zoneLineID, &ZoneLine::Id);
     if (it == zoneLines_.end())
     {
         return nullptr;
@@ -183,29 +155,12 @@ auto ZoneRoot::GetZoneLine(uint32 zoneLineID) -> zoneLine_t*
     return &*it;
 }
 
-void ZoneRoot::LoadZoneLines(const xi::data::ZoneSettings& settings)
-{
-    // TODO: Store the POD directly
-    for (const auto& line : settings.ZoneLines)
-    {
-        auto& zoneLine = zoneLines_.emplace_back();
-
-        zoneLine.zoneLineId        = line.Id;
-        zoneLine.originZoneId      = id_;
-        zoneLine.originPos         = line.Origin;
-        zoneLine.destinationZoneId = line.DestinationZone;
-        zoneLine.destinationPos    = line.Destination;
-        zoneLine.destinationScaleX = line.ScaleX;
-        zoneLine.destinationScaleZ = line.ScaleZ;
-    }
-}
-
 // The zone's lists join whatever the caller asked for, and the knobs it sets replace the caller's.
 // Seeds come from the data files, since the bake runs before the zone's mobs, NPCs and regions exist.
 // Zone lines are already loaded by then.
 void ZoneRoot::applyNavMeshOverrides(NavMeshConfig& config) const
 {
-    const auto& data = navMeshData_;
+    const auto& data = settings_.NavMesh;
 
     config.ySkipPlanes.insert(config.ySkipPlanes.end(), data.SkipPlanes.begin(), data.SkipPlanes.end());
     for (const auto& sphere : data.SkipSpheres)
@@ -256,7 +211,7 @@ void ZoneRoot::applyNavMeshOverrides(NavMeshConfig& config) const
 
     for (const auto& zoneLine : zoneLines_)
     {
-        seed(zoneLine.originPos);
+        seed(zoneLine.Origin);
     }
 
     if (const auto regions = xi::data::loadZoneFile<RegionsDataset>(GetID()))
@@ -415,11 +370,6 @@ void ZoneRoot::LoadXiMesh()
 auto ZoneRoot::weather() const -> const WeatherContainer&
 {
     return weather_;
-}
-
-auto ZoneRoot::weatherPool() const -> xi::WeatherPool
-{
-    return weatherPool_;
 }
 
 void ZoneRoot::SetWeather(const xi::Weather weather)

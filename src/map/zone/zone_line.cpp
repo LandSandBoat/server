@@ -28,20 +28,20 @@
 
 // Spawns players across 8 fixed slots along the target zoneline area.
 // Spacing is calculated from the documented invisible box representing the zoneline
-auto zoneLine_t::nextSpawnPosition() -> position_t
+auto ZoneLine::nextSpawnPosition() -> position_t
 {
-    const float scale    = std::max(destinationScaleX, destinationScaleZ); // Spawn area length
-    const float spacing  = (scale - 1.0f) / 8.0f;                          // Distance between slots
-    const float offset   = (m_spawnSlot - 4) * spacing;                    // Offset from center (slot 4)
-    const float rotation = rotationToRadian(destinationPos.rotation);      // Direction to apply offset
+    const float scale    = std::max(ScaleX, ScaleZ);               // Spawn area length
+    const float spacing  = (scale - 1.0f) / 8.0f;                  // Distance between slots
+    const float offset   = (spawnSlot - 4) * spacing;              // Offset from center (slot 4)
+    const float rotation = rotationToRadian(Destination.rotation); // Direction to apply offset
 
-    m_spawnSlot = (m_spawnSlot + 1) % 8;
+    spawnSlot = (spawnSlot + 1) % 8;
 
     return {
-        destinationPos.x + offset * std::sin(rotation),
-        destinationPos.y,
-        destinationPos.z + offset * std::cos(rotation),
+        Destination.x + offset * std::sin(rotation),
+        Destination.y,
+        Destination.z + offset * std::cos(rotation),
         0,
-        destinationPos.rotation,
+        Destination.rotation,
     };
 }

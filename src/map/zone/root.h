@@ -33,10 +33,7 @@
 #include "data/enums/continent.h"
 #include "data/enums/region.h"
 #include "data/enums/weather.h"
-#include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
-#include "data/enums/zone_misc.h"
-#include "data/enums/zone_type.h"
 
 #include "map_config.h"
 #include "zone/run_id.h"
@@ -47,7 +44,6 @@
 #include <map/weather/container.h>
 
 #include <memory>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -64,25 +60,21 @@ struct InstanceRecord;
 class ZoneRoot
 {
 public:
-    ZoneRoot(Scheduler& scheduler, MapConfig config, xi::ZoneId zoneId, const std::optional<xi::data::ZoneSettings>& settings);
+    ZoneRoot(Scheduler& scheduler, MapConfig config, xi::ZoneId zoneId, xi::data::ZoneSettings settings);
     ~ZoneRoot();
 
     DISALLOW_COPY_AND_MOVE(ZoneRoot);
 
     auto GetID() const -> xi::ZoneId;
-    auto GetTypeMask() const -> xi::ZoneType;
     auto GetRegionID() const -> xi::Region;
     auto GetContinentID() const -> xi::Continent;
     auto GetIP() const -> uint32;
     auto GetPort() const -> uint16;
-    auto GetTax() const -> uint16;
     auto getName() const -> const std::string&;
-    auto getLevelRestriction() const -> uint8;
-    auto music() const -> const xi::data::ZoneMusicData&;
+    auto settings() const -> const xi::data::ZoneSettings&; // zone.yaml
     auto hasBattlefields() const -> bool;
     auto isInstanced() const -> bool;
-    auto CanUseMisc(xi::ZoneMisc misc) const -> bool;
-    auto GetZoneLine(uint32 zoneLineID) -> zoneLine_t*;
+    auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
 
     auto navMesh() const -> NavMesh*;
     auto xiMesh() const -> XiMesh*;
@@ -96,7 +88,6 @@ public:
     void LoadXiMesh();
 
     auto weather() const -> const WeatherContainer&;
-    auto weatherPool() const -> xi::WeatherPool;
     void SetWeather(xi::Weather weather);
     void StartWeather(const xi::weather::WeatherSchedule& schedule);
 
@@ -113,7 +104,6 @@ public:
     void RespawnMobs(timer::time_point now) const;
 
 private:
-    void LoadZoneLines(const xi::data::ZoneSettings& settings);
     void applyNavMeshOverrides(NavMeshConfig& config) const;
     void applyWeather(const xi::weather::WeatherChange& change);
     auto followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>;
@@ -126,27 +116,19 @@ private:
     Maybe<Scheduler::Token> spawnHandlerTimerToken_;
 
     xi::ZoneId    id_;
-    xi::ZoneType  type_{ xi::ZoneType::Unknown };
     xi::Region    region_;
     xi::Continent continent_;
-    uint8         levelRestriction_{};
     std::string   name_;
     uint16        port_{};
     uint32        ip_{};
-    uint16        tax_{};
-    xi::ZoneMisc  misc_{};
     bool          hasBattlefields_{};
 
-    xi::data::ZoneMusicData music_{};
+    xi::data::ZoneSettings settings_;
+    std::vector<ZoneLine>  zoneLines_;
+    WeatherContainer       weather_;
 
-    zoneLineList_t zoneLines_;
-
-    xi::WeatherPool  weatherPool_{};
-    WeatherContainer weather_;
-
-    xi::data::ZoneNavMeshData navMeshData_{};
-    std::unique_ptr<NavMesh>  navMesh_;
-    std::unique_ptr<XiMesh>   xiMesh_;
+    std::unique_ptr<NavMesh> navMesh_;
+    std::unique_ptr<XiMesh>  xiMesh_;
 
     FlatHashMap<std::string, std::unique_ptr<RoamRegion>> roamRegions_;
 

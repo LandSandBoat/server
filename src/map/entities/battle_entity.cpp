@@ -137,7 +137,7 @@ auto CBattleEntity::isInDynamis() -> bool
 {
     if (const auto* PRoot = zoneutils::GetZoneRoot(getZone()))
     {
-        return (PRoot->GetTypeMask() & xi::ZoneType::Dynamis) != xi::ZoneType::Unknown;
+        return (PRoot->settings().Type & xi::ZoneType::Dynamis) != xi::ZoneType::Unknown;
     }
     return false;
 }

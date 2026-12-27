@@ -59,8 +59,8 @@ CZone::CZone(Scheduler& scheduler, MapConfig config, ZoneRoot& root, const RunId
 , config_(config)
 , root_(root)
 , runId_(runId)
-, music_(root.music())
-, m_levelRestriction(root.getLevelRestriction())
+, music_(root.settings().Music)
+, m_levelRestriction(root.settings().LevelRestriction)
 , m_spawnHandler(std::make_unique<SpawnHandler>(this))
 , nominateManager_(std::make_unique<NominateManager>(*this))
 , m_CampaignHandler(std::make_unique<CCampaignHandler>(this))
@@ -124,7 +124,7 @@ auto CZone::GetID() const -> xi::ZoneId
 
 auto CZone::GetTypeMask() const -> xi::ZoneType
 {
-    return root_.GetTypeMask();
+    return root_.settings().Type;
 }
 
 auto CZone::GetRegionID() const -> xi::Region
@@ -154,7 +154,7 @@ auto CZone::GetIP() const -> uint32
 
 auto CZone::GetTax() const -> uint16
 {
-    return root_.GetTax();
+    return static_cast<uint16>(root_.settings().Tax * 100); // bazaars count in hundredths of a percent
 }
 
 auto CZone::weather() const -> const WeatherContainer&
@@ -261,10 +261,10 @@ void CZone::ResetLocalVars()
 
 auto CZone::CanUseMisc(xi::ZoneMisc misc) const -> bool
 {
-    return root_.CanUseMisc(misc);
+    return (root_.settings().Misc & misc) == misc;
 }
 
-auto CZone::GetZoneLine(uint32 zoneLineID) -> zoneLine_t*
+auto CZone::GetZoneLine(uint32 zoneLineID) -> ZoneLine*
 {
     return root_.GetZoneLine(zoneLineID);
 }

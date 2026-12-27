@@ -142,7 +142,7 @@ public:
     auto weather() const -> const WeatherContainer&;
 
     auto getName() const -> const std::string&;
-    auto GetZoneLine(uint32 zoneLineID) -> zoneLine_t*;
+    auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
 
     auto music() -> xi::data::ZoneMusicData&;
 
