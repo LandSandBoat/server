@@ -6471,6 +6471,15 @@ void ClearTempItems(CCharEntity* PChar)
     Temp->Clear();
 }
 
+void RemoveBuffs(CCharEntity* PChar)
+{
+    constexpr auto flags = xi::StatusEffectFlag::Dispelable | xi::StatusEffectFlag::Erasable | xi::StatusEffectFlag::Attack | xi::StatusEffectFlag::OnZone |
+                           xi::StatusEffectFlag::Song | xi::StatusEffectFlag::Roll | xi::StatusEffectFlag::SynthSupport | xi::StatusEffectFlag::Bloodpact;
+
+    PChar->StatusEffectContainer->DelStatusEffectsByFlag(flags, EffectNotice::Silent);
+    PChar->StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::Reraise);
+}
+
 void LeaveParty(CCharEntity* PChar)
 {
     if (PChar->PParty == nullptr)

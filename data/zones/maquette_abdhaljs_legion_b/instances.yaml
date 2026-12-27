@@ -3,6 +3,7 @@
 instances:
 
   ambuscade:
-    entrance:   mhaura
-    time_limit: 30
-    start:      [137.000, 12.500, -137.000, 32]
+    entrance:    mhaura
+    time_limit:  30
+    start:       [137.000, 12.500, -137.000, 32]
+    keeps_buffs: true

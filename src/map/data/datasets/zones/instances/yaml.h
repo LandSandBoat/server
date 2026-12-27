@@ -60,6 +60,7 @@ struct Instance
     std::optional<yaml::EnumToken<xi::ZoneOverlay>> overlay;
     uint8                                           time_limit{};
     std::vector<float>                              start;
+    std::optional<bool>                             keeps_buffs;
     std::optional<Music>                            music;
     Entities                                        mobs;
     Entities                                        npcs;
@@ -90,6 +91,7 @@ struct glz::json_schema<xi::data::datasets::zones::instances::wire::Instance>
     glz::schema overlay{ .description = "Entity list that replaces the zone's own, from the zone's overlays directory. Omitted means none." };
     glz::schema time_limit{ .description = "Minutes until the instance ends.", .minimum = 1L, .maximum = 255L };
     glz::schema start{ .description = "Where players arrive, as x, y, z and optionally a facing of 0-255." };
+    glz::schema keeps_buffs{ .description = "Players keep the buffs they come in with. Omitted means they lose them when they first enter." };
     glz::schema music{ .description = "Music that replaces the zone's. Omitted slots keep the zone's music." };
     glz::schema mobs{ .description = "Mobs in this instance, by script name. A name takes every placed spawn in mobs.yaml with that name. List ids under the name to take only some." };
     glz::schema npcs{ .description = "NPCs in this instance, by script name. A name takes every NPC in npcs.yaml with that name. List ids under the name to take only some." };
