@@ -1,7 +1,7 @@
 /*
 ===========================================================================
 
-  Copyright (c) 2010-2015 Darkstar Dev Teams
+  Copyright (c) 2026 LandSandBoat Dev Teams
 
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -22,89 +22,74 @@
 #pragma once
 
 #include "data/enums/zone_overlay.h"
-#include "zone/entities.h"
+#include "zone/zone.h"
 #include <common/macros.h>
 
-#include <common/types/hash_map.h>
-
-#include <set>
-
-enum INSTANCE_STATUS
-{
-    INSTANCE_NORMAL,
-    INSTANCE_FAILED,
-    INSTANCE_COMPLETE
-};
+#include <map>
 
 struct InstanceRecord;
 
-class CInstance : public CZoneEntities
+// A live zone of its own for the players on its list, with a time limit.
+class CInstance final : public CZone
 {
 public:
-    CInstance(Scheduler& scheduler, MapConfig config, CZone* zone, const InstanceRecord& record);
-    ~CInstance();
+    CInstance(Scheduler& scheduler, MapConfig config, ZoneRoot& root, const InstanceRecord& record);
+    ~CInstance() override;
 
     DISALLOW_COPY_AND_MOVE(CInstance);
 
-    void RegisterChar(CCharEntity*);
+    auto instance() -> CInstance* override;
+    auto admits(const CCharEntity* PChar) const -> bool override; // on the list
+    auto isOver() const -> bool override;                         // failed or completed, and everyone has left
 
-    auto runId() const -> uint32;
+    void IncreaseZoneCounter(CCharEntity* PChar) override;
+    auto ZoneServer(timer::time_point tick) -> Task<void> override;
+
+    void RegisterChar(CCharEntity*);                           // Also takes them off the list of any other instance
+    auto isWaitingFor(const CCharEntity* PChar) const -> bool; // Registered, but never entered
+
     auto scriptPath() const -> const std::string&;
     auto entranceZone() const -> xi::ZoneId;
 
-    auto GetLevelCap() const -> uint8;
-    auto GetName() const -> const std::string&;
-    auto GetEntryLoc() -> position_t;                               // Get entry location
-    auto GetTimeLimit() -> timer::duration;                         // Get instance time limit
-    auto GetLastTimeUpdate() -> timer::duration;                    // Get last time a "Time Remaining:" message was displayed
-    auto GetProgress() const -> uint32;                             // Tracks the progress through the current stage
-    auto GetStage() const -> uint32;                                // Tracks the progress through the instance (eg. floor #)
-    auto GetWipeTime() -> timer::duration;                          // Get time wipe happened (elapsed since start)
-    auto GetElapsedTime(timer::time_point tick) -> timer::duration; // Get elapsed time so far
-    auto GetLocalVar(const std::string& name) const -> uint64_t;
+    auto instanceName() const -> const std::string&; // getName() is the name of the zone
+    auto GetEntryLoc() -> position_t;                // Get entry location
+    auto GetTimeLimit() -> timer::duration;          // Get instance time limit
+    auto GetLastTimeUpdate() -> timer::duration;     // Get last time a "Time Remaining:" message was displayed
+    auto GetProgress() const -> uint32;              // Tracks the progress through the current stage
+    auto GetStage() const -> uint32;                 // Tracks the progress through the instance (eg. floor #)
+    auto GetWipeTime() -> timer::duration;           // When everyone in it was dead or gone (elapsed since start), 0 when someone is alive
 
-    void SetLevelCap(uint8 cap);
-    void SetEntryLoc(float x, float y, float z, float rot); // Set entry location
-    void SetLastTimeUpdate(timer::duration time);           // Set last time a "Time Remaining:" message was displayed
-    void SetTimeLimit(timer::duration time);                // Set instance time limit
-    void SetProgress(uint32 progress);                      // Set progress through current stage
-    void SetStage(uint32 stage);                            // Set current stage (eg. floor #)
-    void SetWipeTime(timer::duration time);                 // Set elapsed time when a wipe is detected
-    void SetLocalVar(const std::string& name, uint64_t value);
+    void SetLastTimeUpdate(timer::duration time); // Set last time a "Time Remaining:" message was displayed
+    void SetTimeLimit(timer::duration time);      // Set instance time limit
+    void SetProgress(uint32 progress);            // Set progress through current stage
+    void SetStage(uint32 stage);                  // Set current stage (eg. floor #)
+    void SetWipeTime(timer::duration time);       // Set elapsed time when a wipe is detected
 
-    void CheckTime(timer::time_point tick);          // Check time limit (run instance time script)
-    auto CharRegistered(CCharEntity* PChar) -> bool; // Check if PChar is registered to this instance
-    void ClearEntities();
-    void Fail();                             // Fails the instance (onInstanceFailure)
-    auto Failed() -> bool;                   // Checks if instance is failed
-    void Complete();                         // Completes the instance (onInstanceComplete)
-    auto Completed() -> bool;                // Checks if instance is completed
-    void Cancel();                           // Sets instance to fail without calling onInstanceFailure
-    auto CheckFirstEntry(uint32 id) -> bool; // Checks if this is the first time a char is entering
-
-    auto GetSoloBattleMusic() -> uint16;
-    auto GetPartyBattleMusic() -> uint16;
-    auto GetBackgroundMusicDay() -> uint16;
-    auto GetBackgroundMusicNight() -> uint16;
+    void Fail();                    // Fails the instance (onInstanceFailure)
+    auto Failed() const -> bool;    // Checks if instance is failed
+    void Complete();                // Completes the instance (onInstanceComplete)
+    auto Completed() const -> bool; // Checks if instance is completed
 
     auto overlay() const -> xi::ZoneOverlay;
 
 private:
-    const InstanceRecord& record_; // owned by instanceutils, which keeps it for the life of the process
-    uint32                runId_{ 0 };
-    uint32                m_commander{ 0 };
-    uint8                 m_levelcap{ 0 };
-    timer::duration       m_timeLimit{ timer::duration::zero() };
-    timer::time_point     m_startTime;
-    timer::duration       m_lastTimeUpdate{ timer::duration::zero() };
-    timer::time_point     m_lastTimeCheck;
-    timer::time_point     m_wipeTimer;
-    uint32                m_progress{ 0 };
-    uint32                m_stage{ 0 };
-    position_t            m_entryloc{};
-    INSTANCE_STATUS       m_status{ INSTANCE_NORMAL };
-    std::vector<uint32>   m_registeredChars;
-    std::set<uint32>      m_enteredChars;
+    enum class Status : uint8
+    {
+        Running,
+        Failed,
+        Completed,
+    };
 
-    HashMap<std::string, uint64_t> localVars_;
+    void ClearEntities(); // Interrupts everyone and every mob
+
+    const InstanceRecord&  record_; // owned by instanceutils, which keeps it for the life of the process
+    timer::duration        m_timeLimit{ timer::duration::zero() };
+    timer::time_point      m_startTime;
+    timer::duration        m_lastTimeUpdate{ timer::duration::zero() };
+    timer::time_point      m_lastTimeCheck;
+    timer::duration        m_wipeTime{ timer::duration::zero() };
+    uint32                 m_progress{ 0 };
+    uint32                 m_stage{ 0 };
+    Status                 status_{ Status::Running };
+    std::map<uint32, bool> hasEntered_; // by the id of each registered character
 };

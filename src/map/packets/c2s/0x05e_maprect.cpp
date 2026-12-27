@@ -328,7 +328,7 @@ void GP_CLI_COMMAND_MAPRECT::process(MapSession* PSession, CCharEntity* PChar) c
                 }
 
                 // Ensure the destination exists
-                CZone* PDestination = zoneutils::GetZone(PZoneLine->destinationZoneId);
+                const auto* PDestination = zoneutils::GetZoneRoot(PZoneLine->destinationZoneId);
                 if (PDestination && (PDestination->GetIP() == 0 || PDestination->GetPort() == 0))
                 {
                     ShowDebug("GP_CLI_COMMAND_MAPRECT: Zone %u closed to chars", PZoneLine->destinationZoneId);

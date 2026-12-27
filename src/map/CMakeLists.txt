@@ -176,9 +176,8 @@ set(MAP_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/root.h
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/entities.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/entities.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone_instance.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone_instance.h
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone_line.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/run_id.h
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone_line.h
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone.h

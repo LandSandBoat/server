@@ -27,10 +27,19 @@
 #include "data/loader.h"
 
 #include "common/logging.h"
+#include "common/timer.h"
 #include "common/utils.h"
 
+#include "lua/luautils.h"
+#include "map_constants.h"
+#include "packets/s2c/0x057_weather.h"
 #include "roam_region.h"
+#include "spawn_handler.h"
+#include "utils/charutils.h"
 #include "utils/zoneutils.h"
+#include "zone/entities.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 #include <map/navmesh/detour_navmesh.h>
 #include <map/navmesh/navmesh_builder.h>
@@ -48,6 +57,9 @@ namespace
 using MobsDataset    = xi::data::datasets::zones::mobs::Dataset;
 using NpcsDataset    = xi::data::datasets::zones::npcs::Dataset;
 using RegionsDataset = xi::data::datasets::zones::regions::Dataset;
+
+// Weather set by a GM has no roll, so it uses the shortest fade of most retail zones.
+constexpr uint16 kManualWeatherFade = 6;
 
 } // namespace
 
@@ -405,7 +417,234 @@ void ZoneRoot::LoadXiMesh()
     }
 }
 
+auto ZoneRoot::weather() const -> const WeatherContainer&
+{
+    return weather_;
+}
+
 auto ZoneRoot::weatherPool() const -> xi::WeatherPool
 {
     return weatherPool_;
+}
+
+void ZoneRoot::SetWeather(const xi::Weather weather)
+{
+    TracyZoneScoped;
+
+    if (!magic_enum::enum_contains<xi::Weather>(weather))
+    {
+        ShowWarningFmt("Weather value ({}) invalid.", static_cast<uint16_t>(weather));
+        return;
+    }
+
+    if (weather_.current() == weather)
+    {
+        return;
+    }
+
+    applyWeather({
+        .startMinute = xi::weather::cycleMinute(earth_time::now()),
+        .weather     = weather,
+        .fade        = kManualWeatherFade,
+    });
+}
+
+void ZoneRoot::applyWeather(const xi::weather::WeatherChange& change)
+{
+    ForEachLiveZone(
+        [&](CZone* PZone)
+        {
+            PZone->GetZoneEntities()->WeatherChange(change.weather);
+        });
+
+    weather_.set(change);
+
+    ForEachLiveZone(
+        [&](CZone* PZone)
+        {
+            PZone->PushPacket(nullptr, CHAR_INZONE, std::make_unique<GP_SERV_COMMAND_WEATHER>(change.startMinute, change.weather, change.fade));
+        });
+}
+
+void ZoneRoot::StartWeather(const xi::weather::WeatherSchedule& schedule)
+{
+    TracyZoneScoped;
+
+    const auto minute = xi::weather::cycleMinute(earth_time::now());
+    weather_.set(schedule.before(minute));
+    applyWeather(schedule.at(minute));
+    luautils::OnZoneWeatherChange(GetID(), weather_.current());
+
+    scheduler_.postToMainThread(followWeather(schedule));
+}
+
+auto ZoneRoot::followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>
+{
+    while (!scheduler_.closeRequested())
+    {
+        co_await scheduler_.yieldFor(schedule.untilNext(earth_time::now()));
+
+        const auto& change = schedule.at(xi::weather::cycleMinute(earth_time::now()));
+        if (change != weather_.latest())
+        {
+            applyWeather(change);
+            luautils::OnZoneWeatherChange(GetID(), change.weather);
+        }
+    }
+}
+
+auto ZoneRoot::createZone() -> CZone*
+{
+    TracyZoneScoped;
+
+    return liveZones_.emplace_back(std::make_unique<CZone>(scheduler_, config_, *this)).get();
+}
+
+auto ZoneRoot::createInstance(const InstanceRecord& record) -> CInstance*
+{
+    TracyZoneScoped;
+
+    auto  instance  = std::make_unique<CInstance>(scheduler_, config_, *this, record);
+    auto* PInstance = instance.get();
+    liveZones_.emplace_back(std::move(instance));
+
+    return PInstance;
+}
+
+auto ZoneRoot::liveZone(const RunId runId) const -> CZone*
+{
+    const auto found = std::ranges::find(liveZones_, runId, &CZone::runId);
+    if (found == liveZones_.end())
+    {
+        return nullptr;
+    }
+
+    return found->get();
+}
+
+void ZoneRoot::ForEachLiveZone(FnRef<void(CZone*)> func) const
+{
+    for (const auto& PZone : liveZones_)
+    {
+        func(PZone.get());
+    }
+}
+
+void ZoneRoot::enter(CCharEntity* PChar)
+{
+    const auto found = std::ranges::find_if(
+        liveZones_,
+        [&](const std::unique_ptr<CZone>& PZone)
+        {
+            return PZone->admits(PChar);
+        });
+
+    if (found != liveZones_.end())
+    {
+        (*found)->IncreaseZoneCounter(PChar);
+        return;
+    }
+
+    ShowWarningFmt("Failed to place {} in {} ({}). Placing them in that zone's instance exit area.", PChar->name, getName(), GetID());
+
+    // At this stage, can only send the player to a zone on this map server
+    auto* PExit = luautils::OnInstanceLoadFailed(getName()).transform(zoneutils::GetZoneRoot).value_or(nullptr);
+    if (!PExit)
+    {
+        // if we can't get the instance failed destination zone, get their previous zone
+        PExit = zoneutils::GetZoneRoot(PChar->loc.prevzone);
+    }
+
+    if (!PExit || PExit == this)
+    {
+        ShowErrorFmt("Found no zone to send {} to", PChar->name);
+        return;
+    }
+
+    // reset position in the case of a zone crash while in an instance
+    PChar->loc.p.x = 0;
+    PChar->loc.p.y = 0;
+    PChar->loc.p.z = 0;
+    PExit->enter(PChar);
+
+    // The exit can be full.
+    if (!PChar->loc.zone)
+    {
+        return;
+    }
+
+    PChar->loc.prevzone = GetID();
+    charutils::SaveCharPosition(PChar);
+}
+
+void ZoneRoot::createZoneTimers()
+{
+    TracyZoneScoped;
+
+    // The first interval run is jittered, so spawn condition-based mobs now instead of up to an interval late.
+    RespawnMobs(timer::now());
+
+    // We'll manually tick while testing, don't install the timers.
+    if (config_.isTestServer)
+    {
+        return;
+    }
+
+    spawnHandlerTimerToken_ = scheduler_.intervalOnMainThread(
+        kSpawnHandlerInterval,
+        [this]() -> Task<void>
+        {
+            this->RespawnMobs(timer::now());
+            co_return;
+        });
+
+    zoneTimerToken_ = scheduler_.intervalOnMainThread(
+        kLogicUpdateInterval,
+        [this]() -> Task<void>
+        {
+            co_await this->ZoneServer(timer::now());
+        });
+
+    zoneTimerTriggerAreasToken_ = scheduler_.intervalOnMainThread(
+        kTriggerAreaInterval,
+        [this]() -> Task<void>
+        {
+            this->CheckTriggerAreas();
+            co_return;
+        });
+}
+
+// The live zones have no timers of their own, so that a run is never removed during its own tick.
+auto ZoneRoot::ZoneServer(const timer::time_point tick) -> Task<void>
+{
+    // By index, because an instance can be added while this waits.
+    for (size_t index = 0; index < liveZones_.size(); ++index)
+    {
+        co_await liveZones_[index]->ZoneServer(tick);
+    }
+
+    std::erase_if(
+        liveZones_,
+        [](const std::unique_ptr<CZone>& PZone)
+        {
+            return PZone->isOver();
+        });
+}
+
+void ZoneRoot::CheckTriggerAreas() const
+{
+    ForEachLiveZone(
+        [](CZone* PZone)
+        {
+            PZone->CheckTriggerAreas();
+        });
+}
+
+void ZoneRoot::RespawnMobs(const timer::time_point now) const
+{
+    ForEachLiveZone(
+        [&](const CZone* PZone)
+        {
+            PZone->spawnHandler().Tick(now);
+        });
 }

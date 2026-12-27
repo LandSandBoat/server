@@ -194,9 +194,9 @@ auto entityDataRoot() -> sol::table
 // The script of the player's instance, or of their zone when they are in none.
 auto scriptPathFor(const CCharEntity* PChar) -> std::string
 {
-    if (PChar->PInstance && PChar->PInstance->GetZone() == PChar->loc.zone)
+    if (const auto* PInstance = PChar->instance())
     {
-        return PChar->PInstance->scriptPath();
+        return PInstance->scriptPath();
     }
 
     return fmt::format("./scripts/zones/{}/Zone.lua", PChar->loc.zone->getName());
@@ -1534,25 +1534,25 @@ void PopulateIDLookupsByZone(Maybe<xi::ZoneId> maybeZoneId, const ZoneEntityReco
 {
     TracyZoneScoped;
 
-    const auto handleZone = [&](CZone* PZone, const ZoneEntityRecords& records)
+    const auto handleZone = [&](const ZoneRoot* PRoot, const ZoneEntityRecords& records)
     {
-        PopulateIDLookups(PZone->GetID(), PZone->getName(), records);
+        PopulateIDLookups(PRoot->GetID(), PRoot->getName(), records);
     };
 
     if (!maybeZoneId.has_value())
     {
-        zoneutils::ForEachZone(
-            [&](CZone* PZone)
+        zoneutils::ForEachZoneRoot(
+            [&](const ZoneRoot* PRoot)
             {
-                if (PZone->GetIP() != 0)
+                if (PRoot->GetIP() != 0)
                 {
-                    handleZone(PZone, {});
+                    handleZone(PRoot, {});
                 }
             });
     }
     else
     {
-        handleZone(zoneutils::GetZone(maybeZoneId.value()), preloaded);
+        handleZone(zoneutils::GetZoneRoot(maybeZoneId.value()), preloaded);
     }
 }
 
@@ -2593,26 +2593,20 @@ auto IsContentEnabled(const xi::Content content) -> bool
     return IsContentEnabled(to_upper(std::string{ xi::data::EnumTraits<xi::Content>::toName(content) }));
 }
 
-void OnZoneInitialize(const xi::ZoneId ZoneID)
+void LoadZoneScript(const std::string& zoneName)
 {
     TracyZoneScoped;
 
-    CZone* PZone = zoneutils::GetZone(ZoneID);
+    LoadLuaObjectFromFile(fmt::format("./scripts/zones/{}/Zone.lua", zoneName));
+}
 
-    if (PZone == nullptr)
-    {
-        ShowWarning("Skipping init for disabled zone %d.", ZoneID);
-        return;
-    }
+void OnZoneInitialize(CZone* PZone)
+{
+    TracyZoneScoped;
 
-    auto name     = PZone->getName();
-    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+    ShowTraceFmt("luautils::OnZoneInitialize: {}", PZone->getName());
 
-    ShowTraceFmt("luautils::OnZoneInitialize: {}", name);
-
-    LoadLuaObjectFromFile(filename);
-
-    auto onInitialize = lua["xi"]["zones"][name]["Zone"]["onInitialize"];
+    auto onInitialize = lua["xi"]["zones"][PZone->getName()]["Zone"]["onInitialize"];
     if (!onInitialize.valid())
     {
         return;
@@ -2680,7 +2674,7 @@ void OnZoneIn(CCharEntity* PChar)
 
     PChar->m_isPCHidden = false;
 
-    CZone*      prevZone    = zoneutils::GetZone(PChar->loc.prevzone);
+    const auto* prevZone    = zoneutils::GetZoneRoot(PChar->loc.prevzone);
     std::string prevZoneStr = "Unknown";
     if (prevZone)
     {
@@ -2784,7 +2778,7 @@ void OnTriggerAreaEnter(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>&
 
     auto onTriggerAreaEnter          = getCachedFileFunction(filename, "onTriggerAreaEnter");
     auto onTriggerAreaEnterFramework = lua["InteractionGlobal"]["onTriggerAreaEnter"];
-    auto result                      = onTriggerAreaEnterFramework(PChar, PTriggerArea.get(), PChar->PInstance, onTriggerAreaEnter);
+    auto result                      = onTriggerAreaEnterFramework(PChar, PTriggerArea.get(), PChar->instance(), onTriggerAreaEnter);
     if (!result.valid())
     {
         sol::error err = result;
@@ -2807,7 +2801,7 @@ void OnTriggerAreaLeave(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>&
 
     auto onTriggerAreaLeave          = getCachedFileFunction(filename, "onTriggerAreaLeave");
     auto onTriggerAreaLeaveFramework = lua["InteractionGlobal"]["onTriggerAreaLeave"];
-    auto result                      = onTriggerAreaLeaveFramework(PChar, PTriggerArea.get(), PChar->PInstance, onTriggerAreaLeave);
+    auto result                      = onTriggerAreaLeaveFramework(PChar, PTriggerArea.get(), PChar->instance(), onTriggerAreaLeave);
     if (!result.valid())
     {
         sol::error err = result;
@@ -4447,14 +4441,14 @@ void OnZoneWeatherChange(const xi::ZoneId zoneId, xi::Weather weather)
 {
     TracyZoneScoped;
 
-    CZone* PZone = zoneutils::GetZone(zoneId);
-    if (PZone == nullptr)
+    const auto* PRoot = zoneutils::GetZoneRoot(zoneId);
+    if (PRoot == nullptr)
     {
         ShowWarning("Invalid ZoneID passed to function (%d).", zoneId);
         return;
     }
 
-    auto name = PZone->getName();
+    auto name = PRoot->getName();
 
     auto onZoneWeatherChange = lua["xi"]["zones"][name]["Zone"]["onZoneWeatherChange"];
     if (!onZoneWeatherChange.valid())
@@ -4474,14 +4468,14 @@ void OnTOTDChange(const xi::ZoneId ZoneID, const uint8 TOTD)
 {
     TracyZoneScoped;
 
-    CZone* PZone = zoneutils::GetZone(ZoneID);
-    if (PZone == nullptr)
+    const auto* PRoot = zoneutils::GetZoneRoot(ZoneID);
+    if (PRoot == nullptr)
     {
         ShowWarning("Invalid ZoneID passed to function (%d).", ZoneID);
         return;
     }
 
-    auto name = PZone->getName();
+    auto name = PRoot->getName();
 
     auto onTOTDChange = lua["xi"]["zones"][name]["Zone"]["onTOTDChange"];
     if (!onTOTDChange.valid())
@@ -5197,11 +5191,7 @@ void OnInstanceZoneIn(CCharEntity* PChar, CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    CZone* PZone = PInstance->GetZone();
-
-    auto name = PZone->getName();
-
-    auto onInstanceZoneIn = lua["xi"]["zones"][name]["Zone"]["onInstanceZoneIn"];
+    auto onInstanceZoneIn = lua["xi"]["zones"][PInstance->getName()]["Zone"]["onInstanceZoneIn"];
     if (!onInstanceZoneIn.valid())
     {
         return;
@@ -5219,25 +5209,20 @@ void AfterInstanceRegister(CBaseEntity* PChar)
 {
     TracyZoneScoped;
 
-    if (!PChar->PInstance)
+    if (const auto* PInstance = PChar->instance())
     {
-        ShowWarning("PInstance is null.");
-        return;
+        callInstanceHook(PInstance, "afterInstanceRegister", PChar);
     }
-
-    callInstanceHook(PChar->PInstance, "afterInstanceRegister", PChar);
 }
 
-auto OnInstanceLoadFailed(CZone* PZone) -> xi::ZoneId
+auto OnInstanceLoadFailed(const std::string& zoneName) -> Maybe<xi::ZoneId>
 {
     TracyZoneScoped;
 
-    auto name = PZone->getName();
-
-    auto onInstanceLoadFailed = lua["xi"]["zones"][name]["Zone"]["onInstanceLoadFailed"];
+    auto onInstanceLoadFailed = lua["xi"]["zones"][zoneName]["Zone"]["onInstanceLoadFailed"];
     if (!onInstanceLoadFailed.valid())
     {
-        return ZONE_NO_DESTINATION;
+        return std::nullopt;
     }
 
     auto result = onInstanceLoadFailed();
@@ -5245,10 +5230,15 @@ auto OnInstanceLoadFailed(CZone* PZone) -> xi::ZoneId
     {
         sol::error err = result;
         ShowError("luautils::onInstanceLoadFailed %s", err.what());
-        return xi::ZoneId::Unknown;
+        return std::nullopt;
     }
 
-    return result.get_type(0) == sol::type::number ? result.get<xi::ZoneId>(0) : xi::ZoneId::Unknown;
+    if (result.get_type(0) != sol::type::number)
+    {
+        return std::nullopt;
+    }
+
+    return result.get<xi::ZoneId>(0);
 }
 
 void OnInstanceTimeUpdate(CInstance* PInstance, uint32 seconds)
@@ -6205,7 +6195,7 @@ auto GetItemIDByName(const std::string& name) -> uint16
     return id;
 }
 
-auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table) -> CBaseEntity*
+auto GenerateDynamicEntity(CZone* PZone, sol::table table) -> CBaseEntity*
 {
     CBaseEntity* PEntity = nullptr;
     if (table.get_or<uint8>("objtype", TYPE_NPC) == TYPE_NPC)
@@ -6235,15 +6225,7 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
 
     PEntity->allegiance = static_cast<xi::Allegiance>(table.get_or<uint8>("allegiance", PEntity->allegiance));
 
-    if (PInstance)
-    {
-        PInstance->AssignDynamicTargIDandLongID(PEntity);
-        PEntity->PInstance = PInstance;
-    }
-    else
-    {
-        PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PEntity);
-    }
+    PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PEntity);
 
     PEntity->loc.p.rotation = table.get_or<uint8>("rotation", 0);
     PEntity->loc.p.x        = table.get_or<float>("x", 0.01);
@@ -6472,7 +6454,7 @@ void InitializeFishingContestSystem()
 {
     // IMPORTANT: This should only be called on the Zone Init in Selbina
     // Do not run this from multiple server instances
-    if (g_PZoneList[xi::ZoneId::Selbina] != nullptr)
+    if (zoneutils::GetZone(xi::ZoneId::Selbina) != nullptr)
     {
         fishingcontest::InitializeFishingContestSystem();
     }

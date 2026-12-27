@@ -30,6 +30,7 @@
 #include <vector>
 
 class CCharEntity;
+class CInstance;
 
 // An instance from a zone's instances.yaml, with the mobs and NPCs it lists.
 struct InstanceRecord
@@ -56,6 +57,8 @@ void LoadZone(xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::data::Npc
 
 // Loads the script on first use and returns the path it is cached under. Works before the zone itself is loaded.
 auto GetScriptPath(xi::ZoneId zoneId, const std::string& name) -> std::string;
+
+auto FindWaiting(const CCharEntity* PChar) -> CInstance*; // the instance a player is about to enter
 
 void RequestInstance(xi::ZoneId zoneId, const std::string& name, CCharEntity* PRequester);
 auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>; // Called at the end of every tick by time_server

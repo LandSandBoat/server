@@ -83,7 +83,7 @@ void GP_CLI_COMMAND_LOGIN::process(MapSession* PSession, CCharEntity* PChar) con
         PSession->shuttingDown = 0;
 
         const auto destination = PChar->loc.destination;
-        CZone*     destZone    = zoneutils::GetZone(destination);
+        auto*      destZone    = zoneutils::GetZoneRoot(destination);
 
         // The client gets no reply and times out at the title screen
         if (static_cast<uint16>(destination) >= MAX_ZONEID || destZone == nullptr)
@@ -109,7 +109,7 @@ void GP_CLI_COMMAND_LOGIN::process(MapSession* PSession, CCharEntity* PChar) con
             }
         }
 
-        destZone->IncreaseZoneCounter(PChar);
+        destZone->enter(PChar);
 
         if (PChar->loc.zone == nullptr)
         {

@@ -31,7 +31,7 @@
 #include "entities/mob_entity.h"
 #include "entities/trust_entity.h"
 #include "status_effect_container.h"
-#include "utils/zoneutils.h"
+#include "zone/zone.h"
 
 CTargetFind::CTargetFind(CBattleEntity* PBattleEntity)
 : isPlayer(false)
@@ -306,21 +306,21 @@ void CTargetFind::addAllInZone(CBattleEntity* PTarget, bool withPet)
     TracyZoneScoped;
 
     // clang-format off
-    zoneutils::GetZone(PTarget->getZone())->ForEachCharInstance(PTarget, [&](CCharEntity* PChar)
+    PTarget->loc.zone->ForEachChar([&](CCharEntity* PChar)
     {
         if (PChar)
         {
             addEntity(PChar, withPet);
         }
     });
-    zoneutils::GetZone(PTarget->getZone())->ForEachMobInstance(PTarget, [&](CMobEntity* PMob)
+    PTarget->loc.zone->ForEachMob([&](CMobEntity* PMob)
     {
         if (PMob)
         {
             addEntity(PMob, withPet);
         }
     });
-    zoneutils::GetZone(PTarget->getZone())->ForEachTrustInstance(PTarget, [&](CTrustEntity* PTrust)
+    PTarget->loc.zone->ForEachTrust([&](CTrustEntity* PTrust)
     {
         if (PTrust)
         {
@@ -405,7 +405,7 @@ void CTargetFind::addAllInRange(CBattleEntity* PTarget, float radius, xi::Allegi
         else
         {
             // clang-format off
-            zoneutils::GetZone(PTarget->getZone())->ForEachCharInstance(PTarget, [&](CCharEntity* PChar)
+            PTarget->loc.zone->ForEachChar([&](CCharEntity* PChar)
             {
                 if (PChar && isWithinArea(&(PChar->loc.p)) && !PChar->isDead())
                 {
@@ -500,7 +500,7 @@ auto CTargetFind::validEntity(CBattleEntity* PTarget) -> bool
     }
 
     if (m_PBattleEntity->StatusEffectContainer->GetConfrontationEffect() != PTarget->StatusEffectContainer->GetConfrontationEffect() ||
-        m_PBattleEntity->PBattlefield != PTarget->PBattlefield || m_PBattleEntity->PInstance != PTarget->PInstance ||
+        m_PBattleEntity->PBattlefield != PTarget->PBattlefield || m_PBattleEntity->instance() != PTarget->instance() ||
         ((m_findFlags & FINDFLAGS_IGNORE_BATTLEID) == FINDFLAGS_NONE && m_PBattleEntity->getBattleID() != PTarget->getBattleID()))
     {
         return false;

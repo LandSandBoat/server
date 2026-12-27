@@ -1297,11 +1297,6 @@ void SpawnPet(CBattleEntity* PMaster, xi::PetId petId, bool spawningFromZone)
             PPet->PBattlefield = PMaster->PBattlefield;
         }
 
-        if (PMaster->PInstance)
-        {
-            PPet->PInstance = PMaster->PInstance;
-        }
-
         if (spawningFromZone)
         {
             PPet->spawnAnimation = xi::SpawnAnimation::Normal; // Don't play special spawn animation on zone in

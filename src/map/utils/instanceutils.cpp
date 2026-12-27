@@ -31,7 +31,7 @@
 #include "lua/luautils.h"
 #include "mobutils.h"
 #include "zone/instance.h"
-#include "zone_instance.h"
+#include "zone/zone.h"
 #include "zoneutils.h"
 
 #include <algorithm>
@@ -52,9 +52,9 @@ std::deque<InstanceRequest>                               requests;
 
 auto zoneName(const xi::ZoneId zoneId) -> std::string
 {
-    if (auto* PZone = zoneutils::GetZone(zoneId))
+    if (const auto* PRoot = zoneutils::GetZoneRoot(zoneId))
     {
-        return PZone->getName();
+        return PRoot->getName();
     }
 
     const auto rset = db::preparedStmt("SELECT name FROM zone_settings WHERE zoneid = ? LIMIT 1", zoneId);
@@ -99,12 +99,12 @@ auto makeRecord(const xi::ZoneId zoneId, const xi::data::InstanceData& instance,
             throw std::runtime_error(fmt::format("instance '{}' has no script at {}", instance.Name, record.ScriptPath));
         }
 
-        const auto* PZone = zoneutils::GetZone(zoneId);
+        const auto* PRoot = zoneutils::GetZoneRoot(zoneId);
         for (const auto& spawn : record.Mobs)
         {
             for (const auto& region : spawn.Regions)
             {
-                if (!PZone->roamRegion(region))
+                if (!PRoot->roamRegion(region))
                 {
                     throw std::runtime_error(fmt::format("instance '{}' takes mob {}, but the zone has no region '{}'", instance.Name, spawn.Id, region));
                 }
@@ -128,11 +128,11 @@ auto makeRecord(const xi::ZoneId zoneId, const xi::data::InstanceData& instance,
     }
 }
 
-void createInstance(CZoneInstance* PZone, const InstanceRecord& record, CCharEntity* PRequester)
+void createInstance(ZoneRoot* PRoot, const InstanceRecord& record, CCharEntity* PRequester)
 {
     TracyZoneScoped;
 
-    auto* PInstance = PZone->CreateInstance(record);
+    auto* PInstance = PRoot->createInstance(record);
 
     zoneutils::InsertInstanceEntities(PInstance, record);
 
@@ -162,6 +162,7 @@ void createInstance(CZoneInstance* PZone, const InstanceRecord& record, CCharEnt
             luautils::OnNpcSpawn(PNpc);
         });
 
+    luautils::OnZoneInitialize(PInstance);
     luautils::OnInstanceCreatedCallback(PRequester, PInstance);
     luautils::OnInstanceCreated(PInstance);
 }
@@ -215,6 +216,21 @@ auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::str
     return zonePaths.emplace(name, path).first->second;
 }
 
+auto FindWaiting(const CCharEntity* PChar) -> CInstance*
+{
+    CInstance* PFound = nullptr;
+    zoneutils::ForEachZone(
+        [&](CZone* PZone)
+        {
+            if (auto* PInstance = PZone->instance(); PInstance && PInstance->isWaitingFor(PChar))
+            {
+                PFound = PInstance;
+            }
+        });
+
+    return PFound;
+}
+
 void RequestInstance(const xi::ZoneId zoneId, const std::string& name, CCharEntity* PRequester)
 {
     // A second request before the first one is handled would create a second instance.
@@ -257,15 +273,15 @@ auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>
         co_return;
     }
 
-    auto*       PZone  = dynamic_cast<CZoneInstance*>(zoneutils::GetZone(request.ZoneId));
+    auto*       PRoot  = zoneutils::GetZoneRoot(request.ZoneId);
     const auto* record = findRecord(request.ZoneId, request.Name);
-    if (!PZone || !record)
+    if (!PRoot || !record)
     {
-        ShowErrorFmt("CheckInstance: zone {} is not instanced or has no instance '{}'", static_cast<uint16>(request.ZoneId), request.Name);
+        ShowErrorFmt("CheckInstance: zone {} is not loaded or has no instance '{}'", static_cast<uint16>(request.ZoneId), request.Name);
         co_return;
     }
 
-    createInstance(PZone, *record, PRequester);
+    createInstance(PRoot, *record, PRequester);
 }
 
 }; // namespace instanceutils

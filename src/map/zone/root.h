@@ -24,28 +24,40 @@
 #include <common/cbasetypes.h>
 #include <common/macros.h>
 #include <common/scheduler/scheduler.h>
+#include <common/timer.h>
 #include <common/types/flat_hash_map.h>
+#include <common/types/fn.h>
+#include <common/types/maybe.h>
 
 #include "data/datasets/zones/settings/dataset.h"
 #include "data/enums/continent.h"
 #include "data/enums/region.h"
+#include "data/enums/weather.h"
 #include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
 
 #include "map_config.h"
+#include "zone/run_id.h"
 #include "zone/zone_line.h"
 
 #include <map/navmesh/navmesh.h>
 #include <map/navmesh/navmesh_config.h>
+#include <map/weather/container.h>
 
 #include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
+class CCharEntity;
+class CInstance;
+class CZone;
 class RoamRegion;
 class XiMesh;
+
+struct InstanceRecord;
 
 struct zoneMusic_t
 {
@@ -91,14 +103,35 @@ public:
 
     void LoadXiMesh();
 
+    auto weather() const -> const WeatherContainer&;
     auto weatherPool() const -> xi::WeatherPool;
+    void SetWeather(xi::Weather weather);
+    void StartWeather(const xi::weather::WeatherSchedule& schedule);
+
+    auto createZone() -> CZone*;
+    auto createInstance(const InstanceRecord& record) -> CInstance*;
+    auto liveZone(RunId runId = RunId::None) const -> CZone*; // nullptr once a run is gone
+    void ForEachLiveZone(FnRef<void(CZone*)> func) const;
+
+    void enter(CCharEntity* PChar); // Adds a character to the live zone they belong in, or sends them to the exit
+
+    void createZoneTimers();
+    auto ZoneServer(timer::time_point tick) -> Task<void>;
+    void CheckTriggerAreas() const;
+    void RespawnMobs(timer::time_point now) const;
 
 private:
     void LoadZoneLines(const xi::data::ZoneSettings& settings);
     void applyNavMeshOverrides(NavMeshConfig& config) const;
+    void applyWeather(const xi::weather::WeatherChange& change);
+    auto followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>;
 
     Scheduler& scheduler_;
     MapConfig  config_;
+
+    Maybe<Scheduler::Token> zoneTimerToken_;
+    Maybe<Scheduler::Token> zoneTimerTriggerAreasToken_;
+    Maybe<Scheduler::Token> spawnHandlerTimerToken_;
 
     xi::ZoneId    id_;
     xi::ZoneType  type_{ xi::ZoneType::Unknown };
@@ -115,11 +148,14 @@ private:
 
     zoneLineList_t zoneLines_;
 
-    xi::WeatherPool weatherPool_{};
+    xi::WeatherPool  weatherPool_{};
+    WeatherContainer weather_;
 
     xi::data::ZoneNavMeshData navMeshData_{};
     std::unique_ptr<NavMesh>  navMesh_;
     std::unique_ptr<XiMesh>   xiMesh_;
 
     FlatHashMap<std::string, std::unique_ptr<RoamRegion>> roamRegions_;
+
+    std::vector<std::unique_ptr<CZone>> liveZones_;
 };

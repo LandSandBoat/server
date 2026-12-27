@@ -33,7 +33,6 @@
 #include "status_effect_container.h"
 #include "trade_container.h"
 #include "treasure_pool.h"
-#include "zone/instance.h"
 
 #include "common/utils.h"
 
@@ -319,14 +318,7 @@ void CZoneEntities::InsertPET(CBaseEntity* PPet)
         return;
     }
 
-    if (PPet->PInstance)
-    {
-        PPet->PInstance->AssignDynamicTargIDandLongID(PPet);
-    }
-    else
-    {
-        m_zone->GetZoneEntities()->AssignDynamicTargIDandLongID(PPet);
-    }
+    AssignDynamicTargIDandLongID(PPet);
 
     m_petList[PPet->targid] = PPet;
 
@@ -345,14 +337,7 @@ void CZoneEntities::InsertTRUST(CBaseEntity* PTrust)
         return;
     }
 
-    if (PTrust->PInstance)
-    {
-        PTrust->PInstance->AssignDynamicTargIDandLongID(PTrust);
-    }
-    else
-    {
-        m_zone->GetZoneEntities()->AssignDynamicTargIDandLongID(PTrust);
-    }
+    AssignDynamicTargIDandLongID(PTrust);
 
     m_trustList[PTrust->targid] = PTrust;
 
@@ -1460,6 +1445,17 @@ auto CZoneEntities::GetCharByName(const std::string& name) -> CCharEntity*
     return nullptr;
 }
 
+auto CZoneEntities::GetEntityByID(const uint32 id) -> CBaseEntity*
+{
+    auto* PEntity = GetEntity(zoneutils::ActIndexOf(id), static_cast<uint8>(~TYPE_PC));
+    if (PEntity && PEntity->id == id)
+    {
+        return PEntity;
+    }
+
+    return GetCharByID(id);
+}
+
 auto CZoneEntities::GetCharByID(uint32 id) -> CCharEntity*
 {
     FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PCurrentChar, m_charList)
@@ -1601,14 +1597,7 @@ void CZoneEntities::PushPacket(CBaseEntity* PEntity, GLOBAL_MESSAGE_TYPE message
                                 else if (packetType == 0x028) // Action packet
                                 {
                                     id     = packet->ref<uint32>(0x05);
-                                    // Try char
-                                    entity = GetCharByID(id);
-
-                                    // Try everything else
-                                    if (!entity)
-                                    {
-                                        entity = zoneutils::GetEntity(id);
-                                    }
+                                    entity = GetEntityByID(id);
                                 }
 
                                 // If everything else failed
