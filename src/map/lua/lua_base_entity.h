@@ -769,7 +769,7 @@ public:
     auto isCharmed() const -> bool;
     auto isTandemActive() -> bool;
 
-    auto addBurden(uint8 element, uint8 burden) -> uint8;
+    auto addBurden(uint8 element, int8 burden) -> uint8;
     auto getOverloadChance(uint8 element) -> uint8;
     void setStatDebilitation(uint16 statDebil);
 

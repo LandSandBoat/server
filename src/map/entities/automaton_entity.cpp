@@ -104,21 +104,26 @@ void CAutomatonEntity::setBurdenArray(const std::array<uint8, 8> burdenArray)
     burden_ = burdenArray;
 }
 
-auto CAutomatonEntity::addBurden(const uint8 element, int8 burden) -> uint8
+auto CAutomatonEntity::overloadThreshold() const -> int32
 {
-    // Handle Kenkonken Suppress Overload
+    const int32 threshold = 30 + PMaster->getMod(xi::Mod::OVERLOAD_THRESH);
+
     if (PMaster->getMod(xi::Mod::SUPPRESS_OVERLOAD) > 0)
     {
-        // TODO: Retail research, this is a best guess
-        burden /= 3;
+        return threshold * 3;
     }
 
+    return threshold;
+}
+
+auto CAutomatonEntity::addBurden(const uint8 element, const int8 burden) -> uint8
+{
     burden_[element] = std::clamp(burden_[element] + burden, 0, 255);
 
     if (burden > 0)
     {
         // check for overload
-        const int16 thresh = 30 + PMaster->getMod(xi::Mod::OVERLOAD_THRESH);
+        const int32 thresh = overloadThreshold();
         if (burden_[element] > thresh)
         {
             if (xirand::GetRandomNumber(100) < (burden_[element] - thresh + 5))
@@ -133,9 +138,7 @@ auto CAutomatonEntity::addBurden(const uint8 element, int8 burden) -> uint8
 
 auto CAutomatonEntity::overloadChance(const uint8 element) const -> uint8
 {
-    const int16 thresh = 30 + PMaster->getMod(xi::Mod::OVERLOAD_THRESH);
-
-    return std::clamp(burden_[element] - thresh + 5, 0, 255);
+    return std::clamp(burden_[element] - overloadThreshold() + 5, 0, 255);
 }
 
 void CAutomatonEntity::PostTick()

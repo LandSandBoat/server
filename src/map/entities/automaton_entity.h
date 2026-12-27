@@ -66,6 +66,8 @@ public:
     void OnCastFinished(CMagicState&, action_t&) override;
 
 private:
+    auto overloadThreshold() const -> int32;
+
     AutomatonEquip       equip_{};
     std::array<uint8, 8> burden_{};
 };
