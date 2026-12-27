@@ -33,6 +33,7 @@
 #include "test_suite.h"
 
 #include <chrono>
+#include <fmt/ranges.h>
 #include <format>
 #include <sol/sol.hpp>
 #include <utility>
@@ -68,6 +69,19 @@ TestEngine::TestEngine(Application& application, TestConfig testConfig, std::uni
 {
     TestChar::clean();
 
+    // LuaJIT only takes a function here, not a callable object.
+    sol::protected_function::set_default_handler(
+        sol::make_object(
+            lua,
+            sol::as_function(
+                [scriptErrors = scriptErrors_](const sol::this_state state, const sol::object& error)
+                {
+                    const auto message = lua["tostring"](error).get<std::string>();
+                    luaL_traceback(state, state, message.c_str(), 1);
+
+                    return scriptErrors->emplace_back(sol::stack::pop<std::string>(state));
+                })));
+
     // Unset specific settings that conflict with tests
     lua["xi"]["settings"]["main"]["NEW_CHARACTER_CUTSCENE"] = 0;
     lua["xi"]["settings"]["main"]["ALL_MAPS"]               = 0;
@@ -101,13 +115,14 @@ auto TestEngine::executeTests() -> Task<bool>
     for (const auto& suite : rootSuite.childSuites())
     {
         const HookContext baseContext{};
-        const auto        suiteResults = executeSuite(suite, baseContext);
+        auto              suiteResults = executeSuite(suite, baseContext);
+
+        simulation_->cleanClients();
+        reportScriptErrors(suite, "cleanup", suiteResults);
 
         results.total += suiteResults.total;
         results.passed += suiteResults.passed;
         results.failed += suiteResults.failed;
-
-        simulation_->cleanClients();
 
         // Stop on first failure unless keep-going is set
         if (suiteResults.failed > 0 && !testConfig_.keepGoing)
@@ -157,23 +172,13 @@ auto TestEngine::executeSuite(const TestSuite& suite, HookContext context) -> Te
         // Players created in setup() should persist across tests
         simulation_->setSetupContext(true);
 
-        if (auto result = suite.setupFunc()(); !result.valid())
+        suite.setupFunc()();
+        simulation_->setSetupContext(false);
+
+        if (reportScriptErrors(suite, "setup()", results))
         {
-            sol::error err = result;
-            ShowErrorFmt("Setup failed for {}: {}", suite.name(), err.what());
-
-            simulation_->setSetupContext(false);
-
-            // Report the setup failure
-            reportSetupTeardownFailure(suite, "setup()", fmt::format("Setup failed: {}", err.what()));
-
-            results.total++;
-            results.failed++;
-
             return results; // Skip this suite if setup fails
         }
-
-        simulation_->setSetupContext(false);
     }
 
     // Execute all test cases in this suite with accumulated hooks
@@ -229,17 +234,8 @@ auto TestEngine::executeSuite(const TestSuite& suite, HookContext context) -> Te
     if (suite.teardownFunc().valid())
     {
         DebugTestFmt("  Running teardown for {}", suite.name());
-        if (auto result = suite.teardownFunc()(); !result.valid())
-        {
-            sol::error err = result;
-            ShowErrorFmt("Teardown failed for {}: {}", suite.name(), err.what());
-
-            // Report the teardown failure
-            reportSetupTeardownFailure(suite, "teardown()", fmt::format("Teardown failed: {}", err.what()));
-
-            results.total++;
-            results.failed++;
-        }
+        suite.teardownFunc()();
+        reportScriptErrors(suite, "teardown()", results);
     }
 
     // Calculate suite duration
@@ -252,20 +248,42 @@ auto TestEngine::executeSuite(const TestSuite& suite, HookContext context) -> Te
     return results;
 }
 
-void TestEngine::reportSetupTeardownFailure(const TestSuite& suite, const std::string& functionName, const std::string& errorMessage) const
+auto TestEngine::takeScriptErrors() const -> std::string
 {
+    const auto errors = fmt::format("{}", fmt::join(*scriptErrors_, "\n"));
+    scriptErrors_->clear();
+
+    return errors;
+}
+
+// Errors outside of a test count against its suite.
+auto TestEngine::reportScriptErrors(const TestSuite& suite, const std::string& functionName, TestResults& results) const -> bool
+{
+    const auto errors = takeScriptErrors();
+    if (errors.empty())
+    {
+        return false;
+    }
+
+    ShowErrorFmt("{} failed for {}: {}", functionName, suite.name(), errors);
+
     const TestResult failure{
         .suiteName    = suite.fullName(),
         .testName     = functionName,
         .status       = TestStatus::Failed,
         .duration     = std::chrono::milliseconds(0),
-        .errorMessage = errorMessage,
+        .errorMessage = fmt::format("{} failed: {}", functionName, errors),
         .filePath     = suite.sourceFile()
     };
 
     // Since we don't have a TestCase for setup/teardown, we just report the result
     // without calling onTestStart
     reporters_.onTestEnd(failure);
+
+    results.total++;
+    results.failed++;
+
+    return true;
 }
 
 auto TestEngine::executeTestCase(const TestCase& testCase, const HookContext& context, const TestSuite& suite) const -> bool
@@ -368,6 +386,13 @@ auto TestEngine::runTestCaseOnce(const TestCase& testCase, const HookContext& co
 
     // Run all after hooks (even if test failed)
     runAfterHooks(context, testCase.name());
+
+    if (const auto errors = takeScriptErrors(); status == TestStatus::Passed && !errors.empty())
+    {
+        errorMessage = fmt::format("Script error: {}", errors);
+        status       = TestStatus::Failed;
+    }
+
     mockManager_->restoreAll();
     simulation_->restoreSettings();
 
