@@ -19,10 +19,9 @@
 ===========================================================================
 */
 
-#include <algorithm>
-#include <utility>
-
 #include "zone/instance.h"
+
+#include "common/timer.h"
 
 #include "ai/ai_container.h"
 #include "entities/char_entity.h"
@@ -36,7 +35,8 @@
 #include "utils/zoneutils.h"
 #include "zone/entities.h"
 
-#include "common/timer.h"
+#include <algorithm>
+#include <utility>
 
 namespace
 {
@@ -132,7 +132,7 @@ auto CInstance::ZoneServer(const timer::time_point tick) -> Task<void>
 
     if (m_lastTimeCheck + checkFrequency <= tick && !Failed())
     {
-        // never negative, though the tick can be older than the instance when the server is behind
+        // The tick can be older than the instance when the server is behind.
         const auto elapsed = static_cast<uint32>(timer::count_seconds(std::max(timer::duration(0s), tick - m_startTime)));
 
         luautils::OnInstanceTimeUpdate(this, elapsed);
@@ -159,12 +159,6 @@ auto CInstance::GetStage() const -> uint32
 {
     return m_stage;
 }
-
-/************************************************************************
- *                                                                       *
- *  Registers a char to the char list                                    *
- *                                                                       *
- ************************************************************************/
 
 void CInstance::RegisterChar(CCharEntity* PChar)
 {
@@ -193,12 +187,12 @@ auto CInstance::instanceName() const -> const std::string&
     return record_.Data.Name;
 }
 
-auto CInstance::GetEntryLoc() -> position_t
+auto CInstance::GetEntryLoc() const -> position_t
 {
     return record_.Data.Start;
 }
 
-auto CInstance::GetTimeLimit() -> timer::duration
+auto CInstance::GetTimeLimit() const -> timer::duration
 {
     return m_timeLimit;
 }
@@ -208,12 +202,12 @@ void CInstance::SetTimeLimit(timer::duration time)
     m_timeLimit = time;
 }
 
-auto CInstance::GetLastTimeUpdate() -> timer::duration
+auto CInstance::GetLastTimeUpdate() const -> timer::duration
 {
     return m_lastTimeUpdate;
 }
 
-auto CInstance::GetWipeTime() -> timer::duration
+auto CInstance::GetWipeTime() const -> timer::duration
 {
     return m_wipeTime;
 }

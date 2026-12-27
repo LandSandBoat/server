@@ -23,6 +23,7 @@
 
 #include <common/cbasetypes.h>
 #include <common/ipp.h>
+#include <common/vana_time.h>
 
 #include <queue>
 
@@ -76,9 +77,9 @@ auto GetCurrentContinent(xi::ZoneId zoneId) -> xi::Continent;
 
 auto GetWeatherElement(xi::Weather weather) -> int;
 
-auto GetZoneRoot(xi::ZoneId zoneId) -> ZoneRoot*;                        // the place
-auto GetZone(xi::ZoneId zoneId) -> CZone*;                               // the live zone, nullptr for an instanced one: ask an entity for its zone
-auto ActIndexOf(uint32 id) -> uint16;                                    // not for players
+auto GetZoneRoot(xi::ZoneId zoneId) -> ZoneRoot*;                        // owns the live zones and what they share
+auto GetZone(xi::ZoneId zoneId) -> CZone*;                               // the live zone. nullptr for an instanced zone: ask an entity in it for its zone
+auto ActIndexOf(uint32 id) -> uint16;                                    // the targid in the id of an entity. The id of a player has none
 auto GetEntity(uint32 id, uint8 filter = -1) -> CBaseEntity*;            // finds no players and nothing in an instance, see CZone::GetEntityByID
 auto GetNpcByName(CZone* PZone, const std::string& name) -> CNpcEntity*; // the zone's first NPC with that script name, or nullptr
 auto GetCharByName(const std::string& name) -> CCharEntity*;

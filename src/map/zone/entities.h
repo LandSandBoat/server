@@ -27,8 +27,6 @@
 #include "common/timer.h"
 #include "common/types/fn.h"
 
-#include "data/enums/music_slot.h"
-
 #include "entities/base_entity.h"
 #include "entities/char_entity.h"
 #include "entities/mob_entity.h"
@@ -38,7 +36,6 @@
 
 #include "spatial_grid.h"
 
-#include <functional>
 #include <set>
 #include <vector>
 
@@ -52,58 +49,15 @@ public:
     CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone);
     ~CZoneEntities();
 
-    void clear(); // Deletes every entity but the players
-
     DISALLOW_COPY_AND_MOVE(CZoneEntities);
-
-    void HealAllMobs();
-    void TryAddToNearbySpawnLists(CBaseEntity* PEntity);
-
-    void onEntityMoved(CBaseEntity* PEntity);
-    void onEntityDespawned(CBaseEntity* PEntity);
-
-    auto GetCharByName(const std::string& name) -> CCharEntity*; // finds the player if exists in zone
-    auto GetCharByID(uint32 id) -> CCharEntity*;
-    auto GetEntity(uint16 targid, uint8 filter = -1) -> CBaseEntity*; // get a pointer to any entity in the zone
-    auto GetEntityByID(uint32 id) -> CBaseEntity*;                    // also finds players
-
-    void UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask, bool alwaysInclude = false);
-
-    void SpawnPCs(CCharEntity* PChar);
-    void SpawnMOBs(CCharEntity* PChar);
-    void SpawnPETs(CCharEntity* PChar);
-    void SpawnNPCs(CCharEntity* PChar);
-    void SpawnTRUSTs(CCharEntity* PChar);
-    void SpawnConditionalNPCs(CCharEntity* PChar); // display Moogle in MogHouse in zone
-    void SpawnTransport(CCharEntity* PChar);       // display ship/boat in zone
-    void DespawnPC(CCharEntity* PChar);
-    void SavePlayTime();
-
-    void WideScan(CCharEntity* PChar, uint16 radius);
-
-    void DecreaseZoneCounter(CCharEntity* PChar); // add a character to the zone
-
-    void InsertPC(CCharEntity* PChar);
-    void InsertNPC(CBaseEntity* PNpc);
-    void InsertMOB(CBaseEntity* PMob);
-    void InsertPET(CBaseEntity* PPet);
-    void InsertTRUST(CBaseEntity* PTrust);
-
-    void FindPartyForMob(CBaseEntity* PEntity); // looking for a party for the monster
-
-    void TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport); // a ship is leaving its dock, collect whoever is waiting in the boarding area
-    void DisembarkAll(std::string_view transport);                                            // the voyage zone is between runs, put whoever is still aboard ashore
-
-    void WeatherChange(xi::Weather weather);
-    void MusicChange(xi::MusicSlot slotId, uint16 trackId);
-
-    void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&); // send a global package within the zone
-
-    auto ZoneServer(timer::time_point tick) -> Task<void>;
 
     auto GetZone() -> CZone*;
 
-    auto GetEffectCheckTime() const -> timer::time_point;
+    // Finding entities
+    auto GetEntity(uint16 targid, uint8 filter = -1) -> CBaseEntity*; // get a pointer to any entity in the zone
+    auto GetEntityByID(uint32 id) -> CBaseEntity*;                    // also finds players
+    auto GetCharByName(const std::string& name) -> CCharEntity*;      // finds the player if exists in zone
+    auto GetCharByID(uint32 id) -> CCharEntity*;
     auto GetCharList() const -> const EntityList_t&;
     auto GetMobList() const -> const EntityList_t&;
     auto CharListEmpty() const -> bool;
@@ -114,10 +68,45 @@ public:
     void ForEachTrust(FnRef<void(CTrustEntity*)> func);
     void ForEachPet(FnRef<void(CPetEntity*)> func);
 
+    // Adding, moving and removing entities
+    void InsertPC(CCharEntity* PChar);
+    void InsertNPC(CBaseEntity* PNpc);
+    void InsertMOB(CBaseEntity* PMob);
+    void InsertPET(CBaseEntity* PPet);
+    void InsertTRUST(CBaseEntity* PTrust);
+    void FindPartyForMob(CBaseEntity* PEntity); // looking for a party for the monster
+    void TryAddToNearbySpawnLists(CBaseEntity* PEntity);
+    void onEntityMoved(CBaseEntity* PEntity);
+    void onEntityDespawned(CBaseEntity* PEntity);
+    void DecreaseZoneCounter(CCharEntity* PChar);                                             // remove a character from the zone
+    void TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport); // a ship is leaving its dock, collect whoever is waiting in the boarding area
+    void DisembarkAll(std::string_view transport);                                            // the voyage zone is between runs, put whoever is still aboard ashore
+    void clear();                                                                             // Deletes every entity but the players
+
+    // Target IDs
     auto GetNewCharTargID() -> uint16;
     void AssignDynamicTargIDandLongID(CBaseEntity* PEntity);
     void EraseStaleDynamicTargIDs();
     auto GetUsedDynamicTargIDsCount() const -> std::size_t;
+
+    // What players see
+    void SpawnPCs(CCharEntity* PChar);
+    void SpawnMOBs(CCharEntity* PChar);
+    void SpawnPETs(CCharEntity* PChar);
+    void SpawnNPCs(CCharEntity* PChar);
+    void SpawnTRUSTs(CCharEntity* PChar);
+    void SpawnConditionalNPCs(CCharEntity* PChar); // display Moogle in MogHouse in zone
+    void SpawnTransport(CCharEntity* PChar);       // display ship/boat in zone
+    void DespawnPC(CCharEntity* PChar);
+    void WideScan(CCharEntity* PChar, uint16 radius);
+    void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&); // send a global package within the zone
+    void UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask, bool alwaysInclude = false);
+    void WeatherChange(xi::Weather weather);
+
+    // Ticks
+    auto ZoneServer(timer::time_point tick) -> Task<void>;
+    auto GetEffectCheckTime() const -> timer::time_point;
+    void SavePlayTime();
 
 private:
     auto mobTick(CMobEntity* PMob, timer::time_point tick) -> Task<void>;

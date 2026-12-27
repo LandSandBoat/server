@@ -23,14 +23,18 @@
 
 #include <common/cbasetypes.h>
 #include <common/logging.h>
-#include <common/mmo.h>
+#include <common/macros.h>
 #include <common/scheduler/scheduler.h>
 #include <common/timer.h>
-#include <common/types/maybe.h>
-#include <common/vana_time.h>
-
 #include <common/types/flat_hash_map.h>
 #include <common/types/fn.h>
+#include <common/types/hash_map.h>
+
+#include "data/enums/continent.h"
+#include "data/enums/region.h"
+#include "data/enums/zone.h"
+#include "data/enums/zone_misc.h"
+#include "data/enums/zone_type.h"
 
 #include "battlefield_handler.h"
 #include "campaign_handler.h"
@@ -41,29 +45,13 @@
 #include "zone/root.h"
 #include "zone/run_id.h"
 
-#include <common/types/hash_map.h>
 #include <list>
 #include <memory>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
 
-//
-// Forward Declarations
-//
-
-#include "data/enums/continent.h"
-#include "data/enums/nation.h"
-#include "data/enums/region.h"
-#include "data/enums/weather.h"
-#include "data/enums/weather_pool.h"
-#include "data/enums/zone.h"
-#include "data/enums/zone_misc.h"
-#include "data/enums/zone_type.h"
-class SpawnHandler;
-
-#define MAX_ZONEID 300
+inline constexpr uint16 MAX_ZONEID = 300;
 
 inline constexpr auto ZONE_NO_DESTINATION = static_cast<xi::ZoneId>(0xFFFF);
 
@@ -107,6 +95,7 @@ class CTreasurePool;
 class CZoneEntities;
 class CInstance;
 class NominateManager;
+class SpawnHandler;
 
 using triggerAreaList_t = std::list<std::unique_ptr<ITriggerArea>>;
 
@@ -123,85 +112,56 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CZone);
 
+    // What the zone is
     auto root() const -> ZoneRoot&;
-    auto runId() const -> RunId;
+    auto GetID() const -> xi::ZoneId;
+    auto getName() const -> const std::string&;
+    auto GetTypeMask() const -> xi::ZoneType;
+    auto GetRegionID() const -> xi::Region;
+    auto GetContinentID() const -> xi::Continent;
+    auto GetIP() const -> uint32;
+    auto GetTax() const -> uint16;
+    auto CanUseMisc(xi::ZoneMisc misc) const -> bool;
+    auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
+    auto navMesh() const -> NavMesh*;
+    auto xiMesh() const -> XiMesh*;
+    auto roamRegion(const std::string& name) const -> const RoamRegion*;
+    auto weather() const -> const WeatherContainer&;
 
+    // Instance
+    auto         runId() const -> RunId;
     virtual auto instance() -> CInstance*;                       // this zone as an instance, or nullptr when it is not one
     virtual auto admits(const CCharEntity* PChar) const -> bool; // whether this character may enter
     virtual auto isOver() const -> bool;                         // whether it can be removed
 
-    auto GetID() const -> xi::ZoneId;
-    auto GetTypeMask() const -> xi::ZoneType;
-    auto GetRegionID() const -> xi::Region;
-    auto GetContinentID() const -> xi::Continent;
+    // Entering and leaving
+    virtual void IncreaseZoneCounter(CCharEntity* PChar);                                             // Add a character to the zone
+    void         DecreaseZoneCounter(CCharEntity* PChar);                                             // Remove a character from the zone
+    void         TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport); // Collect passengers if ship/boat is departing
+    void         DisembarkAll(std::string_view transport);                                            // Put whoever is still riding through this zone ashore
+
+    // Settings a script can change
+    auto music() -> xi::data::ZoneMusicData&;
     auto getLevelRestriction() const -> uint8;
     void setLevelRestriction(uint8 level);
-    auto GetIP() const -> uint32;
-    auto GetTax() const -> uint16;
-
-    auto weather() const -> const WeatherContainer&;
-
-    auto getName() const -> const std::string&;
-    auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
-
-    auto music() -> xi::data::ZoneMusicData&;
-
-    auto queryEntitiesByName(const std::string& pattern) -> const QueryByNameResult_t&;
+    void updateCharLevelRestriction(CCharEntity* PChar); // Removes the character's level restriction. If the zone has a level restriction, it is applied after it is removed.
 
     auto GetLocalVar(const char* var) -> uint32;
     auto GetLocalVars() -> HashMap<std::string, uint32>&;
     void SetLocalVar(const char* var, uint32 val);
     void ResetLocalVars();
 
-    auto GetCharByName(const std::string& name) -> CCharEntity*;
-    auto GetCharByID(uint32 id) -> CCharEntity*;
-
-    auto GetEntity(uint16 targid, uint8 filter = -1) -> CBaseEntity*; // Get a pointer to any entity in the zone
-    auto GetEntityByID(uint32 id) -> CBaseEntity*;                    // also finds players
-
-    auto CanUseMisc(xi::ZoneMisc misc) const -> bool;
-
-    void SpawnPCs(CCharEntity* PChar);
-    void SpawnMOBs(CCharEntity* PChar);
-    void SpawnPETs(CCharEntity* PChar);
-    void SpawnNPCs(CCharEntity* PChar);
-    void SpawnTRUSTs(CCharEntity* PChar);
-    void SpawnConditionalNPCs(CCharEntity* PChar); // Spawn Moogle in Moghouse in zone (if applicable)
-    void SpawnTransport(CCharEntity* PChar);       // Spawn ships/boats in the zone
-    void SavePlayTime();
-
-    void WideScan(CCharEntity* PChar, uint16 radius);
-
-    void         DecreaseZoneCounter(CCharEntity* PChar); // Remove a character from the zone
-    virtual void IncreaseZoneCounter(CCharEntity* PChar); // Add a character to the zone
-
-    void InsertNPC(CBaseEntity* PNpc);
-    void InsertMOB(CBaseEntity* PMob);
-    void InsertPET(CBaseEntity* PPet);
-    void InsertTRUST(CBaseEntity* PTrust);
-
-    void FindPartyForMob(CBaseEntity* PEntity);
-
-    // Keep the underlying spatial grid current when an entity moves outside the per-tick resync
-    // (teleport, setPos, a movement step, etc.).
-    void onEntityMoved(CBaseEntity* PEntity);
-
-    void TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport); // Collect passengers if ship/boat is departing
-    void DisembarkAll(std::string_view transport);                                            // Put whoever is still riding through this zone ashore
-
-    void updateCharLevelRestriction(CCharEntity* PChar); // Removes the character's level restriction. If the zone has a level restriction, it is applied after it is removed.
-
+    // Trigger areas
     void InsertTriggerArea(std::unique_ptr<ITriggerArea>&& triggerArea); // Add an active area to the zone
     auto isPointInTriggerArea(uint32 triggerAreaId, float x, float y, float z) const -> bool;
 
-    void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&);
-
-    void UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask, bool alwaysInclude = false);
-
+    // Finding entities
     auto GetZoneEntities() const -> CZoneEntities*;
-
-    virtual auto ZoneServer(timer::time_point tick) -> Task<void>;
-    void         CheckTriggerAreas();
+    auto GetEntity(uint16 targid, uint8 filter = -1) -> CBaseEntity*; // Get a pointer to any entity in the zone
+    auto GetEntityByID(uint32 id) -> CBaseEntity*;                    // also finds players
+    auto GetCharByName(const std::string& name) -> CCharEntity*;
+    auto GetCharByID(uint32 id) -> CCharEntity*;
+    auto queryEntitiesByName(const std::string& pattern) -> const QueryByNameResult_t&;
 
     void ForEachChar(FnRef<void(CCharEntity*)> func);
     void ForEachMob(FnRef<void(CMobEntity*)> func);
@@ -209,18 +169,39 @@ public:
     void ForEachTrust(FnRef<void(CTrustEntity*)> func);
     void ForEachPet(FnRef<void(CPetEntity*)> func);
 
+    // Adding and moving entities
+    void InsertNPC(CBaseEntity* PNpc);
+    void InsertMOB(CBaseEntity* PMob);
+    void InsertPET(CBaseEntity* PPet);
+    void InsertTRUST(CBaseEntity* PTrust);
+    void FindPartyForMob(CBaseEntity* PEntity);
+    void onEntityMoved(CBaseEntity* PEntity); // Call it after a teleport, setPos or a step, so that the spatial grid is right before the next tick
+
+    // What players see
+    void SpawnPCs(CCharEntity* PChar);
+    void SpawnMOBs(CCharEntity* PChar);
+    void SpawnPETs(CCharEntity* PChar);
+    void SpawnNPCs(CCharEntity* PChar);
+    void SpawnTRUSTs(CCharEntity* PChar);
+    void SpawnConditionalNPCs(CCharEntity* PChar); // Spawn Moogle in Moghouse in zone (if applicable)
+    void SpawnTransport(CCharEntity* PChar);       // Spawn ships/boats in the zone
+    void WideScan(CCharEntity* PChar, uint16 radius);
+    void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&);
+    void UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask, bool alwaysInclude = false);
+
+    // Handlers
     auto spawnHandler() const -> SpawnHandler&;
     auto nominateManager() const -> NominateManager&;
     auto campaignHandler() const -> CCampaignHandler*;
     auto battlefieldHandler() const -> CBattlefieldHandler*;
 
-    auto navMesh() const -> NavMesh*;
-    auto xiMesh() const -> XiMesh*;
-
-    auto roamRegion(const std::string& name) const -> const RoamRegion*;
+    // Ticks
+    virtual auto ZoneServer(timer::time_point tick) -> Task<void>;
+    void         CheckTriggerAreas();
+    void         SavePlayTime();
 
 private:
-    virtual void onEnter(CCharEntity* PChar); // takes what is lost outside an instance: pathos and temporary items
+    virtual void onEnter(CCharEntity* PChar); // Takes pathos and temporary items, which only last inside instances
 
     void CharZoneIn(CCharEntity* PChar);
     void CharZoneOut(CCharEntity* PChar);

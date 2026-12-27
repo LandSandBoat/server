@@ -28,7 +28,6 @@
 
 #include "common/logging.h"
 #include "common/timer.h"
-#include "common/utils.h"
 
 #include "lua/luautils.h"
 #include "map_constants.h"
@@ -559,7 +558,7 @@ void ZoneRoot::createZoneTimers()
         });
 }
 
-// The live zones have no timers of their own, so that a run is never removed during its own tick.
+// Ticks every live zone and only then removes instances, so that none is removed during its own tick.
 auto ZoneRoot::ZoneServer(const timer::time_point tick) -> Task<void>
 {
     // By index, because an instance can be added while this waits.

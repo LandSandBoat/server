@@ -55,7 +55,7 @@ class XiMesh;
 
 struct InstanceRecord;
 
-// One for each zone ID: what every copy of the zone shares, and the copies that are live.
+// One for each zone ID. Owns the live zones, and what they share: settings, meshes, roam regions and weather.
 // A normal zone has one live zone, from startup on. An instanced zone has one for each instance that is running.
 class ZoneRoot
 {
@@ -65,39 +65,40 @@ public:
 
     DISALLOW_COPY_AND_MOVE(ZoneRoot);
 
+    // What the zone is
     auto GetID() const -> xi::ZoneId;
+    auto getName() const -> const std::string&;
     auto GetRegionID() const -> xi::Region;
     auto GetContinentID() const -> xi::Continent;
     auto GetIP() const -> uint32;
     auto GetPort() const -> uint16;
-    auto getName() const -> const std::string&;
     auto settings() const -> const xi::data::ZoneSettings&; // zone.yaml
     auto hasBattlefields() const -> bool;
     auto isInstanced() const -> bool;
     auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
 
-    auto navMesh() const -> NavMesh*;
-    auto xiMesh() const -> XiMesh*;
+    // Live zones
+    auto createZone() -> CZone*;
+    auto createInstance(const InstanceRecord& record) -> CInstance*;
+    auto liveZone(RunId runId = RunId::None) const -> CZone*; // nullptr when that instance is gone
+    void ForEachLiveZone(FnRef<void(CZone*)> func) const;
+    void enter(CCharEntity* PChar); // Adds a character to the live zone they belong in, or sends them to the exit
 
+    // Meshes and regions
+    auto navMesh() const -> NavMesh*;
+    auto LoadNavMesh() -> Task<void>;
+    void RebuildNavMesh(const NavMeshConfig& config = {});
+    auto xiMesh() const -> XiMesh*;
+    void LoadXiMesh();
     auto roamRegion(const std::string& name) const -> const RoamRegion*;
     auto addRoamRegion(std::string name, RoamRegion region) -> const RoamRegion*;
 
-    auto LoadNavMesh() -> Task<void>;
-    void RebuildNavMesh(const NavMeshConfig& config = {});
-
-    void LoadXiMesh();
-
+    // Weather
     auto weather() const -> const WeatherContainer&;
     void SetWeather(xi::Weather weather);
     void StartWeather(const xi::weather::WeatherSchedule& schedule);
 
-    auto createZone() -> CZone*;
-    auto createInstance(const InstanceRecord& record) -> CInstance*;
-    auto liveZone(RunId runId = RunId::None) const -> CZone*; // nullptr once a run is gone
-    void ForEachLiveZone(FnRef<void(CZone*)> func) const;
-
-    void enter(CCharEntity* PChar); // Adds a character to the live zone they belong in, or sends them to the exit
-
+    // Ticks
     void createZoneTimers();
     auto ZoneServer(timer::time_point tick) -> Task<void>;
     void CheckTriggerAreas() const;

@@ -31,7 +31,6 @@
 #include "recast_container.h"
 #include "spawn_handler.h"
 #include "status_effect_container.h"
-#include "trade_container.h"
 #include "treasure_pool.h"
 
 #include "common/utils.h"
@@ -60,7 +59,6 @@
 #include "data/enums/weather.h"
 #include "items/transactions/synth.h"
 #include "lua/lua_base_entity.h"
-#include "packets/s2c/0x05f_music.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/fishingutils.h"
@@ -165,17 +163,6 @@ void CZoneEntities::clear()
     m_npcList.clear();
     m_TransportList.clear();
     m_charList.clear(); // map_session destroys the characters
-}
-
-void CZoneEntities::HealAllMobs()
-{
-    TracyZoneScoped;
-
-    FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PCurrentMob, m_mobList)
-    {
-        // keep resting until i'm full
-        PCurrentMob->Rest(1);
-    }
 }
 
 void CZoneEntities::TryAddToNearbySpawnLists(CBaseEntity* PEntity)
@@ -368,11 +355,11 @@ void CZoneEntities::FindPartyForMob(CBaseEntity* PEntity)
         return;
     }
 
-    CMobEntity* PMob = static_cast<CMobEntity*>(PEntity);
+    auto* PMob = static_cast<CMobEntity*>(PEntity);
 
-    bool forceLink = PMob->ShouldForceLink();
+    const bool forceLink = PMob->ShouldForceLink();
     // check for sublinks even if a family doesn't link with itself
-    int16 sublink = PMob->getMobMod(xi::MobMod::Sublink);
+    const int16 sublink = PMob->getMobMod(xi::MobMod::Sublink);
     if ((forceLink || PMob->m_Link || sublink) && PMob->PParty == nullptr)
     {
         FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PCurrentMob, m_mobList)
@@ -391,8 +378,8 @@ void CZoneEntities::FindPartyForMob(CBaseEntity* PEntity)
             // Check SUPERLINK first in cases that forceLink is enables with SUPERLINK. (Like BCNMs/Dynamis)
             // If no SUPERLINK then check if forceLink is enabled and the mob should force link.
             // Otherwise, mobs link by family or sublink as normal.
-            bool  match     = false;
-            int16 superlink = PMob->getMobMod(xi::MobMod::Superlink);
+            bool        match     = false;
+            const int16 superlink = PMob->getMobMod(xi::MobMod::Superlink);
             if (superlink)
             {
                 match = PCurrentMob->getMobMod(xi::MobMod::Superlink) == superlink;
@@ -432,8 +419,8 @@ void sendTransportEvent(CCharEntity* PChar, const xi::ZoneId prevZoneId, const s
 
         // Attempt to load the proper script
         PChar->eventPreparation->targetEntity = nullptr;
-        size_t deleteStart                    = PChar->eventPreparation->scriptFile.find("npcs/");
-        size_t deleteEnd                      = PChar->eventPreparation->scriptFile.find(".lua");
+        const size_t deleteStart              = PChar->eventPreparation->scriptFile.find("npcs/");
+        const size_t deleteEnd                = PChar->eventPreparation->scriptFile.find(".lua");
 
         if (deleteStart != std::string::npos && deleteEnd != std::string::npos)
         {
@@ -510,16 +497,6 @@ void CZoneEntities::WeatherChange(xi::Weather weather)
     {
         PCurrentChar->PLatentEffectContainer->CheckLatentsWeather(weather);
         PCurrentChar->PAI->EventHandler.triggerListener("WEATHER_CHANGE", CLuaBaseEntity(PCurrentChar), static_cast<int>(weather), element);
-    }
-}
-
-void CZoneEntities::MusicChange(xi::MusicSlot slotId, uint16 trackId)
-{
-    TracyZoneScoped;
-
-    FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PChar, m_charList)
-    {
-        PChar->pushPacket<GP_SERV_COMMAND_MUSIC>(slotId, trackId);
     }
 }
 
@@ -1107,13 +1084,13 @@ void CZoneEntities::SpawnPCs(CCharEntity* PChar)
 
     FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PMob, PChar->SpawnMOBList)
     {
-        CState* PState = PMob->PAI->GetCurrentState();
+        const CState* PState = PMob->PAI->GetCurrentState();
         if (!PState)
         {
             continue;
         }
 
-        CBaseEntity* PTarget = PState->target().resolve();
+        const CBaseEntity* PTarget = PState->target().resolve();
         if (PTarget && dynamic_cast<const CCharEntity*>(PTarget) != nullptr && PTarget->id != PChar->id)
         {
             scoreBonus[PTarget->id] += CHARACTER_SYNC_DISTANCE_SWAP_THRESHOLD;
@@ -1136,7 +1113,7 @@ void CZoneEntities::SpawnPCs(CCharEntity* PChar)
         }
 
         // Despawn character if it's currently spawned and is far away
-        float charDistance = distance(PChar->loc.p, PCurrentChar->loc.p);
+        const float charDistance = distance(PChar->loc.p, PCurrentChar->loc.p);
         if (charDistance >= CHARACTER_DESPAWN_DISTANCE)
         {
             toRemove.emplace_back(PCurrentChar);
@@ -1145,10 +1122,10 @@ void CZoneEntities::SpawnPCs(CCharEntity* PChar)
 
         // Total score is determined by the significance between the characters, adding any bonuses,
         // and then subtracting the distance to make characters further away less important.
-        float significanceScore = getSignificanceScore(PChar, PCurrentChar);
-        auto  bonusIter         = scoreBonus.find(PCurrentChar->id);
-        auto  bonus             = bonusIter == scoreBonus.end() ? 0 : bonusIter->second;
-        float totalScore        = significanceScore + bonus - charDistance + CHARACTER_SYNC_DISTANCE_SWAP_THRESHOLD;
+        const float significanceScore = getSignificanceScore(PChar, PCurrentChar);
+        const auto  bonusIter         = scoreBonus.find(PCurrentChar->id);
+        const auto  bonus             = bonusIter == scoreBonus.end() ? 0 : bonusIter->second;
+        const float totalScore        = significanceScore + bonus - charDistance + CHARACTER_SYNC_DISTANCE_SWAP_THRESHOLD;
 
         if (significanceScore < CHARACTER_SYNC_ALLI_SIGNIFICANCE)
         {
@@ -1183,19 +1160,19 @@ void CZoneEntities::SpawnPCs(CCharEntity* PChar)
                 return;
             }
 
-            float charDistance = distance(PChar->loc.p, PCurrentChar->loc.p);
+            const float charDistance = distance(PChar->loc.p, PCurrentChar->loc.p);
             if (charDistance > CHARACTER_SYNC_DISTANCE || !isWithinVerticalDistance(PChar, PCurrentChar))
             {
                 return;
             }
 
-            float significanceScore = getSignificanceScore(PChar, PCurrentChar);
+            const float significanceScore = getSignificanceScore(PChar, PCurrentChar);
 
             // Total score is determined by the significance between the characters, adding any bonuses,
             // and then subtracting the distance to make characters further away less important.
-            auto  bonusIter  = scoreBonus.find(PCurrentChar->id);
-            auto  bonus      = bonusIter == scoreBonus.end() ? 0 : bonusIter->second;
-            float totalScore = significanceScore + bonus - charDistance;
+            const auto  bonusIter  = scoreBonus.find(PCurrentChar->id);
+            const auto  bonus      = bonusIter == scoreBonus.end() ? 0 : bonusIter->second;
+            const float totalScore = significanceScore + bonus - charDistance;
 
             if (PChar->SpawnPCList.size() < CHARACTER_SYNC_LIMIT_MAX ||
                 (!spawnedCharacters.empty() && totalScore > spawnedCharacters.top().first))
@@ -1583,7 +1560,7 @@ void CZoneEntities::PushPacket(CBaseEntity* PEntity, GLOBAL_MESSAGE_TYPE message
                         if (isWithinDistance(PEntity->loc.p, PCurrentChar->loc.p, checkDistance) &&
                             (!PSourceChar || PSourceChar->m_moghouseID == PCurrentChar->m_moghouseID))
                         {
-                            uint16 packetType = packet->getType();
+                            const uint16 packetType = packet->getType();
                             if
                                 ((packetType == 0x00E && // Entity Update
                                 (packet->ref<uint8>(0x0A) != 0x20 ||
@@ -1794,7 +1771,7 @@ auto CZoneEntities::mobAggroCheck(CMobEntity* PMob, timer::time_point tick) -> T
 
         if (PCurrentMob != nullptr && PCurrentMob->isAlive() && PMob->allegiance != PCurrentMob->allegiance && isInHeightRange && isInRange)
         {
-            CMobController* PController = static_cast<CMobController*>(PCurrentMob->PAI->GetController());
+            const auto* PController = static_cast<CMobController*>(PCurrentMob->PAI->GetController());
             if (PController != nullptr && PController->CanAggroTarget(PMob))
             {
                 PCurrentMob->PAI->Engage(PMob->entityId());
@@ -2234,7 +2211,7 @@ auto CZoneEntities::ZoneServer(timer::time_point tick) -> Task<void>
             charTargIdIter = m_charTargIds.begin();
         }
 
-        std::size_t maxIterations = std::min<std::size_t>(m_charTargIds.size(), std::min<std::size_t>(10000U / m_charTargIds.size(), 20U));
+        const auto maxIterations = std::min<std::size_t>({ m_charTargIds.size(), 10000U / m_charTargIds.size(), 20U });
 
         for (std::size_t i = 0; i < maxIterations; i++)
         {
