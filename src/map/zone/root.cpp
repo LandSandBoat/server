@@ -35,6 +35,7 @@
 #include "roam_region.h"
 #include "spawn_handler.h"
 #include "utils/charutils.h"
+#include "utils/instanceutils.h"
 #include "utils/zoneutils.h"
 #include "zone/entities.h"
 #include "zone/instance.h"
@@ -93,6 +94,11 @@ ZoneRoot::ZoneRoot(Scheduler& scheduler, MapConfig config, const xi::ZoneId zone
     for (const auto& line : settings_.ZoneLines)
     {
         zoneLines_.push_back({ line });
+    }
+
+    if (!isInstanced())
+    {
+        liveZones_.emplace_back(std::make_unique<CZone>(scheduler_, config_, *this));
     }
 }
 
@@ -437,16 +443,15 @@ auto ZoneRoot::followWeather(const xi::weather::WeatherSchedule& schedule) -> Ta
     }
 }
 
-auto ZoneRoot::createZone() -> CZone*
-{
-    TracyZoneScoped;
-
-    return liveZones_.emplace_back(std::make_unique<CZone>(scheduler_, config_, *this)).get();
-}
-
 auto ZoneRoot::createInstance(const InstanceRecord& record) -> CInstance*
 {
     TracyZoneScoped;
+
+    if (!isInstanced())
+    {
+        ShowErrorFmt("Zone {} is not instanced, so it cannot have instance '{}'", getName(), record.Data.Name);
+        return nullptr;
+    }
 
     auto  instance  = std::make_unique<CInstance>(scheduler_, config_, *this, record);
     auto* PInstance = instance.get();

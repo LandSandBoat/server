@@ -133,6 +133,10 @@ void createInstance(ZoneRoot* PRoot, const InstanceRecord& record, CCharEntity* 
     TracyZoneScoped;
 
     auto* PInstance = PRoot->createInstance(record);
+    if (!PInstance)
+    {
+        return;
+    }
 
     zoneutils::InsertInstanceEntities(PInstance, record);
 

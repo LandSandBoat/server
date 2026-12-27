@@ -662,13 +662,7 @@ auto LoadMOBList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
 
 void CreateZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId)
 {
-    auto& root = roots[zoneId];
-
-    root = std::make_unique<ZoneRoot>(scheduler, config, zoneId, xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId).value_or(xi::data::ZoneSettings{}));
-    if (!root->isInstanced())
-    {
-        root->createZone();
-    }
+    roots[zoneId] = std::make_unique<ZoneRoot>(scheduler, config, zoneId, xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId).value_or(xi::data::ZoneSettings{}));
 }
 
 } // namespace

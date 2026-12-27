@@ -78,9 +78,8 @@ public:
     auto GetZoneLine(uint32 zoneLineID) -> ZoneLine*;
 
     // Live zones
-    auto createZone() -> CZone*;
-    auto createInstance(const InstanceRecord& record) -> CInstance*;
-    auto liveZone(RunId runId = RunId::None) const -> CZone*; // nullptr when that instance is gone
+    auto createInstance(const InstanceRecord& record) -> CInstance*; // nullptr for a normal zone
+    auto liveZone(RunId runId = RunId::None) const -> CZone*;        // nullptr when that instance is gone
     void ForEachLiveZone(FnRef<void(CZone*)> func) const;
     void enter(CCharEntity* PChar); // Adds a character to the live zone they belong in, or sends them to the exit
 
