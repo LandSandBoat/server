@@ -135,8 +135,7 @@ void GP_CLI_COMMAND_LOGIN::process(MapSession* PSession, CCharEntity* PChar) con
         luautils::OnZoneIn(PChar);
         luautils::OnGameIn(PChar, PChar->arrivedByZoning);
 
-        // Current zone could either be current zone or destination
-        CZone* currentZone = zoneutils::GetZone(PChar->getZone());
+        CZone* currentZone = PChar->loc.zone;
         if (currentZone == nullptr)
         {
             ShowWarning("GP_CLI_COMMAND_LOGIN: currentZone was null for Zone ID %d.", PChar->getZone());

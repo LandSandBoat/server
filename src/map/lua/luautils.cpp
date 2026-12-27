@@ -2662,7 +2662,7 @@ void OnZoneIn(CCharEntity* PChar)
 {
     TracyZoneScoped;
 
-    CZone* destinationZone = zoneutils::GetZone(PChar->getZone());
+    CZone* destinationZone = PChar->loc.zone;
     if (!destinationZone)
     {
         if (!PChar->inMogHouse())
