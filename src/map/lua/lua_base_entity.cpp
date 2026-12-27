@@ -311,7 +311,10 @@ void CLuaBaseEntity::messageText(CLuaBaseEntity* PLuaBaseEntity, uint16 messageI
     {
         PTarget->m_TargID       = m_PBaseEntity->targid;
         PTarget->loc.p.rotation = face;
-        PTarget->updatemask |= UPDATE_POS;
+        if (PTarget->loc.zone)
+        {
+            PTarget->loc.zone->UpdateEntityPacket(PTarget, ENTITY_UPDATE, UPDATE_POS);
+        }
     }
 
     if (auto player = dynamic_cast<CCharEntity*>(m_PBaseEntity))
