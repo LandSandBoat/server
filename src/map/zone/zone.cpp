@@ -59,29 +59,28 @@ CZone::CZone(Scheduler& scheduler, MapConfig config, ZoneRoot& root, const RunId
 , config_(config)
 , root_(root)
 , runId_(runId)
-, m_zoneMusic(root.music())
+, music_(root.music())
 , m_levelRestriction(root.getLevelRestriction())
-, m_zoneEntities(new CZoneEntities(scheduler_, config_, this))
-, m_CampaignHandler(new CCampaignHandler(this))
+, m_spawnHandler(std::make_unique<SpawnHandler>(this))
+, nominateManager_(std::make_unique<NominateManager>(*this))
+, m_CampaignHandler(std::make_unique<CCampaignHandler>(this))
+, m_zoneEntities(std::make_unique<CZoneEntities>(scheduler_, config_, this))
 {
     TracyZoneScoped;
 
-    m_spawnHandler   = std::make_unique<SpawnHandler>(this);
-    nominateManager_ = std::make_unique<NominateManager>(*this);
-
     if (m_CampaignHandler->m_PZone == nullptr)
     {
-        destroy(m_CampaignHandler);
+        m_CampaignHandler.reset();
     }
 
     if (root.hasBattlefields())
     {
-        m_BattlefieldHandler = new CBattlefieldHandler(this);
+        m_BattlefieldHandler = std::make_unique<CBattlefieldHandler>(this);
     }
 
     if (CanUseMisc(xi::ZoneMisc::Treasure))
     {
-        m_TreasurePool = new CTreasurePool(TreasurePoolType::Zone);
+        m_TreasurePool = std::make_unique<CTreasurePool>(TreasurePoolType::Zone);
     }
 }
 
@@ -89,14 +88,8 @@ CZone::~CZone()
 {
     TracyZoneScoped;
 
-    destroy(m_TreasurePool);
-    destroy(m_zoneEntities);
-    destroy(m_BattlefieldHandler);
-
-    if (m_CampaignHandler)
-    {
-        destroy(m_CampaignHandler);
-    }
+    // An entity still uses its zone and battlefield when it is deleted.
+    m_zoneEntities->clear();
 }
 
 auto CZone::root() const -> ZoneRoot&
@@ -181,12 +174,12 @@ auto CZone::nominateManager() const -> NominateManager&
 
 auto CZone::campaignHandler() const -> CCampaignHandler*
 {
-    return m_CampaignHandler;
+    return m_CampaignHandler.get();
 }
 
 auto CZone::battlefieldHandler() const -> CBattlefieldHandler*
 {
-    return m_BattlefieldHandler;
+    return m_BattlefieldHandler.get();
 }
 
 auto CZone::getName() const -> const std::string&
@@ -194,44 +187,9 @@ auto CZone::getName() const -> const std::string&
     return root_.getName();
 }
 
-auto CZone::GetSoloBattleMusic() const -> uint16
+auto CZone::music() -> xi::data::ZoneMusicData&
 {
-    return m_zoneMusic.m_bSongS;
-}
-
-auto CZone::GetPartyBattleMusic() const -> uint16
-{
-    return m_zoneMusic.m_bSongM;
-}
-
-auto CZone::GetBackgroundMusicDay() const -> uint16
-{
-    return m_zoneMusic.m_songDay;
-}
-
-auto CZone::GetBackgroundMusicNight() const -> uint16
-{
-    return m_zoneMusic.m_songNight;
-}
-
-void CZone::SetSoloBattleMusic(uint16 music)
-{
-    m_zoneMusic.m_bSongS = music;
-}
-
-void CZone::SetPartyBattleMusic(uint16 music)
-{
-    m_zoneMusic.m_bSongM = music;
-}
-
-void CZone::SetBackgroundMusicDay(uint16 music)
-{
-    m_zoneMusic.m_songDay = music;
-}
-
-void CZone::SetBackgroundMusicNight(uint16 music)
-{
-    m_zoneMusic.m_songNight = music;
+    return music_;
 }
 
 /**
@@ -658,7 +616,7 @@ void CZone::CharZoneIn(CCharEntity* PChar)
     // Zone-wide treasure pool takes precendence over all others
     if (m_TreasurePool && m_TreasurePool->getPoolType() == TreasurePoolType::Zone)
     {
-        PChar->PTreasurePool = m_TreasurePool;
+        PChar->PTreasurePool = m_TreasurePool.get();
         PChar->PTreasurePool->addMember(PChar);
     }
     else
@@ -843,8 +801,7 @@ void CZone::CharZoneOut(CCharEntity* PChar)
     // this prevents loot from staying in zone pool after the last player leaves the zone
     if (m_TreasurePool && m_TreasurePool->getPoolType() == TreasurePoolType::Zone && m_zoneEntities->CharListEmpty())
     {
-        destroy(m_TreasurePool);
-        m_TreasurePool = new CTreasurePool(TreasurePoolType::Zone);
+        m_TreasurePool = std::make_unique<CTreasurePool>(TreasurePoolType::Zone);
     }
 
     PChar->loc.zone = nullptr;
@@ -863,7 +820,7 @@ void CZone::CharZoneOut(CCharEntity* PChar)
 
 auto CZone::GetZoneEntities() const -> CZoneEntities*
 {
-    return m_zoneEntities;
+    return m_zoneEntities.get();
 }
 
 void CZone::CheckTriggerAreas()

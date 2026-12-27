@@ -59,14 +59,6 @@ class XiMesh;
 
 struct InstanceRecord;
 
-struct zoneMusic_t
-{
-    uint16 m_songDay;   // music (daytime)
-    uint16 m_songNight; // music (nighttime)
-    uint16 m_bSongS;    // battle music (solo)
-    uint16 m_bSongM;    // battle music (party)
-};
-
 // One for each zone ID: what every copy of the zone shares, and the copies that are live.
 // A normal zone has one live zone, from startup on. An instanced zone has one for each instance that is running.
 class ZoneRoot
@@ -86,7 +78,7 @@ public:
     auto GetTax() const -> uint16;
     auto getName() const -> const std::string&;
     auto getLevelRestriction() const -> uint8;
-    auto music() const -> const zoneMusic_t&;
+    auto music() const -> const xi::data::ZoneMusicData&;
     auto hasBattlefields() const -> bool;
     auto isInstanced() const -> bool;
     auto CanUseMisc(xi::ZoneMisc misc) const -> bool;
@@ -143,8 +135,9 @@ private:
     uint32        ip_{};
     uint16        tax_{};
     xi::ZoneMisc  misc_{};
-    zoneMusic_t   music_{};
     bool          hasBattlefields_{};
+
+    xi::data::ZoneMusicData music_{};
 
     zoneLineList_t zoneLines_;
 

@@ -118,7 +118,9 @@ CZoneEntities::CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone
     tickEntityScratch_.reserve(1024);
 }
 
-CZoneEntities::~CZoneEntities()
+CZoneEntities::~CZoneEntities() = default;
+
+void CZoneEntities::clear()
 {
     // Mobs that fight each other are on each other's enmity list. Clear every list before any mob is deleted.
     for (const auto* list : { &m_mobList, &m_petList, &m_trustList })
@@ -152,13 +154,17 @@ CZoneEntities::~CZoneEntities()
         destroy(npc.second);
     }
 
-    // destroying PChars in m_charList is handled via map_session (auto generated) destructor on cleanup.
-    m_charList.clear(); // Remove elements, do not call destructor.
-
     for (auto transport : m_TransportList)
     {
         destroy(transport.second);
     }
+
+    m_mobList.clear();
+    m_petList.clear();
+    m_trustList.clear();
+    m_npcList.clear();
+    m_TransportList.clear();
+    m_charList.clear(); // map_session destroys the characters
 }
 
 void CZoneEntities::HealAllMobs()

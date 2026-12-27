@@ -52,6 +52,8 @@ public:
     CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone);
     ~CZoneEntities();
 
+    void clear(); // Deletes every entity but the players
+
     DISALLOW_COPY_AND_MOVE(CZoneEntities);
 
     void HealAllMobs();
