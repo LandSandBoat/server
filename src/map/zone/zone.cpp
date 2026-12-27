@@ -25,13 +25,12 @@
 #include "common/settings.h"
 #include "common/timer.h"
 #include "common/utils.h"
-#include "common/vana_time.h"
 
 #include <algorithm>
 
 #include "battlefield.h"
 #include "enums/loot_recast.h"
-#include "ipc_client.h"
+#include "enums/msg_std.h"
 #include "latent_effect_container.h"
 #include "map_engine.h"
 #include "monstrosity.h"
@@ -357,7 +356,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
     if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::LevelRestriction))
     {
         // If the level restriction is already the same then no need to change it
-        CStatusEffect* statusEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction);
+        const CStatusEffect* statusEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction);
         if (statusEffect == nullptr || statusEffect->GetPower() == m_levelRestriction)
         {
             return;

@@ -29,7 +29,7 @@
 
 struct InstanceRecord;
 
-// A live zone of its own for the players on its list, with a time limit.
+// An instance: a live zone for the players on its list, with a time limit.
 class CInstance final : public CZone
 {
 public:
@@ -38,39 +38,43 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CInstance);
 
+    // Overrides of CZone
     auto instance() -> CInstance* override;
     auto admits(const CCharEntity* PChar) const -> bool override; // on the list
     auto isOver() const -> bool override;                         // failed or completed, and everyone has left
-
     void IncreaseZoneCounter(CCharEntity* PChar) override;
     auto ZoneServer(timer::time_point tick) -> Task<void> override;
 
+    // Entry in instances.yaml
+    auto instanceName() const -> const std::string&; // getName() is the name of the zone
+    auto scriptPath() const -> const std::string&;
+    auto entranceZone() const -> xi::ZoneId;
+    auto GetEntryLoc() const -> position_t;
+    auto overlay() const -> xi::ZoneOverlay;
+
+    // Players
     void RegisterChar(CCharEntity*);                           // Also takes them off the list of any other instance
     auto isWaitingFor(const CCharEntity* PChar) const -> bool; // Registered, but never entered
 
-    auto scriptPath() const -> const std::string&;
-    auto entranceZone() const -> xi::ZoneId;
+    // Progress
+    auto GetProgress() const -> uint32; // Tracks the progress through the current stage
+    void SetProgress(uint32 progress);
+    auto GetStage() const -> uint32; // Tracks the progress through the instance (eg. floor #)
+    void SetStage(uint32 stage);
 
-    auto instanceName() const -> const std::string&; // getName() is the name of the zone
-    auto GetEntryLoc() -> position_t;                // Get entry location
-    auto GetTimeLimit() -> timer::duration;          // Get instance time limit
-    auto GetLastTimeUpdate() -> timer::duration;     // Get last time a "Time Remaining:" message was displayed
-    auto GetProgress() const -> uint32;              // Tracks the progress through the current stage
-    auto GetStage() const -> uint32;                 // Tracks the progress through the instance (eg. floor #)
-    auto GetWipeTime() -> timer::duration;           // When everyone in it was dead or gone (elapsed since start), 0 when someone is alive
+    // Time
+    auto GetTimeLimit() const -> timer::duration;
+    void SetTimeLimit(timer::duration time);
+    auto GetLastTimeUpdate() const -> timer::duration; // When a "Time Remaining:" message was last displayed
+    void SetLastTimeUpdate(timer::duration time);
+    auto GetWipeTime() const -> timer::duration; // Time from the start until everyone was dead or gone, 0 while someone is alive
+    void SetWipeTime(timer::duration time);
 
-    void SetLastTimeUpdate(timer::duration time); // Set last time a "Time Remaining:" message was displayed
-    void SetTimeLimit(timer::duration time);      // Set instance time limit
-    void SetProgress(uint32 progress);            // Set progress through current stage
-    void SetStage(uint32 stage);                  // Set current stage (eg. floor #)
-    void SetWipeTime(timer::duration time);       // Set elapsed time when a wipe is detected
-
+    // Outcome
     void Fail();                    // Fails the instance (onInstanceFailure)
     auto Failed() const -> bool;    // Checks if instance is failed
     void Complete();                // Completes the instance (onInstanceComplete)
     auto Completed() const -> bool; // Checks if instance is completed
-
-    auto overlay() const -> xi::ZoneOverlay;
 
 private:
     enum class Status : uint8
@@ -93,5 +97,5 @@ private:
     uint32                 m_progress{ 0 };
     uint32                 m_stage{ 0 };
     Status                 status_{ Status::Running };
-    std::map<uint32, bool> hasEntered_; // by the id of each registered character
+    std::map<uint32, bool> hasEntered_; // every registered character, and whether they have been inside
 };

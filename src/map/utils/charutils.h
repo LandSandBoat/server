@@ -260,7 +260,7 @@ void RemoveAllEquipMods(CCharEntity* PChar);
 void ApplyAllEquipMods(CCharEntity* PChar);
 
 void ClearTempItems(CCharEntity* PChar);
-void RemoveBuffs(CCharEntity* PChar); // What a level cap or an instance takes. Signet, food and the like stay.
+void RemoveBuffs(CCharEntity* PChar); // Removes the buffs that end with a level cap or a new instance. Signet, food and the like stay.
 void LeaveParty(CCharEntity* PChar);
 void ReloadParty(CCharEntity* PChar);
 void RemoveSeekFlag(CCharEntity* PChar);
