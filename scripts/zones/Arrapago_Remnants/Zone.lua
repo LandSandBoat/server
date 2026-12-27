@@ -19,12 +19,6 @@ zoneObject.onInitialize = function(zone)
 end
 
 zoneObject.onInstanceZoneIn = function(player, instance)
-    if player:getInstance() == nil then
-        player:setPos(-579, -0.050, -100, 192, xi.zone.ALZADAAL_UNDERSEA_RUINS)
-
-        return
-    end
-
     local pos = player:getPos()
 
     if
@@ -32,9 +26,6 @@ zoneObject.onInstanceZoneIn = function(player, instance)
         pos.y == 0 and
         pos.z == 0
     then
-        local entrypos = instance:getEntryPos()
-
-        player:setPos(entrypos.x, entrypos.y, entrypos.z, entrypos.rot)
         player:startEvent(101)
     end
 end

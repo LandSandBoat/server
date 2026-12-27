@@ -90,6 +90,20 @@ describe('Instance rules', function()
         assert(player:getInstance() and player:getInstance():getLocalVar('test') == 1, 'The player is not back in the instance')
     end)
 
+    it('puts a returning player at the start', function()
+        local player   = enterRequiem()
+        local entryPos = assert(player:getInstance()):getEntryPos()
+        assert(player:getXPos() == entryPos.x and player:getZPos() == entryPos.z, 'Did not start at the entrance')
+
+        player:setPos(0, 0, 0, 0, xi.zone.CAEDARVA_MIRE)
+        xi.test.world:tick()
+        player.assert:inZone(xi.zone.CAEDARVA_MIRE)
+
+        player:setPos(0, 0, 0, 0, xi.zone.PERIQIA)
+        instances.arrive(player, xi.zone.PERIQIA)
+        assert(player:getXPos() == entryPos.x and player:getZPos() == entryPos.z, string.format('Came back at %f, %f', player:getXPos(), player:getZPos()))
+    end)
+
     it('sends a player who has no instance to the exit', function()
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.CAEDARVA_MIRE, level = 75 })
         player:setPos(0, 0, 0, 0, xi.zone.PERIQIA)
