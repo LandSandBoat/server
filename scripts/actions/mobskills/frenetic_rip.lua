@@ -7,10 +7,7 @@
 local mobskillObject = {}
 
 mobskillObject.onMobSkillCheck = function(target, mob, skill)
-    if
-        mob:getAnimationSub() == 4 and
-        mob:getSpecies() == xi.mobSpecies.HORNED_IMP
-    then
+    if mob:getAnimationSub() == 4 then
         return 1
     else
         return 0
