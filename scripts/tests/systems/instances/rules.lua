@@ -226,6 +226,19 @@ describe('Instance rules', function()
         assert(other:getZone():getLocalVar('test') == 0, 'The variable is set in another instance')
     end)
 
+    it('can do what a zone can', function()
+        local player   = enterRequiem()
+        local instance = assert(player:getInstance())
+        local npc      = assert(instance:insertDynamicEntity({ objtype = xi.objType.NPC, name = 'Rules_NPC' }))
+
+        assert(instance:queryEntitiesByName('DE_Rules_NPC')[1]:getID() == npc:getID(), 'The NPC was not found')
+        assert(instance:getID() == xi.zone.PERIQIA and instance:getName() == 'requiem', string.format('Got %s', instance:getName()))
+
+        player:getZone():setLocalVar('test', 1)
+        assert(instance:getLocalVar('test') == 1, 'The instance has its own variables')
+        assert(instance == player:getInstance(), 'The same instance is not equal to itself')
+    end)
+
     it('is not found by GetZone', function()
         enterRequiem()
         assert(not GetZone(xi.zone.PERIQIA), 'GetZone cannot know which instance is meant')

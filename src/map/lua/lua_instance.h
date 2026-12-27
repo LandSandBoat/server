@@ -23,17 +23,16 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/zone.h"
+#include "lua/lua_zone.h"
 
 #include <sol/forward.hpp>
 
 #include <string>
 
 class CBaseEntity;
-class CLuaBaseEntity;
-class CLuaZone;
 class CInstance;
 
-class CLuaInstance
+class CLuaInstance : public CLuaZone
 {
     CInstance* m_PLuaInstance;
 
@@ -47,13 +46,9 @@ public:
 
     friend auto operator<<(std::ostream& out, const CLuaInstance& instance) -> std::ostream&;
 
-    auto getName() -> const std::string&;
+    auto instanceName() -> const std::string&; // getName() in Lua
     auto getZone() -> CLuaZone;
     auto getEntranceZoneID() -> xi::ZoneId;
-    auto getChars() -> sol::table;
-    auto getMobs() -> sol::table;
-    auto getNpcs() -> sol::table;
-    auto getPets() -> sol::table;
     auto getTimeLimit() -> uint32;
     auto getEntryPos() -> sol::table;
     auto getLevelCap() -> uint8;
@@ -62,7 +57,6 @@ public:
     auto getWipeTime() -> uint32;
     auto getEntity(uint16 targid, const sol::object& filterObj) -> CBaseEntity*;
     auto getStage() -> uint32;
-    auto getLocalVar(const std::string& name) -> uint32;
 
     void setLevelCap(uint8 cap);
     void setLastTimeUpdate(uint32 seconds);
@@ -70,7 +64,6 @@ public:
     void setProgress(uint32 progress);
     void setWipeTime(uint32 seconds);
     void setStage(uint32 stage);
-    void setLocalVar(const std::string& name, uint32 value);
 
     void fail();
     auto failed() -> bool;
@@ -78,12 +71,6 @@ public:
     auto completed() -> bool;
 
     auto insertAlly(const std::string& name) -> CBaseEntity*;
-    auto insertDynamicEntity(sol::table table) -> CBaseEntity*;
-
-    auto operator==(const CLuaInstance& other) const -> bool
-    {
-        return this->m_PLuaInstance == other.m_PLuaInstance;
-    }
 
     static void Register();
 };
