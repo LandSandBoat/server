@@ -40,6 +40,7 @@
 #include "map/items/item.h"
 #include "map/items/transactions/player_trade.h"
 #include "map/lua/lua_base_entity.h"
+#include "map/packets/c2s/0x017_charreq2.h"
 #include "map/packets/c2s/0x01a_action.h"
 #include "map/packets/c2s/0x028_item_dump.h"
 #include "map/packets/c2s/0x029_item_move.h"
@@ -269,6 +270,28 @@ void CLuaClientEntityPairActions::changeTarget(CLuaBaseEntity* target) const
     actionPacket->UniqueNo  = target->getID();
     actionPacket->ActIndex  = target->getTargID();
     actionPacket->ActionID  = GP_CLI_COMMAND_ACTION_ACTIONID::ChangeTarget;
+
+    parent_->packets().sendBasicPacket(*packet);
+}
+
+/************************************************************************
+ *  Function: requestEntity()
+ *  Purpose : Emits packet to ask the server for an entity by its id.
+ *  Example : player.actions:requestEntity(mob)
+ *  Notes   :
+ ************************************************************************/
+
+void CLuaClientEntityPairActions::requestEntity(CLuaBaseEntity* target) const
+{
+    if (!target)
+    {
+        TestError("requestEntity: Invalid target");
+        return;
+    }
+
+    const auto packet = parent_->packets().createPacket<GP_CLI_COMMAND_CHARREQ2>();
+
+    packet->as<GP_CLI_COMMAND_CHARREQ2>()->UniqueNo2 = target->getID();
 
     parent_->packets().sendBasicPacket(*packet);
 }
@@ -1391,6 +1414,7 @@ void CLuaClientEntityPairActions::Register()
     SOL_REGISTER("useAbility", CLuaClientEntityPairActions::useAbility);
     SOL_REGISTER("useMonsterSkill", CLuaClientEntityPairActions::useMonsterSkill);
     SOL_REGISTER("changeTarget", CLuaClientEntityPairActions::changeTarget);
+    SOL_REGISTER("requestEntity", CLuaClientEntityPairActions::requestEntity);
     SOL_REGISTER("rangedAttack", CLuaClientEntityPairActions::rangedAttack);
     SOL_REGISTER("useItem", CLuaClientEntityPairActions::useItem);
     SOL_REGISTER("trigger", CLuaClientEntityPairActions::trigger);

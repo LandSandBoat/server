@@ -19,20 +19,6 @@
 ===========================================================================
 */
 
-#include "packets/s2c/0x057_weather.h"
-
-namespace
-{
-
-// Weather set by a GM has no roll, so it uses the shortest fade of most retail zones.
-constexpr uint16 kManualWeatherFade = 6;
-
-} // namespace
-
-// TODO:
-// It is necessary to divide the CZone class into basic and heirs. Already painted: Standard, Resident, Instance and Dynamis
-// Each of these zones has special behavior
-
 #include "zone/zone.h"
 
 #include "common/logging.h"
@@ -56,6 +42,7 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "status_effect_container.h"
 #include "treasure_pool.h"
 #include "zone/entities.h"
+#include "zone/instance.h"
 
 #include "entities/npc_entity.h"
 #include "entities/pet_entity.h"
@@ -65,13 +52,16 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/moduleutils.h"
+#include "utils/zoneutils.h"
 
-CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, const std::optional<xi::data::ZoneSettings>& settings)
+CZone::CZone(Scheduler& scheduler, MapConfig config, ZoneRoot& root, const RunId runId)
 : scheduler_(scheduler)
 , config_(config)
-, root_(scheduler, config, ZoneID, settings)
+, root_(root)
+, runId_(runId)
+, m_zoneMusic(root.music())
+, m_levelRestriction(root.getLevelRestriction())
 , m_zoneEntities(new CZoneEntities(scheduler_, config_, this))
-, m_zoneMusic(root_.music())
 , m_CampaignHandler(new CCampaignHandler(this))
 {
     TracyZoneScoped;
@@ -84,7 +74,7 @@ CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, co
         destroy(m_CampaignHandler);
     }
 
-    if (root_.hasBattlefields())
+    if (root.hasBattlefields())
     {
         m_BattlefieldHandler = new CBattlefieldHandler(this);
     }
@@ -107,13 +97,31 @@ CZone::~CZone()
     {
         destroy(m_CampaignHandler);
     }
-
-    m_triggerAreaList.clear();
 }
 
-auto CZone::root() -> ZoneRoot&
+auto CZone::root() const -> ZoneRoot&
 {
     return root_;
+}
+
+auto CZone::runId() const -> RunId
+{
+    return runId_;
+}
+
+auto CZone::instance() -> CInstance*
+{
+    return nullptr;
+}
+
+auto CZone::admits(const CCharEntity* PChar) const -> bool
+{
+    return true;
+}
+
+auto CZone::isOver() const -> bool
+{
+    return false;
 }
 
 auto CZone::GetID() const -> xi::ZoneId
@@ -138,7 +146,12 @@ auto CZone::GetContinentID() const -> xi::Continent
 
 auto CZone::getLevelRestriction() const -> uint8
 {
-    return root_.getLevelRestriction();
+    return m_levelRestriction;
+}
+
+void CZone::setLevelRestriction(const uint8 level)
+{
+    m_levelRestriction = level;
 }
 
 auto CZone::GetIP() const -> uint32
@@ -146,29 +159,14 @@ auto CZone::GetIP() const -> uint32
     return root_.GetIP();
 }
 
-auto CZone::GetPort() const -> uint16
-{
-    return root_.GetPort();
-}
-
 auto CZone::GetTax() const -> uint16
 {
     return root_.GetTax();
 }
 
-auto CZone::weather() -> WeatherContainer&
-{
-    return weather_;
-}
-
 auto CZone::weather() const -> const WeatherContainer&
 {
-    return weather_;
-}
-
-auto CZone::weatherPool() const -> xi::WeatherPool
-{
-    return root_.weatherPool();
+    return root_.weather();
 }
 
 auto CZone::spawnHandler() const -> SpawnHandler&
@@ -261,7 +259,6 @@ auto CZone::queryEntitiesByName(const std::string& pattern) -> const QueryByName
 
     std::vector<CBaseEntity*> entities;
 
-    // TODO: Make work for instances
     ForEachNpc(
         [&](CNpcEntity* PNpc)
         {
@@ -403,7 +400,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
     {
         // If the level restriction is already the same then no need to change it
         CStatusEffect* statusEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction);
-        if (statusEffect == nullptr || statusEffect->GetPower() == getLevelRestriction())
+        if (statusEffect == nullptr || statusEffect->GetPower() == m_levelRestriction)
         {
             return;
         }
@@ -411,7 +408,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::LevelRestriction);
     }
 
-    if (getLevelRestriction() != 0)
+    if (m_levelRestriction != 0)
     {
         // remove buffs in level cap zones as well (such as riverne sites)
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Dispelable, EffectNotice::Silent);
@@ -423,63 +420,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::SynthSupport, EffectNotice::Silent);
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Bloodpact, EffectNotice::Silent);
         PChar->StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::Reraise);
-        PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), getLevelRestriction(), 0s, 0s);
-    }
-}
-
-void CZone::SetWeather(const xi::Weather weather)
-{
-    TracyZoneScoped;
-
-    if (!magic_enum::enum_contains<xi::Weather>(weather))
-    {
-        ShowWarningFmt("Weather value ({}) invalid.", static_cast<uint16_t>(weather));
-        return;
-    }
-
-    if (weather_.current() == weather)
-    {
-        return;
-    }
-
-    applyWeather({
-        .startMinute = xi::weather::cycleMinute(earth_time::now()),
-        .weather     = weather,
-        .fade        = kManualWeatherFade,
-    });
-}
-
-void CZone::applyWeather(const xi::weather::WeatherChange& change)
-{
-    m_zoneEntities->WeatherChange(change.weather);
-    weather_.set(change);
-    m_zoneEntities->PushPacket(nullptr, CHAR_INZONE, std::make_unique<GP_SERV_COMMAND_WEATHER>(change.startMinute, change.weather, change.fade));
-}
-
-void CZone::StartWeather(const xi::weather::WeatherSchedule& schedule)
-{
-    TracyZoneScoped;
-
-    const auto minute = xi::weather::cycleMinute(earth_time::now());
-    weather_.set(schedule.before(minute));
-    applyWeather(schedule.at(minute));
-    luautils::OnZoneWeatherChange(GetID(), weather_.current());
-
-    scheduler_.postToMainThread(followWeather(schedule));
-}
-
-auto CZone::followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>
-{
-    while (!scheduler_.closeRequested())
-    {
-        co_await scheduler_.yieldFor(schedule.untilNext(earth_time::now()));
-
-        const auto& change = schedule.at(xi::weather::cycleMinute(earth_time::now()));
-        if (change != weather_.latest())
-        {
-            applyWeather(change);
-            luautils::OnZoneWeatherChange(GetID(), change.weather);
-        }
+        PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), m_levelRestriction, 0s, 0s);
     }
 }
 
@@ -531,7 +472,14 @@ void CZone::IncreaseZoneCounter(CCharEntity* PChar)
 
     m_zoneEntities->InsertPC(PChar);
 
-    PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::OnZonePathos, EffectNotice::Silent);
+    if (auto* PInstance = instance())
+    {
+        luautils::OnInstanceZoneIn(PChar, PInstance);
+    }
+    else
+    {
+        PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::OnZonePathos, EffectNotice::Silent);
+    }
 
     CharZoneIn(PChar);
 }
@@ -576,18 +524,16 @@ auto CZone::GetEntity(uint16 targid, uint8 filter) -> CBaseEntity*
     return m_zoneEntities->GetEntity(targid, filter);
 }
 
+auto CZone::GetEntityByID(const uint32 id) -> CBaseEntity*
+{
+    return m_zoneEntities->GetEntityByID(id);
+}
+
 /************************************************************************
  *                                                                       *
  *  Process the world's adjustments to time of day changing              *
  *                                                                       *
  ************************************************************************/
-
-void CZone::TOTDChange(vanadiel_time::TOTD TOTD)
-{
-    TracyZoneScoped;
-
-    luautils::OnTOTDChange(GetID(), TOTD);
-}
 
 void CZone::SavePlayTime()
 {
@@ -655,25 +601,11 @@ void CZone::ForEachChar(FnRef<void(CCharEntity*)> func)
     m_zoneEntities->ForEachChar(func);
 }
 
-void CZone::ForEachCharInstance(CBaseEntity* PEntity, FnRef<void(CCharEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachChar(func);
-}
-
 void CZone::ForEachMob(FnRef<void(CMobEntity*)> func)
 {
     TracyZoneScoped;
 
     m_zoneEntities->ForEachMob(func);
-}
-
-void CZone::ForEachMobInstance(CBaseEntity* PEntity, FnRef<void(CMobEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachMob(func);
 }
 
 void CZone::ForEachNpc(FnRef<void(CNpcEntity*)> func)
@@ -683,13 +615,6 @@ void CZone::ForEachNpc(FnRef<void(CNpcEntity*)> func)
     m_zoneEntities->ForEachNpc(func);
 }
 
-void CZone::ForEachNpcInstance(CBaseEntity* PEntity, FnRef<void(CNpcEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachNpc(func);
-}
-
 void CZone::ForEachTrust(FnRef<void(CTrustEntity*)> func)
 {
     TracyZoneScoped;
@@ -697,61 +622,11 @@ void CZone::ForEachTrust(FnRef<void(CTrustEntity*)> func)
     m_zoneEntities->ForEachTrust(func);
 }
 
-void CZone::ForEachTrustInstance(CBaseEntity* PEntity, FnRef<void(CTrustEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachTrust(func);
-}
-
 void CZone::ForEachPet(FnRef<void(CPetEntity*)> func)
 {
     TracyZoneScoped;
 
     m_zoneEntities->ForEachPet(func);
-}
-
-void CZone::ForEachPetInstance(CBaseEntity* PEntity, FnRef<void(CPetEntity*)> func)
-{
-    TracyZoneScoped;
-
-    ForEachPet(func);
-}
-
-void CZone::createZoneTimers()
-{
-    TracyZoneScoped;
-
-    // The first interval run is jittered, so spawn condition-based mobs now instead of up to an interval late.
-    spawnHandler().Tick(timer::now());
-
-    // We'll manually tick while testing, don't install the timers.
-    if (config_.isTestServer)
-    {
-        return;
-    }
-
-    spawnHandlerTimerToken_ = scheduler_.intervalOnMainThread(
-        kSpawnHandlerInterval,
-        [this]() -> Task<void>
-        {
-            this->spawnHandler().Tick(timer::now());
-            co_return;
-        });
-
-    zoneTimerToken_ = scheduler_.intervalOnMainThread(
-        kLogicUpdateInterval,
-        [this]() -> Task<void>
-        {
-            co_await this->ZoneServer(timer::now());
-        });
-
-    zoneTimerTriggerAreasToken_ = scheduler_.intervalOnMainThread(
-        kTriggerAreaInterval,
-        [this]() -> Task<void>
-        {
-            co_await this->CheckTriggerAreas();
-        });
 }
 
 void CZone::CharZoneIn(CCharEntity* PChar)
@@ -802,7 +677,6 @@ void CZone::CharZoneIn(CCharEntity* PChar)
     if (!((GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown))
     {
         charutils::ClearTempItems(PChar);
-        PChar->PInstance = nullptr;
     }
 
     if (m_BattlefieldHandler)
@@ -987,12 +861,12 @@ void CZone::CharZoneOut(CCharEntity* PChar)
     charutils::WriteHistory(PChar);
 }
 
-auto CZone::GetZoneEntities() -> CZoneEntities*
+auto CZone::GetZoneEntities() const -> CZoneEntities*
 {
     return m_zoneEntities;
 }
 
-auto CZone::CheckTriggerAreas() -> Task<void>
+void CZone::CheckTriggerAreas()
 {
     TracyZoneScoped;
 
@@ -1028,6 +902,4 @@ auto CZone::CheckTriggerAreas() -> Task<void>
                 }
             }
         });
-
-    co_return;
 }

@@ -62,7 +62,7 @@ public:
     auto getWipeTime() -> uint32;
     auto getEntity(uint16 targid, const sol::object& filterObj) -> CBaseEntity*;
     auto getStage() -> uint32;
-    auto getLocalVar(const std::string& name) -> uint64_t;
+    auto getLocalVar(const std::string& name) -> uint32;
 
     void setLevelCap(uint8 cap);
     void setLastTimeUpdate(uint32 seconds);
@@ -70,7 +70,7 @@ public:
     void setProgress(uint32 progress);
     void setWipeTime(uint32 seconds);
     void setStage(uint32 stage);
-    void setLocalVar(const std::string& name, uint64_t value);
+    void setLocalVar(const std::string& name, uint32 value);
 
     void fail();
     auto failed() -> bool;

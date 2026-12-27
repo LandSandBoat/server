@@ -42,6 +42,7 @@ public:
     void useAbility(CLuaBaseEntity* target, xi::JobAbility abilityId) const;
     void useMonsterSkill(CLuaBaseEntity* target, uint16 datSkillId) const;
     void changeTarget(CLuaBaseEntity* target) const;
+    void requestEntity(CLuaBaseEntity* target) const;
     void rangedAttack(CLuaBaseEntity* target) const;
     void useItem(CLuaBaseEntity* target, uint8 slotId, sol::optional<uint8> storageId) const;
     void trigger(CLuaBaseEntity* target, sol::optional<sol::table> expectedEvent = sol::nullopt) const;

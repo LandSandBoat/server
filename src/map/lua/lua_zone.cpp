@@ -296,7 +296,7 @@ auto CLuaZone::isNavigablePoint(const sol::table& point) -> bool
 
 auto CLuaZone::insertDynamicEntity(sol::table table) -> CBaseEntity*
 {
-    return luautils::GenerateDynamicEntity(m_pLuaZone, nullptr, std::move(table));
+    return luautils::GenerateDynamicEntity(m_pLuaZone, std::move(table));
 }
 
 /************************************************************************

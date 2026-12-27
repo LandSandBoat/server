@@ -69,7 +69,7 @@ auto CLuaClientEntityPairEntities::get(const sol::object& entityQuery) const -> 
         {
             auto entityName = entityQuery.as<std::string>();
 
-            CZone* zone = zoneutils::GetZone(parent_->getZoneID());
+            CZone* zone = parent_->testChar()->entity()->loc.zone;
 
             if (!zone)
             {

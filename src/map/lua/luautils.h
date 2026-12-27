@@ -108,7 +108,6 @@ class CItemFurnishing;
 class CInstance;
 class CWeaponSkill;
 class CZone;
-class CZoneInstance;
 
 class CLuaAbility;
 class CLuaAction;
@@ -399,7 +398,8 @@ void OnGameIn(CCharEntity* PChar, bool zoning);
 void OnZoneIn(CCharEntity* PChar);
 void OnZoneOut(CCharEntity* PChar);
 void AfterZoneIn(CBaseEntity* PChar);
-void OnZoneInitialize(xi::ZoneId ZoneID);
+void LoadZoneScript(const std::string& zoneName);
+void OnZoneInitialize(CZone* PZone); // triggers for each live zone, instances too
 void OnZoneTick(CZone* PZone);
 
 void OnTriggerAreaEnter(CCharEntity* PChar, const std::unique_ptr<ITriggerArea>& PTriggerArea); // when player enters a trigger area in a zone
@@ -514,12 +514,12 @@ auto OnCanUseSpell(CBattleEntity* PChar, CSpell* Spell) -> bool; // triggers whe
 auto GetCachedInstanceScript(xi::ZoneId zoneId, const std::string& name) -> sol::table;
 
 void OnInstanceZoneIn(CCharEntity* PChar, CInstance* PInstance);
-void AfterInstanceRegister(CBaseEntity* PChar);                           // triggers after a character is registered and zoned into an instance (the first time)
-auto OnInstanceLoadFailed(CZone* PZone) -> xi::ZoneId;                    // triggers when an instance load is failed (ie. instance no longer exists)
-void OnInstanceTimeUpdate(CInstance* PInstance, uint32 seconds);          // triggers every second for an instance, with the elapsed seconds
-void OnInstanceFailure(CInstance* PInstance);                             // triggers when an instance is failed
-void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance); // triggers when an instance is created (per character - waiting outside for entry)
-void OnInstanceCreated(CInstance* PInstance);                             // triggers when an instance is created (instance setup)
+void AfterInstanceRegister(CBaseEntity* PChar);                              // triggers after a character is registered and zoned into an instance (the first time)
+auto OnInstanceLoadFailed(const std::string& zoneName) -> Maybe<xi::ZoneId>; // the zone to send a player to whose instance is gone
+void OnInstanceTimeUpdate(CInstance* PInstance, uint32 seconds);             // triggers every second for an instance, with the elapsed seconds
+void OnInstanceFailure(CInstance* PInstance);                                // triggers when an instance is failed
+void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance);    // triggers when an instance is created (per character - waiting outside for entry)
+void OnInstanceCreated(CInstance* PInstance);                                // triggers when an instance is created (instance setup)
 void OnInstanceProgressUpdate(CInstance* PInstance);
 void OnInstanceComplete(CInstance* PInstance);
 
@@ -572,7 +572,7 @@ void HandleCustomMenu(CCharEntity* PChar, const std::string& selection);
 auto GetItemIDByName(const std::string& name) -> uint16;
 auto SendItemToDeliveryBox(const std::string& playerName, uint16 itemId, uint32 quantity, const std::string& senderText) -> SendToDBoxReturnCode;
 
-auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table) -> CBaseEntity*;
+auto GenerateDynamicEntity(CZone* PZone, sol::table table) -> CBaseEntity*;
 
 // Fishing Contest
 auto GetFishingContest() -> sol::table;

@@ -131,6 +131,7 @@ public:
     auto CanSeeTarget(const position_t& targetPoint) -> bool;
 
     auto GetEntity(uint16 targid, uint8 filter = -1) const -> CBaseEntity*;
+    auto instance() const -> CInstance*; // the instance it is in, nullptr when it is in none
     void SendZoneUpdate();
 
     void ResetLocalVars();
@@ -183,7 +184,6 @@ public:
 
     std::unique_ptr<CAIContainer> PAI;          // AI container
     CBattlefield*                 PBattlefield; // pointer to battlefield (if in one)
-    CInstance*                    PInstance;
 
     timer::time_point m_nextUpdateTimer; // next time the entity should push an update packet
 

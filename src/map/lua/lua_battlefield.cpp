@@ -266,7 +266,7 @@ auto CLuaBattlefield::insertEntity(uint16 targid, bool inBattlefield) -> CBaseEn
 
 auto CLuaBattlefield::insertAlly(const std::string& name) -> CBaseEntity*
 {
-    auto* PAlly = mobutils::InstantiateAlly(m_PLuaBattlefield->GetZoneID(), name);
+    auto* PAlly = mobutils::InstantiateAlly(m_PLuaBattlefield->GetZone(), name);
     if (PAlly)
     {
         m_PLuaBattlefield->InsertEntity(PAlly, true, CONDITION_NONE, true);

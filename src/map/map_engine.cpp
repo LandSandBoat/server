@@ -477,11 +477,6 @@ auto MapEngine::statistics() const -> MapStatistics&
     return *mapStatistics_;
 }
 
-auto MapEngine::zones() const -> std::map<xi::ZoneId, CZone*>&
-{
-    return g_PZoneList;
-}
-
 auto MapEngine::scheduler() -> Scheduler&
 {
     return scheduler_;

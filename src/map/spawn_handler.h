@@ -80,7 +80,7 @@ private:
     CZone* zone_;
 
     timer::duration                                spawnWindow_{ kSpawnHandlerWindow };
-    FlatHashMap<uint64, PendingRespawn>            pendingRespawns_;     // Non-slotted mobs: respawn key -> respawn info
+    FlatHashMap<uint32, PendingRespawn>            pendingRespawns_;     // Non-slotted mobs: mob id -> respawn info
     FlatHashMap<SpawnSlot*, PendingSlotRespawn>    pendingSlotRespawns_; // Slotted mobs: slot pointer -> respawn info
     std::map<uint32_t, std::unique_ptr<SpawnSlot>> spawnSlots_;          // Owns this zone's spawn slots, keyed by slot id
 };

@@ -43,6 +43,10 @@ describe('Requiem', function()
 
         local level = GetMobByID(ID.mob.PUTRID_IMMORTAL_GUARD, instance):getMainLvl()
         assert(level <= 75, string.format('The guard is level %d', level))
+
+        -- The level restriction of the zone is applied four seconds after the zone-in.
+        xi.test.world:skipTime(5)
+        assert(player:getMainLvl() == 70, string.format('The player is level %d', player:getMainLvl()))
     end)
 
     it('lets the player leave through the Rune of Release after eighteen kills', function()

@@ -25,6 +25,7 @@
 #include "common/timer.h"
 
 #include "entities/npc_entity.h"
+#include "entities/pet_entity.h"
 #include "lua_base_entity.h"
 #include "lua_zone.h"
 #include "luautils.h"
@@ -42,12 +43,12 @@ CLuaInstance::CLuaInstance(CInstance* PInstance)
 
 auto CLuaInstance::getName() -> const std::string&
 {
-    return m_PLuaInstance->GetName();
+    return m_PLuaInstance->instanceName();
 }
 
 auto CLuaInstance::getZone() -> CLuaZone
 {
-    return CLuaZone(m_PLuaInstance->GetZone());
+    return CLuaZone(m_PLuaInstance);
 }
 
 auto CLuaInstance::getEntranceZoneID() -> xi::ZoneId
@@ -123,7 +124,7 @@ auto CLuaInstance::getEntryPos() -> sol::table
 
 auto CLuaInstance::getLevelCap() -> uint8
 {
-    return m_PLuaInstance->GetLevelCap();
+    return m_PLuaInstance->getLevelRestriction();
 }
 
 auto CLuaInstance::getLastTimeUpdate() -> uint32
@@ -157,14 +158,14 @@ auto CLuaInstance::getStage() -> uint32
     return m_PLuaInstance->GetStage();
 }
 
-auto CLuaInstance::getLocalVar(const std::string& name) -> uint64_t
+auto CLuaInstance::getLocalVar(const std::string& name) -> uint32
 {
-    return m_PLuaInstance->GetLocalVar(name);
+    return m_PLuaInstance->GetLocalVar(name.c_str());
 }
 
 void CLuaInstance::setLevelCap(uint8 cap)
 {
-    m_PLuaInstance->SetLevelCap(cap);
+    m_PLuaInstance->setLevelRestriction(cap);
 }
 
 void CLuaInstance::setLastTimeUpdate(uint32 seconds)
@@ -192,9 +193,9 @@ void CLuaInstance::setStage(uint32 stage)
     m_PLuaInstance->SetStage(stage);
 }
 
-void CLuaInstance::setLocalVar(const std::string& name, uint64_t value)
+void CLuaInstance::setLocalVar(const std::string& name, uint32 value)
 {
-    m_PLuaInstance->SetLocalVar(name, value);
+    m_PLuaInstance->SetLocalVar(name.c_str(), value);
 }
 
 void CLuaInstance::fail()
@@ -219,12 +220,12 @@ auto CLuaInstance::completed() -> bool
 
 auto CLuaInstance::insertAlly(const std::string& name) -> CBaseEntity*
 {
-    return mobutils::InstantiateAlly(m_PLuaInstance->GetZone()->GetID(), name, m_PLuaInstance);
+    return mobutils::InstantiateAlly(m_PLuaInstance, name);
 }
 
 auto CLuaInstance::insertDynamicEntity(sol::table table) -> CBaseEntity*
 {
-    return luautils::GenerateDynamicEntity(m_PLuaInstance->GetZone(), m_PLuaInstance, std::move(table));
+    return luautils::GenerateDynamicEntity(m_PLuaInstance, std::move(table));
 }
 
 //==========================================================//
@@ -269,7 +270,7 @@ auto operator<<(std::ostream& os, const CLuaInstance& instance) -> std::ostream&
     {
         if (instance.m_PLuaInstance)
         {
-            return instance.m_PLuaInstance->GetName();
+            return instance.m_PLuaInstance->instanceName();
         }
 
         return std::string("nullptr");

@@ -44,12 +44,7 @@ auto resolveByUniqueNo(const CCharEntity* PChar, const uint32 uniqueNo) -> CBase
         return nullptr;
     }
 
-    if (auto* PEntity = PChar->loc.zone->GetEntity(uniqueNo & 0xFFF); PEntity && PEntity->id == uniqueNo)
-    {
-        return PEntity;
-    }
-
-    return PChar->loc.zone->GetCharByID(uniqueNo);
+    return PChar->loc.zone->GetEntityByID(uniqueNo);
 }
 
 } // namespace

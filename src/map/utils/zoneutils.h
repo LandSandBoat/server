@@ -76,17 +76,18 @@ auto GetCurrentContinent(xi::ZoneId zoneId) -> xi::Continent;
 
 auto GetWeatherElement(xi::Weather weather) -> int;
 
-auto GetZone(xi::ZoneId zoneId) -> CZone*;
-auto GetInstanceByRunId(xi::ZoneId zoneId, uint32 runId) -> CInstance*; // the live instance of a run, or nullptr if that run has ended
-auto GetEntity(uint32 id, uint8 filter = -1) -> CBaseEntity*;
+auto GetZoneRoot(xi::ZoneId zoneId) -> ZoneRoot*;                        // the place
+auto GetZone(xi::ZoneId zoneId) -> CZone*;                               // the live zone, nullptr for an instanced one: ask an entity for its zone
+auto ActIndexOf(uint32 id) -> uint16;                                    // not for players
+auto GetEntity(uint32 id, uint8 filter = -1) -> CBaseEntity*;            // finds no players and nothing in an instance, see CZone::GetEntityByID
 auto GetNpcByName(CZone* PZone, const std::string& name) -> CNpcEntity*; // the zone's first NPC with that script name, or nullptr
 auto GetCharByName(const std::string& name) -> CCharEntity*;
-auto GetCharFromWorld(uint32 charId, uint16 targId) -> CCharEntity*;  // returns pointer to character by id and target id
-auto GetChar(uint32 charId) -> CCharEntity*;                          // returns pointer to character by id
-auto GetCharToUpdate(uint32 primary, uint32 ternary) -> CCharEntity*; // returns pointer to preferred char to update for party changes
+auto GetCharFromWorld(uint32 charId, uint16 targId) -> CCharEntity*; // returns pointer to character by id and target id
+auto GetChar(uint32 charId) -> CCharEntity*;                         // returns pointer to character by id
 auto GetZonesAssignedToThisProcess(IPP mapIPP) -> std::vector<xi::ZoneId>;
 auto IsZoneAssignedToThisProcess(IPP mapIPP, xi::ZoneId zoneId) -> bool;
-void ForEachZone(FnRef<void(CZone*)> func);
+void ForEachZoneRoot(FnRef<void(ZoneRoot*)> func);
+void ForEachZone(FnRef<void(CZone*)> func); // every live zone, instances too
 void ForEachZone(const std::vector<xi::ZoneId>& zoneIds, FnRef<void(CZone*)> func);
 auto GetZoneIPP(xi::ZoneId zoneId) -> uint64;                      // returns IPP for zone ID
 auto CanZoneUseMisc(xi::ZoneId zoneId, xi::ZoneMisc misc) -> bool; // DB-backed misc check; works for zones on other processes

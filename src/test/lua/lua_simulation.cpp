@@ -81,10 +81,11 @@ auto durationToVanaTime = [](const uint8 vanaHour, const uint8 vanaMinute) -> ea
     return std::chrono::duration_cast<earth_time::duration>(vanaTarget - vanaNow);
 };
 
-// Players in an instanced zone belong to its instances, so the zone itself looks empty.
-auto needsTick(CZone* PZone) -> bool
+// An instance can run out of time with nobody in it.
+auto needsTick(const ZoneRoot* PRoot) -> bool
 {
-    return !PZone->GetZoneEntities()->CharListEmpty() || (PZone->GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown;
+    const auto* PZone = PRoot->liveZone();
+    return !PZone || !PZone->GetZoneEntities()->CharListEmpty();
 }
 
 } // namespace
@@ -445,10 +446,10 @@ void CLuaSimulation::seed() const
 
 void CLuaSimulation::resetWeather() const
 {
-    zoneutils::ForEachZone(
-        [](CZone* PZone)
+    zoneutils::ForEachZoneRoot(
+        [](ZoneRoot* PRoot)
         {
-            PZone->SetWeather(xi::Weather::None);
+            PRoot->SetWeather(xi::Weather::None);
         });
 }
 
@@ -532,14 +533,15 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             // Generic zone tick. Advances all AIs etc.
             timer::add_offset(kLogicUpdateInterval);
             const auto timePoint = timer::now() + 1ms;
-            for (auto* PZone : g_PZoneList | std::views::values)
-            {
-                if (needsTick(PZone))
+            zoneutils::ForEachZoneRoot(
+                [&](ZoneRoot* PRoot)
                 {
-                    // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
-                    engine_->scheduler().blockOnMainThread(PZone->ZoneServer(timePoint));
-                }
-            }
+                    if (needsTick(PRoot))
+                    {
+                        // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
+                        engine_->scheduler().blockOnMainThread(PRoot->ZoneServer(timePoint));
+                    }
+                });
         }
         break;
         case TickType::TriggerAreas:
@@ -547,18 +549,19 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             // Check trigger areas and start associated events, if any.
             timer::add_offset(kTriggerAreaInterval);
             const auto timePoint = timer::now() + 1ms;
-            for (auto* PZone : g_PZoneList | std::views::values)
-            {
-                if (needsTick(PZone))
+            zoneutils::ForEachZoneRoot(
+                [&](ZoneRoot* PRoot)
                 {
-                    // CheckTriggerAreas _only_ adds a trigger area to the player list.
-                    // ZoneServer processes the actual events.
+                    if (needsTick(PRoot))
+                    {
+                        // CheckTriggerAreas _only_ adds a trigger area to the player list.
+                        // ZoneServer processes the actual events.
+                        PRoot->CheckTriggerAreas();
 
-                    // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
-                    engine_->scheduler().blockOnMainThread(PZone->CheckTriggerAreas());
-                    engine_->scheduler().blockOnMainThread(PZone->ZoneServer(timePoint));
-                }
-            }
+                        // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
+                        engine_->scheduler().blockOnMainThread(PRoot->ZoneServer(timePoint));
+                    }
+                });
         }
         break;
         case TickType::TimeServer:
@@ -574,27 +577,25 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
         {
             // Find the furthest point that will tick effects in all currently loaded zones.
             auto maxEffectCheckTime = timer::time_point::min();
-            for (auto* PZone : g_PZoneList | std::views::values)
-            {
-                auto effectCheckTime = PZone->GetZoneEntities()->GetEffectCheckTime();
-                if (effectCheckTime > maxEffectCheckTime)
+            zoneutils::ForEachZone(
+                [&](CZone* PZone)
                 {
-                    maxEffectCheckTime = effectCheckTime;
-                }
-            }
+                    maxEffectCheckTime = std::max(maxEffectCheckTime, PZone->GetZoneEntities()->GetEffectCheckTime());
+                });
 
             const auto effectDuration = std::chrono::duration_cast<std::chrono::milliseconds>(maxEffectCheckTime - timer::now());
             timer::add_offset(std::max(effectDuration, kLogicUpdateInterval) + 1ms);
 
             const auto timePoint = timer::now();
-            for (auto* PZone : g_PZoneList | std::views::values)
-            {
-                if (!PZone->GetZoneEntities()->CharListEmpty())
+            zoneutils::ForEachZoneRoot(
+                [&](ZoneRoot* PRoot)
                 {
-                    // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
-                    engine_->scheduler().blockOnMainThread(PZone->GetZoneEntities()->ZoneServer(timePoint));
-                }
-            }
+                    if (needsTick(PRoot))
+                    {
+                        // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
+                        engine_->scheduler().blockOnMainThread(PRoot->ZoneServer(timePoint));
+                    }
+                });
         }
         break;
         case TickType::JSTHourly:
@@ -642,10 +643,11 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             // Tick spawn handlers for all zones
             timer::add_offset(kSpawnHandlerInterval);
             const auto timePoint = timer::now();
-            for (const auto* PZone : g_PZoneList | std::views::values)
-            {
-                PZone->spawnHandler().Tick(timePoint);
-            }
+            zoneutils::ForEachZoneRoot(
+                [&](ZoneRoot* PRoot)
+                {
+                    PRoot->RespawnMobs(timePoint);
+                });
         }
         break;
     }
