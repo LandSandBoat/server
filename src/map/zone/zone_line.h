@@ -22,38 +22,13 @@
 #pragma once
 
 #include <common/cbasetypes.h>
-#include <common/mmo.h>
 
-#include "data/enums/zone.h"
+#include "data/datasets/zones/settings/dataset.h"
 
-#include <list>
-
-/************************************************************************
- *                                                                       *
- *  zoneLine - unique identifier of a path from one point in a zone to   *
- *  another point in another zone. The departure area is the area,       *
- *  storing zoneLineID data. Arrival area and exact destination area     *
- *  defined in the structure.                                            *
- *                                                                       *
- ************************************************************************/
-
-struct zoneLine_t
+// A path from a box in one zone to a box in another, as listed in zone.yaml.
+struct ZoneLine : xi::data::ZoneLineData
 {
-    uint32 zoneLineId{}; // 4 characters name such as 'z7b0'.
+    uint8 spawnSlot{}; // cycles 0-7
 
-    // Where you zone from
-    xi::ZoneId originZoneId{};
-    position_t originPos; // Center of the zoneline box.
-
-    // Where you end up at
-    xi::ZoneId destinationZoneId{};
-    position_t destinationPos;      // Center of the zoneline box
-    float      destinationScaleX{}; // Box dimensions
-    float      destinationScaleZ{}; // Box dimensions
-
-    // Spawn slot cycling (0-7)
-    uint8 m_spawnSlot = 0;
-    auto  nextSpawnPosition() -> position_t;
+    auto nextSpawnPosition() -> position_t;
 };
-
-using zoneLineList_t = std::list<zoneLine_t>;

@@ -311,7 +311,7 @@ void InitializeWeather()
 
     for (const auto& root : roots | std::views::values)
     {
-        if (const auto schedule = weatherSchedules.find(root->weatherPool()); schedule != weatherSchedules.end())
+        if (const auto schedule = weatherSchedules.find(root->settings().Weather); schedule != weatherSchedules.end())
         {
             root->StartWeather(schedule->second);
         }
@@ -664,7 +664,7 @@ void CreateZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId)
 {
     auto& root = roots[zoneId];
 
-    root = std::make_unique<ZoneRoot>(scheduler, config, zoneId, xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId));
+    root = std::make_unique<ZoneRoot>(scheduler, config, zoneId, xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId).value_or(xi::data::ZoneSettings{}));
     if (!root->isInstanced())
     {
         root->createZone();
