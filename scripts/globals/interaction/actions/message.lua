@@ -8,7 +8,7 @@ require('scripts/globals/interaction/actions/action')
 ---@field id integer
 ---@field npcId integer?
 ---@field options integer[]
----@field face integer?
+---@field face (integer|boolean)?
 Message = Action:new(Action.Type.Message)
 
 ---@enum Message.type
@@ -48,6 +48,9 @@ function Message:perform(player, targetEntity)
     return self.returnValue
 end
 
+---@param direction integer|boolean
+---@return TMessage
 function Message:face(direction)
     self.face = direction
+    return self
 end
