@@ -29,6 +29,7 @@ local function parseActionShorthand(actionDef)
         if actionDef.face ~= nil then
             message:face(actionDef.face)
         end
+
         return message
     end
 
