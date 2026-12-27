@@ -100,7 +100,7 @@
 #include "universal_container.h"
 #include "utils/dataset_loader.h"
 #include "weapon_skill.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "entities/automaton_entity.h"
 #include "entities/char_entity.h"

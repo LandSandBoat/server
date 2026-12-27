@@ -60,7 +60,7 @@
 #include "packets/pet_sync.h"
 #include "packets/s2c/0x0ac_command_data.h"
 #include "packets/s2c/0x119_abil_recast.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

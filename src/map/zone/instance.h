@@ -22,7 +22,7 @@
 #pragma once
 
 #include "data/enums/zone_overlay.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
 #include <common/macros.h>
 
 #include <common/types/hash_map.h>

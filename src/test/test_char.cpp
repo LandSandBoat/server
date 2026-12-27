@@ -25,7 +25,7 @@
 #include "login/login_helpers.h"
 #include "map/entities/base_entity.h"
 #include "map/entities/char_entity.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <algorithm>
 #include <array>

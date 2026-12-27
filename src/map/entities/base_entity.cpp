@@ -28,11 +28,11 @@
 #include "ai/ai_container.h"
 
 #include "battlefield.h"
-#include "instance.h"
 #include "lua/luautils.h"
 #include "utils/zoneutils.h"
 #include "ximesh/ximesh.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 #include "zone_instance.h"
 
 CBaseEntity::CBaseEntity()

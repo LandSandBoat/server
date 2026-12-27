@@ -31,7 +31,7 @@
 
 #include "ximesh/ximesh.h"
 #include <map/navmesh/navmesh.h>
-#include <map/zone.h>
+#include <map/zone/zone.h>
 
 namespace pathfind
 {

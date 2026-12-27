@@ -32,7 +32,7 @@
 #include "packets/s2c/0x01d_item_same.h"
 #include "packets/s2c/0x020_item_attr.h"
 #include "packets/s2c/0x0fa_myroom_operation.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

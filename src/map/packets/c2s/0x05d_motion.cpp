@@ -29,7 +29,7 @@
 #include "packets/c2s/validation.h"
 #include "packets/s2c/0x029_battle_message.h"
 #include "packets/s2c/0x05a_motionmes.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

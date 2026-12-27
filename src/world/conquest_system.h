@@ -25,7 +25,7 @@
 #include "world_engine.h"
 
 #include "map/conquest_system.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 
 //
 // Conquest System on the world server.

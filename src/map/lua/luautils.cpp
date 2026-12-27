@@ -93,7 +93,6 @@
 #include "data/enums/msg_basic.h"
 #include "data/loader.h"
 #include "fishingcontest.h"
-#include "instance.h"
 #include "ipc_client.h"
 #include "items/item_furnishing.h"
 #include "items/transactions/npc_trade.h"
@@ -110,8 +109,9 @@
 #include "transports/elevator_handler.h"
 #include "transports/ship_handler.h"
 #include "weapon_skill.h"
-#include "zone.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 #include <common/types/hash_map.h>
 

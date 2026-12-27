@@ -22,9 +22,9 @@
 #include "entity_id.h"
 
 #include "base_entity.h"
-#include "instance.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 EntityId::EntityId(const CBaseEntity* PEntity)
 {

@@ -30,7 +30,7 @@
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
 #include "status_effect_container.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

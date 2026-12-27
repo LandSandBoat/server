@@ -47,8 +47,8 @@
 #include "time_server.h"
 #include "transports/elevator_handler.h"
 #include "transports/ship_handler.h"
-#include "zone.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
+#include "zone/zone.h"
 
 #include "ai/controllers/automaton_controller.h"
 

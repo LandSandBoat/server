@@ -34,7 +34,7 @@
 #include "status_effect_container.h"
 #include "utils/battleutils.h"
 #include "utils/petutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CPetSkillState::CPetSkillState(xi::Badge<CState>, CPetEntity* PEntity, const EntityId& target, uint16 wsid)
 : CState(PEntity, target)

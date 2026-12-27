@@ -19,13 +19,12 @@
 ===========================================================================
 */
 
-#include "zone_entities.h"
+#include "zone/entities.h"
 
 #include "common/logging_context.h"
 #include "data/enums/detects.h"
 #include "data/enums/mob_mod.h"
 #include "enmity_container.h"
-#include "instance.h"
 #include "latent_effect_container.h"
 #include "map_session.h"
 #include "party.h"
@@ -34,6 +33,7 @@
 #include "status_effect_container.h"
 #include "trade_container.h"
 #include "treasure_pool.h"
+#include "zone/instance.h"
 
 #include "common/utils.h"
 

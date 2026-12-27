@@ -39,7 +39,7 @@
 //
 
 #include "map/entities/base_entity.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 
 #include <catch2/catch_test_macros.hpp>
 

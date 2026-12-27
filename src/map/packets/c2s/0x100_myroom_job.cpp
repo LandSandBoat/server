@@ -45,7 +45,7 @@
 #include "utils/blueutils.h"
 #include "utils/charutils.h"
 #include "utils/puppetutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 auto GP_CLI_COMMAND_MYROOM_JOB::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
 {

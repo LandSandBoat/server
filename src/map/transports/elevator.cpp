@@ -22,7 +22,7 @@
 #include "elevator.h"
 
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 void Elevator::openDoor(CNpcEntity* PDoor) const
 {

@@ -22,10 +22,10 @@
 #include "0x00a_login.h"
 
 #include "entities/char_entity.h"
-#include "instance.h"
 #include "status_effect_container.h"
 #include "transports/ship_handler.h"
 #include "utils/zoneutils.h"
+#include "zone/instance.h"
 
 namespace
 {

@@ -31,7 +31,7 @@
 #include "monstrosity.h"
 #include "status_effect_container.h"
 #include "utils/puppetutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CAttack::CAttack(CBattleEntity* attacker, CBattleEntity* defender, PHYSICAL_ATTACK_TYPE type, PHYSICAL_ATTACK_DIRECTION direction, CAttackRound* attackRound)
 : m_attacker(attacker)

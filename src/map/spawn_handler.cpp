@@ -26,11 +26,11 @@
 #include "common/vana_time.h"
 #include "data/enums/weather.h"
 #include "entities/mob_entity.h"
-#include "instance.h"
 #include "lua/luautils.h"
 #include "spawn_slot.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 namespace
 {

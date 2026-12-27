@@ -47,7 +47,7 @@ constexpr uint16 kManualWeatherFade = 6;
 // It is necessary to divide the CZone class into basic and heirs. Already painted: Standard, Resident, Instance and Dynamis
 // Each of these zones has special behavior
 
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "common/logging.h"
 #include "common/settings.h"
@@ -71,7 +71,7 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "spawn_handler.h"
 #include "status_effect_container.h"
 #include "treasure_pool.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
 
 #include "entities/npc_entity.h"
 #include "entities/pet_entity.h"

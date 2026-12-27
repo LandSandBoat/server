@@ -25,11 +25,11 @@
 #include "common/timer.h"
 
 #include "entities/npc_entity.h"
-#include "instance.h"
 #include "lua_base_entity.h"
 #include "lua_zone.h"
 #include "luautils.h"
 #include "utils/mobutils.h"
+#include "zone/instance.h"
 
 CLuaInstance::CLuaInstance(CInstance* PInstance)
 : m_PLuaInstance(PInstance)

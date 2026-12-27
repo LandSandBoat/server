@@ -29,7 +29,7 @@
 #include "mob_spell_container.h"
 #include "status_effect_container.h"
 #include "utils/petutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CPetController::CPetController(CMobEntity* pet)
 : CMobController(pet)

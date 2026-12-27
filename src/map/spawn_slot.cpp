@@ -20,7 +20,7 @@
 #include "entities/mob_entity.h"
 #include "lua/luautils.h"
 #include "spawn_handler.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <algorithm>
 

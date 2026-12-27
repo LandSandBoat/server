@@ -26,7 +26,7 @@
 #include "common/types/flag.h"
 
 #include "conquest_data.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 enum ConquestUpdate : uint8
 {

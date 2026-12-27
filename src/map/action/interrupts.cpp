@@ -26,7 +26,7 @@
 #include "spell.h"
 
 #include "enums/four_cc.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "data/enums/action_category.h"
 #include "data/enums/msg_basic.h"

@@ -29,7 +29,7 @@
 #include "monstrosity.h"
 #include "status_effect_container.h"
 #include "utils/mountutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

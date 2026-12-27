@@ -28,7 +28,7 @@
 #include "enums/blocked_state.h"
 #include "enums/packet_c2s.h"
 #include "magic_enum/magic_enum.hpp"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <format>
 #include <set>

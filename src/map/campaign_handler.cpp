@@ -22,7 +22,7 @@
 #include <tuple>
 
 #include "campaign_handler.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "common/database.h"
 

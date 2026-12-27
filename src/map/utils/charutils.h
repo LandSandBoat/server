@@ -33,7 +33,7 @@
 
 #include "entities/char_entity.h"
 #include "persist_batch.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 using Recalculate       = xi::Flag<struct RecalculateTag>;
 using IncludeRecycleBin = xi::Flag<struct IncludeRecycleBinTag>;
