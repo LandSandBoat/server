@@ -73,6 +73,18 @@ describe('Instance rules', function()
         player.assert:inZone(xi.zone.CAEDARVA_MIRE)
     end)
 
+    -- Zone.lua handles the end of its exit event, not the instance script.
+    it('sends the player out when Extermination fails', function()
+        local player   = xi.test.world:spawnPlayer({ zone = xi.zone.ARRAPAGO_REEF, level = 75 })
+        local instance = instances.create(player, xi.zone.ILRUSI_ATOLL, 'extermination')
+        player:setPos(0, 0, 0, 0, xi.zone.ILRUSI_ATOLL)
+        instances.arrive(player, xi.zone.ILRUSI_ATOLL)
+
+        instance:fail()
+        player.events:expect({ eventId = 102 })
+        player.assert:inZone(xi.zone.ARRAPAGO_REEF)
+    end)
+
     it('respawns a mob once its respawn time is up', function()
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.ALZADAAL_UNDERSEA_RUINS })
 

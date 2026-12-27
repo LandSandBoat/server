@@ -73,10 +73,4 @@ instanceObject.onInstanceComplete = function(instance)
     end
 end
 
-instanceObject.onEventUpdate = function(player, csid, option, npc)
-end
-
-instanceObject.onEventFinish = function(player, csid, option, npc)
-end
-
 return instanceObject
