@@ -21,22 +21,8 @@
 
 #include "packets/s2c/0x057_weather.h"
 
-#include "data/datasets/zones/mobs/dataset.h"
-#include "data/datasets/zones/npcs/dataset.h"
-#include "data/datasets/zones/regions/dataset.h"
-#include "data/datasets/zones/settings/dataset.h"
-#include "data/enums/weather.h"
-#include "data/loader.h"
-
-#include <common/types/hash_map.h>
-
 namespace
 {
-
-using ZoneSettingsDataset = xi::data::datasets::zones::settings::Dataset;
-using MobsDataset         = xi::data::datasets::zones::mobs::Dataset;
-using NpcsDataset         = xi::data::datasets::zones::npcs::Dataset;
-using RegionsDataset      = xi::data::datasets::zones::regions::Dataset;
 
 // Weather set by a GM has no roll, so it uses the shortest fade of most retail zones.
 constexpr uint16 kManualWeatherFade = 6;
@@ -56,7 +42,6 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "common/vana_time.h"
 
 #include <algorithm>
-#include <filesystem>
 
 #include "battlefield.h"
 #include "enums/loot_recast.h"
@@ -67,7 +52,6 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "nominate_manager.h"
 #include "party.h"
 #include "recast_container.h"
-#include "roam_region.h"
 #include "spawn_handler.h"
 #include "status_effect_container.h"
 #include "treasure_pool.h"
@@ -82,25 +66,12 @@ constexpr uint16 kManualWeatherFade = 6;
 #include "utils/charutils.h"
 #include "utils/moduleutils.h"
 
-#include <map/navmesh/detour_navmesh.h>
-#include <map/navmesh/navmesh.h>
-#include <map/navmesh/navmesh_builder.h>
-#include <map/navmesh/null_navmesh.h>
-#include <map/ximesh/null_ximesh.h>
-#include <map/ximesh/ximesh.h>
-#include <map/ximesh/ximesh_impl.h>
-
-CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, const xi::Region RegionID, const xi::Continent ContinentID, const uint8 levelRestriction, const std::optional<xi::data::ZoneSettings>& settings)
+CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, const std::optional<xi::data::ZoneSettings>& settings)
 : scheduler_(scheduler)
 , config_(config)
-, navMesh_{ std::make_unique<NullNavMesh>() }
-, xiMesh_{ std::make_unique<NullXiMesh>() }
-, m_zoneID(ZoneID)
-, m_zoneType(xi::ZoneType::Unknown)
-, m_regionID(RegionID)
-, m_continentID(ContinentID)
-, m_levelRestriction(levelRestriction)
+, root_(scheduler, config, ZoneID, settings)
 , m_zoneEntities(new CZoneEntities(scheduler_, config_, this))
+, m_zoneMusic(root_.music())
 , m_CampaignHandler(new CCampaignHandler(this))
 {
     TracyZoneScoped;
@@ -108,8 +79,20 @@ CZone::CZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID, co
     m_spawnHandler   = std::make_unique<SpawnHandler>(this);
     nominateManager_ = std::make_unique<NominateManager>(*this);
 
-    LoadZoneSettings(settings);
-    LoadZoneLines(settings);
+    if (m_CampaignHandler->m_PZone == nullptr)
+    {
+        destroy(m_CampaignHandler);
+    }
+
+    if (root_.hasBattlefields())
+    {
+        m_BattlefieldHandler = new CBattlefieldHandler(this);
+    }
+
+    if (CanUseMisc(xi::ZoneMisc::Treasure))
+    {
+        m_TreasurePool = new CTreasurePool(TreasurePoolType::Zone);
+    }
 }
 
 CZone::~CZone()
@@ -126,52 +109,51 @@ CZone::~CZone()
     }
 
     m_triggerAreaList.clear();
+}
 
-    for (auto zoneLine : m_zoneLineList)
-    {
-        destroy(zoneLine);
-    }
-    m_zoneLineList.clear();
+auto CZone::root() -> ZoneRoot&
+{
+    return root_;
 }
 
 auto CZone::GetID() const -> xi::ZoneId
 {
-    return m_zoneID;
+    return root_.GetID();
 }
 
 auto CZone::GetTypeMask() const -> xi::ZoneType
 {
-    return m_zoneType;
+    return root_.GetTypeMask();
 }
 
 auto CZone::GetRegionID() const -> xi::Region
 {
-    return m_regionID;
+    return root_.GetRegionID();
 }
 
 auto CZone::GetContinentID() const -> xi::Continent
 {
-    return m_continentID;
+    return root_.GetContinentID();
 }
 
 auto CZone::getLevelRestriction() const -> uint8
 {
-    return m_levelRestriction;
+    return root_.getLevelRestriction();
 }
 
 auto CZone::GetIP() const -> uint32
 {
-    return m_zoneIP;
+    return root_.GetIP();
 }
 
 auto CZone::GetPort() const -> uint16
 {
-    return m_zonePort;
+    return root_.GetPort();
 }
 
 auto CZone::GetTax() const -> uint16
 {
-    return m_tax;
+    return root_.GetTax();
 }
 
 auto CZone::weather() -> WeatherContainer&
@@ -186,7 +168,7 @@ auto CZone::weather() const -> const WeatherContainer&
 
 auto CZone::weatherPool() const -> xi::WeatherPool
 {
-    return weatherPool_;
+    return root_.weatherPool();
 }
 
 auto CZone::spawnHandler() const -> SpawnHandler&
@@ -209,9 +191,9 @@ auto CZone::battlefieldHandler() const -> CBattlefieldHandler*
     return m_BattlefieldHandler;
 }
 
-auto CZone::getName() -> const std::string&
+auto CZone::getName() const -> const std::string&
 {
-    return m_zoneName;
+    return root_.getName();
 }
 
 auto CZone::GetSoloBattleMusic() const -> uint16
@@ -324,316 +306,27 @@ void CZone::ResetLocalVars()
 
 auto CZone::CanUseMisc(xi::ZoneMisc misc) const -> bool
 {
-    return (m_miscMask & misc) == misc;
+    return root_.CanUseMisc(misc);
 }
 
 auto CZone::GetZoneLine(uint32 zoneLineID) -> zoneLine_t*
 {
-    const auto it = std::ranges::find(m_zoneLineList, zoneLineID, &zoneLine_t::zoneLineId);
-    return it != m_zoneLineList.end() ? *it : nullptr;
-}
-
-// Spawns players across 8 fixed slots along the target zoneline area.
-// Spacing is calculated from the documented invisible box representing the zoneline
-auto zoneLine_t::nextSpawnPosition() -> position_t
-{
-    const float scale    = std::max(destinationScaleX, destinationScaleZ); // Spawn area length
-    const float spacing  = (scale - 1.0f) / 8.0f;                          // Distance between slots
-    const float offset   = (m_spawnSlot - 4) * spacing;                    // Offset from center (slot 4)
-    const float rotation = rotationToRadian(destinationPos.rotation);      // Direction to apply offset
-
-    m_spawnSlot = (m_spawnSlot + 1) % 8;
-
-    return {
-        destinationPos.x + offset * std::sin(rotation),
-        destinationPos.y,
-        destinationPos.z + offset * std::cos(rotation),
-        0,
-        destinationPos.rotation,
-    };
-}
-
-void CZone::LoadZoneLines(const std::optional<xi::data::ZoneSettings>& settings)
-{
-    TracyZoneScoped;
-
-    // TODO: Store the POD directly
-    if (settings)
-    {
-        for (const auto& line : settings->ZoneLines)
-        {
-            auto* zl = new zoneLine_t;
-
-            zl->zoneLineId        = line.Id;
-            zl->originZoneId      = m_zoneID;
-            zl->originPos         = line.Origin;
-            zl->destinationZoneId = line.DestinationZone;
-            zl->destinationPos    = line.Destination;
-            zl->destinationScaleX = line.ScaleX;
-            zl->destinationScaleZ = line.ScaleZ;
-
-            m_zoneLineList.emplace_back(zl);
-        }
-    }
-}
-
-void CZone::LoadZoneSettings(const std::optional<xi::data::ZoneSettings>& settings)
-{
-    TracyZoneScoped;
-
-    const auto rset = db::preparedStmt("SELECT zone.name, zone.zoneip, zone.zoneport, bcnm.name AS bcnmname "
-                                       "FROM zone_settings AS zone "
-                                       "LEFT JOIN bcnm_records AS bcnm "
-                                       "USING (zoneid) "
-                                       "WHERE zoneid = ? "
-                                       "LIMIT 1",
-                                       m_zoneID);
-    FOR_DB_SINGLE_RESULT(rset)
-    {
-        m_zoneName.insert(0, rset->get<std::string>("name"));
-        m_zoneIP   = str2ip(rset->get<std::string>("zoneip"));
-        m_zonePort = rset->get<uint16>("zoneport");
-
-        if (settings)
-        {
-            m_zoneMusic.m_songDay   = settings->Music.Day;
-            m_zoneMusic.m_songNight = settings->Music.Night;
-            m_zoneMusic.m_bSongS    = settings->Music.BattleSolo;
-            m_zoneMusic.m_bSongM    = settings->Music.BattleParty;
-            m_tax                   = static_cast<uint16>(settings->Tax * 100); // tax for bazaar
-            m_miscMask              = settings->Misc;
-            weatherPool_            = settings->Weather;
-            m_zoneType              = settings->Type;
-            navMeshData_            = settings->NavMesh;
-        }
-
-        if (!rset->getOrDefault<std::string>("bcnmname", "").empty()) // bcnmid cannot be used now, because they start from scratch
-        {
-            m_BattlefieldHandler = new CBattlefieldHandler(this);
-        }
-
-        if ((m_miscMask & xi::ZoneMisc::Treasure) != xi::ZoneMisc::None)
-        {
-            m_TreasurePool = new CTreasurePool(TreasurePoolType::Zone);
-        }
-
-        if (m_CampaignHandler && m_CampaignHandler->m_PZone == nullptr)
-        {
-            destroy(m_CampaignHandler);
-        }
-    }
-}
-
-// The zone's lists join whatever the caller asked for, and the knobs it sets replace the caller's.
-// Seeds come from the data files, since the bake runs before the zone's mobs, NPCs and regions exist.
-// Zone lines are already loaded by then.
-void CZone::applyNavMeshOverrides(NavMeshConfig& config) const
-{
-    const auto& data = navMeshData_;
-
-    config.ySkipPlanes.insert(config.ySkipPlanes.end(), data.SkipPlanes.begin(), data.SkipPlanes.end());
-    for (const auto& sphere : data.SkipSpheres)
-    {
-        config.skipSpheres.push_back({ .center = sphere.Center, .radius = sphere.Radius });
-    }
-
-    config.generateOffMeshLinks = data.OffMeshLinks.value_or(config.generateOffMeshLinks);
-    config.offMeshMaxDrop       = data.OffMeshMaxDrop.value_or(config.offMeshMaxDrop);
-    config.offMeshHorizReach    = data.OffMeshReach.value_or(config.offMeshHorizReach);
-    config.walkableSlopeAngle   = data.WalkableSlopeAngle.value_or(config.walkableSlopeAngle);
-    config.agentMaxClimb        = data.AgentMaxClimb.value_or(config.agentMaxClimb);
-
-    const auto seed = [&](const position_t& position)
-    {
-        config.seeds.push_back({ position.x, position.y, position.z });
-    };
-
-    if (const auto mobs = xi::data::loadZoneFile<MobsDataset>(GetID()))
-    {
-        for (const auto& spawn : mobs->Spawns)
-        {
-            if (!spawn.Placed || !spawn.Regions.empty())
-            {
-                continue;
-            }
-
-            // a patrol lives on its route and its position is a placeholder
-            if (spawn.Route.empty())
-            {
-                seed(spawn.Position);
-            }
-
-            for (const auto& waypoint : spawn.Route)
-            {
-                seed(waypoint);
-            }
-        }
-    }
-
-    if (const auto npcs = xi::data::loadZoneFile<NpcsDataset>(GetID()))
-    {
-        for (const auto& npc : *npcs)
-        {
-            seed(npc.Position);
-        }
-    }
-
-    for (const auto* zoneLine : m_zoneLineList)
-    {
-        seed(zoneLine->originPos);
-    }
-
-    if (const auto regions = xi::data::loadZoneFile<RegionsDataset>(GetID()))
-    {
-        for (const auto& region : *regions)
-        {
-            config.seeds.insert(config.seeds.end(), region.Outer.begin(), region.Outer.end());
-        }
-    }
-}
-
-auto CZone::LoadNavMesh() -> Task<void>
-{
-    auto       navMesh = std::make_unique<DetourNavMesh>(static_cast<uint16>(GetID()));
-    const auto file    = fmt::format("navmeshes/{}.nav", getName());
-
-    if (!config_.rebuildNavmeshes && navMesh->load(file))
-    {
-        navMesh_ = std::move(navMesh);
-        co_return;
-    }
-
-    NavMeshBuilder builder(*xiMesh_);
-
-    auto config = NavMeshConfig{};
-
-    applyNavMeshOverrides(config);
-
-    auto* dtNavMesh = co_await builder.buildAsync(scheduler_, getName(), static_cast<uint16>(GetID()), config);
-    if (dtNavMesh && navMesh->installNavMesh(dtNavMesh))
-    {
-        navMesh->save(file);
-        navMesh_ = std::move(navMesh);
-        co_return;
-    }
-
-    DebugNavmesh("CZone::LoadNavMesh: Build failed for zone (%s)", getName().c_str());
-}
-
-void CZone::RebuildNavMesh(const NavMeshConfig& configIn)
-{
-    const auto  zoneName  = getName();
-    const auto  zoneID    = static_cast<uint16>(GetID());
-    const auto* xiMeshPtr = xiMesh_.get();
-
-    auto config = configIn;
-    applyNavMeshOverrides(config);
-
-    scheduler_.postToMainThread(
-        [this, zoneName, zoneID, config, xiMeshPtr]() -> Task<void>
-        {
-            NavMeshBuilder builder(*xiMeshPtr);
-
-            auto* dtNavMesh = co_await builder.buildAsync(scheduler_, zoneName, zoneID, config);
-            auto  navMesh   = std::make_unique<DetourNavMesh>(zoneID);
-            if (dtNavMesh && navMesh->installNavMesh(dtNavMesh))
-            {
-                navMesh->save(fmt::format("navmeshes/{}.nav", zoneName));
-                navMesh_ = std::move(navMesh);
-            }
-        });
+    return root_.GetZoneLine(zoneLineID);
 }
 
 auto CZone::navMesh() const -> NavMesh*
 {
-    return navMesh_.get();
+    return root_.navMesh();
 }
 
 auto CZone::xiMesh() const -> XiMesh*
 {
-    return xiMesh_.get();
+    return root_.xiMesh();
 }
 
 auto CZone::roamRegion(const std::string& name) const -> const RoamRegion*
 {
-    const auto region = roamRegions_.find(name);
-    if (region == roamRegions_.end())
-    {
-        return nullptr;
-    }
-
-    return region->second.get();
-}
-
-auto CZone::addRoamRegion(std::string name, RoamRegion region) -> const RoamRegion*
-{
-    // A duplicate name keeps the region already in place: replacing it would dangle every mob pointing at it.
-    const auto [entry, added] = roamRegions_.try_emplace(std::move(name), std::make_unique<RoamRegion>(std::move(region)));
-    if (!added)
-    {
-        ShowWarningFmt("Zone {}: duplicate roam region {}, ignoring it", m_zoneName, entry->first);
-    }
-
-    return entry->second.get();
-}
-
-void CZone::LoadXiMesh()
-{
-    TracyZoneScoped;
-
-    // TODO: Align ximesh filenames with zone_settings names so this isn't needed.
-    auto meshName = std::string(getName());
-
-    // Rala_Waterways_U -> Rala_Waterways_[U]
-    // Yorcia_Weald_U -> Yorcia_Weald_[U]
-    // Cirdas_Caverns_U -> Cirdas_Caverns_[U]
-    if (meshName.size() >= 2 && meshName.substr(meshName.size() - 2) == "_U")
-    {
-        meshName.replace(meshName.size() - 2, 2, "_[U]");
-    }
-
-    // Escha_ZiTah -> Escha-ZiTah
-    // Escha_RuAun -> Escha-RuAun
-    if (meshName.starts_with("Escha_"))
-    {
-        meshName.replace(5, 1, "-");
-    }
-
-    // Desuetia_Empyreal_Paradox -> Desuetia-Empyreal_Paradox
-    if (meshName.starts_with("Desuetia_"))
-    {
-        meshName.replace(8, 1, "-");
-    }
-
-    // Ship_bound_for_Selbina_Pirates -> Ship_bound_for_Selbina_ID-227, Ship_bound_for_Mhaura_Pirates -> Ship_bound_for_Mhaura_ID-228
-    if (meshName == "Ship_bound_for_Selbina_Pirates")
-    {
-        meshName = "Ship_bound_for_Selbina_ID-227";
-    }
-    else if (meshName == "Ship_bound_for_Mhaura_Pirates")
-    {
-        meshName = "Ship_bound_for_Mhaura_ID-228";
-    }
-
-    // Maquette_Abdhaljs-Legion_A -> Maquette_Abdhaljs-LegionA
-    // Maquette_Abdhaljs-Legion_B -> Maquette_Abdhaljs-LegionB
-    if (meshName.starts_with("Maquette_Abdhaljs-Legion_"))
-    {
-        meshName.erase(meshName.size() - 2, 1);
-    }
-
-    const auto file = fmt::format("ximeshes/{}.ximesh", meshName);
-    if (std::filesystem::exists(file))
-    {
-        try
-        {
-            xiMesh_ = std::make_unique<XiMeshImpl>(file);
-        }
-        catch (const std::exception& e)
-        {
-            ShowErrorFmt("CZone::LoadXiMesh: Failed to load '{}': {}", file, e.what());
-        }
-    }
+    return root_.roamRegion(name);
 }
 
 void CZone::InsertMOB(CBaseEntity* PMob)
@@ -710,7 +403,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
     {
         // If the level restriction is already the same then no need to change it
         CStatusEffect* statusEffect = PChar->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelRestriction);
-        if (statusEffect == nullptr || statusEffect->GetPower() == m_levelRestriction)
+        if (statusEffect == nullptr || statusEffect->GetPower() == getLevelRestriction())
         {
             return;
         }
@@ -718,7 +411,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
         PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::LevelRestriction);
     }
 
-    if (m_levelRestriction != 0)
+    if (getLevelRestriction() != 0)
     {
         // remove buffs in level cap zones as well (such as riverne sites)
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Dispelable, EffectNotice::Silent);
@@ -730,7 +423,7 @@ void CZone::updateCharLevelRestriction(CCharEntity* PChar)
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::SynthSupport, EffectNotice::Silent);
         PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Bloodpact, EffectNotice::Silent);
         PChar->StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::Reraise);
-        PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), m_levelRestriction, 0s, 0s);
+        PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), getLevelRestriction(), 0s, 0s);
     }
 }
 
@@ -893,7 +586,7 @@ void CZone::TOTDChange(vanadiel_time::TOTD TOTD)
 {
     TracyZoneScoped;
 
-    luautils::OnTOTDChange(m_zoneID, TOTD);
+    luautils::OnTOTDChange(GetID(), TOTD);
 }
 
 void CZone::SavePlayTime()
@@ -1106,7 +799,7 @@ void CZone::CharZoneIn(CCharEntity* PChar)
         }
     }
 
-    if (!((m_zoneType & xi::ZoneType::Instanced) != xi::ZoneType::Unknown))
+    if (!((GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown))
     {
         charutils::ClearTempItems(PChar);
         PChar->PInstance = nullptr;
@@ -1284,11 +977,11 @@ void CZone::CharZoneOut(CCharEntity* PChar)
 
     if (PChar->status == xi::Status::Shutdown)
     {
-        PChar->loc.destination = m_zoneID;
+        PChar->loc.destination = GetID();
     }
     else
     {
-        PChar->loc.prevzone = m_zoneID;
+        PChar->loc.prevzone = GetID();
     }
 
     charutils::WriteHistory(PChar);

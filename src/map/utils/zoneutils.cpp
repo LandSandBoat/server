@@ -583,7 +583,7 @@ void LoadRoamRegions(CZone* PZone)
             holes.push_back(std::move(hole));
         }
 
-        const auto* added = PZone->addRoamRegion(region.Name, RoamRegion(outer, holes));
+        const auto* added = PZone->root().addRoamRegion(region.Name, RoamRegion(outer, holes));
 
         if (!added->hasWalkableSurface(*PZone->navMesh()))
         {
@@ -694,24 +694,14 @@ auto LoadMOBList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
 
 auto CreateZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID) -> CZone*
 {
-    const auto make = [&](const xi::ZoneType zoneType, const uint8 restriction, const std::optional<xi::data::ZoneSettings>& settings) -> CZone*
-    {
-        if ((zoneType & xi::ZoneType::Instanced) != xi::ZoneType::Unknown)
-        {
-            return new CZoneInstance(scheduler, config, ZoneID, GetCurrentRegion(ZoneID), GetCurrentContinent(ZoneID), restriction, settings);
-        }
-
-        return new CZone(scheduler, config, ZoneID, GetCurrentRegion(ZoneID), GetCurrentContinent(ZoneID), restriction, settings);
-    };
-
     const auto settings = xi::data::loadZoneFile<ZoneSettingsDataset>(ZoneID);
 
-    if (!settings)
+    if (settings && (settings->Type & xi::ZoneType::Instanced) != xi::ZoneType::Unknown)
     {
-        return make(xi::ZoneType::Unknown, uint8{}, settings);
+        return new CZoneInstance(scheduler, config, ZoneID, settings);
     }
 
-    return make(settings->Type, settings->LevelRestriction, settings);
+    return new CZone(scheduler, config, ZoneID, settings);
 }
 
 } // namespace
@@ -765,7 +755,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
                 add(
                     [zoneId]()
                     {
-                        g_PZoneList[zoneId]->LoadXiMesh();
+                        g_PZoneList[zoneId]->root().LoadXiMesh();
                     });
             }
         });
@@ -774,7 +764,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
     // each zone's build is a coroutine that dispatches tile work to workers)
     for (const auto zoneId : zonesIdsToLoad)
     {
-        co_await g_PZoneList[zoneId]->LoadNavMesh();
+        co_await g_PZoneList[zoneId]->root().LoadNavMesh();
     }
 
     // Parse each zone's entity files once, on workers.

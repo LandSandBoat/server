@@ -222,7 +222,7 @@ auto CLuaZone::getUptime() -> uint32
 
 void CLuaZone::reloadNavmesh()
 {
-    m_pLuaZone->RebuildNavMesh();
+    m_pLuaZone->root().RebuildNavMesh();
 }
 
 void CLuaZone::rebuildNavmesh(const sol::table& table)
@@ -275,7 +275,7 @@ void CLuaZone::rebuildNavmesh(const sol::table& table)
         }
     }
 
-    m_pLuaZone->RebuildNavMesh(config);
+    m_pLuaZone->root().RebuildNavMesh(config);
 }
 
 auto CLuaZone::isNavigablePoint(const sol::table& point) -> bool

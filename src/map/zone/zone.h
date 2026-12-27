@@ -32,19 +32,15 @@
 #include <common/types/flat_hash_map.h>
 #include <common/types/fn.h>
 
-#include "data/datasets/zones/settings/dataset.h"
-
 #include "battlefield_handler.h"
 #include "campaign_handler.h"
 #include "map_config.h"
 #include "packets/basic.h"
 #include "spawn_slot.h"
 #include "trigger_area.h"
+#include "zone/root.h"
 
 #include <map/weather/container.h>
-
-#include <map/navmesh/navmesh.h>
-#include <map/navmesh/navmesh_config.h>
 
 #include <common/types/hash_map.h>
 #include <list>
@@ -66,9 +62,6 @@
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
-class XiMesh;
-class NavMesh;
-class RoamRegion;
 class SpawnHandler;
 
 #define MAX_ZONEID 300
@@ -103,42 +96,6 @@ enum class TELEPORT_TYPE : uint8
 };
 DECLARE_FORMAT_AS_UNDERLYING(TELEPORT_TYPE);
 
-struct zoneMusic_t
-{
-    uint16 m_songDay;   // music (daytime)
-    uint16 m_songNight; // music (nighttime)
-    uint16 m_bSongS;    // battle music (solo)
-    uint16 m_bSongM;    // battle music (party)
-};
-
-/************************************************************************
- *                                                                       *
- *  zoneLine - unique identifier of a path from one point in a zone to   *
- *  another point in another zone. The departure area is the area,       *
- *  storing zoneLineID data. Arrival area and exact destination area     *
- *  defined in the structure.                                            *
- *                                                                       *
- ************************************************************************/
-
-struct zoneLine_t
-{
-    uint32 zoneLineId{}; // 4 characters name such as 'z7b0'.
-
-    // Where you zone from
-    xi::ZoneId originZoneId{};
-    position_t originPos; // Center of the zoneline box.
-
-    // Where you end up at
-    xi::ZoneId destinationZoneId{};
-    position_t destinationPos;      // Center of the zoneline box
-    float      destinationScaleX{}; // Box dimensions
-    float      destinationScaleZ{}; // Box dimensions
-
-    // Spawn slot cycling (0-7)
-    uint8 m_spawnSlot = 0;
-    auto  nextSpawnPosition() -> position_t;
-};
-
 class CBasicPacket;
 class CBaseEntity;
 class CCharEntity;
@@ -153,8 +110,6 @@ class NominateManager;
 
 using triggerAreaList_t = std::list<std::unique_ptr<ITriggerArea>>;
 
-using zoneLineList_t = std::list<zoneLine_t*>;
-
 using EntityList_t = FlatHashMap<uint16, CBaseEntity*>;
 
 using QueryByNameResult_t = std::vector<CBaseEntity*>;
@@ -162,10 +117,12 @@ using QueryByNameResult_t = std::vector<CBaseEntity*>;
 class CZone
 {
 public:
-    CZone(Scheduler& scheduler, MapConfig config, xi::ZoneId ZoneID, xi::Region RegionID, xi::Continent ContinentID, uint8 levelRestriction, const std::optional<xi::data::ZoneSettings>& settings);
+    CZone(Scheduler& scheduler, MapConfig config, xi::ZoneId ZoneID, const std::optional<xi::data::ZoneSettings>& settings);
     virtual ~CZone();
 
     DISALLOW_COPY_AND_MOVE(CZone);
+
+    auto root() -> ZoneRoot&;
 
     auto GetID() const -> xi::ZoneId;
     auto GetTypeMask() const -> xi::ZoneType;
@@ -180,7 +137,7 @@ public:
     auto weather() const -> const WeatherContainer&;
     auto weatherPool() const -> xi::WeatherPool;
 
-    auto getName() -> const std::string&;
+    auto getName() const -> const std::string&;
     auto GetZoneLine(uint32 zoneLineID) -> zoneLine_t*;
 
     auto GetSoloBattleMusic() const -> uint16;
@@ -275,12 +232,6 @@ public:
     auto xiMesh() const -> XiMesh*;
 
     auto roamRegion(const std::string& name) const -> const RoamRegion*;
-    auto addRoamRegion(std::string name, RoamRegion region) -> const RoamRegion*;
-
-    auto LoadNavMesh() -> Task<void>;
-    void RebuildNavMesh(const NavMeshConfig& config = {});
-
-    void LoadXiMesh();
 
 protected:
     void CharZoneIn(CCharEntity* PChar);
@@ -288,6 +239,8 @@ protected:
 
     Scheduler& scheduler_;
     MapConfig  config_;
+
+    ZoneRoot root_;
 
     Maybe<Scheduler::Token> zoneTimerToken_;
     Maybe<Scheduler::Token> zoneTimerTriggerAreasToken_;
@@ -298,39 +251,14 @@ protected:
     HashMap<std::string, uint32> localVars_;
 
 private:
-    void LoadZoneSettings(const std::optional<xi::data::ZoneSettings>& settings);
-    void applyNavMeshOverrides(NavMeshConfig& config) const;
-    void LoadZoneLines(const std::optional<xi::data::ZoneSettings>& settings);
     void applyWeather(const xi::weather::WeatherChange& change);
     auto followWeather(const xi::weather::WeatherSchedule& schedule) -> Task<void>;
 
-    std::unique_ptr<NavMesh> navMesh_;
-    std::unique_ptr<XiMesh>  xiMesh_;
-
-    FlatHashMap<std::string, std::unique_ptr<RoamRegion>> roamRegions_;
-
-    xi::ZoneId    m_zoneID;
-    xi::ZoneType  m_zoneType;
-    xi::Region    m_regionID;
-    xi::Continent m_continentID;
-    uint8         m_levelRestriction;
-    std::string   m_zoneName;
-    uint16        m_zonePort{};
-    uint32        m_zoneIP{};
-
-    xi::WeatherPool  weatherPool_{};
     WeatherContainer weather_;
 
     CZoneEntities* m_zoneEntities;
 
-    uint16       m_tax{};
-    xi::ZoneMisc m_miscMask{};
-
-    zoneMusic_t m_zoneMusic{};
-
-    xi::data::ZoneNavMeshData navMeshData_{};
-
-    zoneLineList_t m_zoneLineList;
+    zoneMusic_t m_zoneMusic;
 
     CTreasurePool* m_TreasurePool{};
 
