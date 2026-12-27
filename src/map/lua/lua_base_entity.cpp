@@ -2717,7 +2717,7 @@ auto CLuaBaseEntity::getWeather(const sol::object& ignoreScholar) const -> uint8
     }
     else
     {
-        weather = zoneutils::GetZone(m_PBaseEntity->getZone())->weather().current();
+        weather = m_PBaseEntity->loc.zone->weather().current();
     }
 
     return static_cast<uint8>(weather);

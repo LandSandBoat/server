@@ -520,7 +520,7 @@ auto GetLuckyMoonModifier() -> uint8
 
 auto GetWeatherModifier(const CCharEntity* PChar) -> float
 {
-    const auto* PZone = zoneutils::GetZone(PChar->getZone());
+    const auto* PZone = PChar->loc.zone;
     if (PZone == nullptr)
     {
         return 1.0f;
@@ -2009,7 +2009,7 @@ void FishingSkillup(CCharEntity* PChar, uint8 catchLevel, uint8 successType)
     maxChance = maxChance * settings::get<float>("map.FISHING_SKILL_MULTIPLIER");
 
     // Not in City bonus
-    CZone* PZone = zoneutils::GetZone(PChar->getZone());
+    CZone* PZone = PChar->loc.zone;
     if (!(PZone && (PZone->GetTypeMask() & xi::ZoneType::City) != xi::ZoneType::Unknown))
     {
         skillRoll -= 10;
@@ -2319,7 +2319,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
     float  mobPoolMoonModifier  = MOONPATTERN_3(GetMoonPhase());
     float  noCatchMoonModifier  = MOONPATTERN_5(GetMoonPhase());
 
-    CZone* PZone = zoneutils::GetZone(PChar->getZone());
+    CZone* PZone = PChar->loc.zone;
     if (PZone && (PZone->GetTypeMask() & xi::ZoneType::City) != xi::ZoneType::Unknown)
     {
         FishPoolWeight = (uint16)std::floor(15 * fishPoolMoonModifier);
