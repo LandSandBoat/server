@@ -31,6 +31,7 @@
 #include "entities/trust_entity.h"
 #include "lua/luautils.h"
 #include "status_effect_container.h"
+#include "utils/charutils.h"
 #include "utils/instanceutils.h"
 #include "utils/zoneutils.h"
 #include "zone/entities.h"
@@ -87,10 +88,7 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
         return;
     }
 
-    if (getLevelRestriction() > 0)
-    {
-        PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), getLevelRestriction(), 0s, 0s);
-    }
+    updateCharLevelRestriction(PChar);
 
     // The entrance sends everyone to 0, 0, 0, also when they come back.
     const auto& pos          = PChar->loc.p;
@@ -103,6 +101,11 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
 
     if (isFirstEntry)
     {
+        if (!record_.Data.KeepsBuffs)
+        {
+            charutils::RemoveBuffs(PChar);
+        }
+
         PChar->PAI->QueueAction(queueAction_t(400ms, false, luautils::AfterInstanceRegister));
     }
 }

@@ -149,12 +149,13 @@ auto convertInstance(const std::string& name, const wire::Instance& source) -> I
     const auto music = source.music.value_or(wire::Music{});
 
     return {
-        .Name      = name,
-        .Entrance  = yaml::resolveEnum(source.entrance),
-        .Overlay   = yaml::resolveEnum(source.overlay),
-        .TimeLimit = source.time_limit,
-        .Start     = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
-        .Music     = {
+        .Name       = name,
+        .Entrance   = yaml::resolveEnum(source.entrance),
+        .Overlay    = yaml::resolveEnum(source.overlay),
+        .TimeLimit  = source.time_limit,
+        .Start      = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
+        .KeepsBuffs = source.keeps_buffs.value_or(false),
+        .Music      = {
             .Day         = music.day,
             .Night       = music.night,
             .BattleSolo  = music.battle_solo,

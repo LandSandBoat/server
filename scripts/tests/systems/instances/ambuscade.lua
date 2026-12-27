@@ -1,6 +1,14 @@
 local instances = require('scripts.tests.helpers.instances')
 
 describe('Ambuscade', function()
+    it('leaves players their buffs', function()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.MHAURA, level = 75 })
+        player:addStatusEffect(xi.effect.PROTECT, { power = 20, duration = 1800, origin = player })
+        instances.create(player, xi.zone.MAQUETTE_ABDHALJS_LEGION_B, 'ambuscade')
+        instances.arrive(player, xi.zone.MAQUETTE_ABDHALJS_LEGION_B)
+        player.assert:hasEffect(xi.effect.PROTECT)
+    end)
+
     it('plays the exit event and returns the player to Mhaura when it fails', function()
         local player   = xi.test.world:spawnPlayer({ zone = xi.zone.MHAURA, level = 75 })
         local instance = instances.create(player, xi.zone.MAQUETTE_ABDHALJS_LEGION_B, 'ambuscade')
