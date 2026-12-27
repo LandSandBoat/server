@@ -2591,7 +2591,7 @@ templates:
   Heraldic_Imp:
     id:         1933
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -2751,7 +2751,7 @@ templates:
   Imp:
     id:         2065
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -3721,8 +3721,8 @@ templates:
   Mokka:
     id:         2713
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -3743,8 +3743,8 @@ templates:
   Mokke:
     id:         2714
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -3765,8 +3765,8 @@ templates:
   Mokku:
     id:         2715
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:

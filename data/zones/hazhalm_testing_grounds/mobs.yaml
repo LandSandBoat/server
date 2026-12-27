@@ -2025,30 +2025,11 @@ templates:
           one_of: [hofud, valkyries_fork, valhalla_helm, valhalla_breastplate]
 
   Odins_Fool:
-    id:      2942
-    species: imp
-    type:    [notorious]
+    id:         2942
+    species:    imp
+    spell_list: imp
+    type:       [notorious]
     # Odin's Jester, Odin's Fool
-    spells:
-      - blizzard_iii
-      - aero_iii
-      - thunder_iii
-      - water_iii
-      - firaga_ii
-      - thundaga_ii
-      - poisonga_ii
-      - bio_ii
-      - burn
-      - choke
-      - drown
-      - aspir
-      - blaze_spikes
-      - stun
-      - sleep
-      - blind
-      - bind
-      - sleep_ii
-      - sleepga
     skill_list: imp
     attributes:
       combat:
@@ -2078,30 +2059,11 @@ templates:
           item:   page_from_balrahns_reflections
 
   Odins_Jester:
-    id:      2943
-    species: imp
-    type:    [notorious]
+    id:         2943
+    species:    imp
+    spell_list: imp
+    type:       [notorious]
     # Odin's Jester, Odin's Fool
-    spells:
-      - blizzard_iii
-      - aero_iii
-      - thunder_iii
-      - water_iii
-      - firaga_ii
-      - thundaga_ii
-      - poisonga_ii
-      - bio_ii
-      - burn
-      - choke
-      - drown
-      - aspir
-      - blaze_spikes
-      - stun
-      - sleep
-      - blind
-      - bind
-      - sleep_ii
-      - sleepga
     skill_list: imp
     attributes:
       combat:

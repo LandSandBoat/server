@@ -318,7 +318,7 @@ templates:
   Dark_Bugler:
     id:         910
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -885,7 +885,7 @@ templates:
   Heraldic_Imp_CM:
     id:         6636
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -1290,7 +1290,7 @@ templates:
   Locus_Imp:
     id:         7356
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -1623,7 +1623,7 @@ templates:
   Orderly_Imp:
     id:         3049
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -2183,8 +2183,8 @@ templates:
   Verdelet:
     id:         4221
     species:    imp
+    spell_list: imp
     type:       [notorious]
-    spell_list: beastmen_blm
     skills:
       - abrasive_tantara
       - deafening_tantara
@@ -2295,8 +2295,8 @@ templates:
   Zikko:
     id:         4503
     species:    imp
+    spell_list: imp
     type:       [notorious]
-    spell_list: default_buff
     skills:
       - frenetic_rip
       - grating_tantara

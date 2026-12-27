@@ -2450,8 +2450,8 @@ templates:
   Observant_Zekka:
     id:         2932
     species:    imp
+    spell_list: imp
     type:       [notorious]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -2836,7 +2836,7 @@ templates:
   Seneschal_Imp_BS:
     id:         6637
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

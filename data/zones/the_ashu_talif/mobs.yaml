@@ -279,7 +279,7 @@ templates:
   Swiftwinged_Gekko:
     id:         3826
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -299,7 +299,7 @@ templates:
   Watch_Imp:
     id:         4305
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -319,7 +319,7 @@ templates:
   Windjammer_Imp:
     id:         4348
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:

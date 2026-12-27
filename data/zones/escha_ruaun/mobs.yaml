@@ -563,8 +563,8 @@ templates:
   Emputa:
     id:         5670
     species:    imp
+    spell_list: imp
     type:       [notorious]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:

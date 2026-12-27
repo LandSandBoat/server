@@ -1200,7 +1200,7 @@ templates:
 
   Vile_Wahzil:
     id:         4233
-    species:    imp
+    species:    soulflayer
     spell_list: beastmen_blm
     skill_list: soulflayer
     attributes:
