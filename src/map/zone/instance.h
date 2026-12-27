@@ -80,6 +80,8 @@ private:
         Completed,
     };
 
+    void onEnter(CCharEntity* PChar) override; // onInstanceZoneIn of the zone's script
+
     void ClearEntities(); // Interrupts everyone and every mob
 
     const InstanceRecord&  record_; // owned by instanceutils, which keeps it for the life of the process

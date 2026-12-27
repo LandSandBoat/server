@@ -220,6 +220,8 @@ public:
     auto roamRegion(const std::string& name) const -> const RoamRegion*;
 
 private:
+    virtual void onEnter(CCharEntity* PChar); // takes what is lost outside an instance: pathos and temporary items
+
     void CharZoneIn(CCharEntity* PChar);
     void CharZoneOut(CCharEntity* PChar);
 

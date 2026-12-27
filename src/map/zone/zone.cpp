@@ -430,16 +430,14 @@ void CZone::IncreaseZoneCounter(CCharEntity* PChar)
 
     m_zoneEntities->InsertPC(PChar);
 
-    if (auto* PInstance = instance())
-    {
-        luautils::OnInstanceZoneIn(PChar, PInstance);
-    }
-    else
-    {
-        PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::OnZonePathos, EffectNotice::Silent);
-    }
-
+    onEnter(PChar);
     CharZoneIn(PChar);
+}
+
+void CZone::onEnter(CCharEntity* PChar)
+{
+    PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::OnZonePathos, EffectNotice::Silent);
+    charutils::ClearTempItems(PChar);
 }
 
 void CZone::SpawnMOBs(CCharEntity* PChar)
@@ -630,11 +628,6 @@ void CZone::CharZoneIn(CCharEntity* PChar)
             PChar->PTreasurePool = new CTreasurePool(TreasurePoolType::Solo);
             PChar->PTreasurePool->addMember(PChar);
         }
-    }
-
-    if (!((GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown))
-    {
-        charutils::ClearTempItems(PChar);
     }
 
     if (m_BattlefieldHandler)

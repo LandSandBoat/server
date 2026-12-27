@@ -92,11 +92,24 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
         PChar->StatusEffectContainer->AddStatusEffect(xi::StatusEffect::LevelRestriction, static_cast<uint16>(xi::StatusEffect::LevelRestriction), getLevelRestriction(), 0s, 0s);
     }
 
-    if (!std::exchange(hasEntered_[PChar->id], true))
+    // The entrance sends everyone to 0, 0, 0, also when they come back.
+    const auto& pos          = PChar->loc.p;
+    const bool  isFirstEntry = !std::exchange(hasEntered_[PChar->id], true);
+    if (isFirstEntry || (pos.x == 0 && pos.y == 0 && pos.z == 0))
     {
         PChar->loc.p = GetEntryLoc();
+        onEntityMoved(PChar);
+    }
+
+    if (isFirstEntry)
+    {
         PChar->PAI->QueueAction(queueAction_t(400ms, false, luautils::AfterInstanceRegister));
     }
+}
+
+void CInstance::onEnter(CCharEntity* PChar)
+{
+    luautils::OnInstanceZoneIn(PChar, this);
 }
 
 auto CInstance::ZoneServer(const timer::time_point tick) -> Task<void>
