@@ -1,6 +1,6 @@
 -----------------------------------
 -- Area: Dynamis - Qufim
---  Mob: Lost Scolopendra
+--  Mob: Scolopendra
 -----------------------------------
 mixins = { require('scripts/mixins/dynamis_dreamland') }
 -----------------------------------
@@ -9,6 +9,7 @@ local entity = {}
 
 entity.onMobSpawn = function(mob)
     xi.dynamis.mobInfo(mob)
+    mob:setMod(xi.mod.REGEN, 100)
     mob:setMod(xi.mod.DOUBLE_ATTACK, 95)
 end
 
