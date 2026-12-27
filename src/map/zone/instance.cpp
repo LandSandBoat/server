@@ -58,12 +58,14 @@ CInstance::CInstance(Scheduler& scheduler, MapConfig config, ZoneRoot& root, con
 {
     TracyZoneScoped;
 
-    const auto& music = record.Data.Music;
+    const auto& own = record.Data.Music;
 
-    SetBackgroundMusicDay(music.Day.value_or(GetBackgroundMusicDay()));
-    SetBackgroundMusicNight(music.Night.value_or(GetBackgroundMusicNight()));
-    SetSoloBattleMusic(music.BattleSolo.value_or(GetSoloBattleMusic()));
-    SetPartyBattleMusic(music.BattleParty.value_or(GetPartyBattleMusic()));
+    music() = {
+        .Day         = own.Day.value_or(music().Day),
+        .Night       = own.Night.value_or(music().Night),
+        .BattleSolo  = own.BattleSolo.value_or(music().BattleSolo),
+        .BattleParty = own.BattleParty.value_or(music().BattleParty),
+    };
 }
 
 CInstance::~CInstance()

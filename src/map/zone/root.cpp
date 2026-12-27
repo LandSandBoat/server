@@ -100,12 +100,7 @@ ZoneRoot::ZoneRoot(Scheduler& scheduler, MapConfig config, const xi::ZoneId zone
     tax_              = static_cast<uint16>(settings->Tax * 100); // tax for bazaar
     weatherPool_      = settings->Weather;
     navMeshData_      = settings->NavMesh;
-    music_            = {
-        .m_songDay   = settings->Music.Day,
-        .m_songNight = settings->Music.Night,
-        .m_bSongS    = settings->Music.BattleSolo,
-        .m_bSongM    = settings->Music.BattleParty,
-    };
+    music_            = settings->Music;
 
     LoadZoneLines(*settings);
 }
@@ -157,7 +152,7 @@ auto ZoneRoot::getLevelRestriction() const -> uint8
     return levelRestriction_;
 }
 
-auto ZoneRoot::music() const -> const zoneMusic_t&
+auto ZoneRoot::music() const -> const xi::data::ZoneMusicData&
 {
     return music_;
 }

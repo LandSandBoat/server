@@ -306,12 +306,12 @@ auto CLuaZone::insertDynamicEntity(sol::table table) -> CBaseEntity*
 
 void CLuaZone::setSoloBattleMusic(uint16 musicId)
 {
-    m_pLuaZone->SetSoloBattleMusic(musicId);
+    m_pLuaZone->music().BattleSolo = musicId;
 }
 
 auto CLuaZone::getSoloBattleMusic()
 {
-    return m_pLuaZone->GetSoloBattleMusic();
+    return m_pLuaZone->music().BattleSolo;
 }
 
 /************************************************************************
@@ -321,12 +321,12 @@ auto CLuaZone::getSoloBattleMusic()
 
 void CLuaZone::setPartyBattleMusic(uint16 musicId)
 {
-    m_pLuaZone->SetPartyBattleMusic(musicId);
+    m_pLuaZone->music().BattleParty = musicId;
 }
 
 auto CLuaZone::getPartyBattleMusic()
 {
-    return m_pLuaZone->GetPartyBattleMusic();
+    return m_pLuaZone->music().BattleParty;
 }
 
 /************************************************************************
@@ -336,12 +336,12 @@ auto CLuaZone::getPartyBattleMusic()
 
 void CLuaZone::setBackgroundMusicDay(uint16 musicId)
 {
-    m_pLuaZone->SetBackgroundMusicDay(musicId);
+    m_pLuaZone->music().Day = musicId;
 }
 
 auto CLuaZone::getBackgroundMusicDay()
 {
-    return m_pLuaZone->GetBackgroundMusicDay();
+    return m_pLuaZone->music().Day;
 }
 
 /************************************************************************
@@ -351,12 +351,12 @@ auto CLuaZone::getBackgroundMusicDay()
 
 void CLuaZone::setBackgroundMusicNight(uint16 musicId)
 {
-    m_pLuaZone->SetBackgroundMusicNight(musicId);
+    m_pLuaZone->music().Night = musicId;
 }
 
 auto CLuaZone::getBackgroundMusicNight()
 {
-    return m_pLuaZone->GetBackgroundMusicNight();
+    return m_pLuaZone->music().Night;
 }
 
 auto CLuaZone::queryEntitiesByName(const std::string& name) -> sol::table

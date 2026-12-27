@@ -198,10 +198,10 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
     packet.GrapIDTbl[7] = look->sub + 0x7000;
     packet.GrapIDTbl[8] = look->ranged + 0x8000;
 
-    packet.MusicNum[0] = PChar->loc.zone->GetBackgroundMusicDay();
-    packet.MusicNum[1] = PChar->loc.zone->GetBackgroundMusicNight();
-    packet.MusicNum[2] = PChar->loc.zone->GetSoloBattleMusic();
-    packet.MusicNum[3] = PChar->loc.zone->GetPartyBattleMusic();
+    packet.MusicNum[0] = PChar->loc.zone->music().Day;
+    packet.MusicNum[1] = PChar->loc.zone->music().Night;
+    packet.MusicNum[2] = PChar->loc.zone->music().BattleSolo;
+    packet.MusicNum[3] = PChar->loc.zone->music().BattleParty;
     packet.MusicNum[4] = PChar->animation == xi::Animation::Mount ? 0x54 : 0xD4;
 
     const auto csid = currentEvent->eventId;

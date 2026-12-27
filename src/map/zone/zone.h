@@ -144,15 +144,7 @@ public:
     auto getName() const -> const std::string&;
     auto GetZoneLine(uint32 zoneLineID) -> zoneLine_t*;
 
-    auto GetSoloBattleMusic() const -> uint16;
-    auto GetPartyBattleMusic() const -> uint16;
-    auto GetBackgroundMusicDay() const -> uint16;
-    auto GetBackgroundMusicNight() const -> uint16;
-
-    void SetSoloBattleMusic(uint16 music);
-    void SetPartyBattleMusic(uint16 music);
-    void SetBackgroundMusicDay(uint16 music);
-    void SetBackgroundMusicNight(uint16 music);
+    auto music() -> xi::data::ZoneMusicData&;
 
     auto queryEntitiesByName(const std::string& pattern) -> const QueryByNameResult_t&;
 
@@ -241,19 +233,15 @@ private:
 
     HashMap<std::string, uint32> localVars_;
 
-    zoneMusic_t m_zoneMusic;
-    uint8       m_levelRestriction;
-
-    CZoneEntities* m_zoneEntities;
-
-    CTreasurePool* m_TreasurePool{};
+    xi::data::ZoneMusicData music_;
+    uint8                   m_levelRestriction;
 
     HashMap<std::string, QueryByNameResult_t> m_queryByNameResults;
 
-    CBattlefieldHandler*             m_BattlefieldHandler{}; // BCNM Instances in this zone
-    CCampaignHandler*                m_CampaignHandler{};    // WOTG campaign information for this zone
-    std::unique_ptr<SpawnHandler>    m_spawnHandler;         // Handles mob respawns
-    std::unique_ptr<NominateManager> nominateManager_;       // Active /nominate proposals in this zone
-
-    timer::time_point m_LoadedAt; // The time the zone was loaded
+    std::unique_ptr<SpawnHandler>        m_spawnHandler;       // Handles mob respawns
+    std::unique_ptr<NominateManager>     nominateManager_;     // Active /nominate proposals in this zone
+    std::unique_ptr<CCampaignHandler>    m_CampaignHandler;    // WOTG campaign information for this zone
+    std::unique_ptr<CBattlefieldHandler> m_BattlefieldHandler; // BCNM Instances in this zone
+    std::unique_ptr<CZoneEntities>       m_zoneEntities;
+    std::unique_ptr<CTreasurePool>       m_TreasurePool;
 };
