@@ -21,8 +21,8 @@
 
 #pragma once
 
-#include "instance.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 #include <common/types/flat_hash_map.h>
 

@@ -23,13 +23,13 @@
 #include <atomic>
 #include <thread>
 
-#include "instance.h"
+#include "zone/instance.h"
 
 #include "ai/ai_container.h"
 #include "entities/char_entity.h"
 #include "lua/luautils.h"
 #include "utils/instanceutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "common/timer.h"
 

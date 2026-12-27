@@ -27,7 +27,7 @@
 #include "data/loader.h"
 #include "lua/luautils.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <algorithm>
 #include <stdexcept>

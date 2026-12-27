@@ -38,8 +38,8 @@
 #include "latent_effect_container.h"
 #include "map_session.h"
 #include "map_statistics.h"
-#include "zone.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
+#include "zone/zone.h"
 
 extern std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
 

@@ -32,7 +32,7 @@
 #include "utils/charutils.h"
 #include "utils/petutils.h"
 #include "utils/puppetutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 auto GP_CLI_COMMAND_EXTENDED_JOB::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
 {

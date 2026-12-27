@@ -26,7 +26,7 @@
 #include "common/cbasetypes.h"
 #include "common/database.h"
 #include "data/enums/nation.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 struct region_control_t
 {

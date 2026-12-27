@@ -27,7 +27,7 @@
 #include <stdexcept>
 
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

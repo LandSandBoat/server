@@ -23,7 +23,7 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/terrain_type.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <sol/forward.hpp>
 

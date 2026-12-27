@@ -27,7 +27,7 @@
 #include <common/timer.h>
 
 #include "map_config.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 //
 // Forward Declarations

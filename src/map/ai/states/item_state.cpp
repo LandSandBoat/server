@@ -47,7 +47,7 @@
 #include "lua/luautils.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CItemState::CItemState(xi::Badge<CState>, CCharEntity* PEntity, const EntityId& target, const uint8 loc, const uint8 slotid)
 : CState(PEntity, target)

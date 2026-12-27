@@ -40,7 +40,6 @@
 #include "data/loader.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
-#include "instance.h"
 #include "instanceutils.h"
 #include "lua/luautils.h"
 #include "map_engine.h"
@@ -54,6 +53,7 @@
 #include "utils/dataset_loader.h"
 #include "weather/schedule.h"
 #include "weather/stream.h"
+#include "zone/instance.h"
 #include "zone_instance.h"
 
 #include <algorithm>

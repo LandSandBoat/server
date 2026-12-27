@@ -28,9 +28,9 @@
 #include "entities/char_entity.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
-#include "instance.h"
 #include "lua/luautils.h"
 #include "mobutils.h"
+#include "zone/instance.h"
 #include "zone_instance.h"
 #include "zoneutils.h"
 

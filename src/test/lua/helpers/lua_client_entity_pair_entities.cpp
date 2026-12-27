@@ -30,7 +30,7 @@
 #include "map/lua/lua_base_entity.h"
 #include "map/map_engine.h"
 #include "map/utils/zoneutils.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 #include "test_char.h"
 #include "test_common.h"
 

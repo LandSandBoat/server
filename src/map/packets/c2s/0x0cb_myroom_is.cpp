@@ -26,7 +26,7 @@
 #include "enums/msg_std.h"
 #include "packets/c2s/validation.h"
 #include "utils/charutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

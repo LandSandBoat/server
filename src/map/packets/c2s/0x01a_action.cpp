@@ -51,7 +51,7 @@
 #include "utils/charutils.h"
 #include "utils/fishingutils.h"
 #include "utils/mountutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

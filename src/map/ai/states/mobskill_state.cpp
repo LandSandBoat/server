@@ -39,7 +39,7 @@
 #include "packets/s2c/0x029_battle_message.h"
 #include "status_effect_container.h"
 #include "utils/battleutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CMobSkillState::CMobSkillState(xi::Badge<CState>, CBattleEntity* PEntity, const EntityId& target, const xi::MobSkill wsid, const Maybe<timer::duration> castTimeOverride, const Maybe<uint16> tpCostOverride)
 : CState(PEntity, target)

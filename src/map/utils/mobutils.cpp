@@ -30,7 +30,6 @@
 #include "data/enums/mob_skill_list.h"
 #include "data/loader.h"
 #include "grades.h"
-#include "instance.h"
 #include "items/item_weapon.h"
 #include "lua/luautils.h"
 #include "mob_spell_container.h"
@@ -40,7 +39,8 @@
 #include "trait.h"
 #include "utils/dataset_loader.h"
 #include "utils/itemutils.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
+#include "zone/instance.h"
 #include "zoneutils.h"
 
 #include <deque>

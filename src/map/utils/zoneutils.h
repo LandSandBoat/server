@@ -26,7 +26,7 @@
 
 #include <queue>
 
-#include "zone.h"
+#include "zone/zone.h"
 
 class CBaseEntity;
 class CCharEntity;

@@ -50,8 +50,8 @@ set(MAP_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/grades.h
     ${CMAKE_CURRENT_SOURCE_DIR}/guild.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/guild.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/instance.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/instance.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/instance.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/instance.h
     ${CMAKE_CURRENT_SOURCE_DIR}/ipc_client.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ipc_client.h
     ${CMAKE_CURRENT_SOURCE_DIR}/inventory_sync_state.cpp
@@ -172,12 +172,12 @@ set(MAP_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/ximesh.h
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/ximesh_impl.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ximesh/ximesh_impl.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone_entities.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone_entities.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/entities.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/entities.h
     ${CMAKE_CURRENT_SOURCE_DIR}/zone_instance.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/zone_instance.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/zone.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/zone/zone.h
 )
 
 xi_collect_modules(module_sources module_include_dirs module_cmakelists)

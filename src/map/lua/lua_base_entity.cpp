@@ -43,7 +43,6 @@
 #include "enmity_container.h"
 #include "fishingcontest.h"
 #include "guild.h"
-#include "instance.h"
 #include "ipc_client.h"
 #include "item_container.h"
 #include "job_points.h"
@@ -64,7 +63,8 @@
 #include "timetriggers.h"
 #include "trade_container.h"
 #include "weapon_skill.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 #include "ai/ai_container.h"
 

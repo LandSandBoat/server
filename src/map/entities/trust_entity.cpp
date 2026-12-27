@@ -39,7 +39,7 @@
 #include "recast_container.h"
 #include "status_effect_container.h"
 #include "utils/battleutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

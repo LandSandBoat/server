@@ -26,7 +26,7 @@
 
 #include <common/application.h>
 
-#include "zone.h"
+#include "zone/zone.h"
 
 //
 // Forward Declarations

@@ -31,7 +31,7 @@
 #include "packets/s2c/0x029_battle_message.h"
 #include "packets/s2c/0x058_assist.h"
 #include "utils/battleutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {

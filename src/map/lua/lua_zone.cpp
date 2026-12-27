@@ -31,7 +31,7 @@
 #include "luautils.h"
 #include "trigger_area.h"
 #include "ximesh/ximesh.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CLuaZone::CLuaZone(CZone* PZone)
 : m_pLuaZone(PZone)
