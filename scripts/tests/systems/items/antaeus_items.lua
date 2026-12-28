@@ -23,6 +23,7 @@ describe('Antaeus item effects', function()
         mob:addStatusEffect(xi.effect.MIGHTY_STRIKES, { power = 1, duration = 7200, origin = mob })
         assert(mob:hasStatusEffect(xi.effect.MIGHTY_STRIKES))
 
+        ---@diagnostic disable-next-line: missing-parameter
         perforatedWing.onItemUse(mob)
 
         assert(not mob:hasStatusEffect(xi.effect.MIGHTY_STRIKES))
@@ -32,6 +33,7 @@ describe('Antaeus item effects', function()
         mob:setMod(xi.mod.REGEN, 1000)
         assert(mob:getMod(xi.mod.REGEN) == 1000)
 
+        ---@diagnostic disable-next-line: missing-parameter
         seaMonkVenom.onItemUse(mob)
 
         assert(mob:getMod(xi.mod.REGEN) == 0)
@@ -41,6 +43,7 @@ describe('Antaeus item effects', function()
         mob:setMod(xi.mod.RECEIVED_DAMAGE_CAP, 100)
         assert(mob:getMod(xi.mod.RECEIVED_DAMAGE_CAP) == 100)
 
+        ---@diagnostic disable-next-line: missing-parameter
         undyingMoiety.onItemUse(mob)
 
         assert(mob:getMod(xi.mod.RECEIVED_DAMAGE_CAP) == 0)
