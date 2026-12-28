@@ -148,7 +148,14 @@ local function checkReappear(mob)
             return add and not add:isSpawned()
         end)
 
-        if allAddsDespawned then
+        -- Longest absence in retail captures: 200 seconds
+        local isOverdue = GetSystemTime() >= mob:getLocalVar('returnBy')
+
+        if isOverdue then
+            despawnAllAdds()
+        end
+
+        if allAddsDespawned or isOverdue then
             reset(mob)
             mob:setLocalVar('nextTransform', GetSystemTime() + 120)
         end
@@ -167,14 +174,16 @@ end
 
 -- Should not be necessary but just in case, ensure all adds are despawned
 entity.onMobDespawn = despawnAllAdds
-entity.onMobSpawn   = despawnAllAdds
+entity.onMobSpawn   = function(mob)
+    despawnAllAdds()
+    -- He can despawn while hidden
+    reset(mob)
+end
 
 entity.onMobEngage  = function(mob, target)
     if mob:getLocalVar('nextTransform') == 0 then
         mob:setLocalVar('nextTransform', GetSystemTime() + 120)
     end
-
-    reset(mob)
 end
 
 -- Check if adds are gone and we should reappear
@@ -189,6 +198,7 @@ entity.onMobWeaponSkill = function(mob, target, skill, action)
     then
         local selectedMobs
         vanish(mob)
+        mob:setLocalVar('returnBy', GetSystemTime() + 200)
         if math.randomInt(1, 2) == 1 then
             selectedMobs = vampyrBats
             mob:setLocalVar('addsFamily', 1)
