@@ -39746,7 +39746,7 @@ items:
     id:        4692                                                            # DAT missing SCROLL flag
     names:     {sort: haste_ii, jp: ヘイストII}
     type:      usable
-    spell:     atomos
+    spell:     haste_ii
     flags:     [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
     auction:   white_magic
     base_sell: 9250
@@ -49280,7 +49280,7 @@ items:
     id:          5502
     names:       {jp: 協力者のダイス}
     type:        usable
-    job_ability: deploy
+    job_ability: allies_roll
     flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
     auction:     dice
     base_sell:   4857
@@ -49293,7 +49293,7 @@ items:
     id:          5503
     names:       {jp: 倹約家のダイス}
     type:        usable
-    job_ability: deactivate
+    job_ability: misers_roll
     flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
     auction:     dice
     base_sell:   3850
@@ -49306,7 +49306,7 @@ items:
     id:          5504
     names:       {jp: 相棒のダイス}
     type:        usable
-    job_ability: libra
+    job_ability: companions_roll
     flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
     auction:     dice
     base_sell:   3832
@@ -49319,7 +49319,7 @@ items:
     id:          5505
     names:       {jp: 迎撃のダイス}
     type:        usable
-    job_ability: tactical_switch
+    job_ability: avengers_roll
     flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
     auction:     dice
     base_sell:   5156
@@ -59104,24 +59104,26 @@ items:
       cast_time: 1
 
   geomancer_die:
-    id:        6368
-    names:     {jp: 風水士のダイス}
-    type:      usable
-    flags:     [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
-    auction:   dice
-    base_sell: 5625
+    id:          6368
+    names:       {jp: 風水士のダイス}
+    type:        usable
+    job_ability: naturalists_roll
+    flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
+    auction:     dice
+    base_sell:   5625
     usable:
       targets:   [self]
       cast_time: 1
       animation: 55
 
   rune_fencer_die:
-    id:        6369
-    names:     {jp: 魔導剣士のダイス}
-    type:      usable
-    flags:     [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
-    auction:   dice
-    base_sell: 6000
+    id:          6369
+    names:       {jp: 魔導剣士のダイス}
+    type:        usable
+    job_ability: runeists_roll
+    flags:       [mystery_box, mog_garden, scroll, can_use, can_trade_npc, rare]
+    auction:     dice
+    base_sell:   6000
     usable:
       targets:   [self]
       cast_time: 1
