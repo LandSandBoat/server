@@ -22,6 +22,7 @@
 #pragma once
 
 #include "common/cbasetypes.h"
+#include "common/macros.h"
 
 enum UCONTAINERTYPE
 {
@@ -52,6 +53,9 @@ class CUContainer
 {
 public:
     CUContainer();
+    ~CUContainer();
+
+    DISALLOW_COPY_AND_MOVE(CUContainer);
 
     auto GetType() -> UCONTAINERTYPE;
 

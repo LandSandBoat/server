@@ -28,6 +28,12 @@ CUContainer::CUContainer()
     Clean();
 }
 
+// Delivery box items are owned by the container, so free any still held when the character goes away
+CUContainer::~CUContainer()
+{
+    Clean();
+}
+
 /************************************************************************
  *                                                                       *
  *  Clean the container                                                  *
