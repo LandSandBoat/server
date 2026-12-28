@@ -15,6 +15,10 @@ entity.onMobSpawn = function(mob)
     mob:setLocalVar('[2hour]HPP', math.randomInt(70, 80))
     mob:setLocalVar('[2hour]Used', 0)
     mob:setLocalVar('nextTrebuchetTime', 0)
+
+    mob:addStatusEffect(xi.effect.MIGHTY_STRIKES, { power = 1, duration = 7200, origin = mob })
+    mob:setMod(xi.mod.RECEIVED_DAMAGE_CAP, 100)
+    mob:setMod(xi.mod.REGEN, 1000)
 end
 
 entity.onMobFight = function(mob, target)

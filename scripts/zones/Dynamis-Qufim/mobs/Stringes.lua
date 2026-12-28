@@ -9,6 +9,7 @@ local entity = {}
 
 entity.onMobSpawn = function(mob)
     xi.dynamis.mobInfo(mob)
+    mob:setMod(xi.mod.CRITHITRATE, 100)
 end
 
 entity.onMobMobskillChoose = function(mob, target, skillId)

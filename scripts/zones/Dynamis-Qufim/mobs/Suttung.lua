@@ -8,6 +8,7 @@ mixins = { require('scripts/mixins/dynamis_dreamland') }
 local entity = {}
 
 entity.onMobSpawn = function(mob)
+    mob:setMod(xi.mod.RECEIVED_DAMAGE_CAP, 100)
     xi.dynamis.mobInfo(mob)
 end
 
