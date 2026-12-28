@@ -1612,11 +1612,13 @@ templates:
           item:   page_from_balrahns_reflections
 
   Logi:
-    id:         7083
-    species:    bomb
-    type:       [notorious]
-    spells:     [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
-    skill_list: logi
+    id:      7083
+    species: bomb
+    type:    [notorious]
+    spells:  [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
+    skills:
+      - berserk_bomb
+      - self_destruct_bomb
     attributes:
       combat:
         skill: staff
@@ -1647,7 +1649,12 @@ templates:
     species:      bomb
     type:         [notorious]
     spells:       [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
-    skill_list:   logi
+    skills:
+      - vulcanian_impact_2
+      - heat_wave_2
+      - hellstorm
+      - berserk_bomb_big
+      - self_destruct_bomb_big
     attributes:
       combat:
         skill: staff
@@ -3998,51 +4005,51 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096892:
-    template: Rotting_Huskarl_drk
+    template: Rotting_Huskarl_thf
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096893:
-    template: Rotting_Huskarl_thf
+    template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096894:
-    template: Rotting_Huskarl_drk
+    template: Rotting_Huskarl_thf
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096895:
-    template: Rotting_Huskarl_thf
+    template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096896:
-    template: Rotting_Huskarl_drk
+    template: Rotting_Huskarl_thf
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096897:
-    template: Rotting_Huskarl_thf
+    template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096898:
-    template: Rotting_Huskarl_drk
+    template: Rotting_Huskarl_thf
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096899:
-    template: Rotting_Huskarl_thf
+    template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096900:
-    template: Rotting_Huskarl_drk
+    template: Rotting_Huskarl_thf
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096901:
-    template: Rotting_Huskarl_thf
-    at:       [1.000, 1.000, 1.000]
-    level:    [82, 82]
-  17096902:
     template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
-  17096903:
+  17096902:
     template: Rotting_Huskarl_thf
+    at:       [1.000, 1.000, 1.000]
+    level:    [82, 82]
+  17096903:
+    template: Rotting_Huskarl_drk
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17096904:
@@ -4862,51 +4869,51 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097102:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097103:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097104:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097105:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097106:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097107:
-    template: Logi_grow
+    template: Logi
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097108:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097109:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097110:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097111:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097112:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097113:
-    template: Logi
+    template: Logi_grow
     at:       [1.000, 1.000, 1.000]
     level:    [82, 82]
   17097114:
