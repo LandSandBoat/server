@@ -52,7 +52,7 @@ templates:
     id:         137
     species:    kindred
     type:       [notorious]
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: dagger
@@ -175,7 +175,7 @@ templates:
     id:         351
     species:    kindred
     type:       [notorious]
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: dagger
@@ -251,7 +251,7 @@ templates:
       - blaze_spikes
       - stun
       - sleepga
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: staff
@@ -300,7 +300,7 @@ templates:
       - absorb_mnd
       - absorb_chr
       - absorb_tp
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: sword
@@ -330,7 +330,7 @@ templates:
     display_name: Berserkr
     species:      kindred
     type:         [notorious]
-    skill_list:   kindred_2
+    skill_list:   einherjar_demon
     attributes:
       combat:
         skill: axe
@@ -359,7 +359,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_drk
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: hand_to_hand
@@ -443,7 +443,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_blm
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: great_axe
@@ -499,10 +499,16 @@ templates:
           item:   page_from_balrahns_reflections
 
   Corrupt_Einherjar:
-    id:         800
-    species:    taurus
-    type:       [notorious]
-    skill_list: tauri
+    id:      800
+    species: taurus
+    type:    [notorious]
+    skills:
+      - triclip_1879
+      - back_swish_1880
+      - mow_1881
+      - frightful_roar_1882
+      - mortal_ray_1883
+      - unblessed_armor_1884
     attributes:
       combat:
         skill: scythe
@@ -830,8 +836,9 @@ templates:
         look:
           type:  standard
           model: 291
-        model_size:  1
-        hitbox:     37
+        animation_sub:  4
+        model_size:     1
+        hitbox:        37
       behaviors:
         aggressive:     true
         links:          true
@@ -989,7 +996,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_blm
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: great_axe
@@ -1018,7 +1025,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_drk
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: scythe
@@ -1233,7 +1240,7 @@ templates:
     id:         1936
     species:    kindred
     type:       [notorious]
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: dagger
@@ -1317,7 +1324,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_blm
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: great_axe
@@ -1372,7 +1379,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_drk
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: hand_to_hand
@@ -1684,9 +1691,11 @@ templates:
     species: manticore
     type:    [notorious]
     skills:
+      - deadly_hold_1
       - tail_swing_1
       - tail_smash_1
       - heat_breath_1
+      - riddle_1
       - great_sandstorm_1
       - great_whirlwind_1
     attributes:
@@ -1742,7 +1751,7 @@ templates:
       - sleep_ii
       - sleepga
       - sleepga_ii
-    skill_list: ahriman
+    skill_list: einherjar_eye
     attributes:
       combat:
         skill: staff
@@ -1827,10 +1836,15 @@ templates:
         hp: 95000
 
   Morbol_Emperor:
-    id:         2744
-    species:    morbol
-    type:       [notorious, battlefield]
-    skill_list: morbol_toau
+    id:      2744
+    species: morbol
+    type:    [notorious, battlefield]
+    skills:
+      - impale_bind
+      - vampiric_lash
+      - bad_breath
+      - sweet_breath_728
+      - vampiric_root
     attributes:
       combat:
         skill: scythe
@@ -1912,6 +1926,8 @@ templates:
     id:      2771
     species: bird
     type:    [notorious]
+    skills:
+      - helldive_1
     attributes:
       speed:           48
       animation_speed: 40
@@ -1933,9 +1949,10 @@ templates:
         hp: 5250
 
   Nickur:
-    id:      2838
-    species: doomed
-    type:    [notorious]
+    id:         2838
+    species:    doomed
+    type:       [notorious]
+    skill_list: doomed
     attributes:
       combat:
         skill: axe
@@ -2153,7 +2170,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_blm
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: great_axe
@@ -2391,6 +2408,11 @@ templates:
     id:      3436
     species: tiger
     type:    [notorious]
+    skills:
+      - roar_2
+      - razor_fang_2
+      - claw_cyclone_2
+      - crossthrash_2
     attributes:
       speed:           81
       animation_speed: 68
@@ -2568,6 +2590,8 @@ templates:
       - bind
       - sleep_ii
       - sleepga_ii
+    skills:
+      - immortal_shield
     attributes:
       combat:
         skill: axe
@@ -2640,10 +2664,18 @@ templates:
         hp: 82000
 
   Tanngrisnir:
-    id:         3842
-    species:    dragon
-    type:       [notorious, battlefield]
-    skill_list: tanngrisnir
+    id:      3842
+    species: dragon
+    type:    [notorious, battlefield]
+    skills:
+      - flame_breath
+      - body_slam
+      - heavy_stomp
+      - chaos_blade
+      - petro_eyes
+      - thornsong_1
+      - lodesong_1
+      - nullsong
     attributes:
       combat:
         skill: staff
@@ -2668,7 +2700,7 @@ templates:
     species:    kindred
     type:       [notorious]
     spell_list: beastmen_drk
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: hand_to_hand
@@ -2697,7 +2729,7 @@ templates:
     id:         4069
     species:    kindred
     type:       [notorious]
-    skill_list: kindred_2
+    skill_list: einherjar_demon
     attributes:
       combat:
         skill: dagger
@@ -2725,7 +2757,7 @@ templates:
     id:         4109
     species:    bat
     type:       [notorious]
-    skill_list: bat
+    skill_list: bat_cop
     attributes:
       combat:
         skill: axe
@@ -2938,7 +2970,7 @@ templates:
       - blind
       - bind
       - sleepga
-    skill_list: bloody_bones_1
+    skill_list: rotting_huskarl
     attributes:
       combat:
         skill: staff
@@ -3018,7 +3050,7 @@ templates:
     display_name: Vanquished_Einherjar
     species:      draugar
     type:         [notorious]
-    skill_list:   bloody_bones_1
+    skill_list:   rotting_huskarl
     attributes:
       combat:
         skill: polearm

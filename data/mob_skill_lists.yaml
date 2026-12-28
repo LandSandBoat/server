@@ -4320,4 +4320,24 @@ mob_skill_lists:
       - double_whammy
       - gilded_torpor
 
-  # Next ID : 2115
+  einherjar_demon:
+    id: 2115
+    skills:
+      - soul_drain_1145
+      - hecatomb_wave_1146
+      - demonic_howl_1147
+      - condemnation
+      - quadrastrike_1150
+
+  einherjar_eye:
+    id: 2116
+    skills:
+      - blindeye
+      - eyes_on_me
+      - hypnosis
+      - mind_break
+      - binding_wave
+      - airy_shield
+      - level_5_petrify
+
+  # Next ID : 2117
