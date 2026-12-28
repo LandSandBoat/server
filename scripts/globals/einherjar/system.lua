@@ -110,15 +110,7 @@ local function cleanChamber(chamberData)
             mob:removeListener('EINHERJAR_DESPAWN')
             DespawnMob(mob:getID())
         end
-
-        xi.einherjar.unlockMob(mob:getID())
     end
-
-    for _, mob in pairs(chamberData.deadMobs) do
-        xi.einherjar.unlockMob(mob:getID())
-    end
-
-    xi.einherjar.unlockMob(chamberData.encounters.boss)
 
     if chamberData.lootCrate then
         xi.einherjar.hideCrate(chamberData.lootCrate)
@@ -133,6 +125,7 @@ end
 
 local function releaseChamber(chamberId)
     log(chamberId, 'Releasing chamber')
+    xi.einherjar.unlockMobs(chamberId)
     chambersInstances[chamberId] = nil
 end
 

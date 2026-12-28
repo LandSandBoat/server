@@ -7,11 +7,28 @@ xi.einherjar = xi.einherjar or {}
 local ID = zones[xi.zone.HAZHALM_TESTING_GROUNDS]
 
 -- Ensure two concurrent chambers cannot plan the same mobs
+-- Each planned mob, and the chamber that holds it
 local lockedMobs = {}
 
--- Removes lock on mob
-xi.einherjar.unlockMob = function(mobId)
-    lockedMobs[mobId] = nil
+local function lockMobs(mobIds, chamberId)
+    for _, mobId in ipairs(mobIds) do
+        lockedMobs[mobId] = chamberId
+    end
+end
+
+local function anyLocked(mobIds)
+    return utils.any(mobIds, function(_, mobId)
+        return lockedMobs[mobId] ~= nil
+    end)
+end
+
+-- Frees all mobs planned for a chamber, even those that never spawned
+xi.einherjar.unlockMobs = function(chamberId)
+    for mobId, owner in pairs(lockedMobs) do
+        if owner == chamberId then
+            lockedMobs[mobId] = nil
+        end
+    end
 end
 
 local mobPool =
@@ -85,14 +102,14 @@ local mobPool =
 }
 
 -- Returns a random mob family for given chamber tier
--- Family is locked until explicitedly unlocked by chamber
-local function getRandomMobFamily(chamberTier)
+-- The family stays locked until the chamber closes
+local function getRandomMobFamily(chamberTier, chamberId)
     local availableFamilies = {}
 
     -- Collect families that are not locked
     for _, mobFamily in ipairs(mobPool[chamberTier]) do
-        -- No need to store all IDs, just check the first one
-        if not lockedMobs[mobFamily[1]] then
+        -- Families can share mobs, like Logi in wings 1 and 3
+        if not anyLocked(mobFamily) then
             table.insert(availableFamilies, mobFamily)
         end
     end
@@ -103,7 +120,7 @@ local function getRandomMobFamily(chamberTier)
 
     -- Lock the selected family
     local selectedFamily = availableFamilies[math.randomInt(1, #availableFamilies)]
-    lockedMobs[selectedFamily[1]] = true
+    lockMobs(selectedFamily, chamberId)
 
     return selectedFamily
 end
@@ -140,8 +157,8 @@ local bossPool =
 }
 
 -- Returns a random boss for given chamber tier
--- Boss is locked until explicitly unlocked by chamber
-local function getRandomBoss(chamberTier)
+-- The boss stays locked until the chamber closes
+local function getRandomBoss(chamberTier, chamberId)
     local availableBosses = {}
 
     -- Collect bosses that are not locked
@@ -160,7 +177,7 @@ local function getRandomBoss(chamberTier)
     local selectedBoss = availableBosses[index]
 
     -- Lock the selected boss and return it
-    lockedMobs[selectedBoss] = true
+    lockMobs({ selectedBoss }, chamberId)
 
     return selectedBoss
 end
@@ -247,7 +264,7 @@ xi.einherjar.makeChamberPlan = function(chamberId)
     local chamberTier = math.ceil(chamberId / 3)
     local chamberConfig =
     {
-        boss    = getRandomBoss(chamberTier),
+        boss    = getRandomBoss(chamberTier, chamberId),
         special = getRandomSpecial(chamberId),
         waves   = {}
     }
@@ -292,16 +309,10 @@ xi.einherjar.makeChamberPlan = function(chamberId)
     local normalFamilyCount = isMotsognir and (familyCount - 1) or familyCount
 
     for j = 1, normalFamilyCount do
-        local family = getRandomMobFamily(chamberTier)
+        local family = getRandomMobFamily(chamberTier, chamberId)
         if not family then
             print('ERROR: Einherjar unable to plan chamber: no mob family available for tier ', chamberTier)
-            xi.einherjar.unlockMob(chamberConfig.boss)
-            for _, f in ipairs(families) do
-                for _, id in ipairs(f) do
-                    xi.einherjar.unlockMob(id)
-                end
-            end
-
+            xi.einherjar.unlockMobs(chamberId)
             return nil
         end
 
