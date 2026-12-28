@@ -858,7 +858,7 @@ xi.casket_loot.casketItems =
     },
     [xi.zone.CAPE_TERIGGAN] =
     {
-        regionalItems = { xi.item.BARKBORER },
+        regionalItems = { xi.item.SIROCCO_AXE },
         temps =
         {
             { itemId = xi.item.HI_POTION_P3,            weight = 1060 },
