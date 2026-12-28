@@ -288,7 +288,7 @@ void CLuaBaseEntity::messageText(CLuaBaseEntity* PLuaBaseEntity, uint16 messageI
             {
                 face = faceArg.as<uint8>();
             }
-            else if (faceArg.get_type() == sol::type::number)
+            else if (faceArg.is<bool>() && faceArg.as<bool>())
             {
                 face = worldAngle(PTarget->loc.p, m_PBaseEntity->loc.p);
             }
