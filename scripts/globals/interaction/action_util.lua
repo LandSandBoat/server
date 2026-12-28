@@ -25,7 +25,12 @@ local function parseActionShorthand(actionDef)
     -- Message
     info = actionDef.text or actionDef.message
     if info then
-        return Message:new(info, actionDef.messageType or actionDef.type, actionDef.options and unpack(actionDef.options))
+        local message = Message:new(info, actionDef.messageType or actionDef.type, actionDef.options and unpack(actionDef.options))
+        if actionDef.face ~= nil then
+            message:face(actionDef.face)
+        end
+
+        return message
     end
 
     -- Message special
