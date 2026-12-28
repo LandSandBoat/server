@@ -39,7 +39,7 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
     end)
 
     if anyAlive then
-        return xi.mobSkill.PROBOSCIS_SHOWER
+        return xi.mobSkill.PROBOSCIS_SHOWER_2130
     end
 end
 

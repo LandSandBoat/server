@@ -10779,7 +10779,7 @@ mob_skills:
 
   claw_cyclone_2:
     id:         1679
-    name:       claw_cyclone_dynamis
+    name:       claw_cyclone
     animation:  17
     ready_time: 1000
     aoe:
@@ -11757,6 +11757,55 @@ mob_skills:
   omega_javelin:
     id:        1856
     animation: 1600
+
+  triclip_1879:
+    id:         1879
+    name:       triclip
+    animation:  851
+    ready_time: 2000
+
+  back_swish_1880:
+    id:        1880
+    name:      back_swish
+    animation: 852
+    knockback: 4
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 10}
+
+  mow_1881:
+    id:         1881
+    name:       mow
+    animation:  853
+    ready_time: 2000
+    range:      15
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  frightful_roar_1882:
+    id:         1882
+    name:       frightful_roar
+    animation:  854
+    ready_time: 1000
+    range:      15
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  mortal_ray_1883:
+    id:         1883
+    name:       mortal_ray
+    animation:  855
+    ready_time: 3000
+    range:      10
+
+  unblessed_armor_1884:
+    id:         1884
+    name:       unblessed_armor
+    animation:  856
+    ready_time: 1000
+    target:     [self]
 
   roar_cerberus:
     id:         1892
@@ -13030,6 +13079,13 @@ mob_skills:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
+
+  proboscis_shower_2130:
+    id:         2130
+    name:       proboscis_shower
+    animation:  1175
+    ready_time: 3000
+    target:     [self]
 
   replicator_automaton:
     id:         2132
