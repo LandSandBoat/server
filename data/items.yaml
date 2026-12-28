@@ -73581,11 +73581,12 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_valainerals_alter_ego:
-    id:    10116
-    names: {sort: cipher_valaineral, jp: 盟-ヴァレンラール}
-    type:  general
-    spell: valaineral
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10116
+    names:           {sort: cipher_valaineral, jp: 盟-ヴァレンラール}
+    type:            general
+    spell:           valaineral
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_joachims_alter_ego:
     id:    10117
@@ -73602,18 +73603,20 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_rainemards_alter_ego:
-    id:    10119
-    names: {sort: cipher_rainemard, jp: 盟-ライニマード}
-    type:  general
-    spell: rainemard
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10119
+    names:           {sort: cipher_rainemard, jp: 盟-ライニマード}
+    type:            general
+    spell:           rainemard
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_lehkos_alter_ego:
-    id:    10120
-    names: {sort: cipher_lehko, jp: 盟-レコ}
-    type:  general
-    spell: lehko_habhoka
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10120
+    names:           {sort: cipher_lehko, jp: 盟-レコ}
+    type:            general
+    spell:           lehko_habhoka
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_ovjangs_alter_ego:
     id:              10121
@@ -73640,11 +73643,12 @@ items:
     flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_luzafs_alter_ego:
-    id:    10124
-    names: {sort: cipher_luzaf, jp: 盟-ルザフ}
-    type:  general
-    spell: luzaf
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10124
+    names:           {sort: cipher_luzaf, jp: 盟-ルザフ}
+    type:            general
+    spell:           luzaf
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_najeliths_alter_ego:
     id:    10125
@@ -73677,25 +73681,28 @@ items:
     flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_d_shantottos_alter_ego:
-    id:    10129
-    names: {en: cipher_of_d._shantottos_alter_ego, sort: cipher_domina, jp: 盟-ドルチェ}
-    type:  general
-    spell: domina_shantotto
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10129
+    names:           {en: cipher_of_d._shantottos_alter_ego, sort: cipher_domina, jp: 盟-ドルチェ}
+    type:            general
+    spell:           domina_shantotto
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_eliviras_alter_ego:
-    id:    10130
-    names: {sort: cipher_elivira, jp: 盟-エリヴィラ}
-    type:  general
-    spell: elivira
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10130
+    names:           {sort: cipher_elivira, jp: 盟-エリヴィラ}
+    type:            general
+    spell:           elivira
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_noilluries_alter_ego:
-    id:    10131
-    names: {sort: cipher_noillurie, jp: 盟-ノユリ}
-    type:  general
-    spell: noillurie
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10131
+    names:           {sort: cipher_noillurie, jp: 盟-ノユリ}
+    type:            general
+    spell:           noillurie
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_lhus_alter_ego:
     id:    10132
@@ -73705,11 +73712,12 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_f_coffins_alter_ego:
-    id:    10133
-    names: {en: cipher_of_f._coffins_alter_ego, sort: cipher_f._coffin, jp: 盟-フェリアス}
-    type:  general
-    spell: ferreous_coffin
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10133
+    names:           {en: cipher_of_f._coffins_alter_ego, sort: cipher_f._coffin, jp: 盟-フェリアス}
+    type:            general
+    spell:           ferreous_coffin
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_star_sibyls_alter_ego:
     id:    10134
@@ -73819,11 +73827,12 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_areuhats_alter_ego:
-    id:    10149
-    names: {sort: cipher_areuhat, jp: 盟-アレヴァト}
-    type:  general
-    spell: areuhat
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10149
+    names:           {sort: cipher_areuhat, jp: 盟-アレヴァト}
+    type:            general
+    spell:           areuhat
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_lhes_alter_ego:
     id:    10150
@@ -73847,11 +73856,12 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_adelheids_alter_ego:
-    id:    10153
-    names: {sort: cipher_adelheid, jp: 盟-アーデルハイト}
-    type:  general
-    spell: adelheid
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10153
+    names:           {sort: cipher_adelheid, jp: 盟-アーデルハイト}
+    type:            general
+    spell:           adelheid
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_amchuchus_alter_ego:
     id:    10154
@@ -73889,18 +73899,20 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_lions_alter_ego_ii:
-    id:    10159
-    names: {sort: cipher_lion_ii, jp: 盟-ライオンII}
-    type:  general
-    spell: lion_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10159
+    names:           {sort: cipher_lion_ii, jp: 盟-ライオンII}
+    type:            general
+    spell:           lion_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_zeids_alter_ego_ii:
-    id:    10160
-    names: {sort: cipher_zeid_ii, jp: 盟-ザイドII}
-    type:  general
-    spell: zeid_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10160
+    names:           {sort: cipher_zeid_ii, jp: 盟-ザイドII}
+    type:            general
+    spell:           zeid_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_rongeloutss_alter_ego:
     id:    10161
@@ -73939,25 +73951,28 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_robel_akbels_alter_ego:
-    id:    10166
-    names: {en: cipher_of_robel-akbels_alter_ego, sort: cipher_robel-akbel, jp: 盟-ロベルアクベル}
-    type:  general
-    spell: robel_akbel
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10166
+    names:           {en: cipher_of_robel-akbels_alter_ego, sort: cipher_robel-akbel, jp: 盟-ロベルアクベル}
+    type:            general
+    spell:           robel_akbel
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_tenzens_alter_ego_ii:
-    id:    10167
-    names: {sort: cipher_tenzen_ii, jp: 盟-テンゼンII}
-    type:  general
-    spell: tenzen_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10167
+    names:           {sort: cipher_tenzen_ii, jp: 盟-テンゼンII}
+    type:            general
+    spell:           tenzen_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_prishes_alter_ego_ii:
-    id:    10168
-    names: {sort: cipher_prishe_ii, jp: 盟-プリッシュII}
-    type:  general
-    spell: prishe_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10168
+    names:           {sort: cipher_prishe_ii, jp: 盟-プリッシュII}
+    type:            general
+    spell:           prishe_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_abquhbahs_alter_ego:
     id:    10169
@@ -73967,33 +73982,36 @@ items:
     flags: [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_nashmeiras_alter_ego_ii:
-    id:    10170
-    names: {sort: cipher_nashmeira_ii, jp: 盟-ナシュメラII}
-    type:  general
-    spell: nashmeira_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10170
+    names:           {sort: cipher_nashmeira_ii, jp: 盟-ナシュメラII}
+    type:            general
+    spell:           nashmeira_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_lilisettes_alter_ego_ii:
-    id:    10171
-    names: {sort: cipher_lilisette_ii, jp: 盟-リリゼットII}
-    type:  general
-    spell: lilisette_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10171
+    names:           {sort: cipher_lilisette_ii, jp: 盟-リリゼットII}
+    type:            general
+    spell:           lilisette_ii
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_balamors_alter_ego:
     id:              10172
     names:           {sort: cipher_balamor, jp: 盟-バラモア}
     type:            general
     spell:           balamor
-    cipher_dialogue: 2
+    cipher_dialogue: 1
     flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_selhteuss_alter_ego:
-    id:    10173
-    names: {sort: cipher_selhteus, jp: 盟-セルテウス}
-    type:  general
-    spell: selhteus
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10173
+    names:           {sort: cipher_selhteus, jp: 盟-セルテウス}
+    type:            general
+    spell:           selhteus
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_ingrids_alter_ego_ii:
     id:    10174
@@ -74070,32 +74088,36 @@ items:
     flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_arcielas_alter_ego_ii:
-    id:    10184
-    names: {sort: cipher_arciela_ii, jp: 盟-アシェラII}
-    type:  general
-    spell: arciela
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10184
+    names:           {sort: cipher_arciela_ii, jp: 盟-アシェラII}
+    type:            general
+    spell:           arciela_ii
+    cipher_dialogue: 4
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_irohas_alter_ego:
-    id:    10185
-    names: {sort: cipher_iroha, jp: 盟-イロハ}
-    type:  general
-    spell: iroha
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10185
+    names:           {sort: cipher_iroha, jp: 盟-イロハ}
+    type:            general
+    spell:           iroha
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_irohas_alter_ego_ii:
-    id:    10186
-    names: {sort: cipher_iroha_ii, jp: 盟-イロハII}
-    type:  general
-    spell: iroha_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10186
+    names:           {sort: cipher_iroha_ii, jp: 盟-イロハII}
+    type:            general
+    spell:           iroha_ii
+    cipher_dialogue: 1
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_shantottos_alter_ego_ii:
-    id:    10187
-    names: {sort: cipher_shantotto_ii, jp: 盟-シャントットII}
-    type:  general
-    spell: shantotto_ii
-    flags: [no_auction, no_sale, no_delivery, exclusive, rare]
+    id:              10187
+    names:           {sort: cipher_shantotto_ii, jp: 盟-シャントットII}
+    type:            general
+    spell:           shantotto_ii
+    cipher_dialogue: 3
+    flags:           [no_auction, no_sale, no_delivery, exclusive, rare]
 
   cipher_of_aa_hms_alter_ego:
     id:    10188
