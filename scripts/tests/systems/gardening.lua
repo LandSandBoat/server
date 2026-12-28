@@ -168,6 +168,48 @@ describe('Gardening', function()
         assert(gotCrop, 'expected harvest to produce a herb crop')
     end)
 
+    it('rolls the harvest when the plant matures', function()
+        local pot = plant(player, xi.item.BAG_OF_HERB_SEEDS)
+
+        growUntil(player, pot, xi.gardening.stage.THIRD_SPROUTS)
+        assert(pot:getExData().step == xi.gardening.stage.THIRD_SPROUTS)
+
+        pot:setExData({ strength = 127 })
+        growUntil(player, pot, xi.gardening.stage.MATURE_PLANT)
+
+        assert(pot:getExData().step == xi.gardening.stage.MATURE_PLANT)
+        assert(pot:getExData().strength <= 32, string.format('expected a new roll (got %d)', pot:getExData().strength))
+    end)
+
+    it('keeps the same crop when a harvest does not fit in the mog safe', function()
+        local pot = plant(player, xi.item.BAG_OF_TREE_SAPLINGS)
+
+        growUntil(player, pot, xi.gardening.stage.FIRST_SPROUTS_CRYSTAL)
+        feed(player, xi.item.WIND_CRYSTAL)
+
+        growUntil(player, pot, xi.gardening.stage.SECOND_SPROUTS_CRYSTAL)
+        feed(player, xi.item.WIND_CRYSTAL)
+
+        growUntil(player, pot, xi.gardening.stage.MATURE_PLANT)
+
+        pot:setExData({ strength = 16 })
+
+        local freeSlots = player:getFreeSlotsCount(xi.inv.MOG_SAFE)
+        player:changeContainerSize(xi.inv.MOG_SAFE, 1 - freeSlots)
+        assert(player:getFreeSlotsCount(xi.inv.MOG_SAFE) == 1, 'expected one free slot in the mog safe')
+
+        for _ = 1, 20 do
+            player.actions:plantHarvest(xi.inv.MOG_SAFE, pot:getSlotID())
+            assert(pot:getExData().step == xi.gardening.stage.MATURE_PLANT, 'a blocked harvest was rolled again')
+        end
+
+        player:changeContainerSize(xi.inv.MOG_SAFE, freeSlots - 1)
+        player.actions:plantHarvest(xi.inv.MOG_SAFE, pot:getSlotID())
+
+        assert(pot:getExData().step == xi.gardening.stage.EMPTY, 'expected the harvest to succeed once it fits')
+        assert(player:findItem(xi.item.CLUMP_OF_WINDURSTIAN_TEA_LEAVES, xi.inv.MOG_SAFE), 'expected tea leaves')
+    end)
+
     it('wilts a plant left unexamined for too long', function()
         local pot = plant(player, xi.item.BAG_OF_HERB_SEEDS)
 
@@ -230,23 +272,11 @@ describe('Gardening', function()
                 feed(player, feedEntry.crystal)
 
                 growUntil(player, pot, xi.gardening.stage.MATURE_PLANT)
-                local grown  = pot:getExData()
-                local gotOre = false
 
-                -- Ore is the rarest crop. Harvest the same grown plant until one drops.
-                for _ = 1, 200 do
-                    player.actions:plantHarvest(xi.inv.MOG_SAFE, pot:getSlotID())
-                    if player:findItem(feedEntry.ore, xi.inv.MOG_SAFE) then
-                        gotOre = true
-                        break
-                    end
+                pot:setExData({ strength = 32 })
+                player.actions:plantHarvest(xi.inv.MOG_SAFE, pot:getSlotID())
 
-                    -- A full mog safe blocks the next harvest.
-                    player:delContainerItems(xi.inv.MOG_SAFE)
-                    pot = placePot(player)
-                    pot:setExData(grown)
-                end
-
+                local gotOre = player:findItem(feedEntry.ore, xi.inv.MOG_SAFE)
                 assert(gotOre, string.format('expected %s feed to yield %s ore', feedEntry.element, feedEntry.element))
             end)
         end

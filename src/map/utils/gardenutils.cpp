@@ -284,8 +284,7 @@ auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<u
         strength += dominantAura / 10;
     }
 
-    const uint8 harvestRoll = xirand::GetRandomNumber<uint8>(33);
-    strength += static_cast<int16>((100 - strength) * (harvestRoll / 32.0f));
+    strength += static_cast<int16>((100 - strength) * (PItem->getStrength() / 32.0f));
 
     uint32 resultUid = (PItem->getPlant() << 8) + (PItem->getCommonCrystalFeed() << 4) + PItem->getExtraCrystalFeed();
 
@@ -361,6 +360,7 @@ void GrowToNextStage(CItemFlowerpot* PItem, bool growFromFeed /*= false*/)
             break;
         case FLOWERPOT_STAGE_THIRD_SPROUTS:
             PItem->setStage(FLOWERPOT_STAGE_MATURE_PLANT);
+            PItem->setStrength(xirand::GetRandomNumber<uint8>(33));
             break;
         case FLOWERPOT_STAGE_MATURE_PLANT:
         case FLOWERPOT_STAGE_WILTED:
