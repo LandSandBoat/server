@@ -2232,7 +2232,7 @@ auto CStatusEffectContainer::GetConfrontationEffect() -> uint16
     const auto it = std::ranges::find_if(m_StatusEffectSet,
                                          [](const auto& PEffect)
                                          {
-                                             return PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation);
+                                             return PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation) && !PEffect->isDeleted();
                                          });
 
     if (it != m_StatusEffectSet.end())
@@ -2248,7 +2248,7 @@ auto CStatusEffectContainer::GetConfrontationSubPower() const -> uint16
     const auto it = std::ranges::find_if(m_StatusEffectSet,
                                          [](const auto& PEffect)
                                          {
-                                             return PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation);
+                                             return PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation) && !PEffect->isDeleted();
                                          });
 
     if (it != m_StatusEffectSet.end())
@@ -2263,7 +2263,7 @@ void CStatusEffectContainer::CopyConfrontationEffect(CBattleEntity* PEntity)
 {
     for (const auto& PEffect : m_StatusEffectSet)
     {
-        if (PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation))
+        if (PEffect->HasEffectFlag(xi::StatusEffectFlag::Confrontation) && !PEffect->isDeleted())
         {
             PEntity->StatusEffectContainer->AddStatusEffect(*PEffect);
         }

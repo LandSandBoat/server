@@ -418,8 +418,10 @@ void CZoneEntities::FindPartyForMob(CBaseEntity* PEntity)
             }
             else
             {
-                match = (PCurrentMob->m_Link && PCurrentMob->m_Family == PMob->m_Family) ||
-                        (sublink && sublink == PCurrentMob->getMobMod(xi::MobMod::Sublink));
+                // Force link mobs only party with each other, or their party would bridge unrelated families.
+                match = !PCurrentMob->ShouldForceLink() &&
+                        ((PCurrentMob->m_Link && PCurrentMob->m_Family == PMob->m_Family) ||
+                         (sublink && sublink == PCurrentMob->getMobMod(xi::MobMod::Sublink)));
             }
 
             if (match && (PCurrentMob->PMaster == nullptr || PCurrentMob->PMaster->objtype == TYPE_MOB))
