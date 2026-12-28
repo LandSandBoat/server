@@ -1086,7 +1086,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        type: [scripted]
+        respawn: 300
     loot:
       drops:
         - chance: uncommon
