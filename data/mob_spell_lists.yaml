@@ -1639,6 +1639,8 @@ mob_spell_lists:
       - poisonga_ii
       - bio_iii
       - drain
+      - blaze_spikes
+      - ice_spikes
       - shock_spikes
       - stun
       - sleepga_ii
@@ -1777,3 +1779,54 @@ mob_spell_lists:
   harlequin_frame:
     id:     567
     spells: [dia]
+
+  einherjar_blm:
+    id: 568
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - thundaga_iii
+      - flare
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - choke
+      - drown
+      - frost
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep
+      - sleep_ii
+      - sleepga
+      - sleepga_ii
+      - blind
+      - bind
+
+  einherjar_drk:
+    id: 569
+    spells:
+      - aero_ii
+      - blizzard_ii
+      - fire_ii
+      - thunder_ii
+      - stone_iii
+      - water_iii
+      - poison
+      - bio_ii
+      - drain
+      - aspir
+      - stun
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - absorb_tp

@@ -15,8 +15,6 @@ templates:
       - waterga_iii
       - poisonga_ii
       - bio_iii
-      - choke
-      - drown
       - blaze_spikes
       - ice_spikes
       - shock_spikes
@@ -234,24 +232,8 @@ templates:
     display_name: Berserkr
     species:      kindred
     type:         [notorious]
-    spells:
-      - fire_iv
-      - aero_iv
-      - thunder_iv
-      - thundaga_iii
-      - flare
-      - poison
-      - bio_ii
-      - burn
-      - frost
-      - choke
-      - drown
-      - drain
-      - aspir
-      - blaze_spikes
-      - stun
-      - sleepga
-    skill_list: einherjar_demon
+    spell_list:   einherjar_blm
+    skill_list:   einherjar_demon
     attributes:
       combat:
         skill: staff
@@ -282,25 +264,8 @@ templates:
     display_name: Berserkr
     species:      kindred
     type:         [notorious]
-    spells:
-      - fire_ii
-      - blizzard_ii
-      - aero_ii
-      - stone_iii
-      - thunder_ii
-      - poison
-      - drain
-      - aspir
-      - stun
-      - absorb_str
-      - absorb_dex
-      - absorb_vit
-      - absorb_agi
-      - absorb_int
-      - absorb_mnd
-      - absorb_chr
-      - absorb_tp
-    skill_list: einherjar_demon
+    spell_list:   einherjar_drk
+    skill_list:   einherjar_demon
     attributes:
       combat:
         skill: sword
@@ -358,7 +323,7 @@ templates:
     id:         521
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_drk
+    spell_list: einherjar_drk
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -442,7 +407,7 @@ templates:
     id:         571
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_blm
+    spell_list: einherjar_blm
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -538,10 +503,33 @@ templates:
           item:   page_from_balrahns_reflections
 
   Craven_Einherjar:
-    id:         829
-    species:    ghost
-    type:       [notorious]
-    spells:     [blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind]
+    id:      829
+    species: ghost
+    type:    [notorious]
+    spells:
+      - aero_iv
+      - blizzard_iv
+      - thunder_iv
+      - water_iv
+      - blizzaga_iii
+      - thundaga_iii
+      - flood
+      - burst
+      - poisonga_ii
+      - bio_ii
+      - choke
+      - drown
+      - frost
+      - rasp
+      - drain
+      - aspir
+      - ice_spikes
+      - stun
+      - sleep
+      - sleep_ii
+      - sleepga
+      - blind
+      - bind
     skill_list: ghost
     attributes:
       combat:
@@ -622,9 +610,6 @@ templates:
       - aspir
       - stun
       - dispel
-      - absorb_str
-      - absorb_dex
-      - absorb_vit
       - absorb_agi
       - absorb_int
       - absorb_mnd
@@ -798,7 +783,7 @@ templates:
     id:         1273
     species:    green_poroggo
     type:       [notorious]
-    spell_list: beastmen_blm
+    spell_list: einherjar_blm
     skill_list: poroggo
     attributes:
       combat:
@@ -995,7 +980,7 @@ templates:
     id:         1870
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_blm
+    spell_list: einherjar_blm
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -1024,7 +1009,7 @@ templates:
     id:         1871
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_drk
+    spell_list: einherjar_drk
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -1323,7 +1308,7 @@ templates:
     id:         1962
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_blm
+    spell_list: einherjar_blm
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -1378,7 +1363,7 @@ templates:
     id:         1997
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_drk
+    spell_list: einherjar_drk
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -1595,6 +1580,7 @@ templates:
       - blind
       - sleepga
       - sleepga_ii
+      - thundaga_iii
     skill_list: flan
     attributes:
       combat:
@@ -1805,10 +1791,30 @@ templates:
           item:   page_from_balrahns_reflections
 
   Mokkuralfi:
-    id:         2716
-    species:    flan
-    type:       [notorious, battlefield]
-    spell_list: default_no_buff
+    id:      2716
+    species: flan
+    type:    [notorious, battlefield]
+    spells:
+      - firaga_ii
+      - firaga_iii
+      - blizzaga_ii
+      - blizzaga_iii
+      - aeroga_ii
+      - stonega_ii
+      - thundaga_ii
+      - thundaga_iii
+      - waterga_ii
+      - poisonga_ii
+      - bio_iii
+      - burn
+      - choke
+      - shock
+      - drain
+      - blaze_spikes
+      - ice_spikes
+      - shock_spikes
+      - sleepga_ii
+      - aspir
     skill_list: mokkuralfi
     attributes:
       combat:
@@ -2169,7 +2175,7 @@ templates:
     id:         3349
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_blm
+    spell_list: einherjar_blm
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -2274,6 +2280,7 @@ templates:
       - sleep_ii
       - sleepga
       - sleepga_ii
+      - blizzard_iv
     skill_list: rotting_huskarl
     attributes:
       combat:
@@ -2320,6 +2327,9 @@ templates:
       - absorb_agi
       - absorb_int
       - absorb_tp
+      - absorb_vit
+      - aero_ii
+      - sleep_ii
     skill_list: rotting_huskarl
     attributes:
       combat:
@@ -2590,6 +2600,8 @@ templates:
       - bind
       - sleep_ii
       - sleepga_ii
+      - sleep
+      - sleepga
     skills:
       - immortal_shield
     attributes:
@@ -2699,7 +2711,7 @@ templates:
     id:         3921
     species:    kindred
     type:       [notorious]
-    spell_list: beastmen_drk
+    spell_list: einherjar_drk
     skill_list: einherjar_demon
     attributes:
       combat:
@@ -2970,6 +2982,14 @@ templates:
       - blind
       - bind
       - sleepga
+      - blizzaga_iii
+      - thunder_iv
+      - drown
+      - gravity
+      - stun
+      - water_iv
+      - burst
+      - rasp
     skill_list: rotting_huskarl
     attributes:
       combat:
@@ -3017,6 +3037,11 @@ templates:
       - absorb_agi
       - absorb_int
       - absorb_tp
+      - water_iii
+      - stone_iii
+      - bio_ii
+      - bind
+      - blizzard_ii
     skill_list: bloody_bones_1
     attributes:
       combat:
@@ -3088,9 +3113,7 @@ templates:
       - aero_iv
       - thunder_iv
       - water_iv
-      - water_v
       - firaga_iii
-      - aeroga_iii
       - thundaga_iii
       - flare
       - poisonga_ii
@@ -3106,6 +3129,7 @@ templates:
       - sleep
       - blind
       - sleep_ii
+      - bind
     skills:
       - death_ray
       - hex_eye # Hex Ray
