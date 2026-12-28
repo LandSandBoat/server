@@ -828,7 +828,7 @@ xi.combat.physical.calculateMeleePDIF = function(actor, target, weaponType, wsAt
         local sRatio = getSpikeRatio(true, wRatio)
 
         if math.randomInt(1, 10000) / 10000 <= sRatio then
-            return 1.0 + levelDifFactor
+            return 1.0
         end
 
         pDifLowerCap, pDifUpperCap = xi.combat.physical.wRatioCapPC(wRatio, pDifFinalCap)
@@ -843,7 +843,7 @@ xi.combat.physical.calculateMeleePDIF = function(actor, target, weaponType, wsAt
         local sRatio = getSpikeRatio(false, wRatio)
 
         if math.randomInt(1, 10000) / 10000 <= sRatio then
-            return 1.0 + levelDifFactor
+            return 1.0
         end
 
         pDifLowerCap, pDifUpperCap = xi.combat.physical.wRatioCapOthers(wRatio, pDifFinalCap)
