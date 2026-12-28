@@ -32,6 +32,7 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setLocalVar('gohSequence', 0)
+    mob:setAutoAttackEnabled(true)
 end
 
 entity.onMobMobskillChoose = function(mob, target, skillId)

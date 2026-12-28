@@ -110,15 +110,7 @@ local function cleanChamber(chamberData)
             mob:removeListener('EINHERJAR_DESPAWN')
             DespawnMob(mob:getID())
         end
-
-        xi.einherjar.unlockMob(mob:getID())
     end
-
-    for _, mob in pairs(chamberData.deadMobs) do
-        xi.einherjar.unlockMob(mob:getID())
-    end
-
-    xi.einherjar.unlockMob(chamberData.encounters.boss)
 
     if chamberData.lootCrate then
         xi.einherjar.hideCrate(chamberData.lootCrate)
@@ -133,7 +125,13 @@ end
 
 local function releaseChamber(chamberId)
     log(chamberId, 'Releasing chamber')
+    xi.einherjar.unlockMobs(chamberId)
     chambersInstances[chamberId] = nil
+end
+
+-- The zone tick runs due events, oldest first
+local function queueEvent(chamberData, time, callback)
+    table.insert(chamberData.eventsQueue, { time = time, callback = callback })
 end
 
 -- Time's up! Force flush the pool and expel everyone.
@@ -160,20 +158,21 @@ local function onWin(chamberData)
     end)
 
     -- Cancel all pending events
-    for k in pairs(chamberData.eventsQueue) do
-        chamberData.eventsQueue[k] = nil
-    end
+    chamberData.eventsQueue = {}
 
     local expelTime = GetSystemTime() + (xi.einherjar.settings.EINHERJAR_CLEAR_EXTRA_TIME * 60)
     log(chamberData.id, 'Post-win timeout queued at ' .. expelTime)
-    chamberData.eventsQueue[expelTime] = function()
+    queueEvent(chamberData, expelTime, function()
         log(chamberData.id, 'Post-win timeout, expelling players and cleaning chamber.')
         expelAllFromChamber(chamberData)
-    end
+    end)
 end
 
 local function emptyChamberCheck(chamberData)
-    if playersCount(chamberData.players) == 0 then
+    if
+        playersCount(chamberData.players) == 0 and
+        GetSystemTime() >= chamberData.emptySince + xi.einherjar.settings.EINHERJAR_RESERVATION_TIMEOUT * 60
+    then
         log(chamberData.id, 'Reservation timeout, clearing chamber.')
         expelAllFromChamber(chamberData)
     end
@@ -310,7 +309,7 @@ xi.einherjar.onMobEngage = function(mob, target)
             -- Captures show special spawn as early as 1.5 minutes from engaging mobs
             local specialMobSpawnTime = GetSystemTime() + math.randomInt(90, 300)
             log(chamberData.id, 'Special mob will spawn at ' .. specialMobSpawnTime)
-            chamberData.eventsQueue[specialMobSpawnTime] = function()
+            queueEvent(chamberData, specialMobSpawnTime, function()
                 -- If final crate is already up and visible, don't spawn special mob
                 if chamberData.completed then
                     return
@@ -322,7 +321,7 @@ xi.einherjar.onMobEngage = function(mob, target)
                     specialMob:setSpawn(x, y, z, math.randomInt(0, 255))
                     xi.einherjar.spawnMob(specialMob, mobType.SPECIAL, chamberData)
                 end
-            end
+            end)
         end
     end
 
@@ -367,11 +366,11 @@ local function onPlayerDeath(chamberData, player)
 
             expelAllFromChamber(chamberData)
         else
-            chamberData.eventsQueue[GetSystemTime() + 5] = checkExpel
+            queueEvent(chamberData, GetSystemTime() + 5, checkExpel)
         end
     end
 
-    chamberData.eventsQueue[GetSystemTime() + 5] = checkExpel
+    queueEvent(chamberData, GetSystemTime() + 5, checkExpel)
 end
 
 xi.einherjar.new = function(chamberId, leader)
@@ -385,6 +384,7 @@ xi.einherjar.new = function(chamberId, leader)
         -- TODO: Create a chamber-scoped shared treasure pool
         pool        = leader:getTreasurePool(),
         startTime   = startTime,
+        emptySince  = startTime,
         endTime     = startTime + (xi.einherjar.settings.EINHERJAR_TIME_LIMIT * 60),
         locked      = false,
         completed   = false,
@@ -404,6 +404,7 @@ xi.einherjar.new = function(chamberId, leader)
         },
         mods        = {},
         waveIndex   = 0,
+        eventsQueue = {},
         lootCrate   = GetNPCByID(ID.npc.ARMOURY_CRATE[chamberId]),
         tempCrate   = GetNPCByID(ID.npc.ARMOURY_CRATE[9 + chamberId]),
     }
@@ -440,35 +441,32 @@ xi.einherjar.new = function(chamberId, leader)
     log(chamberId, 'Queueing 5 minutes timeout at ' .. chamberData.endTime - 300)
     log(chamberId, 'Queueing 30 seconds timeout at ' .. chamberData.endTime - 30)
 
-    chamberData.eventsQueue =
-    {
-        [chamberData.startTime + (xi.einherjar.settings.EINHERJAR_RESERVATION_TIMEOUT * 60)] = function()
-            emptyChamberCheck(chamberData)
-        end,
+    queueEvent(chamberData, chamberData.startTime + (xi.einherjar.settings.EINHERJAR_RESERVATION_TIMEOUT * 60), function()
+        emptyChamberCheck(chamberData)
+    end)
 
-        -- 10 minutes, 5 minutes, 30 seconds warnings
-        [chamberData.endTime - 600] = function()
-            utils.each(chamberData.players, function(_, player)
-                player:messageSpecial(ID.text.TIMEOUT_WARNING, 10)
-            end)
-        end,
+    -- 10 minutes, 5 minutes, 30 seconds warnings
+    queueEvent(chamberData, chamberData.endTime - 600, function()
+        utils.each(chamberData.players, function(_, player)
+            player:messageSpecial(ID.text.TIMEOUT_WARNING, 10)
+        end)
+    end)
 
-        [chamberData.endTime - 300] = function()
-            utils.each(chamberData.players, function(_, player)
-                player:messageSpecial(ID.text.TIMEOUT_WARNING, 5)
-            end)
-        end,
+    queueEvent(chamberData, chamberData.endTime - 300, function()
+        utils.each(chamberData.players, function(_, player)
+            player:messageSpecial(ID.text.TIMEOUT_WARNING, 5)
+        end)
+    end)
 
-        [chamberData.endTime - 30] = function()
-            utils.each(chamberData.players, function(_, player)
-                player:messageSpecial(ID.text.TIMEOUT_WARNING_SECONDS, 30)
-            end)
-        end,
+    queueEvent(chamberData, chamberData.endTime - 30, function()
+        utils.each(chamberData.players, function(_, player)
+            player:messageSpecial(ID.text.TIMEOUT_WARNING_SECONDS, 30)
+        end)
+    end)
 
-        [chamberData.endTime] = function()
-            expelAllFromChamber(chamberData)
-        end
-    }
+    queueEvent(chamberData, chamberData.endTime, function()
+        expelAllFromChamber(chamberData)
+    end)
 
     log(chamberId, 'Created chamber with ' .. #chamberData.encounters.waves .. ' waves.')
 
@@ -497,9 +495,6 @@ xi.einherjar.onChamberEnter = function(chamberData, player, reconnecting)
     then
         xi.einherjar.recordLockout(player)
     end
-
-    -- Cancel the initial empty check when any player has entered
-    chamberData.eventsQueue[chamberData.startTime + (xi.einherjar.settings.EINHERJAR_RESERVATION_TIMEOUT * 60)] = nil
 end
 
 xi.einherjar.onChamberExit = function(chamberData, player, isZoningOut)
@@ -521,9 +516,10 @@ xi.einherjar.onChamberExit = function(chamberData, player, isZoningOut)
     if playersCount(chamberData.players) == 0 then
         local chamberTimeout = GetSystemTime() + (xi.einherjar.settings.EINHERJAR_RESERVATION_TIMEOUT * 60)
         log(chamberData.id, 'No players left in chamber, scheduling timeout at ' .. chamberTimeout)
-        chamberData.eventsQueue[chamberTimeout] = function()
+        chamberData.emptySince = GetSystemTime()
+        queueEvent(chamberData, chamberTimeout, function()
             emptyChamberCheck(chamberData)
-        end
+        end)
     end
 
     if not isZoningOut then
@@ -656,18 +652,31 @@ end
 -- Zone events listeners
 -----------------------------------
 local function onChamberTick(chamberData)
-    if not chamberData.eventsQueue or next(chamberData.eventsQueue) == nil then
+    local currentTime = GetSystemTime()
+    local dueEvents   = {}
+    local pending     = {}
+
+    for _, event in ipairs(chamberData.eventsQueue) do
+        table.insert(currentTime >= event.time and dueEvents or pending, event)
+    end
+
+    if #dueEvents == 0 then
         return
     end
 
-    local currentTime = GetSystemTime()
+    chamberData.eventsQueue = pending
+    table.sort(dueEvents, function(a, b)
+        return a.time < b.time
+    end)
 
-    for timestamp, event in pairs(chamberData.eventsQueue) do
-        if currentTime >= timestamp then
-            log(chamberData.id, 'Executing event at ' .. timestamp)
-            event()
-            chamberData.eventsQueue[timestamp] = nil
+    for _, event in ipairs(dueEvents) do
+        -- An earlier event may have closed the chamber
+        if chambersInstances[chamberData.id] ~= chamberData then
+            return
         end
+
+        log(chamberData.id, string.format('Executing event at %d', event.time))
+        event.callback()
     end
 end
 
@@ -681,10 +690,12 @@ xi.einherjar.onZoneTick = function(zone)
 end
 
 -- Zoning out without dropping glass forfeits ichor rewards
-xi.einherjar.onZoneOut = function(chamberData, player)
-    if chamberData.players[player:getID()] then
-        log(chamberData.id, 'Player zoned out: ' .. player:getName() .. ' (' .. player:getID() .. ')')
-        xi.einherjar.onChamberExit(chamberData, player, true)
+xi.einherjar.onZoneOut = function(player)
+    for _, chamberData in pairs(chambersInstances) do
+        if chamberData.players[player:getID()] then
+            log(chamberData.id, 'Player zoned out: ' .. player:getName() .. ' (' .. player:getID() .. ')')
+            xi.einherjar.onChamberExit(chamberData, player, true)
+        end
     end
 end
 
@@ -700,8 +711,10 @@ xi.einherjar.onReconnection = function(chamberData, player)
     log(chamberData.id, 'Player reconnected: ' .. player:getName() .. ' (' .. playerId .. ')')
 
     -- Delay the event to ensure the player is fully loaded, else the music packets are not processed
-    player:timer(5000, function()
-        xi.einherjar.onChamberEnter(chamberData, player, true)
+    player:timer(5000, function(playerArg)
+        if chamberData.players[playerId] then
+            xi.einherjar.onChamberEnter(chamberData, playerArg, true)
+        end
     end)
 
     return true

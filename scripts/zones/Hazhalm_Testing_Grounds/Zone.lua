@@ -12,13 +12,7 @@ zoneObject.onInitialize = function(zone)
 end
 
 zoneObject.onZoneOut = function(player)
-    local inEinherjar = player:getCharVar('[ein]chamber')
-    if inEinherjar then
-        local chamberData = xi.einherjar.getChamber(inEinherjar)
-        if chamberData then
-            xi.einherjar.onZoneOut(chamberData, player)
-        end
-    end
+    xi.einherjar.onZoneOut(player)
 end
 
 zoneObject.onZoneIn = function(player, prevZone)
