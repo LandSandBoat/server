@@ -15331,7 +15331,7 @@ auto CLuaBaseEntity::isTandemActive() -> bool
  *  TODO    : Make these multiple casts easier to read
  ************************************************************************/
 
-auto CLuaBaseEntity::addBurden(uint8 element, uint8 burden) -> uint8
+auto CLuaBaseEntity::addBurden(uint8 element, int8 burden) -> uint8
 {
     if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == xi::PetType::Automaton)
     {
