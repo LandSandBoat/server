@@ -25,6 +25,13 @@ end
 entity.onMobSpawn = function(mob)
     mob:setLocalVar('headRegrowMin', 60)
     mob:setLocalVar('headRegrowMax', 90)
+
+    xi.mix.jobSpecial.config(mob, {
+        specials =
+        {
+            { id = xi.mobSkill.MIGHTY_STRIKES_1, cooldown = 80, hpp = 80 },
+        },
+    })
 end
 
 entity.onMobMobskillChoose = function(mob, target, skillId)
