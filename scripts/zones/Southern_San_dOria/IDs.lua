@@ -56,6 +56,7 @@ zones[xi.zone.SOUTHERN_SAN_DORIA] =
         FFR_ROSEL                      = 7829,  -- Hrmm... Now, this is interesting! It pays to keep an eye on the competition. Thanks for letting me know!
         EXOROCHE_START                 = 7845,  -- You've some business with me? Sorry, but I'm busy.
         EXOROCHE_PLEASE_TELL           = 7848,  -- Please tell my son that I'll join him as soon as I'm done, so he's to stay right there.
+        RAIMBROY_DIALOG                = 7868,  -- Greetings, and welcome to Raimbroy's Grocery. If you'd like to make a purchase, talk to someone at the counter upstairs.
         GO_TO_KING_RANPERRES           = 7896,  -- Go to King Ranperre's Tomb and bring back <item>. How, you ask? Use your head. Now begone!
         TO_GET_TO_KING_RANPERRES       = 7915,  -- To get to King Ranperre's Tomb, head out the Eastgate into East Ronfaure, then make your way south as far as you can go. You should find it before long.
         YOU_FIND_A_WELL                = 7923,  -- You find a well.
