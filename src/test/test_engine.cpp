@@ -45,6 +45,13 @@
 #endif
 #endif
 
+#if defined(XI_TEST_ASAN)
+#include <array>
+#include <atomic>
+#include <cstdio>
+#include <sanitizer/common_interface_defs.h>
+#endif
+
 namespace
 {
 
@@ -55,7 +62,44 @@ auto freshSeed() -> uint64
     return static_cast<uint64>(xirand::rng()());
 }
 
+#if defined(XI_TEST_ASAN)
+// The test that is running, named in the sanitizer log before each report it causes
+std::atomic<const TestSuite*> currentSuite = nullptr;
+std::atomic<const TestCase*>  currentTest  = nullptr;
+
+void writeCurrentTest()
+{
+    const auto* suite    = currentSuite.load();
+    const auto* testCase = currentTest.load();
+    if (suite == nullptr || testCase == nullptr)
+    {
+        return;
+    }
+
+    // Runs inside a sanitizer report, so no heap allocation
+    std::array<char, 1024> line{};
+    std::snprintf(line.data(), line.size(), "xi_test: in %s :: %s", suite->sourceFile().c_str(), testCase->name().c_str());
+    __sanitizer_report_error_summary(line.data());
+}
+#endif
+
 } // namespace
+
+#if defined(XI_TEST_ASAN)
+extern "C"
+{
+    // Sanitizer hooks, called before each ASAN and UBSan report
+    void __asan_on_error()
+    {
+        writeCurrentTest();
+    }
+
+    void __ubsan_on_report()
+    {
+        writeCurrentTest();
+    }
+}
+#endif
 
 TestEngine::TestEngine(Application& application, TestConfig testConfig, std::unique_ptr<MapEngine> mapEngine, std::unique_ptr<WorldEngine> worldEngine)
 : application_(application)
@@ -276,6 +320,11 @@ auto TestEngine::executeTestCase(const TestCase& testCase, const HookContext& co
     // Notify reporters of test start
     reporters_.onTestStart(suite, testCase);
 
+#if defined(XI_TEST_ASAN)
+    currentSuite = &suite;
+    currentTest  = &testCase;
+#endif
+
     auto result = runTestCaseOnce(testCase, context, suite);
 
     // Re-run failing tests up to retryCount times. A test that fails then passes is flaky.
@@ -296,6 +345,11 @@ auto TestEngine::executeTestCase(const TestCase& testCase, const HookContext& co
     {
         result.retryAttempts = std::move(attempts);
     }
+
+#if defined(XI_TEST_ASAN)
+    currentSuite = nullptr;
+    currentTest  = nullptr;
+#endif
 
     reporters_.onTestEnd(result);
     return result.status == TestStatus::Passed;

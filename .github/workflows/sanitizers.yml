@@ -46,7 +46,14 @@ jobs:
     permissions:
       issues: write
       actions: read
+      contents: read
     steps:
+      # The digest lists the commits since the last green run that touched each report's files
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 200
+          sparse-checkout: tools/ci
+
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
@@ -59,8 +66,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           title="Sanitizer run failed"
-          summary=$(find reports -type f -name 'sanitizer.log.*' -exec cat {} + 2>/dev/null | grep '^SUMMARY:' | sort | uniq -c | sort -rn | head -40)
-          body="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"$'\n\n```\n'"${summary:-no sanitizer reports, see the build or test logs}"$'\n```'
+          body=$(python3 tools/ci/sanitizer_digest.py reports "Build: ${{ needs.Build.result }}. Test: ${{ needs.Test.result }}.")
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
           if [[ -n "$number" ]]; then
             gh issue comment "$number" --body "$body"
