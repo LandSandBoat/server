@@ -690,10 +690,12 @@ xi.einherjar.onZoneTick = function(zone)
 end
 
 -- Zoning out without dropping glass forfeits ichor rewards
-xi.einherjar.onZoneOut = function(chamberData, player)
-    if chamberData.players[player:getID()] then
-        log(chamberData.id, 'Player zoned out: ' .. player:getName() .. ' (' .. player:getID() .. ')')
-        xi.einherjar.onChamberExit(chamberData, player, true)
+xi.einherjar.onZoneOut = function(player)
+    for _, chamberData in pairs(chambersInstances) do
+        if chamberData.players[player:getID()] then
+            log(chamberData.id, 'Player zoned out: ' .. player:getName() .. ' (' .. player:getID() .. ')')
+            xi.einherjar.onChamberExit(chamberData, player, true)
+        end
     end
 end
 
@@ -709,8 +711,10 @@ xi.einherjar.onReconnection = function(chamberData, player)
     log(chamberData.id, 'Player reconnected: ' .. player:getName() .. ' (' .. playerId .. ')')
 
     -- Delay the event to ensure the player is fully loaded, else the music packets are not processed
-    player:timer(5000, function()
-        xi.einherjar.onChamberEnter(chamberData, player, true)
+    player:timer(5000, function(playerArg)
+        if chamberData.players[playerId] then
+            xi.einherjar.onChamberEnter(chamberData, playerArg, true)
+        end
     end)
 
     return true
