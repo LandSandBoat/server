@@ -274,6 +274,7 @@ void CheckCharPointsQueries();
 void SetUnityLeader(CCharEntity* PChar, uint8 leaderID);
 auto GetConquestPointsName(CCharEntity* PChar) -> std::string;
 auto SendToZone(CCharEntity* PChar, xi::ZoneId zoneId) -> bool;
+void RequestZoneChange(CCharEntity* PChar, xi::ZoneId zoneId, const position_t& pos); // They leave at the end of the tick
 void SendDisconnect(CCharEntity* PChar);
 void ForceLogout(CCharEntity* PChar);
 void ForceRezone(CCharEntity* PChar);

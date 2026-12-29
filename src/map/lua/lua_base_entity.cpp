@@ -2162,12 +2162,7 @@ auto CLuaBaseEntity::atPoint(sol::variadic_args va) -> bool
     }
     else if (va.get_type(0) == sol::type::table)
     {
-        auto table = va.get<sol::table>(0);
-        auto vec   = table.as<std::vector<float>>();
-
-        pos.x = vec[0];
-        pos.y = vec[1];
-        pos.z = vec[2];
+        pos = luautils::ReadPosition(va.get<sol::table>(0));
     }
 
     return isWithinDistance(m_PBaseEntity->loc.p, pos, 0.1f);
@@ -2222,24 +2217,15 @@ auto CLuaBaseEntity::pathThrough(const sol::table& pointsTable, const sol::objec
     if (flags & PATHFLAG_PATROL || (flags & PATHFLAG_COORDS))
     {
         // Grab points from array and store in points array
-        float x = m_PBaseEntity->loc.p.x;
-        float y = m_PBaseEntity->loc.p.y;
-        float z = m_PBaseEntity->loc.p.z;
+        auto previous = m_PBaseEntity->loc.p;
         for (std::size_t i = 1; i <= pointsTable.size(); ++i)
         {
             sol::table  pointData = pointsTable[i];
             pathpoint_t point;
-            x              = pointData.get_or("x", x);
-            y              = pointData.get_or("y", y);
-            z              = pointData.get_or("z", z);
-            point.position = { x, y, z, 0, 0 };
-
-            auto rotation     = pointData["rotation"];
-            point.setRotation = rotation.valid();
-            if (point.setRotation)
-            {
-                point.position.rotation = rotation.get<uint8>();
-            }
+            previous.rotation = 0;
+            previous          = luautils::ReadPosition(pointData, previous);
+            point.position    = previous;
+            point.setRotation = pointData["rotation"].valid() || pointData[4].valid();
 
             auto wait  = pointData["wait"];
             point.wait = wait.valid() ? std::chrono::milliseconds(wait.get<uint32>()) : 0s;
@@ -2339,11 +2325,11 @@ auto CLuaBaseEntity::checkDistance(sol::variadic_args va) -> float
 
         if (va.get_type(0) == sol::type::table)
         {
-            sol::table table = va.get<sol::table>(0);
+            const auto at = luautils::ReadPosition(va.get<sol::table>(0));
 
-            posX = table.get<float>("x");
-            posY = table.get<float>("y");
-            posZ = table.get<float>("z");
+            posX = at.x;
+            posY = at.y;
+            posZ = at.z;
         }
         else if (va.get_type(0) == sol::type::number &&
                  va.get_type(1) == sol::type::number &&
@@ -3597,21 +3583,11 @@ void CLuaBaseEntity::setPos(sol::variadic_args va)
 
     if (va[0].is<sol::table>())
     {
-        auto table = va[0].as<sol::table>();
-        if (table["x"].get_type() == sol::type::number) // Named table
-        {
-            x        = table["x"].get_or<float>(m_PBaseEntity->loc.p.x);
-            y        = table["y"].get_or<float>(m_PBaseEntity->loc.p.y);
-            z        = table["z"].get_or<float>(m_PBaseEntity->loc.p.z);
-            rotation = table["rotation"].get_or<uint8>(m_PBaseEntity->loc.p.rotation);
-        }
-        else // Raw table
-        {
-            x        = table[1].get_or<float>(m_PBaseEntity->loc.p.x);
-            y        = table[2].get_or<float>(m_PBaseEntity->loc.p.y);
-            z        = table[3].get_or<float>(m_PBaseEntity->loc.p.z);
-            rotation = table[4].get_or<uint8>(m_PBaseEntity->loc.p.rotation);
-        }
+        const auto at = luautils::ReadPosition(va[0].as<sol::table>(), m_PBaseEntity->loc.p);
+        x             = at.x;
+        y             = at.y;
+        z             = at.z;
+        rotation      = at.rotation;
     }
     else if (va[0].is<float>()) // Pure args
     {
@@ -3660,25 +3636,7 @@ void CLuaBaseEntity::setPos(sol::variadic_args va)
                 return;
             }
 
-            auto ipp = zoneutils::GetZoneIPP(zoneid);
-            if (ipp == 0)
-            {
-                ShowWarning(fmt::format("Char {} requested zone ({}) returned IPP of 0", PChar->name, zoneid));
-                PChar->pushPacket<GP_SERV_COMMAND_SYSTEMMES>(0, 0, MsgStd::CouldNotEnter); // You could not enter the next area.
-                return;
-            }
-
-            PChar->loc.destination     = zoneid;
-            PChar->status              = xi::Status::Disappear;
-            PChar->loc.boundary        = 0;
-            PChar->m_moghouseID        = 0;
-            PChar->requestedZoneChange = true;
-
-            // Save pet if any
-            if (PChar->shouldPetPersistThroughZoning())
-            {
-                PChar->setPetZoningInfo();
-            }
+            charutils::RequestZoneChange(PChar, zoneid, PChar->loc.p);
         }
         else if (PChar->status != xi::Status::Disappear)
         {
@@ -12488,6 +12446,52 @@ void CLuaBaseEntity::setInstance(CLuaInstance* PLuaInstance)
 }
 
 /************************************************************************
+ *  Function: enterInstance()
+ *  Purpose : Sends a player to the instance they are registered for
+ *  Example : player:enterInstance()
+ *  Notes   : The instance puts them at its start
+ ************************************************************************/
+
+void CLuaBaseEntity::enterInstance()
+{
+    auto*       PChar     = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    const auto* PInstance = getInstance();
+    if (!PChar || !PInstance)
+    {
+        ShowWarningFmt("CLuaBaseEntity::enterInstance: {} is not registered for an instance", m_PBaseEntity->getName());
+        return;
+    }
+
+    charutils::RequestZoneChange(PChar, PInstance->GetID(), {});
+}
+
+/************************************************************************
+ *  Function: leaveInstance()
+ *  Purpose : Sends a player out through the exit in the YAML
+ *  Example : player:leaveInstance()
+ ************************************************************************/
+
+void CLuaBaseEntity::leaveInstance()
+{
+    auto*       PChar     = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    const auto* PInstance = m_PBaseEntity->instance();
+    if (!PChar || !PInstance)
+    {
+        ShowWarningFmt("CLuaBaseEntity::leaveInstance: {} is not in an instance", m_PBaseEntity->getName());
+        return;
+    }
+
+    const auto& exit = PInstance->exit();
+    if (!exit)
+    {
+        ShowErrorFmt("CLuaBaseEntity::leaveInstance: {} has no exit in the YAML", PInstance->instanceName());
+        return;
+    }
+
+    charutils::RequestZoneChange(PChar, exit->Zone, exit->At);
+}
+
+/************************************************************************
  *  Function: createInstance()
  *  Purpose : Creates a new instance for a PC
  *  Example : player:createInstance(xi.zone.PERIQIA, 'requiem')
@@ -18311,10 +18315,10 @@ auto CLuaBaseEntity::getSpawnPos() -> sol::table
  *  Function: setSpawn()
  *  Purpose : Manually set the next spawn position for a Mob
  *  Example : mob:setSpawn(-100,243,0,123)
- *  Notes   : Removed table support.  Unpack!
+ *  Notes   : Also takes a position as setPos() does
  ************************************************************************/
 
-void CLuaBaseEntity::setSpawn(float x, float y, float z, const sol::object& rot)
+void CLuaBaseEntity::setSpawn(sol::variadic_args va)
 {
     if (m_PBaseEntity->objtype != TYPE_MOB)
     {
@@ -18324,10 +18328,16 @@ void CLuaBaseEntity::setSpawn(float x, float y, float z, const sol::object& rot)
 
     auto* PMob = static_cast<CMobEntity*>(m_PBaseEntity);
 
-    PMob->m_SpawnPoint.x        = x;
-    PMob->m_SpawnPoint.y        = y;
-    PMob->m_SpawnPoint.z        = z;
-    PMob->m_SpawnPoint.rotation = (rot != sol::lua_nil) ? rot.as<uint8>() : 0;
+    if (va.get_type(0) == sol::type::table)
+    {
+        PMob->m_SpawnPoint = luautils::ReadPosition(va.get<sol::table>(0));
+        return;
+    }
+
+    PMob->m_SpawnPoint.x        = va.get<float>(0);
+    PMob->m_SpawnPoint.y        = va.get<float>(1);
+    PMob->m_SpawnPoint.z        = va.get<float>(2);
+    PMob->m_SpawnPoint.rotation = va.get<sol::optional<uint8>>(3).value_or(0);
 }
 
 /************************************************************************
@@ -18354,6 +18364,24 @@ auto CLuaBaseEntity::getRespawnTime() const -> uint32
     }
 
     return 0;
+}
+
+/************************************************************************
+ *  Function: allowRespawn()
+ *  Purpose : Lets a Mob with a respawn time come back after it dies, or stops that
+ *  Example : mob:allowRespawn(false)
+ ************************************************************************/
+
+void CLuaBaseEntity::allowRespawn(const bool isAllowed) const
+{
+    auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
+    if (!PMob)
+    {
+        ShowWarningFmt("CLuaBaseEntity::allowRespawn: {} is not a mob", m_PBaseEntity->getName());
+        return;
+    }
+
+    PMob->m_AllowRespawn = isAllowed && PMob->m_RespawnTime > 0s;
 }
 
 /************************************************************************
@@ -21158,6 +21186,8 @@ void CLuaBaseEntity::Register()
     // Instances
     SOL_REGISTER("getInstance", CLuaBaseEntity::getInstance);
     SOL_REGISTER("setInstance", CLuaBaseEntity::setInstance);
+    SOL_REGISTER("enterInstance", CLuaBaseEntity::enterInstance);
+    SOL_REGISTER("leaveInstance", CLuaBaseEntity::leaveInstance);
     SOL_REGISTER("createInstance", CLuaBaseEntity::createInstance);
     SOL_REGISTER("instanceEntry", CLuaBaseEntity::instanceEntry);
 
@@ -21435,6 +21465,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getSpawnPos", CLuaBaseEntity::getSpawnPos);
     SOL_REGISTER("setSpawn", CLuaBaseEntity::setSpawn);
     SOL_REGISTER("getRespawnTime", CLuaBaseEntity::getRespawnTime);
+    SOL_REGISTER("allowRespawn", CLuaBaseEntity::allowRespawn);
     SOL_REGISTER("setRespawnTime", CLuaBaseEntity::setRespawnTime);
     SOL_REGISTER("getSpawnSlotMobs", CLuaBaseEntity::getSpawnSlotMobs);
 

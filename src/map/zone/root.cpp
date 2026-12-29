@@ -497,7 +497,18 @@ void ZoneRoot::enter(CCharEntity* PChar)
     ShowWarningFmt("Failed to place {} in {} ({}). Placing them in that zone's instance exit area.", PChar->name, getName(), GetID());
 
     // At this stage, can only send the player to a zone on this map server
-    auto* PExit = luautils::OnInstanceLoadFailed(getName()).transform(zoneutils::GetZoneRoot).value_or(nullptr);
+    const auto exit     = instanceutils::GetExit(GetID(), PChar->loc.prevzone);
+    const auto exitZone = [&]() -> Maybe<xi::ZoneId>
+    {
+        if (exit)
+        {
+            return exit->Zone;
+        }
+
+        return luautils::OnInstanceLoadFailed(getName());
+    }();
+
+    auto* PExit = exitZone.transform(zoneutils::GetZoneRoot).value_or(nullptr);
     if (!PExit)
     {
         // if we can't get the instance failed destination zone, get their previous zone
@@ -510,10 +521,16 @@ void ZoneRoot::enter(CCharEntity* PChar)
         return;
     }
 
-    // reset position in the case of a zone crash while in an instance
-    PChar->loc.p.x = 0;
-    PChar->loc.p.y = 0;
-    PChar->loc.p.z = 0;
+    // Without an exit in that zone, its onZoneIn decides where they arrive.
+    PChar->loc.p = [&]() -> position_t
+    {
+        if (exit && exit->Zone == PExit->GetID())
+        {
+            return exit->At;
+        }
+
+        return {};
+    }();
     PExit->enter(PChar);
 
     // The exit can be full.

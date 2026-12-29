@@ -67,6 +67,18 @@ auto CLuaInstance::getEntryPos() -> sol::table
     return table;
 }
 
+// Where players arrive from now on.
+void CLuaInstance::setEntryPos(const sol::table& at)
+{
+    m_PLuaInstance->SetEntryLoc(luautils::ReadPosition(at));
+}
+
+// Where players arrive when they leave from now on, such as after a win.
+void CLuaInstance::setExitPos(const sol::table& at)
+{
+    m_PLuaInstance->SetExit(luautils::ReadPosition(at));
+}
+
 auto CLuaInstance::getLevelCap() -> uint8
 {
     return m_PLuaInstance->getLevelRestriction();
@@ -153,6 +165,34 @@ auto CLuaInstance::completed() -> bool
     return m_PLuaInstance->Completed();
 }
 
+void CLuaInstance::close()
+{
+    m_PLuaInstance->Close();
+}
+
+/************************************************************************
+ *  Function: getData()
+ *  Purpose : Returns a table for this run, for anything a local variable can not hold
+ *  Example : instance:getData().opened = {}
+ *  Notes   : It is gone when the run ends
+ ************************************************************************/
+
+auto CLuaInstance::getData() -> sol::table
+{
+    auto xiTable = lua["xi"].get_or_create<sol::table>();
+    auto root    = xiTable["instanceData"].get_or_create<sol::table>();
+
+    return root[std::to_underlying(m_PLuaInstance->runId())].get_or_create<sol::table>();
+}
+
+void CLuaInstance::resetData(const CInstance* PInstance)
+{
+    if (sol::optional<sol::table> root = lua["xi"]["instanceData"]; root)
+    {
+        (*root)[std::to_underlying(PInstance->runId())] = sol::lua_nil;
+    }
+}
+
 auto CLuaInstance::insertAlly(const std::string& name) -> CBaseEntity*
 {
     return mobutils::InstantiateAlly(m_PLuaInstance, name);
@@ -171,6 +211,8 @@ void CLuaInstance::Register()
     SOL_REGISTER("getTimeLimit", CLuaInstance::getTimeLimit);
     SOL_REGISTER("setTimeLimit", CLuaInstance::setTimeLimit);
     SOL_REGISTER("getEntryPos", CLuaInstance::getEntryPos);
+    SOL_REGISTER("setEntryPos", CLuaInstance::setEntryPos);
+    SOL_REGISTER("setExitPos", CLuaInstance::setExitPos);
     SOL_REGISTER("getLevelCap", CLuaInstance::getLevelCap);
     SOL_REGISTER("getLastTimeUpdate", CLuaInstance::getLastTimeUpdate);
     SOL_REGISTER("setLastTimeUpdate", CLuaInstance::setLastTimeUpdate);
@@ -185,6 +227,8 @@ void CLuaInstance::Register()
     SOL_REGISTER("failed", CLuaInstance::failed);
     SOL_REGISTER("complete", CLuaInstance::complete);
     SOL_REGISTER("completed", CLuaInstance::completed);
+    SOL_REGISTER("close", CLuaInstance::close);
+    SOL_REGISTER("getData", CLuaInstance::getData);
     SOL_REGISTER("insertAlly", CLuaInstance::insertAlly);
 }
 
