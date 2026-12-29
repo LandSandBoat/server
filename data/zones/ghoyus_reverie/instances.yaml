@@ -55,3 +55,14 @@ instances:
         - Yagudo_Herald:     [17305822]
       # TODO: The positions of the other mobs in this room
       room_3: [Arch_Demon]
+
+  # TODO: The other mazes, one for each voucher
+  sanitization_gamma:
+    entrance:   lower_jeuno
+    exit:       [-90.092, -0.100, -204.000, 64]
+    overlay:    sanitization_gamma
+    time_limit: 30
+    start:      [-361.000, 0.000, -405.000]
+    groups:
+      floor_1: [Maze_Lurker]
+      floor_2: [Lair_Lizard]

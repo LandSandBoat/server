@@ -1068,10 +1068,12 @@ templates:
 spawns:
   17526785:
     template: Lofty_Behemoth
-    level:    [99, 99]
+    at:       [-181.895, 12.025, 260.520, 0]
+    level:    [101, 101]
   17526786:
     template: Lofty_Wyrm
-    level:    [99, 99]
+    at:       [-196.284, 11.925, 251.220, 56]
+    level:    [101, 101]
   17526787:
     template: Lofty_Adamantoise
     at:       [-211.423, 11.927, 217.809, 142]

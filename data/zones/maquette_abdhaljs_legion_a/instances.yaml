@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/instances.schema.json
+
+instances:
+
+  # TODO: The other halls, and runs that several alliances share
+  hall_of_an:
+    entrance:   rolanberry_fields
+    exit:       [239.000, 24.400, 464.000, 192]
+    time_limit: 5
+    start:      [-220.000, 12.000, 350.000, 64]
+    music:      125
+    npcs:       [Legion_Portal, Legion_Tome]
+    groups:
+      # The Hall of Mul has more of them.
+      wave_1:
+        - Lofty_Behemoth:    [17526785]
+        - Lofty_Wyrm:        [17526786]
+        - Lofty_Adamantoise: [17526787]
+      wave_2:
+        - Lofty_Elasmoth:      [17526788]
+        - Lofty_Zilant:        [17526789]
+        - Lofty_Ferromantoise: [17526790]
+      wave_3:
+        - Lofty_Harpeia: [17526791]
