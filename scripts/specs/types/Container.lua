@@ -9,6 +9,8 @@
 ---@field onEventFinish? onEventHandler
 ---@field onTriggerAreaEnter? onTriggerAreaHandler
 ---@field onTriggerAreaLeave? onTriggerAreaHandler
+---@field onInstanceEnter? onInstanceHandler By the name of the instance. The player went in for the first time
+---@field onInstanceWin? onInstanceHandler By the name of the instance. It was won with the player inside
 ---@field onFishingCheck? fun(player: CBaseEntity, areaId: integer): integer[]
 ---@field [string]? EntitySection|TAction|fun(player: CBaseEntity, npc: CBaseEntity): TAction?
 
@@ -16,6 +18,9 @@
 
 ---@class onTriggerAreaHandler
 ---@field [integer] fun(player: CBaseEntity, triggerArea: ITriggerArea, optInstance: CInstance?): TAction?
+
+---@class onInstanceHandler
+---@field [string] fun(player: CBaseEntity, instance: CInstance)
 
 ---@class EntitySection
 ---@field onTrade? TAction|fun(player: CBaseEntity, npc: CBaseEntity, trade: CTradeContainer): TAction?

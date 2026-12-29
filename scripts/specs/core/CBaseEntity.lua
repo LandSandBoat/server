@@ -176,8 +176,13 @@ end
 function CBaseEntity:resetLocalVars()
 end
 
+-- What getData() returns. Scripts can add their own fields.
+---@class TEntityData
+---@field instanceRegistration TInstanceRegistration? The party that is taking this player into an instance
+---@field [string] any
+
 ---@nodiscard
----@return table
+---@return TEntityData
 function CBaseEntity:getData()
 end
 
@@ -2621,6 +2626,14 @@ end
 function CBaseEntity:setInstance(PLuaInstance)
 end
 
+---@return nil
+function CBaseEntity:enterInstance()
+end
+
+---@return nil
+function CBaseEntity:leaveInstance()
+end
+
 ---@param zoneId xi.zone
 ---@param name string
 ---@return nil
@@ -3916,9 +3929,20 @@ end
 function CBaseEntity:setSpawn(x, y, z, rot)
 end
 
+---@param position number[] x, y, z and optionally the rotation
+---@return nil
+function CBaseEntity:setSpawn(position)
+end
+
 ---@nodiscard
 ---@return integer
 function CBaseEntity:getRespawnTime()
+end
+
+---Lets a mob with a respawn time come back after it dies, or stops that
+---@param isAllowed boolean
+---@return nil
+function CBaseEntity:allowRespawn(isAllowed)
 end
 
 ---@param seconds integer

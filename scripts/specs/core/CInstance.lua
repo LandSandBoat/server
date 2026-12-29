@@ -20,7 +20,7 @@ function CInstance:getEntranceZoneID()
 end
 
 ---@nodiscard
----@return table
+---@return CBaseEntity[]
 function CInstance:getChars()
 end
 
@@ -30,8 +30,20 @@ function CInstance:getTimeLimit()
 end
 
 ---@nodiscard
----@return table
+---@return { x: number, y: number, z: number, rot: integer }
 function CInstance:getEntryPos()
+end
+
+---Where players arrive from now on
+---@param at TInstancePlace
+---@return nil
+function CInstance:setEntryPos(at)
+end
+
+---Where players arrive when they leave from now on.
+---@param at TInstancePlace
+---@return nil
+function CInstance:setExitPos(at)
 end
 
 ---@nodiscard
@@ -112,7 +124,18 @@ end
 function CInstance:completed()
 end
 
+---Nobody can enter or come back after this
+---@return nil
+function CInstance:close()
+end
+
 ---@param name string
 ---@return CBaseEntity?
 function CInstance:insertAlly(name)
+end
+
+---A table for this run, for anything a local variable can not hold. It is gone when the run ends.
+---@nodiscard
+---@return TInstanceData
+function CInstance:getData()
 end

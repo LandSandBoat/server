@@ -21,6 +21,7 @@ function InteractionGlobal.initZones(zoneMapping)
 
     InteractionGlobal.loadDefaultActions(false)
     InteractionGlobal.loadContainers(false)
+    xi.instance.entrance.loadAll()
 end
 
 -- Add container handlers found for the added zones
@@ -104,7 +105,12 @@ function InteractionGlobal.onSteal(player, mob, ability, action, fallbackFn)
 end
 
 function InteractionGlobal.onTrigger(player, npc, fallbackFn)
-    return InteractionGlobal.lookup:onTrigger(player, npc, fallbackFn)
+    local answer = xi.instance.runHook(npc:getInstance(), 'onTrigger', player, npc)
+    if answer then
+        return answer
+    end
+
+    return InteractionGlobal.lookup:onTrigger(player, npc, xi.instance.entrance.getHandler('onTrigger', npc) or fallbackFn)
 end
 
 function InteractionGlobal.onTrade(player, npc, trade, fallbackFn)
@@ -124,19 +130,28 @@ function InteractionGlobal.onZoneOut(player, fallbackFn)
 end
 
 function InteractionGlobal.onTriggerAreaEnter(player, triggerArea, instance, fallbackFn)
-    return InteractionGlobal.lookup:onTriggerAreaEnter(player, triggerArea, instance, fallbackFn)
+    return InteractionGlobal.lookup:onTriggerAreaEnter(player, triggerArea, instance, xi.instance.getAreaHandler('onTriggerAreaEnter', instance, fallbackFn))
 end
 
 function InteractionGlobal.onTriggerAreaLeave(player, triggerArea, instance, fallbackFn)
-    return InteractionGlobal.lookup:onTriggerAreaLeave(player, triggerArea, instance, fallbackFn)
+    return InteractionGlobal.lookup:onTriggerAreaLeave(player, triggerArea, instance, xi.instance.getAreaHandler('onTriggerAreaLeave', instance, fallbackFn))
 end
 
 function InteractionGlobal.onEventFinish(player, csid, option, npc, fallbackFn)
-    return InteractionGlobal.lookup:onEventFinish(player, csid, option, npc, fallbackFn)
+    if xi.instance.entrance.isMemberEvent(player, csid, npc) then
+        xi.instance.entrance.onMemberEventFinish(player, csid, option)
+        return
+    end
+
+    return InteractionGlobal.lookup:onEventFinish(player, csid, option, npc, xi.instance.getEventHandler('onEventFinish', player, csid, npc, fallbackFn))
 end
 
 function InteractionGlobal.onEventUpdate(player, csid, option, npc, fallbackFn)
-    return InteractionGlobal.lookup:onEventUpdate(player, csid, option, npc, fallbackFn)
+    if xi.instance.entrance.isMemberEvent(player, csid, npc) then
+        return 0
+    end
+
+    return InteractionGlobal.lookup:onEventUpdate(player, csid, option, npc, xi.instance.getEventHandler('onEventUpdate', player, csid, npc, fallbackFn))
 end
 
 function InteractionGlobal.onFishingCheck(player, areaId)

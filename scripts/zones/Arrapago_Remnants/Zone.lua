@@ -66,8 +66,8 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
             -- Full heal.
             players:setHP(players:getMaxHP())
             players:setMP(players:getMaxMP())
-            if players:getPet() then
-                local pet = players:getPet()
+            local pet = players:getPet()
+            if pet then
                 pet:setHP(pet:getMaxHP())
                 pet:setMP(pet:getMaxMP())
             end

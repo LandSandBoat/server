@@ -82,7 +82,9 @@ global_objects=(
     BattlefieldQuest
     Limbus
     SeasonalEvent
+    Instance
     InstanceAssault
+    InstanceCrystalWar
 
     onBattlefieldHandlerInitialize
     applyResistanceAddEffect
