@@ -261,6 +261,10 @@ When the client asks to move the player in an event, `onEventUpdate` decides whe
 
 Players lose their buffs when they first enter. `keeps_buffs: true` in the YAML stops that.
 
+### Add an instance that is not finished
+
+Set `experimental = true`. Enemies get twice their level and a lot of HP and attack, and players are told so when they enter. The rewards stay the same, so do not use it for an instance that can be won without a fight.
+
 ## Classes
 
 | Line | For |

@@ -76,6 +76,15 @@ local settings =
     -- In seconds
     wipeTimeout  = 180, -- Once everyone is dead or gone
     timeWarnings = { 600, 300, 60, 30, 10 },
+
+    -- For the enemies of an experimental instance, on top of twice their level
+    experimentalMods =
+    {
+        [xi.mod.HPP]   = 400,
+        [xi.mod.ATTP]  = 200,
+        [xi.mod.RATTP] = 200,
+        [xi.mod.MATT]  = 100,
+    },
 }
 
 -- How many arguments each hook gets before the data of the run.
@@ -108,6 +117,7 @@ local hooks =
 Instance =
 {
     staysAfterWin = false, -- Players stay after a win until something calls release()
+    experimental  = false, -- It is not finished. Its enemies are far too strong, so that nobody can farm it
     alliance      = false, -- The whole alliance goes in
     needs         = nil,   -- { keyItem, leaderOnly, level, players }. For anything else, there is canJoin()
     exitEvents    = {},    -- { win, fail, isCutscene }. Without an event, players are sent out at once
@@ -494,7 +504,29 @@ function Instance:onConfirmed(instance, leader)
     end
 end
 
+-- The level comes first, as it resets the mods. The mods come after the script of the mob, which can set the same ones.
+function Instance:onMobSpawn(instance, mob)
+    if not self.experimental or mob:isAlly() then
+        return
+    end
+
+    mob:setMobLevel(math.min(mob:getMainLvl() * 2, 255))
+
+    mob:addListener('SPAWN', 'EXPERIMENTAL_INSTANCE', function(mobArg)
+        for mod, amount in pairs(settings.experimentalMods) do
+            mobArg:addMod(mod, amount)
+        end
+
+        mobArg:updateHealth()
+        mobArg:setHP(mobArg:getMaxHP())
+    end)
+end
+
 function Instance:onFirstEnter(instance, player, data)
+    if self.experimental then
+        player:printToPlayer('This instance is unfinished. Enemies are much stronger than normal.', xi.msg.channel.NS_SHOUT)
+    end
+
     local needs = self.needs
     if
         needs and

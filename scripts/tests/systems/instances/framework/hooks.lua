@@ -173,6 +173,66 @@ describe('Hooks of a run', function()
         assert(#fallen == 1 and fallen[1] == 'quadav', string.format('It ran %d times', #fallen))
     end)
 
+    describe('of an experimental instance', function()
+        local function find(name)
+            return assert(content:find(instance, name))
+        end
+
+        local function measure(mob)
+            return { level = mob:getMainLvl(), hp = mob:getMaxHP(), attack = mob:getStat(xi.mod.ATT) }
+        end
+
+        local function respawn(mob)
+            DespawnMob(mob:getID(), instance)
+            wait(5)
+            SpawnMob(mob:getID(), instance)
+        end
+
+        after_each(function()
+            content.experimental = nil
+        end)
+
+        it('make its enemies much stronger, but only once', function()
+            local mob    = find('Sapphire_Quadav')
+            local before = measure(mob)
+
+            content.experimental = true
+            respawn(mob)
+            local after = measure(mob)
+            assert(after.level >= before.level * 2 - 4, string.format('Level %d, was %d', after.level, before.level))
+            assert(after.hp > before.hp * 5 and mob:getHP() == after.hp, string.format('%d of %d HP, was %d', mob:getHP(), after.hp, before.hp))
+            assert(after.attack > before.attack * 2.5, string.format('%d attack, was %d', after.attack, before.attack))
+
+            respawn(mob)
+            assert(mob:getMaxHP() < after.hp * 1.2, string.format('%d HP the second time', mob:getMaxHP()))
+        end)
+
+        it('leave the pets of players as they are', function()
+            player:changeJob(xi.job.SMN)
+            player:setLevel(75)
+            player:spawnPet(xi.petId.CARBUNCLE)
+            local before = assert(player:getPet()):getMaxHP()
+            player:despawnPet()
+            wait(5)
+
+            content.experimental = true
+            player:spawnPet(xi.petId.CARBUNCLE)
+            assert(assert(player:getPet()):getMaxHP() == before, string.format('%d HP, was %d', player:getPet():getMaxHP(), before))
+        end)
+
+        it('leave its allies as they are', function()
+            local mob    = find('Sapphire_Quadav')
+            local before = measure(mob)
+
+            content.experimental = true
+            DespawnMob(mob:getID(), instance)
+            wait(5)
+            mob:setAllegiance(xi.allegiance.PLAYER)
+            SpawnMob(mob:getID(), instance)
+            assert(mob:getMaxHP() < before.hp * 1.2, string.format('%d HP, was %d', mob:getMaxHP(), before.hp))
+        end)
+    end)
+
     describe('when a player leaves', function()
         local gone
 
