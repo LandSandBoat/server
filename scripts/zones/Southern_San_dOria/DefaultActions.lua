@@ -43,7 +43,7 @@ return {
     ['Phillone']             = { event =  29 },
     ['qm2']                  = { messageSpecial = ID.text.NOTHING_OUT_OF_ORDINARY },
     ['qm4']                  = { messageSpecial = ID.text.NOTHING_OUT_OF_ORDINARY },
-    ['Raimbroy']             = { text = ID.text.RAIMBROY_DIALOG, face = true},
+    ['Raimbroy']             = { text = ID.text.RAIMBROY_DIALOG, face = true },
     ['Rosel']                = { text = ID.text.ROSEL_GREETINGS },
     ['Rouva']                = { event = 662 },
     ['Simmie']               = { event = 673 },
