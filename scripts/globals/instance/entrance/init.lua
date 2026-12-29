@@ -17,18 +17,30 @@
 -- Optional:
 --
 -- closed       The message when nothing is open, from IDs.lua of the zone. Without it, NOTHING_HAPPENS
--- enterOption  The option that the event of the leader ends with when the party goes in. Without it, 4.
--- readyParam   The last parameter of the event update that lets the party in. Only for a client that asks through updates
+-- type         xi.instance.entranceType. Without it, MENU
+-- enterOption  The option that the event of the leader ends with when the party goes in. Without it, 4. Only for MENU
+-- readyParam   The last parameter of the event update that lets the party in. Only for a MENU whose client asks through updates
 -----------------------------------
 xi = xi or {}
 xi.instance = xi.instance or {}
 
-local menu          = require('scripts/globals/instance/entrance/types/menu')
+xi.instance.entranceType =
+{
+    MENU    = 1,
+    INSTANT = 2,
+}
+
 local registrations = require('scripts/globals/instance/entrance/registrations')
 local selection     = require('scripts/globals/instance/entrance/selection')
 -----------------------------------
 
 xi.instance.entrance = xi.instance.entrance or {}
+
+local types =
+{
+    [xi.instance.entranceType.MENU]    = require('scripts/globals/instance/entrance/types/menu'),
+    [xi.instance.entranceType.INSTANT] = require('scripts/globals/instance/entrance/types/instant'),
+}
 
 -- By zone and name of the NPC.
 ---@type table<xi.zone, table<string, TInstanceEntrance>>
@@ -84,6 +96,7 @@ end
 xi.instance.entrance.check = function(entrance)
     local text = zones[entrance.zone].text
 
+    entrance.type        = entrance.type or xi.instance.entranceType.MENU
     entrance.destination = entrance.destination or 0
     entrance.enterOption = entrance.enterOption or 4
     entrance.closed      = assert(entrance.closed or text.NOTHING_HAPPENS, 'its zone has no NOTHING_HAPPENS in IDs.lua')
@@ -94,21 +107,27 @@ xi.instance.entrance.check = function(entrance)
 
     assert(entrance.events and entrance.events.leader and entrance.events.others, 'no instance has its events')
 
-    for _, name in ipairs(menu.messages) do
+    for _, name in ipairs(types[entrance.type].messages) do
         assert(text[name], string.format('its zone has no %s in IDs.lua', name))
     end
 
     -- The client has to know which instance the leader picked.
     local takenBy = {}
     for _, content in ipairs(entrance.instances) do
-        -- Instances of one class can share an option, such as assaults.
-        local key   = content.clientId > 0 and string.format('id %d', content.clientId) or content.menuOption
-        local other = takenBy[key]
-        if other then
-            assert(key ~= 0 and other.parent == content.parent and content.parent ~= Instance, string.format('%s and %s are the same option of the menu', content.name, other.name))
-        end
+        if content.readTrade then
+            assert(types[entrance.type].onTraded, string.format('a trade opens %s, which this type of entrance can not do', content.name))
+        else
+            assert(types[entrance.type].onTrigger, string.format('only a trade opens this type of entrance, and %s has no readTrade', content.name))
 
-        takenBy[key] = content
+            -- Instances of one class can share an option, such as assaults.
+            local key   = content.clientId > 0 and string.format('id %d', content.clientId) or content.menuOption
+            local other = takenBy[key]
+            if other then
+                assert(key ~= 0 and other.parent == content.parent and content.parent ~= Instance, string.format('%s and %s are the same option of the menu', content.name, other.name))
+            end
+
+            takenBy[key] = content
+        end
     end
 
     -- Without a menu, there can only be one.
@@ -169,10 +188,10 @@ handlers.onTrigger = function(player, npc)
 
     local text                 = zones[player:getZoneID()].text
     local entrance             = assert(xi.instance.entrance.find(npc))
-    local open, missingKeyItem = selection.findOpen(player, entrance)
+    local open, missingKeyItem = selection.findOpen(player, entrance, false)
 
     if #open > 0 then
-        menu.onTrigger(player, entrance, open)
+        types[entrance.type].onTrigger(player, entrance, open)
     elseif missingKeyItem and text.MISSING_KEY_ITEM then
         player:messageSpecial(text.MISSING_KEY_ITEM, missingKeyItem)
     else
@@ -180,20 +199,43 @@ handlers.onTrigger = function(player, npc)
     end
 end
 
+handlers.onTrade = function(player, npc, trade)
+    if player:isInEvent() or registrations.isEntering(player) then
+        return
+    end
+
+    -- The first instance that takes these items opens.
+    local entrance = assert(xi.instance.entrance.find(npc))
+    for _, content in ipairs(selection.findOpen(player, entrance, true)) do
+        local settings, params = content:readTrade(player, trade)
+        if settings then
+            local registration, problem = registrations.new(player, entrance, content, 0, settings)
+            if registration then
+                registration.isTraded = true
+                types[entrance.type].onTraded(player, registration, params or {})
+            elseif problem then
+                player:messageSpecial(problem)
+            end
+
+            return
+        end
+    end
+end
+
 handlers.onEventUpdate = function(player, csid, option, npc)
     local entrance = assert(xi.instance.entrance.find(npc))
-    menu.onEventUpdate(player, csid, option, npc, entrance)
+    types[entrance.type].onEventUpdate(player, csid, option, npc, entrance)
 
     return 0
 end
 
 handlers.onEventFinish = function(player, csid, option, npc)
     local entrance = assert(xi.instance.entrance.find(npc))
-    menu.onEventFinish(player, csid, option, entrance)
+    types[entrance.type].onEventFinish(player, csid, option, entrance)
 end
 
 -- What an entrance does. Nil when the NPC is none.
----@param name 'onTrigger'|'onEventUpdate'|'onEventFinish'
+---@param name 'onTrigger'|'onTrade'|'onEventUpdate'|'onEventFinish'
 ---@param npc CBaseEntity?
 ---@return function?
 xi.instance.entrance.getHandler = function(name, npc)
@@ -220,7 +262,7 @@ end
 ---@param option integer
 xi.instance.entrance.onMemberEventFinish = function(player, csid, option)
     local entrance = assert(player:getData().instanceRegistration).entrance
-    menu.onEventFinish(player, csid, option, entrance)
+    types[entrance.type].onEventFinish(player, csid, option, entrance)
 end
 
 -- What the class or the script put in registration.settings for the run that was just created.
@@ -247,7 +289,7 @@ xi.instance.entrance.onReady = function(player, instance)
     local registration = player:getData().instanceRegistration
     if registration and registration.state == registrations.state.CREATING then
         registration.state = registrations.state.ENTERING
-        menu.onReady(player, registration, instance)
+        types[registration.entrance.type].onReady(player, registration, instance)
         return
     end
 

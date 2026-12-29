@@ -58,6 +58,9 @@
 -- Entrance:
 --
 -- eventParams(player)                                 Parameters of the entrance event, by position
+-- readTrade(player, trade)                            With this, only a trade opens the instance. Returns the settings of the run when
+--                                                     the items are right, or nil. Can return a list of parameters for the event too.
+--                                                     The NPC keeps the items that npcUtil.tradeHasExactly() confirms
 --
 -- A run is won when its last step is done or a script calls instance:complete(). It is lost when time is up, when everyone is down, or
 -- when a script calls instance:fail().

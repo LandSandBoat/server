@@ -48,16 +48,18 @@
 ---@field events { leader: integer, others: integer }?
 ---@field destination integer?
 ---@field closed integer? Message for a leader who can not enter any of its instances
+---@field type integer? xi.instance.entranceType
 ---@field enterOption integer?
 ---@field readyParam integer?
 ---@field instances TInstance[]? Every instance that names it
 
--- What a file in scripts/globals/instance/entrance/types returns.
+-- What a file in scripts/globals/instance/entrance/types returns for its type.
 ---@class TInstanceEntranceType
 ---@field messages string[] Messages that IDs.lua of the zone with the NPC needs
----@field onTrigger fun(player: CBaseEntity, entrance: TInstanceEntrance, open: TInstance[])
+---@field onTrigger? fun(player: CBaseEntity, entrance: TInstanceEntrance, open: TInstance[]) An instant entrance has none, only a trade opens it
 ---@field onEventUpdate fun(player: CBaseEntity, csid: integer, option: integer, npc: CBaseEntity, entrance: TInstanceEntrance)
 ---@field onEventFinish fun(player: CBaseEntity, csid: integer, option: integer, entrance: TInstanceEntrance)
+---@field onTraded? fun(player: CBaseEntity, registration: TInstanceRegistration, params: integer[])
 ---@field onReady fun(player: CBaseEntity, registration: TInstanceRegistration, instance: CInstance?)
 
 -- A party on its way in. Explained in scripts/globals/instance/entrance/registrations.lua.
@@ -69,6 +71,8 @@
 ---@field settings TInstanceSettings
 ---@field leaderId integer
 ---@field members integer[] Ids of everyone who goes in
+---@field isTraded boolean? A trade opened it, and the items are taken once the run is asked for
+---@field isAtDoor boolean? The leader is in the event that lets them in
 ---@field npcId integer? The NPC whose event the leader is in
 
 -- Events that play before players are sent out. Without one, they are sent out at once.
@@ -127,6 +131,7 @@
 ---@field canJoin? fun(self: TInstance, player: CBaseEntity): boolean
 ---@field canRegister? fun(self: TInstance, player: CBaseEntity): boolean, xi.keyItem?
 ---@field eventParams? fun(self: TInstance, player: CBaseEntity): table<integer, integer>
+---@field readTrade? fun(self: TInstance, player: CBaseEntity, trade: CTradeContainer): TInstanceSettings?, integer[]?
 ---@field prepare? fun(self: TInstance, player: CBaseEntity, registration: TInstanceRegistration): boolean
 
 -- One of the items in a loot group. Item 0 is nothing.
