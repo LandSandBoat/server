@@ -1,5 +1,5 @@
 -----------------------------------
--- Instances with a script of the old kind: Nyzul Isle, Fire in the Hole, Behind the Sluices, Salvage, Ambuscade, the Doomvoid and The Ashu Talif
+-- Instances with a script of the old kind: Nyzul Isle, Behind the Sluices, Salvage, Ambuscade, the Doomvoid and The Ashu Talif
 -- Do not use this for a new instance. See docs/wiki/How-to-write-an-Instance.md.
 -----------------------------------
 -- TOAU storyline missions
@@ -115,7 +115,6 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
-        { 'fire_in_the_hole', { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
         -- { 0, { 0, 23,  0 } }, -- Distorter of Time
         -- Campaign Ops:

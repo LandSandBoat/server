@@ -17,5 +17,34 @@ instances:
 
   fire_in_the_hole:
     entrance:   north_gustaberg_s
+    exit:       [-440.760, 39.900, 279.780]
     time_limit: 30
-    start:      [156.000, 0.000, -60.000]
+    start:      [156.000, 0.000, -60.000, 0]
+    music:      44
+    mobs:
+      - Adelheid
+      - Quadav_Turret
+    # The quadav that attack at five places on her way. The same mobs spawn again at the next place.
+    groups:
+      three:
+        - Gold_Quadav:    [17158222]
+        - Ancient_Quadav: [17158221, 17158223]
+      four:
+        - Gold_Quadav:    [17158222, 17158224]
+        - Ancient_Quadav: [17158221, 17158223]
+      five:
+        - Gold_Quadav:    [17158222, 17158224]
+        - Iron_Quadav:    [17158225]
+        - Ancient_Quadav: [17158221, 17158223]
+      seven:
+        - Gold_Quadav:    [17158222, 17158224]
+        - Iron_Quadav:    [17158225, 17158226]
+        - Ancient_Quadav: [17158221, 17158223, 17158227]
+      more:
+        - Gold_Quadav:    [17158229]
+        - Iron_Quadav:    [17158226]
+        - Ancient_Quadav: [17158227]
+        - Magnes_Quadav:  [17158228]
+      last:
+        - Iron_Quadav:   [17158231, 17158232]
+        - Magnes_Quadav: [17158233, 17158234, 17158235]

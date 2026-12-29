@@ -84,6 +84,24 @@ npcs:
       moving:          1
     widescan: true
 
+  17305855:
+    script:       Pesoso
+    display_name: Pesoso
+    at:           [-137.232, -0.480, -89.000, 128]
+    render:
+      look:
+        type:  equipped
+        race:  6
+        face:  14
+        head:  4096
+        body:  8293
+        hands: 12389
+        legs:  16485
+        feet:  20581
+        main:  24803
+        sub:   28711
+    status: normal
+
   17305857:
     script:       Republic_Ensign_I
     display_name: Republic Ensign I

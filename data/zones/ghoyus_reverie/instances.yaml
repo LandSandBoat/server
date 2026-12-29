@@ -6,3 +6,52 @@ instances:
     entrance:   batallia_downs_s
     time_limit: 60                             # Capture needed
     start:      [382.000, 0.000, -191.000, 74]
+
+  a_manifest_problem:
+    entrance:   fort_karugo_narugo_s
+    exit:       [332.600, -4.820, -16.180]
+    exit_zone:  west_sarutabaruta_s
+    time_limit: 30
+    start:      [-222.100, 30.000, 257.810, 0]
+    music:      217
+    groups:
+      yagudo:
+        - Yagudo_Votary
+        - Yagudo_Interrogator
+        - Yagudo_Priest
+        - Yagudo_Herald:     [17305656, 17305657, 17305658]
+        - Yagudo_Theologist: [17305650, 17305651, 17305652]
+      austere: [Laa_Yaku_the_Austere]
+      mines:   [Onyx_Mine]
+
+  prelude_to_a_storm:
+    entrance:   xarcabard_s
+    exit:       [96.770, -23.943, -277.870, 253]
+    time_limit: 30
+    start:      [-152.920, -1.040, -62.040, 252]
+    music:      249
+    npcs:
+      - Pesoso
+      - _ll4
+    doors: {shut: [_ll2, _ll3]}
+    groups:
+      # They are split by the door between the rooms, at x = -200. In captures, each of them respawns in all rooms.
+      room_1:
+        - Orcish_Brawler:    [17305806]
+        - Orcish_Trooper:    [17305808, 17305809]
+        - Orcish_Impaler:    [17305810, 17305811]
+        - Old_Quadav:        [17305812]
+        - Sapphirine_Quadav: [17305815]
+        - Emerald_Quadav:    [17305817]
+        - Yagudo_Theologist: [17305819]
+        - Yagudo_Herald:     [17305823]
+      room_2:
+        - Orcish_Brawler:    [17305807]
+        - Old_Quadav:        [17305813]
+        - Sapphirine_Quadav: [17305814]
+        - Emerald_Quadav:    [17305816]
+        - Yagudo_Theologist: [17305818]
+        - Yagudo_Drummer:    [17305820, 17305821]
+        - Yagudo_Herald:     [17305822]
+      # TODO: The positions of the other mobs in this room
+      room_3: [Arch_Demon]

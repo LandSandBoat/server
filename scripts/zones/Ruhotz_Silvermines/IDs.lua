@@ -21,9 +21,12 @@ zones[xi.zone.RUHOTZ_SILVERMINES] =
         TIME_REMAINING_SECONDS        = 7172, -- Time remaining: <number> [second/seconds] (Earth time).
         PARTY_FALLEN                  = 7173, -- All party members have fallen in battle. Exiting in <number> [minute/minutes].
         MISSION_FAILED                = 7174, -- The operation has failed.
+        ADELHEID_BRIEFING             = 7520, -- The intelligence provided by Zeid makes no mention of potential stockpile locations...
+        ADELHEID_ATTACKED             = 7522, -- Ignis powder is an extremely volatile substance, and thus must be handled with maximum caution... (the next is for when they are gone, and so on)
     },
     mob =
     {
+        ADELHEID = GetFirstID('Adelheid'),
     },
     npc =
     {

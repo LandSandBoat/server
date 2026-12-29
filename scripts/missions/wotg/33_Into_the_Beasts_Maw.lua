@@ -120,20 +120,7 @@ mission.sections =
             },
         },
 
-        [xi.zone.GHOYUS_REVERIE] =
-        {
-            onEventFinish =
-            {
-                [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    mission:setVar(player, 'Status', 5)
-                    player:setPos(179.987, -24.046, 94.225, 194, xi.zone.CASTLE_ZVAHL_BAILEYS_S)
-                end,
-            },
-        },
+        -- TODO: The battle in GHOYUS_REVERIE, with onInstanceWin. A win sets Status to 5 and leads to 179.987, -24.046, 94.225, 194 in CASTLE_ZVAHL_BAILEYS_S.
     },
 }
 

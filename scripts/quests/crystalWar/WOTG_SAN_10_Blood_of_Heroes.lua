@@ -133,20 +133,7 @@ quest.sections =
             },
         },
 
-        [xi.zone.GHOYUS_REVERIE] =
-        {
-            onEventFinish =
-            {
-                [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    quest:setVar(player, 'Prog', 4)
-                    player:setPos(319.8, -7.887, 153.741, 65, xi.zone.XARCABARD_S)
-                end,
-            },
-        },
+        -- TODO: The battle in GHOYUS_REVERIE, with onInstanceWin. A win sets Prog to 4 and leads to 319.8, -7.887, 153.741, 65 in XARCABARD_S.
     },
 }
 

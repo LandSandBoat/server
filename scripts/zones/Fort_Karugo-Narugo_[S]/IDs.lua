@@ -20,6 +20,8 @@ zones[xi.zone.FORT_KARUGO_NARUGO_S] =
         SPONDULIX_SHOP_DIALOG         = 7229, -- Spondulix comes all the way from Boodlix's Emporium to help Tarutaru and Mithra. I can help you, too! You have gil, no?
         CAMPAIGN_RESULTS_TALLIED      = 7611, -- Campaign results tallied.
         LOGGING_IS_POSSIBLE_HERE      = 7696, -- Logging is possible here if you have <item>.
+        CANNOT_ENTER                  = 7721, -- You cannot enter at this time. Please wait a while before trying again.
+        MEMBER_NO_REQS                = 7727, -- Not all of your party members meet the requirements for this objective. Unable to enter area.
         ITEM_DELIVERY_DIALOG          = 8135, -- Deliveries! We're open for business!
         COMMON_SENSE_SURVIVAL         = 9214, -- It appears that you have arrived at a new survival guide provided by the Servicemen's Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
     },
