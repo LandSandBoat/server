@@ -77,6 +77,13 @@ public:
     auto Completed() const -> bool; // Checks if instance is completed
 
 private:
+    struct RegisteredChar
+    {
+        uint64 Serial{}; // changes when they zone or log back in
+        bool   HasEntered{};
+        bool   HasRunOnEnter{}; // the script's onEnter runs a moment after they arrive
+    };
+
     enum class Status : uint8
     {
         Running,
@@ -88,14 +95,14 @@ private:
 
     void ClearEntities(); // Interrupts everyone and every mob
 
-    const InstanceRecord&  record_; // owned by instanceutils, which keeps it for the life of the process
-    timer::duration        m_timeLimit{ timer::duration::zero() };
-    timer::time_point      m_startTime;
-    timer::duration        m_lastTimeUpdate{ timer::duration::zero() };
-    timer::time_point      m_lastTimeCheck;
-    timer::duration        m_wipeTime{ timer::duration::zero() };
-    uint32                 m_progress{ 0 };
-    uint32                 m_stage{ 0 };
-    Status                 status_{ Status::Running };
-    std::map<uint32, bool> hasEntered_; // every registered character, and whether they have been inside
+    const InstanceRecord&            record_; // owned by instanceutils, which keeps it for the life of the process
+    timer::duration                  m_timeLimit{ timer::duration::zero() };
+    timer::time_point                m_startTime;
+    timer::duration                  m_lastTimeUpdate{ timer::duration::zero() };
+    timer::time_point                m_lastTimeCheck;
+    timer::duration                  m_wipeTime{ timer::duration::zero() };
+    uint32                           m_progress{ 0 };
+    uint32                           m_stage{ 0 };
+    Status                           status_{ Status::Running };
+    std::map<uint32, RegisteredChar> registeredChars_;
 };

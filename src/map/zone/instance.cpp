@@ -90,23 +90,31 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
 
     updateCharLevelRestriction(PChar);
 
+    auto& registered = registeredChars_[PChar->id];
+
     // The entrance sends everyone to 0, 0, 0, also when they come back.
     const auto& pos          = PChar->loc.p;
-    const bool  isFirstEntry = !std::exchange(hasEntered_[PChar->id], true);
+    const bool  isFirstEntry = !std::exchange(registered.HasEntered, true);
     if (isFirstEntry || (pos.x == 0 && pos.y == 0 && pos.z == 0))
     {
         PChar->loc.p = GetEntryLoc();
         onEntityMoved(PChar);
     }
 
-    if (isFirstEntry)
+    if (isFirstEntry && !record_.Data.KeepsBuffs)
     {
-        if (!record_.Data.KeepsBuffs)
-        {
-            charutils::RemoveBuffs(PChar);
-        }
+        charutils::RemoveBuffs(PChar);
+    }
 
-        PChar->PAI->QueueAction(queueAction_t(400ms, false, luautils::AfterInstanceRegister));
+    if (!registered.HasRunOnEnter)
+    {
+        const auto runOnEnter = [this](CBaseEntity* PEntity)
+        {
+            registeredChars_[PEntity->id].HasRunOnEnter = true;
+            luautils::AfterInstanceRegister(PEntity);
+        };
+
+        PChar->PAI->QueueAction(queueAction_t(400ms, false, runOnEnter));
     }
 }
 
@@ -168,18 +176,18 @@ void CInstance::RegisterChar(CCharEntity* PChar)
             auto* PInstance = PZone->instance();
             if (PInstance && PInstance != this)
             {
-                PInstance->hasEntered_.erase(PChar->id);
+                PInstance->registeredChars_.erase(PChar->id);
             }
         });
 
-    hasEntered_.try_emplace(PChar->id, false);
+    registeredChars_[PChar->id].Serial = PChar->serial();
 }
 
 auto CInstance::isWaitingFor(const CCharEntity* PChar) const -> bool
 {
-    const auto it = hasEntered_.find(PChar->id);
+    const auto it = registeredChars_.find(PChar->id);
 
-    return it != hasEntered_.end() && !it->second;
+    return it != registeredChars_.end() && !it->second.HasEntered && it->second.Serial == PChar->serial();
 }
 
 auto CInstance::instanceName() const -> const std::string&
@@ -235,7 +243,7 @@ void CInstance::SetWipeTime(timer::duration time)
 
 auto CInstance::admits(const CCharEntity* PChar) const -> bool
 {
-    return hasEntered_.contains(PChar->id);
+    return registeredChars_.contains(PChar->id);
 }
 
 void CInstance::ClearEntities()

@@ -90,6 +90,18 @@ describe('Instance rules', function()
         assert(player:getInstance() and player:getInstance():getLocalVar('test') == 1, 'The player is not back in the instance')
     end)
 
+    it('lets go of a registered player who goes somewhere else', function()
+        local instance = assert(enterRequiem():getInstance())
+        local player   = xi.test.world:spawnPlayer({ zone = xi.zone.CAEDARVA_MIRE, level = 75 })
+        player:setInstance(instance)
+        assert(player:getInstance() == instance, 'Not registered')
+
+        player:setPos(0, 0, 0, 0, xi.zone.NASHMAU)
+        xi.test.world:tick()
+        player.assert:inZone(xi.zone.NASHMAU)
+        assert(not player:getInstance(), 'Still registered')
+    end)
+
     it('puts a returning player at the start', function()
         local player   = enterRequiem()
         local entryPos = assert(player:getInstance()):getEntryPos()
