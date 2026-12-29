@@ -55,20 +55,7 @@ mission.sections =
             },
         },
 
-        [xi.zone.RUHOTZ_SILVERMINES] =
-        {
-            onEventFinish =
-            {
-                [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    mission:setVar(player, 'Status', 1)
-                    player:setPos(51.641, -41.230, 98.680, 0, xi.zone.BEAUCEDINE_GLACIER_S)
-                end,
-            },
-        },
+        -- TODO: The battle in RUHOTZ_SILVERMINES, with onInstanceWin. A win sets Status to 1 and leads to 51.641, -41.230, 98.680, 0 in BEAUCEDINE_GLACIER_S.
     },
 }
 

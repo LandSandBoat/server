@@ -4,11 +4,12 @@ instances:
 
   light_in_the_darkness:
     entrance:   pashhow_marshlands_s
+    exit:       [-385.602, 21.970, 456.359, 0]
     time_limit: 30
     start:      [-22.500, 1.600, 40.000, 192]
-    mobs:
-      - Sapphirine_Quadav
-      - Sapphire_Quadav
+    music:      250
+    groups:
+      quadav: [Sapphirine_Quadav, Sapphire_Quadav]
     npcs:
       - blank: [17158394, 17158395, 17158396]
       - Volker

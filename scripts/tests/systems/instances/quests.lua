@@ -5,14 +5,21 @@ describe('Light in the Darkness', function()
     local player
     local instance
 
+    local function getProgress()
+        return xi.quest.getVar(player, xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.LIGHT_IN_THE_DARKNESS, 'Prog')
+    end
+
     before_each(function()
         player = xi.test.world:spawnPlayer({ zone = xi.zone.PASHHOW_MARSHLANDS_S, level = 75 })
         player:addKeyItem(xi.keyItem.MINE_SHAFT_KEY)
+        player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.LIGHT_IN_THE_DARKNESS)
+        xi.quest.setVar(player, xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.LIGHT_IN_THE_DARKNESS, 'Prog', 4)
         player.entities:gotoAndTrigger('Corroded_Door')
         player.events:update(3, 0)
         instances.awaitCreation(player, xi.zone.RUHOTZ_SILVERMINES, 'light_in_the_darkness')
         player.events:finish(3, 4)
         instance = instances.arrive(player, xi.zone.RUHOTZ_SILVERMINES)
+        player.events:expect({ eventId = 4 })
     end)
 
     it('is complete once seven Quadav are dead', function()
@@ -29,6 +36,7 @@ describe('Light in the Darkness', function()
 
         xi.test.world:skipTime(2)
         assert(instance:completed(), 'Still running after seven kills')
+        assert(getProgress() == 5, 'The quest did not go on')
         player.events:expect({ eventId = 10000 })
         player.assert:inZone(xi.zone.PASHHOW_MARSHLANDS_S)
     end)
@@ -37,6 +45,7 @@ describe('Light in the Darkness', function()
         instance:fail()
         xi.test.world:tick()
         player.assert:inZone(xi.zone.PASHHOW_MARSHLANDS_S)
+        assert(getProgress() == 7, 'No cheaper key')
     end)
 end)
 
@@ -46,7 +55,7 @@ describe('Waking the Colossus', function()
 
         local instance = instances.create(player, xi.zone.NYZUL_ISLE, 'waking_the_colossus')
         for _, mob in pairs(instance:getMobs()) do
-            if mob:getName() == 'Alexander_WTC' then
+            if mob:getName() == 'Alexander_WTC' and mob:isSpawned() then
                 return
             end
         end
