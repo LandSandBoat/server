@@ -218,6 +218,16 @@ Below is a more-exhaustive mock example of how a section can be set up, and it t
             end,
         },
 
+        -- onInstanceWin is indexed by the name of the instance, and runs for everyone inside when it is won
+        -- onInstanceEnter is the same for when a player first goes in
+        -- The zone is the one of the instance. An event is not enough here, as instances of a zone can end with the same one
+        -- What these return is ignored. Do what is needed in the function
+        onInstanceWin = {
+            ['some_instance'] = function(player, instance)
+                quest:setVar(player, 'Prog', 3)
+            end,
+        },
+
         -- onRegionEnter is indexed by the triggering region ID
         onRegionEnter = {
             [2] = function(player, csid, option, npc)

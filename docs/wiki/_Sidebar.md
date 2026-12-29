@@ -20,6 +20,7 @@
   * [Articles](Development)
 * Data
   * [Ships and Elevators](Transports)
+  * [How to write an Instance](How-to-write-an-Instance)
 * Client Setup
   * [Windows 10/11](Client-Setup-Windows)
   * [Common Concerns](Miscellaneous-Client)
