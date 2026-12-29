@@ -2,7 +2,7 @@
 
 An instance is a private copy of a zone for one party. This page covers how to write one.
 
-Most instances still have scripts of the old kind, in `scripts/zones/<zone>/instances/` and `scripts/assaults/`. Do not copy those.
+Nyzul Isle, Behind the Sluices, Salvage, Ambuscade, the Doomvoid and The Ashu Talif still have scripts of the old kind in `scripts/zones/<zone>/instances/`. Do not copy those.
 
 - [How it fits together](#how-it-fits-together)
 - [A complete example](#a-complete-example)
@@ -265,6 +265,7 @@ Players lose their buffs when they first enter. `keeps_buffs: true` in the YAML 
 
 | Line | For |
 |---|---|
+| `InstanceAssault:new({ ... })` | Assaults: orders, armband, level cap, points, lockbox, Rune of Release |
 | `InstanceCrystalWar:new({ ... })` | Battles of the Wings of the Goddess missions and quests: key item, and who may enter |
 | `Instance:new({ ... })` | Anything else |
 
@@ -287,6 +288,6 @@ It goes in `scripts/globals/instance/classes/<class>/init.lua`, and its name in 
 
 ## Testing
 
-Each instance needs a test that wins it, in `scripts/tests/systems/instances/`. `scripts/tests/helpers/instances.lua` has functions for it. See [Testing](Testing).
+Each instance needs a test that wins it, in `scripts/tests/systems/instances/`. `scripts/tests/helpers/assault.lua` takes a player through the entrance of any assault, and `helpers/instances.lua` has functions for the other instances. See [Testing](Testing).
 
 A script error in a hook fails the test it happens in.

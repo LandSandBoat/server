@@ -264,21 +264,14 @@ auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::str
         return found->second;
     }
 
-    auto       path      = fmt::format("./scripts/instances/{}/{}.lua", zoneName(zoneId), name);
-    const bool isClass   = std::filesystem::exists(path);
-    bool       isAssault = false;
+    auto       path    = fmt::format("./scripts/instances/{}/{}.lua", zoneName(zoneId), name);
+    const bool isClass = std::filesystem::exists(path);
     if (!isClass)
-    {
-        path      = fmt::format("./scripts/assaults/{}/{}.lua", zoneName(zoneId), name);
-        isAssault = std::filesystem::exists(path);
-    }
-
-    if (!isClass && !isAssault)
     {
         path = fmt::format("./scripts/zones/{}/instances/{}.lua", zoneName(zoneId), name);
     }
 
-    luautils::LoadLuaObjectFromFile(path, isClass || isAssault);
+    luautils::LoadLuaObjectFromFile(path, isClass);
 
     return zonePaths.emplace(name, path).first->second;
 }

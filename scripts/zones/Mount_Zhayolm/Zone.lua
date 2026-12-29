@@ -14,9 +14,7 @@ zoneObject.onZoneIn = function(player, prevZone)
 
     xi.helm.onZoneIn(player)
 
-    if prevZone == xi.zone.LEBROS_CAVERN then
-        player:setPos(681.950, -24.00, 369.936, 40)
-    elseif
+    if
         player:getXPos() == 0 and
         player:getYPos() == 0 and
         player:getZPos() == 0
@@ -47,9 +45,6 @@ zoneObject.onEventUpdate = function(player, csid, option, npc)
 end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
-    if csid == 208 then
-        player:setPos(0, 0, 0, 0, 63)
-    end
 end
 
 zoneObject.onZoneOut = function(player)

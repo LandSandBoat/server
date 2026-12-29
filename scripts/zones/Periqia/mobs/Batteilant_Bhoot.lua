@@ -14,7 +14,6 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
     mob:setBehavior(xi.behavior.STANDBACK)
 end
 
@@ -31,17 +30,6 @@ entity.onMobSpellChoose = function(mob, target, spellId)
     }
 
     return xi.combat.behavior.chooseAction(mob, target, nil, spellList)
-end
-
-entity.onMobDeath = function(mob, player, optParams)
-    if optParams.isKiller or optParams.noKiller then
-        local instance = mob:getInstance()
-        if not instance then
-            return
-        end
-
-        instance:setProgress(instance:getProgress() + 1)
-    end
 end
 
 return entity

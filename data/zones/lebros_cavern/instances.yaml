@@ -4,42 +4,32 @@ instances:
 
   excavation_duty:
     entrance:   mount_zhayolm
+    exit:       [681.950, -24.000, 369.936, 40]
     time_limit: 30
     start:      [124.999, -39.309, 19.999]
     mobs:
       - Volcanic_Bomb
       - Qiqirn_Ceramist
       - Qiqirn_Volcanist
-      - Brittle_Rock
+      # The twin that sits inside each rock.
+      - Brittle_Rock: [17035282, 17035284, 17035286, 17035288, 17035290]
     npcs:
       - Ancient_Lockbox
       - Rune_of_Release
-      - _1rx
-      - _1ry
-      - _1rz
-      - _jr0
-      - _jr1
-
-  lebros_supplies:
-    entrance:   mount_zhayolm
-    time_limit: 30
-    start:      [-333.000, -9.921, -259.999, 255]
-    mobs:
-      - Crimson_Eruca
-    npcs:
-      - Imperial_Stormer
-      - Ancient_Lockbox
-      - Rune_of_Release
-      - Yazuhma
-      - _1ri
-      - _1rp
+    doors:
+      shut: [_1rx, _1ry, _1rz, _jr0, _jr1]
+    groups:
+      # They block the way.
+      rocks:
+        - Brittle_Rock: [17035283, 17035285, 17035287, 17035289, 17035291]
 
   troll_fugitives:
     entrance:   mount_zhayolm
+    exit:       [681.950, -24.000, 369.936, 40]
     time_limit: 30
-    start:      [-459.912, -9.860, 342.319]
-    mobs:
-      - Broken_Troll_Soldier
+    start:      [-460.000, -9.981, 340.000, 0]
+    groups:
+      trolls: [Broken_Troll_Soldier]
     npcs:
       - Ancient_Lockbox
       - Rune_of_Release
@@ -47,3 +37,14 @@ instances:
       - _1r9
       - _1re
       - _1rh
+
+  wamoura_farm_raid:
+    entrance:   mount_zhayolm
+    exit:       [681.950, -24.000, 369.936, 40]
+    time_limit: 30
+    start:      [540.977, -39.976, 220.919, 128]
+    groups:
+      wamouracampas: [Ranch_Wamouracampa]
+    npcs:
+      - Ancient_Lockbox
+      - Rune_of_Release

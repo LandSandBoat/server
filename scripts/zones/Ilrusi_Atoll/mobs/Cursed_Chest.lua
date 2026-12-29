@@ -69,7 +69,6 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
     disguiseChest(mob)
 
     mob:setMod(xi.mod.SLASH_SDT, -5000)
@@ -110,9 +109,7 @@ entity.onTrigger = function(player, mob)
         return
     end
 
-    -- Chest holds the golden figurehead. Progress set to 1 marks the instance as won.
-    local goldenChestId = mob:getID()
-
+    -- Chest holds the golden figurehead.
     mob:setLocalVar('[Chest]Triggered', 1)
     mob:entityAnimationPacket(xi.animationString.OPEN_CRATE_GLOW)
     player:messageSpecial(ID.text.CHEST)
@@ -125,13 +122,10 @@ entity.onTrigger = function(player, mob)
         end
     end)
 
-    -- Despawn the chest and mark the instance as won.
-    player:timer(20000, function(playerEntity)
-        local instanceVictory = playerEntity:getInstance()
-        if instanceVictory and instanceVictory:getProgress() < 1 then
-            DespawnMob(goldenChestId, instanceVictory)
-            instanceVictory:setProgress(1)
-        end
+    -- The run is won once the chest is gone.
+    mob:timer(20000, function(chest)
+        DespawnMob(chest:getID(), instance)
+        instance:complete()
     end)
 end
 

@@ -1,5 +1,5 @@
 -----------------------------------
--- Instances with a script of the old kind, in scripts/zones/<zone>/instances/ and scripts/assaults/
+-- Instances with a script of the old kind: Nyzul Isle, Fire in the Hole, Behind the Sluices, Salvage, Ambuscade, the Doomvoid and The Ashu Talif
 -- Do not use this for a new instance. See docs/wiki/How-to-write-an-Instance.md.
 -----------------------------------
 -- TOAU storyline missions
@@ -52,34 +52,6 @@ xi.instance = xi.instance or {}
 
 xi.instance.lookup =
 {
-    [xi.zone.ILRUSI_ATOLL] =
-    {
-        -- Assault: Golden Salvage
-        -- Assault: Lamia No.13
-        -- Assault: Extermination
-        -- Assault: Demolition Duty
-        -- Assault: Searat Salvation
-        -- Assault: Apkallu Seizure
-        -- Assault: Lost and Found
-        -- Assault: Deserter
-        -- Assault: Desperately Seeking Cephalopods
-        -- Assault: Bellerophon's Bliss
-    },
-
-    [xi.zone.PERIQIA] =
-    {
-        { 'shades_of_vengeance', { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
-        -- Assault: Seagull Grounded (scripts/assaults/Periqia/seagull_grounded.lua)
-        -- Assault: Requiem (scripts/assaults/Periqia/requiem.lua)
-        -- Assault: Saving Private Ryaaf
-        -- Assault: Shooting Down the Baron
-        -- Assault: Stop the Bloodshed
-        -- Assault: Defuse the Threat
-        -- Assault: Operation: Snake Eyes
-        -- Assault: Wake the Puppet
-        -- Assault: The Price is Right
-    },
-
     [xi.zone.THE_ASHU_TALIF] =
     {
         { 'the_black_coffin', { 221, 53, -6, 0, 99, 6, 0 }, { 221, 4 }, { 222, 6 } }, -- The Black Coffin (TOAU 15)
@@ -89,48 +61,6 @@ xi.instance.lookup =
         -- Assault: Royal Painter Escort
         -- Assault: Scouting the Ashu Talif
         -- Assault: Targeting the Captain
-    },
-
-    [xi.zone.LEBROS_CAVERN] =
-    {
-        { 'excavation_duty', { 203, 21, -4, 0, 50, 0, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Excavation Duty
-        -- Assault: Lebros Supplies
-        -- Assault: Troll Fugitives
-        -- Assault: Evade and Escape
-        -- Assault: Siegemaster Assassination
-        -- Assault: Apkallu Breeding
-        -- Assault: Wamoura Farm Raid
-        -- Assault: Egg Conservation
-        -- Assault: Operation: Black Pearl
-        -- Assault: Better Than One
-    },
-
-    [xi.zone.MAMOOL_JA_TRAINING_GROUNDS] =
-    {
-        -- Assault: Imperial Agent Rescue (scripts/assaults/Mamool_Ja_Training_Grounds/imperial_agent_rescue.lua)
-        -- Assault: Preemptive Strike
-        -- Assault: Sagelord Elimination
-        -- Assault: Breaking Morale
-        -- Assault: The Double Agent
-        -- Assault: Imperial Treasure Retrieval
-        -- Assault: Blitzkrieg
-        -- Assault: Marids in the Mist
-        -- Assault: Azure Ailments
-        -- Assault: The Susanoo Shuffle
-    },
-
-    [xi.zone.LEUJAOAM_SANCTUM] =
-    {
-        { 'leujaoam_cleansing', { 140, 1, -4, 0, 50, 0, 1 }, { 140, 4 }, { 147, 0 } }, -- Assault: Leujaoam Cleansing
-        -- Assault: Orichalcum Survey
-        -- Assault: Escort Professor Chanoix
-        -- Assault: Shanarha Grass Conservation
-        -- Assault: Counting Sheep
-        -- Assault: Supplies Recovery
-        -- Assault: Azure Experiments
-        -- Assault: Imperial Code
-        -- Assault: Red Versus Blue
-        -- Assault: Bloody Rondo
     },
 
     [xi.zone.ZHAYOLM_REMNANTS] =
@@ -185,7 +115,7 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
-        { 'fire_in_the_hole',      { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
+        { 'fire_in_the_hole', { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
         -- { 0, { 0, 23,  0 } }, -- Distorter of Time
         -- Campaign Ops:
@@ -304,7 +234,6 @@ local getInstanceName = function(player, instanceName)
     }
 end
 
--- Party leader registering
 local checkRegistryReqs = function(player, zoneID, instanceName)
     local instanceObj = GetCachedInstanceScript(zoneID, instanceName)
     if type(instanceObj.registryRequirements) == 'function' then

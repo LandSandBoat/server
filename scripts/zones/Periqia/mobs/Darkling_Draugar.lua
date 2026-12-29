@@ -12,10 +12,6 @@ entity.onMobInitialize = function(mob)
     mob:setMod(xi.mod.STORETP, 5)
 end
 
-entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-end
-
 -- Spell list is static and ignores level adjustments.
 entity.onMobSpellChoose = function(mob, target, spellId)
     local spellList =
@@ -42,17 +38,6 @@ entity.onMobSpellChoose = function(mob, target, spellId)
     }
 
     return xi.combat.behavior.chooseAction(mob, target, nil, spellList)
-end
-
-entity.onMobDeath = function(mob, player, optParams)
-    if optParams.isKiller or optParams.noKiller then
-        local instance = mob:getInstance()
-        if not instance then
-            return
-        end
-
-        instance:setProgress(instance:getProgress() + 1)
-    end
 end
 
 return entity

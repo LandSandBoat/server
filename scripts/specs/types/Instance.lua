@@ -128,6 +128,19 @@
 ---@field eventParams? fun(self: TInstance, player: CBaseEntity): table<integer, integer>
 ---@field prepare? fun(self: TInstance, player: CBaseEntity, registration: TInstanceRegistration): boolean
 
+-- One of the items in a loot group. Item 0 is nothing.
+---@class TInstanceLoot
+---@field itemId xi.item
+---@field weight integer
+
+-- What an assault script gives its class.
+---@class TInstanceAssaultParams
+---@field suggestedLevel integer Shown at the entrance. A lower level cap gives no unappraised item
+---@field points integer For a win, before bonuses
+---@field releaseGrid string Map grid of the Rune of Release, such as F-9
+---@field runeOfRelease TInstancePlace
+---@field ancientLockbox TInstancePlace
+
 ---@class TInstanceCrystalWarParams
 ---@field entrance TInstanceEntrance
 ---@field exitEvents TInstanceExitEvents?
@@ -138,3 +151,11 @@
 
 ---@class TInstanceCrystalWar : TInstance, TInstanceCrystalWarParams
 ---@field new fun(self: TInstanceCrystalWar, params: TInstanceCrystalWarParams): TInstanceCrystalWar
+
+---@class TInstanceAssaultLoot
+---@field appraisalReward TInstanceLoot[][] Unappraised items for whoever opens the lockbox
+---@field bonusLoot TInstanceLoot[][] Items that go to the treasure pool
+
+---@class TInstanceAssault : TInstance, TInstanceAssaultParams
+---@field loot TInstanceAssaultLoot
+---@field new fun(self: TInstanceAssault, params: TInstanceAssaultParams): TInstanceAssault

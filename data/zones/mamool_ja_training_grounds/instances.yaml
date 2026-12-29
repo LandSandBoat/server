@@ -4,6 +4,7 @@ instances:
 
   imperial_agent_rescue:
     entrance:   bhaflau_thickets
+    exit:       [-186.000, -10.000, -802.000, 80]
     time_limit: 30
     start:      [-20.000, 2.276, -405.000, 63]
     mobs:
@@ -25,22 +26,21 @@ instances:
       - _ju0
       - _ju1
       - _ju2
-      - _ju3
       - _ju4
-      - _ju5
       - _ju6
-      - _ju7
-      - _jul
-      - _jum
-      - _jun
+    doors:
+      shut: [_ju3, _ju5, _ju7, _jul, _jum, _jun]
 
   preemptive_strike:
     entrance:   bhaflau_thickets
+    exit:       [-186.000, -10.000, -802.000, 80]
     time_limit: 30
-    start:      [-60.350, -5.000, 27.670, 46]
+    start:      [-75.000, -3.299, 20.000, 0]
     mobs:
       - Puk_Executioner
-      - Mamool_Ja_Executioner
+    # The puks do not have to die.
+    groups:
+      assassins: [Mamool_Ja_Executioner]
     npcs:
       - Ancient_Lockbox
       - Rune_of_Release

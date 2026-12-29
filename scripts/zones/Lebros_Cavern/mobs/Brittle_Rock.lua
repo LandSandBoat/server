@@ -12,15 +12,13 @@ local entity = {}
 -- HP varies within an instance (possibly the rocks have a level that varies). HP varies based on ID.
 -- To simplify everything, hp values were set to averages: 2355, 2185, 1845, 1505.
 -- TODO: allow for variable hp for the rocks.
-local hpByCap = { [50] =  1505, [60] =  1845, [70] =  2185, [0] =  2355 }
+local hpByCap = { [50] = 1505, [60] = 1845, [70] = 2185 }
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-
     -- TODO: Mob should not have a death message.
 
     local levelCap  = mob:getInstance():getLevelCap()
-    local hp        = hpByCap[levelCap]
+    local hp        = hpByCap[levelCap] or 2355
 
     mob:setMaxHP(hp)
     mob:setHP(mob:getMaxHP())
@@ -67,7 +65,6 @@ entity.onMobDeath = function(mob, player, optParams)
         end
 
         DespawnMob(mob:getID() - 1, instance) -- the silent twin vanishes with its rock
-        instance:setProgress(instance:getProgress() + 1)
     end
 end
 

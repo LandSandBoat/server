@@ -521,8 +521,6 @@ templates:
         hitbox:        12
       behaviors:
         links: true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 

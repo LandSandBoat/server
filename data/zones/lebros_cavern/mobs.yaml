@@ -55,8 +55,6 @@ templates:
         name_prefix:    2
         model_size:     1
         hitbox:        12
-      spawn:
-        type: [scripted]
       stats:
         hp: 2400
 
@@ -79,8 +77,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Broken_Troll_Soldier_pld:
     id:         5470
@@ -102,8 +98,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -127,8 +121,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -150,8 +142,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Crimson_Eruca:
     id:         837
@@ -337,8 +327,6 @@ templates:
         hitbox:        12
       behaviors:
         links: true
-      spawn:
-        type: [scripted]
 
   Qiqirn_Eggler:
     id:         3251
@@ -407,8 +395,6 @@ templates:
         links: true
       mob_mods:
         hp_standback: 1
-      spawn:
-        type: [scripted]
 
   Ranch_Wamoura:
     id:         3318
@@ -450,8 +436,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         hp: 4000
 
@@ -496,8 +480,6 @@ templates:
         hitbox:         12
       behaviors:
         aggressive: true
-      spawn:
-        type: [scripted]
 
   Vulcanian_Bomb:
     id:         4263

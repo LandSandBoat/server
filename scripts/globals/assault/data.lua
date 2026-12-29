@@ -7,7 +7,7 @@ xi = xi or {}
 xi.assault = xi.assault or {}
 -----------------------------------
 
--- Ordered list of all assault orders key items, used for hasOrders checks
+-- Ordered list of all assault orders key items
 xi.assault.assaultOrders =
 {
     xi.keyItem.LEUJAOAM_ASSAULT_ORDERS,
@@ -18,47 +18,53 @@ xi.assault.assaultOrders =
     xi.keyItem.NYZUL_ISLE_ASSAULT_ORDERS,
 }
 
+xi.assault.hasOrders = function(player)
+    for _, assaultOrders in pairs(xi.assault.assaultOrders) do
+        if player:hasKeyItem(assaultOrders) then
+            return true
+        end
+    end
+
+    return false
+end
+
 xi.assault.areaData =
 {
     [xi.assault.assaultArea.LEUJAOAM_SANCTUM] =
     {
-        orders  = xi.keyItem.LEUJAOAM_ASSAULT_ORDERS,
-        map     = xi.keyItem.MAP_OF_LEUJAOAM_SANCTUM,
-        firefly = xi.item.CAGE_OF_AZOUPH_FIREFLIES,
+        orders   = xi.keyItem.LEUJAOAM_ASSAULT_ORDERS,
+        map      = xi.keyItem.MAP_OF_LEUJAOAM_SANCTUM,
+        firefly  = xi.item.CAGE_OF_AZOUPH_FIREFLIES,
+        entrance = { zone = xi.zone.CAEDARVA_MIRE, npc = '_272', events = { leader = 140, others = 147 }, destination = 0 },
     },
     [xi.assault.assaultArea.MAMOOL_JA_TRAINING_GROUNDS] =
     {
-        orders  = xi.keyItem.MAMOOL_JA_ASSAULT_ORDERS,
-        map     = xi.keyItem.MAP_OF_THE_TRAINING_GROUNDS,
-        firefly = xi.item.CAGE_OF_BHAFLAU_FIREFLIES,
+        orders   = xi.keyItem.MAMOOL_JA_ASSAULT_ORDERS,
+        map      = xi.keyItem.MAP_OF_THE_TRAINING_GROUNDS,
+        firefly  = xi.item.CAGE_OF_BHAFLAU_FIREFLIES,
+        entrance = { zone = xi.zone.BHAFLAU_THICKETS, npc = '_1g2', events = { leader = 505, others = 511 }, destination = 1 },
     },
     [xi.assault.assaultArea.LEBROS_CAVERN] =
     {
-        orders  = xi.keyItem.LEBROS_ASSAULT_ORDERS,
-        map     = xi.keyItem.MAP_OF_LEBROS_CAVERN,
-        firefly = xi.item.CAGE_OF_ZHAYOLM_FIREFLIES,
+        orders   = xi.keyItem.LEBROS_ASSAULT_ORDERS,
+        map      = xi.keyItem.MAP_OF_LEBROS_CAVERN,
+        firefly  = xi.item.CAGE_OF_ZHAYOLM_FIREFLIES,
+        entrance = { zone = xi.zone.MOUNT_ZHAYOLM, npc = '_1p3', events = { leader = 203, others = 208 }, destination = 2 },
     },
     [xi.assault.assaultArea.PERIQIA] =
     {
-        orders  = xi.keyItem.PERIQIA_ASSAULT_ORDERS,
-        map     = xi.keyItem.MAP_OF_PERIQIA,
-        firefly = xi.item.CAGE_OF_DVUCCA_FIREFLIES,
+        orders   = xi.keyItem.PERIQIA_ASSAULT_ORDERS,
+        map      = xi.keyItem.MAP_OF_PERIQIA,
+        firefly  = xi.item.CAGE_OF_DVUCCA_FIREFLIES,
+        entrance = { zone = xi.zone.CAEDARVA_MIRE, npc = '_273', events = { leader = 143, others = 147 }, destination = 3 },
     },
     [xi.assault.assaultArea.ILRUSI_ATOLL] =
     {
-        orders  = xi.keyItem.ILRUSI_ASSAULT_ORDERS,
-        map     = xi.keyItem.MAP_OF_ILRUSI_ATOLL,
-        firefly = xi.item.CAGE_OF_REEF_FIREFLIES,
+        orders   = xi.keyItem.ILRUSI_ASSAULT_ORDERS,
+        map      = xi.keyItem.MAP_OF_ILRUSI_ATOLL,
+        firefly  = xi.item.CAGE_OF_REEF_FIREFLIES,
+        entrance = { zone = xi.zone.ARRAPAGO_REEF, npc = '_jic', events = { leader = 219, others = 222 }, destination = 4 },
     },
-}
-
-xi.assault.zoneToArea =
-{
-    [xi.zone.LEUJAOAM_SANCTUM]           = xi.assault.assaultArea.LEUJAOAM_SANCTUM,
-    [xi.zone.MAMOOL_JA_TRAINING_GROUNDS] = xi.assault.assaultArea.MAMOOL_JA_TRAINING_GROUNDS,
-    [xi.zone.LEBROS_CAVERN]              = xi.assault.assaultArea.LEBROS_CAVERN,
-    [xi.zone.PERIQIA]                    = xi.assault.assaultArea.PERIQIA,
-    [xi.zone.ILRUSI_ATOLL]               = xi.assault.assaultArea.ILRUSI_ATOLL,
 }
 
 xi.assault.missionsByArea =
@@ -145,7 +151,7 @@ end
 
 xi.assault.levelCapByIndex =
 {
-    [0] = 0,   -- No level cap
+    [0] = xi.settings.main.MAX_LEVEL, -- No level cap. Players get Level Restriction all the same.
     [1] = 70,
     [2] = 60,
     [3] = 50,

@@ -10,7 +10,6 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
     mob:setMod(xi.mod.DOUBLE_ATTACK, 25)
 end
 

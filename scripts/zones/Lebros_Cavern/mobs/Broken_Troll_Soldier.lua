@@ -14,13 +14,4 @@ entity.onMobEngage = function(mob, target)
     mob:setHP(maxHP / (8 / bonus))
 end
 
-entity.onMobDespawn = function(mob)
-    local instance = mob:getInstance()
-    if not instance then
-        return
-    end
-
-    instance:setProgress(instance:getProgress() + 1)
-end
-
 return entity

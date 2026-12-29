@@ -20,10 +20,6 @@ zoneObject.onZoneIn = function(player, prevZone)
         player:setPos(432, -7, -39, 135)
     end
 
-    if prevZone == xi.zone.MAMOOL_JA_TRAINING_GROUNDS then
-        player:setPos(-186, -10, -802, 80)
-    end
-
     return cs
 end
 

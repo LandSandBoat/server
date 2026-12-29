@@ -17,8 +17,6 @@ templates:
         entity_flags: 1155
         model_size:      1
         hitbox:         13
-      spawn:
-        type: [scripted]
 
   Augmented_Chigoe:
     id:      285
@@ -64,8 +62,6 @@ templates:
         hitbox:         8
       behaviors:
         aggressive: true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -224,8 +220,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -246,8 +240,6 @@ templates:
         hitbox:        25
       behaviors:
         aggressive: true
-      spawn:
-        type: [scripted]
 
   Demonic_Rod:
     id:         977
@@ -299,8 +291,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Draugars_Wyvern:
     id:         1112
@@ -434,8 +424,6 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
-      spawn:
-        type: [scripted]
       mob_mods:
         always_aggro: 1
 
@@ -764,8 +752,6 @@ templates:
         hitbox:        27
       behaviors:
         links: true
-      spawn:
-        type: [scripted]
 
   Putrid_Immortal_Guard:
     id:         3236
@@ -784,8 +770,6 @@ templates:
         hitbox:        30
       behaviors:
         aggressive: true
-      spawn:
-        type: [scripted]
 
   Qiqirn_Miner:
     id:         3259

@@ -84,8 +84,6 @@ templates:
         name_prefix:     2
         model_size:      1
         hitbox:         12
-      spawn:
-        type: [scripted]
     allegiance: player
 
   Festive_Firedrake:
@@ -181,8 +179,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Mamool_Ja_Executioner_ni:
     id:         6501
@@ -205,8 +201,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Mamool_Ja_Executioner_wh:
     id:         2515
@@ -228,8 +222,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -405,8 +397,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Mamool_Ja_Warder_nin:
     display_name: Mamool_Ja_Warder
@@ -429,8 +419,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Mamool_Ja_Warder_whm:
     display_name: Mamool_Ja_Warder
@@ -453,8 +441,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         mp: 9999
 
@@ -475,8 +461,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Marid_MJTG:
     id:           5742
@@ -733,8 +717,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Puk_WW:
     id:         3223

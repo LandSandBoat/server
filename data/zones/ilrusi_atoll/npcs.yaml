@@ -1156,7 +1156,7 @@ npcs:
         type: door
       door_id:      1869230431
       entity_flags: 6147
-      animation:    close_door
+      animation:    open_door
       moving:       1
     status:  normal
     content: toau
@@ -1344,7 +1344,7 @@ npcs:
         type: door
       door_id:      862612063
       entity_flags: 6147
-      animation:    close_door
+      animation:    open_door
       moving:       1
     status:  normal
     content: toau
@@ -1369,7 +1369,7 @@ npcs:
         type: door
       door_id:      896166495
       entity_flags: 6147
-      animation:    close_door
+      animation:    open_door
       moving:       1
     status:  normal
     content: toau
@@ -1456,7 +1456,7 @@ npcs:
         type: door
       door_id:      1667918431
       entity_flags: 6147
-      animation:    close_door
+      animation:    open_door
       moving:       1
     status:  normal
     content: toau
