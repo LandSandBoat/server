@@ -34,8 +34,29 @@ describe('Einherjar boss moves', function()
     end)
 
     after_each(function()
+        DespawnMob(ID.mob.GORGIMERA)
         DespawnMob(ID.mob.HAKENMANN)
         run(5)
+    end)
+
+    it('Gorgimera raises folded wings again after about 3 minutes', function()
+        local systemTime = GetSystemTime()
+        stub('GetSystemTime', function()
+            return systemTime
+        end)
+
+        local gorgimera = engageBoss(ID.mob.GORGIMERA)
+        gorgimera:setMobAbilityEnabled(false)
+        gorgimera:setAnimationSub(1)
+        run(2)
+
+        systemTime = systemTime + 150
+        run(2)
+        assert(gorgimera:getAnimationSub() == 1, 'the wings should still be folded')
+
+        systemTime = systemTime + 70
+        run(2)
+        assert(gorgimera:getAnimationSub() == 0, 'the wings should be up again')
     end)
 
     describe('Hakenmann', function()
