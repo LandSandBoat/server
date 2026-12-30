@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Hazhalm Testing Grounds
 --   NM: Hraesvelg (Einherjar)
--- Notes: Immune to Bind/Gravity. Uses Mighty Strikes.
+-- Notes: Immune to Bind. Uses Mighty Strikes.
 -- Switches target randomly every 5-20 seconds.
 -----------------------------------
 mixins =
@@ -16,7 +16,6 @@ local entity = {}
 entity.onMobInitialize = function(mob)
     xi.einherjar.onBossInitialize(mob)
     mob:addImmunity(xi.immunity.BIND)
-    mob:addImmunity(xi.immunity.GRAVITY)
 end
 
 entity.onMobFight = function(mob)

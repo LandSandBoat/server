@@ -167,7 +167,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 77000
+        hp: 77565
 
   Barri:
     id:         351
@@ -665,7 +665,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 70000
+        hp: 69780
 
   Djigga:
     id:      1071
@@ -869,7 +869,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 80000
+        hp: 80235
 
   Gardsvor:
     id:         1459
@@ -950,7 +950,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 98000
+        hp: 98080
 
   Grimgerde:
     id:         1815
@@ -1413,7 +1413,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 53000
+        hp: 53430
 
   Hrungnir_clone:
     id:           7086
@@ -1447,7 +1447,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 53000
+        hp: 53430
 
   Huginn:
     id:      2004
@@ -1481,6 +1481,8 @@ templates:
       combat:
         skill: sword
         delay: 220
+      resists:
+        immune_status: [dark_sleep, silence]
       render:
         look:
           type:  standard
@@ -1511,6 +1513,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, blm]
+      resists:
+        immune_status: [paralyze]
       render:
         look:
           type:  standard
@@ -2685,7 +2689,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 82000
+        hp: 71700
 
   Tanngrisnir:
     id:      3842
@@ -2717,7 +2721,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 88000
+        hp: 89150
 
   Tind:
     id:         3921
@@ -2899,6 +2903,8 @@ templates:
       combat:
         skill: sword
         delay: 220
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2956,7 +2962,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 50000
+        hp: 48180
 
   Vampyr_Wolf:
     id:         4131
@@ -3159,6 +3165,8 @@ templates:
         skill: staff
         delay: 280
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
