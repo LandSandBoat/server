@@ -174,6 +174,7 @@ xi.spells.absorb.doDrainingSpell = function(caster, target, spell)
 
     -- Final operations.
     if modAbsorbed == xi.mod.HP then
+        finalDamage = math.floor(finalDamage * xi.combat.damage.calculateDamageAdjustment(target, false, true, false, false))
         finalDamage = utils.clamp(utils.handlePhalanx(target, finalDamage), 0, 99999)
         finalDamage = utils.clamp(utils.handleOneForAll(target, finalDamage), 0, 99999)
         finalDamage = utils.handleStoneskin(target, finalDamage, xi.attackType.MAGICAL)
@@ -188,6 +189,7 @@ xi.spells.absorb.doDrainingSpell = function(caster, target, spell)
         -- Handle Enmity.
         target:updateEnmityFromDamage(caster, finalDamage)
     else
+        -- TODO: when/if does MDT apply?
         finalDamage = utils.clamp(finalDamage, 0, targetPoints)
     end
 
