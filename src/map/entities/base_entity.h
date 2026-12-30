@@ -113,6 +113,25 @@ public:
     virtual auto getName() const -> const std::string&; // Internal name of entity
     virtual auto getPacketName() -> const std::string&; // Name of entity sent to the client
 
+    // Fighting for a side in a Conflict match: one of the three nations, or the Wyverns or Griffons.
+    [[nodiscard]] auto isInConflict() const -> bool
+    {
+        switch (allegiance)
+        {
+            case xi::Allegiance::Mob:
+            case xi::Allegiance::Player:
+                return false;
+            case xi::Allegiance::SanDoria:
+            case xi::Allegiance::Bastok:
+            case xi::Allegiance::Windurst:
+            case xi::Allegiance::Wyverns:
+            case xi::Allegiance::Griffons:
+                return true;
+        }
+
+        return false;
+    }
+
     auto         getZone() const -> xi::ZoneId; // Current zone
     auto         GetXPos() const -> float;      // Position of co-ordinate X
     auto         GetYPos() const -> float;      // Position of co-ordinate Y

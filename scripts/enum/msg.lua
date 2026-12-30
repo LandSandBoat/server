@@ -81,6 +81,7 @@ xi.msg.system =
     OBTAINS_GIL                  = 19,  -- Treasure pool message ala 0x0D2 `Gold` value of non- zero "<Name> obtains <value> gil."
     EXECUTING_SHUTDOWN           = 35,  -- Executing shutdown in <seconds> seconds. Cancel healing to remain logged in.
     WAIT_LONGER                  = 38,  -- You must wait longer to perform that action.
+    GATE_BREACH_DISENGAGED       = 212, -- Gate Breach status has been disengaged.
     TRUST_NO_SEEKING_PARTY       = 296, -- You cannot use Trust magic while seeking a party.
     TRUST_DELAY_NEW_PARTY_MEMBER = 297, -- While inviting a party member, you must wait a while before using Trust magic.
     TRUST_MAXIMUM_NUMBER         = 298, -- You have called forth your maximum number of alter egos.

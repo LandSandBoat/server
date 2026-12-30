@@ -25,6 +25,8 @@
 
 #include "ability.h"
 #include "ai/ai_container.h"
+#include "conflict_entry.h"
+#include "conflict_instance.h"
 #include "data/enums/key_item.h"
 #include "data/enums/msg_basic.h"
 #include "enmity_container.h"
@@ -136,11 +138,26 @@ auto GP_CLI_COMMAND_ACTION::validate(MapSession* PSession, const CCharEntity* PC
                         break;
                     }
                     case GP_CLI_COMMAND_ACTION_ACTIONID::SendResRdy:
-                    // Unimplemented Ballista actions
+                    {
+                        break;
+                    }
+                    // Retail lets a player under Penalty quarry, unlike Sprint and Scout.
+                    // TODO: Capture needed. Whether retail refuses these while mounted is unknown.
                     case GP_CLI_COMMAND_ACTION_ACTIONID::Quarry:
+                    {
+                        // Dead is not a prevent-action effect, and a corpse must not quarry.
+                        pv.blockedBy({ BlockedState::Dead, BlockedState::InEvent, BlockedState::Mounted })
+                            .mustEqual(PChar->StatusEffectContainer->HasPreventActionEffectExceptPenalty(), false, "Character cannot act.")
+                            .mustEqual(PChar->conflictEntry != nullptr && PChar->conflictEntry->HasActiveEntry(), true, "Character is not in a Conflict match.");
+                        break;
+                    }
+                    // Conflict (Ballista) match actions need a live entry.
                     case GP_CLI_COMMAND_ACTION_ACTIONID::Sprint:
                     case GP_CLI_COMMAND_ACTION_ACTIONID::Scout:
                     {
+                        // Dead is not part of PreventAction.
+                        pv.blockedBy({ BlockedState::PreventAction, BlockedState::Dead, BlockedState::InEvent, BlockedState::Mounted })
+                            .mustEqual(PChar->conflictEntry != nullptr && PChar->conflictEntry->HasActiveEntry(), true, "Character is not in a Conflict match.");
                         break;
                     }
                 }
@@ -384,6 +401,13 @@ void GP_CLI_COMMAND_ACTION::process(MapSession* PSession, CCharEntity* PChar) co
                 return;
             }
 
+            // In a running match the home point is the team's camp, and the player stays in the match.
+            if (PChar->conflictEntry != nullptr && PChar->conflictEntry->HasActiveEntry() && PChar->conflictEntry->GetInstance()->IsActive() && PChar->conflictEntry->GetInstance()->IsCombatEnabled())
+            {
+                PChar->conflictEntry->ReturnToCamp();
+                return;
+            }
+
             PChar->setCharVar("expLost", 0);
             PChar->requestedWarp = WarpRequest::HomePoint;
         }
@@ -532,9 +556,20 @@ void GP_CLI_COMMAND_ACTION::process(MapSession* PSession, CCharEntity* PChar) co
         }
         break;
         case GP_CLI_COMMAND_ACTION_ACTIONID::Quarry:
+        {
+            PChar->conflictEntry->Quarry();
+        }
+        break;
         case GP_CLI_COMMAND_ACTION_ACTIONID::Sprint:
+        {
+            PChar->conflictEntry->Sprint();
+        }
+        break;
         case GP_CLI_COMMAND_ACTION_ACTIONID::Scout:
-            break;
+        {
+            PChar->conflictEntry->Scout();
+        }
+        break;
         case GP_CLI_COMMAND_ACTION_ACTIONID::Blockaid:
         {
             if (!PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AlliedTags))

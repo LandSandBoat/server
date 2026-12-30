@@ -23,6 +23,7 @@
 
 #include "char_update.h"
 
+#include "conflict_entry.h"
 #include "data/enums/zone_misc.h"
 #include "entities/char_entity.h"
 #include "items/item_linkshell.h"
@@ -329,7 +330,7 @@ void CCharUpdatePacket::updateWith(CCharEntity* PChar, ENTITYUPDATE type, uint8 
             packet->Flags2.b = (LSColor.B << 4) + 15;
         }
 
-        packet->Flags2.PvPFlag       = 0; // Gate breach status in ballista, apparently.
+        packet->Flags2.PvPFlag       = PChar->conflictEntry != nullptr && PChar->conflictEntry->HasGateBreach();
         packet->Flags2.ShadowFlag    = 0; // Hides player shadow if set to 1. Is this used?
         packet->Flags2.CharmFlag     = PChar->isCharmed;
         packet->Flags2.GmIconFlag    = false; // If set, allows other icon flags to be shown in addition to the GM red/pink text for the name.

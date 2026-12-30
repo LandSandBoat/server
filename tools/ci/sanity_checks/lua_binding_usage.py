@@ -19,7 +19,7 @@ def extract_function_names():
             if os.path.isfile(filename):
                 with open(filename, mode="r", encoding="utf-8") as file:
                     for line in file.readlines():
-                        if 'SOL_REGISTER("' in line:
+                        if 'SOL_REGISTER("' in line or 'lua[className]["' in line:
                             function_names.append(line.strip().split('"')[1])
 
 

@@ -254,48 +254,22 @@ inline constexpr auto charPointsColumns = std::to_array<CharPointsColumn>({
 namespace detail
 {
 
-template <std::size_t N>
-struct QueryText
-{
-    char text[N]{};
-};
-
-template <std::size_t Count>
-consteval auto textSize(const std::array<std::string_view, Count>& parts) -> std::size_t
-{
-    auto size = std::size_t{ 1 };
-    for (const auto part : parts)
-    {
-        size += part.size();
-    }
-
-    return size;
-}
-
-template <std::size_t N, std::size_t Count>
-consteval auto joinText(const std::array<std::string_view, Count>& parts) -> QueryText<N>
-{
-    auto out = QueryText<N>{};
-    auto pos = std::size_t{ 0 };
-    for (const auto part : parts)
-    {
-        for (const auto c : part)
-        {
-            out.text[pos++] = c;
-        }
-    }
-
-    return out;
-}
-
 template <std::size_t I>
 struct ColumnQueryText
 {
     static constexpr auto name        = charPointsColumns[I].name;
     static constexpr auto selectParts = std::array<std::string_view, 3>{ "SELECT ", name, " FROM char_points WHERE charid = ? LIMIT 1" };
     static constexpr auto updateParts = std::array<std::string_view, 3>{ "UPDATE char_points SET ", name, " = ? WHERE charid = ?" };
-    static constexpr auto select      = joinText<textSize(selectParts)>(selectParts);
-    static constexpr auto update      = joinText<textSize(updateParts)>(updateParts);
+    // The columns are unsigned, so sign the value first or a debit fails out of range.
+    static constexpr auto addParts = std::array<std::string_view, 5>{ "UPDATE char_points SET ", name, " = LEAST(GREATEST(CAST(", name, " AS SIGNED) + ?, 0), ?) WHERE charid = ?" };
+    static constexpr auto select   = db::joinText<db::textSize(selectParts)>(selectParts);
+    static constexpr auto update   = db::joinText<db::textSize(updateParts)>(updateParts);
+    static constexpr auto add      = db::joinText<db::textSize(addParts)>(addParts);
+
+    // Validated one column at a time. Every column in one constant expression exceeds Clang's step limit.
+    static constexpr auto selectQuery = db::Query(select.text);
+    static constexpr auto updateQuery = db::Query(update.text);
+    static constexpr auto addQuery    = db::Query(add.text);
 };
 
 } // namespace detail
@@ -305,6 +279,7 @@ struct CharPointsQueries
     CharPointsColumn column;
     db::Query        select;
     db::Query        update;
+    db::Query        add;
 };
 
 inline constexpr auto charPointsQueries = []<std::size_t... I>(std::index_sequence<I...>) consteval
@@ -312,8 +287,9 @@ inline constexpr auto charPointsQueries = []<std::size_t... I>(std::index_sequen
     return std::array{
         CharPointsQueries{
             charPointsColumns[I],
-            db::Query(detail::ColumnQueryText<I>::select.text),
-            db::Query(detail::ColumnQueryText<I>::update.text),
+            detail::ColumnQueryText<I>::selectQuery,
+            detail::ColumnQueryText<I>::updateQuery,
+            detail::ColumnQueryText<I>::addQuery,
         }...,
     };
 }(std::make_index_sequence<charPointsColumns.size()>{});
@@ -322,7 +298,7 @@ static_assert(std::ranges::all_of(
     charPointsQueries,
     [](const CharPointsQueries& queries)
     {
-        return queries.select.placeholders() == 1 && queries.update.placeholders() == 2;
+        return queries.select.placeholders() == 1 && queries.update.placeholders() == 2 && queries.add.placeholders() == 3;
     }));
 
 } // namespace charutils
