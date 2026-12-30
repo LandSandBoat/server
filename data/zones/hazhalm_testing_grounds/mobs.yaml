@@ -68,7 +68,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14785
     loot:
       drops:
         - chance: rare
@@ -191,7 +191,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14785
     loot:
       drops:
         - chance: rare
@@ -342,7 +342,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14200
     loot:
       drops:
         - chance: rare
@@ -425,7 +425,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 15130
     loot:
       drops:
         - chance: rare
@@ -1000,7 +1000,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 15250
     loot:
       drops:
         - chance: rare
@@ -1029,7 +1029,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14200
     loot:
       drops:
         - chance: rare
@@ -1244,7 +1244,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14785
     loot:
       drops:
         - chance: rare
@@ -1329,7 +1329,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 15250
     loot:
       drops:
         - chance: rare
@@ -1384,7 +1384,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14200
     loot:
       drops:
         - chance: rare
@@ -2207,7 +2207,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 15250
     loot:
       drops:
         - chance: rare
@@ -2747,7 +2747,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14200
     loot:
       drops:
         - chance: rare
@@ -2775,7 +2775,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 14785
     loot:
       drops:
         - chance: rare

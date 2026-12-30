@@ -25,7 +25,7 @@ describe('Einherjar chamber', function()
     ---@param chamberId xi.einherjar.chamber
     ---@param boss integer
     local function enterChamber(chamberId, boss)
-        stub('xi.einherjar.makeChamberPlan', { boss = boss, waves = { {} }, waveCount = 1 })
+        stub('xi.einherjar.makeChamberPlan', { boss = boss, waves = { {} }, waveCount = 1, maxHP = {} })
 
         local chamberData = xi.einherjar.createNewChamber(chamberId, player)
         assert(chamberData, 'precondition: the chamber should open')
