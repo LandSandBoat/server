@@ -59,6 +59,10 @@ zones[xi.zone.JUGNER_FOREST] =
         VOIDWALKER_UPGRADE_KI_1       = 12100, -- The <keyitem> takes on a slightly deeper hue and becomes <keyitem>!
         VOIDWALKER_UPGRADE_KI_2       = 12101, -- The <keyitem> takes on a deeper, richer hue and becomes <keyitem>!
         VOIDWALKER_BREAK_KI           = 12102, -- The <keyitem> shatters into tiny fragments.
+        FOUNT_PALPABLE_FORCE          = 13096, -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 13097, -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 13101, -- Your <keyitem> has been attuned to a geomagnetic fount[ in West Ronfaure/ in North Gustaberg/ in West Sarutabaruta/ in La Theine Plateau/ in the Konschtat Highlands/ in Tahrongi Canyon/ in Jugner Forest/ in the Pashhow Marshlands/ in the Meriphataud Mountains/ in Attohwa Chasm/ in Uleguerand Range]!
+        MAY_NOW_TRAVEL                = 13104, -- You may now travel to [West Ronfaure/North Gustaberg/West Sarutabaruta/La Theine Plateau/the Konschtat Highlands/Tahrongi Canyon/Jugner Forest/the Pashhow Marshlands/the Meriphataud Mountains/Attohwa Chasm/Uleguerand Range] via waypoints!
         COMMON_SENSE_SURVIVAL         = 13106, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
     },
 

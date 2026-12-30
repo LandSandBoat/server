@@ -27,6 +27,10 @@ zones[xi.zone.ULEGUERAND_RANGE] =
         SOMETHING_GLITTERING_BUT       = 7360, -- You see something glittering below the surface here, but the ice encases it completely.
         GEUSH_COUNTER                  = 7415, -- Geush Urvan uses Counterstance!
         FRESH_RABBIT_TRACKS            = 7417, -- There are fresh rabbit tracks here. The creature must still be in the vicinity.
+        FOUNT_PALPABLE_FORCE           = 8340,  -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED         = 8341,  -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                  = 8345,  -- Your <keyitem> has been attuned to a geomagnetic fount[ in West Ronfaure/ in North Gustaberg/ in West Sarutabaruta/ in La Theine Plateau/ in the Konschtat Highlands/ in Tahrongi Canyon/ in Jugner Forest/ in the Pashhow Marshlands/ in the Meriphataud Mountains/ in Attohwa Chasm/ in Uleguerand Range]!
+        MAY_NOW_TRAVEL                 = 8348,  -- You may now travel to [West Ronfaure/North Gustaberg/West Sarutabaruta/La Theine Plateau/the Konschtat Highlands/Tahrongi Canyon/Jugner Forest/the Pashhow Marshlands/the Meriphataud Mountains/Attohwa Chasm/Uleguerand Range] via waypoints!
         HOMEPOINT_SET                  = 8352, -- Home point set!
         UNITY_WANTED_BATTLE_INTERACT   = 8410, -- Those who have accepted % must pay # Unity accolades to participate. The content for this Wanted battle is #. [Ready to begin?/You do not have the appropriate object set, so your rewards will be limited.]
     },

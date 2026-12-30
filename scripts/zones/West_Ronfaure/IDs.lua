@@ -55,6 +55,10 @@ zones[xi.zone.WEST_RONFAURE] =
         ALREADY_POSSESS_TEMP          = 8078,  -- You already possess that temporary item.
         NO_COMBINATION                = 8083,  -- You were unable to enter a combination.
         REGIME_REGISTERED             = 10450, -- New training regime registered!
+        FOUNT_PALPABLE_FORCE          = 12441, -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 12442, -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 12446, -- Your <keyitem> has been attuned to a geomagnetic fount[ in West Ronfaure/ in North Gustaberg/ in West Sarutabaruta/ in La Theine Plateau/ in the Konschtat Highlands/ in Tahrongi Canyon/ in Jugner Forest/ in the Pashhow Marshlands/ in the Meriphataud Mountains/ in Attohwa Chasm/ in Uleguerand Range]!
+        MAY_NOW_TRAVEL                = 12449, -- You may now travel to [West Ronfaure/North Gustaberg/West Sarutabaruta/La Theine Plateau/the Konschtat Highlands/Tahrongi Canyon/Jugner Forest/the Pashhow Marshlands/the Meriphataud Mountains/Attohwa Chasm/Uleguerand Range] via waypoints!
         COMMON_SENSE_SURVIVAL         = 12451, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
     },
     mob =

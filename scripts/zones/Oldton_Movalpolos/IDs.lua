@@ -29,6 +29,10 @@ zones[xi.zone.OLDTON_MOVALPOLOS] =
         WAS_TAKEN_FROM_YOU            = 7762, -- The <keyitem> was taken from you...
         MONSTER_APPEARED              = 7763, -- A monster has appeared!
         CHEST_UNLOCKED                = 7772, -- You unlock the chest!
+        FOUNT_PALPABLE_FORCE          = 8120,  -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 8121,  -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 8126,  -- Your <keyitem> has been attuned to a geomagnetic fount[ in Davoi/ in Beadeaux/ in Castle Oztroja/ in the Quicksand Caves/ in Sea Serpent Grotto/ in the Temple of Uggalepih/ in the Boyahda Tree/ in Oldton Movalpolos/ in Riverne - Site #B01/ in Castle Zvahl Keep]!
+        MAY_NOW_TRAVEL                = 8129,  -- You may now travel to [Davoi/Beadeaux/Castle Oztroja/the Quicksand Caves/Sea Serpent Grotto/the Temple of Uggalepih/the Boyahda Tree/Oldton Movalpolos/Riverne - Site #B01/Castle Zvahl Keep] via waypoints!
         COMMON_SENSE_SURVIVAL         = 8130, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
     },
     mob =

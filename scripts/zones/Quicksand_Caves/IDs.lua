@@ -42,6 +42,10 @@ zones[xi.zone.QUICKSAND_CAVES] =
         ALREADY_POSSESS_TEMP          = 8304,  -- You already possess that temporary item.
         NO_COMBINATION                = 8309,  -- You were unable to enter a combination.
         REGIME_REGISTERED             = 10387, -- New training regime registered!
+        FOUNT_PALPABLE_FORCE          = 11437, -- A palpable force wells up slowly from beneath the surface...
+        FOUNT_ALREADY_RECORDED        = 11438, -- This geomagnetic fount has already been recorded.
+        FOUNT_ATTUNED                 = 11443, -- Your <keyitem> has been attuned to a geomagnetic fount[ in Davoi/ in Beadeaux/ in Castle Oztroja/ in the Quicksand Caves/ in Sea Serpent Grotto/ in the Temple of Uggalepih/ in the Boyahda Tree/ in Oldton Movalpolos/ in Riverne - Site #B01/ in Castle Zvahl Keep]!
+        MAY_NOW_TRAVEL                = 11446, -- You may now travel to [Davoi/Beadeaux/Castle Oztroja/the Quicksand Caves/Sea Serpent Grotto/the Temple of Uggalepih/the Boyahda Tree/Oldton Movalpolos/Riverne - Site #B01/Castle Zvahl Keep] via waypoints!
         HOMEPOINT_SET                 = 11449, -- Home point set!
         UNITY_WANTED_BATTLE_INTERACT  = 11507, -- Those who have accepted % must pay # Unity accolades to participate. The content for this Wanted battle is #. [Ready to begin?/You do not have the appropriate object set, so your rewards will be limited.]
     },
