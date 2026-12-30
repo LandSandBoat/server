@@ -3,7 +3,7 @@
 --   NM: Andhrimnir (Einherjar)
 -- Notes: Every minute, vanishes for a couple seconds before
 -- teleporting to a random player and charming them with Danse Macabre.
--- Resists Bind/Blind/Gravity
+-- Resists Bind/Gravity
 -- No standback
 -----------------------------------
 mixins =
@@ -43,7 +43,6 @@ end
 entity.onMobInitialize = function(mob)
     xi.einherjar.onBossInitialize(mob)
     mob:addImmunity(xi.immunity.BIND)
-    mob:addImmunity(xi.immunity.BLIND)
     mob:addImmunity(xi.immunity.GRAVITY)
     mob:addImmunity(xi.immunity.SILENCE)
 

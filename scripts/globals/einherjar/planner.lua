@@ -101,6 +101,88 @@ local mobPool =
     },
 }
 
+-- Max HP per tier
+local hpTiers =
+{
+    { ids = ID.mob.AUDHUMBLA,                hp = { 11226, 23537, 35579 } },
+    { ids = ID.mob.BATTLEMITE,               hp = {  8111, 14590, 21070 } },
+    { ids = ID.mob.BERSERKR_BLM,             hp = {  7392, 13228, 19077 } },
+    { ids = ID.mob.BERSERKR_DRK,             hp = {  7101, 12000, 16898 } },
+    { ids = ID.mob.BERSERKR_WAR,             hp = {  7451, 12635, 17815 } },
+    { ids = ID.mob.CHIGOE,                   hp = {  4856,  7262,  9668 } },
+    { ids = ID.mob.CORRUPT_EINHERJAR,        hp = {  8972, 16092, 23211 } },
+    { ids = ID.mob.CRAVEN_EINHERJAR_BHOOT,   hp = {  6395, 10490, 14585 } },
+    { ids = ID.mob.DARK_ELEMENTAL,           hp = {  5527,  8837, 12147 } },
+    { ids = ID.mob.DJIGGA,                   hp = {  5820,  9310, 12800 } },
+    { ids = ID.mob.EINHERJAR_BREI,           hp = {  6388, 10168, 13948 } },
+    { ids = ID.mob.EINHERJAR_EATER,          hp = {  8778, 17034, 25310 } },
+    { ids = ID.mob.EXPERIMENTAL_POROGGO,     hp = {  7524, 13525, 19524 } },
+    { ids = ID.mob.FLAMES_OF_MUSPELHEIM,     hp = {  8517, 15318, 22118 } },
+    { ids = ID.mob.GARDSVOR,                 hp = {  7450, 12634, 17814 } },
+    { ids = ID.mob.HAFGYGR,                  hp = { 13310, 29935, 46560 } },
+    { ids = ID.mob.HAZHALM_BAT,              hp = {  8517, 15318, 22117 } },
+    { ids = ID.mob.HAZHALM_BATS,             hp = {  7456, 12635, 17814 } },
+    { ids = ID.mob.HAZHALM_LEECH,            hp = {  6922, 11403, 15884 } },
+    { ids = ID.mob.HYNDLA,                   hp = {  7456, 12635, 17814 } }, -- Capture needed
+    { ids = ID.mob.IDUN,                     hp = {  6395, 10490, 14585 } }, -- Capture needed
+    { ids = ID.mob.INFECTED_WAMOURA,         hp = { 11613, 24340, 37070 } },
+    { ids = ID.mob.LIQUIFIED_EINHERJAR,      hp = {  6908, 11741, 16563 } },
+    { ids = ID.mob.LOGI,                     hp = {  8214, 14770, 21325 } },
+    { ids = ID.mob.LOGI_GROW,                hp = {  7180, 12155, 17130 } },
+    { ids = ID.mob.MANTICORE_X,              hp = { 13840, 31781, 49721 } },
+    { ids = ID.mob.MARGYGR,                  hp = {  7188, 12152, 17121 } },
+    { ids = ID.mob.MARID_X,                  hp = { 12772, 28020, 43260 } },
+    { ids = ID.mob.NICKUR,                   hp = { 13843, 31850, 49723 } }, -- Capture needed
+    { ids = ID.mob.ODINS_FOOL,               hp = {  7852, 14485, 21118 } },
+    { ids = ID.mob.ODINS_JESTER,             hp = {  7854, 14490, 21126 } },
+    { ids = ID.mob.ORMR,                     hp = { 13848, 32490, 51104 } },
+    { ids = ID.mob.ROTTING_HUSKARL_BLM,      hp = {  6467, 10947, 15427 } }, -- Capture needed
+    { ids = ID.mob.ROTTING_HUSKARL_DRK,      hp = {  7101, 12000, 16898 } },
+    { ids = ID.mob.ROTTING_HUSKARL_THF,      hp = {  4870,  7268,  9670 } },
+    { ids = ID.mob.SJOKRAKJEN,               hp = {  8520, 15316, 22113 } },
+    { ids = ID.mob.SOULFLAYER,               hp = {  6467, 10946, 15470 } },
+    { ids = ID.mob.UTGARTH_BAT,              hp = { 10115, 19709, 29300 } },
+    { ids = ID.mob.UTGARTH_BATS,             hp = {  9051, 16701, 24349 } },
+    { ids = ID.mob.UTGARTH_LEECH,            hp = {  9050, 16700, 24349 } },
+    { ids = ID.mob.VAMPYR_DOG,               hp = {  7452, 12635, 17814 } }, -- Capture needed
+    { ids = ID.mob.VANQUISHED_EINHERJAR_BLM, hp = {  6467, 10827, 15187 } },
+    { ids = ID.mob.VANQUISHED_EINHERJAR_DRK, hp = {  7101, 12000, 16898 } },
+    { ids = ID.mob.VANQUISHED_EINHERJAR_THF, hp = {  4870,  7268,  9670 } },
+    { ids = ID.mob.WALDGEIST,                hp = {  7896, 14139, 20378 } },
+    { ids = ID.mob.WINEBIBBER,               hp = {  6388, 10169, 13945 } },
+    { ids = ID.mob.WIVRE_X,                  hp = { 13843, 31850, 49723 } },
+}
+
+local tierHPByMob = {}
+for _, entry in ipairs(hpTiers) do
+    for _, mobId in ipairs(entry.ids) do
+        tierHPByMob[mobId] = entry.hp
+    end
+end
+
+-- Rolls a tier for each family until they add up to the total, then returns the max HP of each mob
+local function rollMaxHP(families, tierTotal)
+    local tiers = {}
+    local sum   = 0
+
+    while sum ~= tierTotal do
+        sum = 0
+        for i = 1, #families do
+            tiers[i] = math.randomInt(1, 3)
+            sum      = sum + tiers[i]
+        end
+    end
+
+    local maxHP = {}
+    for index, family in ipairs(families) do
+        for _, mobId in ipairs(family) do
+            maxHP[mobId] = tierHPByMob[mobId] and tierHPByMob[mobId][tiers[index]]
+        end
+    end
+
+    return maxHP
+end
+
 -- Returns a random mob family for given chamber tier
 -- The family stays locked until the chamber closes
 local function getRandomMobFamily(chamberTier, chamberId)
@@ -306,7 +388,7 @@ xi.einherjar.makeChamberPlan = function(chamberId)
 
     local families = {}
     local isMotsognir = chamberConfig.boss == ID.mob.MOTSOGNIR
-    local normalFamilyCount = isMotsognir and (familyCount - 1) or familyCount
+    local normalFamilyCount = isMotsognir and math.min(familyCount - 1, 2) or familyCount
 
     for j = 1, normalFamilyCount do
         local family = getRandomMobFamily(chamberTier, chamberId)
@@ -318,6 +400,10 @@ xi.einherjar.makeChamberPlan = function(chamberId)
 
         table.insert(families, family)
     end
+
+    -- The number of families plus their tiers is always 4, 6 or 8 for wings 1, 2 and 3, and 4 with Motsognir
+    local familyBudget = isMotsognir and 4 or 2 + chamberTier * 2
+    chamberConfig.maxHP = rollMaxHP(families, familyBudget - normalFamilyCount)
 
     -- Enforce max 3 waves total
     local maxWaveCount = 3

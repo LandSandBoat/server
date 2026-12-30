@@ -271,24 +271,37 @@ end
 
 local tempItems =
 {
-    { item = xi.item.BOTTLE_OF_AMRITA,            min = 1,  max = 10 },
-    { item = xi.item.DUSTY_ELIXIR,                min = 1,  max = 10 },
-    { item = xi.item.DUSTY_ETHER,                 min = 12, max = 24 },
-    { item = xi.item.DUSTY_POTION,                min = 12, max = 24 },
-    { item = xi.item.DUSTY_SCROLL_OF_RERAISE,     min = 8,  max = 19 },
-    { item = xi.item.BOTTLE_OF_ASSASSINS_DRINK,   min = 1,  max =  4 },
-    { item = xi.item.BOTTLE_OF_BRAVERS_DRINK,     min = 1,  max =  2 },
-    { item = xi.item.BOTTLE_OF_CHAMPIONS_DRINK,   min = 1,  max =  2 },
-    { item = xi.item.BOTTLE_OF_CLERICS_DRINK,     min = 1,  max =  2 },
-    { item = xi.item.BOTTLE_OF_FANATICS_DRINK,    min = 1,  max =  6 },
-    { item = xi.item.BOTTLE_OF_FIGHTERS_DRINK,    min = 1,  max = 10 },
-    { item = xi.item.BOTTLE_OF_VICARS_DRINK,      min = 1,  max =  7 },
-    { item = xi.item.BOTTLE_OF_SPYS_DRINK,        min = 1,  max =  9 },
-    { item = xi.item.FLASK_OF_STRANGE_MILK,       min = 12, max = 24 },
-    { item = xi.item.BOTTLE_OF_STRANGE_JUICE,     min = 12, max = 24 },
-    { item = xi.item.MAX_POTION,                  min = 1,  max = 13 },
-    { item = xi.item.PINCH_OF_MANA_POWDER,        min = 1,  max =  3 },
-    { item = xi.item.REVITALIZER,                 min = 1,  max =  2 },
+    { item = xi.item.DUSTY_SCROLL_OF_RERAISE,    weight = 23, min =  6, max = 20 },
+    { item = xi.item.FLASK_OF_STRANGE_MILK,      weight = 15, min = 11, max = 24 },
+    { item = xi.item.DUSTY_ETHER,                weight = 14, min = 11, max = 24 },
+    { item = xi.item.BOTTLE_OF_AMRITA,           weight = 13, min =  1, max = 10 },
+    { item = xi.item.BOTTLE_OF_MONARCHS_DRINK,   weight = 10, min =  2, max = 10 },
+    { item = xi.item.PRO_ETHER,                  weight =  9, min =  8, max = 18 },
+    { item = xi.item.MAX_POTION,                 weight =  9, min =  1, max = 19 },
+    { item = xi.item.BOTTLE_OF_STRANGE_JUICE,    weight =  9, min =  9, max = 24 },
+    { item = xi.item.FLASK_OF_HEALING_POWDER,    weight =  8, min =  1, max =  3 },
+    { item = xi.item.DUSTY_POTION,               weight =  8, min = 12, max = 25 },
+    { item = xi.item.DUSTY_WING,                 weight =  7, min =  1, max = 10 },
+    { item = xi.item.BOTTLE_OF_VICARS_DRINK,     weight =  7, min =  1, max = 10 },
+    { item = xi.item.PINCH_OF_MANA_POWDER,       weight =  6, min =  1, max =  3 },
+    { item = xi.item.BOTTLE_OF_SPYS_DRINK,       weight =  6, min =  1, max = 10 },
+    { item = xi.item.BOTTLE_OF_BRAVERS_DRINK,    weight =  6, min =  1, max =  2 },
+    { item = xi.item.BOTTLE_OF_FIGHTERS_DRINK,   weight =  5, min =  1, max = 10 },
+    { item = xi.item.BOTTLE_OF_FANATICS_DRINK,   weight =  5, min =  1, max =  7 },
+    { item = xi.item.BOTTLE_OF_SOLDIERS_DRINK,   weight =  4, min =  1, max =  2 },
+    { item = xi.item.DUSTY_ELIXIR,               weight =  4, min =  1, max = 10 },
+    { item = xi.item.BOTTLE_OF_BODY_BOOST,       weight =  4, min =  1, max =  2 },
+    { item = xi.item.BOTTLE_OF_BARBARIANS_DRINK, weight =  4, min =  1, max =  3 },
+    { item = xi.item.BOTTLE_OF_CHAMPIONS_DRINK,  weight =  3, min =  1, max =  2 },
+    { item = xi.item.BOTTLE_OF_ORACLES_DRINK,    weight =  3, min =  1, max =  1 },
+    { item = xi.item.BOTTLE_OF_MANA_BOOST,       weight =  2, min =  2, max =  4 },
+    { item = xi.item.BOTTLE_OF_WIZARDS_DRINK,    weight =  2, min =  1, max =  1 },
+    { item = xi.item.REVITALIZER,                weight =  1, min =  1, max =  2 },
+    { item = xi.item.BOTTLE_OF_ASSASSINS_DRINK,  weight =  1, min =  1, max =  7 },
+    { item = xi.item.BOTTLE_OF_CLERICS_DRINK,    weight =  1, min =  1, max =  2 },
+    { item = xi.item.BOTTLE_OF_FOOLS_DRINK,      weight =  1, min =  1, max =  1 },
+    { item = xi.item.BOTTLE_OF_GNOSTICS_DRINK,   weight =  1, min =  1, max =  2 },
+    { item = xi.item.MEGALIXIR,                  weight =  1, min =  1, max =  2 },
 }
 
 -- Generates a table of 6 random temporary items with random quantities
@@ -299,7 +312,18 @@ xi.einherjar.getTempItems = function()
     local availableTempItems = { unpack(tempItems) }
 
     for _ = 1, 6 do
-        local roll             = math.randomInt(1, #availableTempItems)
+        local totalWeight = utils.sum(availableTempItems, function(_, entry)
+            return entry.weight
+        end)
+
+        local weightRoll = math.randomInt(1, totalWeight)
+        local roll       = 0
+
+        while weightRoll > 0 do
+            roll       = roll + 1
+            weightRoll = weightRoll - availableTempItems[roll].weight
+        end
+
         local selectedTempItem = availableTempItems[roll]
         local selectedQty      = math.randomInt(selectedTempItem.min, selectedTempItem.max)
 

@@ -586,6 +586,12 @@ xi.einherjar.spawnMob = function(mob, newMobType, chamberData)
 
     if newMobType == mobType.REGULAR then
         mob:setMobMod(xi.mobMod.ROAM_DISTANCE, 20)
+
+        local maxHP = chamberData.encounters.maxHP[mob:getID()]
+        if maxHP then
+            mob:setMaxHP(maxHP - (mob:getMaxHP() - mob:getBaseHP()))
+            mob:setHP(maxHP)
+        end
     elseif newMobType == mobType.BOSS then
         xi.einherjar.onBossInitialize(mob)
     end

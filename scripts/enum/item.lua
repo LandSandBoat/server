@@ -3452,6 +3452,7 @@ xi.item =
     HEAD_OF_NAPA                        = 5235,
     CLUMP_OF_SHUNGIKU                   = 5236,
     BUNDLE_OF_SHIRATAKI                 = 5237,
+    BOTTLE_OF_WIZARDS_DRINK             = 5242,
     HERMES_QUENCHER                     = 5253,
     FIRE_FEATHER                        = 5256,
     BLAZE_FEATHER                       = 5257,

@@ -1,7 +1,7 @@
 -----------------------------------
 -- Area: Hazhalm Testing Grounds
 --   NM: Hakenmann (Einherjar)
--- Notes: Uses the same TP move 3 times in a row.
+-- Notes: Can use Gnash, Seismic Tail and Seaspray 3 times in a row.
 -----------------------------------
 mixins =
 {
@@ -10,6 +10,12 @@ mixins =
 -----------------------------------
 ---@type TMobEntity
 local entity = {}
+
+local repeatableMoves = set{
+    xi.mobSkill.GNASH,
+    xi.mobSkill.SEISMIC_TAIL,
+    xi.mobSkill.SEASPRAY,
+}
 
 local function notBusy(mob)
     local action = mob:getCurrentAction()
@@ -29,31 +35,38 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setLocalVar('tpMoveCount', 3)
+    mob:setLocalVar('repeatsLeft', 0)
 end
 
 entity.onMobMobskillChoose = function(mob, target, skillId)
-    if mob:getLocalVar('tpMoveCount') == 0 then
-        mob:setLocalVar('tpMoveCount', 3)
+    if mob:getLocalVar('repeatsLeft') > 0 then
+        return mob:getLocalVar('tpMove')
     end
 
-    return mob:getLocalVar('tpMove')
+    return 0
 end
 
 entity.onMobWeaponSkill = function(mob, target, skill, action)
+    -- Called once per target hit
+    if target:getID() ~= action:getPrimaryTargetID() then
+        return
+    end
+
     -- TODO: If one move is stunned, the sequence is stopped
-    local tpMoveCount = mob:getLocalVar('tpMoveCount')
-    if tpMoveCount - 1 > 0 then
-        mob:setLocalVar('tpMoveCount', tpMoveCount - 1)
+    local repeatsLeft = mob:getLocalVar('repeatsLeft')
+    if repeatsLeft > 0 then
+        mob:setLocalVar('repeatsLeft', repeatsLeft - 1)
+    elseif
+        repeatableMoves[skill:getID()] and
+        math.randomInt(1, 100) <= 60 -- Capture needed
+    then
+        mob:setLocalVar('repeatsLeft', 2)
         mob:setLocalVar('tpMove', skill:getID())
-    else
-        mob:setLocalVar('tpMoveCount', 0)
-        mob:setLocalVar('tpMove', 0)
     end
 end
 
 entity.onMobFight = function(mob)
-    if notBusy(mob) and mob:getLocalVar('tpMove') ~= 0 then
+    if notBusy(mob) and mob:getLocalVar('repeatsLeft') > 0 then
         mob:setTP(3000)
     end
 end
