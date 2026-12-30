@@ -5,6 +5,7 @@
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     zone:registerCuboidTriggerArea(1, -112, -1, 80, -97.8, 0, 94)    -- Marble Bridge Eatery, main
     zone:registerCuboidTriggerArea(2, -97.8, -1, 82, -96.9, 0, 86.5) -- Marble Bridge Eatery, nook
 

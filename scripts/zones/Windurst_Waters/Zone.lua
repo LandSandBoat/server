@@ -5,6 +5,7 @@
 local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
+    xi.events.starlightCelebration.onZoneInitialize(zone)
     -- Used for Windurst Mission 1-3
     zone:registerCuboidTriggerArea(1, 23, -12, -208, 31, -8, -197)
 

@@ -69,6 +69,7 @@ zones[xi.zone.BASTOK_MARKETS] =
         IF_YOU_WEAR_THIS              = 8316,  -- If you put this on and walk around, something...unexpected might happen...
         THANK_YOU                     = 8317,  -- Thank you...
         EGG_HUNT_OFFSET               = 8324,  -- Egg-cellent! Here's your prize, kupo! Now if only somebody would bring me a super combo... Oh, egg-scuse me! Forget I said that, kupo!
+        STARLIGHT_MOOGLE_OFFSET       = 12350, -- The Starlight Celebration is here again, kupo!
         RETRIEVE_DIALOG_ID            = 13022, -- You retrieve <item> from the porter moogle's care.
         TURNING_IN_SPARKS             = 14347, -- Ohohoho... Turning in sparks, I see.
         DO_NOT_POSSESS_ENOUGH         = 14371, -- You do not possess enough <item> to complete the transaction.

@@ -65,9 +65,11 @@ zones[xi.zone.WINDURST_WATERS] =
         PRESTAPIQ_CLOSED_DIALOG       = 10704, -- Goodebyongo! Wingdorsht tooo fhar awayz fhrum mai hormtowne! Dropt arll goodhys whylle ahn trripp!
         PRESTAPIQ_OPEN_DIALOG         = 10705, -- Helgohelgo! Me's bhrink goodhys arll ja wayz fhrum hormtowne ovf Morvalporlis!
         CHEF_IN_TRAINING              = 10706, -- I'm a chef-in-training, don'taru you know? One day I'll be as famous-wamous as that Rycharde character in Mhaura.
+        STARLIGHT_CHILD_OFFSET        = 10724, -- Thank you! Thank you! Thank you!
         NESSRUGETOMALL_SHOP_DIALOG    = 11509, -- Welcome to the Rarab Tail Hostelry.
         DIABOLOS_UNLOCKED             = 11938, -- You are now able to summon Diabolos!
         DOOR_FIRMLY_SHUT              = 12346, -- The door is firmly shut...
+        STARLIGHT_MOOGLE_OFFSET       = 15046, -- The Starlight Celebration is here again, kupo!
         MOG_HOUSE_NOT_OPEN            = 15080, -- That Mog House is not currently open for visits.
     },
 
@@ -86,6 +88,7 @@ zones[xi.zone.WINDURST_WATERS] =
             [17752103] = 62, -- Ahyeekih
         },
 
+        ATAGEI_PORTAGEI     = GetFirstID('Atagei-Portagei'),
         LELEROON_GREEN_DOOR = GetFirstID('Door_House'),
     },
 }

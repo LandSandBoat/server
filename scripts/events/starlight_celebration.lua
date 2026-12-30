@@ -1,17 +1,36 @@
 -----------------------------------
 -- Starlight Celebration
+-- Source: https://www.playonline.com/pcd/topics/ff11/detail/2679/detail.html
+-- Source: https://www.playonline.com/pcd/topics/ff11us/detail/2681/detail.html
 -----------------------------------
 xi = xi or {}
 xi.events = xi.events or {}
 xi.events.starlightCelebration = xi.events.starlightCelebration or {}
 xi.events.starlightCelebration.data = xi.events.starlightCelebration.data or {}
 xi.events.starlightCelebration.entities = xi.events.starlightCelebration.entities or {}
+xi.events.starlightCelebration.generatedZones = xi.events.starlightCelebration.generatedZones or {}
+xi.events.starlightCelebration.moogles = xi.events.starlightCelebration.moogles or {}
+xi.events.starlightCelebration.moogleZones = xi.events.starlightCelebration.moogleZones or {}
+xi.events.starlightCelebration.originalMusic = xi.events.starlightCelebration.originalMusic or {}
+xi.events.starlightCelebration.nextCheck = xi.events.starlightCelebration.nextCheck or 0
 
 local event = SeasonalEvent:new('StarlightCelebration')
 
 xi.events.starlightCelebration.enabledCheck = function()
-    local month = JstMonth()
-    return month == 12
+    if xi.settings.main.STARLIGHT_YEAR == 0 then
+        return JstMonth() == 12
+    end
+
+    if xi.settings.main.STARLIGHT_YEAR ~= 2007 then
+        return false
+    end
+
+    if xi.settings.main.STARLIGHT_YEAR_ROUND == 1 then
+        return true
+    end
+
+    local day = JstDayOfTheMonth()
+    return JstMonth() == 12 and (day > 19 or (day == 19 and JstHour() >= 17))
 end
 
 event:setEnableCheck(xi.events.starlightCelebration.enabledCheck)
@@ -24,24 +43,36 @@ local musicZones =
 }
 
 local starlightCelebrationMusic = 239
-local grandDuchyOfJeunoMusic    = 110
 
-xi.events.starlightCelebration.setMusic = function(musicId)
+xi.events.starlightCelebration.setMusic = function(musicId, onlyZone)
     for _, zoneId in pairs(musicZones) do
         local zone = GetZone(zoneId)
-        if zone then
-            -- TODO: Save the original music into a table
+        if zone and (not onlyZone or zone == onlyZone) then
+            local original = xi.events.starlightCelebration.originalMusic[zoneId]
+            if musicId and not original then
+                original = { zone:getBackgroundMusicDay(), zone:getBackgroundMusicNight() }
+                xi.events.starlightCelebration.originalMusic[zoneId] = original
+            end
 
-            -- Set the music of the zone, so that players zoning in will
-            -- be sent it immediately
-            zone:setBackgroundMusicDay(musicId)
-            zone:setBackgroundMusicNight(musicId)
+            if original then
+                local dayMusic   = musicId or original[1]
+                local nightMusic = musicId or original[2]
 
-            -- Set the music for players already in the zone (this is wiped when
-            -- they zone out)
-            for _, player in pairs(zone:getPlayers()) do
-                player:changeMusic(xi.musicSlot.ZONE_DAY, musicId)
-                player:changeMusic(xi.musicSlot.ZONE_NIGHT, musicId)
+                -- Set the music of the zone, so that players zoning in will
+                -- be sent it immediately
+                zone:setBackgroundMusicDay(dayMusic)
+                zone:setBackgroundMusicNight(nightMusic)
+
+                -- Set the music for players already in the zone (this is wiped when
+                -- they zone out)
+                for _, player in pairs(zone:getPlayers()) do
+                    player:changeMusic(xi.musicSlot.ZONE_DAY, dayMusic)
+                    player:changeMusic(xi.musicSlot.ZONE_NIGHT, nightMusic)
+                end
+
+                if not musicId then
+                    xi.events.starlightCelebration.originalMusic[zoneId] = nil
+                end
             end
         end
     end
@@ -82,8 +113,6 @@ xi.events.starlightCelebration.data =
         { 29,  127.710,  0.000,  70.280, '0x0000DD0400000000000000000000000000000000', },
         { 40,  152.600, -1.991, 157.099, '0x0000DD0400000000000000000000000000000000', },
         {  0,  173.410, -2.272, 201.179, '0x0000DD0400000000000000000000000000000000', },
-        { 29,  127.710,  0.000,  70.280, '0x0000DD0400000000000000000000000000000000', },
-        { 40,  152.600, -1.991, 157.099, '0x0000DD0400000000000000000000000000000000', },
     },
 
     [xi.zone.NORTHERN_SAN_DORIA] =
@@ -242,10 +271,92 @@ xi.events.starlightCelebration.data =
     },
 }
 
-xi.events.starlightCelebration.generateEntities = function()
+local games = require('scripts/events/starlight_celebration_games')
+
+local shopStock =
+{
+    { xi.item.SAN_DORIAN_HOLIDAY_TREE,  10000 },
+    { xi.item.BASTOKAN_HOLIDAY_TREE,    10000 },
+    { xi.item.WINDURSTIAN_HOLIDAY_TREE, 10000 },
+    { xi.item.KADOMATSU,                10000 },
+    { xi.item.DREAM_HAT,                10000 },
+    { xi.item.DREAM_ROBE,               10000 },
+    { xi.item.POPSTAR,                    440 },
+    { xi.item.BRILLIANT_SNOW,             252 },
+    { xi.item.SPARKLING_HAND,             252 },
+    { xi.item.AIR_RIDER,                  672 },
+    { xi.item.CRACKER,                    231 },
+    { xi.item.TWINKLE_SHOWER,             275 },
+    { xi.item.LITTLE_COMET,               275 },
+}
+
+-- Each position matches a Moogle entity in the client data.
+local mooglePositions =
+{
+    [xi.zone.SOUTHERN_SAN_DORIA] = {   59.002,   1.999, -25.885, 198 },
+    [xi.zone.NORTHERN_SAN_DORIA] = { -224.934,   7.999,  49.008, 131 },
+    [xi.zone.BASTOK_MARKETS]     = { -259.330, -12.021, -78.102,  17 },
+    [xi.zone.BASTOK_MINES]       = {   21.893,   0.000, -88.895, 144 },
+    [xi.zone.WINDURST_WATERS]    = {  -53.708,  -5.368, 214.584, 209 },
+    [xi.zone.WINDURST_WOODS]     = {  105.558,  -4.999, -54.148, 140 },
+}
+
+-- The Port Bastok Moogle is a pick among three, and the client data gives no rotation in Windurst Waters.
+local merchantPositions =
+{
+    [xi.zone.NORTHERN_SAN_DORIA] = { -223.038,  7.999,  51.033, 122 },
+    [xi.zone.PORT_BASTOK]        = {  122.139,  8.455, -36.424, 232 }, -- Capture needed
+    [xi.zone.WINDURST_WATERS]    = {  -10.500, -1.000,  27.000, 128 }, -- Capture needed
+}
+
+local smilebringers =
+{
+    [xi.zone.NORTHERN_SAN_DORIA] = 'CHARMEALAUT',
+    [xi.zone.BASTOK_MINES]       = 'CHRISTINA',
+    [xi.zone.WINDURST_WATERS]    = 'ATAGEI_PORTAGEI',
+}
+
+local function updateSmilebringers()
+    for zoneId, npcKey in pairs(smilebringers) do
+        local npc = GetZone(zoneId) and GetNPCByID(zones[zoneId].npc[npcKey])
+        if npc then
+            if xi.events.starlightCelebration.activeMode == 2007 then
+                npc:setStatus(xi.status.NORMAL)
+            else
+                npc:setStatus(xi.status.DISAPPEAR)
+            end
+        end
+    end
+end
+
+local function insertMoogle(zone, name, pos, onTrigger, onTrade)
+    local npc = zone:insertDynamicEntity({
+        objtype    = xi.objType.NPC,
+        name       = name,
+        packetName = 'Moogle',
+        look       = 82,
+        x          = pos[1],
+        y          = pos[2],
+        z          = pos[3],
+        rotation   = pos[4],
+        widescan   = 1,
+        onTrigger  = onTrigger,
+        onTrade    = onTrade,
+    })
+
+    if npc then
+        table.insert(xi.events.starlightCelebration.moogles, npc:getID())
+    end
+end
+
+xi.events.starlightCelebration.generateEntities = function(onlyZone)
     for zoneId, data in pairs(xi.events.starlightCelebration.data) do
         local zone = GetZone(zoneId)
-        if zone then
+        if
+            zone and
+            not xi.events.starlightCelebration.generatedZones[zoneId] and
+            (not onlyZone or zoneId == onlyZone:getID())
+        then
             for _, entry in pairs(data) do
                 local rot  = entry[1]
                 local x    = entry[2]
@@ -271,12 +382,36 @@ xi.events.starlightCelebration.generateEntities = function()
                     table.insert(xi.events.starlightCelebration.entities, npc:getID())
                 end
             end
+
+            xi.events.starlightCelebration.generatedZones[zoneId] = true
+        end
+
+        if
+            zone and
+            not xi.events.starlightCelebration.moogleZones[zoneId] and
+            (not onlyZone or zoneId == onlyZone:getID()) and
+            xi.settings.main.STARLIGHT_YEAR == 2007
+        then
+            xi.events.starlightCelebration.moogleZones[zoneId] = true
+
+            if mooglePositions[zoneId] then
+                insertMoogle(zone, 'Starlight_Moogle', mooglePositions[zoneId], games.onTrigger, games.onTrade)
+            end
+
+            if merchantPositions[zoneId] then
+                insertMoogle(zone, 'Starlight_Merchant', merchantPositions[zoneId], function(player, npc)
+                    -- A player in a Mog House can still reach a hidden Moogle.
+                    if xi.events.starlightCelebration.activeMode == 2007 then
+                        xi.shop.general(player, shopStock)
+                    end
+                end)
+            end
         end
     end
 end
 
 xi.events.starlightCelebration.showEntities = function(enabled)
-    if enabled and #xi.events.starlightCelebration.entities == 0 then
+    if enabled then
         xi.events.starlightCelebration.generateEntities()
     end
 
@@ -294,19 +429,55 @@ xi.events.starlightCelebration.showEntities = function(enabled)
         end
     end
 
-    if not enabled then
-        xi.events.starlightCelebration.entities = {}
+    for _, entityID in pairs(xi.events.starlightCelebration.moogles) do
+        local entity = GetNPCByID(entityID)
+        if entity then
+            if xi.events.starlightCelebration.activeMode == 2007 then
+                entity:setStatus(xi.status.NORMAL)
+            else
+                entity:setStatus(xi.status.DISAPPEAR)
+            end
+        end
     end
 end
 
-event:setStartFunction(function()
-    xi.events.starlightCelebration.setMusic(starlightCelebrationMusic)
-    xi.events.starlightCelebration.showEntities(true)
-end)
+xi.events.starlightCelebration.update = function()
+    local mode = xi.events.starlightCelebration.enabledCheck() and xi.settings.main.STARLIGHT_YEAR or -1
+    if xi.events.starlightCelebration.activeMode == mode then
+        return
+    end
 
-event:setEndFunction(function()
-    xi.events.starlightCelebration.setMusic(grandDuchyOfJeunoMusic)
-    xi.events.starlightCelebration.showEntities(false)
-end)
+    xi.events.starlightCelebration.activeMode = mode
+    updateSmilebringers()
+    xi.events.starlightCelebration.showEntities(mode >= 0)
+
+    if mode >= 0 then
+        xi.events.starlightCelebration.setMusic(starlightCelebrationMusic)
+    else
+        xi.events.starlightCelebration.setMusic(nil)
+    end
+end
+
+xi.events.starlightCelebration.onTimeServerTick = function()
+    local now = GetSystemTime()
+    if now < xi.events.starlightCelebration.nextCheck then
+        return
+    end
+
+    xi.events.starlightCelebration.nextCheck = now + 60
+    xi.events.starlightCelebration.update()
+end
+
+xi.events.starlightCelebration.onZoneInitialize = function(zone)
+    xi.events.starlightCelebration.update()
+    updateSmilebringers()
+    if xi.events.starlightCelebration.enabledCheck() then
+        xi.events.starlightCelebration.generateEntities(zone)
+        xi.events.starlightCelebration.setMusic(starlightCelebrationMusic, zone)
+    end
+end
+
+event:setStartFunction(xi.events.starlightCelebration.update)
+event:setEndFunction(xi.events.starlightCelebration.update)
 
 return event
