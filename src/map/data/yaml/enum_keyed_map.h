@@ -41,9 +41,8 @@ namespace xi::data::yaml
 
 // A map keyed by enum name, e.g. `mods: { defp: 20 }`.
 template <SchemaEnum Enum, class Value>
-struct EnumKeyedMap
+struct EnumKeyedMap : std::map<std::string, Value>
 {
-    std::map<std::string, Value> Values;
 };
 
 // Resolve the keys and reject names that alias the same value.
@@ -56,7 +55,7 @@ auto resolveKeys(const std::optional<EnumKeyedMap<Enum, Value>>& entries) -> Has
         return values;
     }
 
-    for (const auto& [name, value] : entries->Values)
+    for (const auto& [name, value] : *entries)
     {
         if (!values.try_emplace(EnumTraits<Enum>::fromName(name), value).second)
         {
@@ -94,9 +93,7 @@ struct EnumKeyedMapName
 template <xi::data::yaml::SchemaEnum Enum, class Value>
 struct glz::meta<xi::data::yaml::EnumKeyedMap<Enum, Value>>
 {
-    using T                     = xi::data::yaml::EnumKeyedMap<Enum, Value>;
-    static constexpr auto name  = xi::data::yaml::EnumKeyedMapName<Enum, Value>::kName;
-    static constexpr auto value = &T::Values;
+    static constexpr auto name = xi::data::yaml::EnumKeyedMapName<Enum, Value>::kName;
 };
 
 namespace glz::detail

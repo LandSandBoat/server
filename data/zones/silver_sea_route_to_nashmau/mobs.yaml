@@ -134,7 +134,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
         - chance: uncommon
           item:   crab_shell
       despoil:
@@ -168,7 +168,7 @@ templates:
         - chance: rare
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0
@@ -339,7 +339,7 @@ templates:
         - chance: rare
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0

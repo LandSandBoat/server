@@ -1569,7 +1569,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Infiltrator:
     id:         2522
@@ -1603,7 +1603,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Lurker:
     id:         2523
@@ -1631,13 +1631,13 @@ templates:
     loot:
       drops:
         - chance: very_common
-          item:   macuahuitl_-1
+          item:   macuahuitl_m1
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Mimer:
     id:         2525
@@ -1666,13 +1666,13 @@ templates:
     loot:
       drops:
         - chance: very_common
-          item:   macuahuitl_-1
+          item:   macuahuitl_m1
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Philosopher:
     id:         2528
@@ -1705,7 +1705,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Pikeman:
     id:         2529
@@ -1737,7 +1737,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Stabler:
     id:         2537
@@ -1767,11 +1767,11 @@ templates:
         - chance: uncommon
           item:   mamook_blackscale_key
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Jas_Raptor:
     id:         2540
@@ -2584,7 +2584,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Shieldbearer:
     id:         4029
@@ -2619,7 +2619,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Surveillant:
     id:         4034
@@ -2653,7 +2653,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Trolls_Automaton:
     id:         4035

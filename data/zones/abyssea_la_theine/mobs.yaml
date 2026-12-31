@@ -1733,7 +1733,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   bug-eaten_hat
+          item:   bug_eaten_hat
       despoil:
         poroggo_hat: 0
 

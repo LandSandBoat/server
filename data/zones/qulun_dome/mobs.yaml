@@ -43,7 +43,7 @@ templates:
           item:   gold_beastcoin
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Ancient_Quadav:
@@ -80,7 +80,7 @@ templates:
           item:   mythril_leggings
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Darksteel_Quadav:
@@ -114,7 +114,7 @@ templates:
       steal: gold_beastcoin
       despoil:
         serving_of_herb_crawler_eggs: 0
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
 
   DePha_Unscarred:
     id:         1022
@@ -305,7 +305,7 @@ templates:
           item:   gold_beastcoin
       steal: thiefs_testimony
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Ruby_Quadav:
@@ -395,7 +395,7 @@ templates:
           item:   moccasins
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   SoHyu_Quakemaker:
@@ -472,7 +472,7 @@ templates:
         - chance: very_rare
           item:   vile_elixir
         - chance: very_rare
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: always
           one_of:
             philosophers_stone:          30

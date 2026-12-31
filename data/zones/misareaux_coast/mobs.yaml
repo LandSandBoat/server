@@ -115,7 +115,7 @@ templates:
         - chance: rare
           item:   sack_of_silica
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0
@@ -231,7 +231,7 @@ templates:
         - chance: common
           item:   bugard_skin
         - chance: rare
-          item:   high-quality_bugard_skin
+          item:   high_quality_bugard_skin
         - chance: very_rare
           item:   bugard_tusk
       steal: slice_of_giant_sheep_meat
@@ -795,7 +795,7 @@ templates:
         - chance: very_common
           item:   bugard_skin
         - chance: uncommon
-          item:   high-quality_bugard_skin
+          item:   high_quality_bugard_skin
         - chance: rare
           item:   bugard_tusk
       steal: slice_of_giant_sheep_meat

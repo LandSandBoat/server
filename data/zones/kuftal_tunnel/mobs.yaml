@@ -318,7 +318,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: very_rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       despoil:
         scorpion_shell: 0
         scorpion_claw:  0
@@ -1115,7 +1115,7 @@ templates:
         - chance: rare
           item:   kuftal_coffer_key
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1150,7 +1150,7 @@ templates:
         - chance: rare
           item:   kuftal_coffer_key
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0

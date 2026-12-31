@@ -55,8 +55,8 @@ templates:
             gold_beastcoin:            2.5
             gold_ingot:                2.5
             platinum_ingot:            2.5
-            pro-ether:                 2.5
-            pro-ether_+1:              2.5
+            pro_ether:                 2.5
+            pro_ether_p1:              2.5
             scorpion_claw:             2.5
             slab_of_granite:           2.5
             slice_of_dragon_meat:      2.5
@@ -67,12 +67,12 @@ templates:
             square_of_raxa:            2.5
             square_of_wool_cloth:      2.5
             super_ether:               2.5
-            super_ether_+1:            2.5
+            super_ether_p1:            2.5
             trumpet_shell:             2.5
             vial_of_dragon_blood:      2.5
             wyvern_wing:               2.5
-            x-potion:                  2.5
-            x-potion_+1:               2.5
+            x_potion:                  2.5
+            x_potion_p1:               2.5
         - chance: uncommon
           one_of:
             apkallu_egg:               4.5
@@ -93,8 +93,8 @@ templates:
             gold_beastcoin:            2.5
             gold_ingot:                2.5
             platinum_ingot:            2.5
-            pro-ether:                 2.5
-            pro-ether_+1:              2.5
+            pro_ether:                 2.5
+            pro_ether_p1:              2.5
             scorpion_claw:             2.5
             slab_of_granite:           2.5
             slice_of_dragon_meat:      2.5
@@ -105,12 +105,12 @@ templates:
             square_of_raxa:            2.5
             square_of_wool_cloth:      2.5
             super_ether:               2.5
-            super_ether_+1:            2.5
+            super_ether_p1:            2.5
             trumpet_shell:             2.5
             vial_of_dragon_blood:      2.5
             wyvern_wing:               2.5
-            x-potion:                  2.5
-            x-potion_+1:               2.5
+            x_potion:                  2.5
+            x_potion_p1:               2.5
 
   Shinryu_Star:
     id:           3687
@@ -166,8 +166,8 @@ templates:
             gold_beastcoin:            2.5
             gold_ingot:                2.5
             platinum_ingot:            2.5
-            pro-ether:                 2.5
-            pro-ether_+1:              2.5
+            pro_ether:                 2.5
+            pro_ether_p1:              2.5
             scorpion_claw:             2.5
             slab_of_granite:           2.5
             slice_of_dragon_meat:      2.5
@@ -178,12 +178,12 @@ templates:
             square_of_raxa:            2.5
             square_of_wool_cloth:      2.5
             super_ether:               2.5
-            super_ether_+1:            2.5
+            super_ether_p1:            2.5
             trumpet_shell:             2.5
             vial_of_dragon_blood:      2.5
             wyvern_wing:               2.5
-            x-potion:                  2.5
-            x-potion_+1:               2.5
+            x_potion:                  2.5
+            x_potion_p1:               2.5
         - chance: uncommon
           one_of:
             apkallu_egg:               4.5
@@ -204,8 +204,8 @@ templates:
             gold_beastcoin:            2.5
             gold_ingot:                2.5
             platinum_ingot:            2.5
-            pro-ether:                 2.5
-            pro-ether_+1:              2.5
+            pro_ether:                 2.5
+            pro_ether_p1:              2.5
             scorpion_claw:             2.5
             slab_of_granite:           2.5
             slice_of_dragon_meat:      2.5
@@ -216,12 +216,12 @@ templates:
             square_of_raxa:            2.5
             square_of_wool_cloth:      2.5
             super_ether:               2.5
-            super_ether_+1:            2.5
+            super_ether_p1:            2.5
             trumpet_shell:             2.5
             vial_of_dragon_blood:      2.5
             wyvern_wing:               2.5
-            x-potion:                  2.5
-            x-potion_+1:               2.5
+            x_potion:                  2.5
+            x_potion_p1:               2.5
 
 spawns:
   17821697:

@@ -1341,11 +1341,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_tractor
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -1379,11 +1379,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_tractor
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
       steal: bone_chip
       despoil:
         bone_chip: 0

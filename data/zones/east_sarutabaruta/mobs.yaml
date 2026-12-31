@@ -650,14 +650,14 @@ templates:
         - chance: uncommon
           item:   cornette
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   pinch_of_yuhtunga_sulfur
         - chance: very_rare
-          item:   four-leaf_mandragora_bud
+          item:   four_leaf_mandragora_bud
       steal: ball_of_saruta_cotton
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Mud_Pugil:
@@ -1038,10 +1038,10 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   two-leaf_mandragora_bud
-      steal: two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
+      steal: two_leaf_mandragora_bud
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Wraith_Bat:

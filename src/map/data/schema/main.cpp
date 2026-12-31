@@ -92,7 +92,7 @@ auto serializeSchema(glz::generic document, const std::string& id, const std::st
     }
     document.data = std::move(ordered);
 
-    auto output = glz::write<glz::opts{ .prettify = true }>(document);
+    auto output = glz::write_json(document);
     if (!output)
     {
         throw std::runtime_error("Glaze could not serialize schema");

@@ -497,7 +497,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -937,7 +937,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Dancer:
     id:         2328
@@ -974,7 +974,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Dartist:
     id:         2329
@@ -1010,7 +1010,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Deathdancer:
     id:         2330
@@ -1044,7 +1044,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Exon:
     id:         2331
@@ -1099,7 +1099,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Graverobber:
     id:         2334
@@ -1136,7 +1136,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Idolater_blm:
     id:           6748
@@ -1244,7 +1244,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_No11:
     id:         2339
@@ -1415,11 +1415,11 @@ templates:
         - chance: common
           item:   lamia_skin
         - chance: common
-          item:   lamian_kaman_-1
+          item:   lamian_kaman_m1
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamias_Avatar:
     id:         2358
@@ -1511,7 +1511,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamie_Deathdancer:
     id:         2363
@@ -1544,7 +1544,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamie_Necromancer:
     id:         2364
@@ -1578,7 +1578,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamie_No7:
     id:         2365
@@ -1707,11 +1707,11 @@ templates:
         - chance: common
           item:   lamia_skin
         - chance: common
-          item:   lamian_kaman_-1
+          item:   lamian_kaman_m1
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lil_Apkallu:
     id:      2417
@@ -1891,7 +1891,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Chantress:
     id:         2619
@@ -1928,7 +1928,7 @@ templates:
         - chance: very_rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Icedancer:
     id:         2620
@@ -1964,7 +1964,7 @@ templates:
         - chance: very_rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Kabukidancer_2621:
     id:           2621
@@ -2001,7 +2001,7 @@ templates:
         - chance: very_rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Kabukidancer_6128:
     id:           6128
@@ -2108,7 +2108,7 @@ templates:
         - chance: very_rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Songstress:
     id:         2629
@@ -2143,7 +2143,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Typhoondancer:
     id:         2630
@@ -2177,7 +2177,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Typhoondancer_Large:
     id:           7169
@@ -2211,7 +2211,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Merrow_Wavedancer:
     id:         2631
@@ -2244,7 +2244,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Naraka_Bat:
     id:         5326
@@ -2306,7 +2306,7 @@ templates:
         - chance: rare
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0
@@ -2377,7 +2377,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Nix_Songstress:
     id:         2894
@@ -2413,7 +2413,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Nix_Typhoondancer:
     id:         2895
@@ -2447,7 +2447,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Nix_Wavedancer:
     id:         2896
@@ -2481,7 +2481,7 @@ templates:
         - chance: rare
           item:   vial_of_chimera_blood
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Nostokulshedra:
     id:         5328
@@ -3102,7 +3102,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0

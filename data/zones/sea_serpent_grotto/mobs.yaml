@@ -621,11 +621,11 @@ templates:
         - chance: rare
           item:   grotto_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -657,11 +657,11 @@ templates:
         - chance: rare
           item:   grotto_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -715,7 +715,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0
@@ -1502,7 +1502,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0

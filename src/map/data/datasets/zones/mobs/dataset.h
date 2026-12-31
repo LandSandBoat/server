@@ -42,22 +42,28 @@
 #include <utility>
 #include <vector>
 
+namespace xi
+{
+
+enum class Item : uint16_t;
+
+} // namespace xi
+
 namespace xi::data
 {
 
-// Items stay names here; the loader resolves them once the item table exists.
 struct LootRollData
 {
-    uint16                                      Chance{};
-    std::string                                 Item;  // empty when the roll picks from OneOf
-    std::vector<std::pair<std::string, uint16>> OneOf; // name -> weight; "nothing" is reserved
+    uint16                                   Chance{};
+    xi::Item                                 Item{}; // none when the roll picks from OneOf
+    std::vector<std::pair<xi::Item, uint16>> OneOf;  // item -> weight; none drops nothing
 };
 
 struct LootData
 {
-    std::vector<LootRollData>                   Drops;
-    std::vector<std::string>                    Steal;
-    std::vector<std::pair<std::string, uint16>> Despoil;
+    std::vector<LootRollData>                Drops;
+    std::vector<xi::Item>                    Steal;
+    std::vector<std::pair<xi::Item, uint16>> Despoil;
 
     auto empty() const -> bool
     {

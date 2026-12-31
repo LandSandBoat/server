@@ -92,7 +92,7 @@ templates:
         - chance: rare
           item:   euvhi_organ
         - chance: rare
-          item:   high-quality_euvhi_organ
+          item:   high_quality_euvhi_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: rare
@@ -125,7 +125,7 @@ templates:
         - chance: rare
           item:   euvhi_organ
         - chance: rare
-          item:   high-quality_euvhi_organ
+          item:   high_quality_euvhi_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: rare

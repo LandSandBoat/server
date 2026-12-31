@@ -748,7 +748,7 @@ templates:
         - chance: always
           one_of:
             jelly_ring: 95
-            nothing:     5
+            none:        5
 
   Shii:
     id:         3597

@@ -456,11 +456,11 @@ templates:
         - chance: very_rare
           item:   goblin_mail
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
           item:   mythril_beastcoin
       steal: mythril_beastcoin
@@ -1780,11 +1780,11 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: very_rare
           item:   jug_of_humus
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Yhoator_Wasp:

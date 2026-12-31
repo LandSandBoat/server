@@ -302,7 +302,7 @@ templates:
         - chance: common
           item:   scarlet_stone
         - chance: common
-          item:   high-quality_antlion_jaw
+          item:   high_quality_antlion_jaw
         - chance: uncommon
           item:   antlion_jaw
       steal: scorpion_claw
@@ -447,7 +447,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       steal: antlion_jaw
       despoil:
         scorpion_shell: 0
@@ -807,11 +807,11 @@ templates:
         - chance: very_rare
           item:   goblin_mail
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
           item:   mythril_beastcoin
       steal: mythril_beastcoin
@@ -1627,7 +1627,7 @@ templates:
         - chance: common
           item:   scarlet_stone
         - chance: common
-          item:   high-quality_antlion_jaw
+          item:   high_quality_antlion_jaw
         - chance: uncommon
           item:   antlion_jaw
       steal: scorpion_claw

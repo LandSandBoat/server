@@ -18,4 +18,4 @@ templates:
         - chance: always
           item:   revival_tree_root
         - chance: common
-          item:   cross-counters
+          item:   cross_counters

@@ -809,11 +809,11 @@ templates:
         - chance: uncommon
           item:   withered_bud
         - chance: rare
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: super_rare
-          item:   four-leaf_mandragora_bud
+          item:   four_leaf_mandragora_bud
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Ignis_Eruca:
@@ -1462,11 +1462,11 @@ templates:
         - chance: uncommon
           item:   revival_tree_root
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       despoil:
         bone_chip: 0
 
@@ -1703,7 +1703,7 @@ templates:
         - chance: rare
           item:   eft_skin
         - chance: very_rare
-          item:   high-quality_eft_skin
+          item:   high_quality_eft_skin
       despoil:
         lizard_egg: 0
         eft_skin:   0
@@ -1842,7 +1842,7 @@ templates:
         - chance: always
           item:   eradico_mitts
         - chance: rare
-          item:   ame-no-ohabari
+          item:   ame_no_ohabari
         - chance: always
           item:   ulhuadshis_fang
         - chance: very_common

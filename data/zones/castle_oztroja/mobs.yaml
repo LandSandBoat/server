@@ -460,7 +460,7 @@ templates:
     loot:
       drops:
         - chance: very_common
-          item:   lump_of_tokkyu_tama-hagane
+          item:   lump_of_tokkyu_tama_hagane
     content: wotg
 
   Tzee_Xicu_the_Manifest:
@@ -506,7 +506,7 @@ templates:
         - chance: very_rare
           item:   vile_elixir
         - chance: very_rare
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: always
           item:   daylight_dagger
         - chance: always
@@ -835,7 +835,7 @@ templates:
         - chance: rare
           item:   scroll_of_magic_finale
         - chance: rare
-          item:   thirteen-knot_quipu
+          item:   thirteen_knot_quipu
       steal: silver_beastcoin
       despoil:
         roast_carp:       0
@@ -904,7 +904,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   thirteen-knot_quipu
+          item:   thirteen_knot_quipu
         - chance: very_rare
           item:   juji_shuriken
       steal: silver_beastcoin
@@ -1015,7 +1015,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   thirteen-knot_quipu
+          item:   thirteen_knot_quipu
         - chance: super_rare
           item:   soil_hachimaki
         - chance: super_rare

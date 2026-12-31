@@ -593,11 +593,11 @@ templates:
     loot:
       drops:
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
           item:   iron_mask
         - chance: very_rare
@@ -1310,11 +1310,11 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
           item:   scroll_of_stun
         - chance: ultra_rare
@@ -1534,11 +1534,11 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: always
           one_of:
             warriors_axe: 90

@@ -248,11 +248,11 @@ templates:
         - chance: very_common
           item:   amity_cape
         - chance: common
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: common
           item:   aiming_bracelets
         - chance: common
-          item:   hi-reraiser
+          item:   hi_reraiser
         - chance: common
           item:   cassie_earring
         - chance: uncommon
@@ -1140,11 +1140,11 @@ templates:
         - chance: very_rare
           item:   revival_tree_root
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       despoil:
         revival_tree_root: 0
 
@@ -1174,11 +1174,11 @@ templates:
         - chance: very_rare
           item:   revival_tree_root
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       despoil:
         revival_tree_root: 0
 
@@ -1208,11 +1208,11 @@ templates:
         - chance: very_rare
           item:   revival_tree_root
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       despoil:
         revival_tree_root: 0
 
@@ -1241,11 +1241,11 @@ templates:
         - chance: very_rare
           item:   revival_tree_root
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       despoil:
         revival_tree_root: 0
 

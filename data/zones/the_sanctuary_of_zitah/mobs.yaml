@@ -596,11 +596,11 @@ templates:
         - chance: very_rare
           item:   goblin_mail
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
           item:   mythril_beastcoin
       steal: mythril_beastcoin
@@ -1571,11 +1571,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_stun
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
           item:   revival_tree_root
       steal: bone_chip

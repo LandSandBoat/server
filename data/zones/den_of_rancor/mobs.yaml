@@ -312,7 +312,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: very_rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
         - chance: rare
           item:   rancor_den_coffer_key
       despoil:
@@ -372,7 +372,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: very_rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       despoil:
         scorpion_shell: 0
         scorpion_claw:  0
@@ -530,9 +530,9 @@ templates:
         - chance: very_rare
           item:   vile_elixir
         - chance: very_common
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: very_common
-          item:   hi-reraiser
+          item:   hi_reraiser
         - chance: uncommon
           item:   scroll_of_fire_iii
         - chance: uncommon
@@ -759,11 +759,11 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   jug_of_humus
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Rancor_Torch:

@@ -314,7 +314,7 @@ templates:
         - chance: rare
           item:   percolator
         - chance: rare
-          item:   vivi-valve
+          item:   vivi_valve
         - chance: rare
           item:   disruptor
         - chance: very_rare

@@ -31,7 +31,7 @@ templates:
           item:   scroll_of_bind
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Amethyst_Quadav:
@@ -69,7 +69,7 @@ templates:
           item:   scroll_of_barsleep
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bhishani:
@@ -1236,7 +1236,7 @@ templates:
           item:   shell_shield
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
 spawns:

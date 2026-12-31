@@ -128,7 +128,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       steal: antlion_jaw
       despoil:
         scorpion_shell: 0
@@ -587,7 +587,7 @@ templates:
         - chance: common
           item:   pinch_of_bomb_ash
         - chance: rare
-          item:   smoke-filled_flask
+          item:   smoke_filled_flask
       despoil:
         pinch_of_bomb_ash: 0
 
@@ -1100,7 +1100,7 @@ templates:
         - chance: rare
           item:   khroma_nugget
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Cameist:
     id:         4010
@@ -1135,7 +1135,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Combatant:
     id:         4012
@@ -1169,7 +1169,7 @@ templates:
         - chance: rare
           item:   khroma_nugget
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Cuirasser_H:
     id:           4013
@@ -1202,7 +1202,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Engraver:
     id:         4015
@@ -1237,7 +1237,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Gemologist:
     id:         4017
@@ -1272,7 +1272,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Grenadier_H:
     id:           4018
@@ -1304,7 +1304,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Ironworker:
     id:         4021
@@ -1337,7 +1337,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Lapidarist:
     id:         4022
@@ -1372,7 +1372,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Machinist:
     id:         4023
@@ -1405,7 +1405,7 @@ templates:
         - chance: rare
           one_of: [flashbulb, scanner, pattern_reader, heatsink, mana_converter, strobe, analyzer, heat_seeker]
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Mythril_Guard:
     id:         4024
@@ -1461,7 +1461,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Smelter:
     id:         4030
@@ -1493,7 +1493,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Stoneworker:
     id:         4032
@@ -1526,7 +1526,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Troll_Targeteer:
     id:         4036
@@ -1554,13 +1554,13 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   jadagna_-1
+          item:   jadagna_m1
         - chance: uncommon
-          item:   januwiyah_-1
+          item:   januwiyah_m1
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Trolls_Automaton:
     id:         4035

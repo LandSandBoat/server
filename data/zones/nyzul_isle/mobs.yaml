@@ -969,7 +969,7 @@ templates:
         - chance: very_rare
           item:   bugard_tusk
         - chance: rare
-          item:   high-quality_bugard_skin
+          item:   high_quality_bugard_skin
       despoil:
         bugard_skin: 0
         bugard_tusk: 0
@@ -6053,10 +6053,10 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: uncommon
           item:   ball_of_saruta_cotton
-      steal: four-leaf_mandragora_bud
+      steal: four_leaf_mandragora_bud
 
   Tottering_Toby:
     id:         3979

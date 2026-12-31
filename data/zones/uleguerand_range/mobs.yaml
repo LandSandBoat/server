@@ -304,11 +304,11 @@ templates:
         - chance: common
           item:   bone_chip
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -758,7 +758,7 @@ templates:
         - chance: rare
           item:   demon_skull
         - chance: rare
-          item:   scroll_of_absorb-dex
+          item:   scroll_of_absorb_dex
       despoil:
         demon_horn:  0
         demon_skull: 0

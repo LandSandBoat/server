@@ -103,7 +103,7 @@ templates:
         - chance: always
           one_of:
             fransisca: 90
-            nothing:   10
+            none:      10
 
   Ayapec:
     id:         6876
@@ -597,13 +597,13 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   jug_of_humus
         - chance: very_rare
-          item:   four-leaf_korrigan_bud
+          item:   four_leaf_korrigan_bud
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Leshonki:
@@ -804,7 +804,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   jug_of_humus
         - chance: rare
@@ -812,7 +812,7 @@ templates:
         - chance: very_rare
           item:   snobby_letter
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Mourning_Crawler:
@@ -947,7 +947,7 @@ templates:
         - chance: rare
           item:   boyahda_coffer_key
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1079,7 +1079,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1112,7 +1112,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1264,7 +1264,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0

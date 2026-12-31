@@ -2665,7 +2665,7 @@ templates:
         - chance: common
           item:   yagudo_feather
         - chance: uncommon
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
       steal: platinum_beastcoin
       despoil:
         roast_carp:       0
@@ -2744,7 +2744,7 @@ templates:
         - chance: common
           item:   block_of_yagudo_glue
         - chance: common
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
         - chance: uncommon
           item:   scroll_of_warding_round
         - chance: rare
@@ -2779,7 +2779,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
         - chance: rare
           item:   yagudo_kote
       steal: platinum_beastcoin
@@ -2812,7 +2812,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
         - chance: rare
           item:   scroll_of_aero_iii
         - chance: very_rare
@@ -2854,7 +2854,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
         - chance: rare
           item:   air_spirit_pact
       steal: platinum_beastcoin
@@ -2886,7 +2886,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
         - chance: rare
           item:   yagudo_kote
       steal: platinum_beastcoin
@@ -2968,7 +2968,7 @@ templates:
         - chance: rare
           item:   bottled_pixie
         - chance: uncommon
-          item:   one_hundred_eight-knot_quipu
+          item:   one_hundred_eight_knot_quipu
       steal: platinum_beastcoin
       despoil:
         roast_carp:       0

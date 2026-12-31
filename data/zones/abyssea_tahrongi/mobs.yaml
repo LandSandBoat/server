@@ -385,9 +385,9 @@ templates:
         - chance: always
           item:   issen_hachimaki
         - chance: always
-          item:   two-leaf_chloris_bud
+          item:   two_leaf_chloris_bud
         - chance: very_common
-          item:   two-leaf_chloris_bud
+          item:   two_leaf_chloris_bud
         - chance: very_common
           item:   ludic_mitts
         - chance: very_common
@@ -860,7 +860,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_limule_pincer
+          item:   high_quality_limule_pincer
         - chance: rare
           item:   limule_pincer
         - chance: very_rare
@@ -894,7 +894,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_limule_pincer
+          item:   high_quality_limule_pincer
         - chance: rare
           item:   limule_pincer
         - chance: very_rare
@@ -925,7 +925,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_clionid_wing
+          item:   high_quality_clionid_wing
         - chance: rare
           item:   clionid_wing
         - chance: very_rare
@@ -990,7 +990,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   lizard_helm_+1
+          item:   lizard_helm_p1
 
   Hieracosphinx:
     id:         1941
@@ -1525,7 +1525,7 @@ templates:
         - chance: uncommon
           item:   jug_of_humus
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Quetzalli:

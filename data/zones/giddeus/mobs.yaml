@@ -897,7 +897,7 @@ templates:
         - chance: rare
           item:   giddeus_chest_key
         - chance: rare
-          item:   seven-knot_quipu
+          item:   seven_knot_quipu
         - chance: common
           item:   king_locust
         - chance: super_rare

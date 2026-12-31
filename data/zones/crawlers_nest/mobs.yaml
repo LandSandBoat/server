@@ -397,7 +397,7 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   rolanberry_874_c.e.
+          item:   rolanberry_874_ce
         - chance: common
           item:   spool_of_silk_thread
         - chance: uncommon
@@ -533,7 +533,7 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   rolanberry_881_c.e.
+          item:   rolanberry_881_ce
         - chance: common
           item:   spool_of_silk_thread
         - chance: uncommon
@@ -776,7 +776,7 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   rolanberry_864_c.e.
+          item:   rolanberry_864_ce
         - chance: common
           item:   spool_of_silk_thread
         - chance: uncommon
@@ -1035,7 +1035,7 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   rolanberry_864_c.e.
+          item:   rolanberry_864_ce
         - chance: common
           item:   spool_of_silk_thread
         - chance: uncommon

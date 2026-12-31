@@ -57,34 +57,15 @@ HashMap<uint16, SpeciesInfo> speciesData;
 
 HashMap<xi::ZoneId, HashMap<std::string, MobTemplate>> templates;
 
-// Loot names items, so it resolves here, after the item table loads.
-auto buildDropList(const xi::ZoneId zoneId, const xi::data::MobTemplateData& mobTemplate) -> const DropList_t*
+auto buildDropList(const xi::data::LootData& loot) -> const DropList_t*
 {
     // every mob holds a pointer, so a deque keeps the earlier entries put
     static std::deque<DropList_t> ownedDropLists;
 
-    const auto& loot = mobTemplate.Loot;
     if (loot.empty())
     {
         return nullptr;
     }
-
-    const auto resolve = [&](const std::string& name) -> uint16
-    {
-        if (name == "nothing")
-        {
-            return 0;
-        }
-
-        const auto itemId = xi::items::lookupIdByName(name);
-        if (!itemId)
-        {
-            ShowCriticalFmt("buildDropList: template '{}' in zone {} names unknown or ambiguous item '{}'", mobTemplate.Name, static_cast<uint32>(zoneId), name);
-            std::exit(-1);
-        }
-
-        return *itemId;
-    };
 
     DropList_t dropList;
 
@@ -92,26 +73,26 @@ auto buildDropList(const xi::ZoneId zoneId, const xi::data::MobTemplateData& mob
     {
         if (roll.OneOf.empty())
         {
-            dropList.Items.emplace_back(DROP_NORMAL, resolve(roll.Item), roll.Chance);
+            dropList.Items.emplace_back(DROP_NORMAL, static_cast<uint16>(roll.Item), roll.Chance);
             continue;
         }
 
         auto& group = dropList.Groups.emplace_back(roll.Chance);
-        for (const auto& [name, weight] : roll.OneOf)
+        for (const auto& [item, weight] : roll.OneOf)
         {
-            group.Items.emplace_back(DROP_GROUPED, resolve(name), weight);
+            group.Items.emplace_back(DROP_GROUPED, static_cast<uint16>(item), weight);
         }
     }
 
-    for (const auto& name : loot.Steal)
+    for (const auto& item : loot.Steal)
     {
-        dropList.Items.emplace_back(DROP_STEAL, resolve(name), 0);
+        dropList.Items.emplace_back(DROP_STEAL, static_cast<uint16>(item), 0);
     }
 
     // Despoil keeps its weights, though the engine picks uniformly.
-    for (const auto& [name, weight] : loot.Despoil)
+    for (const auto& [item, weight] : loot.Despoil)
     {
-        dropList.Items.emplace_back(DROP_DESPOIL, resolve(name), weight);
+        dropList.Items.emplace_back(DROP_DESPOIL, static_cast<uint16>(item), weight);
     }
 
     return &ownedDropLists.emplace_back(std::move(dropList));
@@ -1735,7 +1716,7 @@ void LoadTemplates(const xi::ZoneId zoneId, HashMap<std::string, xi::data::MobTe
             data.SkillList = battleutils::AddMobSkillList(data.Skills);
         }
 
-        MobTemplate mobTemplate{ .Loot = buildDropList(zoneId, data) };
+        MobTemplate mobTemplate{ .Loot = buildDropList(data.Loot) };
         if (!data.Spells.empty())
         {
             mobTemplate.Spells = mobSpellList::AddMobSpellList(data.Spells);

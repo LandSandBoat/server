@@ -512,7 +512,7 @@ templates:
           item:   bottled_pixie
       steal: platinum_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Beadeaux_Vanguard:
@@ -1532,7 +1532,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Dusk_Raider:
@@ -1615,7 +1615,7 @@ templates:
         - chance: rare
           item:   demon_skull
         - chance: very_rare
-          item:   scroll_of_absorb-dex
+          item:   scroll_of_absorb_dex
       despoil:
         demon_horn:  0
         demon_skull: 0
@@ -2606,7 +2606,7 @@ templates:
           item:   shard_of_obsidian
       steal: [platinum_beastcoin, shard_of_obsidian] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Momowa:
@@ -3083,7 +3083,7 @@ templates:
           item:   shard_of_obsidian
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Plenilune_Ronin:
@@ -3813,7 +3813,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Titania:

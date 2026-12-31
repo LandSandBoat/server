@@ -2776,9 +2776,9 @@ templates:
     loot:
       drops:
         - chance: very_rare
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: very_rare
-          item:   hi-reraiser
+          item:   hi_reraiser
         - chance: very_common
           item:   antares_harness
         - chance: very_common

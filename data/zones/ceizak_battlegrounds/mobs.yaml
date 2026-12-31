@@ -121,13 +121,13 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   celadon_yggrete_shard_ii
         - chance: very_rare
           item:   celadon_yggrete_rock
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Bounding_Chapuli:

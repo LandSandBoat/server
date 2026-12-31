@@ -126,7 +126,7 @@ templates:
         - chance: always
           item:   antarctic_wind
         - chance: common
-          item:   suzakus_sune-ate
+          item:   suzakus_sune_ate
         - chance: common
           item:   suzakus_scythe
         - chance: uncommon

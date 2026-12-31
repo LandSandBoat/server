@@ -462,7 +462,7 @@ templates:
         - chance: common
           item:   oblation_abjuration
         - chance: uncommon
-          item:   tonbo-giri
+          item:   tonbo_giri
 
   Fire_Elemental:
     id:         1341

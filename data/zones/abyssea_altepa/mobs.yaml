@@ -23,7 +23,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_scorpion_claw
+          item:   high_quality_scorpion_claw
         - chance: common
           item:   scorpion_claw
         - chance: rare
@@ -446,7 +446,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_dhalmel_hide
+          item:   high_quality_dhalmel_hide
         - chance: common
           item:   slice_of_dhalmel_meat
         - chance: common
@@ -661,7 +661,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_cockatrice_skin
+          item:   high_quality_cockatrice_skin
         - chance: common
           item:   slice_of_cockatrice_meat
         - chance: rare
@@ -692,7 +692,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   sand-caked_fang
+          item:   sand_caked_fang
         - chance: common
           item:   lock_of_manticore_hair
         - chance: rare
@@ -810,9 +810,9 @@ templates:
         - chance: uncommon
           item:   handful_of_sabulous_clay
         - chance: rare
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Fire_Elemental:
