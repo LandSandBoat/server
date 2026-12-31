@@ -76,9 +76,14 @@ TEST_CASE("spells: fields read from data/spells.yaml", "[data][spell]")
     CHECK(cureII.JobLevels.at(xi::Job::WHM) == 11);
     CHECK(!cureII.JobLevels.contains(xi::Job::BLM));
     CHECK(cureII.CastTime == 2250ms);
+    CHECK(cureII.MobCastTime == 2250ms);
     CHECK(cureII.RecastTime == 5500ms);
     CHECK(cureII.Range == 20);
     CHECK(cureII.Aoe == xi::SpellAoe::RadialAcce);
+
+    const auto& fire = find(spells, xi::Spell::Fire);
+    CHECK(fire.CastTime == 500ms);
+    CHECK(fire.MobCastTime == 2250ms);
 
     CHECK(find(spells, xi::Spell::Protectra).Aoe == xi::SpellAoe::Radial);
     CHECK(find(spells, xi::Spell::Protectra).Radius == 10.0f);

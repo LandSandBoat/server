@@ -78,6 +78,7 @@ struct Spell
     std::optional<yaml::EnumToken<xi::Content>>                       content;
     std::optional<uint16>                                             mp_cost;
     std::optional<double>                                             cast_time;
+    std::optional<double>                                             mob_cast_time;
     std::optional<double>                                             recast_time;
     std::optional<std::vector<yaml::EnumToken<xi::TargetType>>>       targets;
     std::optional<uint8>                                              range;
@@ -127,6 +128,7 @@ struct glz::json_schema<xi::data::datasets::spells::wire::Spell>
     glz::schema content{ .description = "Content tag that must be on. Omit if always available." };
     glz::schema mp_cost{ .description = "MP cost.", .defaultValue = 0, .minimum = 0L };
     glz::schema cast_time{ .description = "Cast time in seconds.", .defaultValue = 0, .minimum = 0L };
+    glz::schema mob_cast_time{ .description = "Cast time in seconds for mobs and elemental spirits. Omit if the same as cast_time.", .minimum = 0L };
     glz::schema recast_time{ .description = "Recast time in seconds.", .defaultValue = 0, .minimum = 0L };
     glz::schema targets{ .description = "What it can be cast on.", .uniqueItems = true };
     glz::schema range{ .description = "Cast range in yalms.", .defaultValue = 0, .minimum = 0L, .maximum = 255L };

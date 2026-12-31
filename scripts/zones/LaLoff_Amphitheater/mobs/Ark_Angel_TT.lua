@@ -57,7 +57,6 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.TERROR)
     mob:setMobMod(xi.mobMod.CAN_PARRY, 3)
     mob:setMobMod(xi.mobMod.MAGIC_COOL, 25)
-    mob:addMod(xi.mod.UFASTCAST, 30)
     mob:addMod(xi.mod.REGAIN, 90)
     mob:addMod(xi.mod.REGEN, 12)
 end

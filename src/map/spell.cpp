@@ -96,6 +96,16 @@ void CSpell::setCastTime(timer::duration CastTime)
     m_castTime = CastTime;
 }
 
+auto CSpell::getMobCastTime() const -> timer::duration
+{
+    return m_mobCastTime;
+}
+
+void CSpell::setMobCastTime(timer::duration castTime)
+{
+    m_mobCastTime = castTime;
+}
+
 auto CSpell::getRecastTime() const -> timer::duration
 {
     return m_recastTime;
@@ -541,6 +551,7 @@ void LoadSpellList()
         PSpell->setValidTarget(entry.Targets);
         PSpell->setSkillType(entry.Skill);
         PSpell->setCastTime(entry.CastTime);
+        PSpell->setMobCastTime(entry.MobCastTime);
         PSpell->setRecastTime(entry.RecastTime);
         PSpell->setAnimationID(entry.Animation);
         PSpell->setAnimationTime(animationLocks.find(xi::ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));

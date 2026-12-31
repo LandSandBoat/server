@@ -79,6 +79,12 @@ auto CMagicState::init() -> StateErrorOr<void>
 
     m_PSpell = PSpell->clone();
 
+    const auto* PPet = dynamic_cast<const CPetEntity*>(m_PEntity);
+    if (m_PEntity->objtype == TYPE_MOB || (PPet && PPet->getPetType() == xi::PetType::Avatar))
+    {
+        m_PSpell->setCastTime(m_PSpell->getMobCastTime());
+    }
+
     auto* PTarget = m_PEntity->IsValidTarget(target(), m_PSpell->getValidTarget(), m_errorMsg);
     if (!PTarget || this->HasErrorMsg())
     {

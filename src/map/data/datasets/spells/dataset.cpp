@@ -173,6 +173,7 @@ auto Dataset::decode(const std::string_view text) -> Records
             .Content           = yaml::resolveEnum(source.content),
             .MpCost            = source.mp_cost.value_or(0),
             .CastTime          = toMilliseconds(source.cast_time),
+            .MobCastTime       = toMilliseconds(source.mob_cast_time.value_or(source.cast_time.value_or(0))),
             .RecastTime        = toMilliseconds(source.recast_time),
             .Targets           = yaml::resolveFlags(source.targets),
             .Range             = source.range.value_or(0),

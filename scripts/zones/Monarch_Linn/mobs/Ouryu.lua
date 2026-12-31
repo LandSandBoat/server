@@ -57,7 +57,7 @@ entity.onMobSpawn = function(mob)
     mob:addImmunity(xi.immunity.TERROR)
     mob:addImmunity(xi.immunity.STUN)
     mob:addImmunity(xi.immunity.PLAGUE)
-    mob:setMod(xi.mod.UFASTCAST, 50)
+    mob:setMod(xi.mod.UFASTCAST, 75)
     mob:setMobMod(xi.mobMod.SIGHT_RANGE, 20)
 
     -- can use invincible on ground or air
