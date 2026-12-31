@@ -2229,7 +2229,6 @@ status_effects:
       - empathy
       - death
       - on_zone
-      - no_loss_message
       - song
       - no_cancel
     overwrite: equal_higher
