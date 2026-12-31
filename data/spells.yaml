@@ -7862,7 +7862,7 @@ spells:
     range:               20
     message:             magic_enfeeb
     magic_burst_message: magic_burst_enfeeb
-    animation:           454
+    animation:           458
     enmity:              {cumulative: 55, volatile: 132}
 
   wind_threnody:
@@ -7926,7 +7926,7 @@ spells:
     range:               20
     message:             magic_enfeeb
     magic_burst_message: magic_burst_enfeeb
-    animation:           458
+    animation:           454
     enmity:              {cumulative: 55, volatile: 132}
 
   light_threnody:
