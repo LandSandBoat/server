@@ -3703,7 +3703,6 @@ end
 function CBaseEntity:getAutomatonFrame()
 end
 
----@nodiscard
 ---@param frame xi.automaton.frame
 ---@return nil
 function CBaseEntity:setAutomatonFrame(frame)
@@ -3714,7 +3713,6 @@ end
 function CBaseEntity:getAutomatonHead()
 end
 
----@nodiscard
 ---@param head xi.automaton.head
 ---@return nil
 function CBaseEntity:setAutomatonHead(head)

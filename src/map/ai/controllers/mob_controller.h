@@ -63,7 +63,7 @@ public:
     auto         HasFollowTarget() const -> bool;
     void         ClearFollowTarget();
     auto         CheckHide(const CBattleEntity* PTarget) const -> bool;
-    void         OnCastStopped(CMagicState& state, action_t& action);
+    virtual void OnCastStopped(CMagicState& state, action_t& action);
 
 protected:
     virtual auto TryDeaggro() -> bool;

@@ -54,6 +54,7 @@ public:
     auto Disengage() -> bool override;
     auto Cast(EntityId target, xi::Spell spellid) -> bool override;
     auto MobSkill(EntityId target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride) -> bool override;
+    void OnCastStopped(CMagicState& state, action_t& action) override;
 
 protected:
     auto DoCombatTick(timer::time_point tick) -> Task<void> override;
@@ -74,11 +75,27 @@ private:
     auto TryTPMove() -> bool;
     auto TryRangedAttack() -> bool;
     auto TryAttachment() -> bool;
-    auto shouldStandBack() const -> bool;
+    auto hasTypeTwoAnimator() const -> bool;
+    void MoveToRing(CBattleEntity* PTarget);
+    auto StartRingLeg(CBattleEntity* PTarget) -> bool;
 
     auto GetCurrentManeuvers() const -> CurrentManeuvers;
 
     CAutomatonEntity* PAutomaton;
+
+    static constexpr float RingMinDistance{ 12.0f };
+    static constexpr float RingMaxDistance{ 13.0f };
+    static constexpr float RingOutwardStop{ 12.35f };
+    static constexpr float RingInwardStop{ 12.7f };
+    static constexpr float RingMinLegLength{ 0.5f };
+    static constexpr float RingMaxLegLength{ 18.0f };
+    static constexpr uint8 RingMaxLegs{ 10 };
+
+    static constexpr timer::duration CastRecoveryTime{ 5s };
+
+    position_t m_ringTargetPosition{};
+    uint8      m_ringLegs{ 0 };
+    bool       m_isApproachingRing{ false };
 
     timer::duration m_actionCooldown{ 3s };
     timer::duration m_rangedCooldown{};
@@ -92,6 +109,7 @@ private:
 
     timer::time_point m_LastActionTime;
     timer::time_point m_LastMagicTime;
+    timer::time_point m_LastCastEndTime;
     timer::time_point m_LastEnfeebleTime;
     timer::time_point m_LastElementalTime;
     timer::time_point m_LastHealTime;
