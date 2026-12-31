@@ -1649,7 +1649,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Cataphract:
     id:         2510
@@ -1882,7 +1882,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Sapper:
     id:         2532
@@ -1961,7 +1961,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Sophist:
     id:         2534
@@ -1996,7 +1996,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Spotter:
     id:         2536
@@ -2075,7 +2075,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Jas_Lizard:
     id:         2539
@@ -2864,7 +2864,7 @@ templates:
         - chance: always
           one_of: [enkidus_harness, enkidus_cap, oracles_cap]
         - chance: common
-          one_of: [shusui, alkalurops, hachiryu_sune-ate]
+          one_of: [shusui, alkalurops, hachiryu_sune_ate]
 
   Treant_Sapling_WW_BT:
     id:         3991
@@ -3555,7 +3555,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Woodtroll_Monk:
     id:         4367
@@ -3588,7 +3588,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Woodtroll_Ranger:
     id:         4368
@@ -3620,7 +3620,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Woodtroll_Warrior:
     id:         4369
@@ -3653,7 +3653,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Wordorbor_the_Artificer:
     id:         4373

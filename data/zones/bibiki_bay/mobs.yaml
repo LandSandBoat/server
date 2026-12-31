@@ -27,12 +27,12 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
-          item:   four-leaf_mandragora_bud
+          item:   four_leaf_mandragora_bud
       steal: ball_of_saruta_cotton
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Apsaras:
@@ -293,7 +293,7 @@ templates:
         - chance: rare
           item:   eft_skin
         - chance: very_rare
-          item:   high-quality_eft_skin
+          item:   high_quality_eft_skin
       steal: lizard_egg
       despoil:
         lizard_egg: 0
@@ -738,7 +738,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   high-quality_eft_skin
+          item:   high_quality_eft_skin
         - chance: uncommon
           item:   lizard_egg
         - chance: rare
@@ -1134,7 +1134,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   high-quality_eft_skin
+          item:   high_quality_eft_skin
         - chance: uncommon
           item:   lizard_egg
         - chance: rare
@@ -1461,7 +1461,7 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   high-quality_eft_skin
+          item:   high_quality_eft_skin
         - chance: uncommon
           item:   lizard_egg
         - chance: rare

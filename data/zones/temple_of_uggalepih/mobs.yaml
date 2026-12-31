@@ -489,7 +489,7 @@ templates:
         - chance: always
           item:   flauros_whisker
         - chance: common
-          item:   high-quality_coeurl_hide
+          item:   high_quality_coeurl_hide
         - chance: common
           item:   slice_of_coeurl_meat
         - chance: uncommon
@@ -1491,7 +1491,7 @@ templates:
         - chance: uncommon
           item:   coeurl_whisker
         - chance: rare
-          item:   high-quality_coeurl_hide
+          item:   high_quality_coeurl_hide
       steal: coeurl_whisker
       despoil:
         coeurl_hide:          0

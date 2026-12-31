@@ -46,11 +46,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_tractor
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
   Wight_war_GM:
     loot:
       drops:
@@ -61,8 +61,8 @@ templates:
         - chance: very_rare
           item:   scroll_of_tractor
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit

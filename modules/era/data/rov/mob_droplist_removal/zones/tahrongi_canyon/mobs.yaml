@@ -8,8 +8,8 @@ templates:
         - chance: uncommon
           item:   ball_of_saruta_cotton
         - chance: uncommon
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: rare
           item:   pinch_of_yuhtunga_sulfur
         - chance: super_rare
-          item:   four-leaf_mandragora_bud
+          item:   four_leaf_mandragora_bud

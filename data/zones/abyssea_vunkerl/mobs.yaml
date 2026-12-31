@@ -1528,7 +1528,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_rabbit_hide
+          item:   high_quality_rabbit_hide
         - chance: common
           item:   slice_of_hare_meat
         - chance: rare

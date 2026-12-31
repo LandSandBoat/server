@@ -714,11 +714,11 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
           item:   scroll_of_stun
         - chance: ultra_rare
@@ -775,7 +775,7 @@ templates:
         - chance: very_rare
           item:   vile_elixir
         - chance: very_rare
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: always
           one_of:
             philosophers_stone:          30

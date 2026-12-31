@@ -105,11 +105,11 @@ templates:
         - chance: very_rare
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Alklha:
     id:         85
@@ -150,11 +150,11 @@ templates:
         - chance: very_rare
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Apocalyptic_Beast:
     id:         198
@@ -195,7 +195,7 @@ templates:
         - chance: very_rare
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Arch_Apocalyptic_Beast:
     id:         5112
@@ -239,7 +239,7 @@ templates:
         - chance: common
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Avatar_Idol:
     id:         295
@@ -373,11 +373,11 @@ templates:
         - chance: very_rare
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Bxafraffs_Wyvern:
     id:         591
@@ -762,11 +762,11 @@ templates:
         - chance: common
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Lost_Alklha:
     id:         5115
@@ -807,11 +807,11 @@ templates:
         - chance: common
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Lost_Barong:
     id:         5113
@@ -852,11 +852,11 @@ templates:
         - chance: common
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Lost_Stihi:
     id:         5114
@@ -897,11 +897,11 @@ templates:
         - chance: common
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   Lyncean_Juwgneg:
     id:         2457
@@ -1012,9 +1012,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Bunny_HI:
@@ -1057,9 +1057,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Crab:
@@ -1103,9 +1103,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Crab_HI:
@@ -1151,9 +1151,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Crawler:
@@ -1193,9 +1193,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   Nightmare_Crawler_HI:
@@ -1237,9 +1237,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   Nightmare_Dhalmel:
@@ -1279,9 +1279,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Dhalmel_2:
@@ -1324,9 +1324,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Dhalmel_Small:
@@ -1366,9 +1366,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Eft:
@@ -1409,9 +1409,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Eft_HI:
@@ -1454,9 +1454,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Mandragora:
@@ -1499,9 +1499,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Mandragora_HI:
@@ -1546,9 +1546,9 @@ templates:
         - chance: rare
           one_of: [warriors_stone, sorcerers_belt, scouts_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Raven:
@@ -1589,9 +1589,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   Nightmare_Raven_HI:
@@ -1634,9 +1634,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   Nightmare_Scorpion:
@@ -1677,9 +1677,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Scorpion_HI:
@@ -1722,9 +1722,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, valor_cape, bards_cape, wyrm_belt]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Uragnite:
@@ -1766,9 +1766,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   Nightmare_Uragnite_HI:
@@ -1812,9 +1812,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, duelists_belt, koga_sarashi, mirage_mantle]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
       steal: one_byne_bill
 
   QuPho_Bloodspiller:
@@ -1999,11 +1999,11 @@ templates:
         - chance: very_rare
           item:   forgotten_step
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_mufflers_-1, melee_gloves_-1, clerics_mitts_-1, sorcerers_gloves_-1, duelists_gloves_-1, assassins_armlets_-1, valor_gauntlets_-1, abyss_gauntlets_-1, monster_gloves_-1, bards_cuffs_-1, scouts_bracers_-1, saotome_kote_-1, koga_tekko_-1, wyrm_finger_gauntlets_-1, summoners_bracers_-1]
+          one_of: [warriors_mufflers_m1, melee_gloves_m1, clerics_mitts_m1, sorcerers_gloves_m1, duelists_gloves_m1, assassins_armlets_m1, valor_gauntlets_m1, abyss_gauntlets_m1, monster_gloves_m1, bards_cuffs_m1, scouts_bracers_m1, saotome_kote_m1, koga_tekko_m1, wyrm_finger_gauntlets_m1, summoners_bracers_m1]
         - chance: very_rare
-          one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1, etoile_bangles_-1, argute_bracers_-1]
+          one_of: [mirage_bazubands_m1, commodore_gants_m1, pantin_dastanas_m1, etoile_bangles_m1, argute_bracers_m1]
 
   TeZha_Ironclad:
     id:         3884

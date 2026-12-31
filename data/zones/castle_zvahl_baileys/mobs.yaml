@@ -320,11 +320,11 @@ templates:
         - chance: rare
           item:   demon_pen
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       despoil:
         demon_horn:  0
         demon_skull: 0
@@ -359,11 +359,11 @@ templates:
         - chance: rare
           item:   zvahl_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       despoil:
         demon_horn:  0
         demon_skull: 0
@@ -677,7 +677,7 @@ templates:
         - chance: very_common
           item:   barbarians_scythe
         - chance: very_common
-          item:   scroll_of_absorb-dex
+          item:   scroll_of_absorb_dex
         - chance: common
           item:   demon_skull
 
@@ -713,7 +713,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
@@ -753,7 +753,7 @@ templates:
       steal: mythril_beastcoin
       despoil:
         serving_of_herb_crawler_eggs: 0
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
 
   Evil_Eye:
     id:         1264
@@ -851,11 +851,11 @@ templates:
         - chance: rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: mythril_beastcoin
       despoil:
         loaf_of_goblin_bread:      0
@@ -1095,7 +1095,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Judicator_Demon_CZB:
@@ -1585,7 +1585,7 @@ templates:
           item:   ebony_sabots
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Stygian_Demon_CZB:

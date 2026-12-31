@@ -38,8 +38,7 @@ namespace xi::items
 
 auto lookup(uint16 itemId) -> const CItem*;
 
-// Reverse of lookup(), for data that names items instead of numbering them. Names are not unique yet, so a shared one resolves to the lower id.
-auto lookupIdByName(std::string_view name) -> Maybe<uint16>;
+auto findIdsByName(std::string name) -> std::vector<uint16>;
 
 template <typename T>
 auto lookup(const uint16 itemId) -> const T*

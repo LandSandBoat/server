@@ -33,7 +33,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Amethyst_Quadav:
@@ -79,7 +79,7 @@ templates:
           item:   slops
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Awoken_Ariri_Samariri:
@@ -198,7 +198,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   BuGhi_Howlblade:
@@ -336,7 +336,7 @@ templates:
           item:   brass_mittens
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Coral_Crab:
@@ -639,7 +639,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Onyx_Quadav:
@@ -680,7 +680,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Pit_Hare:
@@ -898,7 +898,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Young_Quadav:
@@ -934,7 +934,7 @@ templates:
           item:   bronze_leggings
       steal: beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   ZiGhi_Boneeater:

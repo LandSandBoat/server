@@ -38,7 +38,7 @@ templates:
           item:   mythril_leggings
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   BiGho_Headtaker_B:
@@ -176,7 +176,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bronze_Quadav:
@@ -215,7 +215,7 @@ templates:
           item:   scale_cuisses
       steal: bowl_of_quadav_stew
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Broo:
@@ -367,7 +367,7 @@ templates:
           item:   brass_mittens
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   DaDha_Hundredmask:
@@ -441,7 +441,7 @@ templates:
       steal: gold_beastcoin
       despoil:
         serving_of_herb_crawler_eggs: 0
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
 
   DeVyu_Headhunter:
     id:         1023
@@ -518,7 +518,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
@@ -559,7 +559,7 @@ templates:
           item:   leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   GaBhu_Unvanquished:
@@ -642,7 +642,7 @@ templates:
           item:   chestnut_sabots
       steal: bowl_of_quadav_stew
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   GeDha_Evileye:
@@ -821,7 +821,7 @@ templates:
           item:   leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Iron_Quadav:
@@ -860,7 +860,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Land_Pugil_Beadeaux:
@@ -1041,14 +1041,14 @@ templates:
         - chance: ultra_rare
           item:   mythril_leggings
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Nickel_Quadav_NM:
@@ -1108,7 +1108,7 @@ templates:
           item:   quadav_helm
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Ooze:
@@ -1169,7 +1169,7 @@ templates:
           item:   gold_beastcoin
       steal: thiefs_testimony
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Sapphire_Quadav:
@@ -1218,7 +1218,7 @@ templates:
           item:   moccasins
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Silver_Quadav:
@@ -1256,7 +1256,7 @@ templates:
           item:   brass_leggings
       steal: bowl_of_quadav_stew
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Spinel_Quadav:
@@ -1295,7 +1295,7 @@ templates:
           item:   ebony_sabots
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Steel_Quadav:
@@ -1334,7 +1334,7 @@ templates:
           item:   mythril_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Thunder_Elemental:
@@ -1405,7 +1405,7 @@ templates:
           item:   white_slacks
         - chance: ultra_rare
           item:   moccasins
-      steal: [mythril_beastcoin, hard-boiled_egg] # audit needed
+      steal: [mythril_beastcoin, hard_boiled_egg] # audit needed
       despoil:
         serving_of_herb_crawler_eggs: 0
 
@@ -1477,7 +1477,7 @@ templates:
           item:   chestnut_sabots
       steal: bowl_of_quadav_stew
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   ZoKhu_Blackcloud:

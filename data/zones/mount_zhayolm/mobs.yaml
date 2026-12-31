@@ -754,7 +754,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Monk:
     id:         1949
@@ -785,7 +785,7 @@ templates:
         - chance: rare
           item:   khroma_nugget
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Paladin:
     id:         1950
@@ -812,13 +812,13 @@ templates:
     loot:
       drops:
         - chance: common
-          item:   jadagna_-1
+          item:   jadagna_m1
         - chance: uncommon
-          item:   januwiyah_-1
+          item:   januwiyah_m1
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Puppetmaster:
     id:         1951
@@ -847,11 +847,11 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
         - chance: uncommon
-          one_of: [armor_plate_ii, tension_spring_ii, mana_jammer_ii, loudspeaker_ii, accelerator_ii, mana_tank_ii, stabilizer_ii, auto-repair_kit_ii]
+          one_of: [armor_plate_ii, tension_spring_ii, mana_jammer_ii, loudspeaker_ii, accelerator_ii, mana_tank_ii, stabilizer_ii, auto_repair_kit_ii]
         - chance: rare
           one_of: [flashbulb, scanner, pattern_reader, heatsink, mana_converter, strobe, analyzer, heat_seeker]
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Ranger:
     id:         1952
@@ -881,7 +881,7 @@ templates:
         - chance: rare
           item:   khroma_nugget
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Red_Mage:
     id:         1953
@@ -912,7 +912,7 @@ templates:
         - chance: very_rare
           item:   troll_pauldron
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Hilltroll_Warrior:
     id:         1954
@@ -943,7 +943,7 @@ templates:
         - chance: very_rare
           item:   troll_vambrace
       despoil:
-        jadagna_-1: 0
+        jadagna_m1: 0
 
   Ignamoth:
     id:      5843
@@ -1134,7 +1134,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1315,7 +1315,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0
@@ -1756,7 +1756,7 @@ templates:
         - chance: rare
           item:   sack_of_white_sand
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0

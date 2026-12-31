@@ -995,7 +995,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       steal: antlion_jaw
       despoil:
         scorpion_shell: 0

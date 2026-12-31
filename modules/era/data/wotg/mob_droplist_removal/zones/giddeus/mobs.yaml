@@ -97,7 +97,7 @@ templates:
         - chance: rare
           item:   giddeus_chest_key
         - chance: rare
-          item:   seven-knot_quipu
+          item:   seven_knot_quipu
         - chance: super_rare
           item:   cotton_hachimaki
         - chance: super_rare

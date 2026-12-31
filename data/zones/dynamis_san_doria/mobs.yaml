@@ -909,7 +909,7 @@ templates:
         - chance: uncommon
           item:   forgotten_touch
         - chance: rare
-          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
+          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune_ate]
         - chance: very_rare
           one_of: [mirage_charuqs, etoile_bangles, argute_bracers, commodore_trews, pantin_churidars]
       steal: ordelle_bronzepiece
@@ -1508,7 +1508,7 @@ templates:
         - chance: uncommon
           item:   forgotten_touch
         - chance: rare
-          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
+          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune_ate]
         - chance: very_rare
           one_of: [mirage_charuqs, etoile_bangles, argute_bracers, commodore_trews, pantin_churidars]
       steal: ordelle_bronzepiece
@@ -1581,7 +1581,7 @@ templates:
         - chance: uncommon
           item:   forgotten_touch
         - chance: rare
-          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
+          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune_ate]
         - chance: very_rare
           one_of: [mirage_charuqs, etoile_bangles, argute_bracers, commodore_trews, pantin_churidars]
       steal: ordelle_bronzepiece
@@ -1749,7 +1749,7 @@ templates:
         - chance: uncommon
           item:   forgotten_touch
         - chance: rare
-          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
+          one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune_ate]
         - chance: very_rare
           one_of: [mirage_charuqs, etoile_bangles, argute_bracers, commodore_trews, pantin_churidars]
       steal: ordelle_bronzepiece

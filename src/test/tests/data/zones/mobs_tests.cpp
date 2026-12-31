@@ -21,6 +21,7 @@
 
 // Invariants LoadMOBList relies on, checked against West Ronfaure.
 
+#include "data/enums/item.h"
 #include "data/enums/mob_skill.h"
 #include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_spell_list.h"
@@ -132,12 +133,12 @@ TEST_CASE("mobs: loot is named inline on the template", "[data][mob]")
     const auto& rabbit = templateNamed("Wild_Rabbit");
 
     REQUIRE(rabbit.Loot.Drops.size() == 2);
-    REQUIRE(rabbit.Loot.Drops[0].Item == "slice_of_hare_meat");
+    REQUIRE(rabbit.Loot.Drops[0].Item == xi::Item::SliceOfHareMeat);
     REQUIRE(rabbit.Loot.Drops[0].Chance == 150);
     REQUIRE(rabbit.Loot.Steal.size() == 1);
-    REQUIRE(rabbit.Loot.Steal[0] == "san_dorian_carrot");
+    REQUIRE(rabbit.Loot.Steal[0] == xi::Item::SanDorianCarrot);
     REQUIRE(rabbit.Loot.Despoil.size() == 2);
-    REQUIRE(rabbit.Loot.Despoil[0].first == "rabbit_hide");
+    REQUIRE(rabbit.Loot.Despoil[0].first == xi::Item::RabbitHide);
 }
 
 TEST_CASE("mobs: a roll names one item or a set, never both", "[data][mob]")
@@ -160,7 +161,7 @@ TEST_CASE("mobs: a roll names one item or a set, never both", "[data][mob]")
     {
         if (!roll.OneOf.empty())
         {
-            REQUIRE(roll.Item.empty());
+            REQUIRE(roll.Item == xi::Item::None);
             REQUIRE(roll.OneOf.size() > 1);
         }
     }
@@ -467,7 +468,7 @@ templates:
     loot:
       drops:
         - chance: very_rare
-          item: hare_meat
+          item: slice_of_hare_meat
         - chance: 2.5
           item: rabbit_hide
         - chance: 100
@@ -489,7 +490,7 @@ templates:
     loot:
       drops:
         - chance: 150
-          item: hare_meat
+          item: slice_of_hare_meat
 spawns: {}
 )";
 
@@ -506,11 +507,11 @@ templates:
     loot:
       drops:
         - chance: rare
-          one_of: [hare_meat, rabbit_hide, nothing]
+          one_of: [slice_of_hare_meat, rabbit_hide, none]
         - chance: rare
           one_of:
-            giant_femur: 62.5
-            hare_meat:   37.5
+            giant_femur:        62.5
+            slice_of_hare_meat: 37.5
 spawns: {}
 )";
 
@@ -518,10 +519,10 @@ spawns: {}
     const auto& drops   = records.Templates.at("Forest_Hare").Loot.Drops;
 
     // an even split carries no weights
-    REQUIRE(drops[0].OneOf == std::vector<std::pair<std::string, uint16>>{ { "hare_meat", 1 }, { "rabbit_hide", 1 }, { "nothing", 1 } });
+    REQUIRE(drops[0].OneOf == std::vector<std::pair<xi::Item, uint16>>{ { xi::Item::SliceOfHareMeat, 1 }, { xi::Item::RabbitHide, 1 }, { xi::Item::None, 1 } });
 
     // percentages become basis points, 10000 to the roll
-    REQUIRE(drops[1].OneOf == std::vector<std::pair<std::string, uint16>>{ { "giant_femur", 6250 }, { "hare_meat", 3750 } });
+    REQUIRE(drops[1].OneOf == std::vector<std::pair<xi::Item, uint16>>{ { xi::Item::GiantFemur, 6250 }, { xi::Item::SliceOfHareMeat, 3750 } });
 
     constexpr auto shortOfWhole = R"(
 templates:
@@ -532,8 +533,8 @@ templates:
       drops:
         - chance: rare
           one_of:
-            giant_femur: 60
-            hare_meat:   30
+            giant_femur:        60
+            slice_of_hare_meat: 30
 spawns: {}
 )";
 

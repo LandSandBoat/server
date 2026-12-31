@@ -15996,7 +15996,7 @@ auto CLuaBaseEntity::getWeaponSkillType(uint8 slotID) -> uint8
 /************************************************************************
  *  Function: getWeaponSubSkillType()
  *  Purpose : Returns the integer value of the Weapon's Sub Type
- *  Example : if player:getWeaponSubSkillType(xi.slot.RANGED) == 10 then
+ *  Example : if player:getWeaponSubSkillType(xi.slot.RANGED) == xi.weaponSubSkill.ANIMATOR then
  *  Notes   : Mainly used to differentiate between ammo and ranged equipment
  ************************************************************************/
 
@@ -17131,7 +17131,7 @@ void CLuaBaseEntity::addPetMod(uint16 modID, int16 amount)
         return;
     }
 
-    static_cast<CBattleEntity*>(m_PBaseEntity)->addPetModifier(static_cast<xi::Mod>(modID), PetModType::All, amount);
+    static_cast<CBattleEntity*>(m_PBaseEntity)->addPetModifier(static_cast<xi::Mod>(modID), xi::PetModType::All, amount);
 }
 
 /************************************************************************
@@ -17149,7 +17149,7 @@ void CLuaBaseEntity::setPetMod(uint16 modID, int16 amount)
         return;
     }
 
-    static_cast<CBattleEntity*>(m_PBaseEntity)->setPetModifier(static_cast<xi::Mod>(modID), PetModType::All, amount);
+    static_cast<CBattleEntity*>(m_PBaseEntity)->setPetModifier(static_cast<xi::Mod>(modID), xi::PetModType::All, amount);
 }
 
 /************************************************************************
@@ -17167,7 +17167,7 @@ void CLuaBaseEntity::delPetMod(uint16 modID, int16 amount)
         return;
     }
 
-    static_cast<CBattleEntity*>(m_PBaseEntity)->delPetModifier(static_cast<xi::Mod>(modID), PetModType::All, amount);
+    static_cast<CBattleEntity*>(m_PBaseEntity)->delPetModifier(static_cast<xi::Mod>(modID), xi::PetModType::All, amount);
 }
 
 /************************************************************************

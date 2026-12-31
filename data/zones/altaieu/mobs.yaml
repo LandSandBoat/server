@@ -136,7 +136,7 @@ templates:
         - chance: rare
           item:   euvhi_organ
         - chance: rare
-          item:   high-quality_euvhi_organ
+          item:   high_quality_euvhi_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: rare
@@ -830,7 +830,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_hpemde_organ
+          item:   high_quality_hpemde_organ
         - chance: uncommon
           item:   hpemde_organ
         - chance: very_rare
@@ -868,7 +868,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_hpemde_organ
+          item:   high_quality_hpemde_organ
         - chance: uncommon
           item:   hpemde_organ
         - chance: very_rare
@@ -912,7 +912,7 @@ templates:
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: very_rare
-          item:   high-quality_phuabo_organ
+          item:   high_quality_phuabo_organ
       despoil:
         sample_of_luminian_tissue: 0
         phuabo_organ:              0
@@ -943,7 +943,7 @@ templates:
         - chance: uncommon
           item:   xzomit_organ
         - chance: uncommon
-          item:   high-quality_xzomit_organ
+          item:   high_quality_xzomit_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: very_rare
@@ -979,7 +979,7 @@ templates:
         - chance: uncommon
           item:   xzomit_organ
         - chance: uncommon
-          item:   high-quality_xzomit_organ
+          item:   high_quality_xzomit_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: very_rare
@@ -1847,7 +1847,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   high-quality_hpemde_organ
+          item:   high_quality_hpemde_organ
         - chance: rare
           item:   hpemde_organ
         - chance: very_rare
@@ -1891,7 +1891,7 @@ templates:
         - chance: rare
           item:   phuabo_organ
         - chance: rare
-          item:   high-quality_phuabo_organ
+          item:   high_quality_phuabo_organ
         - chance: very_rare
           item:   sample_of_luminian_tissue
       despoil:
@@ -1922,7 +1922,7 @@ templates:
         - chance: very_rare
           item:   xzomit_organ
         - chance: very_rare
-          item:   high-quality_xzomit_organ
+          item:   high_quality_xzomit_organ
         - chance: very_rare
           item:   sample_of_luminian_tissue
         - chance: very_rare
@@ -1952,7 +1952,7 @@ templates:
         - chance: always
           item:   xzomit_organ
         - chance: uncommon
-          item:   high-quality_xzomit_organ
+          item:   high_quality_xzomit_organ
         - chance: rare
           item:   sample_of_luminian_tissue
         - chance: rare

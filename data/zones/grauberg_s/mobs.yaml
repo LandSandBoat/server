@@ -535,7 +535,7 @@ templates:
           item:   scroll_of_barsleep
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Ancient_Royal_Knight:
@@ -924,7 +924,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: [gold_beastcoin, serving_of_herb_crawler_eggs] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Brasscap:
@@ -1004,7 +1004,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bryher:
@@ -1199,7 +1199,7 @@ templates:
           item:   red_oven_mitt
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Dalzakk:
@@ -2078,7 +2078,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Heliodor_Quadav:
@@ -2111,7 +2111,7 @@ templates:
           item:   scroll_of_blind
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Hill_Crab:
@@ -2741,7 +2741,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Onyx_Quadav_past:
@@ -2775,7 +2775,7 @@ templates:
           item:   red_oven_mitt
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Papako:
@@ -3260,7 +3260,7 @@ templates:
           item:   scroll_of_barsleep
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Sarcopsylla:
@@ -3634,7 +3634,7 @@ templates:
           item:   bottled_pixie
       steal: [gold_beastcoin, shard_of_obsidian] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Simorg:
@@ -3864,7 +3864,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Wandering_Sapling_past:
@@ -4059,7 +4059,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
 spawns:

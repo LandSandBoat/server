@@ -1388,11 +1388,11 @@ templates:
         - chance: very_rare
           item:   bottled_pixie
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: gold_beastcoin
       despoil:
         loaf_of_goblin_bread:      0
@@ -2308,9 +2308,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -2346,9 +2346,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -2384,9 +2384,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -3338,7 +3338,7 @@ templates:
         - chance: rare
           item:   lycopodium_flower
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Titania:
@@ -4048,9 +4048,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -4086,9 +4086,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -4124,9 +4124,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5

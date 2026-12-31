@@ -198,7 +198,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bronze_Quadav:
@@ -226,7 +226,7 @@ templates:
     loot:
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Chuglix_Berrypaws:
@@ -306,7 +306,7 @@ templates:
     loot:
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Death_Wasp:
@@ -582,7 +582,7 @@ templates:
           item:   scroll_of_deodorize
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Goblin_Digger_far:
@@ -1176,7 +1176,7 @@ templates:
           one_of: [quadav_fetich_arms, quadav_fetich_legs, quadav_fetich_head, quadav_fetich_torso]
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Poison_Leech:
@@ -1333,7 +1333,7 @@ templates:
     loot:
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Simurgh:
@@ -1640,9 +1640,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -1678,9 +1678,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -1716,9 +1716,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -1923,9 +1923,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -1961,9 +1961,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -1999,9 +1999,9 @@ templates:
             square_of_raxa:           2.5
             vile_elixir:              2.5
             ram_skin:                   2
-            hi-reraiser:                1
+            hi_reraiser:                1
             square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
+            vile_elixir_p1:             1
             chunk_of_dark_ore:        0.5
             chunk_of_earth_ore:       0.5
             chunk_of_fire_ore:        0.5
@@ -2042,7 +2042,7 @@ templates:
     loot:
       steal: silver_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
 spawns:

@@ -1,0 +1,92 @@
+# Reverts items to their pre-Abyssea values.
+
+items:
+  # Moogle Cap and Nomad Cap keep their original 3 day cooldown.
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(05/09/2011)
+  moogle_cap:
+    usable:
+      recast_time: 259200
+
+  nomad_cap:
+    usable:
+      recast_time: 259200
+
+  # Pet Food Biscuits have no level requirement.
+  # Source: https://www.bg-wiki.com/ffxi/Version_Update_(09/08/2010)
+  pet_food_alpha_biscuit:
+    equipment:
+      level: 0
+
+  pet_food_beta_biscuit:
+    equipment:
+      level: 0
+
+  pet_food_gamma_biscuit:
+    equipment:
+      level: 0
+
+  pet_food_delta_biscuit:
+    equipment:
+      level: 0
+
+  pet_food_epsilon_biscuit:
+    equipment:
+      level: 0
+
+  pet_food_zeta_biscuit:
+    equipment:
+      level: 0
+
+  # Attachment equip costs for the WoTG era.
+  # Source: https://wiki.ffo.jp/html/25853.html, https://wiki.ffo.jp/html/37589.html
+  tension_spring_attachment:
+    puppet:
+      elements: {fire: 2}
+
+  tension_spring_ii_attachment:
+    puppet:
+      elements: {fire: 3}
+
+  reactive_shield_attachment:
+    puppet:
+      elements: {fire: 2}
+
+  loudspeaker_attachment:
+    puppet:
+      elements: {ice: 2}
+
+  loudspeaker_ii_attachment:
+    puppet:
+      elements: {ice: 3}
+
+  tactical_processor_attachment:
+    puppet:
+      elements: {ice: 2}
+
+  tranquilizer_attachment:
+    puppet:
+      elements: {ice: 2}
+
+  tranquilizer_ii_attachment:
+    puppet:
+      elements: {ice: 3}
+
+  scope_attachment:
+    puppet:
+      elements: {wind: 2}
+
+  schurzen_attachment:
+    puppet:
+      elements: {earth: 2}
+
+  volt_gun_attachment:
+    puppet:
+      elements: {thunder: 2}
+
+  stabilizer_attachment:
+    puppet:
+      elements: {thunder: 2}
+
+  stabilizer_ii_attachment:
+    puppet:
+      elements: {thunder: 3}

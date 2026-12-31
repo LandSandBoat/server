@@ -1800,7 +1800,7 @@ templates:
         - chance: rare
           item:   lycopodium_flower
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Maat_campaign:

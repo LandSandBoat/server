@@ -67,7 +67,7 @@ templates:
         - chance: uncommon
           item:   forgotten_step
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
 
   Avatar_Icon:
     id:         294
@@ -176,7 +176,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: common
           item:   forgotten_step
         - chance: very_rare
@@ -222,7 +222,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: rare
           item:   forgotten_step
         - chance: very_rare
@@ -269,7 +269,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: rare
           item:   forgotten_step
         - chance: very_rare
@@ -371,7 +371,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: common
           item:   forgotten_step
         - chance: very_rare
@@ -418,7 +418,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: common
           item:   forgotten_step
         - chance: very_rare
@@ -491,7 +491,7 @@ templates:
         - chance: rare
           item:   forgotten_step
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
 
   Vanguard_Assassin:
     id:         4137
@@ -2570,7 +2570,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: rare
           item:   forgotten_step
         - chance: very_rare
@@ -2617,7 +2617,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: rare
           item:   forgotten_step
         - chance: very_rare
@@ -2665,7 +2665,7 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: very_rare
-          item:   lungo-nango_jadeshell
+          item:   lungo_nango_jadeshell
         - chance: common
           item:   forgotten_step
         - chance: very_rare

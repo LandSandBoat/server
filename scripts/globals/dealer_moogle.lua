@@ -27,9 +27,9 @@ local kuponLookup =
     [xi.item.MOG_KUPON_W_E85    ] = { xi.keyItem.MOG_KUPON_W_E85,     6 },
     [xi.item.MOG_KUPON_A_RJOB   ] = { xi.keyItem.MOG_KUPON_A_RJOB,    7 },
     [xi.item.MOG_KUPON_W_R90    ] = { xi.keyItem.MOG_KUPON_W_R90,     8 },
-    [xi.item.MOG_KUPON_W_M90    ] = { xi.keyItem.MOG_KUPON_W_M90,     9 },
+    [xi.item.MOG_KUPON_W_MY90   ] = { xi.keyItem.MOG_KUPON_W_M90,     9 },
     [xi.item.MOG_KUPON_W_E90    ] = { xi.keyItem.MOG_KUPON_W_E90,    10 },
-    [xi.item.MOG_KUPON_A_E2     ] = { xi.keyItem.MOG_KUPON_A_E2,     11 },
+    [xi.item.MOG_KUPON_A_EP2    ] = { xi.keyItem.MOG_KUPON_A_E2,     11 },
     [xi.item.MOG_KUPON_I_SEAL   ] = { xi.keyItem.MOG_KUPON_I_SEAL,   12 },
     [xi.item.MOG_KUPON_A_DEII   ] = { xi.keyItem.MOG_KUPON_A_DEII,   13 },
     [xi.item.MOG_KUPON_A_DE     ] = { xi.keyItem.MOG_KUPON_A_DE,     14 },
@@ -155,7 +155,7 @@ local itemListTable =
     [4] =
     {
         xi.item.HACHIRYU_HARAMAKI,
-        xi.item.NANATSUSAYA,
+        xi.item.NANATSUSAYANOTACHI,
         xi.item.DORJE,
         xi.item.SHENLONGS_BAGHNAKHS,
     },
@@ -243,26 +243,26 @@ local itemListTable =
     -- Kupon W-M90: Lv90 Mythic Weapons (MOG_KUPON_W_M90 = 3439)
     [9] =
     {
-        { xi.item.CONQUEROR_90,        { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.GLANZFAUST_90,       { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.YAGRUSH_90,          { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.LAEVATEINN_90,       { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.MURGLEIS_90,         { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.VAJRA_90,            { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.BURTGANG_90,         { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.LIBERATOR_90,        { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.AYMUR_90,            { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.CARNWENHAN_90,       { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.GASTRAPHETES_90,     { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.KOGARASUMARU_90,     { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.NAGI_90,             { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.RYUNOHIGE_90,        { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.NIRVANA_90,          { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.TIZONA_90,           { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.DEATH_PENALTY_90,    { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.KENKONKEN_90,        { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.TERPSICHORE_90,      { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
-        { xi.item.TUPSIMATI_90,        { xi.item.MULCIBARS_SCORIA, 3 }, { xi.item.BEITETSU, 300 } },
+        { xi.item.CONQUEROR_90,        { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.GLANZFAUST_90,       { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.YAGRUSH_90,          { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.LAEVATEINN_90,       { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.MURGLEIS_90,         { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.VAJRA_90,            { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.BURTGANG_90,         { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.LIBERATOR_90,        { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.AYMUR_90,            { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.CARNWENHAN_90,       { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.GASTRAPHETES_90,     { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.KOGARASUMARU_90,     { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.NAGI_90,             { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.RYUNOHIGE_90,        { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.NIRVANA_90,          { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.TIZONA_90,           { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.DEATH_PENALTY_90,    { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.KENKONKEN_90,        { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.TERPSICHORE_90,      { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { xi.item.TUPSIMATI_90,        { xi.item.CHUNK_OF_MULCIBARS_SCORIA, 3 }, { xi.item.CHUNK_OF_BEITETSU, 300 } },
     },
 
     -- Kupon W-E90: Lv90 Empyrean Weapons (MOG_KUPON_W_E90 = 3440)
@@ -471,7 +471,7 @@ local itemListTable =
     [21] =
     {
         xi.item.DUMUZIS,
-        xi.item.KHANDORMA,
+        xi.item.KHANDROMA,
         xi.item.BRUNELLO,
         xi.item.XIPHIAS,
         xi.item.SACRIPANTE,
@@ -630,7 +630,7 @@ local itemListTable =
             xi.item.COPY_OF_MIKHES_NOTE,
             xi.item.COPY_OF_SONIAS_DIARY,
             xi.item.COPY_OF_THE_SUCCESSOR,
-            xi.item.COPY_OF_KATETORAS_JOURNAL,
+            xi.item.COPY_OF_KAGETORAS_JOURNAL,
         },
         -- Magic
         {
@@ -654,9 +654,9 @@ local itemListTable =
     -- Kupon I-RME: RME Upgrade Materials x300 (MOG_KUPON_I_RME = 8738)
     [27] =
     {
-        { { xi.item.PLUTON,           300 } },
-        { { xi.item.BEITETSU,         300 } },
-        { { xi.item.RIFTBORN_BOULDER, 300 } },
+        { { xi.item.PLUTON,            300 } },
+        { { xi.item.CHUNK_OF_BEITETSU, 300 } },
+        { { xi.item.RIFTBORN_BOULDER,  300 } },
     },
 
     -- 28: blank menu
@@ -1236,7 +1236,7 @@ local itemListTable =
             xi.item.ESCHITE_GAUNTLETS,
             xi.item.PSYCLOTH_MANILLAS,
             xi.item.RAWHIDE_GLOVES,
-            xi.item.DESPAIR_FINGER_GLOVES,
+            xi.item.DESPAIR_FINGER_GAUNTLETS,
             xi.item.VANYA_CUFFS,
             xi.item.PURSUERS_CUFFS,
             xi.item.SHRIEKERS_CUFFS,
@@ -1555,7 +1555,7 @@ local itemListTable =
             xi.item.ESCHITE_GAUNTLETS,
             xi.item.PSYCLOTH_MANILLAS,
             xi.item.RAWHIDE_GLOVES,
-            xi.item.DESPAIR_FINGER_GLOVES,
+            xi.item.DESPAIR_FINGER_GAUNTLETS,
             xi.item.VANYA_CUFFS,
             xi.item.PURSUERS_CUFFS,
             xi.item.SHRIEKERS_CUFFS,
@@ -1734,7 +1734,7 @@ local itemListTable =
             xi.item.VANYA_CUFFS,
             xi.item.ESCHITE_GAUNTLETS,
             xi.item.PSYCLOTH_MANILLAS,
-            xi.item.DESPAIR_FINGER_GLOVES,
+            xi.item.DESPAIR_FINGER_GAUNTLETS,
             xi.item.PURSUERS_CUFFS,
             xi.item.RAWHIDE_GLOVES,
             xi.item.NAGA_TEKKO,
@@ -2965,7 +2965,7 @@ local itemListTable =
             xi.item.ESCHITE_GAUNTLETS,
             xi.item.PSYCLOTH_MANILLAS,
             xi.item.RAWHIDE_GLOVES,
-            xi.item.DESPAIR_FINGER_GLOVES,
+            xi.item.DESPAIR_FINGER_GAUNTLETS,
             xi.item.VANYA_CUFFS,
             xi.item.PURSUERS_CUFFS,
             xi.item.SHRIEKERS_CUFFS,
@@ -3118,7 +3118,7 @@ local itemListTable =
         xi.item.ASHERA_HARNESS,
         xi.item.SHAMASH_ROBE,
         xi.item.UDUG_JACKET,
-        xi.item.NISHROCH_JERKIN,
+        xi.item.NISROCH_JERKIN,
     },
 
     -- Kupon I-AF119: Scale needed for the Reforged Artifact Armor +3 process (MOG_KUPON_I_AF119 = 9170)

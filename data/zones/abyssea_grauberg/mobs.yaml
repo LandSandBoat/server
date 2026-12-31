@@ -609,7 +609,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_wivre_hide
+          item:   high_quality_wivre_hide
         - chance: rare
           item:   wivre_horn
         - chance: common
@@ -646,7 +646,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0
@@ -845,7 +845,7 @@ templates:
         - chance: very_common
           item:   jaculus_wing
         - chance: common
-          item:   asa-arashi
+          item:   asa_arashi
         - chance: uncommon
           item:   lancers_earring
         - chance: uncommon
@@ -1135,7 +1135,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_pugil_scale
+          item:   high_quality_pugil_scale
         - chance: common
           item:   handful_of_pugil_scales
       despoil:

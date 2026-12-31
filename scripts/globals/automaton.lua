@@ -408,8 +408,8 @@ end
 -----------------------------------
 local function hasAnimatorEquipped(player)
     if
-        player:getWeaponSubSkillType(xi.slot.RANGED) == 10 or
-        player:getWeaponSubSkillType(xi.slot.RANGED) == 11
+        player:getWeaponSubSkillType(xi.slot.RANGED) == xi.weaponSubSkill.ANIMATOR or
+        player:getWeaponSubSkillType(xi.slot.RANGED) == xi.weaponSubSkill.ANIMATOR_II
     then
         return true
     end

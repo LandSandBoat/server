@@ -499,11 +499,11 @@ templates:
         - chance: rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: mythril_beastcoin
       despoil:
         loaf_of_goblin_bread:      0
@@ -950,7 +950,7 @@ templates:
         - chance: always
           item:   ose_whisker
         - chance: very_common
-          item:   high-quality_coeurl_hide
+          item:   high_quality_coeurl_hide
         - chance: very_common
           item:   slice_of_coeurl_meat
         - chance: common
@@ -1074,7 +1074,7 @@ templates:
         - chance: rare
           item:   coeurl_whisker
         - chance: uncommon
-          item:   high-quality_coeurl_hide
+          item:   high_quality_coeurl_hide
       steal: coeurl_whisker
       despoil:
         coeurl_hide:          0

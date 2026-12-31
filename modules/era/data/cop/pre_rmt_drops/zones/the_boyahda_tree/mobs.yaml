@@ -13,6 +13,6 @@ templates:
         - chance: always
           one_of:
             fransisca: 90
-            nothing:   10
+            none:      10
         - chance: very_rare
           item:   square_of_damascene_cloth

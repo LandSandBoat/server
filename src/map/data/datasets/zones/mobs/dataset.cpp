@@ -23,6 +23,7 @@
 #include "data/datasets/zones/mobs/yaml.h"
 #include "data/shared_types/mob_spells/yaml.h"
 #include "data/shared_types/position.h"
+#include "data/yaml/enum_keyed_map.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/read.h"
 
@@ -46,10 +47,10 @@ namespace xi::data::datasets::zones::mobs
 namespace
 {
 
-auto convertWeights(const std::optional<std::map<std::string, uint16>>& source)
-    -> std::vector<std::pair<std::string, uint16>>
+auto convertWeights(const std::optional<yaml::EnumKeyedMap<xi::Item, uint16>>& source)
+    -> std::vector<std::pair<xi::Item, uint16>>
 {
-    std::vector<std::pair<std::string, uint16>> entries;
+    std::vector<std::pair<xi::Item, uint16>> entries;
     if (!source)
     {
         return entries;
@@ -58,22 +59,22 @@ auto convertWeights(const std::optional<std::map<std::string, uint16>>& source)
     entries.reserve(source->size());
     for (const auto& [name, weight] : *source)
     {
-        entries.emplace_back(name, weight);
+        entries.emplace_back(EnumTraits<xi::Item>::fromName(name), weight);
     }
     return entries;
 }
 
 // Shares are basis points, so a whole roll is 10000 and a percentage keeps two decimals.
 auto convertOneOf(const std::optional<wire::OneOf>& source, const std::string_view key)
-    -> std::vector<std::pair<std::string, uint16>>
+    -> std::vector<std::pair<xi::Item, uint16>>
 {
-    std::vector<std::pair<std::string, uint16>> members;
+    std::vector<std::pair<xi::Item, uint16>> members;
     if (!source)
     {
         return members;
     }
 
-    if (const auto* even = std::get_if<std::vector<std::string>>(&*source))
+    if (const auto* even = std::get_if<std::vector<yaml::EnumToken<xi::Item>>>(&*source))
     {
         if (even->empty())
         {
@@ -81,14 +82,14 @@ auto convertOneOf(const std::optional<wire::OneOf>& source, const std::string_vi
         }
 
         members.reserve(even->size());
-        for (const auto& name : *even)
+        for (const auto& item : *even)
         {
-            members.emplace_back(name, uint16{ 1 });
+            members.emplace_back(yaml::resolveEnum(item), uint16{ 1 });
         }
         return members;
     }
 
-    const auto& shares = std::get<std::map<std::string, double>>(*source);
+    const auto& shares = std::get<yaml::EnumKeyedMap<xi::Item, double>>(*source);
 
     uint32 total = 0;
     members.reserve(shares.size());
@@ -101,7 +102,7 @@ auto convertOneOf(const std::optional<wire::OneOf>& source, const std::string_vi
 
         const auto basisPoints = static_cast<uint16>(std::lround(percent * 100.0));
         total += basisPoints;
-        members.emplace_back(name, basisPoints);
+        members.emplace_back(EnumTraits<xi::Item>::fromName(name), basisPoints);
     }
 
     if (total != 10000)
@@ -125,6 +126,26 @@ auto convertNames(const std::optional<wire::Names>& source) -> std::vector<std::
     }
 
     return std::get<std::vector<std::string>>(*source);
+}
+
+auto convertSteal(const std::optional<wire::Steal>& source) -> std::vector<xi::Item>
+{
+    if (!source)
+    {
+        return {};
+    }
+
+    if (const auto* one = std::get_if<yaml::EnumToken<xi::Item>>(&*source))
+    {
+        return { yaml::resolveEnum(*one) };
+    }
+
+    std::vector<xi::Item> items;
+    for (const auto& item : std::get<std::vector<yaml::EnumToken<xi::Item>>>(*source))
+    {
+        items.emplace_back(yaml::resolveEnum(item));
+    }
+    return items;
 }
 
 // A name resolves straight to its per-mille rate. A percentage is the only form needing conversion.
@@ -164,13 +185,13 @@ auto convertLoot(const std::optional<wire::Loot>& source, const std::string_view
 
             loot.Drops.emplace_back(LootRollData{
                 .Chance = perMille(roll.chance, key),
-                .Item   = roll.item.value_or(std::string{}),
+                .Item   = yaml::resolveEnum(roll.item),
                 .OneOf  = convertOneOf(roll.one_of, key),
             });
         }
     }
 
-    loot.Steal   = convertNames(source->steal);
+    loot.Steal   = convertSteal(source->steal);
     loot.Despoil = convertWeights(source->despoil);
     return loot;
 }

@@ -23,7 +23,7 @@
 
 CItemPuppet::CItemPuppet(uint16 id)
 : CItem(id)
-, m_equipSlot(0)
+, m_equipSlot(xi::PuppetSlot::None)
 , m_elementSlots(0)
 {
     setType(ITEM_PUPPET);
@@ -33,12 +33,12 @@ CItemPuppet::~CItemPuppet() = default;
 
 CItemPuppet::CItemPuppet(const CItemPuppet& other) = default;
 
-auto CItemPuppet::getEquipSlot() const -> uint8
+auto CItemPuppet::getEquipSlot() const -> xi::PuppetSlot
 {
     return m_equipSlot;
 }
 
-void CItemPuppet::setEquipSlot(uint32 slot)
+void CItemPuppet::setEquipSlot(xi::PuppetSlot slot)
 {
     m_equipSlot = slot;
 }

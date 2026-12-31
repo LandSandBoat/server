@@ -115,7 +115,7 @@ templates:
         - chance: common
           item:   demon_skull
         - chance: common
-          item:   scroll_of_absorb-dex
+          item:   scroll_of_absorb_dex
       despoil:
         demon_horn:  0
         demon_skull: 0
@@ -187,11 +187,11 @@ templates:
         - chance: rare
           item:   zvahl_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       despoil:
         demon_horn:  0
         demon_skull: 0
@@ -364,7 +364,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Emerald_Quadav:
@@ -404,7 +404,7 @@ templates:
       steal: mythril_beastcoin
       despoil:
         serving_of_herb_crawler_eggs: 0
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
 
   Evil_Eye:
     id:         1264
@@ -625,11 +625,11 @@ templates:
         - chance: rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: mythril_beastcoin
       despoil:
         loaf_of_goblin_bread:      0
@@ -768,7 +768,7 @@ templates:
           item:   leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Iron_Quadav:
@@ -807,7 +807,7 @@ templates:
           item:   plate_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Morbid_Eye:
@@ -882,14 +882,14 @@ templates:
         - chance: ultra_rare
           item:   mythril_leggings
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Orcish_Bowshooter:
@@ -1185,11 +1185,11 @@ templates:
         - chance: rare
           item:   zvahl_chest_key
         - chance: rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: rare
           item:   scroll_of_stun
         - chance: ultra_rare
@@ -1240,7 +1240,7 @@ templates:
           item:   ebony_sabots
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Steel_Quadav:
@@ -1281,7 +1281,7 @@ templates:
           item:   mythril_leggings
       steal: mythril_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Topaz_Quadav:
@@ -1322,7 +1322,7 @@ templates:
           item:   white_slacks
         - chance: ultra_rare
           item:   moccasins
-      steal: [mythril_beastcoin, hard-boiled_egg] # audit needed
+      steal: [mythril_beastcoin, hard_boiled_egg] # audit needed
       despoil:
         serving_of_herb_crawler_eggs: 0
 

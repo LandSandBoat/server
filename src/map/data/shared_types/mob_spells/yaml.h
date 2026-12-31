@@ -24,11 +24,11 @@
 #include "common/cbasetypes.h"
 #include "data/enums/spell.h"
 #include "data/shared_types/mob_spells/dataset.h"
+#include "data/yaml/enum_keyed_map.h"
 #include "data/yaml/enum_token.h"
 
 #include <glaze/glaze.hpp>
 
-#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -45,7 +45,7 @@ struct MobSpellLevels
 };
 
 // A plain list when no spell has level limits, otherwise a map of spell to levels.
-using MobSpells = std::variant<std::vector<yaml::EnumToken<xi::Spell>>, std::map<std::string, MobSpellLevels>>;
+using MobSpells = std::variant<std::vector<yaml::EnumToken<xi::Spell>>, yaml::EnumKeyedMap<xi::Spell, MobSpellLevels>>;
 
 // Sorted by min level, then spell.
 auto toMobSpells(const MobSpells& source, std::string_view owner) -> std::vector<MobSpellData>;

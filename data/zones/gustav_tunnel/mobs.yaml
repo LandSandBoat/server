@@ -61,7 +61,7 @@ templates:
         - chance: uncommon
           item:   scorpion_shell
         - chance: very_rare
-          item:   high-quality_scorpion_shell
+          item:   high_quality_scorpion_shell
       despoil:
         scorpion_shell: 0
         scorpion_claw:  0
@@ -711,11 +711,11 @@ templates:
         - chance: rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
       steal: mythril_beastcoin
       despoil:
         loaf_of_goblin_bread:      0
@@ -1237,7 +1237,7 @@ templates:
         - chance: uncommon
           item:   crab_shell
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       despoil:
         slice_of_land_crab_meat: 0
         crab_shell:              0

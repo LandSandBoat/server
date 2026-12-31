@@ -22,15 +22,9 @@
 #pragma once
 
 #include "common/cbasetypes.h"
+#include "data/enums/puppet_slot.h"
 
 #include "item.h"
-
-enum ITEM_PUPPET_EQUIPSLOT
-{
-    ITEM_PUPPET_HEAD       = 1,
-    ITEM_PUPPET_FRAME      = 2,
-    ITEM_PUPPET_ATTACHMENT = 3
-};
 
 class CItemPuppet : public CItem
 {
@@ -43,12 +37,12 @@ public:
     auto operator=(CItemPuppet&&) -> CItemPuppet&      = delete;
     ~CItemPuppet() override;
 
-    auto getEquipSlot() const -> uint8;
-    void setEquipSlot(uint32 slot);
+    auto getEquipSlot() const -> xi::PuppetSlot;
+    void setEquipSlot(xi::PuppetSlot slot);
     auto getElementSlots() const -> uint32;
     void setElementSlots(uint32 slots);
 
 private:
-    uint8  m_equipSlot;
-    uint32 m_elementSlots;
+    xi::PuppetSlot m_equipSlot;
+    uint32         m_elementSlots;
 };

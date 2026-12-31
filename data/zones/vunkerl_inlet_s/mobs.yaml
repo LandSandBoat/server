@@ -1955,7 +1955,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   creve-coeur
+          item:   creve_coeur
 
   Kagetora:
     id:         2179

@@ -359,7 +359,7 @@ templates:
         - chance: always
           item:   nemains_crown
         - chance: 3
-          item:   hikazu_hara-ate
+          item:   hikazu_hara_ate
 
   Deadpan_Devilet:
     id:         933
@@ -784,9 +784,9 @@ templates:
         - chance: common
           item:   linen_coin_purse
         - chance: always
-          one_of: [bodbs_cuffs, freyrs_jerkin, eas_brais, freyrs_mask, tsukikazu_sune-ate, phoboss_gauntlets]
+          one_of: [bodbs_cuffs, freyrs_jerkin, eas_brais, freyrs_mask, tsukikazu_sune_ate, phoboss_gauntlets]
         - chance: always
-          one_of: [bodbs_cuffs, freyrs_jerkin, eas_brais, freyrs_mask, tsukikazu_sune-ate, phoboss_gauntlets]
+          one_of: [bodbs_cuffs, freyrs_jerkin, eas_brais, freyrs_mask, tsukikazu_sune_ate, phoboss_gauntlets]
 
   Long-Armed_Chariot_2:
     id:           2431

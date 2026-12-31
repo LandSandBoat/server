@@ -69,7 +69,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Diamond:
     id:      1029
@@ -104,7 +104,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Heart:
     id:      1030
@@ -139,7 +139,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Letum:
     id:         6050
@@ -181,7 +181,7 @@ templates:
         - chance: uncommon
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Nox:
     id:         6051
@@ -222,7 +222,7 @@ templates:
         - chance: uncommon
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Somnus:
     id:         6052
@@ -264,7 +264,7 @@ templates:
         - chance: uncommon
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Spade:
     id:      1031
@@ -297,7 +297,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diabolos_Umbra:
     id:         4091
@@ -339,7 +339,7 @@ templates:
         - chance: uncommon
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Diaboloss_Shard:
     id:      1032
@@ -1803,9 +1803,9 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_cuisses_-1, melee_hose_-1, clerics_pantaloons_-1, sorcerers_tonban_-1, duelists_tights_-1, assassins_culotte_-1, valor_breeches_-1, abyss_flanchard_-1, monster_trousers_-1, bards_cannions_-1, scouts_braccae_-1, saotome_haidate_-1, koga_hakama_-1, wyrm_brais_-1, summoners_spats_-1]
+          one_of: [warriors_cuisses_m1, melee_hose_m1, clerics_pantaloons_m1, sorcerers_tonban_m1, duelists_tights_m1, assassins_culotte_m1, valor_breeches_m1, abyss_flanchard_m1, monster_trousers_m1, bards_cannions_m1, scouts_braccae_m1, saotome_haidate_m1, koga_hakama_m1, wyrm_brais_m1, summoners_spats_m1]
         - chance: very_rare
-          one_of: [mirage_shalwar_-1, commodore_trews_-1, pantin_churidars_-1, etoile_tights_-1, argute_pants_-1]
+          one_of: [mirage_shalwar_m1, commodore_trews_m1, pantin_churidars_m1, etoile_tights_m1, argute_pants_m1]
       steal: one_byne_bill
 
   Nightmare_Cluster:
@@ -1846,9 +1846,9 @@ templates:
         - chance: uncommon
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_lorica_-1, melee_cyclas_-1, clerics_bliaut_-1, sorcerers_coat_-1, duelists_tabard_-1, assassins_vest_-1, valor_surcoat_-1, abyss_cuirass_-1, monster_jackcoat_-1, bards_justaucorps_-1, scouts_jerkin_-1, saotome_domaru_-1, koga_chainmail_-1, wyrm_mail_-1, summoners_doublet_-1]
+          one_of: [warriors_lorica_m1, melee_cyclas_m1, clerics_bliaut_m1, sorcerers_coat_m1, duelists_tabard_m1, assassins_vest_m1, valor_surcoat_m1, abyss_cuirass_m1, monster_jackcoat_m1, bards_justaucorps_m1, scouts_jerkin_m1, saotome_domaru_m1, koga_chainmail_m1, wyrm_mail_m1, summoners_doublet_m1]
         - chance: very_rare
-          one_of: [mirage_jubbah_-1, commodore_frac_-1, pantin_tobe_-1, etoile_casaque_-1, argute_gown_-1]
+          one_of: [mirage_jubbah_m1, commodore_frac_m1, pantin_tobe_m1, etoile_casaque_m1, argute_gown_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Hornet:
@@ -1887,9 +1887,9 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_cuisses_-1, melee_hose_-1, clerics_pantaloons_-1, sorcerers_tonban_-1, duelists_tights_-1, assassins_culotte_-1, valor_breeches_-1, abyss_flanchard_-1, monster_trousers_-1, bards_cannions_-1, scouts_braccae_-1, saotome_haidate_-1, koga_hakama_-1, wyrm_brais_-1, summoners_spats_-1]
+          one_of: [warriors_cuisses_m1, melee_hose_m1, clerics_pantaloons_m1, sorcerers_tonban_m1, duelists_tights_m1, assassins_culotte_m1, valor_breeches_m1, abyss_flanchard_m1, monster_trousers_m1, bards_cannions_m1, scouts_braccae_m1, saotome_haidate_m1, koga_hakama_m1, wyrm_brais_m1, summoners_spats_m1]
         - chance: very_rare
-          one_of: [mirage_shalwar_-1, commodore_trews_-1, pantin_churidars_-1, etoile_tights_-1, argute_pants_-1]
+          one_of: [mirage_shalwar_m1, commodore_trews_m1, pantin_churidars_m1, etoile_tights_m1, argute_pants_m1]
       steal: one_byne_bill
 
   Nightmare_Leech:
@@ -1929,9 +1929,9 @@ templates:
         - chance: uncommon
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_lorica_-1, melee_cyclas_-1, clerics_bliaut_-1, sorcerers_coat_-1, duelists_tabard_-1, assassins_vest_-1, valor_surcoat_-1, abyss_cuirass_-1, monster_jackcoat_-1, bards_justaucorps_-1, scouts_jerkin_-1, saotome_domaru_-1, koga_chainmail_-1, wyrm_mail_-1, summoners_doublet_-1]
+          one_of: [warriors_lorica_m1, melee_cyclas_m1, clerics_bliaut_m1, sorcerers_coat_m1, duelists_tabard_m1, assassins_vest_m1, valor_surcoat_m1, abyss_cuirass_m1, monster_jackcoat_m1, bards_justaucorps_m1, scouts_jerkin_m1, saotome_domaru_m1, koga_chainmail_m1, wyrm_mail_m1, summoners_doublet_m1]
         - chance: very_rare
-          one_of: [mirage_jubbah_-1, commodore_frac_-1, pantin_tobe_-1, etoile_casaque_-1, argute_gown_-1]
+          one_of: [mirage_jubbah_m1, commodore_frac_m1, pantin_tobe_m1, etoile_casaque_m1, argute_gown_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Makara:
@@ -1969,9 +1969,9 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_cuisses_-1, melee_hose_-1, clerics_pantaloons_-1, sorcerers_tonban_-1, duelists_tights_-1, assassins_culotte_-1, valor_breeches_-1, abyss_flanchard_-1, monster_trousers_-1, bards_cannions_-1, scouts_braccae_-1, saotome_haidate_-1, koga_hakama_-1, wyrm_brais_-1, summoners_spats_-1]
+          one_of: [warriors_cuisses_m1, melee_hose_m1, clerics_pantaloons_m1, sorcerers_tonban_m1, duelists_tights_m1, assassins_culotte_m1, valor_breeches_m1, abyss_flanchard_m1, monster_trousers_m1, bards_cannions_m1, scouts_braccae_m1, saotome_haidate_m1, koga_hakama_m1, wyrm_brais_m1, summoners_spats_m1]
         - chance: very_rare
-          one_of: [mirage_shalwar_-1, commodore_trews_-1, pantin_churidars_-1, etoile_tights_-1, argute_pants_-1]
+          one_of: [mirage_shalwar_m1, commodore_trews_m1, pantin_churidars_m1, etoile_tights_m1, argute_pants_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Taurus:
@@ -2057,9 +2057,9 @@ templates:
         - chance: very_rare
           one_of: [forgotten_thought, forgotten_hope]
         - chance: rare
-          one_of: [warriors_cuisses_-1, melee_hose_-1, clerics_pantaloons_-1, sorcerers_tonban_-1, duelists_tights_-1, assassins_culotte_-1, valor_breeches_-1, abyss_flanchard_-1, monster_trousers_-1, bards_cannions_-1, scouts_braccae_-1, saotome_haidate_-1, koga_hakama_-1, wyrm_brais_-1, summoners_spats_-1]
+          one_of: [warriors_cuisses_m1, melee_hose_m1, clerics_pantaloons_m1, sorcerers_tonban_m1, duelists_tights_m1, assassins_culotte_m1, valor_breeches_m1, abyss_flanchard_m1, monster_trousers_m1, bards_cannions_m1, scouts_braccae_m1, saotome_haidate_m1, koga_hakama_m1, wyrm_brais_m1, summoners_spats_m1]
         - chance: very_rare
-          one_of: [mirage_shalwar_-1, commodore_trews_-1, pantin_churidars_-1, etoile_tights_-1, argute_pants_-1]
+          one_of: [mirage_shalwar_m1, commodore_trews_m1, pantin_churidars_m1, etoile_tights_m1, argute_pants_m1]
       steal: tukuku_whiteshell
 
   Prototype_Eye:

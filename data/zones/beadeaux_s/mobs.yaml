@@ -281,7 +281,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Alfons:
@@ -386,7 +386,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Ancient_Royal_Knight:
@@ -579,7 +579,7 @@ templates:
         - chance: super_rare
           item:   scroll_of_flood
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bartholomaus:
@@ -898,7 +898,7 @@ templates:
         - chance: rare
           item:   jar_of_peiste_pellets
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Chigoe_past:
@@ -1268,7 +1268,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Dusk_Raider:
@@ -1538,7 +1538,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Field_Woundpatcher:
@@ -1919,7 +1919,7 @@ templates:
           item:   shard_of_obsidian
       steal: platinum_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   GuDho_Staggershell:
@@ -1990,7 +1990,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Jajaro:
@@ -2270,7 +2270,7 @@ templates:
         - chance: rare
           item:   bottled_pixie
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Maximilian:
@@ -2329,7 +2329,7 @@ templates:
         - chance: very_rare
           item:   jar_of_peiste_pellets
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Momowa:
@@ -2621,7 +2621,7 @@ templates:
           item:   shard_of_obsidian
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Popochu:
@@ -3114,7 +3114,7 @@ templates:
           item:   shard_of_obsidian
       steal: [platinum_beastcoin, shard_of_obsidian] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Steel_Quadav_BS:
@@ -3147,7 +3147,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Thunder_Elemental:
@@ -3323,7 +3323,7 @@ templates:
           item:   shard_of_obsidian
       steal: platinum_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Vhuud_Vanguard:

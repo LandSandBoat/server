@@ -391,11 +391,11 @@ templates:
         - chance: rare
           item:   garlaige_key
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: super_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: super_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -424,11 +424,11 @@ templates:
         - chance: rare
           item:   garlaige_key
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: super_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: super_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -518,11 +518,11 @@ templates:
         - chance: rare
           item:   garlaige_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -552,11 +552,11 @@ templates:
         - chance: rare
           item:   garlaige_chest_key
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -588,11 +588,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -622,11 +622,11 @@ templates:
         - chance: very_rare
           item:   scroll_of_stun
         - chance: very_rare
-          item:   scroll_of_absorb-int
+          item:   scroll_of_absorb_int
         - chance: very_rare
-          item:   scroll_of_absorb-vit
+          item:   scroll_of_absorb_vit
         - chance: very_rare
-          item:   scroll_of_absorb-agi
+          item:   scroll_of_absorb_agi
       steal: bone_chip
       despoil:
         bone_chip: 0
@@ -1223,11 +1223,11 @@ templates:
         - chance: always
           item:   reraiser
         - chance: common
-          item:   hi-reraiser
+          item:   hi_reraiser
         - chance: always
           item:   vile_elixir
         - chance: common
-          item:   vile_elixir_+1
+          item:   vile_elixir_p1
         - chance: common
           item:   serket_shield
         - chance: common

@@ -21,8 +21,6 @@
 
 #include "data/shared_types/mob_spells/yaml.h"
 
-#include "data/yaml/enum_keyed_map.h"
-
 #include <fmt/format.h>
 
 #include <algorithm>
@@ -46,7 +44,7 @@ auto toMobSpells(const MobSpells& source, const std::string_view owner) -> std::
     }
     else
     {
-        for (const auto& [spell, levels] : yaml::resolveKeys(std::optional{ yaml::EnumKeyedMap<xi::Spell, MobSpellLevels>{ std::get<std::map<std::string, MobSpellLevels>>(source) } }))
+        for (const auto& [spell, levels] : yaml::resolveKeys(std::optional{ std::get<yaml::EnumKeyedMap<xi::Spell, MobSpellLevels>>(source) }))
         {
             spells.push_back({ .Spell = spell, .MinLevel = levels.min_level.value_or(0), .MaxLevel = levels.max_level.value_or(255) });
         }

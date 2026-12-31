@@ -74,6 +74,18 @@ end
 function CClientEntityPairPackets:parseIncoming()
 end
 
+---@class Delivery
+---@field itemId integer
+---@field quantity integer
+---@field soldItemId integer? Item sold, on auction house proceeds
+---@field soldQuantity integer? How many were sold, on auction house proceeds
+
+---Get the items pulled into the incoming delivery box
+---@nodiscard
+---@return Delivery[] deliveries
+function CClientEntityPairPackets:deliveries()
+end
+
 ---Clear all packets from the player's packet list
 ---@return nil
 function CClientEntityPairPackets:clear()

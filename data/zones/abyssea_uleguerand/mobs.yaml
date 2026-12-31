@@ -285,7 +285,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_buffalo_horn
+          item:   high_quality_buffalo_horn
         - chance: rare
           item:   slice_of_buffalo_meat
         - chance: very_rare
@@ -1011,7 +1011,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_marid_hide
+          item:   high_quality_marid_hide
         - chance: common
           item:   marid_hide
         - chance: rare
@@ -1208,7 +1208,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   high-quality_black_tiger_hide
+          item:   high_quality_black_tiger_hide
         - chance: common
           item:   black_tiger_fang
       despoil:

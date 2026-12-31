@@ -110,14 +110,11 @@ xi.trust.onTradeCipher = function(player, trade, csid, rovCs, arkAngelCs)
     local subId    = trade:getItemSubId(0)
     local isCipher = itemId >= 10112 and itemId <= 10193
 
-    -- subId is a smallInt in the database (16 bits).
+    -- The item loader packs spell and cipher_dialogue from data/items.yaml into a 16 bit subId.
     -- The bottom 12 bits of the subId are the spellId taught by the ciper
     -- The top 4 bits of the subId are for the flags to be given to the csid
     local spellId = bit.band(subId, 0x0FFF)
     local flags   = bit.rshift(bit.band(subId, 0xF000), 12)
-
-    -- To generate this packed subId for storage in the db:
-    -- local encoded = spellId + bit.lshift(flags, 12)
 
     -- Cipher type cs args (Wetata's text as example):
     -- 0 (add 0)    : Did you know that the person mentioned here is also a participant in the Trust initiative?

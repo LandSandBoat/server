@@ -36,11 +36,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -107,7 +107,7 @@ templates:
         - chance: common
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Bandrix_Rockjaw:
     id:         336
@@ -144,11 +144,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -188,11 +188,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -233,11 +233,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -278,11 +278,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -323,11 +323,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -368,11 +368,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -413,11 +413,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -458,11 +458,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -504,11 +504,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: common
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
@@ -580,11 +580,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -650,7 +650,7 @@ templates:
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Goblin_Replica:
     id:         1707
@@ -760,11 +760,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -805,11 +805,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -850,11 +850,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -895,11 +895,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -939,11 +939,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -982,11 +982,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1026,11 +1026,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1070,11 +1070,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1115,11 +1115,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1160,11 +1160,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1204,11 +1204,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1250,11 +1250,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: common
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
@@ -1293,11 +1293,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1338,11 +1338,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: common
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
@@ -1406,11 +1406,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1452,11 +1452,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1495,11 +1495,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1540,11 +1540,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1583,11 +1583,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1628,11 +1628,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1672,11 +1672,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1717,11 +1717,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1762,11 +1762,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1805,7 +1805,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1847,7 +1847,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1889,7 +1889,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1927,7 +1927,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -1968,7 +1968,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2009,7 +2009,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2050,7 +2050,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2094,7 +2094,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2136,7 +2136,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2174,7 +2174,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2215,7 +2215,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2254,7 +2254,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2295,7 +2295,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2339,7 +2339,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2381,7 +2381,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2422,7 +2422,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2466,7 +2466,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2508,7 +2508,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2549,7 +2549,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2593,7 +2593,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2635,7 +2635,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2674,7 +2674,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2716,7 +2716,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2758,7 +2758,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2798,7 +2798,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2841,7 +2841,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2882,7 +2882,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2920,7 +2920,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -2961,7 +2961,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3002,7 +3002,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3042,7 +3042,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3085,7 +3085,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3126,7 +3126,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3165,7 +3165,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3207,7 +3207,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3249,7 +3249,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3288,7 +3288,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3330,7 +3330,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3370,7 +3370,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3411,7 +3411,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3455,7 +3455,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3497,7 +3497,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3537,7 +3537,7 @@ templates:
         - chance: very_rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3580,7 +3580,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3621,7 +3621,7 @@ templates:
         - chance: uncommon
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3747,11 +3747,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
@@ -3793,11 +3793,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: common
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
 
@@ -3836,11 +3836,11 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [forgotten_step, forgotten_touch, forgotten_journey]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune_ate, wyrm_finger_gauntlets]
         - chance: very_rare
           one_of: [pantin_churidars, commodore_gants, etoile_toe_shoes]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]

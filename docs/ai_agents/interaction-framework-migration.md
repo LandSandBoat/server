@@ -17,12 +17,12 @@ Retail packet captures are essential for accurate migrations. They provide the e
 
 ### Game Data (YAML and SQL)
 - **NPC IDs & Positions:** Check `data/zones/<zone>/npcs.yaml`. Each entry is keyed by the 8-digit NPC ID, and `at:` holds the position.
-- **Item IDs:** Check `sql/item_basic.sql`. If an item constant is missing from Lua, find the ID here and use it directly or add it to the enum.
+- **Item IDs:** Check `data/items.yaml`. Every item there generates an `xi.item` constant.
 
 ### Global Registries (Lua Enums)
 - **Quest IDs:** `scripts/globals/quests.lua`.
 - **Mission IDs:** `scripts/globals/missions.lua`.
-- **Item Constants:** `scripts/enum/item.lua`.
+- **Item Constants:** `data/items.yaml` (generates `xi.item`).
 - **Key Item Constants:** `data/enums/key_item.yaml`.
 - **Zone Constants:** `data/enums/zone.yaml`, generated into `xi.zone`.
 

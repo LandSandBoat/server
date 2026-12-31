@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  cpp:
+    underlying: uint8_t
+
+values:
+  new_moon:        0
+  waxing_crescent: 1
+  first_quarter:   2
+  waxing_gibbous:  3
+  full_moon:       4
+  waning_gibbous:  5
+  last_quarter:    6
+  waning_crescent: 7

@@ -156,7 +156,7 @@ describe('Monarch Linn Uninvited Guests quest', function()
     it('retries a blocked reward without completing the patrol or changing the reward', function()
         winPatrol(player)
 
-        local reward = xi.item.MIRATETES_MEMOIRS
+        local reward = xi.item.PAGE_FROM_MIRATETES_MEMOIRS
         player:addItem(reward)
         player:setCharVar('UninvitedGuestsReward', reward)
         player.entities:gotoAndTrigger('Justinius', { eventId = 572 })
@@ -174,8 +174,8 @@ describe('Monarch Linn Uninvited Guests quest', function()
         winPatrol(player)
         player.entities:gotoAndTrigger('Justinius', { eventId = 572 })
 
-        if player:hasItem(xi.item.MIRATETES_MEMOIRS) then
-            assert(player:delItem(xi.item.MIRATETES_MEMOIRS, 1))
+        if player:hasItem(xi.item.PAGE_FROM_MIRATETES_MEMOIRS) then
+            assert(player:delItem(xi.item.PAGE_FROM_MIRATETES_MEMOIRS, 1))
         end
 
         -- Simulate an elapsed conquest tally for this player.
@@ -194,7 +194,7 @@ describe('Monarch Linn Uninvited Guests quest', function()
 
         winPatrol(player)
         assert(not player:hasKeyItem(xi.keyItem.MONARCH_LINN_PATROL_PERMIT))
-        player:setCharVar('UninvitedGuestsReward', xi.item.MIRATETES_MEMOIRS)
+        player:setCharVar('UninvitedGuestsReward', xi.item.PAGE_FROM_MIRATETES_MEMOIRS)
         local gil = player:getGil()
         local items = countRewardItems(player)
         player.packets:clear()

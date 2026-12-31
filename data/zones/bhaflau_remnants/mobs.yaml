@@ -831,7 +831,7 @@ templates:
         - chance: super_rare
           item:   cotton_coin_purse
         - chance: rare
-          item:   hikazu_sune-ate
+          item:   hikazu_sune_ate
         - chance: rare
           item:   freyas_mask
 

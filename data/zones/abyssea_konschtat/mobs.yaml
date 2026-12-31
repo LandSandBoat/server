@@ -665,7 +665,7 @@ templates:
         - chance: always
           item:   senshin_hachimaki
         - chance: very_common
-          item:   danzo_sune-ate
+          item:   danzo_sune_ate
         - chance: uncommon
           item:   ocelot_gloves
         - chance: very_common

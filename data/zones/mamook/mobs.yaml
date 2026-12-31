@@ -81,7 +81,7 @@ templates:
         - chance: very_rare
           item:   bugard_tusk
         - chance: rare
-          item:   high-quality_bugard_skin
+          item:   high_quality_bugard_skin
       despoil:
         bugard_skin: 0
         bugard_tusk: 0
@@ -674,7 +674,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Bounder:
     id:         2508
@@ -708,7 +708,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Chamberlain:
     id:         2511
@@ -862,7 +862,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Lurker_Mamook:
     id:           209
@@ -892,13 +892,13 @@ templates:
     loot:
       drops:
         - chance: very_common
-          item:   macuahuitl_-1
+          item:   macuahuitl_m1
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Mimer_Mamook:
     id:           211
@@ -929,13 +929,13 @@ templates:
     loot:
       drops:
         - chance: very_common
-          item:   macuahuitl_-1
+          item:   macuahuitl_m1
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Mimicker:
     id:         2526
@@ -970,7 +970,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Palatine:
     id:         2527
@@ -1027,7 +1027,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Pikeman_Mamook:
     id:           214
@@ -1061,7 +1061,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Savant:
     id:         2533
@@ -1096,7 +1096,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Sophist:
     id:         2534
@@ -1131,7 +1131,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Spearman:
     id:         2535
@@ -1165,7 +1165,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Stabler_Mamook:
     id:           248
@@ -1197,11 +1197,11 @@ templates:
         - chance: uncommon
           item:   mamook_blackscale_key
         - chance: uncommon
-          item:   tariqah_-1
+          item:   tariqah_m1
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Strapper:
     id:         2538
@@ -1235,7 +1235,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_helmet
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Ja_Treasurer:
     id:         2543
@@ -1293,7 +1293,7 @@ templates:
         - chance: very_rare
           item:   mamool_ja_collar
       despoil:
-        tariqah_-1: 0
+        tariqah_m1: 0
 
   Mamool_Jas_Lizard:
     id:         2539
@@ -1507,7 +1507,7 @@ templates:
         - chance: rare
           item:   sack_of_silica
         - chance: very_rare
-          item:   high-quality_crab_shell
+          item:   high_quality_crab_shell
       steal: chunk_of_rock_salt
       despoil:
         slice_of_land_crab_meat: 0

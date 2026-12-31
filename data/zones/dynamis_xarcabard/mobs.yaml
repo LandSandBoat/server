@@ -832,7 +832,7 @@ templates:
         - chance: common
           item:   forgotten_hope
         - chance: rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: uncommon
           one_of:
             talekeeper: 95
@@ -915,7 +915,7 @@ templates:
         - chance: common
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
@@ -987,7 +987,7 @@ templates:
         - chance: common
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
@@ -1031,7 +1031,7 @@ templates:
         - chance: common
           item:   assassins_armlets
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Count_Vine:
     id:         818
@@ -1072,7 +1072,7 @@ templates:
         - chance: common
           item:   saotome_kabuto
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Count_Zaebos:
     id:         819
@@ -1111,7 +1111,7 @@ templates:
         - chance: common
           item:   warriors_lorica
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Duke_Berith:
     id:         1131
@@ -1152,7 +1152,7 @@ templates:
         - chance: common
           item:   duelists_chapeau
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
+          one_of: [lungo_nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Duke_Gomory:
     id:         1133
@@ -1193,7 +1193,7 @@ templates:
         - chance: common
           item:   melee_crown
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
+          one_of: [lungo_nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Duke_Haures:
     id:         6053
@@ -1232,7 +1232,7 @@ templates:
         - chance: common
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
@@ -1278,7 +1278,7 @@ templates:
         - chance: rare
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
+          one_of: [lungo_nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Dynamis_Lord:
     id:      1154
@@ -1352,7 +1352,7 @@ templates:
         - chance: rare
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Effigy_Prototype:
     id:         1178
@@ -2675,7 +2675,7 @@ templates:
         - chance: common
           item:   wyrm_armet
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Andras:
@@ -2716,7 +2716,7 @@ templates:
         - chance: common
           item:   monster_gloves
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Caim:
@@ -2755,7 +2755,7 @@ templates:
         - chance: common
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
@@ -2799,7 +2799,7 @@ templates:
         - chance: common
           item:   scouts_jerkin
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Decarabia:
@@ -2841,7 +2841,7 @@ templates:
         - chance: common
           item:   bards_cannions
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Gamygyn:
@@ -2884,7 +2884,7 @@ templates:
         - chance: common
           item:   koga_tekko
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Nebiros:
@@ -2926,7 +2926,7 @@ templates:
         - chance: common
           item:   summoners_horn
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Orias:
@@ -2968,7 +2968,7 @@ templates:
         - chance: common
           item:   sorcerers_petasos
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Marquis_Sabnak:
@@ -3010,7 +3010,7 @@ templates:
         - chance: rare
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Nebiross_Avatar:
@@ -3075,7 +3075,7 @@ templates:
         - chance: rare
           item:   forgotten_hope
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
+          one_of: [lungo_nango_jadeshell, one_hundred_byne_bill, montiont_silverpiece]
 
   Prototype_Eye:
     id:         5121

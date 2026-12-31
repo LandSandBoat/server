@@ -105,7 +105,7 @@ templates:
         - chance: very_rare
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Arch_Antaeus:
     id:         5117
@@ -149,7 +149,7 @@ templates:
         - chance: common
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Avatar_Idol:
     id:         295
@@ -294,11 +294,11 @@ templates:
         - chance: common
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Lost_Stringes:
@@ -341,11 +341,11 @@ templates:
         - chance: common
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Lost_Suttung:
@@ -390,11 +390,11 @@ templates:
         - chance: common
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Manifest_Icon:
@@ -470,11 +470,11 @@ templates:
         - chance: rare
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Diremite_HI:
@@ -514,11 +514,11 @@ templates:
         - chance: uncommon
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Gaylas:
@@ -559,9 +559,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Gaylas_HI:
@@ -602,9 +602,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Kraken:
@@ -644,9 +644,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Kraken_HI:
@@ -686,9 +686,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Raptor:
@@ -727,11 +727,11 @@ templates:
         - chance: rare
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Raptor_HI:
@@ -771,11 +771,11 @@ templates:
         - chance: uncommon
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Roc:
@@ -814,9 +814,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Roc_HI:
@@ -856,9 +856,9 @@ templates:
         - chance: rare
           one_of: [abyss_cape, assassins_cape, duelists_belt, scouts_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: one_byne_bill
 
   Nightmare_Snoll:
@@ -898,9 +898,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Snoll_HI:
@@ -940,9 +940,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Stirge:
@@ -983,9 +983,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Stirge_HI:
@@ -1026,9 +1026,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Tiger:
@@ -1066,11 +1066,11 @@ templates:
         - chance: rare
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Tiger_HI:
@@ -1108,11 +1108,11 @@ templates:
         - chance: uncommon
           item:   forgotten_journey
         - chance: rare
-          one_of: [summoners_cape, saotome_koshi-ate, commodore_belt, argute_belt, pantin_cape]
+          one_of: [summoners_cape, saotome_koshi_ate, commodore_belt, argute_belt, pantin_cape]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: tukuku_whiteshell
 
   Nightmare_Weapon:
@@ -1153,9 +1153,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Nightmare_Weapon_HI:
@@ -1196,9 +1196,9 @@ templates:
         - chance: rare
           one_of: [melee_cape, clerics_belt, monster_belt, wyrm_belt]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: ordelle_bronzepiece
 
   Scolopendra:
@@ -1241,11 +1241,11 @@ templates:
         - chance: very_rare
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Serjeant_Tombstone:
@@ -1323,11 +1323,11 @@ templates:
         - chance: very_rare
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Suttung:
@@ -1371,11 +1371,11 @@ templates:
         - chance: very_rare
           item:   forgotten_journey
         - chance: very_rare
-          one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
+          one_of: [lungo_nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
         - chance: rare
-          one_of: [warriors_calligae_-1, melee_gaiters_-1, clerics_duckbills_-1, sorcerers_sabots_-1, duelists_boots_-1, assassins_poulaines_-1, valor_leggings_-1, abyss_sollerets_-1, monster_gaiters_-1, bards_slippers_-1, scouts_socks_-1, saotome_sune-ate_-1, koga_kyahan_-1, wyrm_greaves_-1, summoners_pigaches_-1]
+          one_of: [warriors_calligae_m1, melee_gaiters_m1, clerics_duckbills_m1, sorcerers_sabots_m1, duelists_boots_m1, assassins_poulaines_m1, valor_leggings_m1, abyss_sollerets_m1, monster_gaiters_m1, bards_slippers_m1, scouts_socks_m1, saotome_sune_ate_m1, koga_kyahan_m1, wyrm_greaves_m1, summoners_pigaches_m1]
         - chance: very_rare
-          one_of: [mirage_charuqs_-1, commodore_bottes_-1, pantin_babouches_-1, etoile_toe_shoes_-1, argute_loafers_-1]
+          one_of: [mirage_charuqs_m1, commodore_bottes_m1, pantin_babouches_m1, etoile_toe_shoes_m1, argute_loafers_m1]
       steal: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Vanguard_Alchemist:

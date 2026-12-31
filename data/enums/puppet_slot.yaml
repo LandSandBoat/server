@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+# Where an automaton part goes.
+meta:
+  cpp:
+    underlying: uint8_t
+    none:       true
+
+values:
+  head:       1
+  frame:      2
+  attachment: 3

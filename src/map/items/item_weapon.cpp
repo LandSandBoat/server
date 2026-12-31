@@ -21,6 +21,7 @@
 
 #include "item_weapon.h"
 
+#include "data/enums/weapon_sub_skill.h"
 #include "entities/battle_entity.h"
 #include "items/exdata.h"
 #include "utils/battleutils.h"
@@ -85,7 +86,7 @@ auto CItemWeapon::isThrowing() const -> bool
 
 auto CItemWeapon::isShuriken() const -> bool
 {
-    return isThrowing() && getSubSkillType() == SUBSKILL_SHURIKEN;
+    return isThrowing() && getSubSkillType() == std::to_underlying(xi::WeaponSubSkill::Shuriken);
 }
 
 /************************************************************************

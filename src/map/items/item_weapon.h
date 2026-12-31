@@ -79,7 +79,7 @@ public:
 
 private:
     xi::SkillType  m_skillType{ xi::SkillType::None };
-    uint8          m_subSkillType{ SUBSKILL_XBOW_SHORTBOW }; // gun vs crossbow, any other exclusives
+    uint8          m_subSkillType{}; // gun vs crossbow, any other exclusives
     uint16         m_iLvlSkill{};
     uint16         m_iLvlParry{};
     uint16         m_iLvlMacc{};

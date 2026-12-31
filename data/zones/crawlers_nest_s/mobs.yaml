@@ -1096,7 +1096,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: [gold_beastcoin, serving_of_herb_crawler_eggs] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bravo_NV24:
@@ -1147,7 +1147,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Bryher:
@@ -1616,7 +1616,7 @@ templates:
           item:   bottled_pixie
       steal: [gold_beastcoin, shard_of_obsidian] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Eurytos:
@@ -1992,7 +1992,7 @@ templates:
           item:   scroll_of_blind
       steal: shard_of_obsidian
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Iron_Bomb:
@@ -2760,7 +2760,7 @@ templates:
           item:   heavy_quadav_backplate
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Papako:
@@ -3119,7 +3119,7 @@ templates:
           item:   scroll_of_barsleep
       steal: gold_beastcoin
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Shadoweye:
@@ -3351,7 +3351,7 @@ templates:
           item:   bottled_pixie
       steal: [gold_beastcoin, shard_of_obsidian] # audit needed
       despoil:
-        hard-boiled_egg:              0
+        hard_boiled_egg:              0
         serving_of_herb_crawler_eggs: 0
 
   Titania:

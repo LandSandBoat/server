@@ -44,6 +44,18 @@ CASES = {
           b: {m: 1, n: 2}
         """,
     ),
+    "keeps quotes on a leading question mark only inside flow": (
+        """
+        v:
+          a: '???'
+          b: {en: '???_x', c: 'y'}
+        """,
+        """
+        v:
+          a: ???
+          b: {en: '???_x', c: y}
+        """,
+    ),
     "aligns cells across flow mappings sharing a key set": (
         """
         hp:

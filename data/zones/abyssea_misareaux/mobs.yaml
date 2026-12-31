@@ -416,9 +416,9 @@ templates:
     loot:
       drops:
         - chance: always
-          item:   cirein-croins_lantern
+          item:   cirein_croins_lantern
         - chance: very_common
-          item:   cirein-croins_lantern
+          item:   cirein_croins_lantern
         - chance: always
           item:   hannibals_sword
         - chance: always
@@ -846,7 +846,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   slice_of_high-quality_crab_meat
+          item:   slice_of_high_quality_crab_meat
         - chance: common
           item:   slice_of_land_crab_meat
         - chance: rare
@@ -1495,13 +1495,13 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   worm-eaten_bud
+          item:   worm_eaten_bud
         - chance: rare
-          item:   two-leaf_mandragora_bud
+          item:   two_leaf_mandragora_bud
         - chance: super_rare
-          item:   four-leaf_mandragora_bud
+          item:   four_leaf_mandragora_bud
       despoil:
-        two-leaf_mandragora_bud: 0
+        two_leaf_mandragora_bud: 0
         ball_of_saruta_cotton:   0
 
   Overking_Apkallu:
@@ -1757,7 +1757,7 @@ templates:
     loot:
       drops:
         - chance: uncommon
-          item:   chunk_of_high-quality_rock_salt
+          item:   chunk_of_high_quality_rock_salt
         - chance: common
           item:   slice_of_land_crab_meat
         - chance: rare

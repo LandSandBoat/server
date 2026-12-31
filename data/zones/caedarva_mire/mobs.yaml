@@ -1039,7 +1039,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Deathdancer:
     id:         2330
@@ -1095,7 +1095,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_Idolater_blm:
     id:           6748
@@ -1193,7 +1193,7 @@ templates:
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Lamia_No27:
     id:         2349
@@ -1250,11 +1250,11 @@ templates:
         - chance: common
           item:   lamia_skin
         - chance: common
-          item:   lamian_kaman_-1
+          item:   lamian_kaman_m1
         - chance: very_rare
           item:   lamian_armlet
       despoil:
-        lamian_kaman_-1: 0
+        lamian_kaman_m1: 0
 
   Llamhigyn_Y_Dwr:
     id:         2426

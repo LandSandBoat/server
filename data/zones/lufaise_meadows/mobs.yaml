@@ -808,7 +808,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   extra-fine_file
+          item:   extra_fine_file
         - chance: very_rare
           item:   revival_tree_root
 
@@ -859,7 +859,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   extra-fine_file
+          item:   extra_fine_file
         - chance: very_rare
           item:   revival_tree_root
 
@@ -961,7 +961,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   extra-fine_file
+          item:   extra_fine_file
         - chance: very_rare
           item:   revival_tree_root
 
@@ -1040,7 +1040,7 @@ templates:
     loot:
       drops:
         - chance: rare
-          item:   extra-fine_file
+          item:   extra_fine_file
         - chance: very_rare
           item:   revival_tree_root
 
