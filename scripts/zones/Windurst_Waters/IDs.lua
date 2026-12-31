@@ -35,6 +35,8 @@ zones[xi.zone.WINDURST_WATERS] =
         KOPOPO_SHOP_DIALOG            = 7884,  -- Cooking is as much an art as music and painting are. Can your taste buds appreciate the full value of our works of art?
         CHOMOJINJAHL_SHOP_DIALOG      = 7889,  -- The qualities needed to be a good cook are strong arms, a sense of taste, and devotion.
         WHAT_DO_YOU_MEAN              = 8565,  -- What do you mean, you don't have enough gil? Well, you can't expect to buy our flowers without money, can you?
+        JATAN_PARATAN_NIGHT_DIALOG    = 8899,  -- Please enjoy some soul-soothing music for a while.
+        YULI_YAAM_DAY_DIALOG          = 8902,  -- Enjoy yourrr stay herrre.
         ENSASA_SHOP_DIALOG            = 8956,  -- Welcome to my little catalyst shop, where you'll find a range of general and unusual goods!
         UPIHKHACHLA_SHOP_DIALOG       = 8957,  -- For adventurerrrs on the go, Ensasa's Catalyst Shop is the place for all you need in generrral goods!
         SHOHRUNTUHRUN_SHOP_DIALOG     = 8959,  -- Oh, hidey-widey! This is the Federal Magic Reservey-wervey. What can I do for you today-oway?
@@ -86,7 +88,10 @@ zones[xi.zone.WINDURST_WATERS] =
             [17752103] = 62, -- Ahyeekih
         },
 
+        JANTA_JONTA         = GetFirstID('Janta-Jonta'),
+        JATAN_PARATAN       = GetFirstID('Jatan-Paratan'),
         LELEROON_GREEN_DOOR = GetFirstID('Door_House'),
+        YULI_YAAM           = GetFirstID('Yuli_Yaam'),
     },
 }
 

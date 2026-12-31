@@ -1,6 +1,8 @@
 -----------------------------------
 -- Zone: Windurst_Waters (238)
 -----------------------------------
+local ID = zones[xi.zone.WINDURST_WATERS]
+-----------------------------------
 ---@type TZone
 local zoneObject = {}
 
@@ -17,6 +19,25 @@ end
 
 zoneObject.onConquestUpdate = function(zone, updatetype, influence, owner, ranking, isConquestAlliance)
     xi.conquest.onNonRegionConquestUpdate(zone, updatetype, ranking, isConquestAlliance)
+end
+
+-- Jatan-Paratan performs at night, Yuli Yaam performs during the day
+-- Talking to either one outside their own shift stops them until the server restarts
+-- TODO: Capture needed for a firm answer on what stops them
+zoneObject.onGameHour = function(zone)
+    local jatanParatan = GetNPCByID(ID.npc.JATAN_PARATAN)
+    local yuliYaam     = GetNPCByID(ID.npc.YULI_YAAM)
+    if not jatanParatan or not yuliYaam then
+        return
+    end
+
+    local hour          = VanadielHour()
+    local isNight       = hour >= 18 or hour < 6
+    local jatanPerforms = isNight and jatanParatan:getLocalVar('stopped') == 0
+    local yuliPerforms  = not isNight and yuliYaam:getLocalVar('stopped') == 0
+
+    jatanParatan:setAnimation(jatanPerforms and xi.animation.ANIMATION_34 or xi.animation.NONE)
+    yuliYaam:setAnimation(yuliPerforms and xi.animation.ANIMATION_34 or xi.animation.NONE)
 end
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
