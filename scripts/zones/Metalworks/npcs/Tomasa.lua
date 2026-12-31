@@ -7,8 +7,10 @@ local entity = {}
 
 local pathNodes =
 {
-    { x = -13, y = -10, z = -19, rotation = 0, wait = 4000 },
-    { z = -29, rotation = 0, wait = 4000 },
+    { x = -13.796, y = -10.000, z = -19.127, wait = 1500 },
+    { rotation = 126, wait = 5500 },
+    { x = -12.339, z = -29.710, wait = 1500 },
+    { rotation = 3, wait = 5500 },
 }
 
 entity.onSpawn = function(npc)

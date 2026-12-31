@@ -141,10 +141,12 @@ local titleInfo =
 }
 
 entity.onTrigger = function(player, npc)
+    npc:setAnimation(xi.animation.NONE)
     xi.titleChanger.onTrigger(player, npc, eventId, titleInfo)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
+    npc:setAnimation(xi.animation.ANIMATION_34)
     xi.titleChanger.onEventFinish(player, csid, option, npc, eventId, titleInfo)
 end
 

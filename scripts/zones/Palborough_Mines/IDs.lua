@@ -37,8 +37,16 @@ zones[xi.zone.PALBOROUGH_MINES] =
     },
     npc =
     {
-        TREASURE_CHEST = GetFirstID('Treasure_Chest'),
-        MINING         = GetTableOfIDs('Mining_Point'),
+        RAFT_GATE_SOUTH   = GetFirstID('_3z1'),
+        RAFT_GATE_NORTH   = GetFirstID('_3z0'),
+        RAFT_LEVER_SOUTH  = GetFirstID('_3z2'),
+        RAFT_LEVER_NORTH  = GetFirstID('_3z3'),
+        RAFT_SOUTH        = GetFirstID('_3zc'),
+        RAFT_NORTH        = GetFirstID('_3zb'),
+        RAFT_TUNNEL_SOUTH = GetFirstID('_3zx'),
+        RAFT_TUNNEL_NORTH = GetFirstID('_3zy'),
+        TREASURE_CHEST    = GetFirstID('Treasure_Chest'),
+        MINING            = GetTableOfIDs('Mining_Point'),
     },
 }
 

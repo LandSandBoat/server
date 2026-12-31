@@ -153,6 +153,7 @@ entity.onTrigger = function(player, npc)
         gil = 0 -- Setting gil to a value less than 10(cost) will trigger the appropriate response from this npc.
     end
 
+    npc:setAnimation(xi.animation.NONE)
     player:startEvent(260, bastokMissions, bastokQuests, otherQuests, promathiaMissions, addonScenarios, 0xFFFFFFFE, 10, gil)
 end
 
@@ -210,6 +211,8 @@ local eventByOption =
 }
 
 entity.onEventFinish = function(player, csid, option, npc)
+    npc:setAnimation(xi.animation.ANIMATION_34)
+
     if player:getLocalVar('Dalba_PlayCutscene') < 2 then
         for k, eventData in pairs(eventByOption) do
             if option == k then
