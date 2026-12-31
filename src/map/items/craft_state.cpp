@@ -23,7 +23,7 @@
 
 void CCraftState::populate(const Init& data)
 {
-    recipeId_          = data.recipeId;
+    recipeKey_         = data.recipeKey;
     craftMode_         = data.craftMode;
     crystalItemId_     = data.crystalItemId;
     element_           = data.element;
@@ -51,9 +51,9 @@ void CCraftState::markBroken(uint8 idx)
     ingredientBroken_[idx] = true;
 }
 
-auto CCraftState::recipeId() const -> uint32
+auto CCraftState::recipeKey() const -> const std::string&
 {
-    return recipeId_;
+    return recipeKey_;
 }
 
 auto CCraftState::craftMode() const -> CRAFT_TYPE

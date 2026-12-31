@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=schemas/synergy_recipes.schema.json
+
+synergy_recipes:
+  alliance_shirt_p1:
+    fewell:      {earth: 5}
+    ingredients: {alliance_shirt: 2}
+    results:
+      nq: {item: alliance_shirt_p1}
+
+  excalipoor_ii:
+    fewell:      {light: 5, dark: 5}
+    ingredients: {excalipoor: 2}
+    results:
+      nq: {item: excalipoor_ii}
+
+  galley_kitchen:
+    fewell:      {fire: 5, earth: 5}
+    ingredients: {kitchen_brick: 1, kitchen_stove: 1, kitchen_plate: 1}
+    results:
+      nq: {item: galley_kitchen}
+
+  poroggo_coat_p1:
+    fewell:      {water: 10}
+    ingredients: {poroggo_coat: 2}
+    results:
+      nq: {item: poroggo_coat_p1}
+
+  poroggo_fleece_p1:
+    fewell:      {water: 10}
+    ingredients: {poroggo_fleece: 2}
+    results:
+      nq: {item: poroggo_fleece_p1}
+
+  poroggo_cassock_p1:
+    fewell:      {water: 10}
+    ingredients: {poroggo_cassock: 2}
+    results:
+      nq: {item: poroggo_cassock_p1}
+
+  white_rarab_cap_p1:
+    fewell:      {ice: 10}
+    ingredients: {white_rarab_cap: 2}
+    results:
+      nq: {item: white_rarab_cap_p1}

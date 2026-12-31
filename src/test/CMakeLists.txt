@@ -71,6 +71,8 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/spells_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/weapon_skills_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/weather_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/synergy_recipes_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/synth_recipes_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/traits_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/trusts_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/allies_tests.cpp

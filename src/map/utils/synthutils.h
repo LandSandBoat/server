@@ -27,25 +27,28 @@
  *                                                                       *
  ************************************************************************/
 
+#include "common/cbasetypes.h"
+
+#include <vector>
+
 class CCharEntity;
 struct SynthOffer;
+
+namespace xi::data
+{
+
+struct SynthRecipeData;
+
+}
 
 namespace synthutils
 {
 
-enum SYNTHESIS_ELEMENT
-{
-    ELEMENT_FIRE      = 0,
-    ELEMENT_ICE       = 1,
-    ELEMENT_WIND      = 2,
-    ELEMENT_EARTH     = 3,
-    ELEMENT_LIGHTNING = 4,
-    ELEMENT_WATER     = 5,
-    ELEMENT_LIGHT     = 6,
-    ELEMENT_DARK      = 7,
-};
-
 void LoadSynthRecipes();
+
+// Recipes the guild recipe menu lists for a craft (1 woodworking to 8 cooking), in menu order.
+auto getMenuRecipes(uint16 craft, uint8 minLevel, uint8 maxLevel) -> std::vector<const xi::data::SynthRecipeData*>;
+
 void startSynth(CCharEntity* PChar, const SynthOffer& offer);
 void sendSynthDone(CCharEntity* PChar);
 void doSynthCriticalFail(CCharEntity* PChar);

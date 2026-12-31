@@ -22,140 +22,55 @@
 #include "0x031_recipe.h"
 
 #include "common/xirand.h"
-#include "utils/itemutils.h"
+#include "data/datasets/synth_recipes/dataset.h"
+#include "data/enums/item.h"
+#include "utils/synthutils.h"
 
-#include <algorithm>
+#include <array>
 #include <map>
-#include <tuple>
-#include <vector>
+#include <utility>
 
 namespace
 {
 
-auto processRecipeDetails = [](auto& rset, GP_SERV_COMMAND_RECIPE_TYPE1_3& details, uint16 skillID)
+void fillRecipeDetails(const xi::data::SynthRecipeData& recipe, GP_SERV_COMMAND_RECIPE_TYPE1_3& details, const uint16 skillID)
 {
-    std::map<uint16, uint16> ingredients;
-    uint16                   subcraftIDs[3] = { 0u, 0u, 0u };
-    size_t                   subidx         = 0;
+    std::array<uint16, 3> subcraftIDs{};
+    size_t                subidx = 0;
 
-    // So, each craft can have up to 3 subcrafts. This loop is
-    //     to pack the subcraft requirements to be sent
-    for (auto i = 1; i < 9; ++i)
+    // Each craft can have up to 3 subcrafts.
+    for (uint16 craft = 1; craft <= recipe.Skills.size() && subidx < subcraftIDs.size(); ++craft)
     {
-        uint16 this_skill = 0u;
-        if (i != skillID && subidx < 3)
+        if (craft != skillID && recipe.Skills[craft - 1] > 0)
         {
-            this_skill = rset->template get<uint16>(i);
-        }
-
-        if (this_skill > 0u)
-        {
-            subcraftIDs[subidx] = i;
-            subidx++;
+            subcraftIDs[subidx] = craft;
+            ++subidx;
         }
     }
 
-    details.productitem   = rset->template get<uint16>("Result");
+    details.productitem   = std::to_underlying(recipe.Results.front().Item);
     details.need_skill_1  = subcraftIDs[0];
     details.need_skill_2  = subcraftIDs[1];
     details.need_skill_3  = subcraftIDs[2];
-    details.need_item     = rset->template get<uint16>("Crystal");
-    details.need_key_item = rset->template get<uint16>("KeyItem");
+    details.need_item     = std::to_underlying(xi::Item::FireCrystal) + std::to_underlying(recipe.Crystal) - std::to_underlying(xi::Element::Fire);
+    details.need_key_item = static_cast<uint16>(recipe.KeyItem);
 
-    // So this loop is a little weird. What we store in the db
-    //     is a list of 8 individual ingredients which may or
-    //     may not contain duplicates. What we need for the
-    //     packet is a set of ingredient and quantity. In order
-    //     to achieve that, we're pushing the first instance of
-    //     an ingredient into a std::map with a qty 1 and then
-    //     any duplicate instances will increase the quantity
-    //     without creating new duplicate entries
-    for (auto i = 0; i < 8; ++i)
+    std::map<xi::Item, uint16> ingredients;
+    for (const auto ingredient : recipe.Ingredients)
     {
-        uint16 this_ingredient = 0;
-
-        this_ingredient = rset->template get<uint16>(11 + i);
-        if (this_ingredient != 0)
+        if (ingredient != xi::Item::None)
         {
-            if (ingredients[this_ingredient])
-            {
-                ingredients[this_ingredient] = ingredients[this_ingredient] + 1;
-            }
-            else
-            {
-                ingredients[this_ingredient] = 1;
-            }
+            ++ingredients[ingredient];
         }
     }
 
-    auto idx = 0;
-    for (auto& [itemId, itemCount] : ingredients)
+    size_t idx = 0;
+    for (const auto& [item, count] : ingredients)
     {
-        details.itemnum[idx]   = itemId;
-        details.itemcount[idx] = itemCount;
-        idx++;
+        details.itemnum[idx]   = std::to_underlying(item);
+        details.itemcount[idx] = count;
+        ++idx;
     }
-};
-
-void loadRecipeDetails(const uint32 recipeId, GP_SERV_COMMAND_RECIPE_TYPE1_3& details, const uint16 skillID)
-{
-    const auto rset = db::preparedStmt("SELECT KeyItem, Wood, Smith, Gold, Cloth, Leather, Bone, Alchemy, Cook, Crystal, Result, "
-                                       "Ingredient1, Ingredient2, Ingredient3, Ingredient4, Ingredient5, Ingredient6, Ingredient7, Ingredient8 "
-                                       "FROM synth_recipes WHERE ID = ?",
-                                       recipeId);
-    FOR_DB_SINGLE_RESULT(rset)
-    {
-        processRecipeDetails(rset, details, skillID);
-    }
-}
-
-struct RankedRecipe
-{
-    uint32      Id{};
-    uint16      Result{};
-    uint16      Level{};
-    std::string ResultName;
-};
-
-auto rankedRecipes(const uint16 skillID, const uint8 minSkill, const uint8 maxSkill) -> std::vector<RankedRecipe>
-{
-    std::vector<RankedRecipe> recipes;
-    const auto                rset = db::preparedStmt("SELECT ID, Result, craftLevel "
-                                                      "FROM (SELECT *, CASE ? WHEN 1 THEN Wood WHEN 2 THEN Smith WHEN 3 THEN Gold WHEN 4 THEN Cloth "
-                                                      "WHEN 5 THEN Leather WHEN 6 THEN Bone WHEN 7 THEN Alchemy WHEN 8 THEN Cook END AS craftLevel "
-                                                      "FROM synth_recipes WHERE Desynth = 0) AS recipes "
-                                                      "WHERE craftLevel >= GREATEST(Wood, Smith, Gold, Cloth, Leather, Bone, Alchemy, Cook) AND "
-                                                      "craftLevel BETWEEN ? AND ?",
-                                                      skillID,
-                                                      minSkill,
-                                                      maxSkill);
-    FOR_DB_MULTIPLE_RESULTS(rset)
-    {
-        const auto  result = rset->get<uint16>("Result");
-        const auto* PItem  = xi::items::lookup(result);
-        if (PItem == nullptr)
-        {
-            continue;
-        }
-
-        auto resultName = PItem->getName();
-        std::ranges::transform(resultName, resultName.begin(), ::toupper);
-
-        recipes.push_back({
-            .Id         = rset->get<uint32>("ID"),
-            .Result     = result,
-            .Level      = rset->get<uint16>("craftLevel"),
-            .ResultName = std::move(resultName),
-        });
-    }
-
-    std::ranges::sort(recipes,
-                      [](const RankedRecipe& lhs, const RankedRecipe& rhs)
-                      {
-                          return std::tie(lhs.Level, lhs.ResultName, lhs.Id) < std::tie(rhs.Level, rhs.ResultName, rhs.Id);
-                      });
-
-    return recipes;
 }
 
 } // namespace
@@ -174,10 +89,10 @@ GP_SERV_COMMAND_RECIPE::GP_SERV_COMMAND_RECIPE(GP_SERV_COMMAND_RECIPE_TYPE type,
             const uint8 minSkill       = calculatedRank * 10;
             const uint8 maxSkill       = (calculatedRank + 1) * 10;
 
-            const auto recipes = rankedRecipes(skillID, minSkill, maxSkill);
+            const auto recipes = synthutils::getMenuRecipes(skillID, minSkill, maxSkill);
             if (!recipes.empty())
             {
-                loadRecipeDetails(xirand::GetRandomElement(recipes).Id, packet.Details, skillID);
+                fillRecipeDetails(*xirand::GetRandomElement(recipes), packet.Details, skillID);
             }
 
             packet.Details.Type = GP_SERV_COMMAND_RECIPE_TYPE::RecipeDetail1;
@@ -193,10 +108,10 @@ GP_SERV_COMMAND_RECIPE::GP_SERV_COMMAND_RECIPE(GP_SERV_COMMAND_RECIPE_TYPE type,
                 maxSkill = skillLevel;
             }
 
-            const auto recipes = rankedRecipes(skillID, minSkill, maxSkill);
+            const auto recipes = synthutils::getMenuRecipes(skillID, minSkill, maxSkill);
             if (offset < recipes.size())
             {
-                loadRecipeDetails(recipes[offset].Id, packet.Details, skillID);
+                fillRecipeDetails(*recipes[offset], packet.Details, skillID);
             }
 
             packet.Details.Type = GP_SERV_COMMAND_RECIPE_TYPE::RecipeDetail2;
@@ -213,18 +128,18 @@ GP_SERV_COMMAND_RECIPE::GP_SERV_COMMAND_RECIPE(GP_SERV_COMMAND_RECIPE_TYPE type,
                 maxSkill = skillLevel;
             }
 
-            const auto recipes = rankedRecipes(skillID, minSkill, maxSkill);
+            const auto recipes = synthutils::getMenuRecipes(skillID, minSkill, maxSkill);
             for (size_t position = offset; position < recipes.size(); ++position)
             {
                 if (idx == 16)
                 {
                     // The 17th result of a query is not displayed in the menu, but instead is used to signal
                     // to the client that another page is available.  This item ID is stored at 0x32.
-                    packet.List.itemnum_next = recipes[position].Result;
+                    packet.List.itemnum_next = std::to_underlying(recipes[position]->Results.front().Item);
                     break;
                 }
 
-                packet.List.itemnum[idx] = recipes[position].Result;
+                packet.List.itemnum[idx] = std::to_underlying(recipes[position]->Results.front().Item);
                 ++idx;
             }
 

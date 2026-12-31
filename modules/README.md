@@ -90,11 +90,20 @@ Era SQL lives under `era/sql/<expansion>/`, keyed by the same content tags. Unli
 ```txt
 era/lua
 era/sql/abyssea
-era/sql/soa
 era/sql/rov
 ```
 
 Listing plain `era` applies every era SQL folder regardless of your content settings, so list `era/lua` and the `era/sql/<expansion>` folders separately.
+
+## Era game data
+
+Era patches for recipes, gardening, items, spells and other game data live in `era/data/<expansion>/`. Like the SQL, they have no runtime gate. List the expansion folders you want:
+
+```txt
+era/data/abyssea
+era/data/soa
+era/data/rov
+```
 
 ## Era zone data
 
@@ -112,7 +121,7 @@ era/data/wotg/mob_droplist_removal
 
 ## Upgrading an existing init.txt
 
-`init.txt` is usually marked `assume-unchanged`, so an update will not fix your copy. Three changes need action:
+`init.txt` is usually marked `assume-unchanged`, so an update will not fix your copy. Four changes need action:
 
 **The expansion folders moved.** `modules/abyssea`, `modules/rov`, `modules/soa`, `modules/toau` and `modules/wotg` no longer exist; their SQL is now under `era/sql/<expansion>/`. Rename those entries:
 
@@ -142,3 +151,11 @@ era/sql/wotg     ->  era/data/wotg
 ```
 
 `era/data/rov/hoofprint_widescan`, `era/data/rov/mob_droplist_removal`, `era/data/rov/mount_areas`, `era/data/soa/mob_droplist_removal` and `era/data/tvr/mob_droplist_removal` are new and had no SQL before.
+
+**The era SQL for recipes and gardening moved to era data.** Add the data line for each expansion you keep. `era/sql/soa` no longer exists, so remove it:
+
+```txt
+era/sql/abyssea  ->  era/data/abyssea
+era/sql/rov      ->  era/data/rov
+era/sql/soa      ->  era/data/soa
+```

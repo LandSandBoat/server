@@ -50,6 +50,8 @@ DROPPED_TABLES = [
     "skill_ranks",
     "spell_list",
     "status_effects",
+    "synergy_recipes",
+    "synth_recipes",
     "traits",
     "transport",
     "water_points",

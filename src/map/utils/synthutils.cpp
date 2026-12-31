@@ -25,7 +25,8 @@
 #include "common/earth_time.h"
 #include "common/logging.h"
 #include "common/timer.h"
-#include "common/types/flat_hash_map.h"
+#include "data/datasets/synth_recipes/dataset.h"
+#include "data/enums/item.h"
 #include "data/enums/key_item.h"
 #include "data/enums/msg_basic.h"
 #include "entities/battle_entity.h"
@@ -43,6 +44,7 @@
 #include "packets/s2c/0x06f_combine_ans.h"
 #include "packets/s2c/0x070_combine_inf.h"
 #include "roe.h"
+#include "utils/dataset_loader.h"
 #include "zone.h"
 
 #include <fmt/chrono.h>
@@ -51,6 +53,12 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <exception>
+#include <map>
+#include <ranges>
+#include <string>
+#include <tuple>
+#include <utility>
 
 // TODO: This largely overlaps with SynthesisOutcome and could be simplified.
 #define RESULT_SUCCESS 0x00
@@ -63,150 +71,12 @@ namespace synthutils
 namespace
 {
 
-struct SynthRecipe
-{
-    uint32      ID{};
-    uint8       Desynth{};
-    xi::KeyItem RequiredKeyItem{};
-    uint8       Wood{};
-    uint8       Smith{};
-    uint8       Gold{};
-    uint8       Cloth{};
-    uint8       Leather{};
-    uint8       Bone{};
-    uint8       Alchemy{};
-    uint8       Cook{};
-    uint16      Crystal{};
-    uint16      HQCrystal{};
-    uint16      Ingredient1{};
-    uint16      Ingredient2{};
-    uint16      Ingredient3{};
-    uint16      Ingredient4{};
-    uint16      Ingredient5{};
-    uint16      Ingredient6{};
-    uint16      Ingredient7{};
-    uint16      Ingredient8{};
-    uint16      Result{};
-    uint16      ResultHQ1{};
-    uint16      ResultHQ2{};
-    uint16      ResultHQ3{};
-    uint8       ResultQty{};
-    uint8       ResultHQ1Qty{};
-    uint8       ResultHQ2Qty{};
-    uint8       ResultHQ3Qty{};
-
-    std::string ResultName;
-    std::string ContentTag;
-
-    auto getSkillValue(xi::SkillType type) const -> uint16
-    {
-        switch (type)
-        {
-            case xi::SkillType::Woodworking:
-                return Wood;
-            case xi::SkillType::Smithing:
-                return Smith;
-            case xi::SkillType::Goldsmithing:
-                return Gold;
-            case xi::SkillType::Clothcraft:
-                return Cloth;
-            case xi::SkillType::Leathercraft:
-                return Leather;
-            case xi::SkillType::Bonecraft:
-                return Bone;
-            case xi::SkillType::Alchemy:
-                return Alchemy;
-            case xi::SkillType::Cooking:
-                return Cook;
-            default:
-                return 0;
-        }
-    }
-
-    static auto crystalString(uint16 crystalID) -> std::string
-    {
-        std::string out = "None";
-
-        switch (crystalID)
-        {
-            case FIRE_CRYSTAL:
-            case INFERNO_CRYSTAL:
-            case PYRE_CRYSTAL:
-                out = "Fire";
-                break;
-
-            case ICE_CRYSTAL:
-            case GLACIER_CRYSTAL:
-            case FROST_CRYSTAL:
-                out = "Ice";
-                break;
-
-            case WIND_CRYSTAL:
-            case CYCLONE_CRYSTAL:
-            case VORTEX_CRYSTAL:
-                out = "Wind";
-                break;
-
-            case EARTH_CRYSTAL:
-            case TERRA_CRYSTAL:
-            case GEO_CRYSTAL:
-                out = "Earth";
-                break;
-
-            case LIGHTNING_CRYSTAL:
-            case PLASMA_CRYSTAL:
-            case BOLT_CRYSTAL:
-                out = "Lightning";
-                break;
-
-            case WATER_CRYSTAL:
-            case TORRENT_CRYSTAL:
-            case FLUID_CRYSTAL:
-                out = "Water";
-                break;
-
-            case LIGHT_CRYSTAL:
-            case AURORA_CRYSTAL:
-            case GLIMMER_CRYSTAL:
-                out = "Light";
-                break;
-
-            case DARK_CRYSTAL:
-            case TWILIGHT_CRYSTAL:
-            case SHADOW_CRYSTAL:
-                out = "Dark";
-                break;
-        }
-
-        return out;
-    }
-
-    static auto ingredientKey(uint16 crystal, const std::array<uint16, 8>& ingredients) -> std::string
-    {
-        return fmt::format("{}-{}-{}-{}-{}-{}-{}-{}-{}",
-                           crystalString(crystal),
-                           ingredients[0],
-                           ingredients[1],
-                           ingredients[2],
-                           ingredients[3],
-                           ingredients[4],
-                           ingredients[5],
-                           ingredients[6],
-                           ingredients[7]);
-    }
-
-    auto key() const
-    {
-        return ingredientKey(Crystal,
-                             { Ingredient1, Ingredient2, Ingredient3, Ingredient4, Ingredient5, Ingredient6, Ingredient7, Ingredient8 });
-    }
-};
-
-FlatHashMap<std::string, SynthRecipe> synthRecipes;
+// Keyed by crystal element and ingredients.
+std::map<std::pair<xi::Element, xi::data::RecipeIngredients>, xi::data::SynthRecipeData> synthRecipes;
 
 struct CrystalProps
 {
-    uint8           element;
+    xi::Element     element;
     SynthesisEffect effect;
 };
 
@@ -217,37 +87,37 @@ auto crystalProps(uint16 itemId) -> CrystalProps
         case FIRE_CRYSTAL:
         case INFERNO_CRYSTAL:
         case PYRE_CRYSTAL:
-            return { ELEMENT_FIRE, SynthesisEffect::Fire };
+            return { xi::Element::Fire, SynthesisEffect::Fire };
         case ICE_CRYSTAL:
         case GLACIER_CRYSTAL:
         case FROST_CRYSTAL:
-            return { ELEMENT_ICE, SynthesisEffect::Ice };
+            return { xi::Element::Ice, SynthesisEffect::Ice };
         case WIND_CRYSTAL:
         case CYCLONE_CRYSTAL:
         case VORTEX_CRYSTAL:
-            return { ELEMENT_WIND, SynthesisEffect::Wind };
+            return { xi::Element::Wind, SynthesisEffect::Wind };
         case EARTH_CRYSTAL:
         case TERRA_CRYSTAL:
         case GEO_CRYSTAL:
-            return { ELEMENT_EARTH, SynthesisEffect::Earth };
+            return { xi::Element::Earth, SynthesisEffect::Earth };
         case LIGHTNING_CRYSTAL:
         case PLASMA_CRYSTAL:
         case BOLT_CRYSTAL:
-            return { ELEMENT_LIGHTNING, SynthesisEffect::Lightning };
+            return { xi::Element::Thunder, SynthesisEffect::Lightning };
         case WATER_CRYSTAL:
         case TORRENT_CRYSTAL:
         case FLUID_CRYSTAL:
-            return { ELEMENT_WATER, SynthesisEffect::Water };
+            return { xi::Element::Water, SynthesisEffect::Water };
         case LIGHT_CRYSTAL:
         case AURORA_CRYSTAL:
         case GLIMMER_CRYSTAL:
-            return { ELEMENT_LIGHT, SynthesisEffect::Light };
+            return { xi::Element::Light, SynthesisEffect::Light };
         case DARK_CRYSTAL:
         case TWILIGHT_CRYSTAL:
         case SHADOW_CRYSTAL:
-            return { ELEMENT_DARK, SynthesisEffect::Dark };
+            return { xi::Element::Dark, SynthesisEffect::Dark };
     }
-    return { 0, SynthesisEffect::None };
+    return { xi::Element::None, SynthesisEffect::None };
 }
 
 } // namespace
@@ -256,158 +126,105 @@ void LoadSynthRecipes()
 {
     TracyZoneScoped;
 
-    ShowInfo("Loading synth recipes");
+    try
+    {
+        auto recipes = xi::data::loadDataset<xi::data::datasets::synth_recipes::Dataset>();
 
-    synthRecipes.clear();
-
-    // TODO: If we limit by ID ranges, we could use multiple threads to load the recipes
-
-    const auto rset = db::preparedStmt("SELECT "
-                                       "ID, "
-                                       "Desynth, "
-                                       "KeyItem, "
-                                       "Wood, "
-                                       "Smith, "
-                                       "Gold, "
-                                       "Cloth, "
-                                       "Leather, "
-                                       "Bone, "
-                                       "Alchemy, "
-                                       "Cook, "
-                                       "Crystal, "
-                                       "HQCrystal, "
-                                       "Ingredient1, "
-                                       "Ingredient2, "
-                                       "Ingredient3, "
-                                       "Ingredient4, "
-                                       "Ingredient5, "
-                                       "Ingredient6, "
-                                       "Ingredient7, "
-                                       "Ingredient8, "
-                                       "Result, "
-                                       "ResultHQ1, "
-                                       "ResultHQ2, "
-                                       "ResultHQ3, "
-                                       "ResultQty, "
-                                       "ResultHQ1Qty, "
-                                       "ResultHQ2Qty, "
-                                       "ResultHQ3Qty, "
-                                       "ResultName, "
-                                       "content_tag "
-                                       "FROM synth_recipes");
-
-    if (!rset || !rset->rowsCount())
+        synthRecipes.clear();
+        for (auto& recipe : recipes)
+        {
+            synthRecipes.try_emplace({ recipe.Crystal, recipe.Ingredients }, std::move(recipe));
+        }
+    }
+    catch (const std::exception&)
     {
         ShowError("Failed to load synth recipes");
-        return;
     }
+}
 
-    while (rset->next())
+auto getMenuRecipes(const uint16 craft, const uint8 minLevel, const uint8 maxLevel) -> std::vector<const xi::data::SynthRecipeData*>
+{
+    // Uppercase item names sort letters before underscores.
+    std::map<std::tuple<uint8, std::string, std::string>, const xi::data::SynthRecipeData*> ordered;
+
+    for (const auto& recipe : synthRecipes | std::views::values)
     {
-        const auto recipe = SynthRecipe{
-            .ID              = rset->get<uint32>("ID"),
-            .Desynth         = rset->get<uint8>("Desynth"),
-            .RequiredKeyItem = rset->get<xi::KeyItem>("KeyItem"),
-            .Wood            = rset->get<uint8>("Wood"),
-            .Smith           = rset->get<uint8>("Smith"),
-            .Gold            = rset->get<uint8>("Gold"),
-            .Cloth           = rset->get<uint8>("Cloth"),
-            .Leather         = rset->get<uint8>("Leather"),
-            .Bone            = rset->get<uint8>("Bone"),
-            .Alchemy         = rset->get<uint8>("Alchemy"),
-            .Cook            = rset->get<uint8>("Cook"),
-            .Crystal         = rset->get<uint16>("Crystal"),
-            .HQCrystal       = rset->get<uint16>("HQCrystal"),
-            .Ingredient1     = rset->get<uint16>("Ingredient1"),
-            .Ingredient2     = rset->get<uint16>("Ingredient2"),
-            .Ingredient3     = rset->get<uint16>("Ingredient3"),
-            .Ingredient4     = rset->get<uint16>("Ingredient4"),
-            .Ingredient5     = rset->get<uint16>("Ingredient5"),
-            .Ingredient6     = rset->get<uint16>("Ingredient6"),
-            .Ingredient7     = rset->get<uint16>("Ingredient7"),
-            .Ingredient8     = rset->get<uint16>("Ingredient8"),
-            .Result          = rset->get<uint16>("Result"),
-            .ResultHQ1       = rset->get<uint16>("ResultHQ1"),
-            .ResultHQ2       = rset->get<uint16>("ResultHQ2"),
-            .ResultHQ3       = rset->get<uint16>("ResultHQ3"),
-            .ResultQty       = rset->get<uint8>("ResultQty"),
-            .ResultHQ1Qty    = rset->get<uint8>("ResultHQ1Qty"),
-            .ResultHQ2Qty    = rset->get<uint8>("ResultHQ2Qty"),
-            .ResultHQ3Qty    = rset->get<uint8>("ResultHQ3Qty"),
-            .ResultName      = rset->get<std::string>("ResultName"),
-            .ContentTag      = rset->getOrDefault<std::string>("content_tag", ""),
-        };
+        const auto level = recipe.Skills.at(craft - 1);
+        if (recipe.Desynth || level < std::ranges::max(recipe.Skills) || level < minLevel || level > maxLevel)
+        {
+            continue;
+        }
 
-        synthRecipes[recipe.key()] = recipe;
+        const auto* PItem = xi::items::lookup(std::to_underlying(recipe.Results.front().Item));
+        if (PItem == nullptr)
+        {
+            continue;
+        }
+
+        auto resultName = PItem->getName();
+        std::ranges::transform(resultName, resultName.begin(), ::toupper);
+        ordered.try_emplace({ level, std::move(resultName), recipe.Key }, &recipe);
     }
+
+    return ordered | std::views::values | std::ranges::to<std::vector>();
 }
 
 namespace
 {
 
-/********************************************************************************************************************************
- * We check the availability of the recipe and the possibility of its synthesis.                                                 *
- * If its difficulty is 15 levels higher than character skill then recipe is considered too difficult and the synth is canceled. *
- * We also collect all the necessary information about the recipe, to avoid contacting the database repeatedly.                  *
- *                                                                                                                               *
- * In the itemID fields of the ninth cell, we save the recipe ID                                                                 *
- * In the quantity fields of 9-16 cells, write the required skills values                                                        *
- * In the fields itemID and slotID of 10-14 cells, we write the results of the synthesis                                         *
- ********************************************************************************************************************************/
+// Finds the recipe for an offer, checks that the player can attempt it and stores it in the craft state.
+// Refuses a recipe more than 15 levels above the player's skill in any craft it needs.
 // Used in: startSynth
 auto resolveRecipe(CCharEntity* PChar, const SynthOffer& offer) -> bool
 {
     TracyZoneScoped;
 
-    std::array<uint16, 8> ingredientIds{};
-    for (size_t i = 0; i < ingredientIds.size(); ++i)
+    xi::data::RecipeIngredients ingredients{};
+    for (size_t i = 0; i < ingredients.size(); ++i)
     {
-        ingredientIds[i] = offer.ingredients[i].itemId;
+        ingredients[i] = static_cast<xi::Item>(offer.ingredients[i].itemId);
     }
 
-    const auto possibleRecipeKey = SynthRecipe::ingredientKey(offer.crystal.itemId, ingredientIds);
-
-    auto it = synthRecipes.find(possibleRecipeKey);
+    const auto it = synthRecipes.find({ crystalProps(offer.crystal.itemId).element, ingredients });
     if (it == synthRecipes.end())
     {
         PChar->pushPacket<GP_SERV_COMMAND_COMBINE_ANS>(PChar, SynthesisResult::CancelBadRecipe);
         return false;
     }
 
-    const auto& recipe = it->second;
+    const auto& recipe   = it->second;
+    const auto  resultId = std::to_underlying(recipe.Results.front().Item);
 
-    if (!luautils::IsContentEnabled(recipe.ContentTag))
+    if (!luautils::IsContentEnabled(recipe.Content))
     {
         PChar->pushPacket<GP_SERV_COMMAND_COMBINE_ANS>(PChar, SynthesisResult::CancelBadRecipe);
         return false;
     }
 
-    const CItem* PItem = xi::items::lookup(recipe.Result);
-    if (PItem && PItem->hasFlag(xi::ItemFlag::Rare) && charutils::HasItem(PChar, recipe.Result))
+    const CItem* PItem = xi::items::lookup(resultId);
+    if (PItem && PItem->hasFlag(xi::ItemFlag::Rare) && charutils::HasItem(PChar, resultId))
     {
         PChar->pushPacket<GP_SERV_COMMAND_COMBINE_ANS>(PChar, SynthesisResult::CancelRareItem);
         return false;
     }
 
-    if (recipe.RequiredKeyItem != xi::KeyItem::None && !charutils::hasKeyItem(PChar, recipe.RequiredKeyItem))
+    if (recipe.KeyItem != xi::KeyItem::None && !charutils::hasKeyItem(PChar, recipe.KeyItem))
     {
         PChar->pushPacket<GP_SERV_COMMAND_COMBINE_ANS>(PChar, SynthesisResult::CancelBadRecipe);
         return false;
     }
 
     CCraftState::Init data{
-        .recipeId      = recipe.ID,
+        .recipeKey     = recipe.Key,
         .craftMode     = static_cast<CRAFT_TYPE>(recipe.Desynth),
         .crystalItemId = offer.crystal.itemId,
-        .element       = crystalProps(offer.crystal.itemId).element,
-        .results       = { {
-            {},
-            { recipe.Result, recipe.ResultQty },
-            { recipe.ResultHQ1, recipe.ResultHQ1Qty },
-            { recipe.ResultHQ2, recipe.ResultHQ2Qty },
-            { recipe.ResultHQ3, recipe.ResultHQ3Qty },
-        } },
+        .element       = static_cast<uint8>(std::to_underlying(recipe.Crystal) - std::to_underlying(xi::Element::Fire)),
     };
+
+    for (size_t tier = 0; tier < recipe.Results.size(); ++tier)
+    {
+        data.results[tier + 1] = { std::to_underlying(recipe.Results[tier].Item), recipe.Results[tier].Quantity };
+    }
 
     for (size_t i = 0; i < offer.ingredients.size(); ++i)
     {
@@ -416,7 +233,7 @@ auto resolveRecipe(CCharEntity* PChar, const SynthOffer& offer) -> bool
 
     for (uint8 skillID = static_cast<uint8>(xi::SkillType::Woodworking); skillID <= static_cast<uint8>(xi::SkillType::Cooking); ++skillID)
     {
-        const uint16 skillValue   = recipe.getSkillValue(static_cast<xi::SkillType>(skillID));
+        const uint16 skillValue   = recipe.Skills[skillID - static_cast<uint8>(xi::SkillType::Woodworking)];
         const uint16 currentSkill = PChar->RealSkills.skill[skillID];
 
         data.skillRequired[skillID - static_cast<uint8>(xi::SkillType::Woodworking)] = static_cast<uint8>(skillValue);
@@ -1152,21 +969,20 @@ void auditSynth(CCharEntity* PChar, const std::string_view result)
         [result    = std::string(result),
          charId    = PChar->id,
          charName  = PChar->getName(),
-         recipeId  = PChar->craftState().recipeId(),
+         recipeKey = PChar->craftState().recipeKey(),
          startTime = toUtcDatetime(timer::to_utc(PChar->m_LastSynthTime)),
          endTime   = toUtcDatetime(earth_time::now())]()
         {
-            if (!db::preparedStmt("INSERT INTO audit_craft(charid, char_name, recipeid, recipe_name, result, start_time, end_time) "
-                                  "VALUES (?, ?, ?, (SELECT ResultName FROM synth_recipes WHERE ID = ?), ?, ?, ?)",
+            if (!db::preparedStmt("INSERT INTO audit_craft(charid, char_name, recipe_name, result, start_time, end_time) "
+                                  "VALUES (?, ?, ?, ?, ?, ?)",
                                   charId,
                                   charName,
-                                  recipeId,
-                                  recipeId,
+                                  recipeKey,
                                   result,
                                   startTime,
                                   endTime))
             {
-                ShowErrorFmt("Failed to log craft (char: {}, recipe: {}, result: {})", charId, recipeId, result);
+                ShowErrorFmt("Failed to log craft (char: {}, recipe: {}, result: {})", charId, recipeKey, result);
             }
         });
 }

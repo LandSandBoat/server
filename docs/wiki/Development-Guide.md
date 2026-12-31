@@ -803,12 +803,6 @@ So we instead store it as:
 INSERT INTO `guild_item_points` VALUES (0,4360,0,24,3600,0); -- Bastore Sardine (24 / 3600)
 ```
 
-Conversely, the `Banquet Table` recipe doesn't need any additional comments because it has a name field:
-
-```sql
-INSERT INTO `synth_recipes` VALUES (1,0,0,1,0,0,0,0,0,0,0,4099,4241,3553,3554,3555,0,0,0,0,0,3653,3653,3653,3653,1,1,1,1,'Banquet Table','ABYSSEA');
-```
-
 The format of the comment isn't massively important, but it is preferred not to use ';' as a seperator in the middle of your comment. This is a little confusing, as it's the statement-terminator in SQL.
 
 ### <a id="sql-placeholder-data-in-table-rows"/>Placeholder Data in table rows
