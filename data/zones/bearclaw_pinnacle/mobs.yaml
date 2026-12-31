@@ -171,8 +171,6 @@ templates:
     attributes:
       combat:
         skill: scythe
-      resists:
-        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

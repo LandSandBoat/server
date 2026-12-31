@@ -11,7 +11,7 @@ templates:
         skill: staff
       jobs: [blm, rdm]
       resists:
-        immune_status: [gravity, silence, slow, elegy]
+        immune_status: [gravity, slow, elegy]
       render:
         look:
           type:  standard

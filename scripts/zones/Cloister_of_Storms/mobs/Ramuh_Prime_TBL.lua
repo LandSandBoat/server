@@ -11,7 +11,6 @@ local entity = {}
 entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.BLIND)
     mob:addImmunity(xi.immunity.SLOW)
-    mob:addImmunity(xi.immunity.ELEGY)
     mob:addImmunity(xi.immunity.PARALYZE)
     mob:addImmunity(xi.immunity.GRAVITY)
     mob:addImmunity(xi.immunity.BIND)

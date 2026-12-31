@@ -206,7 +206,7 @@ templates:
         delay:    200
         dmg_mult: 175
       resists:
-        immune_status: [gravity, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
         rank_element:
           fire:  11
           light: 10

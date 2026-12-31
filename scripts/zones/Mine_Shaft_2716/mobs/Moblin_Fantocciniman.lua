@@ -71,7 +71,6 @@ local function rollDice(mob)
 end
 
 entity.onMobInitialize = function(mob)
-    mob:addImmunity(xi.immunity.SILENCE)
     mob:addImmunity(xi.immunity.BIND)
     mob:addImmunity(xi.immunity.GRAVITY)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)

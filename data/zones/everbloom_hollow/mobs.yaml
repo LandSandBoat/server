@@ -628,7 +628,7 @@ templates:
         delay: 170
       jobs: [pld, war]
       resists:
-        immune_status: [bind, silence]
+        immune_status: [silence]
       render:
         look:
           type:  standard

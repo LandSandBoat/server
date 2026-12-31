@@ -77,7 +77,6 @@ entity.onMobSpawn = function(mob)
     mob:addImmunity(xi.immunity.PARALYZE)
     mob:addImmunity(xi.immunity.PLAGUE)
     mob:addImmunity(xi.immunity.PETRIFY)
-    mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.TERROR)
 end
 

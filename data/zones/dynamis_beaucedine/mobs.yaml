@@ -10,7 +10,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, elegy, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -81,7 +81,7 @@ templates:
         skill: dagger
       jobs: [rdm, blm]
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -926,7 +926,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1229,7 +1229,7 @@ templates:
         skill: club
       jobs: [whm, whm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, slow, light_sleep, dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000
@@ -3521,7 +3521,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -3600,7 +3600,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -3868,7 +3868,7 @@ templates:
         skill: staff
       jobs: [blm, blm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, elegy, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -7259,7 +7259,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

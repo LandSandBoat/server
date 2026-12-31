@@ -651,7 +651,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
-        immune_status: [bind, light_sleep, dark_sleep, slow]
+        immune_status: [light_sleep, dark_sleep, slow]
       render:
         look:
           type:  standard

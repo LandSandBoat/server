@@ -70,7 +70,7 @@ templates:
         skill: polearm
       jobs: [war, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard

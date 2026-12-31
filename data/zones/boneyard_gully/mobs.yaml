@@ -252,7 +252,7 @@ templates:
         delay: 190
       jobs: [blm, thf]
       resists:
-        immune_status: [bind, stun, silence, paralyze, blind, poison, light_sleep, dark_sleep]
+        immune_status: [bind, silence, paralyze, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

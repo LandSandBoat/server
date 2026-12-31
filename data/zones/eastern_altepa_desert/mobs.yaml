@@ -406,7 +406,7 @@ templates:
         skill: scythe
         delay: 180
       resists:
-        immune_status: [gravity, bind, stun, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, stun, dark_sleep]
       render:
         look:
           type:  standard

@@ -8,7 +8,6 @@ local entity = {}
 
 entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)
-    mob:addImmunity(xi.immunity.DARK_SLEEP)
 end
 
 -- Doesn't fight until Monarch is defeated.

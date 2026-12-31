@@ -38,7 +38,7 @@ templates:
         skill: katana
       jobs: [whm, war]
       resists:
-        immune_status: [stun, silence, light_sleep, dark_sleep]
+        immune_status: [stun, silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -129,7 +129,7 @@ templates:
         skill: katana
       jobs: [blm, war]
       resists:
-        immune_status: [stun, silence, light_sleep, dark_sleep]
+        immune_status: [stun, silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -151,7 +151,7 @@ templates:
         skill: katana
       jobs: [rng, war]
       resists:
-        immune_status: [stun, silence, light_sleep, dark_sleep]
+        immune_status: [stun, silence, light_sleep]
       render:
         look:
           type:  standard
@@ -176,7 +176,7 @@ templates:
         skill: katana
       jobs: [rng, war]
       resists:
-        immune_status: [stun, silence, light_sleep, dark_sleep]
+        immune_status: [stun, silence, dark_sleep]
       render:
         look:
           type:  standard

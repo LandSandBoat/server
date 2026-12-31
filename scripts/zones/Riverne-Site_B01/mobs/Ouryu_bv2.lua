@@ -62,7 +62,6 @@ local function executeMistmelt(mob)
 end
 
 entity.onMobInitialize = function(mob)
-    mob:addImmunity(xi.immunity.SLOW)
     mob:addImmunity(xi.immunity.TERROR)
     mob:addImmunity(xi.immunity.STUN)
     mob:addImmunity(xi.immunity.PLAGUE)

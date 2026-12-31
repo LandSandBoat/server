@@ -43,7 +43,6 @@ local callPetParams =
 }
 
 entity.onMobInitialize = function(mob)
-    mob:addImmunity(xi.immunity.BLIND)
     mob:addImmunity(xi.immunity.DARK_SLEEP)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.PLAGUE)

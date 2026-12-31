@@ -960,8 +960,6 @@ templates:
       combat:
         skill: scythe
       jobs: [thf, thf]
-      resists:
-        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

@@ -9,7 +9,6 @@ local ID = zones[xi.zone.BONEYARD_GULLY]
 local entity = {}
 
 entity.onMobInitialize = function(mob)
-    mob:addImmunity(xi.immunity.SILENCE)
     mob:addImmunity(xi.immunity.PETRIFY)
     mob:addImmunity(xi.immunity.PLAGUE)
     mob:addImmunity(xi.immunity.TERROR)

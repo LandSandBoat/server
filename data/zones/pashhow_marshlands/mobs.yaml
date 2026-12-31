@@ -2274,8 +2274,6 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
-      resists:
-        immune_status: [poison]
       render:
         look:
           type:  standard

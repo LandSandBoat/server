@@ -59,7 +59,7 @@ templates:
         skill: great_sword
       jobs: [blm, whm]
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep, petrify]
+        immune_status: [light_sleep, dark_sleep, petrify]
         rank_element:
           fire:  -2
           earth: -1
