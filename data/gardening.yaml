@@ -1,0 +1,843 @@
+# yaml-language-server: $schema=schemas/gardening.schema.json
+
+# Results by seed and crystal, lowest harvest strength first. Each result covers as many points of strength as its weight.
+# Plants fed twice mix both lists: each result keeps half its weight, and the lists take turns.
+
+gardening:
+  bag_of_fruit_seeds:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   reishi_mushroom
+        qty:    [1, 2]
+        weight: 30
+      - item:   bunch_of_pamamas
+        qty:    [6, 12]
+        weight: 20
+      - item:   blue_rock
+        qty:    [1, 2]
+        weight: 20
+    fire:
+      - item:   ice_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   saruta_orange
+        qty:    [6, 12]
+        weight: 30
+      - item:   yagudo_cherry
+        qty:    [8, 16]
+        weight: 20
+      - item:   red_rock
+        qty:    [1, 2]
+        weight: 20
+    ice:
+      - item:   wind_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   mithran_tomato
+        qty:    [6, 12]
+        weight: 30
+      - item:   bunch_of_buburimu_grapes
+        qty:    [6, 12]
+        weight: 20
+      - item:   translucent_rock
+        qty:    [1, 2]
+        weight: 20
+    wind:
+      - item:   earth_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   bunch_of_san_dorian_grapes
+        qty:    [6, 12]
+        weight: 30
+      - item:   rolanberry
+        qty:    [6, 12]
+        weight: 20
+      - item:   green_rock
+        qty:    [1, 2]
+        weight: 20
+    earth:
+      - item:   lightning_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   san_dorian_carrot
+        qty:    [8, 16]
+        weight: 30
+      - item:   eggplant
+        qty:    [8, 16]
+        weight: 20
+      - item:   yellow_rock
+        qty:    [1, 2]
+        weight: 20
+    thunder:
+      - item:   water_crystal
+        qty:    [6, 12]
+        weight: 20
+      - item:   thundermelon
+        qty:    [6, 12]
+        weight: 20
+      - item:   derfland_pear
+        qty:    [6, 12]
+        weight: 20
+      - item:   coral_fungus
+        qty:    [6, 12]
+        weight: 20
+      - item:   purple_rock
+        qty:    [1, 2]
+        weight: 20
+    water:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 20
+      - item:   fire_crystal
+        qty:    [6, 12]
+        weight: 20
+      - item:   watermelon
+        qty:    [6, 12]
+        weight: 20
+      - item:   kazham_pineapple
+        qty:    [6, 12]
+        weight: 20
+      - item:   blue_rock
+        qty:    [1, 2]
+        weight: 20
+    light:
+      - item:   dark_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   faerie_apple
+        qty:    [6, 12]
+        weight: 20
+      - item:   reishi_mushroom
+        qty:    [1, 2]
+        weight: 30
+      - item:   white_rock
+        qty:    [1, 2]
+        weight: 20
+    dark:
+      - item:   light_crystal
+        qty:    [6, 12]
+        weight: 30
+      - item:   saruta_orange
+        qty:    [6, 12]
+        weight: 30
+      - item:   danceshroom
+        qty:    [6, 12]
+        weight: 20
+      - item:   black_rock
+        qty:    [1, 2]
+        weight: 20
+
+  bag_of_herb_seeds:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   amaryllis
+        qty:    [4, 8]
+        weight: 30
+      - item:   green_rock
+        qty:    [1, 2]
+        weight: 20
+      - item:   king_truffle
+        qty:    [1, 2]
+        weight: 20
+    fire:
+      - item:   ice_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   bunch_of_kazham_peppers
+        qty:    [12, 24]
+        weight: 30
+      - item:   sprig_of_misareaux_parsley
+        qty:    [4, 8]
+        weight: 30
+    ice:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   wind_crystal
+        qty:    [4, 12]
+        weight: 20
+      - item:   sprig_of_chamomile
+        qty:    [4, 8]
+        weight: 20
+      - item:   sleepshroom
+        qty:    [1, 5]
+        weight: 30
+    wind:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 30
+      - item:   earth_crystal
+        qty:    [4, 12]
+        weight: 20
+      - item:   sprig_of_sage
+        qty:    [4, 8]
+        weight: 30
+      - item:   green_rock
+        qty:    [1, 2]
+        weight: 20
+    earth:
+      - item:   lightning_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   carnation
+        qty:    [4, 8]
+        weight: 30
+      - item:   pinch_of_black_pepper
+        qty:    [4, 8]
+        weight: 30
+    thunder:
+      - item:   water_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   bulb_of_mhaura_garlic
+        qty:    [4, 8]
+        weight: 30
+      - item:   sobbing_fungus
+        qty:    [1, 5]
+        weight: 30
+    water:
+      - item:   fire_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   handful_of_bay_leaves
+        qty:    [4, 8]
+        weight: 30
+      - item:   sprig_of_holy_basil
+        qty:    [1, 5]
+        weight: 30
+    light:
+      - item:   dark_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   bulb_of_mhaura_garlic
+        qty:    [6, 12]
+        weight: 30
+      - item:   stick_of_vanilla
+        qty:    [1, 5]
+        weight: 30
+    dark:
+      - item:   light_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   amaryllis
+        qty:    [4, 8]
+        weight: 30
+      - item:   deathball
+        qty:    [1, 2]
+        weight: 30
+
+  bag_of_grain_seeds:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   marguerite
+        qty:    [1, 5]
+        weight: 30
+      - item:   red_rock
+        qty:    [1, 2]
+        weight: 20
+      - item:   puffball
+        qty:    [1, 2]
+        weight: 20
+    fire:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 30
+      - item:   ice_crystal
+        qty:    [4, 12]
+        weight: 20
+      - item:   box_of_tarutaru_rice
+        qty:    [8, 16]
+        weight: 30
+      - item:   red_rock
+        qty:    [1, 2]
+        weight: 20
+    ice:
+      - item:   wind_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   kukuru_bean
+        qty:    [12, 24]
+        weight: 40
+    wind:
+      - item:   earth_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   ear_of_millioncorn
+        qty:    [12, 24]
+        weight: 40
+    earth:
+      - item:   lightning_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   box_of_tarutaru_rice
+        qty:    [4, 8]
+        weight: 40
+    thunder:
+      - item:   water_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   marguerite
+        qty:    [1, 5]
+        weight: 30
+      - item:   coral_fungus
+        qty:    [1, 5]
+        weight: 30
+    water:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   fire_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   pod_of_blue_peas
+        qty:    [12, 24]
+        weight: 30
+    light:
+      - item:   dark_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   handful_of_sunflower_seeds
+        qty:    [12, 24]
+        weight: 40
+    dark:
+      - item:   light_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   box_of_tarutaru_rice
+        qty:    [8, 16]
+        weight: 30
+      - item:   coral_fungus
+        qty:    [1, 5]
+        weight: 30
+
+  bag_of_vegetable_seeds:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   rain_lily
+        qty:    [6, 12]
+        weight: 30
+      - item:   yellow_rock
+        qty:    [1, 2]
+        weight: 20
+      - item:   woozyshroom
+        qty:    [1, 2]
+        weight: 20
+    fire:
+      - item:   ice_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   popoto
+        qty:    [8, 16]
+        weight: 30
+      - item:   burdock_root
+        qty:    [1, 5]
+        weight: 30
+    ice:
+      - item:   wind_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   ball_of_saruta_cotton
+        qty:    [1, 5]
+        weight: 40
+    wind:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 40
+      - item:   earth_crystal
+        qty:    [4, 12]
+        weight: 30
+      - item:   bunch_of_gysahl_greens
+        qty:    [6, 12]
+        weight: 30
+    earth:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 30
+      - item:   lightning_crystal
+        qty:    [4, 12]
+        weight: 30
+      - item:   frost_turnip
+        qty:    [8, 16]
+        weight: 20
+      - item:   yellow_rock
+        qty:    [1, 2]
+        weight: 20
+    thunder:
+      - item:   water_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   wild_onion
+        qty:    [1, 5]
+        weight: 40
+    water:
+      - item:   fire_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   la_theine_cabbage
+        qty:    [8, 16]
+        weight: 30
+      - item:   winterflower
+        qty:    [1, 2]
+        weight: 30
+    light:
+      - item:   dark_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   ginger_root
+        qty:    [1, 5]
+        weight: 40
+    dark:
+      - item:   light_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   woozyshroom
+        qty:    [1, 2]
+        weight: 30
+      - item:   scream_fungus
+        qty:    [1, 2]
+        weight: 30
+
+  bag_of_cactus_stems:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 84
+      - item:   chunk_of_adaman_ore
+        qty:    [1, 2]
+        weight: 16
+    fire:
+      - item:   little_worm
+        qty:    [24, 48]
+        weight: 30
+      - item:   ice_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_copper_ore
+        qty:    [8, 16]
+        weight: 20
+      - item:   red_rock
+        qty:    [1, 5]
+        weight: 20
+    ice:
+      - item:   little_worm
+        qty:    [24, 48]
+        weight: 30
+      - item:   wind_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_gold_ore
+        qty:    [1, 5]
+        weight: 20
+      - item:   translucent_rock
+        qty:    [1, 5]
+        weight: 20
+    wind:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 30
+      - item:   earth_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_tin_ore
+        qty:    [8, 16]
+        weight: 20
+      - item:   green_rock
+        qty:    [1, 5]
+        weight: 20
+    earth:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 30
+      - item:   lightning_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_iron_ore
+        qty:    [4, 12]
+        weight: 20
+      - item:   yellow_rock
+        qty:    [1, 5]
+        weight: 20
+    thunder:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 30
+      - item:   water_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_silver_ore
+        qty:    [1, 5]
+        weight: 20
+      - item:   purple_rock
+        qty:    [1, 5]
+        weight: 20
+    water:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 30
+      - item:   flint_stone
+        qty:    [12, 24]
+        weight: 30
+      - item:   fire_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   blue_rock
+        qty:    [1, 5]
+        weight: 20
+    light:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 30
+      - item:   dark_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   chunk_of_zinc_ore
+        qty:    [4, 12]
+        weight: 20
+      - item:   white_rock
+        qty:    [1, 5]
+        weight: 20
+    dark:
+      - item:   chunk_of_rock_salt
+        qty:    [24, 48]
+        weight: 20
+      - item:   light_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   black_chocobo_feather
+        qty:    [4, 8]
+        weight: 20
+      - item:   black_rock
+        qty:    [1, 5]
+        weight: 20
+      - item:   chunk_of_darksteel_ore
+        qty:    [1, 2]
+        weight: 20
+
+  bag_of_tree_cuttings:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [4, 8]
+        weight: 26
+      - item:   shell_bug
+        qty:    [24, 48]
+        weight: 26
+      - item:   gold_nugget
+        qty:    [4, 8]
+        weight: 20
+      - item:   bag_of_tree_saplings
+        qty:    [1, 2]
+        weight: 28
+    fire:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   ice_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   brass_nugget
+        qty:    [12, 24]
+        weight: 20
+      - item:   red_rose
+        qty:    [8, 16]
+        weight: 20
+      - item:   platinum_beastcoin
+        qty:    [1, 5]
+        weight: 20
+    ice:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 30
+      - item:   wind_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   malboro_vine
+        qty:    [4, 8]
+        weight: 20
+      - item:   steel_nugget
+        qty:    [4, 12]
+        weight: 20
+    wind:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   earth_crystal
+        qty:    [12, 24]
+        weight: 30
+      - item:   copper_nugget
+        qty:    [8, 16]
+        weight: 20
+      - item:   gold_beastcoin
+        qty:    [1, 5]
+        weight: 20
+    earth:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   lightning_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   yagudo_feather
+        qty:    [4, 12]
+        weight: 20
+      - item:   piece_of_crawler_cocoon
+        qty:    [4, 8]
+        weight: 20
+      - item:   iron_nugget
+        qty:    [4, 12]
+        weight: 20
+    thunder:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   water_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   silver_nugget
+        qty:    [4, 12]
+        weight: 20
+      - item:   sprig_of_mistletoe
+        qty:    [1, 2]
+        weight: 20
+      - item:   mythril_beastcoin
+        qty:    [1, 5]
+        weight: 20
+    water:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   fire_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   bronze_nugget
+        qty:    [8, 16]
+        weight: 20
+      - item:   silver_beastcoin
+        qty:    [4, 8]
+        weight: 20
+      - item:   mythril_nugget
+        qty:    [4, 12]
+        weight: 20
+    light:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   dark_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   bird_egg
+        qty:    [4, 12]
+        weight: 20
+      - item:   giant_bird_feather
+        qty:    [1, 5]
+        weight: 20
+      - item:   platinum_nugget
+        qty:    [4, 12]
+        weight: 20
+    dark:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 20
+      - item:   light_crystal
+        qty:    [12, 24]
+        weight: 20
+      - item:   persikos
+        qty:    [4, 8]
+        weight: 20
+      - item:   black_chocobo_feather
+        qty:    [4, 8]
+        weight: 20
+      - item:   darksteel_nugget
+        qty:    [4, 12]
+        weight: 20
+
+  bag_of_tree_saplings:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   reishi_mushroom
+        qty:    [1, 2]
+        weight: 30
+      - item:   gold_leaf
+        qty:    [4, 12]
+        weight: 28
+      - item:   chunk_of_light_ore
+        qty:    [1, 1]
+        weight: 12
+    fire:
+      - item:   ice_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   stick_of_cinnamon
+        qty:    [1, 2]
+        weight: 40
+      - item:   chunk_of_fire_ore
+        qty:    [1, 1]
+        weight: 12
+    ice:
+      - item:   wind_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   platinum_leaf
+        qty:    [6, 12]
+        weight: 40
+      - item:   chunk_of_ice_ore
+        qty:    [1, 1]
+        weight: 12
+    wind:
+      - item:   earth_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   clump_of_windurstian_tea_leaves
+        qty:    [24, 48]
+        weight: 40
+      - item:   chunk_of_wind_ore
+        qty:    [1, 1]
+        weight: 12
+    earth:
+      - item:   lightning_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   kitron
+        qty:    [8, 16]
+        weight: 40
+      - item:   chunk_of_earth_ore
+        qty:    [1, 1]
+        weight: 12
+    thunder:
+      - item:   water_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   silver_leaf
+        qty:    [8, 16]
+        weight: 40
+      - item:   chunk_of_lightning_ore
+        qty:    [1, 1]
+        weight: 12
+    water:
+      - item:   fire_cluster
+        qty:    [1, 2]
+        weight: 48
+      - item:   mythril_leaf
+        qty:    [6, 12]
+        weight: 40
+      - item:   chunk_of_water_ore
+        qty:    [1, 1]
+        weight: 12
+    light:
+      - item:   shell_bug
+        qty:    [24, 48]
+        weight: 30
+      - item:   dark_cluster
+        qty:    [1, 2]
+        weight: 30
+      - item:   gold_leaf
+        qty:    [4, 12]
+        weight: 40
+    dark:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   light_cluster
+        qty:    [1, 2]
+        weight: 30
+      - item:   persikos
+        qty:    [4, 8]
+        weight: 28
+      - item:   chunk_of_dark_ore
+        qty:    [1, 1]
+        weight: 12
+
+  bag_of_wildgrass_seeds:
+    none:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 30
+      - item:   la_theine_cabbage
+        qty:    [6, 12]
+        weight: 20
+      - item:   purple_rock
+        qty:    [1, 2]
+        weight: 30
+      - item:   gregarious_worm
+        qty:    [1, 5]
+        weight: 20
+    fire:
+      - item:   ice_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   bunch_of_gysahl_greens
+        qty:    [12, 24]
+        weight: 30
+      - item:   clump_of_garidav_wildgrass
+        qty:    [8, 16]
+        weight: 30
+    ice:
+      - item:   wind_crystal
+        qty:    [4, 12]
+        weight: 40
+      - item:   zegham_carrot
+        qty:    [6, 12]
+        weight: 30
+      - item:   bunch_of_azouph_greens
+        qty:    [6, 12]
+        weight: 30
+    wind:
+      - item:   earth_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   bunch_of_gysahl_greens
+        qty:    [8, 16]
+        weight: 40
+    earth:
+      - item:   chunk_of_rock_salt
+        qty:    [12, 24]
+        weight: 40
+      - item:   lightning_crystal
+        qty:    [4, 12]
+        weight: 30
+      - item:   vomp_carrot
+        qty:    [8, 16]
+        weight: 30
+    thunder:
+      - item:   little_worm
+        qty:    [12, 24]
+        weight: 30
+      - item:   water_crystal
+        qty:    [4, 12]
+        weight: 20
+      - item:   bunch_of_sharug_greens
+        qty:    [8, 16]
+        weight: 30
+      - item:   purple_rock
+        qty:    [1, 2]
+        weight: 20
+    water:
+      - item:   fire_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   clump_of_tokopekko_wildgrass
+        qty:    [8, 16]
+        weight: 40
+    light:
+      - item:   dark_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   cupid_worm
+        qty:    [1, 5]
+        weight: 40
+    dark:
+      - item:   light_crystal
+        qty:    [4, 12]
+        weight: 60
+      - item:   parasite_worm
+        qty:    [1, 5]
+        weight: 40

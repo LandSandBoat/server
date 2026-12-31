@@ -10,6 +10,7 @@ DROPPED_TABLES = [
     "blue_traits",
     "cheat_types",
     "exp_base",
+    "gardening_results",
     "guild_shops",
     "instance_entities",
     "instance_list",
