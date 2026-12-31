@@ -18,7 +18,7 @@ m:addOverride('xi.server.onServerStart', function()
     -- Changes Turbo Charger Haste to Gear Haste instead of Magic        : https://wiki.ffo.jp/html/8627.html
     -- Adds Burden to Tactical Processor                                 : https://wiki.ffo.jp/html/13527.html
     -- Reduces scaling from Volt Gun                                     : https://wiki.ffo.jp/html/8752.html
-    -- Reduces Burden Decay From Heatsink                                : https://wiki.ffo.jp/html/8629.html
+    -- Removes Burden Decay for all elements from Heatsink               : https://wiki.ffo.jp/html/8629.html
     -- Reduces the potency of Steam Jackets Damage Reduction             : https://wiki.ffo.jp/html/15352.html
     -- Changes Mana Booster from Fast Cast, to global cooldown reduction : https://wiki.ffo.jp/html/8622.html
     xi.automaton.attachmentModifiers['strobe'            ] = { { modifier = xi.mod.ENMITY,                      values = {   5,   15,   25,   40 }, opticFiber = true  }, }
@@ -33,7 +33,7 @@ m:addOverride('xi.server.onServerStart', function()
     xi.automaton.attachmentModifiers['tactical_processor'] = { { modifier = xi.mod.AUTO_DECISION_DELAY,         values = {  50,   70,   85,  115 }, opticFiber = false },
                                                                 { modifier = xi.mod.OVERLOAD_THRESH,             values = {  -5,   -5,   -5,   -5 }, opticFiber = false }, }
     xi.automaton.attachmentModifiers['volt_gun'          ] = { { modifier = xi.mod.VOLT_GUN_POTENCY,            values = {   0,    0,    0,    0 }, opticFiber = false }, }
-    xi.automaton.attachmentModifiers['heatsink'          ] = { { modifier = xi.mod.BURDEN_DECAY,                values = {   1,    1,    1,    1 }, opticFiber = false }, }
+    xi.automaton.attachmentModifiers['heatsink'          ] = { { modifier = xi.mod.BURDEN_DECAY,                values = {   0,    0,    0,    0 }, opticFiber = false }, }
     xi.automaton.attachmentModifiers['steam_jacket'      ] = { { modifier = xi.mod.AUTO_STEAM_JACKET_REDUCTION, values = {  25,   35,   40,   60 }, opticFiber = true  }, }
     xi.automaton.attachmentModifiers['mana_booster'      ] = { { modifier = xi.mod.AUTO_MAGIC_COOLDOWN,         values = {  -2,   -4,   -6,   -8 }, opticFiber = false }, }
 
@@ -94,6 +94,39 @@ end)
 m:addOverride('xi.actions.abilities.pets.attachments.flame_holder.onUnequip', function(pet, attachment)
     xi.automaton.onAttachmentUnequip(pet, attachment)
     pet:removeListener('AUTO_FLAME_HOLDER_END')
+end)
+
+-----------------------------------
+-- Heatsink - Only increases the Burden Decay of Fire Maneuvers. https://wiki.ffo.jp/html/25853.html
+-- Burden Decay per Water Maneuver, on top of the natural decay of 1: https://forum.square-enix.com/ffxi/threads/7090?p=585033
+-----------------------------------
+local heatsinkDecayTable =
+{
+    [0] = 1,
+    [1] = 3,
+    [2] = 4,
+    [3] = 5,
+}
+
+m:addOverride('xi.actions.abilities.pets.attachments.heatsink.onEquip', function(pet, attachment)
+    pet:addListener('EFFECTS_TICK', 'AUTO_HEATSINK_TICK', function(automaton)
+        local master = automaton:getMaster()
+
+        if not master then
+            return
+        end
+
+        local waterManeuvers = xi.automaton.getManeuverCount(master, master:countEffect(xi.effect.WATER_MANEUVER))
+
+        master:addBurden(xi.element.FIRE - 1, -heatsinkDecayTable[waterManeuvers])
+    end)
+
+    xi.automaton.onAttachmentEquip(pet, attachment)
+end)
+
+m:addOverride('xi.actions.abilities.pets.attachments.heatsink.onUnequip', function(pet, attachment)
+    xi.automaton.onAttachmentUnequip(pet, attachment)
+    pet:removeListener('AUTO_HEATSINK_TICK')
 end)
 
 -----------------------------------

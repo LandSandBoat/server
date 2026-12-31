@@ -102,7 +102,7 @@ xi.automaton.attachmentModifiers =
     ['galvanizer'         ] = { { modifier = xi.mod.COUNTER,                     values = {    10,    20,    35,    50 }, opticFiber = true  }, },
     ['hammermill'         ] = { { modifier = xi.mod.SHIELD_BASH,                 values = {    15,    25,    50,   100 }, opticFiber = true  },
                                 { modifier = xi.mod.AUTO_SHIELD_BASH_SLOW,       values = {     0,    12,    19,    25 }, opticFiber = true  }, },
-    ['heatsink'           ] = { { modifier = xi.mod.BURDEN_DECAY,                values = {     2,     4,     5,     6 }, opticFiber = false }, },
+    ['heatsink'           ] = { { modifier = xi.mod.BURDEN_DECAY,                values = {     1,     3,     4,     5 }, opticFiber = false }, },
     ['ice_maker'          ] = { { modifier = xi.mod.AUTO_MAB_COEFFICIENT,        values = {     0,    50,    75,   100 }, opticFiber = true  }, },
     ['inhibitor'          ] = { { modifier = xi.mod.STORETP,                     values = {     5,    15,    25,    40 }, opticFiber = true  }, },
     ['inhibitor_ii'       ] = { { modifier = xi.mod.STORETP,                     values = {    10,    25,    40,    65 }, opticFiber = true  }, },
