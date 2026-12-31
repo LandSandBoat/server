@@ -948,6 +948,15 @@ xi.combat.physical.calculateRangedPDIF = function(actor, target, weaponType, wsA
         actorAttack = math.max(1, math.floor((actor:getStat(xi.mod.RATT) + bonusRangedAttack - distancePenalty) * wsAttackMod * flourishBonus))
     end
 
+    -- handle attuner
+    if actor:isAutomaton() then
+        tpFactor = tpFactor + xi.automaton.handleAttuner(actor, target)
+
+        if tpFactor > 0 then
+            tpIgnoresDefense = true
+        end
+    end
+
     -- Target Defense Modifiers.
     local ignoreDefenseFactor = 1
 

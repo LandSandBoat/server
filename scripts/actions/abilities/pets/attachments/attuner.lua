@@ -4,7 +4,7 @@
 ---@type TAttachment
 local attachmentObject = {}
 
--- This is handled in xi.combat.physical.calculateMeleePDIF
+-- This is handled in xi.combat.physical.calculateMeleePDIF and xi.combat.physical.calculateRangedPDIF
 attachmentObject.onEquip = function(automaton)
 end
 
