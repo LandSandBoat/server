@@ -114,6 +114,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1461,6 +1463,8 @@ templates:
       combat:
         skill: dagger
       jobs: [thf, thf]
+      resists:
+        immune_status: [bind, dark_sleep]
       render:
         look:
           type:  standard
@@ -1490,6 +1494,8 @@ templates:
     attributes:
       combat:
         skill: dagger
+      resists:
+        immune_status: [bind, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -1521,6 +1527,8 @@ templates:
         skill: dagger
         delay: 265
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -1550,6 +1558,8 @@ templates:
       combat:
         skill: dagger
       jobs: [whm, whm]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard

@@ -201,6 +201,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard
@@ -458,6 +460,8 @@ templates:
       combat:
         skill: scythe
         delay: 32767
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard

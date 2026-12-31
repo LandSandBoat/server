@@ -47,7 +47,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, slow, elegy, light_sleep, dark_sleep, gravity]
         dmg_physical:
           slashing: -5000
           piercing: -5000

@@ -651,7 +651,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
-        immune_status: [bind, light_sleep, dark_sleep]
+        immune_status: [bind, light_sleep, dark_sleep, slow]
       render:
         look:
           type:  standard
@@ -717,6 +717,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [poison, terror, petrify]
       render:
         look:
           type:  standard
@@ -988,6 +990,8 @@ templates:
         skill: sword
         delay: 265
       jobs: [pld, pld]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1070,6 +1074,8 @@ templates:
         skill: scythe
         delay: 360
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -1104,6 +1110,8 @@ templates:
         skill: scythe
         delay: 360
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  standard

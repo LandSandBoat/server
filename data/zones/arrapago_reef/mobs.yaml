@@ -649,7 +649,7 @@ templates:
         skill: axe
       jobs: [dnc, dnc]
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  automaton
@@ -1589,6 +1589,8 @@ templates:
       combat:
         skill: axe
       jobs: [cor, cor]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -1624,6 +1626,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, rng]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -1815,7 +1819,7 @@ templates:
         dmg_mult: 125
       jobs: [rng, rng]
       resists:
-        immune_status: [gravity, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, poison, light_sleep, dark_sleep, bind, stun, silence, petrify]
         rank_element:
           fire:    -1
           ice:     -2
@@ -2552,6 +2556,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [gravity, bind, stun, poison, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -3047,7 +3053,7 @@ templates:
         skill: club
       jobs: [rdm, rdm]
       resists:
-        immune_status: [silence, light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep, slow]
         rank_status:
           dark_sleep: 4
       render:

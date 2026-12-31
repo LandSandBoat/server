@@ -250,7 +250,7 @@ templates:
         delay: 220
       jobs: [war, mnk]
       resists:
-        immune_status: [light_sleep, dark_sleep, terror]
+        immune_status: [light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -306,6 +306,8 @@ templates:
         skill: great_katana
         delay: 200
       jobs: [sam, rng]
+      resists:
+        immune_status: [silence, petrify, plague]
       render:
         look:
           type:  standard
@@ -357,7 +359,7 @@ templates:
         skill: great_axe
         delay: 200
       resists:
-        immune_status: [light_sleep, dark_sleep, terror]
+        immune_status: [light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard

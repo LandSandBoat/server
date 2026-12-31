@@ -1014,6 +1014,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [bind, paralyze, blind, dark_sleep]
       render:
         look:
           type:  standard
@@ -1032,6 +1034,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [bind, paralyze, blind, slow, poison, dark_sleep]
       render:
         look:
           type:  standard
@@ -1048,6 +1052,8 @@ templates:
     id:      1470
     species: tarutaru
     attributes:
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:   equipped

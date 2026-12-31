@@ -11,7 +11,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, silence, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -49,7 +49,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -225,6 +225,8 @@ templates:
         skill: dagger
         delay: 280
       jobs: [pld, pld]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -602,6 +604,8 @@ templates:
         skill:    hand_to_hand
         delay:    480
         dmg_mult: 125
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep, petrify]
       mods:
         udmgbreath: -6725
       jobs: [mnk, mnk]
@@ -658,6 +662,8 @@ templates:
         skill: great_sword
         delay: 230
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  automaton
@@ -680,6 +686,8 @@ templates:
         skill: dagger
         delay: 280
       jobs: [pld, pld]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -1709,6 +1717,8 @@ templates:
       combat:
         skill: scythe
         delay: 265
+      resists:
+        immune_status: [poison, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard

@@ -1079,6 +1079,8 @@ templates:
       combat:
         skill: staff
       jobs: [rdm, blm]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -1131,6 +1133,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, drk]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard

@@ -34,6 +34,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [plague]
         rank_element:
           ice:      1
           wind:     1
@@ -82,6 +83,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [plague]
         rank_element:
           ice:      1
           wind:     1
@@ -432,6 +434,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -463,6 +467,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -494,6 +500,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -548,6 +556,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [plague]
         rank_element:
           ice:      1
           wind:     1
@@ -2562,6 +2571,8 @@ templates:
         skill: staff
         delay: 280
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -3274,6 +3285,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [gravity, silence]
       render:
         look:
           type:  standard
@@ -3342,6 +3355,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard

@@ -64,6 +64,8 @@ templates:
         skill: staff
         delay: 270
       jobs: [blm, blm]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard
@@ -157,7 +159,7 @@ templates:
         delay: 320
       jobs: [whm, whm]
       resists:
-        immune_status: [stun, paralyze, blind, slow, elegy]
+        immune_status: [stun, paralyze, blind, slow, elegy, silence, poison]
       render:
         look:
           type:  standard
@@ -283,6 +285,8 @@ templates:
         skill: hand_to_hand
         delay: 320
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard
@@ -1391,6 +1395,8 @@ templates:
       combat:
         skill: axe
       jobs: [rdm, blm]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard
@@ -1521,6 +1527,8 @@ templates:
         skill: staff
         delay: 300
       jobs: [blm, rdm]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard
@@ -2049,6 +2057,8 @@ templates:
       combat:
         skill: great_katana
       jobs: [sam, sam]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  misc
@@ -2316,6 +2326,8 @@ templates:
     attributes:
       combat:
         skill: club
+      resists:
+        immune_status: [gravity, bind, dark_sleep]
       render:
         look:
           type:  standard

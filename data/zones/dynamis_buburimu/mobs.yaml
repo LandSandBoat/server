@@ -75,6 +75,8 @@ templates:
       speed: 27
       combat:
         skill: great_axe
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard

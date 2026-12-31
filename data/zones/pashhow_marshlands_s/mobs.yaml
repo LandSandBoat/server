@@ -1433,6 +1433,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [poison, petrify]
       render:
         look:
           type:  standard
@@ -1541,6 +1543,8 @@ templates:
         skill: dagger
         delay: 265
       jobs: [bst, bst]
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  standard

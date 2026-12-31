@@ -164,6 +164,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  misc
@@ -360,6 +362,8 @@ templates:
       combat:
         delay: 0
       jobs: [blm, blm]
+      resists:
+        immune_status: [silence, paralyze, blind, slow, poison, elegy, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -438,6 +442,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:   equipped

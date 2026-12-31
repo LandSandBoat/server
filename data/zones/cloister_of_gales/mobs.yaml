@@ -89,7 +89,7 @@ templates:
         skill: great_axe
       jobs: [war, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, poison, petrify]
         rank_element:
           fire:    6
           thunder: 6

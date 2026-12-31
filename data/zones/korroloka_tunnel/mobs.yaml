@@ -41,6 +41,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [pld, pld]
+      resists:
+        immune_status: [poison, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

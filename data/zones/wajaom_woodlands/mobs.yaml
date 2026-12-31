@@ -280,6 +280,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1063,6 +1065,7 @@ templates:
         delay: 280
       jobs: [blm, whm]
       resists:
+        immune_status: [light_sleep, dark_sleep, petrify]
         rank_element:
           fire:   1
           ice:   -1
@@ -1476,7 +1479,7 @@ templates:
         skill: scythe
         delay: 320
       resists:
-        immune_status: [poison]
+        immune_status: [poison, light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -2822,7 +2825,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [stun, light_sleep, dark_sleep]
+        immune_status: [stun, light_sleep, dark_sleep, gravity, bind, terror, petrify, plague]
         dmg_physical:
           blunt: -1250
         rank_element:
@@ -3285,7 +3288,7 @@ templates:
         skill: scythe
         delay: 200
       resists:
-        immune_status: [gravity, light_sleep, dark_sleep]
+        immune_status: [gravity, light_sleep, dark_sleep, silence, petrify]
         dmg_physical:
           slashing: 20000
           piercing:  2500
@@ -3479,6 +3482,7 @@ templates:
       combat:
         skill: staff
       resists:
+        immune_status: [dark_sleep]
         rank_element:
           fire:  2
           water: 2

@@ -258,6 +258,8 @@ templates:
         skill: polearm
         delay: 290
       jobs: [drg, whm]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

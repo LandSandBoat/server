@@ -93,6 +93,8 @@ templates:
       combat:
         skill: polearm
       jobs: [war, rdm]
+      resists:
+        immune_status: [terror, plague]
       render:
         look:
           type:  standard

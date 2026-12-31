@@ -253,7 +253,7 @@ templates:
         skill: great_sword
       jobs: [rdm, rdm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, gravity]
       render:
         look:
           type:  automaton
@@ -344,6 +344,8 @@ templates:
         skill: scythe
         delay: 210
       jobs: [pld, pld]
+      resists:
+        immune_status: [elegy, petrify]
       render:
         look:
           type:  standard

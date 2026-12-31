@@ -81,6 +81,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -101,6 +103,8 @@ templates:
       combat:
         skill: club
       jobs: [blm, blm]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -124,6 +128,8 @@ templates:
       combat:
         skill: club
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -146,6 +152,8 @@ templates:
         skill: polearm
         delay: 360
       jobs: [drg, drg]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -170,6 +178,8 @@ templates:
       combat:
         skill: polearm
       jobs: [drk, drk]
+      resists:
+        immune_status: [silence, paralyze]
       render:
         look:
           type:  standard
@@ -451,6 +461,8 @@ templates:
         skill: club
         delay: 400
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -564,6 +576,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -586,6 +600,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -605,6 +621,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -805,6 +823,8 @@ templates:
     attributes:
       combat:
         skill: club
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -828,6 +848,8 @@ templates:
         skill: katana
         delay: 280
       jobs: [thf, thf]
+      resists:
+        immune_status: [gravity, bind, stun, dark_sleep, petrify]
       render:
         look:
           type:  automaton
@@ -854,6 +876,8 @@ templates:
         skill: dagger
         delay: 220
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1031,6 +1055,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1054,6 +1080,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1097,6 +1125,8 @@ templates:
     attributes:
       combat:
         skill: great_sword
+      resists:
+        immune_status: [paralyze]
       render:
         look:
           type:  standard
@@ -1172,6 +1202,7 @@ templates:
         dmg_mult: 125
       jobs: [nin, nin]
       resists:
+        immune_status: [stun]
         rank_element:
           fire:    4
           ice:     2
@@ -1270,6 +1301,8 @@ templates:
         skill: axe
         delay: 400
       jobs: [rng, rng]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -1312,6 +1345,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [gravity, bind, stun, silence, paralyze, dark_sleep]
       render:
         look:
           type:  standard
@@ -1444,6 +1479,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [smn, smn]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  automaton
@@ -1489,6 +1526,8 @@ templates:
       combat:
         skill: axe
       jobs: [cor, cor]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  automaton
@@ -1533,6 +1572,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, rng]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -1629,6 +1670,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  automaton
@@ -1703,6 +1746,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [smn, smn]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -1771,6 +1816,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, blm]
+      resists:
+        immune_status: [bind, stun, paralyze, slow, dark_sleep]
       render:
         look:
           type:  standard
@@ -1791,6 +1838,8 @@ templates:
       combat:
         skill: club
       jobs: [drk, drk]
+      resists:
+        immune_status: [stun, blind, slow, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1924,6 +1973,8 @@ templates:
         skill: great_axe
         delay: 280
       jobs: [whm, whm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  automaton
@@ -1970,6 +2021,8 @@ templates:
         skill: great_katana
         delay: 280
       jobs: [pld, pld]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1991,6 +2044,8 @@ templates:
         skill: great_katana
         delay: 280
       jobs: [pld, pld]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2009,6 +2064,8 @@ templates:
         skill: katana
         delay: 280
       jobs: [thf, thf]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2054,6 +2111,8 @@ templates:
         skill: great_katana
         delay: 280
       jobs: [thf, nin]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2075,6 +2134,8 @@ templates:
         skill: katana
         delay: 280
       jobs: [thf, thf]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2138,6 +2199,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2298,6 +2361,8 @@ templates:
       combat:
         skill: axe
       jobs: [sam, sam]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2372,6 +2437,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [gravity, dark_sleep]
       render:
         look:
           type:  automaton
@@ -2393,6 +2460,8 @@ templates:
       combat:
         skill: axe
       jobs: [sam, sam]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2463,6 +2532,8 @@ templates:
         skill: dagger
         delay: 280
       jobs: [blu, blu]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -2639,6 +2710,8 @@ templates:
       combat:
         skill: axe
       jobs: [drk, drk]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  automaton
@@ -2661,6 +2734,8 @@ templates:
       combat:
         skill: katana
       jobs: [blm, blm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  automaton
@@ -2685,6 +2760,8 @@ templates:
       combat:
         skill: katana
       jobs: [blm, blm]
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  automaton
@@ -2729,6 +2806,8 @@ templates:
       combat:
         skill: scythe
         delay: 220
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2752,6 +2831,8 @@ templates:
         skill: dagger
         delay: 220
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [gravity, bind, dark_sleep]
       render:
         look:
           type:  standard
@@ -2799,6 +2880,8 @@ templates:
         skill: axe
         delay: 280
       jobs: [blm, whm]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -2869,6 +2952,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2911,6 +2996,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [gravity, bind, stun, silence, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -2933,6 +3020,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [silence, petrify]
       render:
         look:
           type:  standard
@@ -2953,6 +3042,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3024,6 +3115,8 @@ templates:
       combat:
         skill: scythe
       jobs: [thf, thf]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3044,6 +3137,8 @@ templates:
         skill: dagger
         delay: 280
       jobs: [bst, bst]
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  automaton
@@ -3069,6 +3164,8 @@ templates:
         skill: axe
         delay: 230
       jobs: [rng, rng]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -3091,6 +3188,8 @@ templates:
         skill: axe
         delay: 230
       jobs: [rng, rng]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -3110,6 +3209,8 @@ templates:
       combat:
         skill: great_axe
         delay: 320
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3131,6 +3232,8 @@ templates:
       combat:
         skill: great_axe
         delay: 320
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3150,6 +3253,8 @@ templates:
       combat:
         skill: great_axe
         delay: 280
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -3214,6 +3319,8 @@ templates:
       combat:
         skill: great_axe
         delay: 280
+      resists:
+        immune_status: [dark_sleep, petrify]
       render:
         look:
           type:  automaton
@@ -3279,6 +3386,8 @@ templates:
         skill: scythe
         delay: 230
       jobs: [pup, pup]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -3365,6 +3474,8 @@ templates:
         skill: club
         delay: 320
       jobs: [whm, whm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  automaton
@@ -3545,6 +3656,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

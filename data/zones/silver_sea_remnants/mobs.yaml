@@ -55,6 +55,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, plague]
         rank_element:
           ice:      1
           wind:     1
@@ -92,6 +93,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -141,6 +144,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -193,6 +198,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -244,6 +251,8 @@ templates:
         skill: sword
         delay: 360
       jobs: [cor, cor]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  misc
@@ -268,6 +277,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  misc
@@ -293,6 +304,8 @@ templates:
         skill: sword
         delay: 360
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [light_sleep, dark_sleep, plague]
       render:
         look:
           type:  misc
@@ -319,6 +332,8 @@ templates:
         skill: dagger
         delay: 360
       jobs: [rng, rng]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  misc
@@ -341,6 +356,8 @@ templates:
       combat:
         skill: scythe
         delay: 380
+      resists:
+        immune_status: [stun, slow, poison, elegy, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -370,6 +387,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -415,6 +434,8 @@ templates:
         skill: scythe
         delay: 220
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -450,6 +471,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -475,6 +498,8 @@ templates:
         skill: axe
         delay: 150
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -505,6 +530,8 @@ templates:
       combat:
         skill: great_katana
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -527,6 +554,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -549,6 +578,8 @@ templates:
     attributes:
       combat:
         skill: sword
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -569,6 +600,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -589,6 +622,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -610,6 +645,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -640,6 +677,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -673,6 +712,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  misc
@@ -701,6 +742,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [paralyze]
       render:
         look:
           type:  standard
@@ -721,6 +764,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -768,6 +813,8 @@ templates:
         skill: great_axe
         delay: 320
       jobs: [war, bst]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -878,6 +925,8 @@ templates:
       combat:
         skill: sword
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  misc

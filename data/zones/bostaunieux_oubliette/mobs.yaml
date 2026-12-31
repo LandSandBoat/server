@@ -758,6 +758,8 @@ templates:
     attributes:
       combat:
         skill: sword
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

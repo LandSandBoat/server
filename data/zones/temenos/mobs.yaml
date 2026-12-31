@@ -691,6 +691,8 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard
@@ -983,6 +985,8 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
+      resists:
+        immune_status: [slow, light_sleep]
       render:
         look:
           type:  standard

@@ -109,6 +109,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard

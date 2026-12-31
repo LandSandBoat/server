@@ -13,6 +13,8 @@ templates:
         skill: axe
         delay: 280
       jobs: [blm, blm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  automaton
@@ -167,6 +169,8 @@ templates:
         skill: great_katana
         delay: 280
       jobs: [pld, pld]
+      resists:
+        immune_status: [poison, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -493,6 +497,8 @@ templates:
         skill: great_katana
         delay: 280
       jobs: [nin, nin]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  automaton
@@ -567,6 +573,8 @@ templates:
         skill: great_axe
         delay: 280
       jobs: [whm, whm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, petrify, plague]
       render:
         look:
           type:  automaton

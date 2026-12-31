@@ -148,6 +148,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
+        immune_status: [poison, light_sleep, dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000
@@ -872,6 +873,7 @@ templates:
         skill: scythe
         delay: 170
       resists:
+        immune_status: [dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000
@@ -971,6 +973,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard

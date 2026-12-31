@@ -183,7 +183,7 @@ templates:
       combat:
         skill: axe
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, light_sleep, dark_sleep, silence, paralyze]
       render:
         look:
           type:  standard
@@ -660,6 +660,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, rdm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard
@@ -684,7 +686,7 @@ templates:
         skill: scythe
       jobs: [pld, war]
       resists:
-        immune_status: [gravity, bind, paralyze, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, paralyze, light_sleep, dark_sleep, silence, poison]
       render:
         look:
           type:  standard

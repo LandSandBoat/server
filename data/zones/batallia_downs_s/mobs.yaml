@@ -844,6 +844,8 @@ templates:
       combat:
         skill: axe
       jobs: [drk, drk]
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  standard
@@ -1300,6 +1302,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  standard
@@ -1802,6 +1806,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  standard
@@ -2153,6 +2159,8 @@ templates:
       combat:
         skill: polearm
       jobs: [drg, drg]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep, petrify]
       render:
         look:
           type:  equipped

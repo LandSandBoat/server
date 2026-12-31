@@ -1129,6 +1129,8 @@ templates:
       combat:
         skill: dagger
       jobs: [dnc, war]
+      resists:
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

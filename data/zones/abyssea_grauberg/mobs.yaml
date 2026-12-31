@@ -539,6 +539,7 @@ templates:
       combat:
         skill: great_axe
       resists:
+        immune_status: [bind, stun, poison, elegy, light_sleep, dark_sleep, petrify]
         rank_element:
           fire:    6
           thunder: 6

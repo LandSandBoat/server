@@ -869,6 +869,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, rdm]
+      resists:
+        immune_status: [bind, dark_sleep]
       render:
         look:
           type:  standard
@@ -1586,6 +1588,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [bind]
       render:
         look:
           type:  standard

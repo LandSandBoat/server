@@ -263,7 +263,7 @@ templates:
         dmg_mult: 200
       jobs: [whm, thf]
       resists:
-        immune_status: [silence, light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard

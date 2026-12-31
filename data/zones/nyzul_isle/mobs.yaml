@@ -87,6 +87,8 @@ templates:
       combat:
         skill: club
       jobs: [pld, pld]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -260,6 +262,8 @@ templates:
       combat:
         skill: sword
       jobs: [blu, blu]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  misc
@@ -504,6 +508,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [paralyze]
       render:
         look:
           type:  standard
@@ -1063,6 +1069,8 @@ templates:
         skill: scythe
         delay: 360
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard
@@ -1204,7 +1212,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard
@@ -2197,6 +2205,8 @@ templates:
       combat:
         skill: scythe
         delay: 350
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard
@@ -2793,6 +2803,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2813,6 +2825,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -4411,6 +4425,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  standard
@@ -4848,6 +4864,8 @@ templates:
       combat:
         skill: dagger
       jobs: [blu, blu]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  misc
@@ -4871,6 +4889,8 @@ templates:
       combat:
         skill: sword
       jobs: [rdm, whm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -6305,6 +6325,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [blind, dark_sleep]
       render:
         look:
           type:  standard

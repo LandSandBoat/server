@@ -613,6 +613,8 @@ templates:
       combat:
         skill: sword
       jobs: [pld, blm]
+      resists:
+        immune_status: [bind, stun, dark_sleep]
       render:
         look:
           type:  standard

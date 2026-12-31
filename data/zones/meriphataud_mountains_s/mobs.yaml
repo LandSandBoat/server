@@ -359,6 +359,8 @@ templates:
       combat:
         skill: scythe
       jobs: [drk, drk]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -3275,6 +3277,8 @@ templates:
       combat:
         skill: katana
       jobs: [war, bst]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3298,6 +3302,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

@@ -46,6 +46,8 @@ templates:
       combat:
         skill: staff
       jobs: [smn, blm]
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, blind, dark_sleep]
       render:
         look:
           type:  standard

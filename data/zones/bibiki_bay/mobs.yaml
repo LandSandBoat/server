@@ -1083,6 +1083,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [pld, pld]
+      resists:
+        immune_status: [paralyze, blind]
       render:
         look:
           type:  standard
@@ -1116,6 +1118,8 @@ templates:
       combat:
         skill: polearm
         delay: 210
+      resists:
+        immune_status: [silence, light_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1268,6 +1272,8 @@ templates:
       combat:
         skill: dagger
       jobs: [rng, rng]
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:   equipped
@@ -1300,6 +1306,8 @@ templates:
       combat:
         skill: scythe
       jobs: [war, drg]
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard
@@ -1333,7 +1341,7 @@ templates:
         skill: scythe
         delay: 290
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  standard

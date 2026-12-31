@@ -76,6 +76,8 @@ templates:
       combat:
         skill: dagger
       jobs: [brd, brd]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  misc
@@ -224,7 +226,7 @@ templates:
         skill: staff
       jobs: [blm, rdm]
       resists:
-        immune_status: [stun, slow, elegy]
+        immune_status: [stun, slow, elegy, terror]
       render:
         look:
           type:  standard
@@ -657,7 +659,7 @@ templates:
         skill: staff
       jobs: [blm, rdm]
       resists:
-        immune_status: [poison]
+        immune_status: [poison, plague]
       render:
         look:
           type:  standard

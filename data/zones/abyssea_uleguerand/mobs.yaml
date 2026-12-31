@@ -85,7 +85,7 @@ templates:
         skill: great_axe
       jobs: [war, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, gravity, bind, silence, slow, petrify]
       render:
         look:
           type:  standard
@@ -423,7 +423,7 @@ templates:
         skill: dagger
       jobs: [rdm, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, gravity, bind, silence, slow, petrify]
       render:
         look:
           type:  standard
@@ -496,6 +496,8 @@ templates:
       combat:
         skill: scythe
       jobs: [drk, rdm]
+      resists:
+        immune_status: [bind, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -767,6 +769,8 @@ templates:
       combat:
         skill: dagger
       jobs: [thf, thf]
+      resists:
+        immune_status: [bind, stun, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -1223,6 +1227,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [gravity, bind, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -1395,6 +1401,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind]
       render:
         look:
           type:  standard

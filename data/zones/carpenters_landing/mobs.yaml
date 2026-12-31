@@ -179,6 +179,8 @@ templates:
         skill: staff
         delay: 300
       jobs: [blm, blm]
+      resists:
+        immune_status: [petrify, plague]
       render:
         look:
           type:  standard
@@ -205,6 +207,8 @@ templates:
       combat:
         skill: staff
       jobs: [smn, smn]
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -231,6 +235,8 @@ templates:
         skill: dagger
         delay: 260
       jobs: [thf, thf]
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -257,6 +263,8 @@ templates:
         skill: dagger
         delay: 290
       jobs: [nin, nin]
+      resists:
+        immune_status: [petrify, plague]
       render:
         look:
           type:  standard
@@ -1299,6 +1307,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  standard

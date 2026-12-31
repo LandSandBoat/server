@@ -124,6 +124,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, bst]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -187,6 +189,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -695,6 +699,8 @@ templates:
       combat:
         skill: axe
         delay: 32000
+      resists:
+        immune_status: [elegy, dark_sleep]
       render:
         look:
           type:  standard
@@ -731,6 +737,8 @@ templates:
         skill: sword
         delay: 220
       jobs: [pld, pld]
+      resists:
+        immune_status: [stun, silence, paralyze, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -855,6 +863,8 @@ templates:
       combat:
         skill: axe
       jobs: [drk, drk]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1720,6 +1730,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, rng]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1741,6 +1753,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -2384,6 +2398,8 @@ templates:
       combat:
         skill: sword
       jobs: [pld, pld]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -2590,6 +2606,8 @@ templates:
       combat:
         skill: scythe
       jobs: [rng, rng]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -2655,6 +2673,8 @@ templates:
         skill: hand_to_hand
         delay: 480
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

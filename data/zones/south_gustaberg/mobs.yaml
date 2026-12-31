@@ -284,7 +284,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard

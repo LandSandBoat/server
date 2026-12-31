@@ -1310,6 +1310,8 @@ templates:
         skill: hand_to_hand
         delay: 360
       jobs: [mnk, mnk]
+      resists:
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

@@ -241,6 +241,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [bind, stun, elegy, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -411,6 +413,8 @@ templates:
       combat:
         skill: dagger
       jobs: [rdm, whm]
+      resists:
+        immune_status: [bind, silence, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -1639,6 +1643,8 @@ templates:
         skill: axe
         delay: 265
       jobs: [whm, whm]
+      resists:
+        immune_status: [bind, terror, plague]
       render:
         look:
           type:  standard
@@ -1663,6 +1669,8 @@ templates:
         skill: axe
         delay: 265
       jobs: [whm, whm]
+      resists:
+        immune_status: [gravity, bind, terror, plague]
       render:
         look:
           type:  standard

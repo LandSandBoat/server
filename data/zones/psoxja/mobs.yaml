@@ -541,6 +541,8 @@ templates:
       combat:
         skill: staff
       jobs: [pld, pld]
+      resists:
+        immune_status: [paralyze]
       render:
         look:
           type:  standard
@@ -564,6 +566,8 @@ templates:
       combat:
         skill: staff
       jobs: [pld, pld]
+      resists:
+        immune_status: [blind, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -610,6 +614,8 @@ templates:
       combat:
         skill: staff
       jobs: [pld, rdm]
+      resists:
+        immune_status: [paralyze, slow, dark_sleep]
       render:
         look:
           type:  standard
@@ -1414,6 +1420,8 @@ templates:
       combat:
         skill: club
       jobs: [blm, whm]
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard

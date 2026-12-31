@@ -14,6 +14,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [paralyze, blind, slow]
       render:
         look:
           type:  standard

@@ -773,6 +773,8 @@ templates:
       combat:
         skill: club
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

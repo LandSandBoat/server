@@ -159,6 +159,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, whm]
+      resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard

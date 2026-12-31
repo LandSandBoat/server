@@ -1649,6 +1649,7 @@ templates:
         skill: club
       jobs: [whm, brd]
       resists:
+        immune_status: [terror]
         rank_element:
           ice: -3
         rank_status:

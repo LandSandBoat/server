@@ -101,6 +101,7 @@ templates:
         delay: 210
       jobs: [whm, pld]
       resists:
+        immune_status: [poison]
         dmg_physical:
           blunt: 5000
           h2h:   2500

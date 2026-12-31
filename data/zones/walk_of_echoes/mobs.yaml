@@ -10,6 +10,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, blind, slow, dark_sleep]
       render:
         look:
           type:  standard
@@ -55,6 +57,8 @@ templates:
       combat:
         skill: club
       jobs: [sch, rdm]
+      resists:
+        immune_status: [slow]
       render:
         look:
           type:  standard
@@ -101,6 +105,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, silence, blind, dark_sleep]
       render:
         look:
           type:  standard
@@ -446,6 +452,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard
@@ -482,6 +490,8 @@ templates:
     species: humes
     type:    [battlefield]
     attributes:
+      resists:
+        immune_status: [light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -604,7 +614,7 @@ templates:
         skill: dagger
       jobs: [rdm, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, gravity, bind, silence, paralyze]
       render:
         look:
           type:  standard
@@ -769,6 +779,7 @@ templates:
         skill: dagger
       jobs: [dnc, dnc]
       resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, petrify]
         rank_element:
           light: 2
           dark:  4
@@ -918,6 +929,7 @@ templates:
         skill: staff
       jobs: [blm, blm]
       resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, petrify]
         rank_element:
           fire:    3
           ice:     3
@@ -1123,6 +1135,8 @@ templates:
       combat:
         skill: scythe
       jobs: [sam, sam]
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, blind, dark_sleep]
       render:
         look:
           type:  standard
@@ -1147,6 +1161,7 @@ templates:
       combat:
         skill: scythe
       resists:
+        immune_status: [silence]
         dmg_physical:
           blunt: -1250
         rank_element:
@@ -1303,6 +1318,8 @@ templates:
     attributes:
       combat:
         skill: sword
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard

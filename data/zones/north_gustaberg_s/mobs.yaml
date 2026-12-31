@@ -1285,6 +1285,8 @@ templates:
         skill: great_axe
         delay: 265
       jobs: [rdm, blm]
+      resists:
+        immune_status: [stun, silence, paralyze, dark_sleep]
       render:
         look:
           type:  standard
@@ -1692,6 +1694,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  standard

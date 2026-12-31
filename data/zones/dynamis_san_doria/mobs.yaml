@@ -1786,6 +1786,8 @@ templates:
         skill: staff
         delay: 280
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

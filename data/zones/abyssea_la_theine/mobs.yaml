@@ -274,6 +274,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -1123,6 +1125,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, war]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -1495,6 +1499,8 @@ templates:
       combat:
         skill: sword
       jobs: [pld, pld]
+      resists:
+        immune_status: [bind, dark_sleep]
       render:
         look:
           type:  standard

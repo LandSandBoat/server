@@ -44,6 +44,8 @@ templates:
       combat:
         skill: club
       jobs: [blm, whm]
+      resists:
+        immune_status: [gravity, bind, paralyze, slow]
       render:
         look:
           type:  misc
@@ -166,6 +168,8 @@ templates:
       combat:
         skill: sword
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [terror, plague]
       render:
         look:
           type:  standard
@@ -189,6 +193,8 @@ templates:
         skill: sword
         delay: 300
       jobs: [drk, war]
+      resists:
+        immune_status: [silence, light_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1668,6 +1674,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1692,6 +1700,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1716,6 +1726,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard

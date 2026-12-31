@@ -939,6 +939,7 @@ templates:
         skill: staff
       jobs: [blm, rdm]
       resists:
+        immune_status: [dark_sleep]
         rank_element:
           ice:      2
           earth:    1
@@ -1063,6 +1064,8 @@ templates:
     attributes:
       combat:
         skill: great_sword
+      resists:
+        immune_status: [bind, blind, dark_sleep]
       render:
         look:
           type:  standard

@@ -122,7 +122,7 @@ templates:
         skill: scythe
         delay: 320
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard

@@ -282,6 +282,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard
@@ -685,6 +687,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard

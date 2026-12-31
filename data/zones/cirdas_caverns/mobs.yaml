@@ -398,6 +398,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [gravity, bind, stun, silence, paralyze, blind, slow, elegy, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
