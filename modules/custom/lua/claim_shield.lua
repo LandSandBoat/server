@@ -379,6 +379,12 @@ end
 local resolveLottery = function(mob, entries)
     mob:setMobMod(xi.mobMod.CLAIM_TYPE, xi.claimType.EXCLUSIVE)
 
+    -- With no entrants, leave the AI alone. Resetting it clears the path set on spawn.
+    local claimWinner = utils.randomEntry(entries)
+    if not claimWinner then
+        return
+    end
+
     for _, enmityEntry in pairs(mob:getEnmityList()) do
         local entity = enmityEntry.entity
         if entity then
@@ -393,12 +399,7 @@ local resolveLottery = function(mob, entries)
     mob:resetAI()
     mob:disengage()
 
-    local entrantCount = #entries
-    local claimWinner  = utils.randomEntry(entries)
-    if not claimWinner then
-        return
-    end
-
+    local entrantCount   = #entries
     local alliance       = claimWinner:getAlliance()
     local winningMembers = {}
     local winnerPrefix   = #alliance == 1 and 'You have' or 'Your group has'
