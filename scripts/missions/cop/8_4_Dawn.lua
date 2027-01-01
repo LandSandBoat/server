@@ -107,6 +107,11 @@ mission.sections =
                 end,
 
                 [3] = function(player, csid, option, npc)
+                    player:delKeyItem(xi.keyItem.LIGHT_OF_HOLLA)
+                    player:delKeyItem(xi.keyItem.LIGHT_OF_DEM)
+                    player:delKeyItem(xi.keyItem.LIGHT_OF_MEA)
+                    player:delKeyItem(xi.keyItem.LIGHT_OF_VAHZL)
+                    player:delKeyItem(xi.keyItem.LIGHT_OF_ALTAIEU)
                     npcUtil.giveKeyItem(player, xi.keyItem.TEAR_OF_ALTANA)
                     mission:setVar(player, 'Timer', 1, JstMidnight())
                     mission:setVar(player, 'Option', 31)

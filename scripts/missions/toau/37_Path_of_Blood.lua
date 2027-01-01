@@ -50,6 +50,7 @@ mission.sections =
 
                 [3220] = function(player, csid, option, npc)
                     if mission:complete(player) then
+                        player:delKeyItem(xi.keyItem.LUMINIAN_DAGGER)
                         player:setLocalVar('Mission[4][37]mustZone', 1)
                         player:setCharVar('Mission[4][37]Timer', VanadielUniqueDay() + 1)
                     end

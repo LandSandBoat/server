@@ -155,6 +155,7 @@ quest.sections =
             {
                 [8] = function(player, csid, option, npc)
                     quest:setVar(player, 'Prog', 3)
+                    player:delKeyItem(xi.keyItem.DEED_TO_PURGONORGO_ISLE)
                     npcUtil.giveKeyItem(player, xi.keyItem.MAP_OF_THE_ATTOHWA_CHASM)
                 end,
             },
