@@ -30,7 +30,7 @@
 #include "packets/c2s/validation.h"
 #include "packets/char_sync.h"
 #include "packets/char_update.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {
@@ -44,12 +44,7 @@ auto resolveByUniqueNo(const CCharEntity* PChar, const uint32 uniqueNo) -> CBase
         return nullptr;
     }
 
-    if (auto* PEntity = PChar->loc.zone->GetEntity(uniqueNo & 0xFFF); PEntity && PEntity->id == uniqueNo)
-    {
-        return PEntity;
-    }
-
-    return PChar->loc.zone->GetCharByID(uniqueNo);
+    return PChar->loc.zone->GetEntityByID(uniqueNo);
 }
 
 } // namespace

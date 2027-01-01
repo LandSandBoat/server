@@ -67,7 +67,7 @@
 #include "packets/s2c/0x063_miscdata_status_icons.h"
 #include "spell.h"
 #include "status_effect_container.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <algorithm>
 

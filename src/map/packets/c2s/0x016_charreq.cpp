@@ -24,7 +24,7 @@
 #include "entities/char_entity.h"
 #include "packets/c2s/validation.h"
 #include "packets/char_status.h"
-#include "utils/zoneutils.h"
+#include "zone/zone.h"
 
 auto GP_CLI_COMMAND_CHARREQ::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
 {
@@ -48,7 +48,7 @@ void GP_CLI_COMMAND_CHARREQ::process(MapSession* PSession, CCharEntity* PChar) c
         ShowWarningFmt("Could not look up entity <{}, {}> in zone <{} ({})>",
                        this->ActIndex,
                        fullId,
-                       zoneutils::GetZone(PChar->getZone())->getName(),
+                       PChar->loc.zone->getName(),
                        PChar->getZone());
         return;
     }

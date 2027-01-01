@@ -28,12 +28,11 @@
 #include "ai/ai_container.h"
 
 #include "battlefield.h"
-#include "instance.h"
 #include "lua/luautils.h"
 #include "utils/zoneutils.h"
 #include "ximesh/ximesh.h"
-#include "zone.h"
-#include "zone_instance.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 CBaseEntity::CBaseEntity()
 : id(0)
@@ -53,7 +52,6 @@ CBaseEntity::CBaseEntity()
 , spawnAnimation(xi::SpawnAnimation::Normal)
 , PAI(nullptr)
 , PBattlefield(nullptr)
-, PInstance(nullptr)
 , m_nextUpdateTimer(timer::now())
 , speed(baseSpeed)
 {
@@ -225,14 +223,18 @@ auto CBaseEntity::GetEntity(uint16 targid, uint8 filter) const -> CBaseEntity*
     {
         return nullptr;
     }
-    else if (PInstance)
+
+    return loc.zone->GetEntity(targid, filter);
+}
+
+auto CBaseEntity::instance() const -> CInstance*
+{
+    if (!loc.zone)
     {
-        return PInstance->GetEntity(targid, filter);
+        return nullptr;
     }
-    else
-    {
-        return loc.zone->GetEntity(targid, filter);
-    }
+
+    return loc.zone->instance();
 }
 
 auto CBaseEntity::serial() const -> uint64

@@ -135,10 +135,9 @@ auto CBattleEntity::isFullyHealed() const -> bool
 
 auto CBattleEntity::isInDynamis() -> bool
 {
-    auto* PZone = loc.zone == nullptr ? zoneutils::GetZone(loc.destination) : loc.zone;
-    if (PZone)
+    if (const auto* PRoot = zoneutils::GetZoneRoot(getZone()))
     {
-        return (PZone->GetTypeMask() & xi::ZoneType::Dynamis) != xi::ZoneType::Unknown;
+        return (PRoot->settings().Type & xi::ZoneType::Dynamis) != xi::ZoneType::Unknown;
     }
     return false;
 }
@@ -2327,15 +2326,16 @@ void CBattleEntity::Die()
 
 void CBattleEntity::processActionEffectFlags(const action_t& action) const
 {
+    if (!loc.zone)
+    {
+        return;
+    }
+
     bool emittedHostile = false;
     bool isMainTarget   = true;
     for (auto& target : action.targets)
     {
-        auto* PTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(target.actorId));
-        if (!PTarget && loc.zone)
-        {
-            PTarget = loc.zone->GetCharByID(target.actorId);
-        }
+        auto* PTarget = dynamic_cast<CBattleEntity*>(loc.zone->GetEntityByID(target.actorId));
 
         // Event action can cancel a skippable event on PC targets
         if (auto* PChar = dynamic_cast<CCharEntity*>(PTarget); PChar && PChar->isInEvent())

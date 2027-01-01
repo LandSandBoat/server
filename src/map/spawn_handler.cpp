@@ -26,29 +26,13 @@
 #include "common/vana_time.h"
 #include "data/enums/weather.h"
 #include "entities/mob_entity.h"
-#include "instance.h"
 #include "lua/luautils.h"
 #include "spawn_slot.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {
-
-auto respawnKeyOf(const CMobEntity* PMob) -> uint64
-{
-    const auto runId = [&]() -> uint64
-    {
-        if (PMob->PInstance)
-        {
-            return PMob->PInstance->runId();
-        }
-
-        return 0;
-    }();
-
-    return (runId << 32) | PMob->id;
-}
 
 auto hourInWindow(const uint32 hour, const uint8 spawn, const uint8 despawn) -> bool
 {
@@ -128,7 +112,7 @@ void SpawnHandler::registerForRespawn(CMobEntity* PMob, const Maybe<timer::durat
     }
     else
     {
-        pendingRespawns_[respawnKeyOf(PMob)] = { EntityId(PMob), respawnAt };
+        pendingRespawns_[PMob->id] = { EntityId(PMob), respawnAt };
     }
 }
 
@@ -145,7 +129,7 @@ void SpawnHandler::unregister(CMobEntity* PMob)
     }
     else
     {
-        pendingRespawns_.erase(respawnKeyOf(PMob));
+        pendingRespawns_.erase(PMob->id);
     }
 }
 
@@ -161,7 +145,7 @@ auto SpawnHandler::isRegistered(CMobEntity* PMob) const -> bool
         return pendingSlotRespawns_.contains(slot);
     }
 
-    return pendingRespawns_.contains(respawnKeyOf(PMob));
+    return pendingRespawns_.contains(PMob->id);
 }
 
 auto SpawnHandler::getRemainingRespawnTime(CMobEntity* PMob) const -> Maybe<timer::duration>
@@ -183,7 +167,7 @@ auto SpawnHandler::getRemainingRespawnTime(CMobEntity* PMob) const -> Maybe<time
     }
     else
     {
-        if (auto it = pendingRespawns_.find(respawnKeyOf(PMob)); it != pendingRespawns_.end())
+        if (auto it = pendingRespawns_.find(PMob->id); it != pendingRespawns_.end())
         {
             const auto remaining = it->second.respawnAt - now;
             return std::max(remaining, timer::duration::zero());

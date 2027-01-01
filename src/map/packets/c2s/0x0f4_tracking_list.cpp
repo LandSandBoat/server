@@ -24,7 +24,7 @@
 #include "entities/char_entity.h"
 #include "packets/c2s/validation.h"
 #include "utils/charutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 auto GP_CLI_COMMAND_TRACKING_LIST::validate(MapSession* PSession, const CCharEntity* PChar) const -> PacketValidationResult
 {

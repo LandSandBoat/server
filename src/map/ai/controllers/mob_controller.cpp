@@ -46,7 +46,7 @@
 #include "status_effect_container.h"
 #include "utils/battleutils.h"
 #include "utils/petutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <limits>
 

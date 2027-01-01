@@ -1187,7 +1187,7 @@ void CMobEntity::DropItems(CCharEntity* PChar)
         // clang-format on
     }
 
-    xi::ZoneType zoneType  = zoneutils::GetZone(PChar->getZone())->GetTypeMask();
+    xi::ZoneType zoneType  = loc.zone->GetTypeMask();
     bool         validZone = !((this->m_Type & xi::MobType::Battlefield) != xi::MobType::Normal) && !((zoneType & xi::ZoneType::Dynamis) != xi::ZoneType::Unknown) && loc.zone->GetRegionID() != xi::Region::Lumoria;
 
     // Check if mob can drop seals -- mobmod to disable drops, zone type isnt battlefield/dynamis, mob is stronger than Too Weak, or mobmod for EXP bonus is -100 or lower (-100% exp)

@@ -416,8 +416,11 @@ describe('Normal pet summon placement', function()
     end)
 
     it('keeps the owner home assignment for callers that do not opt in', function()
-        stub('GetFurthestValidPosition', function()
-            error('default callers must not query the ground')
+        -- Other mobs of the zone can summon their pets meanwhile.
+        stub('GetFurthestValidPosition', function(mob)
+            assert(mob:getID() ~= owner:getID(), 'default callers must not query the ground')
+
+            return { x = mob:getXPos(), y = mob:getYPos(), z = mob:getZPos() }
         end)
 
         xi.test.world:setSeed(1710)

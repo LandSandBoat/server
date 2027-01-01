@@ -30,7 +30,6 @@
 #include "data/enums/mob_skill_list.h"
 #include "data/loader.h"
 #include "grades.h"
-#include "instance.h"
 #include "items/item_weapon.h"
 #include "lua/luautils.h"
 #include "mob_spell_container.h"
@@ -40,7 +39,8 @@
 #include "trait.h"
 #include "utils/dataset_loader.h"
 #include "utils/itemutils.h"
-#include "zone_entities.h"
+#include "zone/entities.h"
+#include "zone/instance.h"
 #include "zoneutils.h"
 
 #include <deque>
@@ -1761,24 +1761,16 @@ void RunInitScripts(CMobEntity* PMob)
     PMob->saveMobModifiers();
 }
 
-auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance* instance) -> CMobEntity*
+auto InstantiateAlly(CZone* PZone, const std::string& name) -> CMobEntity*
 {
-    const auto* mobTemplate = GetTemplate(zoneId, name);
+    const auto* mobTemplate = GetTemplate(PZone->GetID(), name);
     if (!mobTemplate || mobTemplate->Data.MaxLevel == 0)
     {
-        ShowErrorFmt("InstantiateAlly: zone {} has no template '{}', or it has no max level", static_cast<uint16>(zoneId), name);
-        return nullptr;
-    }
-
-    auto* PZone = zoneutils::GetZone(zoneId);
-    if (!PZone)
-    {
-        ShowErrorFmt("InstantiateAlly: zone {} is not loaded", static_cast<uint16>(zoneId));
+        ShowErrorFmt("InstantiateAlly: zone {} has no template '{}', or it has no max level", PZone->getName(), name);
         return nullptr;
     }
 
     auto* PMob       = new CMobEntity();
-    PMob->PInstance  = instance;
     PMob->name       = mobTemplate->Data.Name;
     PMob->m_minLevel = mobTemplate->Data.MinLevel;
     PMob->m_maxLevel = mobTemplate->Data.MaxLevel;
@@ -1789,14 +1781,7 @@ auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance
     // Ensure dynamic targid is released on death
     PMob->m_bReleaseTargIDOnDisappear = true;
 
-    if (instance)
-    {
-        instance->AssignDynamicTargIDandLongID(PMob);
-    }
-    else
-    {
-        PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
-    }
+    PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
 
     PZone->InsertMOB(PMob);
 

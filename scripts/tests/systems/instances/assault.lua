@@ -1,4 +1,5 @@
 local instances = require('scripts.tests.helpers.instances')
+local zoning    = require('scripts.tests.helpers.zoning')
 
 describe('Requiem', function()
     ---@type CClientEntityPair
@@ -43,6 +44,19 @@ describe('Requiem', function()
 
         local level = GetMobByID(ID.mob.PUTRID_IMMORTAL_GUARD, instance):getMainLvl()
         assert(level <= 75, string.format('The guard is level %d', level))
+
+        assert(player:getMainLvl() == 70, string.format('The player is level %d', player:getMainLvl()))
+    end)
+
+    it('leaves a capped player who logs back in the buffs they got inside', function()
+        enter(1)
+        player:addStatusEffect(xi.effect.PROTECT, { power = 20, duration = 1800, origin = player })
+        player.network:drain()
+        zoning.zoneOut(player, xi.zone.PERIQIA)
+        player.network:zoneIn()
+        player.assert:inZone(xi.zone.PERIQIA)
+        player.assert:hasEffect(xi.effect.PROTECT)
+        assert(player:getMainLvl() == 70, string.format('The player is level %d', player:getMainLvl()))
     end)
 
     it('lets the player leave through the Rune of Release after eighteen kills', function()

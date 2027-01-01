@@ -30,7 +30,7 @@
 #include "map/lua/lua_base_entity.h"
 #include "map/map_engine.h"
 #include "map/utils/zoneutils.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 #include "test_char.h"
 #include "test_common.h"
 
@@ -69,7 +69,7 @@ auto CLuaClientEntityPairEntities::get(const sol::object& entityQuery) const -> 
         {
             auto entityName = entityQuery.as<std::string>();
 
-            CZone* zone = zoneutils::GetZone(parent_->getZoneID());
+            CZone* zone = parent_->testChar()->entity()->loc.zone;
 
             if (!zone)
             {

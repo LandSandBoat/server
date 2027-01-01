@@ -43,7 +43,7 @@
 #include "packets/s2c/0x06f_combine_ans.h"
 #include "packets/s2c/0x070_combine_inf.h"
 #include "roe.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <fmt/chrono.h>
 #include <magic_enum/magic_enum.hpp>

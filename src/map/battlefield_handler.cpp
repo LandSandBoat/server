@@ -32,7 +32,7 @@
 
 #include "status_effect_container.h"
 
-#include "zone.h"
+#include "zone/zone.h"
 
 CBattlefieldHandler::CBattlefieldHandler(CZone* PZone)
 : m_PZone(PZone)

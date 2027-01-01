@@ -42,7 +42,7 @@
 #include "entities/char_entity.h"
 #include "lua/luautils.h"
 #include "packets/s2c/0x029_battle_message.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 CPetEntity::CPetEntity(xi::PetType petType, xi::PetId petID)
 : CMobEntity()

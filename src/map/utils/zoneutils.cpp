@@ -40,7 +40,6 @@
 #include "data/loader.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
-#include "instance.h"
 #include "instanceutils.h"
 #include "lua/luautils.h"
 #include "map_engine.h"
@@ -54,20 +53,22 @@
 #include "utils/dataset_loader.h"
 #include "weather/schedule.h"
 #include "weather/stream.h"
-#include "zone_instance.h"
+#include "zone/entities.h"
+#include "zone/instance.h"
 
 #include <algorithm>
 #include <execution>
 #include <filesystem>
 #include <future>
 #include <ranges>
+#include <utility>
 
 #include <fmt/ranges.h>
 
-std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
-
 namespace
 {
+
+std::map<xi::ZoneId, std::unique_ptr<ZoneRoot>> roots;
 
 using WeatherDataset      = xi::data::datasets::weather::Dataset;
 using ZoneSettingsDataset = xi::data::datasets::zones::settings::Dataset;
@@ -82,7 +83,7 @@ struct ZoneEntityFiles
     std::optional<xi::data::Mobs> Mobs;
 };
 
-void InsertNPCs(CZone* PZone, CInstance* PInstance, const xi::data::Npcs& npcs)
+void InsertNPCs(CZone* PZone, const xi::data::Npcs& npcs)
 {
     std::vector<std::pair<CNpcEntity*, const xi::data::ElevatorData*>> lifts;
 
@@ -91,8 +92,6 @@ void InsertNPCs(CZone* PZone, CInstance* PInstance, const xi::data::Npcs& npcs)
         auto* PNpc   = new CNpcEntity;
         PNpc->targid = entry.ActIndex;
         PNpc->id     = entry.Id;
-
-        PNpc->PInstance = PInstance;
 
         PNpc->name       = entry.Script;
         PNpc->packetName = entry.DisplayName;
@@ -148,7 +147,7 @@ void InsertNPCs(CZone* PZone, CInstance* PInstance, const xi::data::Npcs& npcs)
     }
 }
 
-void InsertMobs(CZone* PZone, CInstance* PInstance, const HashMap<std::string, mobutils::MobTemplate>& zoneTemplates, const std::vector<xi::data::MobSpawnData>& spawns, const std::vector<xi::data::MobSlotData>& slots)
+void InsertMobs(CZone* PZone, const HashMap<std::string, mobutils::MobTemplate>& zoneTemplates, const std::vector<xi::data::MobSpawnData>& spawns, const std::vector<xi::data::MobSlotData>& slots)
 {
     const auto zoneId   = PZone->GetID();
     const auto zoneType = PZone->GetTypeMask();
@@ -199,8 +198,6 @@ void InsertMobs(CZone* PZone, CInstance* PInstance, const HashMap<std::string, m
             PMob->name   = spawn.Script;
             PMob->id     = spawn.Id;
             PMob->targid = spawn.ActIndex;
-
-            PMob->PInstance = PInstance;
 
             PMob->m_SpawnPoint = spawn.Position;
             PMob->loc.p        = PMob->m_SpawnPoint;
@@ -290,9 +287,9 @@ std::map<xi::WeatherPool, xi::weather::WeatherSchedule> weatherSchedules;
 
 void TOTDChange(const vanadiel_time::TOTD TOTD)
 {
-    for (const auto PZone : g_PZoneList | std::views::values)
+    for (const auto zoneId : roots | std::views::keys)
     {
-        PZone->TOTDChange(TOTD);
+        luautils::OnTOTDChange(zoneId, TOTD);
     }
 }
 
@@ -312,11 +309,11 @@ void InitializeWeather()
         weatherSchedules.try_emplace(pool.Id, xi::weather::rollCycle(pool, stream));
     }
 
-    for (const auto PZone : g_PZoneList | std::views::values)
+    for (const auto& root : roots | std::views::values)
     {
-        if (const auto schedule = weatherSchedules.find(PZone->weatherPool()); schedule != weatherSchedules.end())
+        if (const auto schedule = weatherSchedules.find(root->settings().Weather); schedule != weatherSchedules.end())
         {
-            PZone->StartWeather(schedule->second);
+            root->StartWeather(schedule->second);
         }
     }
 
@@ -325,27 +322,33 @@ void InitializeWeather()
 
 void SavePlayTime()
 {
-    for (const auto PZone : g_PZoneList | std::views::values)
-    {
-        PZone->SavePlayTime();
-    }
+    ForEachZone(
+        [](CZone* PZone)
+        {
+            PZone->SavePlayTime();
+        });
     ShowDebug("Player playtime saving finished");
+}
+
+auto GetZoneRoot(const xi::ZoneId zoneId) -> ZoneRoot*
+{
+    const auto root = roots.find(zoneId);
+    if (root == roots.end())
+    {
+        return nullptr;
+    }
+
+    return root->second.get();
 }
 
 auto GetZone(const xi::ZoneId zoneId) -> CZone*
 {
-    if (g_PZoneList.contains(zoneId))
+    if (const auto* PRoot = GetZoneRoot(zoneId))
     {
-        return g_PZoneList.at(zoneId);
+        return PRoot->liveZone();
     }
 
     return nullptr;
-}
-
-auto GetInstanceByRunId(const xi::ZoneId zoneId, const uint32 runId) -> CInstance*
-{
-    auto* PZoneInstance = dynamic_cast<CZoneInstance*>(GetZone(zoneId));
-    return PZoneInstance ? PZoneInstance->getInstanceByRunId(runId) : nullptr;
 }
 
 auto GetNpcByName(CZone* PZone, const std::string& name) -> CNpcEntity*
@@ -362,13 +365,23 @@ auto GetNpcByName(CZone* PZone, const std::string& name) -> CNpcEntity*
     return PFound;
 }
 
+auto ActIndexOf(const uint32 id) -> uint16
+{
+    constexpr uint16 kDynamicEntityStart = 0x700;
+    if (id & 0x800)
+    {
+        return static_cast<uint16>((id & 0x7FF) + kDynamicEntityStart);
+    }
+
+    return static_cast<uint16>(id & 0xFFF);
+}
+
 auto GetEntity(const uint32 id, const uint8 filter) -> CBaseEntity*
 {
-    const uint16 DynamicEntityStart = 0x700;
-    const auto   zoneID             = static_cast<xi::ZoneId>((id >> 12) & 0x0FFF);
+    const auto zoneID = static_cast<xi::ZoneId>((id >> 12) & 0x0FFF);
     if (CZone* PZone = GetZone(zoneID))
     {
-        return PZone->GetEntity(static_cast<uint16>(id & 0x00000800 ? (id & 0x7FF) + DynamicEntityStart : id & 0xFFF), filter);
+        return PZone->GetEntity(ActIndexOf(id), filter);
     }
 
     return nullptr;
@@ -376,30 +389,25 @@ auto GetEntity(const uint32 id, const uint8 filter) -> CBaseEntity*
 
 auto GetCharByName(const std::string& name) -> CCharEntity*
 {
-    for (const auto PZone : g_PZoneList | std::views::values)
-    {
-        if (CCharEntity* PChar = PZone->GetCharByName(name); PChar != nullptr)
+    CCharEntity* PFound = nullptr;
+    ForEachZone(
+        [&](CZone* PZone)
         {
-            return PChar;
-        }
-    }
+            if (!PFound)
+            {
+                PFound = PZone->GetCharByName(name);
+            }
+        });
 
-    return nullptr;
+    return PFound;
 }
 
 auto GetCharFromWorld(const uint32 charId, const uint16 targId) -> CCharEntity*
 {
-    for (auto [zoneId, PZone] : g_PZoneList)
+    auto* PChar = GetChar(charId);
+    if (PChar && PChar->targid == targId)
     {
-        if (zoneId == xi::ZoneId::Unknown)
-        {
-            continue;
-        }
-
-        if (CBaseEntity* PEntity = PZone->GetEntity(targId, TYPE_PC); PEntity != nullptr && PEntity->id == charId)
-        {
-            return static_cast<CCharEntity*>(PEntity);
-        }
+        return PChar;
     }
 
     return nullptr;
@@ -407,57 +415,17 @@ auto GetCharFromWorld(const uint32 charId, const uint16 targId) -> CCharEntity*
 
 auto GetChar(const uint32 charId) -> CCharEntity*
 {
-    for (const auto PZone : g_PZoneList | std::views::values)
-    {
-        if (CCharEntity* PEntity = PZone->GetCharByID(charId))
+    CCharEntity* PFound = nullptr;
+    ForEachZone(
+        [&](CZone* PZone)
         {
-            return PEntity;
-        }
-    }
-
-    return nullptr;
-}
-
-auto GetCharToUpdate(uint32 primary, uint32 tertiary) -> CCharEntity*
-{
-    CCharEntity* PPrimary   = nullptr;
-    CCharEntity* PSecondary = nullptr;
-    CCharEntity* PTertiary  = nullptr;
-
-    for (const auto PZone : g_PZoneList | std::views::values)
-    {
-        PZone->ForEachChar(
-            [primary, tertiary, &PPrimary, &PSecondary, &PTertiary](CCharEntity* PChar)
+            if (!PFound)
             {
-                if (!PPrimary)
-                {
-                    if (PChar->id == primary)
-                    {
-                        PPrimary = PChar;
-                    }
-                    else if (PChar->PParty && PChar->PParty->GetPartyID() == primary)
-                    {
-                        PSecondary = PChar;
-                    }
-                    else if (PChar->id == tertiary)
-                    {
-                        PTertiary = PChar;
-                    }
-                }
-            });
+                PFound = PZone->GetCharByID(charId);
+            }
+        });
 
-        if (PPrimary)
-        {
-            return PPrimary;
-        }
-    }
-
-    if (PSecondary)
-    {
-        return PSecondary;
-    }
-
-    return PTertiary;
+    return PFound;
 }
 
 auto GetZonesAssignedToThisProcess(const IPP mapIPP) -> std::vector<xi::ZoneId>
@@ -513,11 +481,11 @@ auto LoadNPCList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
                     {
                         TracyZoneScoped;
 
-                        auto* PZone = g_PZoneList[zoneId];
+                        auto* PZone = GetZone(zoneId);
 
                         if (const auto& npcs = records.Npcs)
                         {
-                            InsertNPCs(PZone, nullptr, *npcs);
+                            InsertNPCs(PZone, *npcs);
                         }
                     });
             }
@@ -552,9 +520,9 @@ auto LoadNPCList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
  *                                                                       *
  ************************************************************************/
 
-void LoadRoamRegions(CZone* PZone)
+void LoadRoamRegions(ZoneRoot* PRoot)
 {
-    const auto regions = xi::data::loadZoneFile<RegionsDataset>(PZone->GetID());
+    const auto regions = xi::data::loadZoneFile<RegionsDataset>(PRoot->GetID());
     if (!regions)
     {
         return;
@@ -583,11 +551,11 @@ void LoadRoamRegions(CZone* PZone)
             holes.push_back(std::move(hole));
         }
 
-        const auto* added = PZone->addRoamRegion(region.Name, RoamRegion(outer, holes));
+        const auto* added = PRoot->addRoamRegion(region.Name, RoamRegion(outer, holes));
 
-        if (!added->hasWalkableSurface(*PZone->navMesh()))
+        if (!added->hasWalkableSurface(*PRoot->navMesh()))
         {
-            ShowWarningFmt("LoadRoamRegions: {} does not sit on the navmesh of zone {}", region.Name, static_cast<uint16>(PZone->GetID()));
+            ShowWarningFmt("LoadRoamRegions: {} does not sit on the navmesh of zone {}", region.Name, static_cast<uint16>(PRoot->GetID()));
         }
     }
 }
@@ -606,13 +574,13 @@ auto LoadMOBList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
             for (const auto& [zoneId, records] : std::views::zip(zoneIds, parsed))
             {
                 add(
-                    [PZone = g_PZoneList[zoneId], &zoneTemplates = mobutils::GetTemplates(zoneId), &records]()
+                    [PZone = GetZone(zoneId), &zoneTemplates = mobutils::GetTemplates(zoneId), &records]()
                     {
                         TracyZoneScoped;
 
                         if (const auto& mobs = records.Mobs)
                         {
-                            InsertMobs(PZone, nullptr, zoneTemplates, mobs->Spawns, mobs->Slots);
+                            InsertMobs(PZone, zoneTemplates, mobs->Spawns, mobs->Slots);
                         }
                     });
             }
@@ -692,26 +660,9 @@ auto LoadMOBList(Scheduler& scheduler, const std::vector<xi::ZoneId>& zoneIds, c
  *                                                                       *
  ************************************************************************/
 
-auto CreateZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId ZoneID) -> CZone*
+void CreateZone(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId)
 {
-    const auto make = [&](const xi::ZoneType zoneType, const uint8 restriction, const std::optional<xi::data::ZoneSettings>& settings) -> CZone*
-    {
-        if ((zoneType & xi::ZoneType::Instanced) != xi::ZoneType::Unknown)
-        {
-            return new CZoneInstance(scheduler, config, ZoneID, GetCurrentRegion(ZoneID), GetCurrentContinent(ZoneID), restriction, settings);
-        }
-
-        return new CZone(scheduler, config, ZoneID, GetCurrentRegion(ZoneID), GetCurrentContinent(ZoneID), restriction, settings);
-    };
-
-    const auto settings = xi::data::loadZoneFile<ZoneSettingsDataset>(ZoneID);
-
-    if (!settings)
-    {
-        return make(xi::ZoneType::Unknown, uint8{}, settings);
-    }
-
-    return make(settings->Type, settings->LevelRestriction, settings);
+    roots[zoneId] = std::make_unique<ZoneRoot>(scheduler, config, zoneId, xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId).value_or(xi::data::ZoneSettings{}));
 }
 
 } // namespace
@@ -728,7 +679,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
 
     for (const auto zoneId : zoneIds)
     {
-        if (!g_PZoneList.contains(zoneId))
+        if (!roots.contains(zoneId))
         {
             zonesIdsToLoad.emplace_back(zoneId);
         }
@@ -744,14 +695,12 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
 
     for (auto zoneId : zonesIdsToLoad)
     {
-        g_PZoneList[zoneId] = CreateZone(scheduler, config, zoneId);
+        CreateZone(scheduler, config, zoneId);
     }
 
-    if (!g_PZoneList.contains(xi::ZoneId::Unknown))
+    if (!roots.contains(xi::ZoneId::Unknown))
     {
-        // False positive: "performance: Searching before insertion is not necessary."
-        // cppcheck-suppress stlFindInsert
-        g_PZoneList[xi::ZoneId::Unknown] = CreateZone(scheduler, config, xi::ZoneId::Unknown);
+        CreateZone(scheduler, config, xi::ZoneId::Unknown);
     }
 
     // Phase 1: Load ximeshes (navmesh build depends on ximesh)
@@ -765,7 +714,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
                 add(
                     [zoneId]()
                     {
-                        g_PZoneList[zoneId]->LoadXiMesh();
+                        GetZoneRoot(zoneId)->LoadXiMesh();
                     });
             }
         });
@@ -774,7 +723,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
     // each zone's build is a coroutine that dispatches tile work to workers)
     for (const auto zoneId : zonesIdsToLoad)
     {
-        co_await g_PZoneList[zoneId]->LoadNavMesh();
+        co_await GetZoneRoot(zoneId)->LoadNavMesh();
     }
 
     // Parse each zone's entity files once, on workers.
@@ -809,7 +758,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
     // Regions come first: a spawn joins one by name, so they have to exist before mobs load.
     for (const auto zoneId : zonesIdsToLoad)
     {
-        LoadRoamRegions(g_PZoneList[zoneId]);
+        LoadRoamRegions(GetZoneRoot(zoneId));
     }
 
     // Built here, on the main thread, because the workers below only read them.
@@ -821,7 +770,7 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
         }
 
         // The entities of an instanced zone join its instances, not the zone.
-        if ((g_PZoneList[zoneId]->GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown)
+        if (GetZoneRoot(zoneId)->isInstanced())
         {
             instanceutils::LoadZone(zoneId, std::move(records.Mobs).value_or(xi::data::Mobs{}), std::move(records.Npcs).value_or(xi::data::Npcs{}));
             records = {};
@@ -841,16 +790,20 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
 
     for (auto zoneId : zonesIdsToLoad)
     {
-        if (g_PZoneList[zoneId]->GetIP() != 0)
+        const auto* PRoot = GetZoneRoot(zoneId);
+        if (PRoot->GetIP() == 0)
         {
-            luautils::OnZoneInitialize(g_PZoneList[zoneId]->GetID());
+            continue;
         }
+
+        luautils::LoadZoneScript(PRoot->getName());
+        PRoot->ForEachLiveZone(luautils::OnZoneInitialize);
     }
 
     // Start zone timers after all entities are loaded
     for (auto zoneId : zonesIdsToLoad)
     {
-        g_PZoneList[zoneId]->createZoneTimers();
+        GetZoneRoot(zoneId)->createZoneTimers();
     }
 }
 
@@ -858,10 +811,10 @@ void InsertInstanceEntities(CInstance* PInstance, const InstanceRecord& record)
 {
     TracyZoneScoped;
 
-    const auto& templates = mobutils::GetTemplates(xi::data::entityZone(PInstance->GetZone()->GetID(), record.Data.Overlay));
+    const auto& templates = mobutils::GetTemplates(xi::data::entityZone(PInstance->GetID(), record.Data.Overlay));
 
-    InsertMobs(PInstance->GetZone(), PInstance, templates, record.Mobs, {});
-    InsertNPCs(PInstance->GetZone(), PInstance, record.Npcs);
+    InsertMobs(PInstance, templates, record.Mobs, {});
+    InsertNPCs(PInstance, record.Npcs);
 }
 
 auto LoadZoneList(Scheduler& scheduler, MapConfig config) -> Task<void>
@@ -920,7 +873,7 @@ auto IsLazyLoadingEnabled() -> bool
 
 void EnsureZoneLoaded(Scheduler& scheduler, MapConfig config, const xi::ZoneId zoneId)
 {
-    if (!IsLazyLoadingEnabled() || GetZone(zoneId))
+    if (!IsLazyLoadingEnabled() || GetZoneRoot(zoneId))
     {
         return;
     }
@@ -949,9 +902,9 @@ auto GetManagedZones() -> std::vector<std::pair<xi::ZoneId, std::string>>
     // Lazy loading disabled: use loaded zone objects
     else
     {
-        for (const auto& [zoneId, zone] : g_PZoneList)
+        for (const auto& [zoneId, root] : roots)
         {
-            result.emplace_back(zoneId, zone->getName());
+            result.emplace_back(zoneId, root->getName());
         }
     }
 
@@ -964,7 +917,7 @@ auto GetManagedZones() -> std::vector<std::pair<xi::ZoneId, std::string>>
 auto IsZoneReady(Scheduler& scheduler, MapConfig config, xi::ZoneId zoneId) -> Task<bool>
 {
     // Zone already loaded, or lazy loading disabled (all zones loaded at startup)
-    if (GetZone(zoneId) || !lazyLoad.enabled)
+    if (GetZoneRoot(zoneId) || !lazyLoad.enabled)
     {
         co_return true;
     }
@@ -1343,18 +1296,23 @@ auto GetWeatherElement(const xi::Weather weather) -> int
 
 void FreeZoneList()
 {
-    for (auto PZone : g_PZoneList | std::views::values)
+    // Nothing should find a zone that is being destroyed.
+    const auto freed = std::exchange(roots, {});
+}
+
+void ForEachZoneRoot(FnRef<void(ZoneRoot*)> func)
+{
+    for (const auto& root : roots | std::views::values)
     {
-        destroy(PZone);
+        func(root.get());
     }
-    g_PZoneList.clear();
 }
 
 void ForEachZone(FnRef<void(CZone*)> func)
 {
-    for (const auto PZone : g_PZoneList | std::views::values)
+    for (const auto& root : roots | std::views::values)
     {
-        func(PZone);
+        root->ForEachLiveZone(func);
     }
 }
 
@@ -1362,9 +1320,9 @@ void ForEachZone(const std::vector<xi::ZoneId>& zoneIds, FnRef<void(CZone*)> fun
 {
     for (auto zoneId : zoneIds)
     {
-        if (g_PZoneList.contains(zoneId))
+        if (const auto* PRoot = GetZoneRoot(zoneId))
         {
-            func(g_PZoneList[zoneId]);
+            PRoot->ForEachLiveZone(func);
         }
     }
 }
@@ -1448,11 +1406,10 @@ void AfterZoneIn(CBaseEntity* PEntity)
         return;
     }
 
-    const bool inBattlefield    = PChar->PBattlefield && PChar->PBattlefield->isEntered(PChar);
-    const bool inCappedInstance = PChar->PInstance && PChar->PInstance->GetLevelCap() > 0;
-    if (!inBattlefield && !inCappedInstance)
+    const bool inBattlefield = PChar->PBattlefield && PChar->PBattlefield->isEntered(PChar);
+    if (!inBattlefield)
     {
-        GetZone(PChar->getZone())->updateCharLevelRestriction(PChar);
+        PChar->loc.zone->updateCharLevelRestriction(PChar);
     }
 
     PChar->aman().onZoneIn();

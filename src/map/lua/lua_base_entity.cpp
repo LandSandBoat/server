@@ -43,7 +43,6 @@
 #include "enmity_container.h"
 #include "fishingcontest.h"
 #include "guild.h"
-#include "instance.h"
 #include "ipc_client.h"
 #include "item_container.h"
 #include "job_points.h"
@@ -64,7 +63,8 @@
 #include "timetriggers.h"
 #include "trade_container.h"
 #include "weapon_skill.h"
-#include "zone.h"
+#include "zone/instance.h"
+#include "zone/zone.h"
 
 #include "ai/ai_container.h"
 
@@ -2717,7 +2717,7 @@ auto CLuaBaseEntity::getWeather(const sol::object& ignoreScholar) const -> uint8
     }
     else
     {
-        weather = zoneutils::GetZone(m_PBaseEntity->getZone())->weather().current();
+        weather = m_PBaseEntity->loc.zone->weather().current();
     }
 
     return static_cast<uint8>(weather);
@@ -2734,7 +2734,7 @@ void CLuaBaseEntity::setWeather(xi::Weather weatherType)
 {
     if (magic_enum::enum_contains<xi::Weather>(weatherType))
     {
-        zoneutils::GetZone(m_PBaseEntity->getZone())->SetWeather(weatherType);
+        m_PBaseEntity->loc.zone->root().SetWeather(weatherType);
         luautils::OnZoneWeatherChange(m_PBaseEntity->getZone(), weatherType);
     }
 }
@@ -12453,7 +12453,17 @@ auto CLuaBaseEntity::checkDifficulty(CLuaBaseEntity* PLuaBaseEntity) -> uint8
 
 auto CLuaBaseEntity::getInstance() -> CInstance*
 {
-    return m_PBaseEntity->PInstance;
+    if (auto* PInstance = m_PBaseEntity->instance())
+    {
+        return PInstance;
+    }
+
+    if (const auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity))
+    {
+        return instanceutils::FindWaiting(PChar);
+    }
+
+    return nullptr;
 }
 
 /************************************************************************
@@ -12471,13 +12481,9 @@ void CLuaBaseEntity::setInstance(CLuaInstance* PLuaInstance)
         return;
     }
 
-    CInstance*   PInstance   = PLuaInstance->GetInstance();
-    CCharEntity* PChar       = static_cast<CCharEntity*>(m_PBaseEntity);
-    m_PBaseEntity->PInstance = PInstance;
-
-    if (PInstance && PChar)
+    if (auto* PInstance = PLuaInstance->GetInstance())
     {
-        PInstance->RegisterChar(PChar);
+        PInstance->RegisterChar(static_cast<CCharEntity*>(m_PBaseEntity));
     }
 }
 

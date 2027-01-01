@@ -27,7 +27,7 @@
 #include <common/timer.h>
 
 #include "map_config.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 //
 // Forward Declarations
@@ -38,12 +38,6 @@ class IPCClient;
 class MapNetworking;
 class MapStatistics;
 class CZone;
-
-//
-// Exposed globals
-//
-
-extern std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
 
 class MapEngine final : public Engine
 {
@@ -87,7 +81,6 @@ public:
     auto networking() const -> MapNetworking&;
     auto statistics() const -> MapStatistics&;
     auto scheduler() -> Scheduler&;
-    auto zones() const -> std::map<xi::ZoneId, CZone*>&; // g_PZoneList
     auto config() const -> MapConfig&;
     // TODO: gameState()
 

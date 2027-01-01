@@ -57,6 +57,7 @@ struct InstanceData
     xi::ZoneOverlay                 Overlay{};   // None uses the zone's own entities
     uint8                           TimeLimit{}; // minutes
     position_t                      Start{};
+    bool                            KeepsBuffs{};
     InstanceMusicData               Music{};
     std::vector<InstanceEntityData> Mobs;
     std::vector<InstanceEntityData> Npcs;

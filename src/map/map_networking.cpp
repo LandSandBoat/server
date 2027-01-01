@@ -38,10 +38,8 @@
 #include "latent_effect_container.h"
 #include "map_session.h"
 #include "map_statistics.h"
-#include "zone.h"
-#include "zone_entities.h"
-
-extern std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
+#include "zone/entities.h"
+#include "zone/zone.h"
 
 namespace
 {
@@ -919,17 +917,19 @@ void MapNetworking::flushStatistics()
     std::size_t dynamicTargIdCount    = 0;
     std::size_t dynamicTargIdCapacity = 0;
 
-    for (auto& [id, PZone] : g_PZoneList)
-    {
-        if (!PZone->GetZoneEntities()->CharListEmpty())
+    zoneutils::ForEachZone(
+        [&](CZone* PZone)
         {
-            activeZoneCount += 1;
-            playerCount += PZone->GetZoneEntities()->GetCharList().size();
-            mobCount += PZone->GetZoneEntities()->GetMobList().size();
-            dynamicTargIdCount += PZone->GetZoneEntities()->GetUsedDynamicTargIDsCount();
-            dynamicTargIdCapacity += 511;
-        }
-    }
+            const auto* entities = PZone->GetZoneEntities();
+            if (!entities->CharListEmpty())
+            {
+                activeZoneCount += 1;
+                playerCount += entities->GetCharList().size();
+                mobCount += entities->GetMobList().size();
+                dynamicTargIdCount += entities->GetUsedDynamicTargIDsCount();
+                dynamicTargIdCapacity += 511;
+            }
+        });
 
     // Set statistics
     mapStatistics_.set(MapStatistics::Key::ActiveZones, activeZoneCount);

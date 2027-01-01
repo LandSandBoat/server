@@ -301,7 +301,7 @@ void GP_CLI_COMMAND_MAPRECT::process(MapSession* PSession, CCharEntity* PChar) c
         else
         {
             // Ensure the zone line exists
-            if (zoneLine_t* PZoneLine = PChar->loc.zone->GetZoneLine(this->RectID); !PZoneLine)
+            if (ZoneLine* PZoneLine = PChar->loc.zone->GetZoneLine(this->RectID); !PZoneLine)
             {
                 ShowError("GP_CLI_COMMAND_MAPRECT: Zone line %u not found", this->RectID);
 
@@ -316,35 +316,35 @@ void GP_CLI_COMMAND_MAPRECT::process(MapSession* PSession, CCharEntity* PChar) c
             else
             {
                 // 38-42y distance limit observed
-                if (distance(PChar->loc.p, PZoneLine->originPos, true) > 40.0f)
+                if (distance(PChar->loc.p, PZoneLine->Origin, true) > 40.0f)
                 {
                     ShowWarning("GP_CLI_COMMAND_MAPRECT: %s too far from zoneline %u (%.1fy)",
                                 PChar->getName(),
                                 this->RectID,
-                                distance(PChar->loc.p, PZoneLine->originPos, true));
+                                distance(PChar->loc.p, PZoneLine->Origin, true));
 
                     denyZone(PChar);
                     return;
                 }
 
                 // Ensure the destination exists
-                CZone* PDestination = zoneutils::GetZone(PZoneLine->destinationZoneId);
+                const auto* PDestination = zoneutils::GetZoneRoot(PZoneLine->DestinationZone);
                 if (PDestination && (PDestination->GetIP() == 0 || PDestination->GetPort() == 0))
                 {
-                    ShowDebug("GP_CLI_COMMAND_MAPRECT: Zone %u closed to chars", PZoneLine->destinationZoneId);
+                    ShowDebug("GP_CLI_COMMAND_MAPRECT: Zone %u closed to chars", PZoneLine->DestinationZone);
 
                     denyZone(PChar);
                     return;
                 }
 
-                if (!isMogHouseEntrance && zoneutils::IsZoneAtPlayerCap(PZoneLine->destinationZoneId, PChar->m_GMlevel > 0))
+                if (!isMogHouseEntrance && zoneutils::IsZoneAtPlayerCap(PZoneLine->DestinationZone, PChar->m_GMlevel > 0))
                 {
                     denyZone(PChar);
                     return;
                 }
 
                 // A rental chocobo cannot be taken into a zone that does not permit riding.
-                if (isRidingRentalChocobo(PChar) && !zoneutils::CanZoneUseMisc(PZoneLine->destinationZoneId, xi::ZoneMisc::Mount))
+                if (isRidingRentalChocobo(PChar) && !zoneutils::CanZoneUseMisc(PZoneLine->DestinationZone, xi::ZoneMisc::Mount))
                 {
                     denyZone(PChar, MsgStd::CannotEnterAreaWhileMounted);
                     return;
@@ -354,18 +354,18 @@ void GP_CLI_COMMAND_MAPRECT::process(MapSession* PSession, CCharEntity* PChar) c
                 {
                     // TODO: for entering another persons mog house, it must be set here
                     PChar->m_moghouseID    = PChar->id;
-                    PChar->loc.p           = PZoneLine->destinationPos;
+                    PChar->loc.p           = PZoneLine->Destination;
                     PChar->loc.destination = PChar->getZone();
                     PChar->loc.prevzone    = PChar->getZone();
 
-                    charutils::SavePrevZoneLineID(PChar, PZoneLine->zoneLineId);
+                    charutils::SavePrevZoneLineID(PChar, PZoneLine->Id);
                 }
                 else
                 {
-                    PChar->loc.destination = PZoneLine->destinationZoneId;
+                    PChar->loc.destination = PZoneLine->DestinationZone;
                     PChar->loc.p           = PZoneLine->nextSpawnPosition();
 
-                    charutils::SavePrevZoneLineID(PChar, PZoneLine->zoneLineId);
+                    charutils::SavePrevZoneLineID(PChar, PZoneLine->Id);
                 }
             }
         }

@@ -33,7 +33,7 @@
 
 #include "entities/char_entity.h"
 #include "persist_batch.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 using Recalculate       = xi::Flag<struct RecalculateTag>;
 using IncludeRecycleBin = xi::Flag<struct IncludeRecycleBinTag>;
@@ -260,6 +260,7 @@ void RemoveAllEquipMods(CCharEntity* PChar);
 void ApplyAllEquipMods(CCharEntity* PChar);
 
 void ClearTempItems(CCharEntity* PChar);
+void RemoveBuffs(CCharEntity* PChar); // Removes the buffs that end with a level cap or a new instance. Signet, food and the like stay.
 void LeaveParty(CCharEntity* PChar);
 void ReloadParty(CCharEntity* PChar);
 void RemoveSeekFlag(CCharEntity* PChar);

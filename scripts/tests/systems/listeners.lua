@@ -51,4 +51,20 @@ describe('AoE Listeners', function()
         mob1:removeListener('TEST_MAGIC_TAKE_1')
         mob2:removeListener('TEST_MAGIC_TAKE_2')
     end)
+
+    it('fires MAGIC_TAKE on a player', function()
+        local isHit = false
+        player:addListener('MAGIC_TAKE', 'TEST_MAGIC_TAKE', function()
+            isHit = true
+        end)
+
+        player:addSpell(xi.magic.spell.BLINK)
+        player:changeJob(xi.job.WHM)
+        player:setLevel(99)
+        player.actions:useSpell(player, xi.magic.spell.BLINK)
+        xi.test.world:tickEntity(player)
+        xi.test.world:skipTime(10)
+
+        assert(isHit, 'MAGIC_TAKE should fire on a player')
+    end)
 end)

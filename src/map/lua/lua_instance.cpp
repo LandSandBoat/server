@@ -21,98 +21,32 @@
 
 #include "lua_instance.h"
 
-#include "common/logging.h"
 #include "common/timer.h"
 
-#include "entities/npc_entity.h"
-#include "instance.h"
 #include "lua_base_entity.h"
-#include "lua_zone.h"
 #include "luautils.h"
 #include "utils/mobutils.h"
+#include "zone/instance.h"
 
 CLuaInstance::CLuaInstance(CInstance* PInstance)
-: m_PLuaInstance(PInstance)
+: CLuaZone(PInstance)
+, m_PLuaInstance(PInstance)
 {
-    if (PInstance == nullptr)
-    {
-        ShowError("CLuaInstance created with nullptr instead of valid CInstance*!");
-    }
 }
 
-auto CLuaInstance::getName() -> const std::string&
+auto CLuaInstance::instanceName() -> const std::string&
 {
-    return m_PLuaInstance->GetName();
+    return m_PLuaInstance->instanceName();
 }
 
 auto CLuaInstance::getZone() -> CLuaZone
 {
-    return CLuaZone(m_PLuaInstance->GetZone());
+    return CLuaZone(m_PLuaInstance);
 }
 
 auto CLuaInstance::getEntranceZoneID() -> xi::ZoneId
 {
     return m_PLuaInstance->entranceZone();
-}
-
-auto CLuaInstance::getAllies() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachAlly([&](CMobEntity* PAlly)
-    {
-        table.add(CLuaBaseEntity(PAlly));
-    });
-    return table;
-    // clang-format on
-}
-
-auto CLuaInstance::getChars() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachChar([&](CCharEntity* PChar)
-    {
-        table.add(CLuaBaseEntity(PChar));
-    });
-    return table;
-    // clang-format on
-}
-
-auto CLuaInstance::getMobs() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachMob([&](CMobEntity* PMob)
-    {
-        table.add(CLuaBaseEntity(PMob));
-    });
-    return table;
-    // clang-format on
-}
-
-auto CLuaInstance::getNpcs() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachNpc([&](CNpcEntity* PNpc)
-    {
-        table.add(CLuaBaseEntity(PNpc));
-    });
-    return table;
-    // clang-format on
-}
-
-auto CLuaInstance::getPets() -> sol::table
-{
-    // clang-format off
-    auto table = lua.create_table();
-    m_PLuaInstance->ForEachPet([&](CPetEntity* PPet)
-    {
-        table.add(CLuaBaseEntity(PPet));
-    });
-    return table;
-    // clang-format on
 }
 
 auto CLuaInstance::getTimeLimit() -> uint32
@@ -135,7 +69,7 @@ auto CLuaInstance::getEntryPos() -> sol::table
 
 auto CLuaInstance::getLevelCap() -> uint8
 {
-    return m_PLuaInstance->GetLevelCap();
+    return m_PLuaInstance->getLevelRestriction();
 }
 
 auto CLuaInstance::getLastTimeUpdate() -> uint32
@@ -169,14 +103,9 @@ auto CLuaInstance::getStage() -> uint32
     return m_PLuaInstance->GetStage();
 }
 
-auto CLuaInstance::getLocalVar(const std::string& name) -> uint64_t
-{
-    return m_PLuaInstance->GetLocalVar(name);
-}
-
 void CLuaInstance::setLevelCap(uint8 cap)
 {
-    m_PLuaInstance->SetLevelCap(cap);
+    m_PLuaInstance->setLevelRestriction(cap);
 }
 
 void CLuaInstance::setLastTimeUpdate(uint32 seconds)
@@ -204,11 +133,6 @@ void CLuaInstance::setStage(uint32 stage)
     m_PLuaInstance->SetStage(stage);
 }
 
-void CLuaInstance::setLocalVar(const std::string& name, uint64_t value)
-{
-    m_PLuaInstance->SetLocalVar(name, value);
-}
-
 void CLuaInstance::fail()
 {
     m_PLuaInstance->Fail();
@@ -231,28 +155,19 @@ auto CLuaInstance::completed() -> bool
 
 auto CLuaInstance::insertAlly(const std::string& name) -> CBaseEntity*
 {
-    return mobutils::InstantiateAlly(m_PLuaInstance->GetZone()->GetID(), name, m_PLuaInstance);
-}
-
-auto CLuaInstance::insertDynamicEntity(sol::table table) -> CBaseEntity*
-{
-    return luautils::GenerateDynamicEntity(m_PLuaInstance->GetZone(), m_PLuaInstance, std::move(table));
+    return mobutils::InstantiateAlly(m_PLuaInstance, name);
 }
 
 //==========================================================//
 
 void CLuaInstance::Register()
 {
-    SOL_USERTYPE("CInstance", CLuaInstance);
-    SOL_REGISTER("getName", CLuaInstance::getName);
+    SOL_USERTYPE_INHERIT("CInstance", CLuaInstance, CLuaZone);
+    SOL_REGISTER("getName", CLuaInstance::instanceName); // not the name of the zone
     SOL_REGISTER("getZone", CLuaInstance::getZone);
     SOL_REGISTER("getEntranceZoneID", CLuaInstance::getEntranceZoneID);
     SOL_REGISTER("setLevelCap", CLuaInstance::setLevelCap);
-    SOL_REGISTER("getAllies", CLuaInstance::getAllies);
-    SOL_REGISTER("getChars", CLuaInstance::getChars);
-    SOL_REGISTER("getMobs", CLuaInstance::getMobs);
-    SOL_REGISTER("getNpcs", CLuaInstance::getNpcs);
-    SOL_REGISTER("getPets", CLuaInstance::getPets);
+    SOL_REGISTER("getChars", CLuaInstance::getPlayers);
     SOL_REGISTER("getTimeLimit", CLuaInstance::getTimeLimit);
     SOL_REGISTER("setTimeLimit", CLuaInstance::setTimeLimit);
     SOL_REGISTER("getEntryPos", CLuaInstance::getEntryPos);
@@ -271,9 +186,6 @@ void CLuaInstance::Register()
     SOL_REGISTER("complete", CLuaInstance::complete);
     SOL_REGISTER("completed", CLuaInstance::completed);
     SOL_REGISTER("insertAlly", CLuaInstance::insertAlly);
-    SOL_REGISTER("insertDynamicEntity", CLuaInstance::insertDynamicEntity);
-    SOL_REGISTER("getLocalVar", CLuaInstance::getLocalVar);
-    SOL_REGISTER("setLocalVar", CLuaInstance::setLocalVar);
 }
 
 auto operator<<(std::ostream& os, const CLuaInstance& instance) -> std::ostream&
@@ -282,7 +194,7 @@ auto operator<<(std::ostream& os, const CLuaInstance& instance) -> std::ostream&
     {
         if (instance.m_PLuaInstance)
         {
-            return instance.m_PLuaInstance->GetName();
+            return instance.m_PLuaInstance->instanceName();
         }
 
         return std::string("nullptr");

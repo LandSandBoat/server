@@ -27,7 +27,7 @@
 #include "linkshell.h"
 #include "party.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "packets/c2s/0x0a1_switch_vote.h"
 #include "packets/s2c/0x009_message.h"

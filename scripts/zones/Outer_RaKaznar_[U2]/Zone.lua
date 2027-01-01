@@ -7,9 +7,6 @@ local zoneObject = {}
 zoneObject.onInitialize = function(zone)
 end
 
-zoneObject.onInstanceZoneIn = function(player, instance)
-end
-
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 

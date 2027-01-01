@@ -1,7 +1,7 @@
 ---@meta
 
 -- luacheck: ignore 241
----@class CInstance
+---@class CInstance : CZone
 local CInstance = {}
 
 ---@nodiscard
@@ -21,27 +21,7 @@ end
 
 ---@nodiscard
 ---@return table
-function CInstance:getAllies()
-end
-
----@nodiscard
----@return table
 function CInstance:getChars()
-end
-
----@nodiscard
----@return table
-function CInstance:getMobs()
-end
-
----@nodiscard
----@return table
-function CInstance:getNpcs()
-end
-
----@nodiscard
----@return table
-function CInstance:getPets()
 end
 
 ---@nodiscard
@@ -86,12 +66,6 @@ end
 function CInstance:getStage()
 end
 
----@nodiscard
----@param name string
----@return integer
-function CInstance:getLocalVar(name)
-end
-
 ---@param cap integer
 ---@return nil
 function CInstance:setLevelCap(cap)
@@ -122,12 +96,6 @@ end
 function CInstance:setStage(stage)
 end
 
----@param name string
----@param value integer
----@return nil
-function CInstance:setLocalVar(name, value)
-end
-
 ---@return nil
 function CInstance:fail()
 end
@@ -147,9 +115,4 @@ end
 ---@param name string
 ---@return CBaseEntity?
 function CInstance:insertAlly(name)
-end
-
----@param entityTable table
----@return CBaseEntity?
-function CInstance:insertDynamicEntity(entityTable)
 end

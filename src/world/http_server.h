@@ -25,7 +25,7 @@
 #include "common/synchronized.h"
 #include "common/timer.h"
 
-#include "map/zone.h"
+#include "map/zone/zone.h"
 
 #include <httplib.h>
 

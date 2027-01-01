@@ -15,7 +15,7 @@
 #include "map/packet_system.h"
 #include "map/packets/basic.h"
 #include "map/packets/s2c/0x017_chat_std.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 #include "packets/s2c/0x04c_auc.h"
 
 #include <functional>

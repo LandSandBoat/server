@@ -100,7 +100,7 @@
 #include "universal_container.h"
 #include "utils/dataset_loader.h"
 #include "weapon_skill.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include "entities/automaton_entity.h"
 #include "entities/char_entity.h"
@@ -6469,6 +6469,15 @@ void ClearTempItems(CCharEntity* PChar)
 
     db::preparedStmt("DELETE FROM char_inventory WHERE charid = ? AND location = 3", PChar->id);
     Temp->Clear();
+}
+
+void RemoveBuffs(CCharEntity* PChar)
+{
+    constexpr auto flags = xi::StatusEffectFlag::Dispelable | xi::StatusEffectFlag::Erasable | xi::StatusEffectFlag::Attack | xi::StatusEffectFlag::OnZone |
+                           xi::StatusEffectFlag::Song | xi::StatusEffectFlag::Roll | xi::StatusEffectFlag::SynthSupport | xi::StatusEffectFlag::Bloodpact;
+
+    PChar->StatusEffectContainer->DelStatusEffectsByFlag(flags, EffectNotice::Silent);
+    PChar->StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::Reraise);
 }
 
 void LeaveParty(CCharEntity* PChar)

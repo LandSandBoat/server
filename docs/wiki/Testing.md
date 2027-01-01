@@ -10,6 +10,7 @@ Helpers are available to simulate client interactions as if they had come from a
 - Each test gets a fresh PRNG seed. The seed is reset between test cases, so a case cannot rely on another case's random draws.
 - State is **not** automatically reset between test cases. A player, mob or world value you mutate in one `it` block is still mutated in the next, unless you rebuild it (see `before_each`). 
   - The one exception is test doubles (`spy`/`stub`/`mock`), which revert automatically at the end of each case.
+- A script error fails the test that is running, even when every assertion passes. This includes errors that the server only logs.
 
 ## Limitations
 

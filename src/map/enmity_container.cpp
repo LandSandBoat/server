@@ -520,7 +520,7 @@ auto CEnmityContainer::GetHighestEnmity() -> CBattleEntity*
 
         // TODO: Kaeko's blog indicates talking to NPCs/being in a CS also will reset hate here?
         // Is this still true?
-        if (!PEntity || PEntity->getZone() != m_EnmityHolder->getZone() || PEntity->PInstance != m_EnmityHolder->PInstance || PEntity->isDead())
+        if (!PEntity || PEntity->getZone() != m_EnmityHolder->getZone() || PEntity->instance() != m_EnmityHolder->instance() || PEntity->isDead())
         {
             if (PEntity)
             {

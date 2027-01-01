@@ -679,16 +679,16 @@ void CLatentEffectContainer::CheckLatentsZone()
  ************************************************************************/
 void CLatentEffectContainer::CheckLatentsWeather()
 {
-    const auto zoneId = m_POwner->getZone();
-    CZone*     PZone  = zoneutils::GetZone(zoneId);
+    const auto  zoneId = m_POwner->getZone();
+    const auto* PRoot  = zoneutils::GetZoneRoot(zoneId);
 
-    if (PZone == nullptr)
+    if (PRoot == nullptr)
     {
-        ShowWarning("PZone was null for Zone ID %d.", zoneId);
+        ShowWarning("PRoot was null for Zone ID %d.", zoneId);
         return;
     }
 
-    CheckLatentsWeather(PZone->weather().current());
+    CheckLatentsWeather(PRoot->weather().current());
 }
 
 void CLatentEffectContainer::CheckLatentsWeather(xi::Weather weather)

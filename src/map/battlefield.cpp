@@ -49,7 +49,7 @@
 #include "utils/charutils.h"
 #include "utils/petutils.h"
 #include "utils/zoneutils.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 #include <chrono>
 

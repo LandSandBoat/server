@@ -53,6 +53,12 @@ end
 function CClientEntityPairActions:changeTarget(target)
 end
 
+---Ask the server for an entity by its id
+---@param target CBaseEntity
+---@return nil
+function CClientEntityPairActions:requestEntity(target)
+end
+
 ---Perform a ranged attack on a target
 ---@param target CBaseEntity Target entity
 ---@return nil

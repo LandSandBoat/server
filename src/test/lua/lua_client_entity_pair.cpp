@@ -32,7 +32,7 @@
 #include "map/lua/sol_bindings.h"
 #include "map/utils/charutils.h"
 #include "map/utils/itemutils.h"
-#include "map/zone.h"
+#include "map/zone/zone.h"
 #include "map_engine.h"
 #include "map_networking.h"
 #include "mock_socket.h"

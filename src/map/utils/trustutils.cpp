@@ -44,7 +44,7 @@
 #include "mobskill.h"
 #include "status_effect_container.h"
 #include "weapon_skill.h"
-#include "zone.h"
+#include "zone/zone.h"
 
 namespace
 {
@@ -212,11 +212,6 @@ auto trustutils::SpawnTrust(CCharEntity* PMaster, uint32 TrustID) -> CTrustEntit
     if (PMaster->PBattlefield)
     {
         PTrust->PBattlefield = PMaster->PBattlefield;
-    }
-
-    if (PMaster->PInstance)
-    {
-        PTrust->PInstance = PMaster->PInstance;
     }
 
     PMaster->loc.zone->InsertTRUST(PTrust);

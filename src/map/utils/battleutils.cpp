@@ -4939,12 +4939,18 @@ auto GetDayElement() -> xi::Element
 
 auto GetWeather(CBattleEntity* PEntity, bool ignoreScholar) -> xi::Weather
 {
-    if (PEntity == nullptr || zoneutils::GetZone(PEntity->getZone()) == nullptr)
+    if (PEntity == nullptr)
     {
         return xi::Weather::None;
     }
 
-    return GetWeather(PEntity, ignoreScholar, zoneutils::GetZone(PEntity->getZone())->weather().current());
+    const auto* PRoot = zoneutils::GetZoneRoot(PEntity->getZone());
+    if (PRoot == nullptr)
+    {
+        return xi::Weather::None;
+    }
+
+    return GetWeather(PEntity, ignoreScholar, PRoot->weather().current());
 }
 
 auto GetWeather(CBattleEntity* PEntity, bool ignoreScholar, xi::Weather zoneWeather) -> xi::Weather
