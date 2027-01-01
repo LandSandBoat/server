@@ -69,6 +69,7 @@ quest.sections =
             {
                 [732] = function(player, csid, option, npc)
                     if npcUtil.giveItem(player, xi.item.CHAKRAM) then
+                        player:delKeyItem(xi.keyItem.CORRUPTED_DIRT)
                         quest:complete(player)
                     end
                 end,

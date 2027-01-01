@@ -107,6 +107,7 @@ quest.sections =
                             player:delKeyItem(keyItemId)
                         end
 
+                        player:delKeyItem(xi.keyItem.NOTE_WRITTEN_BY_ESHANTARL)
                         player:messageSpecial(ruludeID.text.YOU_HAND_THE_THREE_SLIVERS)
 
                         xi.quest.setVar(player, xi.questLog.JEUNO, xi.quest.id.jeuno.APOCALYPSE_NIGH, 'Timer', VanadielUniqueDay() + 1)

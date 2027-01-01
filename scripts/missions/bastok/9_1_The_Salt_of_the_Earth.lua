@@ -127,6 +127,7 @@ mission.sections =
 
                 [776] = function(player, csid, option, npc)
                     if mission:complete(player) then
+                        player:delKeyItem(xi.keyItem.MIRACLESALT)
                         -- Franziska: Optional Cornelia CS
                         mission:setVar(player, 'Option', 1)
                     end

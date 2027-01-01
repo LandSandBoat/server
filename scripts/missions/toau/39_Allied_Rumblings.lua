@@ -42,6 +42,7 @@ mission.sections =
             {
                 [10097] = function(player, csid, option, npc)
                     if mission:complete(player) then
+                        player:delKeyItem(xi.keyItem.ALLIED_COUNCIL_SUMMONS)
                         player:setLocalVar('Mission[4][39]mustZone', 1)
                         player:setCharVar('Mission[4][39]Timer', VanadielUniqueDay() + 1)
                     end

@@ -424,6 +424,7 @@ mission.sections =
                 end,
 
                 [1] = function(player, csid, option, npc)
+                    player:delKeyItem(xi.keyItem.ENVELOPE_FROM_MONBERAUX)
                     npcUtil.giveKeyItem(player, xi.keyItem.DELKFUTT_RECOGNITION_DEVICE)
                     mission:setVar(player, 'Option', 0)
                     player:setMissionStatus(mission.areaId, 8, xi.mission.status.COP.TENZEN)
@@ -466,6 +467,7 @@ mission.sections =
             onEventFinish =
             {
                 [25] = function(player, csid, option, npc)
+                    player:delKeyItem(xi.keyItem.DELKFUTT_RECOGNITION_DEVICE)
                     player:setMissionStatus(mission.areaId, 9, xi.mission.status.COP.TENZEN)
                 end,
             },

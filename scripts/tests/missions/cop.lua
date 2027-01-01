@@ -694,6 +694,7 @@ describe('Chains of Promathia', function()
             player.entities:gotoAndTrigger('qm4', { eventId = 0 })
             player.entities:gotoAndTrigger('qm4', { eventId = 1 })
             player.assert:hasKI(xi.keyItem.DELKFUTT_RECOGNITION_DEVICE)
+            player.assert.no:hasKI(xi.keyItem.ENVELOPE_FROM_MONBERAUX)
 
             player:gotoZone(xi.zone.LOWER_DELKFUTTS_TOWER)
             player.entities:gotoAndTrigger('_545')
@@ -702,8 +703,7 @@ describe('Chains of Promathia', function()
             player:claimAndKillMob(idol)
             xi.test.world:tick()
             player.entities:gotoAndTrigger('_545', { eventId = 25 })
-            -- TODO: Are we supposed to lose the KI?
-            -- player.assert.no:hasKI(xi.keyItem.DELKFUTT_RECOGNITION_DEVICE)
+            player.assert.no:hasKI(xi.keyItem.DELKFUTT_RECOGNITION_DEVICE)
 
             player:gotoZone(xi.zone.PSOXJA)
             -- PsoXja CS conditions suck, force the event
@@ -969,9 +969,11 @@ describe('Chains of Promathia', function()
             --             player.entities:gotoAndTrigger('Cid', { eventId = 891 })
             player.entities:gotoAndTrigger('Cid', { eventId = 892 })
             player.assert:hasKI(xi.keyItem.LETTERS_FROM_ULMIA_AND_PRISHE)
+            player.assert.no:hasKI(xi.keyItem.VESSEL_OF_LIGHT)
 
             player:gotoZone(xi.zone.SEALIONS_DEN)
             player.entities:gotoAndTrigger('Sueleen', { eventId = 17 })
+            player.assert.no:hasKI(xi.keyItem.LETTERS_FROM_ULMIA_AND_PRISHE)
 
             player.assert:hasMission(xi.mission.log_id.COP, xi.mission.id.cop.THE_WARRIORS_PATH)
         end)
@@ -1102,6 +1104,35 @@ describe('Chains of Promathia', function()
             -- End: Eden was missing this section
 
             player.assert:hasMission(xi.mission.log_id.COP, xi.mission.id.cop.DAWN)
+        end)
+    end)
+
+    describe('8-4 Dawn', function()
+        it('should take back the lights at the Empyreal Paradox cutscene', function()
+            local lights =
+            {
+                xi.keyItem.LIGHT_OF_HOLLA,
+                xi.keyItem.LIGHT_OF_DEM,
+                xi.keyItem.LIGHT_OF_MEA,
+                xi.keyItem.LIGHT_OF_VAHZL,
+                xi.keyItem.LIGHT_OF_ALTAIEU,
+            }
+
+            -- setup mission, after the Dawn battlefield and the cutscene that follows it
+            player:addMission(xi.mission.log_id.COP, xi.mission.id.cop.DAWN)
+            player:setCharVar(string.format('Mission[%d][%d]Status', xi.mission.log_id.COP, xi.mission.id.cop.DAWN), 3)
+
+            for _, light in ipairs(lights) do
+                player:addKeyItem(light)
+            end
+
+            player:gotoZone(xi.zone.EMPYREAL_PARADOX)
+            player.events:expect({ eventId = 3 })
+            player.assert:hasKI(xi.keyItem.TEAR_OF_ALTANA)
+
+            for _, light in ipairs(lights) do
+                player.assert.no:hasKI(light)
+            end
         end)
     end)
 end)

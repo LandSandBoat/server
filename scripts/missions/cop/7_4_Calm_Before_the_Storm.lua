@@ -192,6 +192,7 @@ mission.sections =
             onEventFinish =
             {
                 [892] = function(player, csid, option, npc)
+                    player:delKeyItem(xi.keyItem.VESSEL_OF_LIGHT)
                     npcUtil.giveKeyItem(player, xi.keyItem.LETTERS_FROM_ULMIA_AND_PRISHE)
                 end,
             },
@@ -211,6 +212,7 @@ mission.sections =
             onEventFinish =
             {
                 [17] = function(player, csid, option, npc)
+                    player:delKeyItem(xi.keyItem.LETTERS_FROM_ULMIA_AND_PRISHE)
                     mission:complete(player)
                 end,
             },
