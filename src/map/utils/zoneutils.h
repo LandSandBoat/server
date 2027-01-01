@@ -73,6 +73,7 @@ void SavePlayTime();
 
 auto GetCurrentRegion(xi::ZoneId zoneId) -> xi::Region;
 auto GetCurrentContinent(xi::ZoneId zoneId) -> xi::Continent;
+auto IsSignetArea(xi::ZoneId zoneId) -> bool;
 
 auto GetWeatherElement(xi::Weather weather) -> int;
 

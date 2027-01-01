@@ -1253,7 +1253,9 @@ void CMobEntity::DropItems(CCharEntity* PChar)
 
                 // Signet Regions
                 default:
-                    if (regionID < xi::Region::TavnazianArchipelago && conquest::GetRegionOwner(regionID) != xi::Nation::Beastmen)
+                    // The ferries belong to no region, so beastmen cannot hold them
+                    if ((regionID < xi::Region::TavnazianArchipelago && conquest::GetRegionOwner(regionID) != xi::Nation::Beastmen) ||
+                        (regionID == xi::Region::Unknown && zoneutils::IsSignetArea(PChar->getZone())))
                     {
                         requiredEffect = xi::StatusEffect::Signet;
                     }

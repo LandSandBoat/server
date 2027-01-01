@@ -820,7 +820,7 @@ auto CLatentEffectContainer::ProcessLatentEffect(CLatentEffect& latentEffect, bo
             expression             = PTarget != nullptr &&
                                      m_POwner->GetMLevel() >= PTarget->GetMLevel() &&
                                      m_POwner->loc.zone != nullptr &&
-                                     m_POwner->loc.zone->GetRegionID() < xi::Region::WestAhtUrhgan;
+                                     zoneutils::IsSignetArea(m_POwner->loc.zone->GetID());
             break;
         }
         case xi::Latent::SanctionRegenBonus:
