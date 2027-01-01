@@ -3715,7 +3715,6 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
             {
                 actionResult.messageID  = xi::MsgBasic::TargetParries;
                 actionResult.resolution = ActionResolution::Parry;
-                battleutils::HandleTacticalParry(PTarget);
                 battleutils::HandleIssekiganEnmityBonus(PTarget, this);
             }
             // attack hit, try to be absorbed by shadow unless it is a SATA attack round
