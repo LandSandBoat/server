@@ -50,4 +50,21 @@ describe('Knockback', function()
         s:called()
         s:returnValue(xi.action.knockback.LEVEL4)
     end)
+
+    it('is set on blue magic that knocks back on retail', function()
+        local expected =
+        {
+            [xi.magic.spell.HYDRO_SHOT]   = xi.action.knockback.LEVEL1,
+            [xi.magic.spell.TAIL_SLAP]    = xi.action.knockback.LEVEL3,
+            [xi.magic.spell.SUDDEN_LUNGE] = xi.action.knockback.LEVEL4,
+            [xi.magic.spell.TOURBILLION]  = xi.action.knockback.LEVEL7,
+        }
+
+        for spellId, knockback in pairs(expected) do
+            local spell = GetSpell(spellId)
+            assert(spell, string.format('Spell %d not found', spellId))
+            local actual = spell:getKnockback()
+            assert(actual == knockback, string.format('Spell %d: expected knockback %d, got %d', spellId, knockback, actual))
+        end
+    end)
 end)

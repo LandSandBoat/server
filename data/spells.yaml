@@ -10851,6 +10851,7 @@ spells:
       set_points:   3
       trait:        rapid_shot
       skillchain:   [reverberation]
+      knockback:    1
       mods:         {mnd: 2}
 
   diamondhide:
@@ -11004,6 +11005,7 @@ spells:
       set_points:   4
       trait:        store_tp
       skillchain:   [reverberation]
+      knockback:    3
       mods:         {mnd: 2}
 
   hysteric_barrage:
@@ -12057,6 +12059,7 @@ spells:
       set_points:   4
       trait:        store_tp
       skillchain:   [detonation]
+      knockback:    4
       mods:         {hp: -5, mp: -5, dex: 1, agi: 1}
 
   quadrastrike:
@@ -12929,6 +12932,7 @@ spells:
     blue_magic:
       learned_from: [tourbillion]
       skillchain:   [light, fragmentation]
+      knockback:    7
 
   pyric_bulwark:
     id:           741
