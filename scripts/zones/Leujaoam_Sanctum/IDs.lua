@@ -32,7 +32,6 @@ zones[xi.zone.LEUJAOAM_SANCTUM] =
 
     mob =
     {
-        LEUJAOAM_WORM = GetFirstID('Leujaoam_Worm'),
         QIQIRN_MINER  = GetFirstID('Qiqirn_Miner'),
     },
 

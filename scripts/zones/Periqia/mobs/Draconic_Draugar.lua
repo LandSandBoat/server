@@ -15,19 +15,4 @@ entity.onMobInitialize = function(mob)
     mob:setPet(GetMobByID(mob:getID() + 1, mob:getInstance()))
 end
 
-entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-end
-
-entity.onMobDeath = function(mob, player, optParams)
-    if optParams.isKiller or optParams.noKiller then
-        local instance = mob:getInstance()
-        if not instance then
-            return
-        end
-
-        instance:setProgress(instance:getProgress() + 1)
-    end
-end
-
 return entity

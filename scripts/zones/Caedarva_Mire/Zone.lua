@@ -33,14 +33,6 @@ zoneObject.onZoneIn = function(player, prevZone)
         player:setPos(339.996, 2.5, -721.286, 200)
     end
 
-    if prevZone == xi.zone.LEUJAOAM_SANCTUM then
-        player:setPos(495.450, -28.25, -478.43, 32)
-    end
-
-    if prevZone == xi.zone.PERIQIA then
-        player:setPos(-252.715, -7.666, -30.64, 128)
-    end
-
     return cs
 end
 

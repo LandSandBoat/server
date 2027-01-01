@@ -4,10 +4,11 @@ instances:
 
   leujaoam_cleansing:
     entrance:   caedarva_mire
+    exit:       [495.450, -28.250, -478.430, 32]
     time_limit: 30
     start:      [280.000, -7.500, 35.000, 195]
-    mobs:
-      - Leujaoam_Worm
+    groups:
+      worms: [Leujaoam_Worm]
     npcs:
       - Ancient_Lockbox
       - Rune_of_Release
@@ -15,18 +16,3 @@ instances:
       - _1xn
       - _1xr
       - _1xs
-
-  orichalcum_survey:
-    entrance:   caedarva_mire
-    time_limit: 30
-    start:      [-432.000, -27.627, 169.000, 131]
-    mobs:
-      - Qiqirn_Miner
-      - Mineral_Eater
-    npcs:
-      - Ancient_Lockbox
-      - Rune_of_Release
-      - Mining_Point: [17060016, 17060017, 17060018, 17060019, 17060020, 17060021, 17060022, 17060023, 17060024, 17060025]
-      - Mulwahah
-      - _1xa
-      - _1xk

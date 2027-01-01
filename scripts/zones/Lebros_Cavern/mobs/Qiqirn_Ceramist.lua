@@ -12,7 +12,6 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
     mob:setMobMod(xi.mobMod.GIL_MAX, -1)
 end
 

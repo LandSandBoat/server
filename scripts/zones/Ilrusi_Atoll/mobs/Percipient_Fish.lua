@@ -10,8 +10,6 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-
     mob:setMod(xi.mod.STORETP, 20)
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 125)
 end

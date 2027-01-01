@@ -119,6 +119,20 @@ describe('Instance classes', function()
         assert(not checks({ second, second }), 'The same option twice')
         assert(not checks({ plain }, { events = { leader = 1 } }), 'No event for the others')
     end)
+
+    it('share an entrance when they name the same NPC', function()
+        local assault = GetCachedInstanceScript(xi.zone.PERIQIA, 'requiem')
+        local mission = GetCachedInstanceScript(xi.zone.PERIQIA, 'shades_of_vengeance')
+        local player  = xi.test.world:spawnPlayer({ zone = xi.zone.CAEDARVA_MIRE })
+        local found   = assert(xi.instance.entrance.find(player.entities:get('_273')))
+        assert(utils.contains(assault, found.instances) and utils.contains(mission, found.instances), 'One is missing')
+
+        for _, events in ipairs({ { leader = 3, others = 4 }, { leader = 143, others = 147, turn = 5 }, { leader = 143 } }) do
+            local other = Instance:new({ entrance = { zone = xi.zone.CAEDARVA_MIRE, npc = '_273', events = events, enterOption = 9, readyParam = 9 } })
+            assert(not pcall(xi.instance.entrance.add, other), 'They have different events')
+            assert(not utils.contains(other, found.instances) and not found.readyParam, 'It is there all the same')
+        end
+    end)
 end)
 
 describe('Hooks of a run', function()

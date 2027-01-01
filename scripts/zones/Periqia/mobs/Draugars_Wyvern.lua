@@ -14,8 +14,4 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.DARK_SLEEP)
 end
 
-entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-end
-
 return entity

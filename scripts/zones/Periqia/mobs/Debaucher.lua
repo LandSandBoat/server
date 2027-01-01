@@ -10,8 +10,4 @@ entity.onMobInitialize = function(mob)
     mob:addMod(xi.mod.HPP, 40)
 end
 
-entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-end
-
 return entity

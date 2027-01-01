@@ -18,8 +18,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Carrion_Leech:
     id:         652
@@ -38,8 +36,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Carrion_Slime:
     id:         654
@@ -58,8 +54,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Carrion_Toad:
     id:         655
@@ -79,8 +73,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
 
   Clavauert_B_Chanoix:
     id:           8167
@@ -136,8 +128,6 @@ templates:
       behaviors:
         aggressive:     true
         true_detection: true
-      spawn:
-        type: [scripted]
 
   D5J2-MERROW:
     id:         885
@@ -627,8 +617,6 @@ templates:
       behaviors:
         aggressive:     true
         true_detection: true
-      spawn:
-        type: [scripted]
 
   Puffer_Pugil:
     id:         3220

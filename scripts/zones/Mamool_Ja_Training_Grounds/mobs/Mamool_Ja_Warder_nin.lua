@@ -3,6 +3,8 @@
 --  Mob: Mamool Ja Warder (NIN)
 -- Involved in Assault: Imperial Agent Rescue
 -----------------------------------
+local trainingGroundsGlobal = require('scripts/zones/Mamool_Ja_Training_Grounds/globals')
+-----------------------------------
 ---@type TMobEntity
 local entity = {}
 
@@ -12,14 +14,12 @@ entity.onMobInitialize = function(mob)
 end
 
 entity.onMobSpawn = function(mob)
-    xi.assault.adjustMobLevel(mob)
-
     mob:setMod(xi.mod.STORETP, 10)
 end
 
 -- Skill selection, Firespit has higher weight when near a Dilapidated Gate.
 entity.onMobMobskillChoose = function(mob, target, skillId)
-    local gate      = xi.assault.contents[xi.assault.mission.IMPERIAL_AGENT_RESCUE].findGate(mob)
+    local gate      = trainingGroundsGlobal.findGate(mob)
     local skillList =
     {
         [1] = { xi.mobSkill.SOMERSAULT_KICK_1,       20 },
@@ -46,7 +46,7 @@ end
 -- If Firespit is chosen, redirect target to the gate.
 entity.onMobSkillTarget = function(target, mob, skill)
     local skillId = skill:getID()
-    local gate    = xi.assault.contents[xi.assault.mission.IMPERIAL_AGENT_RESCUE].findGate(mob)
+    local gate    = trainingGroundsGlobal.findGate(mob)
 
     if not gate then
         return target

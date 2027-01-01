@@ -4,6 +4,7 @@ instances:
 
   shades_of_vengeance:
     entrance:   caedarva_mire
+    exit:       [-252.715, -7.666, -30.640, 128]
     time_limit: 30
     start:      [127.000, -15.000, -303.000]
     mobs:
@@ -11,6 +12,7 @@ instances:
 
   seagull_grounded:
     entrance:   caedarva_mire
+    exit:       [-252.715, -7.666, -30.640, 128]
     time_limit: 30
     start:      [-350.000, -15.245, 380.000]
     mobs:
@@ -38,14 +40,14 @@ instances:
 
   requiem:
     entrance:   caedarva_mire
+    exit:       [-252.715, -7.666, -30.640, 128]
     time_limit: 30
     start:      [-470.000, -9.964, -325.000, 190]
+    # The wyverns do not have to die.
     mobs:
-      - Putrid_Immortal_Guard
-      - Batteilant_Bhoot
-      - Darkling_Draugar
-      - Draconic_Draugar
       - Draugars_Wyvern
+    groups:
+      undead: [Putrid_Immortal_Guard, Batteilant_Bhoot, Darkling_Draugar, Draconic_Draugar]
     npcs:
       - Ancient_Lockbox
       - Rune_of_Release
@@ -53,6 +55,6 @@ instances:
       - _1kt
       - _jk5
       - _jk6
-      - _jk7
       - _jkh
       - _jki
+    doors: {shut: [_jk7]}

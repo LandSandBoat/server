@@ -62,6 +62,24 @@ mission.sections =
                 end,
             },
         },
+
+        [xi.zone.PERIQIA] =
+        {
+            -- They can get another permit on the next Vana'diel day.
+            onInstanceEnter =
+            {
+                ['shades_of_vengeance'] = function(player, instance)
+                    mission:setVar(player, 'Timer', VanadielUniqueDay() + 1)
+                end,
+            },
+
+            onInstanceWin =
+            {
+                ['shades_of_vengeance'] = function(player, instance)
+                    player:setMissionStatus(mission.areaId, 1)
+                end,
+            },
+        },
     },
 }
 

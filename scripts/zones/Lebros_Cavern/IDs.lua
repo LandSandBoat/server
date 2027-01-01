@@ -34,33 +34,7 @@ zones[xi.zone.LEBROS_CAVERN] =
 
     mob =
     {
-        BRITTLE_ROCK   = GetFirstID('Brittle_Rock'),
-        VOLCANIC_BOMB  = GetFirstID('Volcanic_Bomb'),
-        WAMOURA_OFFSET = GetTableOfIDs('Ranch_Wamoura'),
-        [xi.assault.mission.LEBROS_SUPPLIES] =
-        {
-            MOBS_START =
-            {
-                17035292, 17035293, 17035294, 17035295, 17035296, 17035297, 17035298, 17035299, 17035300, 17035301,
-                17035302, 17035303, 17035304, 17035305, 17035306, 17035307, 17035308, 17035309,
-            }
-        },
-        [xi.assault.mission.TROLL_FUGITIVES] =
-        {
-            MOBS_START =
-            {
-                17035310, 17035311, 17035312, 17035313, 17035314, 17035315, 17035316, 17035317,
-                17035318, 17035319, 17035320, 17035321, 17035322, 17035323, 17035324,
-            },
-        },
-        [xi.assault.mission.WAMOURA_FARM_RAID] =
-        {
-            MOBS_START =
-            {
-                17035359, 17035360, 17035361, 17035362, 17035363, 17035364, 17035365, 17035366, 17035367, 17035368,
-                17035369, 17035370, 17035371, 17035372, 17035373, 17035374, 17035375, 17035376, 17035377, 17035378,
-            },
-        }
+        BRITTLE_ROCK = GetFirstID('Brittle_Rock'),
     },
 
     npc =
