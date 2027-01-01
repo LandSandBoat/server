@@ -13,6 +13,13 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+zoneObject.afterZoneIn = function(player)
+    player:entityVisualPacket('sta1')
+    player:entityVisualPacket('sta2')
+    player:entityVisualPacket('sta3')
+    player:entityVisualPacket('sta4')
+end
+
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 

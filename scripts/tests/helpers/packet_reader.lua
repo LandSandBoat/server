@@ -61,6 +61,18 @@ function packetReader.lastEventStart(player)
     return start
 end
 
+-- The entity id and effect code of each scenery packet (0x039) since the last clear, in order.
+function packetReader.visualEffects(player)
+    local effects = {}
+    for _, packet in ipairs(player.packets:getIncoming()) do
+        if packet.type == 0x039 then
+            table.insert(effects, { entityId = packetReader.readU32(packet.data, 0x04), code = packetReader.readString(packet.data, 0x0C, 4) })
+        end
+    end
+
+    return effects
+end
+
 -- True when a zone message (0x036 or 0x02A) has been shown since the packets were last cleared.
 function packetReader.saidMessage(player, messageId)
     for _, packet in ipairs(player.packets:getIncoming()) do

@@ -210,6 +210,16 @@ xi.promyvion.setupInitialPortals = function(zone)
     end
 end
 
+-- Scenery effects every Promyvion sends on zone in.
+xi.promyvion.sendScenery = function(player)
+    player:entityVisualPacket('kil1')
+    player:entityVisualPacket('kil2')
+    player:entityVisualPacket('kil3')
+    player:entityVisualPacket('saa1')
+    player:entityVisualPacket('saa2')
+    player:entityVisualPacket('saa3')
+end
+
 xi.promyvion.handlePortal = function(player, npcId, eventId)
     if
         player:getAnimation() == xi.animation.NONE and

@@ -25,6 +25,18 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+zoneObject.afterZoneIn = function(player)
+    -- Everyone in the zone gets the set again on each arrival.
+    for _, member in pairs(player:getZone():getPlayers()) do
+        member:entityVisualPacket('makm', player)
+        member:entityVisualPacket('mbkm', player)
+        member:entityVisualPacket('mckm', player)
+        member:entityVisualPacket('mdkm', player)
+        member:entityVisualPacket('makc', player)
+        member:entityVisualPacket('crki', player)
+    end
+end
+
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 
