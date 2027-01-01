@@ -13,7 +13,7 @@
     npcUtil.queueMove(npc, point, delay)
     npcUtil.UpdateNPCSpawnPoint(id, minTime, maxTime, posTable, serverVar)
     npcUtil.castingAnimation(npc, magicType, phaseDuration, func)
-    npcUtil.fishingAnimation(npc, phaseDuration, func)
+    npcUtil.fishingAnimation(npc, phaseDuration, params, func)
 --]]
 
 ---@class npcUtil
@@ -1028,7 +1028,13 @@ function npcUtil.UpdateNPCSpawnPoint(id, minTime, maxTime, posTable, serverVar)
     end)
 end
 
-function npcUtil.fishingAnimation(npc, phaseDuration, func)
+-- Loops an NPC through the fishing animations, cast times are in seconds and catchChance is a percent
+---@param npc CBaseEntity
+---@param phaseDuration integer
+---@param params { castMin: integer, castMax: integer, catchChance: integer }
+---@param func function?
+---@return nil
+function npcUtil.fishingAnimation(npc, phaseDuration, params, func)
     func = func or function(npcArg)
         -- return true to not loop again
         return false
@@ -1039,44 +1045,31 @@ function npcUtil.fishingAnimation(npc, phaseDuration, func)
     end
 
     npc:timer(phaseDuration * 1000, function(npcArg)
-        local anims =
-        {
-            [xi.animation.FISHING_NPC] = { duration = 5, nextAnim = { xi.animation.FISHING_START } },
-            [xi.animation.FISHING_START] = { duration = 10, nextAnim = { xi.animation.FISHING_FISH } },
-            [xi.animation.FISHING_FISH] =
-            {
-                duration = 10,
-                nextAnim =
-                {
-                    xi.animation.FISHING_CAUGHT,
-                    xi.animation.FISHING_ROD_BREAK,
-                    xi.animation.FISHING_LINE_BREAK,
-                }
-            },
+        local animation     = npcArg:getAnimation()
+        local nextAnimation = xi.animation.FISHING
+        local nextDuration  = math.randomInt(params.castMin, params.castMax)
 
-            [xi.animation.FISHING_ROD_BREAK] = { duration = 3, nextAnim = { xi.animation.FISHING_NPC } },
-            [xi.animation.FISHING_LINE_BREAK] = { duration = 3, nextAnim = { xi.animation.FISHING_NPC } },
-            [xi.animation.FISHING_CAUGHT] = { duration = 5, nextAnim = { xi.animation.FISHING_NPC } },
-            [xi.animation.FISHING_STOP] = { duration = 3, nextAnim = { xi.animation.FISHING_NPC } },
-        }
-
-        local anim = anims[npcArg:getAnimation()]
-        local nextAnimationId = xi.animation.FISHING_NPC
-        local nextAnimationDuration = 10
-        local nextAnim = nil
-        if anim then
-            nextAnim = anim.nextAnim[math.randomInt(1, #anim.nextAnim)]
-        end
-
-        if nextAnim then
-            nextAnimationId = nextAnim
-            if anims[nextAnimationId] then
-                nextAnimationDuration = anims[nextAnimationId].duration
+        if animation == xi.animation.FISHING then
+            if math.randomInt(1, 100) <= params.catchChance then
+                nextAnimation = xi.animation.FISHING_FISH
+                nextDuration  = 10
+            else
+                nextAnimation = xi.animation.FISHING_STOP
+                nextDuration  = 3
             end
+        elseif animation == xi.animation.FISHING_FISH then
+            nextAnimation = xi.animation.FISHING_CAUGHT
+            nextDuration  = 5
+        elseif
+            animation == xi.animation.FISHING_CAUGHT or
+            animation == xi.animation.FISHING_STOP
+        then
+            nextAnimation = xi.animation.NONE
+            nextDuration  = math.randomInt(1, 5)
         end
 
-        npcArg:setAnimation(nextAnimationId)
-        npcUtil.fishingAnimation(npcArg, nextAnimationDuration, func)
+        npcArg:setAnimation(nextAnimation)
+        npcUtil.fishingAnimation(npcArg, nextDuration, params, func)
     end)
 end
 

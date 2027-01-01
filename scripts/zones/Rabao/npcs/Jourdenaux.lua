@@ -7,7 +7,7 @@
 local entity = {}
 
 entity.onSpawn = function(npc)
-    npcUtil.fishingAnimation(npc, 2)
+    npcUtil.fishingAnimation(npc, 2, { castMin = 25, castMax = 35, catchChance = 33 })
 end
 
 entity.onTrigger = function(player, npc)
