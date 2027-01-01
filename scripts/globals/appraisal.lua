@@ -1541,7 +1541,7 @@ xi.appraisal.appraiseItem = function(player, npc, trade, gil, appraisalCsid)
                 if appraisedItem ~= 0 and trade:confirmItem(tradedItem) then
                     player:confirmTrade()
                     player:delGil(gil)
-                    player:addTreasure(appraisedItem, npc)
+                    player:addTreasure(appraisedItem)
                     player:startEvent(appraisalCsid, 1, appraisedItem)
                 end
 
