@@ -20,57 +20,24 @@
 */
 #pragma once
 
-#include <common/cbasetypes.h>
-#include <common/types/maybe.h>
+#include "common/cbasetypes.h"
+#include "data/shared_types/recipe/dataset.h"
+
+namespace xi::data
+{
+
+struct SynergyRecipeData;
+
+}
 
 namespace synergyutils
 {
 
-struct SynergyRecipe
-{
-    uint32 id;
-
-    uint8 primary_skill;
-    uint8 primary_rank;
-    uint8 secondary_skill;
-    uint8 secondary_rank;
-    uint8 tertiary_skill;
-    uint8 tertiary_rank;
-
-    uint8 cost_fire_fewell;
-    uint8 cost_ice_fewell;
-    uint8 cost_wind_fewell;
-    uint8 cost_earth_fewell;
-    uint8 cost_lightning_fewell;
-    uint8 cost_water_fewell;
-    uint8 cost_light_fewell;
-    uint8 cost_dark_fewell;
-
-    uint16 ingredient1;
-    uint16 ingredient2;
-    uint16 ingredient3;
-    uint16 ingredient4;
-    uint16 ingredient5;
-    uint16 ingredient6;
-    uint16 ingredient7;
-    uint16 ingredient8;
-
-    uint16 result;
-    uint16 resultHQ1;
-    uint16 resultHQ2;
-    uint16 resultHQ3;
-
-    uint8 resultQty;
-    uint8 resultHQ1Qty;
-    uint8 resultHQ2Qty;
-    uint8 resultHQ3Qty;
-
-    std::string resultName;
-};
-
 void LoadSynergyRecipes();
 
-auto GetSynergyRecipeByID(uint32 id) -> Maybe<SynergyRecipe>;
-auto GetSynergyRecipeByIngredients(uint16 ingredient1, uint16 ingredient2, uint16 ingredient3, uint16 ingredient4, uint16 ingredient5, uint16 ingredient6, uint16 ingredient7, uint16 ingredient8) -> Maybe<SynergyRecipe>;
+auto GetSynergyRecipeByID(uint32 id) -> const xi::data::SynergyRecipeData*;
+
+// Ingredients ordered by item id, none in empty slots.
+auto GetSynergyRecipeByIngredients(const xi::data::RecipeIngredients& ingredients) -> const xi::data::SynergyRecipeData*;
 
 } // namespace synergyutils

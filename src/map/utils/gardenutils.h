@@ -24,21 +24,10 @@
 #pragma once
 
 #include "common/cbasetypes.h"
+#include "data/datasets/gardening/dataset.h"
 
 class CCharEntity;
 class CItemFlowerpot;
-
-struct GardenResult_t
-{
-    GardenResult_t();
-    GardenResult_t(uint16 ItemID, uint8 MinQuantity, uint8 MaxQuantity, uint8 Weight);
-    uint16 ItemID      = 0;
-    uint8  MinQuantity = 0;
-    uint8  MaxQuantity = 0;
-    uint8  Weight      = 0;
-};
-
-using GardenResultList_t = std::vector<GardenResult_t>;
 
 namespace gardenutils
 {
@@ -46,6 +35,7 @@ namespace gardenutils
 void Initialize();
 
 void UpdateGardening(CCharEntity* PChar, SendPacket sendPacket);
+auto MixResults(const xi::data::GardeningResults& first, const xi::data::GardeningResults& second) -> xi::data::GardeningResults;
 auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<uint16, uint8>;
 void GrowToNextStage(CItemFlowerpot* PItem, bool growFromFeed = false);
 auto GetStageDuration(CItemFlowerpot* PItem, bool growFromFeed = false) -> uint8;

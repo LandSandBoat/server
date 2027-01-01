@@ -20,6 +20,9 @@ set(DATA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_spells/dataset.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_spells/yaml.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/position.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/recipe/dataset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/recipe/dataset.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/recipe/yaml.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/render.h
     ${CMAKE_CURRENT_SOURCE_DIR}/yaml/enum_keyed_map.h
     ${CMAKE_CURRENT_SOURCE_DIR}/yaml/enum_token.h
@@ -36,10 +39,13 @@ add_data_dataset(ecosystems)
 add_data_dataset(items)
 add_data_dataset(merits)
 add_data_dataset(mob_spell_lists)
+add_data_dataset(gardening)
 add_data_dataset(grades)
 add_data_dataset(monstrosity)
 add_data_dataset(skills)
 add_data_dataset(stats)
+add_data_dataset(synergy_recipes)
+add_data_dataset(synth_recipes)
 add_data_dataset(experience)
 add_data_dataset(weapon_skills)
 add_data_dataset(weather)

@@ -24,6 +24,7 @@
 #include "common/cbasetypes.h"
 
 #include <array>
+#include <string>
 
 inline constexpr size_t SynthMaxIngredients = 8;
 
@@ -56,7 +57,7 @@ public:
 
     struct Init
     {
-        uint32                                  recipeId{};
+        std::string                             recipeKey;
         CRAFT_TYPE                              craftMode{};
         uint16                                  crystalItemId{};
         uint8                                   element{};
@@ -72,7 +73,7 @@ public:
     void setResult(SynthesisOutcome outcome);
     void markBroken(uint8 idx);
 
-    auto recipeId() const -> uint32;
+    auto recipeKey() const -> const std::string&;
     auto craftMode() const -> CRAFT_TYPE;
     auto crystalItemId() const -> uint16;
     auto resultTier(SynthesisOutcome outcome) const -> const Result&;
@@ -84,7 +85,7 @@ public:
     auto ingredientItemId(uint8 idx) const -> uint16;
 
 private:
-    uint32                                  recipeId_{};
+    std::string                             recipeKey_;
     CRAFT_TYPE                              craftMode_{};
     uint16                                  crystalItemId_{};
     std::array<Result, 5>                   results_{};

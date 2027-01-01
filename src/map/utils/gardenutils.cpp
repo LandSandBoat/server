@@ -31,28 +31,14 @@
 #include "item_container.h"
 #include "items/item_flowerpot.h"
 #include "packets/s2c/0x020_item_attr.h"
+#include "utils/dataset_loader.h"
+
+#include <algorithm>
 
 constexpr uint32 VANADAY_SECONDS            = 3456;
 constexpr uint32 VANADAYS_TO_WILT           = 36;
 constexpr uint32 VANADAYS_TO_GUARANTEE_WILT = 144;
 constexpr uint32 VANATIME_FOR_WILT_STAGE    = 65535 * VANADAY_SECONDS;
-
-namespace
-{
-
-std::map<uint32, GardenResultList_t> g_pGardenResultMap; // global map of gardening results
-
-} // namespace
-
-GardenResult_t::GardenResult_t() = default;
-
-GardenResult_t::GardenResult_t(uint16 ItemID, uint8 MinQuantity, uint8 MaxQuantity, uint8 Weight)
-: ItemID(ItemID)
-, MinQuantity(MinQuantity)
-, MaxQuantity(MaxQuantity)
-, Weight(Weight)
-{
-}
 
 namespace gardenutils
 {
@@ -60,37 +46,13 @@ namespace gardenutils
 namespace
 {
 
-void LoadResultList()
-{
-    const auto rset = db::preparedStmt("SELECT resultId, seed, element1, element2, result, min_quantity, max_quantity, weight FROM gardening_results");
-
-    if (rset && rset->rowsCount())
-    {
-        while (rset->next())
-        {
-            uint8 SeedID   = rset->get<uint8>("seed");
-            uint8 Element1 = rset->get<uint8>("element1");
-            uint8 Element2 = rset->get<uint8>("element2");
-
-            uint32 uid = (SeedID << 8) + (Element1 << 4) + Element2;
-
-            GardenResultList_t& resultList = g_pGardenResultMap[uid];
-
-            uint16 ItemID      = rset->get<uint16>("result");
-            uint8  MinQuantity = rset->get<uint8>("min_quantity");
-            uint8  MaxQuantity = rset->get<uint8>("max_quantity");
-            uint8  Weight      = rset->get<uint8>("weight");
-
-            resultList.emplace_back(ItemID, MinQuantity, MaxQuantity, Weight);
-        }
-    }
-}
+xi::data::Gardening gardening;
 
 } // namespace
 
 void Initialize()
 {
-    LoadResultList();
+    gardening = xi::data::loadDataset<xi::data::datasets::gardening::Dataset>();
 }
 
 void UpdateGardening(CCharEntity* PChar, SendPacket sendPacket)
@@ -139,6 +101,40 @@ void UpdateGardening(CCharEntity* PChar, SendPacket sendPacket)
                 }
             });
     }
+}
+
+auto MixResults(const xi::data::GardeningResults& first, const xi::data::GardeningResults& second) -> xi::data::GardeningResults
+{
+    xi::data::GardeningResults mixed;
+
+    const auto addHalf = [&](const xi::data::GardeningResults& results, const size_t index)
+    {
+        if (index >= results.size())
+        {
+            return;
+        }
+
+        auto half = results[index];
+        half.Weight /= 2;
+
+        const auto it = std::ranges::find(mixed, half.Item, &xi::data::GardeningResultData::Item);
+        if (it == mixed.end())
+        {
+            mixed.emplace_back(half);
+        }
+        else
+        {
+            it->Weight += half.Weight;
+        }
+    };
+
+    for (size_t index = 0; index < std::max(first.size(), second.size()); ++index)
+    {
+        addHalf(first, index);
+        addHalf(second, index);
+    }
+
+    return mixed;
 }
 
 auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<uint16, uint8>
@@ -286,12 +282,21 @@ auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<u
 
     strength += static_cast<int16>((100 - strength) * (PItem->getStrength() / 32.0f));
 
-    uint32 resultUid = (PItem->getPlant() << 8) + (PItem->getCommonCrystalFeed() << 4) + PItem->getExtraCrystalFeed();
+    const auto& crystals   = gardening.at(static_cast<xi::Item>(CItemFlowerpot::getSeedID(PItem->getPlant())));
+    const auto  resultList = [&]() -> xi::data::GardeningResults
+    {
+        if (!PItem->isTree())
+        {
+            return crystals[PItem->getCommonCrystalFeed()];
+        }
 
-    GardenResult_t      item;
-    int8                cumulativeWeight = 0;
-    GardenResultList_t& resultList       = g_pGardenResultMap[resultUid];
-    for (GardenResult_t& result : resultList)
+        const auto [first, second] = std::minmax({ PItem->getCommonCrystalFeed(), PItem->getExtraCrystalFeed() });
+        return MixResults(crystals[first], crystals[second]);
+    }();
+
+    auto  item             = resultList.back();
+    float cumulativeWeight = 0;
+    for (const auto& result : resultList)
     {
         cumulativeWeight += result.Weight;
         if (strength < cumulativeWeight)
@@ -300,13 +305,9 @@ auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<u
             break;
         }
     }
-    if (item.ItemID == 0)
-    {
-        item = resultList.back();
-    }
 
     // The percentage of strength between the item's minimum weight to maximum weight
-    float percentage = (strength - (cumulativeWeight - item.Weight)) / float(item.Weight);
+    float percentage = (strength - (cumulativeWeight - item.Weight)) / item.Weight;
     // Split the quantity range n into n+1 evenly-distributed buckets across 0-100%. Yields of 20-35 is a range of 15 with 16 possible outcomes.
     // Ex. For a yield of 4-8 which has a range of 4 and a percentage p, it's split into 5 equal buckets:
     // 4 = p < 0.2
@@ -317,7 +318,7 @@ auto CalculateResults(CCharEntity* PChar, CItemFlowerpot* PItem) -> std::tuple<u
     // The final result is truncated instead of rounded, so only p>=1.0 will return a higher than maximum yield. It's special-cased to avoid this.
     const uint8 quantity = percentage >= 1.0f ? item.MaxQuantity : (item.MinQuantity + percentage * (1 + item.MaxQuantity - item.MinQuantity));
 
-    return std::make_tuple(item.ItemID, quantity);
+    return std::make_tuple(static_cast<uint16>(item.Item), quantity);
 }
 
 void GrowToNextStage(CItemFlowerpot* PItem, bool growFromFeed /*= false*/)

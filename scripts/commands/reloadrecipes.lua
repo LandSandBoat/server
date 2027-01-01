@@ -1,6 +1,6 @@
 -----------------------------------
 -- func: reloadrecipes
--- desc: Reloads crafting recipes from the DB
+-- desc: Reloads crafting recipes from data/synth_recipes.yaml
 -----------------------------------
 ---@type TCommand
 local commandObj = {}

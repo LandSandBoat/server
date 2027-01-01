@@ -1,0 +1,16 @@
+synth_recipes:
+  alchemy:
+    # Automaton Oil made 3 at every quality, one tier lower at high quality tiers 2 and 3.
+    # https://wiki.ffo.jp/html/3762.html
+    automaton_oil:
+      results:
+        nq:  {qty: 3}
+        hq2: {item: can_of_automaton_oil_p1}
+        hq3: {item: can_of_automaton_oil_p2}
+
+  cooking:
+    # Tonosama Rice Ball made 2 at normal quality instead of 4.
+    # https://forum.square-enix.com/ffxi/threads/22099-March-27-2012-%28JST%29-Version-Update
+    tonosama_rice_ball:
+      results:
+        nq: {qty: 2}

@@ -87,6 +87,7 @@
 #include "besieged_system.h"
 #include "conquest_system.h"
 #include "daily_system.h"
+#include "data/datasets/synergy_recipes/dataset.h"
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/enums/mob_mod.h"
@@ -6596,122 +6597,73 @@ void InitializeFishingContestSystem()
     }
 }
 
-auto GetSynergyRecipeByID(uint32 id) -> sol::table
+namespace
 {
-    auto maybeResult = synergyutils::GetSynergyRecipeByID(id);
-    if (!maybeResult.has_value())
+
+auto synergyRecipeTable(const xi::data::SynergyRecipeData* recipe) -> sol::table
+{
+    if (recipe == nullptr)
     {
         return sol::lua_nil;
     }
-    const auto& result = *maybeResult;
 
     sol::table table = lua.create_table();
 
-    table["id"]                    = result.id;
-    table["primary_skill"]         = result.primary_skill;
-    table["primary_rank"]          = result.primary_rank;
-    table["secondary_skill"]       = result.secondary_skill;
-    table["secondary_rank"]        = result.secondary_rank;
-    table["tertiary_skill"]        = result.tertiary_skill;
-    table["tertiary_rank"]         = result.tertiary_rank;
-    table["cost_fire_fewell"]      = result.cost_fire_fewell;
-    table["cost_ice_fewell"]       = result.cost_ice_fewell;
-    table["cost_wind_fewell"]      = result.cost_wind_fewell;
-    table["cost_earth_fewell"]     = result.cost_earth_fewell;
-    table["cost_lightning_fewell"] = result.cost_lightning_fewell;
-    table["cost_water_fewell"]     = result.cost_water_fewell;
-    table["cost_light_fewell"]     = result.cost_light_fewell;
-    table["cost_dark_fewell"]      = result.cost_dark_fewell;
-    table["ingredient1"]           = result.ingredient1;
-    table["ingredient2"]           = result.ingredient2;
-    table["ingredient3"]           = result.ingredient3;
-    table["ingredient4"]           = result.ingredient4;
-    table["ingredient5"]           = result.ingredient5;
-    table["ingredient6"]           = result.ingredient6;
-    table["ingredient7"]           = result.ingredient7;
-    table["ingredient8"]           = result.ingredient8;
-    table["result"]                = result.result;
-    table["resultHQ1"]             = result.resultHQ1;
-    table["resultHQ2"]             = result.resultHQ2;
-    table["resultHQ3"]             = result.resultHQ3;
-    table["resultQty"]             = result.resultQty;
-    table["resultHQ1Qty"]          = result.resultHQ1Qty;
-    table["resultHQ2Qty"]          = result.resultHQ2Qty;
-    table["resultHQ3Qty"]          = result.resultHQ3Qty;
-    table["resultName"]            = result.resultName;
+    table["id"]                    = recipe->Id;
+    table["primary_rank"]          = std::to_underlying(recipe->Rank);
+    table["cost_fire_fewell"]      = recipe->Fewell[0];
+    table["cost_ice_fewell"]       = recipe->Fewell[1];
+    table["cost_wind_fewell"]      = recipe->Fewell[2];
+    table["cost_earth_fewell"]     = recipe->Fewell[3];
+    table["cost_lightning_fewell"] = recipe->Fewell[4];
+    table["cost_water_fewell"]     = recipe->Fewell[5];
+    table["cost_light_fewell"]     = recipe->Fewell[6];
+    table["cost_dark_fewell"]      = recipe->Fewell[7];
+    table["ingredient1"]           = std::to_underlying(recipe->Ingredients[0]);
+    table["ingredient2"]           = std::to_underlying(recipe->Ingredients[1]);
+    table["ingredient3"]           = std::to_underlying(recipe->Ingredients[2]);
+    table["ingredient4"]           = std::to_underlying(recipe->Ingredients[3]);
+    table["ingredient5"]           = std::to_underlying(recipe->Ingredients[4]);
+    table["ingredient6"]           = std::to_underlying(recipe->Ingredients[5]);
+    table["ingredient7"]           = std::to_underlying(recipe->Ingredients[6]);
+    table["ingredient8"]           = std::to_underlying(recipe->Ingredients[7]);
+    table["result"]                = std::to_underlying(recipe->Results[0].Item);
+    table["resultHQ1"]             = std::to_underlying(recipe->Results[1].Item);
+    table["resultHQ2"]             = std::to_underlying(recipe->Results[2].Item);
+    table["resultHQ3"]             = std::to_underlying(recipe->Results[3].Item);
+    table["resultQty"]             = recipe->Results[0].Quantity;
+    table["resultHQ1Qty"]          = recipe->Results[1].Quantity;
+    table["resultHQ2Qty"]          = recipe->Results[2].Quantity;
+    table["resultHQ3Qty"]          = recipe->Results[3].Quantity;
 
     return table;
 }
 
+} // namespace
+
+auto GetSynergyRecipeByID(uint32 id) -> sol::table
+{
+    return synergyRecipeTable(synergyutils::GetSynergyRecipeByID(id));
+}
+
 auto GetSynergyRecipeByTrade(CLuaTradeContainer luaTradeContainer) -> sol::table
 {
-    auto tradeContainer = luaTradeContainer.GetTradeContainer();
+    auto* tradeContainer = luaTradeContainer.GetTradeContainer();
 
-    std::vector<uint16> itemIds;
-    for (uint8 i = 0; i < 8; i++)
+    xi::data::RecipeIngredients ingredients{};
+    auto                        end = ingredients.begin();
+    for (std::size_t i = 0; i < ingredients.size(); ++i)
     {
-        auto itemId = tradeContainer->getItemID(i);
-        if (itemId == 0)
+        if (const auto itemId = tradeContainer->getItemID(static_cast<uint8>(i)); itemId != 0)
         {
-            continue;
+            *end = static_cast<xi::Item>(itemId);
+            ++end;
         }
-        itemIds.push_back(itemId);
     }
 
-    // We will sort now, because we want to insert zeroes at the end of the vector for lookup
-    std::ranges::sort(itemIds);
+    std::sort(ingredients.begin(), end);
 
-    // We will still need to fill out the call to GetSynergyRecipeByIngredients
-    // with zeroes for empty slots.
-    while (itemIds.size() < 8)
-    {
-        itemIds.push_back(0);
-    }
-
-    auto maybeResult = synergyutils::GetSynergyRecipeByIngredients(
-        itemIds[0], itemIds[1], itemIds[2], itemIds[3], itemIds[4], itemIds[5], itemIds[6], itemIds[7]);
-    if (!maybeResult.has_value())
-    {
-        return sol::lua_nil;
-    }
-    const auto& result = *maybeResult;
-
-    sol::table table = lua.create_table();
-
-    table["id"]                    = result.id;
-    table["primary_skill"]         = result.primary_skill;
-    table["primary_rank"]          = result.primary_rank;
-    table["secondary_skill"]       = result.secondary_skill;
-    table["secondary_rank"]        = result.secondary_rank;
-    table["tertiary_skill"]        = result.tertiary_skill;
-    table["tertiary_rank"]         = result.tertiary_rank;
-    table["cost_fire_fewell"]      = result.cost_fire_fewell;
-    table["cost_ice_fewell"]       = result.cost_ice_fewell;
-    table["cost_wind_fewell"]      = result.cost_wind_fewell;
-    table["cost_earth_fewell"]     = result.cost_earth_fewell;
-    table["cost_lightning_fewell"] = result.cost_lightning_fewell;
-    table["cost_water_fewell"]     = result.cost_water_fewell;
-    table["cost_light_fewell"]     = result.cost_light_fewell;
-    table["cost_dark_fewell"]      = result.cost_dark_fewell;
-    table["ingredient1"]           = result.ingredient1;
-    table["ingredient2"]           = result.ingredient2;
-    table["ingredient3"]           = result.ingredient3;
-    table["ingredient4"]           = result.ingredient4;
-    table["ingredient5"]           = result.ingredient5;
-    table["ingredient6"]           = result.ingredient6;
-    table["ingredient7"]           = result.ingredient7;
-    table["ingredient8"]           = result.ingredient8;
-    table["result"]                = result.result;
-    table["resultHQ1"]             = result.resultHQ1;
-    table["resultHQ2"]             = result.resultHQ2;
-    table["resultHQ3"]             = result.resultHQ3;
-    table["resultQty"]             = result.resultQty;
-    table["resultHQ1Qty"]          = result.resultHQ1Qty;
-    table["resultHQ2Qty"]          = result.resultHQ2Qty;
-    table["resultHQ3Qty"]          = result.resultHQ3Qty;
-    table["resultName"]            = result.resultName;
-
-    return table;
+    return synergyRecipeTable(synergyutils::GetSynergyRecipeByIngredients(ingredients));
 }
 
 }; // namespace luautils

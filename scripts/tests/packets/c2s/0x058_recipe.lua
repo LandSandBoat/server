@@ -26,6 +26,16 @@ describe('Recipe list', function()
         assert(secondPage.items[1] == firstPage.nextItem, 'second page does not start where the first page pointed')
     end)
 
+    it('sends the crystal, key item and ingredients of a recipe', function()
+        local details = player.actions:recipeDetails(woodworking, level, 3)
+
+        assert(details.itemId == xi.item.PIECE_OF_ARROWWOOD_LUMBER, 'wrong result')
+        assert(details.crystal == xi.item.WIND_CRYSTAL, 'wrong crystal')
+        assert(details.keyItem == xi.keyItem.LUMBERJACK, 'wrong key item')
+        assert(details.ingredients[xi.item.ARROWWOOD_LOG] == 3, 'wrong log count')
+        assert(details.ingredients[xi.item.SPOOL_OF_BUNDLING_TWINE] == 1, 'wrong twine count')
+    end)
+
     it('sends empty details past the last recipe', function()
         local details = player.actions:recipeDetails(woodworking, level, 1000)
         assert(details.itemId == 0, 'details sent for a recipe past the end of the list')
