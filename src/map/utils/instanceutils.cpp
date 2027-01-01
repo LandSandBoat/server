@@ -21,6 +21,7 @@
 
 #include "instanceutils.h"
 
+#include "ai/ai_container.h"
 #include "common/database.h"
 #include "common/logging.h"
 #include "common/types/hash_map.h"
@@ -46,9 +47,9 @@ namespace instanceutils
 namespace
 {
 
-HashMap<xi::ZoneId, HashMap<std::string, InstanceRecord>> records;
-HashMap<xi::ZoneId, HashMap<std::string, std::string>>    scriptPaths;
-std::deque<InstanceRequest>                               requests;
+HashMap<xi::ZoneId, std::map<std::string, InstanceRecord>> records;
+HashMap<xi::ZoneId, HashMap<std::string, std::string>>     scriptPaths;
+std::deque<InstanceRequest>                                requests;
 
 auto zoneName(const xi::ZoneId zoneId) -> std::string
 {
@@ -92,7 +93,13 @@ auto makeRecord(const xi::ZoneId zoneId, const xi::data::InstanceData& instance,
             .ScriptPath = GetScriptPath(zoneId, instance.Name),
             .Mobs       = xi::data::pickMobs(instance, mobs),
             .Npcs       = xi::data::pickNpcs(instance, npcs),
+            .Groups     = xi::data::pickGroups(instance, mobs),
         };
+
+        if (IsClassScript(record.ScriptPath) && !instance.Exit)
+        {
+            throw std::runtime_error(fmt::format("instance '{}' has no exit", instance.Name));
+        }
 
         if (!std::filesystem::exists(record.ScriptPath))
         {
@@ -135,6 +142,7 @@ void createInstance(ZoneRoot* PRoot, const InstanceRecord& record, CCharEntity* 
     auto* PInstance = PRoot->createInstance(record);
     if (!PInstance)
     {
+        luautils::OnInstanceCreateFailed(PRequester);
         return;
     }
 
@@ -167,11 +175,55 @@ void createInstance(ZoneRoot* PRoot, const InstanceRecord& record, CCharEntity* 
         });
 
     luautils::OnZoneInitialize(PInstance);
-    luautils::OnInstanceCreatedCallback(PRequester, PInstance);
-    luautils::OnInstanceCreated(PInstance);
+    luautils::OnInstanceCreated(PRequester, PInstance);
+
+    if (!IsClassScript(record.ScriptPath) || PInstance->Failed())
+    {
+        return;
+    }
+
+    // The mobs of groups wait for the script.
+    const auto isInGroup = [&](const uint32 mobId)
+    {
+        return std::ranges::any_of(
+            record.Groups,
+            [&](const auto& group)
+            {
+                return std::ranges::contains(group.second, mobId);
+            });
+    };
+
+    PInstance->ForEachMob(
+        [&](CMobEntity* PMob)
+        {
+            if (PMob->m_SpawnType == xi::SpawnType::Normal && !PMob->PAI->IsSpawned() && !isInGroup(PMob->id))
+            {
+                PMob->m_AllowRespawn = PMob->m_RespawnTime > 0s;
+                PMob->Spawn();
+            }
+        });
 }
 
 } // namespace
+
+auto GetExit(const xi::ZoneId zoneId, const xi::ZoneId cameFrom) -> Maybe<xi::data::InstanceExitData>
+{
+    Maybe<xi::data::InstanceExitData> first;
+    for (const auto& [name, record] : records[zoneId])
+    {
+        if (record.Data.Entrance == cameFrom)
+        {
+            return record.Data.Exit;
+        }
+
+        if (!first)
+        {
+            first = record.Data.Exit;
+        }
+    }
+
+    return first;
+}
 
 void LoadZone(const xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs)
 {
@@ -197,6 +249,11 @@ void LoadZone(const xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::dat
         mobutils::LoadTemplates(xi::data::entityZone(zoneId, instance.Overlay), std::move(overlayMobs.Templates));
         records[zoneId].emplace(instance.Name, makeRecord(zoneId, instance, overlayMobs, overlayNpcs));
     }
+
+    for (const auto& [name, record] : records[zoneId])
+    {
+        luautils::OnInstanceLoad(zoneId, record);
+    }
 }
 
 auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::string
@@ -207,17 +264,28 @@ auto GetScriptPath(const xi::ZoneId zoneId, const std::string& name) -> std::str
         return found->second;
     }
 
-    const auto zone      = zoneName(zoneId);
-    auto       path      = fmt::format("./scripts/assaults/{}/{}.lua", zone, name);
-    const auto isAssault = std::filesystem::exists(path);
-    if (!isAssault)
+    auto       path      = fmt::format("./scripts/instances/{}/{}.lua", zoneName(zoneId), name);
+    const bool isClass   = std::filesystem::exists(path);
+    bool       isAssault = false;
+    if (!isClass)
     {
-        path = fmt::format("./scripts/zones/{}/instances/{}.lua", zone, name);
+        path      = fmt::format("./scripts/assaults/{}/{}.lua", zoneName(zoneId), name);
+        isAssault = std::filesystem::exists(path);
     }
 
-    luautils::LoadLuaObjectFromFile(path, isAssault);
+    if (!isClass && !isAssault)
+    {
+        path = fmt::format("./scripts/zones/{}/instances/{}.lua", zoneName(zoneId), name);
+    }
+
+    luautils::LoadLuaObjectFromFile(path, isClass || isAssault);
 
     return zonePaths.emplace(name, path).first->second;
+}
+
+auto IsClassScript(const std::string& path) -> bool
+{
+    return path.starts_with("./scripts/instances/");
 }
 
 auto FindWaiting(const CCharEntity* PChar) -> CInstance*
@@ -238,7 +306,7 @@ auto FindWaiting(const CCharEntity* PChar) -> CInstance*
 void RequestInstance(const xi::ZoneId zoneId, const std::string& name, CCharEntity* PRequester)
 {
     // A second request before the first one is handled would create a second instance.
-    auto request = InstanceRequest{ .CharId = PRequester->id, .ZoneId = zoneId, .Name = name };
+    auto request = InstanceRequest{ .CharId = PRequester->id, .Serial = PRequester->serial(), .ZoneId = zoneId, .Name = name };
     if (std::ranges::contains(requests, request))
     {
         return;
@@ -269,9 +337,9 @@ auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>
 
     requests.pop_front();
 
-    // They can log out while the zone loads.
+    // The player can leave while the zone loads. The entrance then no longer knows who goes in.
     auto* PRequester = zoneutils::GetChar(request.CharId);
-    if (!PRequester)
+    if (!PRequester || PRequester->serial() != request.Serial)
     {
         ShowInfoFmt("CheckInstance: character {} left before instance '{}' was ready", request.CharId, request.Name);
         co_return;
@@ -282,6 +350,7 @@ auto CheckInstance(Scheduler& scheduler, MapConfig config) -> Task<void>
     if (!PRoot || !record)
     {
         ShowErrorFmt("CheckInstance: zone {} is not loaded or has no instance '{}'", static_cast<uint16>(request.ZoneId), request.Name);
+        luautils::OnInstanceCreateFailed(PRequester);
         co_return;
     }
 

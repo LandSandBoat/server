@@ -1,5 +1,6 @@
 -----------------------------------
--- Instance
+-- Instances with a script of the old kind, in scripts/zones/<zone>/instances/ and scripts/assaults/
+-- Do not use this for a new instance. See docs/wiki/How-to-write-an-Instance.md.
 -----------------------------------
 -- TOAU storyline missions
 -- Salvage
@@ -35,7 +36,7 @@
 -- - DYNAMIS_JEUNO_D                 = 297,
 -----------------------------------
 xi = xi or {}
-xi.instance = {}
+xi.instance = xi.instance or {}
 
 --[[
     [zoneId] =
@@ -184,7 +185,6 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
-        { 'light_in_the_darkness', {   3, 0, 0, 19 }, {   3, 4 }, {   4, 1 } }, -- Light in the Darkness (WOTG Bastok Quest 3)
         { 'fire_in_the_hole',      { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
         -- { 0, { 0, 23,  0 } }, -- Distorter of Time
@@ -330,7 +330,7 @@ end
 xi.instance.clearInstance = function(player)
     player:setLocalVar('INSTANCE_REQUESTED', 0)
     local existingInstance = player:getInstance()
-    if existingInstance then
+    if existingInstance and not player:getData().instanceRegistration then
         existingInstance:fail()
     end
 end

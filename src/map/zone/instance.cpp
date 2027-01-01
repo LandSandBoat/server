@@ -28,7 +28,9 @@
 #include "entities/mob_entity.h"
 #include "entities/pet_entity.h"
 #include "entities/trust_entity.h"
+#include "lua/lua_instance.h"
 #include "lua/luautils.h"
+#include "map_session.h"
 #include "status_effect_container.h"
 #include "utils/charutils.h"
 #include "utils/instanceutils.h"
@@ -53,25 +55,24 @@ auto nextRunId() -> RunId
 CInstance::CInstance(Scheduler& scheduler, MapConfig config, ZoneRoot& root, const InstanceRecord& record)
 : CZone(scheduler, config, root, nextRunId())
 , record_(record)
+, entryLoc_(record.Data.Start)
+, exit_(record.Data.Exit)
 , m_timeLimit(std::chrono::minutes(record.Data.TimeLimit))
 , m_startTime(timer::now())
-, m_lastTimeCheck(m_startTime)
 {
     TracyZoneScoped;
 
-    const auto& own = record.Data.Music;
-
-    music() = {
-        .Day         = own.Day.value_or(music().Day),
-        .Night       = own.Night.value_or(music().Night),
-        .BattleSolo  = own.BattleSolo.value_or(music().BattleSolo),
-        .BattleParty = own.BattleParty.value_or(music().BattleParty),
-    };
+    if (const auto& track = record.Data.Music)
+    {
+        music() = { .Day = *track, .Night = *track, .BattleSolo = *track, .BattleParty = *track };
+    }
 }
 
 CInstance::~CInstance()
 {
     TracyZoneScoped;
+
+    CLuaInstance::resetData(this);
 }
 
 auto CInstance::instance() -> CInstance*
@@ -90,12 +91,11 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
 
     updateCharLevelRestriction(PChar);
 
-    auto& registered = registeredChars_[PChar->id];
-
-    // The entrance sends everyone to 0, 0, 0, also when they come back.
+    auto&       registered   = registeredChars_[PChar->id];
     const auto& pos          = PChar->loc.p;
     const bool  isFirstEntry = !std::exchange(registered.HasEntered, true);
-    if (isFirstEntry || (pos.x == 0 && pos.y == 0 && pos.z == 0))
+    const bool  isLeftBehind = leftBehind_.erase(PChar->id) > 0;
+    if (isFirstEntry || isLeftBehind || (pos.x == 0 && pos.y == 0 && pos.z == 0))
     {
         PChar->loc.p = GetEntryLoc();
         onEntityMoved(PChar);
@@ -118,6 +118,18 @@ void CInstance::IncreaseZoneCounter(CCharEntity* PChar)
     }
 }
 
+void CInstance::DecreaseZoneCounter(CCharEntity* PChar)
+{
+    // Not for a logout, as those players can come back.
+    const bool isZoning = PChar->PSession && PChar->PSession->shuttingDown == 2;
+    if (isZoning && PChar->loc.destination != GetID())
+    {
+        luautils::RunInstanceHook(this, "onLeave", PChar);
+    }
+
+    CZone::DecreaseZoneCounter(PChar);
+}
+
 void CInstance::onEnter(CCharEntity* PChar)
 {
     luautils::OnInstanceZoneIn(PChar, this);
@@ -127,25 +139,30 @@ auto CInstance::ZoneServer(const timer::time_point tick) -> Task<void>
 {
     co_await CZone::ZoneServer(tick);
 
+    // The tick can be older than the instance when the server is behind.
+    const auto elapsed = static_cast<uint32>(timer::count_seconds(std::max(timer::duration(0s), tick - m_startTime)));
+
     // The entrance event can take 35 seconds, so the first check waits for the players.
-    const auto checkFrequency = [&]
+    if (ticks_ == 0)
     {
-        if (GetZoneEntities()->CharListEmpty() && m_startTime == m_lastTimeCheck)
+        if (elapsed == 0 || (elapsed < 40 && GetZoneEntities()->CharListEmpty()))
         {
-            return 40s;
+            co_return;
         }
 
-        return 1s;
-    }();
-
-    if (m_lastTimeCheck + checkFrequency <= tick && !Failed())
-    {
-        // The tick can be older than the instance when the server is behind.
-        const auto elapsed = static_cast<uint32>(timer::count_seconds(std::max(timer::duration(0s), tick - m_startTime)));
-
-        luautils::OnInstanceTimeUpdate(this, elapsed);
-        m_lastTimeCheck = tick;
+        ticks_ = elapsed - 1;
     }
+
+    // Catches up when the server is behind, so that no second is skipped.
+    while (ticks_ < elapsed && !Failed())
+    {
+        luautils::OnInstanceTimeUpdate(this, ++ticks_);
+    }
+}
+
+auto CInstance::record() const -> const InstanceRecord&
+{
+    return record_;
 }
 
 auto CInstance::scriptPath() const -> const std::string&
@@ -156,6 +173,19 @@ auto CInstance::scriptPath() const -> const std::string&
 auto CInstance::entranceZone() const -> xi::ZoneId
 {
     return record_.Data.Entrance;
+}
+
+auto CInstance::exit() const -> const Maybe<xi::data::InstanceExitData>&
+{
+    return exit_;
+}
+
+void CInstance::SetExit(const position_t& at)
+{
+    if (exit_)
+    {
+        exit_->At = at;
+    }
 }
 
 auto CInstance::GetProgress() const -> uint32
@@ -187,7 +217,7 @@ auto CInstance::isWaitingFor(const CCharEntity* PChar) const -> bool
 {
     const auto it = registeredChars_.find(PChar->id);
 
-    return it != registeredChars_.end() && !it->second.HasEntered && it->second.Serial == PChar->serial();
+    return !isClosed_ && it != registeredChars_.end() && !it->second.HasEntered && it->second.Serial == PChar->serial();
 }
 
 auto CInstance::instanceName() const -> const std::string&
@@ -197,7 +227,21 @@ auto CInstance::instanceName() const -> const std::string&
 
 auto CInstance::GetEntryLoc() const -> position_t
 {
-    return record_.Data.Start;
+    return entryLoc_;
+}
+
+void CInstance::SetEntryLoc(const position_t& at)
+{
+    entryLoc_ = at;
+
+    // Whoever logs back in would arrive where they left, away from the others.
+    for (const auto& [charId, registered] : registeredChars_)
+    {
+        if (registered.HasEntered && !GetCharByID(charId))
+        {
+            leftBehind_.insert(charId);
+        }
+    }
 }
 
 auto CInstance::GetTimeLimit() const -> timer::duration
@@ -243,7 +287,7 @@ void CInstance::SetWipeTime(timer::duration time)
 
 auto CInstance::admits(const CCharEntity* PChar) const -> bool
 {
-    return registeredChars_.contains(PChar->id);
+    return !isClosed_ && registeredChars_.contains(PChar->id);
 }
 
 void CInstance::ClearEntities()
@@ -264,6 +308,13 @@ void CInstance::ClearEntities()
 
 void CInstance::Fail()
 {
+    // Scripts of the old kind send players out with this, also after a win.
+    const bool isWonOldRun = Completed() && !instanceutils::IsClassScript(scriptPath());
+    if (status_ != Status::Running && !isWonOldRun)
+    {
+        return;
+    }
+
     status_ = Status::Failed;
 
     ClearEntities();
@@ -278,6 +329,11 @@ auto CInstance::Failed() const -> bool
 
 void CInstance::Complete()
 {
+    if (status_ != Status::Running)
+    {
+        return;
+    }
+
     status_ = Status::Completed;
 
     ClearEntities();
@@ -290,6 +346,13 @@ auto CInstance::Completed() const -> bool
     return status_ == Status::Completed;
 }
 
+void CInstance::Close()
+{
+    isClosed_ = true;
+}
+
+// A run that was won also ends when the last player inside disconnects.
+// Capture needed.
 auto CInstance::isOver() const -> bool
 {
     return status_ != Status::Running && GetZoneEntities()->CharListEmpty();

@@ -26,6 +26,7 @@
 #include "data/enums/zone.h"
 #include "map_config.h"
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -35,10 +36,11 @@ class CInstance;
 // An instance from a zone's instances.yaml, with the mobs and NPCs it lists.
 struct InstanceRecord
 {
-    xi::data::InstanceData              Data;
-    std::string                         ScriptPath;
-    std::vector<xi::data::MobSpawnData> Mobs;
-    xi::data::Npcs                      Npcs;
+    xi::data::InstanceData                     Data;
+    std::string                                ScriptPath;
+    std::vector<xi::data::MobSpawnData>        Mobs; // including those in groups
+    xi::data::Npcs                             Npcs;
+    std::map<std::string, std::vector<uint32>> Groups;
 };
 
 namespace instanceutils
@@ -47,16 +49,24 @@ namespace instanceutils
 struct InstanceRequest
 {
     uint32      CharId{};
+    uint64      Serial{}; // changes when they zone or log back in
     xi::ZoneId  ZoneId{};
     std::string Name;
 
     auto operator==(const InstanceRequest&) const -> bool = default;
 };
 
+// Where a player without an instance is sent: the exit of an instance that is entered from the zone they came from, or else the first one by name.
+auto GetExit(xi::ZoneId zoneId, xi::ZoneId cameFrom) -> Maybe<xi::data::InstanceExitData>;
+
 void LoadZone(xi::ZoneId zoneId, const xi::data::Mobs& mobs, const xi::data::Npcs& npcs);
 
 // Loads the script on first use and returns the path it is cached under. Works before the zone itself is loaded.
 auto GetScriptPath(xi::ZoneId zoneId, const std::string& name) -> std::string;
+
+// Whether the script returns an Instance. Those in scripts/zones/ return a table of functions.
+// TODO: Remove this once all of them are converted.
+auto IsClassScript(const std::string& path) -> bool;
 
 auto FindWaiting(const CCharEntity* PChar) -> CInstance*; // the instance a player is about to enter
 

@@ -19,15 +19,20 @@
 ===========================================================================
 */
 
+#include "data/enums/animation.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_overlay.h"
 #include "map/data/datasets/zones/instances/dataset.h"
 #include "map/data/loader.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
+#include <fmt/format.h>
 
 #include <algorithm>
+#include <string>
 #include <string_view>
+#include <vector>
 
 namespace
 {
@@ -55,9 +60,9 @@ TEST_CASE("instances: settings", "[data][instance]")
     CHECK(darkness.TimeLimit == 30);
     CHECK(darkness.Start.x == 500.0f);
     CHECK(darkness.Start.rotation == 192);
-    CHECK(darkness.Music.Day == 143);
+    CHECK(darkness.Music == 143);
 
-    CHECK_FALSE(findInstance(*instances, "nyzul_isle_investigation").Music.Day.has_value());
+    CHECK_FALSE(findInstance(*instances, "nyzul_isle_investigation").Music.has_value());
 }
 
 TEST_CASE("instances: names take every placed entity, ids take some", "[data][instance]")
@@ -94,6 +99,79 @@ TEST_CASE("instances: every listed entity exists", "[data][instance]")
             CHECK_NOTHROW(xi::data::pickNpcs(instance, npcs.value_or(xi::data::Npcs{})));
         }
     }
+}
+
+TEST_CASE("instances: exits", "[data][instance]")
+{
+    const auto decode = [](const std::string_view fields)
+    {
+        return InstancesDataset::decode(fmt::format(R"(
+instances:
+  tested: {{ entrance: selbina, time_limit: 30, start: [1, 2, 3], {} }}
+)",
+                                                    fields))
+            .front();
+    };
+
+    const auto near = decode("exit: [4, 5, 6, 64]").Exit;
+    REQUIRE(near.has_value());
+    CHECK(near->Zone == xi::ZoneId::Selbina);
+    CHECK(near->At.y == 5.0f);
+    CHECK(near->At.rotation == 64);
+
+    CHECK(decode("exit: [4, 5, 6], exit_zone: rabao").Exit->Zone == xi::ZoneId::Rabao);
+    CHECK_FALSE(decode("music: 1").Exit.has_value());
+    CHECK_THROWS(decode("exit_zone: rabao")); // nowhere to arrive
+}
+
+TEST_CASE("instances: groups", "[data][instance]")
+{
+    const auto spawn = [](const uint32 id, const std::string& name)
+    {
+        return xi::data::MobSpawnData{ .Id = id, .TemplateName = name, .Script = name, .Placed = true };
+    };
+
+    const xi::data::Mobs mobs{ .Spawns = { spawn(1, "Bat"), spawn(2, "Bat"), spawn(3, "Bee"), spawn(4, "Crab") } };
+
+    xi::data::InstanceData instance{ .Name = "tested" };
+    instance.Mobs   = { { .Name = "Crab" } };
+    instance.Groups = { { "first", { { .Name = "Bat", .Ids = { 1 } } } }, { "second", { { .Name = "Bat", .Ids = { 2 } }, { .Name = "Bee" } } } };
+
+    CHECK(xi::data::pickMobs(instance, mobs).size() == 4);
+    CHECK(xi::data::pickGroups(instance, mobs).at("second") == std::vector<uint32>{ 2, 3 });
+
+    // two groups can share one
+    instance.Groups["fourth"] = { { .Name = "Bee" } };
+    CHECK(xi::data::pickMobs(instance, mobs).size() == 4);
+
+    // in mobs and in a group
+    instance.Groups["third"] = { { .Name = "Crab" } };
+    CHECK_THROWS(xi::data::pickMobs(instance, mobs));
+}
+
+TEST_CASE("instances: doors", "[data][instance]")
+{
+    const auto decode = [](const std::string_view fields)
+    {
+        return InstancesDataset::decode(fmt::format(R"(
+instances:
+  tested: {{ entrance: selbina, time_limit: 30, start: [1, 2, 3], {} }}
+)",
+                                                    fields));
+    };
+
+    const auto  instances = decode("npcs: [Chest], doors: { open: [_1a0], shut: [_1a1] }");
+    const auto& tested    = instances.front();
+
+    const xi::data::Npcs npcs{ { .Id = 1, .Script = "Chest" }, { .Id = 2, .Script = "_1a0", .DoorId = 1 }, { .Id = 3, .Script = "_1a1", .DoorId = 2 } };
+    const auto           picked = xi::data::pickNpcs(tested, npcs);
+    REQUIRE(picked.size() == 3);
+    CHECK(picked[1].Animation == xi::Animation::OpenDoor);
+    CHECK(picked[2].Animation == xi::Animation::CloseDoor);
+
+    CHECK_THROWS(decode("doors: { open: [_1a0], shut: [_1a0] }"));                      // open and shut
+    CHECK_THROWS(decode("npcs: [_1a0], doors: { open: [_1a0] }"));                      // also in npcs
+    CHECK_THROWS(xi::data::pickNpcs(decode("doors: { open: [Chest] }").front(), npcs)); // no door
 }
 
 TEST_CASE("instances: rejects bad entries", "[data][instance]")

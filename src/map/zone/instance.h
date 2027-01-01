@@ -21,11 +21,14 @@
 
 #pragma once
 
+#include "data/datasets/zones/instances/dataset.h"
 #include "data/enums/zone_overlay.h"
 #include "zone/zone.h"
+
 #include <common/macros.h>
 
 #include <map>
+#include <set>
 
 struct InstanceRecord;
 
@@ -43,13 +46,18 @@ public:
     auto admits(const CCharEntity* PChar) const -> bool override; // on the list
     auto isOver() const -> bool override;                         // failed or completed, and everyone has left
     void IncreaseZoneCounter(CCharEntity* PChar) override;
+    void DecreaseZoneCounter(CCharEntity* PChar) override;
     auto ZoneServer(timer::time_point tick) -> Task<void> override;
 
     // Entry in instances.yaml
     auto instanceName() const -> const std::string&; // getName() is the name of the zone
+    auto record() const -> const InstanceRecord&;
     auto scriptPath() const -> const std::string&;
     auto entranceZone() const -> xi::ZoneId;
-    auto GetEntryLoc() const -> position_t;
+    auto exit() const -> const Maybe<xi::data::InstanceExitData>&;
+    void SetExit(const position_t& at);
+    auto GetEntryLoc() const -> position_t; // where players arrive
+    void SetEntryLoc(const position_t& at);
     auto overlay() const -> xi::ZoneOverlay;
 
     // Players
@@ -71,10 +79,11 @@ public:
     void SetWipeTime(timer::duration time);
 
     // Outcome
-    void Fail();                    // Fails the instance (onInstanceFailure)
-    auto Failed() const -> bool;    // Checks if instance is failed
-    void Complete();                // Completes the instance (onInstanceComplete)
-    auto Completed() const -> bool; // Checks if instance is completed
+    void Fail(); // The first outcome stays: a run that is over can not be won or lost again
+    auto Failed() const -> bool;
+    void Complete();
+    auto Completed() const -> bool;
+    void Close(); // Nobody can enter or come back
 
 private:
     struct RegisteredChar
@@ -91,18 +100,22 @@ private:
         Completed,
     };
 
-    void onEnter(CCharEntity* PChar) override; // onInstanceZoneIn of the zone's script
+    void onEnter(CCharEntity* PChar) override;
 
     void ClearEntities(); // Interrupts everyone and every mob
 
-    const InstanceRecord&            record_; // owned by instanceutils, which keeps it for the life of the process
-    timer::duration                  m_timeLimit{ timer::duration::zero() };
-    timer::time_point                m_startTime;
-    timer::duration                  m_lastTimeUpdate{ timer::duration::zero() };
-    timer::time_point                m_lastTimeCheck;
-    timer::duration                  m_wipeTime{ timer::duration::zero() };
-    uint32                           m_progress{ 0 };
-    uint32                           m_stage{ 0 };
-    Status                           status_{ Status::Running };
-    std::map<uint32, RegisteredChar> registeredChars_;
+    const InstanceRecord&             record_; // owned by instanceutils, which keeps it for the life of the process
+    position_t                        entryLoc_{};
+    Maybe<xi::data::InstanceExitData> exit_;
+    timer::duration                   m_timeLimit{ timer::duration::zero() };
+    timer::time_point                 m_startTime;
+    timer::duration                   m_lastTimeUpdate{ timer::duration::zero() };
+    uint32                            ticks_{ 0 }; // the last second that the script was told about
+    timer::duration                   m_wipeTime{ timer::duration::zero() };
+    uint32                            m_progress{ 0 };
+    uint32                            m_stage{ 0 };
+    Status                            status_{ Status::Running };
+    bool                              isClosed_{ false };
+    std::map<uint32, RegisteredChar>  registeredChars_;
+    std::set<uint32>                  leftBehind_; // who was away when the place where players arrive changed
 };

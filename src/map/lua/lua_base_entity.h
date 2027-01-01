@@ -633,6 +633,8 @@ public:
     // Instances
     auto getInstance() -> CInstance*;
     void setInstance(CLuaInstance* PLuaInstance);
+    void enterInstance();
+    void leaveInstance();
     void createInstance(xi::ZoneId zoneId, const std::string& name);
     void instanceEntry(CLuaBaseEntity* PLuaBaseEntity, uint32 response);
     // int32 isInAssault(lua_Stat*); // If player is in a Instanced Assault Dungeon returns true --- Not Implemented
@@ -907,8 +909,9 @@ public:
     void spawn(const sol::object& despawnSec, const sol::object& respawnSec);
     auto isSpawned() -> bool;
     auto getSpawnPos() -> sol::table;
-    void setSpawn(float x, float y, float z, const sol::object& rot);
+    void setSpawn(sol::variadic_args va);
     auto getRespawnTime() const -> uint32;
+    void allowRespawn(bool isAllowed) const;
     void setRespawnTime(uint32 seconds) const;
     auto getSpawnSlotMobs() -> sol::table;
 

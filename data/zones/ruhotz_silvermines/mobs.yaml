@@ -1653,8 +1653,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         hp: 2500
 
@@ -1679,8 +1677,6 @@ templates:
       behaviors:
         aggressive: true
         links:      true
-      spawn:
-        type: [scripted]
       stats:
         hp: 2100
 

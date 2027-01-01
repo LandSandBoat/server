@@ -25,7 +25,6 @@
 #include "data/enums/zone.h"
 #include "data/enums/zone_overlay.h"
 #include "data/yaml/enum_token.h"
-#include "data/yaml/schema_annotations.h"
 
 #include <glaze/glaze.hpp>
 
@@ -46,55 +45,57 @@ namespace xi::data::datasets::zones::instances::wire
 using Entity   = std::variant<std::string, std::map<std::string, std::vector<uint32>>>;
 using Entities = std::optional<std::vector<Entity>>;
 
-struct Music
+struct Doors
 {
-    std::optional<uint16> day;
-    std::optional<uint16> night;
-    std::optional<uint16> battle_solo;
-    std::optional<uint16> battle_party;
+    std::optional<std::vector<std::string>> open;
+    std::optional<std::vector<std::string>> shut;
 };
 
 struct Instance
 {
-    yaml::EnumToken<xi::ZoneId>                     entrance;
-    std::optional<yaml::EnumToken<xi::ZoneOverlay>> overlay;
-    uint8                                           time_limit{};
-    std::vector<float>                              start;
-    std::optional<bool>                             keeps_buffs;
-    std::optional<Music>                            music;
-    Entities                                        mobs;
-    Entities                                        npcs;
+    yaml::EnumToken<xi::ZoneId>                               entrance;
+    std::optional<std::vector<float>>                         exit;
+    std::optional<yaml::EnumToken<xi::ZoneId>>                exit_zone;
+    std::optional<yaml::EnumToken<xi::ZoneOverlay>>           overlay;
+    uint8                                                     time_limit{};
+    std::vector<float>                                        start;
+    std::optional<bool>                                       keeps_buffs;
+    std::optional<uint16>                                     music;
+    Entities                                                  mobs;
+    Entities                                                  npcs;
+    std::optional<Doors>                                      doors;
+    std::optional<std::map<std::string, std::vector<Entity>>> groups;
 };
 
 struct Document
 {
     std::map<std::string, Instance> instances;
-
-    using YamlRoot = yaml::DatasetRoot<&Document::instances>;
 };
 
 } // namespace xi::data::datasets::zones::instances::wire
 
 template <>
-struct glz::json_schema<xi::data::datasets::zones::instances::wire::Music>
+struct glz::json_schema<xi::data::datasets::zones::instances::wire::Doors>
 {
-    glz::schema day{ .description = "Background music by day." };
-    glz::schema night{ .description = "Background music by night." };
-    glz::schema battle_solo{ .description = "Battle music when fighting alone." };
-    glz::schema battle_party{ .description = "Battle music when fighting in a party." };
+    glz::schema open{ .description = "Open when the run begins." };
+    glz::schema shut{ .description = "Shut when the run begins." };
 };
 
 template <>
 struct glz::json_schema<xi::data::datasets::zones::instances::wire::Instance>
 {
-    glz::schema entrance{ .description = "Zone players enter the instance from." };
+    glz::schema entrance{ .description = "Zone that players enter from." };
     glz::schema overlay{ .description = "Entity list that replaces the zone's own, from the zone's overlays directory. Omitted means none." };
     glz::schema time_limit{ .description = "Minutes until the instance ends.", .minimum = 1L, .maximum = 255L };
     glz::schema start{ .description = "Where players arrive, as x, y, z and optionally a facing of 0-255." };
+    glz::schema exit{ .description = "Where players arrive when they leave, as x, y, z and optionally a facing of 0-255. Only instances with an old script can leave it out." };
+    glz::schema exit_zone{ .description = "Zone they leave to. Omitted means the one they entered from." };
     glz::schema keeps_buffs{ .description = "Players keep the buffs they come in with. Omitted means they lose them when they first enter." };
-    glz::schema music{ .description = "Music that replaces the zone's. Omitted slots keep the zone's music." };
+    glz::schema music{ .description = "Music that replaces all of the zone's, in battle too." };
     glz::schema mobs{ .description = "Mobs in this instance, by script name. A name takes every placed spawn in mobs.yaml with that name. List ids under the name to take only some." };
     glz::schema npcs{ .description = "NPCs in this instance, by script name. A name takes every NPC in npcs.yaml with that name. List ids under the name to take only some." };
+    glz::schema doors{ .description = "Doors that only the script can open, by script name, as in npcs.yaml. Doors that players can open go in npcs instead." };
+    glz::schema groups{ .description = "More mobs, by the name of a group. They spawn when a step or the script spawns the group. Groups can share mobs." };
 };
 
 template <>

@@ -38,6 +38,18 @@ end
 function GetItemLevelRequirementsByID(itemId)
 end
 
+---Every script in scripts/instances/.
+---@nodiscard
+---@return { zone: xi.zone, name: string }[]
+function GetInstanceScriptList()
+end
+
+---Writes a critical error to the log.
+---@param message string
+---@return nil
+function LogCritical(message)
+end
+
 ---@nodiscard
 ---@param npcid integer
 ---@param instanceObj CInstance?

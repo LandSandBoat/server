@@ -1478,6 +1478,8 @@ void CMobEntity::Die()
     PAI->Internal_Die(15s);
     CBattleEntity::Die();
 
+    luautils::RunInstanceHook(instance(), "onMobDefeated", this);
+
     // clang-format off
     PAI->QueueAction(queueAction_t(m_DropItemTime, false, [this](CBaseEntity* PEntity)
     {

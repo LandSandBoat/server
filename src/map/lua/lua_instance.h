@@ -51,6 +51,8 @@ public:
     auto getEntranceZoneID() -> xi::ZoneId;
     auto getTimeLimit() -> uint32;
     auto getEntryPos() -> sol::table;
+    void setEntryPos(const sol::table& at);
+    void setExitPos(const sol::table& at);
     auto getLevelCap() -> uint8;
     auto getLastTimeUpdate() -> uint32;
     auto getProgress() -> uint32;
@@ -68,9 +70,12 @@ public:
     void fail();
     auto failed() -> bool;
     void complete();
+    void close();
     auto completed() -> bool;
 
-    auto insertAlly(const std::string& name) -> CBaseEntity*;
+    auto        getData() -> sol::table;
+    static void resetData(const CInstance* PInstance);
+    auto        insertAlly(const std::string& name) -> CBaseEntity*;
 
     static void Register();
 };

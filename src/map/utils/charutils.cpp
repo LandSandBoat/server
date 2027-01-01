@@ -6798,6 +6798,40 @@ auto GetConquestPointsName(CCharEntity* PChar) -> std::string
     }
 }
 
+void RequestZoneChange(CCharEntity* PChar, const xi::ZoneId zoneId, const position_t& pos)
+{
+    // Already zoning
+    if (PChar->status == xi::Status::Disappear)
+    {
+        return;
+    }
+
+    if (zoneutils::GetZoneIPP(zoneId) == 0)
+    {
+        ShowWarningFmt("Char {} requested zone ({}) returned IPP of 0", PChar->name, zoneId);
+        PChar->pushPacket<GP_SERV_COMMAND_SYSTEMMES>(0, 0, MsgStd::CouldNotEnter); // You could not enter the next area.
+        return;
+    }
+
+    PChar->loc.p               = pos;
+    PChar->loc.destination     = zoneId;
+    PChar->loc.boundary        = 0;
+    PChar->status              = xi::Status::Disappear;
+    PChar->m_moghouseID        = 0;
+    PChar->requestedZoneChange = true;
+
+    if (PChar->loc.zone)
+    {
+        PChar->loc.zone->onEntityMoved(PChar);
+    }
+
+    // Save pet if any
+    if (PChar->shouldPetPersistThroughZoning())
+    {
+        PChar->setPetZoningInfo();
+    }
+}
+
 auto SendToZone(CCharEntity* PChar, const xi::ZoneId zoneId) -> bool
 {
     TracyZoneScoped;

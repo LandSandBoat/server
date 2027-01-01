@@ -29,6 +29,7 @@
 #include "data/enums/zone.h"
 #include "data/enums/zone_overlay.h"
 
+#include <map>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -42,31 +43,36 @@ struct InstanceEntityData
     std::vector<uint32> Ids; // empty takes every placed entity with this name
 };
 
-struct InstanceMusicData
+// Where players arrive when they leave.
+struct InstanceExitData
 {
-    Maybe<uint16> Day;
-    Maybe<uint16> Night;
-    Maybe<uint16> BattleSolo;
-    Maybe<uint16> BattleParty;
+    xi::ZoneId Zone{};
+    position_t At{};
 };
+
+using InstanceGroups = std::map<std::string, std::vector<InstanceEntityData>>;
 
 struct InstanceData
 {
     std::string                     Name;
-    xi::ZoneId                      Entrance{};
+    xi::ZoneId                      Entrance{}; // where players come from
+    Maybe<InstanceExitData>         Exit;
     xi::ZoneOverlay                 Overlay{};   // None uses the zone's own entities
     uint8                           TimeLimit{}; // minutes
     position_t                      Start{};
     bool                            KeepsBuffs{};
-    InstanceMusicData               Music{};
+    Maybe<uint16>                   Music; // in every slot. Without it, the zone's music plays
     std::vector<InstanceEntityData> Mobs;
     std::vector<InstanceEntityData> Npcs;
+    InstanceGroups                  Groups; // more mobs, by the name of their group
+    std::map<std::string, bool>     Doors;  // whether each is open at the start
 };
 
 using Instances = std::vector<InstanceData>;
 
-// The entities an instance lists. Both throw when a name or an id matches nothing.
-auto pickMobs(const InstanceData& instance, const Mobs& mobs) -> std::vector<MobSpawnData>;
+// The entities an instance lists. All of these throw when a name or an id matches nothing.
+auto pickMobs(const InstanceData& instance, const Mobs& mobs) -> std::vector<MobSpawnData>; // including those in groups
+auto pickGroups(const InstanceData& instance, const Mobs& mobs) -> std::map<std::string, std::vector<uint32>>;
 auto pickNpcs(const InstanceData& instance, const Npcs& npcs) -> Npcs;
 
 } // namespace xi::data

@@ -68,6 +68,7 @@
 #include "data/datasets/zones/npcs/dataset.h"
 
 class IPP;
+struct InstanceRecord;
 
 namespace xi
 {
@@ -511,6 +512,10 @@ auto OnFishingCheck(CCharEntity* PChar, uint8 areaId) -> std::vector<uint32>;
 
 auto OnCanUseSpell(CBattleEntity* PChar, CSpell* Spell) -> bool; // triggers when CanUseSpell is invoked on spell.cpp for PCs only
 
+// Reads { x, y, z, rotation } or { x = , y = , z = , rotation = }. What is missing comes from the fallback.
+auto ReadPosition(const sol::table& at, const position_t& fallback = {}) -> position_t;
+
+auto GetInstanceScriptList() -> sol::table;
 auto GetCachedInstanceScript(xi::ZoneId zoneId, const std::string& name) -> sol::table;
 
 void OnInstanceZoneIn(CCharEntity* PChar, CInstance* PInstance);
@@ -518,8 +523,13 @@ void AfterInstanceRegister(CBaseEntity* PChar);                              // 
 auto OnInstanceLoadFailed(const std::string& zoneName) -> Maybe<xi::ZoneId>; // where to send a player whose instance is gone
 void OnInstanceTimeUpdate(CInstance* PInstance, uint32 seconds);             // triggers every second for an instance, with the elapsed seconds
 void OnInstanceFailure(CInstance* PInstance);                                // triggers when an instance is failed
-void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance);    // triggers when an instance is created (per character - waiting outside for entry)
-void OnInstanceCreated(CInstance* PInstance);                                // triggers when an instance is created (instance setup)
+void OnInstanceLoad(xi::ZoneId zoneId, const InstanceRecord& record);        // when its zone loads
+void OnInstanceCreated(CCharEntity* PChar, CInstance* PInstance);            // PChar asked for it, and waits outside
+void OnInstanceCreateFailed(CCharEntity* PChar);                             // the instance a player asked for could not be created
+
+template <typename... Targs>
+void RunInstanceHook(CInstance* PInstance, const std::string& hook, Targs&&... args);
+
 void OnInstanceProgressUpdate(CInstance* PInstance);
 void OnInstanceComplete(CInstance* PInstance);
 
@@ -684,6 +694,15 @@ auto luautils::callGlobal(const std::string& funcName, Targs&&... args)
             ShowError("luautils::callGlobalFunction: %s: Invalid return type", funcName);
             return T{};
         }
+    }
+}
+
+template <typename... Targs>
+void luautils::RunInstanceHook(CInstance* PInstance, const std::string& hook, Targs&&... args)
+{
+    if (PInstance)
+    {
+        callGlobal<void>("xi.instance.runHook", PInstance, hook, std::forward<Targs>(args)...);
     }
 }
 

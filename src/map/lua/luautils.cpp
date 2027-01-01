@@ -202,23 +202,6 @@ auto scriptPathFor(const CCharEntity* PChar) -> std::string
     return fmt::format("./scripts/zones/{}/Zone.lua", PChar->loc.zone->getName());
 }
 
-template <typename... Args>
-void callInstanceHook(const CInstance* PInstance, const std::string& name, Args&&... args)
-{
-    const auto hook = getCachedFileFunction(PInstance->scriptPath(), name);
-    if (!hook.valid())
-    {
-        return;
-    }
-
-    const auto result = hook(std::forward<Args>(args)...);
-    if (!result.valid())
-    {
-        const sol::error error = result;
-        ShowErrorFmt("luautils::{} {}: {}", name, PInstance->scriptPath(), error.what());
-    }
-}
-
 } // namespace
 
 namespace detail
@@ -434,6 +417,12 @@ void init(IPP mapIPP, bool isRunningInCI)
     lua.set_function("SelectDailyItem", &luautils::SelectDailyItem);
     lua.set_function("GetContainerFilenamesList", &luautils::GetContainerFilenamesList);
     lua.set_function("GetCachedInstanceScript", &luautils::GetCachedInstanceScript);
+    lua.set_function("GetInstanceScriptList", &luautils::GetInstanceScriptList);
+    lua.set_function("LogCritical",
+                     [](const std::string& message)
+                     {
+                         ShowCritical(message);
+                     });
     lua.set_function("GetItemIDByName", &luautils::GetItemIDByName);
     lua.set_function("SendItemToDeliveryBox", &luautils::SendItemToDeliveryBox);
     lua.set_function("SendLuaFuncStringToZone", &luautils::SendLuaFuncStringToZone);
@@ -4273,6 +4262,12 @@ void OnMobSpawn(CBaseEntity* PMob)
 
     PMob->PAI->EventHandler.triggerListener("PRESPAWN", PMob);
 
+    // This is also called for pets and trusts.
+    if (PMob->objtype == TYPE_MOB)
+    {
+        RunInstanceHook(PMob->instance(), "onMobSpawn", PMob);
+    }
+
     const sol::function onMobSpawn = getEntityCachedFunction(PMob, "onMobSpawn");
     if (onMobSpawn.valid())
     {
@@ -5173,6 +5168,50 @@ void Terminate()
     std::exit(1);
 }
 
+auto ReadPosition(const sol::table& at, const position_t& fallback) -> position_t
+{
+    const auto read = [&](const int index, const char* name, const auto value)
+    {
+        if (at[1].get_type() == sol::type::number)
+        {
+            return at[index].get_or(value);
+        }
+
+        return at[name].get_or(value);
+    };
+
+    return {
+        read(1, "x", fallback.x),
+        read(2, "y", fallback.y),
+        read(3, "z", fallback.z),
+        0,
+        read(4, "rotation", fallback.rotation),
+    };
+}
+
+// Every script in scripts/instances/, also those of zones that this process does not run.
+auto GetInstanceScriptList() -> sol::table
+{
+    TracyZoneScoped;
+
+    auto list = lua.create_table();
+    for (const auto& entry : sorted_directory_iterator<std::filesystem::recursive_directory_iterator>("scripts/instances"))
+    {
+        if (entry.extension() != ".lua")
+        {
+            continue;
+        }
+
+        const auto rset = db::preparedStmt("SELECT zoneid FROM zone_settings WHERE name = ? LIMIT 1", entry.parent_path().filename().string());
+        if (rset && rset->rowsCount() && rset->next())
+        {
+            list.add(lua.create_table_with("zone", rset->get<uint16>("zoneid"), "name", entry.stem().string()));
+        }
+    }
+
+    return list;
+}
+
 auto GetCachedInstanceScript(const xi::ZoneId zoneId, const std::string& name) -> sol::table
 {
     TracyZoneScoped;
@@ -5209,9 +5248,9 @@ void AfterInstanceRegister(CBaseEntity* PChar)
 {
     TracyZoneScoped;
 
-    if (const auto* PInstance = PChar->instance())
+    if (auto* PInstance = PChar->instance())
     {
-        callInstanceHook(PInstance, "afterInstanceRegister", PChar);
+        callGlobal<void>("xi.instance.onEnter", PInstance, PChar);
     }
 }
 
@@ -5245,48 +5284,67 @@ void OnInstanceTimeUpdate(CInstance* PInstance, uint32 seconds)
 {
     TracyZoneScoped;
 
-    callInstanceHook(PInstance, "onInstanceTimeUpdate", PInstance, seconds);
+    callGlobal<void>("xi.instance.onTick", PInstance, seconds);
 }
 
 void OnInstanceFailure(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    callInstanceHook(PInstance, "onInstanceFailure", PInstance);
+    callGlobal<void>("xi.instance.onLose", PInstance);
 }
 
-void OnInstanceCreatedCallback(CCharEntity* PChar, CInstance* PInstance)
+// Scripts only need the entrance, groups and doors of the YAML.
+void OnInstanceLoad(const xi::ZoneId zoneId, const InstanceRecord& record)
 {
     TracyZoneScoped;
 
-    if (!getCachedFileFunction(PInstance->scriptPath(), "onInstanceCreatedCallback").valid())
+    if (!instanceutils::IsClassScript(record.ScriptPath))
     {
-        ShowErrorFmt("luautils::OnInstanceCreatedCallback: {} has no onInstanceCreatedCallback, so nobody can enter", PInstance->scriptPath());
         return;
     }
 
-    callInstanceHook(PInstance, "onInstanceCreatedCallback", PChar, PInstance);
+    auto groups = lua.create_table();
+    for (const auto& [name, mobIds] : record.Groups)
+    {
+        groups[name] = sol::as_table(mobIds);
+    }
+
+    auto doors = lua.create_table();
+    for (const auto& [name, isOpen] : record.Data.Doors)
+    {
+        doors[name] = isOpen;
+    }
+
+    callGlobal<void>("xi.instance.onLoad", zoneId, record.Data.Name, record.Data.Entrance, groups, doors);
 }
 
-void OnInstanceCreated(CInstance* PInstance)
+void OnInstanceCreated(CCharEntity* PChar, CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    callInstanceHook(PInstance, "onInstanceCreated", PInstance);
+    callGlobal<void>("xi.instance.onCreated", PInstance, PChar);
+}
+
+void OnInstanceCreateFailed(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    callGlobal<void>("xi.instance.entrance.onReady", PChar, sol::lua_nil);
 }
 
 void OnInstanceProgressUpdate(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    callInstanceHook(PInstance, "onInstanceProgressUpdate", PInstance, PInstance->GetProgress());
+    callGlobal<void>("xi.instance.onProgress", PInstance, PInstance->GetProgress());
 }
 
 void OnInstanceComplete(CInstance* PInstance)
 {
     TracyZoneScoped;
 
-    callInstanceHook(PInstance, "onInstanceComplete", PInstance);
+    callGlobal<void>("xi.instance.onWin", PInstance);
 }
 
 void StartElevator(const xi::Elevator elevatorID)

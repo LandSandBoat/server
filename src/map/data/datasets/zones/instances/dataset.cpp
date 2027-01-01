@@ -30,9 +30,11 @@
 #include <fmt/format.h>
 
 #include <algorithm>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -69,13 +71,11 @@ auto pick(const InstanceData& instance, const std::vector<InstanceEntityData>& l
     return picked;
 }
 
-} // namespace
-
-auto pickMobs(const InstanceData& instance, const Mobs& mobs) -> std::vector<MobSpawnData>
+auto pickPlaced(const InstanceData& instance, const std::vector<InstanceEntityData>& listed, const Mobs& mobs) -> std::vector<MobSpawnData>
 {
     return pick(
         instance,
-        instance.Mobs,
+        listed,
         mobs.Spawns,
         [](const MobSpawnData& spawn)
         {
@@ -83,9 +83,50 @@ auto pickMobs(const InstanceData& instance, const Mobs& mobs) -> std::vector<Mob
         });
 }
 
+} // namespace
+
+auto pickMobs(const InstanceData& instance, const Mobs& mobs) -> std::vector<MobSpawnData>
+{
+    auto       picked = pickPlaced(instance, instance.Mobs, mobs);
+    const auto alone  = picked;
+
+    for (const auto& [group, listed] : instance.Groups)
+    {
+        for (auto& spawn : pickPlaced(instance, listed, mobs))
+        {
+            if (std::ranges::contains(alone, spawn.Id, &MobSpawnData::Id))
+            {
+                throw std::runtime_error(fmt::format("instance '{}' lists mob {} twice, once in group '{}'", instance.Name, spawn.Id, group));
+            }
+
+            // Groups can share mobs.
+            if (!std::ranges::contains(picked, spawn.Id, &MobSpawnData::Id))
+            {
+                picked.emplace_back(std::move(spawn));
+            }
+        }
+    }
+
+    return picked;
+}
+
+auto pickGroups(const InstanceData& instance, const Mobs& mobs) -> std::map<std::string, std::vector<uint32>>
+{
+    std::map<std::string, std::vector<uint32>> groups;
+    for (const auto& [group, listed] : instance.Groups)
+    {
+        for (const auto& spawn : pickPlaced(instance, listed, mobs))
+        {
+            groups[group].emplace_back(spawn.Id);
+        }
+    }
+
+    return groups;
+}
+
 auto pickNpcs(const InstanceData& instance, const Npcs& npcs) -> Npcs
 {
-    return pick(
+    auto picked = pick(
         instance,
         instance.Npcs,
         npcs,
@@ -93,6 +134,35 @@ auto pickNpcs(const InstanceData& instance, const Npcs& npcs) -> Npcs
         {
             return true;
         });
+
+    for (const auto& [name, isOpen] : instance.Doors)
+    {
+        const auto doors = pick(
+            instance,
+            std::vector{ InstanceEntityData{ .Name = name, .Ids = {} } },
+            npcs,
+            [](const NpcData& npc)
+            {
+                return npc.DoorId.has_value();
+            });
+
+        for (auto door : doors)
+        {
+            door.Animation = [&]
+            {
+                if (isOpen)
+                {
+                    return xi::Animation::OpenDoor;
+                }
+
+                return xi::Animation::CloseDoor;
+            }();
+
+            picked.emplace_back(std::move(door));
+        }
+    }
+
+    return picked;
 }
 
 } // namespace xi::data
@@ -139,30 +209,80 @@ auto convertEntities(const wire::Entities& source, const std::string_view instan
     return entities;
 }
 
-auto convertInstance(const std::string& name, const wire::Instance& source) -> InstanceData
+auto convertDoors(const wire::Doors& source, const std::vector<InstanceEntityData>& npcs, const std::string_view context) -> std::map<std::string, bool>
 {
-    if (source.time_limit == 0)
+    std::map<std::string, bool> doors;
+
+    const auto add = [&](const std::optional<std::vector<std::string>>& names, const bool isOpen)
     {
-        throw std::runtime_error(fmt::format("instance '{}' has no time limit", name));
+        for (const auto& name : names.value_or(std::vector<std::string>{}))
+        {
+            if (std::ranges::contains(npcs, name, &InstanceEntityData::Name))
+            {
+                throw std::runtime_error(fmt::format("{} lists door '{}' in npcs too", context, name));
+            }
+
+            if (!doors.emplace(name, isOpen).second)
+            {
+                throw std::runtime_error(fmt::format("{} lists door '{}' twice", context, name));
+            }
+        }
+    };
+
+    add(source.open, true);
+    add(source.shut, false);
+
+    return doors;
+}
+
+auto convertExit(const wire::Instance& source, const std::string_view context) -> Maybe<InstanceExitData>
+{
+    if (!source.exit)
+    {
+        if (source.exit_zone)
+        {
+            throw std::runtime_error(fmt::format("{} has exit_zone but no exit", context));
+        }
+
+        return std::nullopt;
     }
 
-    const auto music = source.music.value_or(wire::Music{});
+    return InstanceExitData{
+        .Zone = yaml::resolveEnum(source.exit_zone.value_or(source.entrance)),
+        .At   = shared::toPosition(source.exit, context),
+    };
+}
+
+auto convertInstance(const std::string& name, const wire::Instance& source) -> InstanceData
+{
+    const auto context = fmt::format("instance '{}'", name);
+
+    if (source.time_limit == 0)
+    {
+        throw std::runtime_error(fmt::format("{} has no time limit", context));
+    }
+
+    InstanceGroups groups;
+    for (const auto& [group, entities] : source.groups.value_or(std::map<std::string, std::vector<wire::Entity>>{}))
+    {
+        groups.emplace(group, convertEntities(entities, name));
+    }
+
+    const auto npcs = convertEntities(source.npcs, name);
 
     return {
         .Name       = name,
         .Entrance   = yaml::resolveEnum(source.entrance),
+        .Exit       = convertExit(source, context),
         .Overlay    = yaml::resolveEnum(source.overlay),
         .TimeLimit  = source.time_limit,
-        .Start      = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
+        .Start      = shared::toPosition(source.start, context),
         .KeepsBuffs = source.keeps_buffs.value_or(false),
-        .Music      = {
-            .Day         = music.day,
-            .Night       = music.night,
-            .BattleSolo  = music.battle_solo,
-            .BattleParty = music.battle_party,
-        },
-        .Mobs = convertEntities(source.mobs, name),
-        .Npcs = convertEntities(source.npcs, name),
+        .Music      = source.music,
+        .Mobs       = convertEntities(source.mobs, name),
+        .Npcs       = npcs,
+        .Groups     = std::move(groups),
+        .Doors      = convertDoors(source.doors.value_or(wire::Doors{}), npcs, context),
     };
 }
 
@@ -189,7 +309,13 @@ void Dataset::verifyZone(const Records& records, const xi::ZoneId zoneId)
     {
         const auto expected = static_cast<uint32>(entityZone(zoneId, instance.Overlay));
 
-        for (const auto* entities : { &instance.Mobs, &instance.Npcs })
+        std::vector lists{ &instance.Mobs, &instance.Npcs };
+        for (const auto& [group, entities] : instance.Groups)
+        {
+            lists.emplace_back(&entities);
+        }
+
+        for (const auto* entities : lists)
         {
             for (const auto& entity : *entities)
             {

@@ -6,11 +6,7 @@ instances:
     entrance:   alzadaal_undersea_ruins
     time_limit: 30
     start:      [500.000, 0.000, -572.000, 192]
-    music:
-      day:          143
-      night:        143
-      battle_solo:  143
-      battle_party: 143
+    music:      143
     mobs:
       - Amnaf_BLU
       - Amnaf_Psycheflayer
@@ -25,11 +21,7 @@ instances:
     entrance:   alzadaal_undersea_ruins
     time_limit: 45
     start:      [-444.000, -4.000, 420.000, 127]
-    music:
-      day:          143
-      night:        143
-      battle_solo:  143
-      battle_party: 143
+    music:      143
     mobs:
       - Razfahd
       - Alexander_NP
@@ -48,11 +40,7 @@ instances:
     entrance:   alzadaal_undersea_ruins
     time_limit: 15
     start:      [-444.000, -4.000, 420.000, 127]
-    music:
-      day:          187
-      night:        187
-      battle_solo:  187
-      battle_party: 187
+    music:      187
     mobs:
       - Alexander_WTC
       - Alexander_Image

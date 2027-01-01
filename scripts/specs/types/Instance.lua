@@ -1,0 +1,140 @@
+---@meta
+
+-- x, y, z and optionally the rotation, as setPos() takes it.
+---@alias TInstancePlace number[]
+
+-- A step of a run, such as a wave or a floor (scripts/globals/instance/steps.lua).
+---@class TInstanceStep
+---@field name string The group that spawns. Exits and hooks use this name too
+---@field groups string[]? The groups that spawn instead
+---@field count integer? How many mobs have to die
+---@field keep boolean? The mobs of earlier steps stay, and have to die too
+---@field timeLimit integer? Seconds until it is done, even with mobs alive
+---@field delay integer? Seconds before it begins
+---@field warp string?
+---@field opens string[]?
+---@field waits boolean? The script begins the next step, or ends the run
+---@field exits table<any, string>? Steps that can come next
+---@field [string] any Whatever the script needs for its own hooks
+
+-- What instance:getData() returns.
+---@class TInstanceData
+---@field settings TInstanceSettings
+---@field elapsed integer Seconds since the start, as of the last tick
+---@field steps TInstanceStep[]? The steps of this run
+---@field step integer? Number of the current step in steps
+---@field stepMobs integer[] Ids of the mobs that have to die
+---@field stepBegan integer? In seconds since the start
+---@field isStepDone boolean?
+---@field nextStepAt integer? When the next step begins, if it has a delay
+---@field goal? fun(instance: CInstance): boolean
+---@field groupsUp table<string, boolean> Groups that have spawned, and whether any of their mobs has not died yet
+---@field leaving table<integer, boolean> Mobs that are despawning, by id
+---@field toSpawn integer[] Ids of the mobs that spawn once their old body is gone
+---@field leaderId integer Who asked for the run
+---@field wipedAt integer? When the last player died or left, in seconds since the start
+---@field isReleased boolean? The players are being sent out
+---@field [string] any Anything else the script has to remember
+
+-- What the leader picked at the entrance.
+---@class TInstanceSettings
+---@field levelCap integer?
+---@field [string] any
+
+-- An NPC that leads to instances. Explained in scripts/globals/instance/entrance/init.lua.
+---@class TInstanceEntrance
+---@field zone xi.zone
+---@field npc string
+---@field events { leader: integer, others: integer }?
+---@field destination integer?
+---@field closed integer? Message for a leader who can not enter any of its instances
+---@field enterOption integer?
+---@field readyParam integer?
+---@field instances TInstance[]? Every instance that names it
+
+-- What a file in scripts/globals/instance/entrance/types returns.
+---@class TInstanceEntranceType
+---@field messages string[] Messages that IDs.lua of the zone with the NPC needs
+---@field onTrigger fun(player: CBaseEntity, entrance: TInstanceEntrance, open: TInstance[])
+---@field onEventUpdate fun(player: CBaseEntity, csid: integer, option: integer, npc: CBaseEntity, entrance: TInstanceEntrance)
+---@field onEventFinish fun(player: CBaseEntity, csid: integer, option: integer, entrance: TInstanceEntrance)
+---@field onReady fun(player: CBaseEntity, registration: TInstanceRegistration, instance: CInstance?)
+
+-- A party on its way in. Explained in scripts/globals/instance/entrance/registrations.lua.
+---@class TInstanceRegistration
+---@field state integer registrations.state
+---@field entrance TInstanceEntrance
+---@field content TInstance
+---@field option integer What the client sent
+---@field settings TInstanceSettings
+---@field leaderId integer
+---@field members integer[] Ids of everyone who goes in
+---@field npcId integer? The NPC whose event the leader is in
+
+-- Events that play before players are sent out. Without one, they are sent out at once.
+---@class TInstanceExitEvents
+---@field win integer?
+---@field fail integer?
+---@field isCutscene boolean? It locks players in place
+
+-- Who may enter. For anything else, there is canJoin().
+---@class TInstanceNeeds
+---@field keyItem xi.keyItem? Players lose it when they enter
+---@field leaderOnly boolean? Only the leader needs the key item, and loses it
+---@field level integer? Everyone needs this level
+---@field players integer? How many have to go in together
+
+-- An instance as its script and its YAML describe it. The hooks are explained in scripts/globals/instance/base.lua.
+---@class TInstance
+---@field staysAfterWin boolean Players stay after a win until something calls release()
+---@field parent TInstance? The class it is made from
+---@field hooks table<string, function> The hooks of this level only
+---@field isBroken boolean? Its script failed the checks, so nobody can enter
+---@field zone xi.zone
+---@field name string
+---@field entrance TInstanceEntrance? The NPC that leads to it
+---@field getEntrance? fun(self: TInstance): TInstanceEntrance For a class that knows it
+---@field menuOption integer Its option in the menu of the entrance, or 0
+---@field clientId integer The id the client answers with, or 0
+---@field needs TInstanceNeeds?
+---@field alliance boolean The whole alliance goes in
+---@field exitEvents TInstanceExitEvents
+---@field groups table<string, integer[]> Mob ids by the name of their group
+---@field doors table<string, boolean> Whether each is open when the run begins
+---@field warps table<string, TInstancePlace>?
+---@field steps TInstanceStep[]?
+---@field onLoad? fun(self: TInstance)
+---@field onCreated? fun(self: TInstance, instance: CInstance, leader: CBaseEntity, data: TInstanceData)
+---@field onConfirmed? fun(self: TInstance, instance: CInstance, leader: CBaseEntity, data: TInstanceData)
+---@field onFirstEnter? fun(self: TInstance, instance: CInstance, player: CBaseEntity, data: TInstanceData)
+---@field onStep? fun(self: TInstance, instance: CInstance, step: TInstanceStep, data: TInstanceData)
+---@field onStepDone? fun(self: TInstance, instance: CInstance, step: TInstanceStep, data: TInstanceData)
+---@field onMobSpawn? fun(self: TInstance, instance: CInstance, mob: CBaseEntity, data: TInstanceData)
+---@field onMobDefeated? fun(self: TInstance, instance: CInstance, mob: CBaseEntity, data: TInstanceData)
+---@field onGroupDefeated? fun(self: TInstance, instance: CInstance, name: string, data: TInstanceData)
+---@field onTick? fun(self: TInstance, instance: CInstance, elapsed: integer, data: TInstanceData)
+---@field onProgress? fun(self: TInstance, instance: CInstance, progress: integer, data: TInstanceData)
+---@field onComplete? fun(self: TInstance, instance: CInstance, data: TInstanceData)
+---@field onFail? fun(self: TInstance, instance: CInstance, data: TInstanceData)
+---@field onTimeUp? fun(self: TInstance, instance: CInstance, data: TInstanceData)
+---@field onLeave? fun(self: TInstance, instance: CInstance, player: CBaseEntity, data: TInstanceData)
+---@field onTrigger? fun(self: TInstance, instance: CInstance, player: CBaseEntity, npc: CBaseEntity, data: TInstanceData): integer?
+---@field onEventUpdate? fun(self: TInstance, instance: CInstance, player: CBaseEntity, csid: integer, option: integer, npc: CBaseEntity?, data: TInstanceData): integer?
+---@field onEventFinish? fun(self: TInstance, instance: CInstance, player: CBaseEntity, csid: integer, option: integer, npc: CBaseEntity?, data: TInstanceData)
+---@field onTriggerAreaEnter? fun(self: TInstance, instance: CInstance, player: CBaseEntity, triggerArea: ITriggerArea, data: TInstanceData)
+---@field onTriggerAreaLeave? fun(self: TInstance, instance: CInstance, player: CBaseEntity, triggerArea: ITriggerArea, data: TInstanceData)
+---@field canJoin? fun(self: TInstance, player: CBaseEntity): boolean
+---@field canRegister? fun(self: TInstance, player: CBaseEntity): boolean, xi.keyItem?
+---@field eventParams? fun(self: TInstance, player: CBaseEntity): table<integer, integer>
+---@field prepare? fun(self: TInstance, player: CBaseEntity, registration: TInstanceRegistration): boolean
+
+---@class TInstanceCrystalWarParams
+---@field entrance TInstanceEntrance
+---@field exitEvents TInstanceExitEvents?
+---@field keyItem xi.keyItem Everyone needs it, except party members who have finished the quest or mission before
+---@field quest integer? The quest it belongs to. It has either this or a mission
+---@field mission integer? The mission it belongs to
+---@field requiredVars table<string, integer[]>? The values that variables of the quest or mission have for players who still have to win
+
+---@class TInstanceCrystalWar : TInstance, TInstanceCrystalWarParams
+---@field new fun(self: TInstanceCrystalWar, params: TInstanceCrystalWarParams): TInstanceCrystalWar

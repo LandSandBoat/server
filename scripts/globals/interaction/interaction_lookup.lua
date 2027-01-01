@@ -10,6 +10,7 @@ require('scripts/globals/interaction/interaction_util')
 --  * Second level of tables has keys that are either the name of the entity which has the handler, or special zone-wide handlers like 'onEventFinish'.
 --  * Third level of tables for entities has keys that are the name of the handlers, like 'onTrigger', 'onTrade', etc.
 --    For zone-wide handlers like 'onEventFinish', the third level keys are the ID of the thing that is being finished, in the case of an event it is the event ID.
+--    For 'onInstanceEnter' and 'onInstanceWin', they are the names of the instances, as in the instances.yaml of the zone.
 --
 -- Finally the actual handlers will be found in a list as the values of the third level tables.
 -- These handlers have an associated 'check' function, that is run to check if the player is elligible to have the corresponding handler functon performed or not.
@@ -489,6 +490,16 @@ end
 
 function InteractionLookup:onFishingCheck(player, areaId)
     return runHandlersInData(self.data, player, 'onFishingCheck', 1, { player, areaId })
+end
+
+-- The player went into the instance for the first time.
+function InteractionLookup:onInstanceEnter(player, instance)
+    runHandlersInData(self.data, player, 'onInstanceEnter', instance:getName(), { player, instance })
+end
+
+-- The instance was won with the player inside.
+function InteractionLookup:onInstanceWin(player, instance)
+    runHandlersInData(self.data, player, 'onInstanceWin', instance:getName(), { player, instance })
 end
 
 function InteractionLookup:onFurniturePlaced(player, item, fallbackFn)
