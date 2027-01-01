@@ -194695,6 +194695,8 @@ items:
       slots:        [ranged]
       remove_slots: [ammo]
       model:        25
+      mods:
+        item_addeffect_scripted: 1
     weapon:
       skill:       throwing
       damage_type: piercing
