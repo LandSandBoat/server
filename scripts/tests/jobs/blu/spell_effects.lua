@@ -140,5 +140,12 @@ describe('Blue magic effects', function()
             cast(mob, xi.magic.spell.HECATOMB_WAVE)
             assertDuration(mob, xi.effect.BLINDNESS, 180)
         end)
+
+        it('gives Radiant Breath a 20 percent Slow', function()
+            cast(mob, xi.magic.spell.RADIANT_BREATH)
+            local slow  = mob:getStatusEffect(xi.effect.SLOW)
+            local power = slow and slow:getPower() or 0
+            assert(power == 2000, string.format('Expected Slow power 2000, got %d', power))
+        end)
     end)
 end)
