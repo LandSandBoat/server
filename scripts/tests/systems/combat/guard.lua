@@ -85,4 +85,43 @@ describe('Guard', function()
             assert(guarded < plain, string.format('guarded Flat Blade dealt %d, unguarded %d', guarded, plain))
         end)
     end)
+
+    describe('Tactical Guard', function()
+        before_each(function()
+            player:changeJob(xi.job.MNK)
+            player:setLevel(99)
+        end)
+
+        it('grants its TP once per guard', function()
+            assert(player:hasTrait(xi.trait.TACTICAL_GUARD), 'precondition: MNK 99 should have Tactical Guard')
+
+            stub('xi.combat.physical.calculateGuardRate', 100)
+            stub('xi.combat.tp.getSingleMeleeHitTPReturn', 0)
+            stub('xi.combat.tp.calculateTPGainOnPhysicalDamage', 0)
+            local guards = spy('xi.combat.physical.isGuarded')
+
+            player:setMod(xi.mod.EVA, -1000)
+            player:setTP(0)
+            player.actions:engage(mob)
+            mob:updateEnmity(player)
+
+            for _ = 1, 20 do
+                player:lookAt(mob:getPos())
+                xi.test.world:tickEntity(player)
+                xi.test.world:skipTime(1)
+            end
+
+            local guarded = 0
+            for _, call in ipairs(guards.calls) do
+                if call.returned then
+                    guarded = guarded + 1
+                end
+            end
+
+            assert(guarded > 0, 'precondition: the rabbit should have been guarded')
+
+            local expected = guarded * player:getMod(xi.mod.TACTICAL_GUARD)
+            assert(player:getTP() == expected, string.format('TP is %d after %d guards, expected %d', player:getTP(), guarded, expected))
+        end)
+    end)
 end)
