@@ -295,6 +295,20 @@ describe('Assaults', function()
         assert(not loads('requiem', 'loot', { appraisalReward = {}, bonusLoot = { { { itemId = nil, weight = 1 } } } }), 'An item that does not exist')
     end)
 
+    it('keep their level cap when they are experimental', function()
+        local instance = enter('troll_fugitives', 3)
+        local content  = GetCachedInstanceScript(xi.zone.LEBROS_CAVERN, 'troll_fugitives')
+        local troll    = content:find(instance, 'Broken_Troll_Soldier')
+
+        content.experimental = true
+        DespawnMob(troll:getID(), instance)
+        instances.wait(5)
+        SpawnMob(troll:getID(), instance)
+        content.experimental = nil
+
+        assert(troll:getMainLvl() > 75 and troll:getMainLvl() < 140, string.format('Level %d', troll:getMainLvl()))
+    end)
+
     for zoneId, area in pairs(assaultHelper.areas) do
         for _, name in ipairs(area.names) do
             it(string.format('%s pays and lets the player out at the Rune of Release', name), function()

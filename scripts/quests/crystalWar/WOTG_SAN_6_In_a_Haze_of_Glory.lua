@@ -109,19 +109,7 @@ quest.sections =
             },
         },
 
-        [xi.zone.GHOYUS_REVERIE] =
-        {
-            onEventFinish =
-            {
-                -- TODO: The assumption for this mission script is to catch Event 1000 which is
-                -- sent once the battlefield has been cleared.  This needs to be verified upon
-                -- implementation of the instance.
-                [10000] = function(player, csid, option, npc)
-                    quest:setVar(player, 'Prog', 2)
-                    player:setPos(2.436, 6.235, -99.966, 127, xi.zone.GARLAIGE_CITADEL_S)
-                end,
-            },
-        },
+        -- TODO: The battle in GHOYUS_REVERIE, with onInstanceWin. A win sets Prog to 2 and leads to 2.436, 6.235, -99.966, 127 in GARLAIGE_CITADEL_S.
 
         [xi.zone.SOUTHERN_SAN_DORIA_S] =
         {

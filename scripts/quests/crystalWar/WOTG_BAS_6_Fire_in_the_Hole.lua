@@ -76,7 +76,7 @@ quest.sections =
                     then
                         return quest:progressEvent(7)
                     elseif
-                        questProgress >= 2 and
+                        questProgress == 2 and
                         not player:hasKeyItem(xi.keyItem.SILVERMINE_KEY)
                     then
                         return quest:progressEvent(8)
@@ -85,10 +85,7 @@ quest.sections =
             },
 
             onZoneIn = function(player, prevZone)
-                if
-                    quest:getVar(player, 'Prog') == 3 and
-                    prevZone == xi.zone.RUHOTZ_SILVERMINES
-                then
+                if quest:getVar(player, 'Prog') == 3 then
                     return 6
                 end
             end,
@@ -114,10 +111,19 @@ quest.sections =
 
         [xi.zone.RUHOTZ_SILVERMINES] =
         {
-            -- Fire in the Hole instance is not implemented currently
-            onEventFinish =
+            -- Without a win, they need a new key. So do those who leave early.
+            onInstanceEnter =
             {
-                [10000] = function(player, csid, option, npc)
+                ['fire_in_the_hole'] = function(player, instance)
+                    if quest:getVar(player, 'Prog') == 1 then
+                        quest:setVar(player, 'Prog', 2)
+                    end
+                end,
+            },
+
+            onInstanceWin =
+            {
+                ['fire_in_the_hole'] = function(player, instance)
                     if quest:getVar(player, 'Prog') == 2 then
                         quest:setVar(player, 'Prog', 3)
                     end

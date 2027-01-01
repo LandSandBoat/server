@@ -23,9 +23,6 @@ local rewardItems =
     xi.item.VILE_ELIXIR_P1,
 }
 
--- NOTE: Instance is triggered at the Spell-Worked Snow behind the Green Rally point, and
--- observed Event 27, Params 0, 30
-
 mission.sections =
 {
     {
@@ -101,19 +98,16 @@ mission.sections =
 
         [xi.zone.GHOYUS_REVERIE] =
         {
-            onEventFinish =
+            -- A faster win gives a better reward.
+            -- TODO: Capture the time limits. These are a guess
+            onInstanceWin =
             {
-                [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    -- Given time remaining in instance, will also need to set a the 'Option' var from
-                    -- 1..3 in order to determine the reward.  Guess is 10min intervals to determine
-                    -- highest tier reward: math.floor(minRemaining / 10) + 1
-
-                    mission:setVar(player, 'Status', 2)
-                    player:setPos(96.77, -23.943, -277.87, 253, xi.zone.XARCABARD_S)
+                ['prelude_to_a_storm'] = function(player, instance)
+                    if mission:getVar(player, 'Status') == 1 then
+                        local timeLeft = instance:getTimeLimit() - instance:getData().elapsed
+                        mission:setVar(player, 'Option', utils.clamp(math.floor(timeLeft / utils.minutes(10)) + 1, 1, 3))
+                        mission:setVar(player, 'Status', 2)
+                    end
                 end,
             },
         },

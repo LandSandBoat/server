@@ -987,7 +987,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Entremet:
     id:      7732
@@ -2204,7 +2205,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Onyx_Mine:
     id:      2985
@@ -2261,7 +2263,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Orcish_Footsoldier_past:
     id:         6280
@@ -2328,7 +2331,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Orcish_Mangler:
     id:      7782
@@ -2394,7 +2398,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Orcish_Turret:
     id:         3040
@@ -2741,7 +2746,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Scorpion_Caster:
     id:      3504
@@ -3667,7 +3673,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yagudo_Guard:
     id:         4421
@@ -3729,7 +3736,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yagudo_Interrogator_past:
     id:         5483
@@ -3752,7 +3760,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yagudo_Kamari:
     id:      7833
@@ -3812,7 +3821,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yagudo_Prior_past:
     id:         5491
@@ -3892,7 +3902,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yagudo_Votary_past:
     id:         5489
@@ -3916,7 +3927,8 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        type: [scripted]
+        type:    [scripted]
+        respawn: 30         # Capture needed
 
   Yellow_Pillywiggin:
     id:      7834
@@ -4056,53 +4068,91 @@ spawns:
   17305647:
     template: Yagudo_Priest_past
     script:   Yagudo_Priest
+    at:       [-119.464, 8.808, 299.559, 141]
+    level:    [99, 99]
   17305648:
     template: Yagudo_Priest_past
     script:   Yagudo_Priest
+    at:       [-103.351, 0.139, 285.208, 54]
+    level:    [99, 99]
   17305649:
     template: Yagudo_Priest_past
     script:   Yagudo_Priest
+    at:       [-107.326, 4.442, 292.214, 39]
+    level:    [99, 99]
   17305650:
     template: Yagudo_Theologist
+    at:       [-104.858, 2.692, 288.694, 174]
+    level:    [99, 99]
   17305651:
     template: Yagudo_Theologist
+    at:       [-177.886, 19.110, 308.393, 146]
+    level:    [103, 103]
   17305652:
     template: Yagudo_Theologist
+    at:       [-172.748, 18.249, 305.857, 229]
+    level:    [95, 95]
   17305653:
     template: Yagudo_Interrogator_past
     script:   Yagudo_Interrogator
+    at:       [-101.432, -0.153, 275.274, 61]
+    level:    [95, 95]
   17305654:
     template: Yagudo_Interrogator_past
     script:   Yagudo_Interrogator
+    at:       [-183.627, 19.972, 296.972, 39]
+    level:    [95, 95]
   17305655:
     template: Yagudo_Interrogator_past
     script:   Yagudo_Interrogator
+    at:       [-105.894, 4.104, 290.780, 29]
+    level:    [103, 103]
   17305656:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
+    at:       [-185.183, 19.505, 299.218, 123]
+    level:    [99, 99]
   17305657:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
+    at:       [-179.470, 20.251, 295.937, 111]
+    level:    [95, 95]
   17305658:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
+    at:       [-99.631, -0.130, 275.404, 59]
+    level:    [95, 95]
   17305659:
     template: Yagudo_Votary_past
     script:   Yagudo_Votary
+    at:       [-178.643, 19.759, 304.338, 78]
+    level:    [95, 95]
   17305660:
     template: Yagudo_Votary_past
     script:   Yagudo_Votary
+    at:       [-180.849, 19.661, 289.183, 158]
+    level:    [95, 95]
   17305661:
     template: Yagudo_Votary_past
     script:   Yagudo_Votary
+    at:       [-172.728, 20.134, 299.076, 175]
+    level:    [99, 99]
   17305662:
     template: Laa_Yaku_the_Austere
+    at:       [-146.275, -0.173, 170.583, 162]
+    level:    [99, 99]
   17305663:
     template: Onyx_Mine
+    at:       [-141.261, -0.433, 211.335, 19]
+    level:    [99, 103]
   17305664:
     template: Onyx_Mine
+    at:       [-139.263, -0.508, 213.682, 38]
+    level:    [99, 99]
   17305665:
     template: Onyx_Mine
+    at:       [-137.242, 0.096, 205.546, 29]
+    level:    [95, 99]
   17305666:
     template: Serket
   17305667:
@@ -4505,55 +4555,97 @@ spawns:
   17305806:
     template: Orcish_Brawler_past
     script:   Orcish_Brawler
+    at:       [-156.923, 0.002, -118.481, 134]
+    level:    [65, 65]
   17305807:
     template: Orcish_Brawler_past
     script:   Orcish_Brawler
+    at:       [-206.106, -0.216, -100.671, 252]
+    level:    [65, 65]
   17305808:
     template: Orcish_Trooper_past
     script:   Orcish_Trooper
+    at:       [-157.615, -0.474, -122.192, 84]
+    level:    [65, 65]
   17305809:
     template: Orcish_Trooper_past
     script:   Orcish_Trooper
+    at:       [-170.649, 0.008, -115.937, 136]
+    level:    [65, 65]
   17305810:
     template: Orcish_Impaler
+    at:       [-158.406, -0.461, -125.009, 189]
+    level:    [65, 65]
   17305811:
     template: Orcish_Impaler
+    at:       [-168.073, -0.027, -119.557, 155]
+    level:    [65, 65]
   17305812:
     template: Old_Quadav_past
     script:   Old_Quadav
+    at:       [-172.856, -0.788, -123.306, 163]
+    level:    [65, 65]
   17305813:
     template: Old_Quadav_past
     script:   Old_Quadav
+    at:       [-213.283, -0.274, -103.473, 244]
+    level:    [65, 65]
   17305814:
     template: Sapphirine_Quadav
+    at:       [-241.973, -0.487, -130.746, 66]
+    level:    [65, 65]
   17305815:
     template: Sapphirine_Quadav
+    at:       [-172.500, -0.500, -109.572, 10]
+    level:    [65, 65]
   17305816:
     template: Emerald_Quadav
+    at:       [-250.755, -0.500, -124.613, 36]
+    level:    [65, 65]
   17305817:
     template: Emerald_Quadav
+    at:       [-158.872, -0.194, -132.735, 60]
+    level:    [65, 65]
   17305818:
     template: Yagudo_Theologist
+    at:       [-229.607, -0.034, -112.990, 224]
+    level:    [65, 65]
   17305819:
     template: Yagudo_Theologist
+    at:       [-197.120, -0.142, -101.741, 252]
+    level:    [65, 65]
   17305820:
     template: Yagudo_Drummer_past
     script:   Yagudo_Drummer
+    at:       [-235.429, -0.675, -132.091, 163]
+    level:    [65, 65]
   17305821:
     template: Yagudo_Drummer_past
     script:   Yagudo_Drummer
+    at:       [-220.125, -0.156, -106.088, 240]
+    level:    [65, 65]
   17305822:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
+    at:       [-229.191, -0.846, -123.894, 163]
+    level:    [65, 65]
   17305823:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
+    at:       [-158.633, 0.461, -129.074, 234]
+    level:    [65, 65]
   17305824:
     template: Arch_Demon
+    at:       [-203.286, -0.363, -193.662, 153]
+    level:    [75, 75]
   17305825:
     template: Arch_Demon
+    at:       [-205.416, -0.395, -191.726, 151]
+    level:    [75, 75]
   17305826:
     template: Arch_Demon
+    at:       [-207.493, -0.494, -188.643, 167]
+    level:    [75, 75]
   17305827:
     template: Count_Bifrons
   17305828:

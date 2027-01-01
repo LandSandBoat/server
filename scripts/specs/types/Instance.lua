@@ -87,6 +87,7 @@
 -- An instance as its script and its YAML describe it. The hooks are explained in scripts/globals/instance/base.lua.
 ---@class TInstance
 ---@field staysAfterWin boolean Players stay after a win until something calls release()
+---@field experimental boolean It is not finished. Its enemies are far too strong, so that nobody can farm it
 ---@field parent TInstance? The class it is made from
 ---@field hooks table<string, function> The hooks of this level only
 ---@field isBroken boolean? Its script failed the checks, so nobody can enter
@@ -135,6 +136,7 @@
 
 -- What an assault script gives its class.
 ---@class TInstanceAssaultParams
+---@field experimental boolean? It is not finished, so its enemies are far too strong
 ---@field suggestedLevel integer Shown at the entrance. A lower level cap gives no unappraised item
 ---@field points integer For a win, before bonuses
 ---@field releaseGrid string Map grid of the Rune of Release, such as F-9
@@ -144,6 +146,7 @@
 ---@class TInstanceCrystalWarParams
 ---@field entrance TInstanceEntrance
 ---@field exitEvents TInstanceExitEvents?
+---@field experimental boolean? It is not finished, so its enemies are far too strong
 ---@field keyItem xi.keyItem Everyone needs it, except party members who have finished the quest or mission before
 ---@field quest integer? The quest it belongs to. It has either this or a mission
 ---@field mission integer? The mission it belongs to

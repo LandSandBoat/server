@@ -191,8 +191,7 @@ templates:
         name_prefix:     32
         model_size:       1
         hitbox:          12
-      spawn:
-        type: [scripted]
+    allegiance: player
 
   Alicanto:
     id:      7645
@@ -1524,11 +1523,6 @@ templates:
         entity_flags:  129
         animation_sub:   4
         hitbox:         38
-      behaviors:
-        aggressive: true
-        links:      true
-      spawn:
-        type: [scripted]
 
   Reinforced_Crate:
     id:      7693
@@ -2002,6 +1996,24 @@ templates:
       spawn:
         type: [scripted]
 
+  Ancient_Quadav:
+    id:      8498
+    species: quadav_s
+    type:    [battlefield]
+    attributes:
+      combat:
+        skill: hand_to_hand
+      render:
+        look:
+          type:  standard
+          model: 2117
+        entity_flags: 3
+      behaviors:
+        aggressive:     true
+        true_detection: true
+      stats:
+        hp: 1310
+
 spawns:
   17158145:
     template: Quadav_Carrier
@@ -2188,56 +2200,72 @@ spawns:
   17158218:
     template: Darksteel_Quadav
   17158219:
-    script: Adelheid
-    at:     [166.000, -0.500, -60.000, 128]
+    template: Adelheid
+    at:       [166.000, -0.500, -60.000, 128]
+    level:    [70, 70]
   17158220:
-    script: Quadav_Turret
-    at:     [220.460, -15.800, -178.440, 199]
+    template: Quadav_Turret
+    at:       [220.464, -15.808, -178.445, 199]
+    level:    [70, 70]
   17158221:
-    script: Ancient_Quadav
-    at:     [292.660, -24.220, -62.085, 127]
+    template: Ancient_Quadav
+    at:       [285.409, -24.296, -62.283, 135]
+    level:    [66, 68]
   17158222:
-    script: Gold_Quadav
-    at:     [298.872, -24.366, -75.643, 189]
+    template: Gold_Quadav
+    at:       [285.116, -24.337, -62.645, 137]
+    level:    [66, 68]
   17158223:
-    script: Ancient_Quadav
-    at:     [292.394, -24.855, -68.215, 162]
+    template: Ancient_Quadav
+    at:       [285.120, -24.334, -62.946, 138]
+    level:    [66, 68]
   17158224:
-    script: Gold_Quadav
-    at:     [292.375, -24.205, -62.596, 124]
+    template: Gold_Quadav
+    at:       [285.381, -24.280, -62.573, 131]
+    level:    [66, 68]
   17158225:
-    script: Iron_Quadav
-    at:     [298.529, -24.686, -63.624, 130]
+    template: Iron_Quadav
+    at:       [284.373, -24.240, -62.131, 121]
+    level:    [66, 68]
   17158226:
-    script: Iron_Quadav
-    at:     [247.196, -24.593, -17.786, 219]
+    template: Iron_Quadav
+    at:       [250.223, -24.821, -14.006, 220]
+    level:    [66, 68]
   17158227:
-    script: Ancient_Quadav
-    at:     [306.028, -24.231, -22.089, 160]
+    template: Ancient_Quadav
+    at:       [303.980, -25.117, -21.706, 145]
+    level:    [66, 68]
   17158228:
-    script: Magnes_Quadav
-    at:     [217.304, -14.600, -80.055]
+    template: Magnes_Quadav
+    at:       [217.704, -14.198, -80.871, 126]
+    level:    [66, 68]
   17158229:
-    script: Gold_Quadav
-    at:     [228.757, -15.719, -35.218]
+    template: Gold_Quadav
+    at:       [218.025, -14.600, -43.954, 64]
+    level:    [66, 68]
   17158230:
     template: Ancient_Quadav_past
     script:   Ancient_Quadav
   17158231:
-    script: Iron_Quadav
-    at:     [222.390, -15.940, -181.430, 146]
+    template: Iron_Quadav
+    at:       [219.295, -16.349, -170.936, 197]
+    level:    [66, 68]
   17158232:
-    script: Iron_Quadav
-    at:     [224.410, -16.100, -185.960, 220]
+    template: Iron_Quadav
+    at:       [226.116, -16.184, -175.616, 136]
+    level:    [66, 68]
   17158233:
-    script: Magnes_Quadav
-    at:     [220.180, -16.290, -168.880, 190]
+    template: Magnes_Quadav
+    at:       [226.197, -16.214, -177.565, 149]
+    level:    [66, 68]
   17158234:
-    script: Magnes_Quadav
-    at:     [219.420, -16.080, -186.960, 245]
+    template: Magnes_Quadav
+    at:       [221.572, -15.876, -179.158, 185]
+    level:    [66, 68]
   17158235:
-    script: Magnes_Quadav
-    at:     [217.840, -16.270, -175.760, 237]
+    template: Magnes_Quadav
+    at:       [223.936, -16.110, -181.423, 146]
+    level:    [66, 68]
   17158236:
     template: Cadet_Woundpatcher_I
   17158237:
