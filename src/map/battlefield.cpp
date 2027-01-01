@@ -703,11 +703,12 @@ auto CBattlefield::RemoveEntity(CBaseEntity* PEntity, uint8 leavecode) -> bool
                 std::erase_if(m_AdditionalEnemyList, checkEnemy);
             }
 
-            // Clear the mob's enmity
+            // Clear the mob's enmity and battle target
             auto* PMob = dynamic_cast<CMobEntity*>(PEntity);
             if (PMob)
             {
                 PMob->PEnmityContainer->Clear();
+                PMob->setBattleTarget(std::nullopt);
             }
         }
         PEntity->loc.zone->PushPacket(PEntity, CHAR_INRANGE, std::make_unique<GP_SERV_COMMAND_SCHEDULOR>(PEntity, PEntity, FourCC::FadeOut));
