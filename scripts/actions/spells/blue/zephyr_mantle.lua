@@ -9,7 +9,7 @@
 -- Level: 65
 -- Casting Time: 7 seconds
 -- Recast Time: 60 seconds
--- Duration: 5 minutes
+-- Duration: 15 minutes
 -----------------------------------
 -- Combos: Conserve MP
 -----------------------------------
@@ -23,7 +23,7 @@ end
 spellObject.onSpellCast = function(caster, target, spell, action)
     local power    = 4
     local tick     = 0
-    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 300)
+    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 900)
 
     if not target:addStatusEffect(xi.effect.BLINK, { power = power, duration = duration, origin = caster, tick = tick }) then
         spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)

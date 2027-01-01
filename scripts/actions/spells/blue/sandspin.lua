@@ -44,7 +44,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     -- Handle status effects.
     local effectTable =
     {
-        [1] = { xi.effect.ACCURACY_DOWN, 25, 0, 60 },
+        [1] = { xi.effect.ACCURACY_DOWN, 25, 0, 180 },
     }
 
     xi.spells.blue.applyBlueAdditionalEffect(caster, target, params, effectTable)

@@ -38,7 +38,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     -- Handle status effects.
     local effectTable =
     {
-        [1] = { xi.effect.BLINDNESS, 20, 0, 60 },
+        [1] = { xi.effect.BLINDNESS, 20, 0, 180 * math.randomInt(50, 100) / 100 },
     }
 
     xi.spells.blue.applyBlueAdditionalEffect(caster, target, params, effectTable)

@@ -38,8 +38,8 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     -- Handle status effects.
     local effectTable =
     {
-        [1] = { xi.effect.SLOW,    2500, 0, 60 },
-        [2] = { xi.effect.SILENCE,   25, 0, 60 },
+        [1] = { xi.effect.SLOW,    2500, 0, 90 },
+        [2] = { xi.effect.SILENCE,   25, 0, 90 },
     }
 
     xi.spells.blue.applyBlueAdditionalEffect(caster, target, params, effectTable)

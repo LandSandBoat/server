@@ -43,7 +43,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
         return damage
     end
 
-    local duration = 180
+    local duration = 90
 
     -- TODO: duration needs verification.
     if params.hasAzureLore then

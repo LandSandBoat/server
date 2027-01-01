@@ -9,7 +9,7 @@
 -- Level: 67
 -- Casting Time: 7 seconds
 -- Recast Time: 1 minute 30 seconds
--- 5 minutes
+-- Duration: 15 minutes
 -----------------------------------
 -- Combos: None
 -----------------------------------
@@ -23,7 +23,7 @@ end
 spellObject.onSpellCast = function(caster, target, spell, action)
     local blueSkill = utils.clamp(caster:getSkillLevel(xi.skill.BLUE_MAGIC), 0, 500)
     local power     = (blueSkill / 3) * 2
-    local duration  = xi.spells.blue.calculateDurationWithDiffusion(caster, 300)
+    local duration  = xi.spells.blue.calculateDurationWithDiffusion(caster, 900)
 
     if not target:addStatusEffect(xi.effect.STONESKIN, { power = power, duration = duration, origin = caster, tier = 2 }) then
         spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)
