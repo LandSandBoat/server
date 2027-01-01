@@ -17,6 +17,35 @@ describe('Guard', function()
         mob:despawn()
     end)
 
+    describe('without guard skill', function()
+        before_each(function()
+            player:changesJob(xi.job.WAR)
+            player:setsLevel(37)
+            player.actions:engage(mob)
+            xi.test.world:tickEntity(player)
+            player:lookAt(mob:getPos())
+        end)
+
+        it('is possible bare handed for a job with hand-to-hand skill', function()
+            assert(xi.combat.physical.canGuard(player, mob), 'THF/WAR should be able to guard bare handed')
+        end)
+
+        it('is not possible with a dagger', function()
+            player:addItem(xi.item.BRONZE_DAGGER)
+            player:equipItem(xi.item.BRONZE_DAGGER, nil, xi.slot.MAIN)
+
+            assert(not xi.combat.physical.canGuard(player, mob), 'THF/WAR should not be able to guard with a dagger')
+        end)
+
+        it('is not possible for jobs without hand-to-hand skill', function()
+            player:changeJob(xi.job.BLM)
+            player:changesJob(xi.job.WHM)
+            player:setsLevel(37)
+
+            assert(not xi.combat.physical.canGuard(player, mob), 'BLM/WHM should not be able to guard')
+        end)
+    end)
+
     describe('during a weapon skill', function()
         before_each(function()
             stub('xi.combat.physicalHitRate.getPhysicalHitRate', 1)
