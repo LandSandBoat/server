@@ -7129,7 +7129,13 @@ void CLuaBaseEntity::changeJob(uint8 newJob)
             blueutils::UnequipAllBlueSpells(PChar);
         }
 
-        charutils::SetStyleLock(PChar, false);
+        // Retail keeps the style lock through Monstrosity's job swap, in and out.
+        const bool isMonstrositySwap = prevjob == xi::Job::MON || newJob == static_cast<uint8>(xi::Job::MON);
+        if (!isMonstrositySwap)
+        {
+            charutils::SetStyleLock(PChar, false);
+        }
+
         luautils::CheckForGearSet(PChar); // check for gear set on gear change
         jobpointutils::RefreshGiftMods(PChar);
         charutils::BuildingCharSkillsTable(PChar);

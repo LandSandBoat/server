@@ -186,6 +186,47 @@ describe('Monstrosity Feretory exits', function()
         player.assert:hasEffect(xi.effect.MEDICINE)
     end)
 
+    -- Retail never turns the lock off, and the zone-in packet after leaving still has the locked look.
+    it('keeps the style lock on the way in and out', function()
+        -- Asks the server as the client can. Message 269 answers that the lock is on.
+        local function isStyleLocked()
+            player.packets:clear()
+            player.actions:setLockstyle(2)
+            for _, pkt in ipairs(player.packets:getIncoming()) do
+                if pkt.type == 0x009 then
+                    return pkt.data[0x0A] + pkt.data[0x0B] * 256 == 269
+                end
+            end
+        end
+
+        xi.test.world:setSetting('main.ENABLE_MONSTROSITY', 1)
+        player:gotoZone(xi.zone.BASTOK_MINES)
+        player:changeJob(xi.job.WAR)
+        player:addItem(xi.item.BRONZE_HARNESS)
+        player:equipItem(xi.item.BRONZE_HARNESS)
+        player.actions:setLockstyle(4)
+        player:unequipItem(xi.slot.BODY)
+
+        player:gotoZone(xi.zone.FERETORY)
+        assert(player:getMainJob() == xi.job.MON, string.format('precondition: main job is %d', player:getMainJob()))
+        assert(isStyleLocked(), 'the style lock was turned off on the way in')
+
+        player:setMonstrosityEntryData(21.893, 0, -88.895, 0, xi.zone.BASTOK_MINES, xi.job.WAR, xi.job.NONE)
+        xi.monstrosity.onMonstrosityReturnToEntrance(player)
+        assert(player:getMainJob() == xi.job.WAR, string.format('main job is %d', player:getMainJob()))
+        assert(isStyleLocked(), 'the style lock was turned off on the way out')
+
+        settle()
+        local body = nil
+        for _, pkt in ipairs(player.packets:getIncoming()) do
+            if pkt.type == 0x00A then
+                body = pkt.data[0x48] + pkt.data[0x49] * 256
+            end
+        end
+
+        assert(body == 0x200F, string.format('expected the locked body 0x200F, got %s', tostring(body)))
+    end)
+
     it('lists every exit position for a zone', function()
         local exits = player:getMonstrosityExits(xi.zone.EAST_RONFAURE)
 
