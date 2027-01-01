@@ -71,7 +71,7 @@ npcs:
     widescan: true
 
   17809415:
-    script: blank
+    script: pirate_1
     at:     [-16.922, -7.399, -28.715, 242]
     render:
       look:

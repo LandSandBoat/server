@@ -5,27 +5,25 @@
 ---@type TNpcEntity
 local entity = {}
 
-local pathNodes =
+local stops =
 {
-    { x = 17.314, y = -8.000, z = -110.064, wait = 5000 },
-    { x = 13.323, z = -102.821, wait = 5000 },
-    { x = 17.314, z = -110.064, wait = 5000 },
-    { x = 12.576, z = -113.211, wait = 5000 },
-    { x = 17.314, z = -110.064, wait = 5000 },
-    { x = 13.323, z = -102.821, wait = 5000 },
-    { x = 17.388, z = -99.219, wait = 5000 },
-    { x = 15.511, z = -112.292, wait = 5000 },
-    { x = 13.605, z = -109.863, wait = 5000 },
-    { x = 15.511, z = -112.292, wait = 5000 },
-    { x = 13.605, z = -109.863, wait = 5000 },
-    { x = 17.388, z = -99.219, wait = 5000 },
-    { x = 13.323, z = -102.821, wait = 5000 },
+    { { x = 17.314, y = -8.000, z = -110.064, wait = 3100 } },
+    { { x = 12.576, y = -8.000, z = -113.211, wait = 4700 } },
+    { { x = 13.323, y = -8.000, z = -102.821, wait = 4700 } },
+    { { x = 17.388, y = -8.000, z = -99.219, wait = 3100 } },
+    {
+        { x = 15.511, y = -8.000, z = -112.292, wait = 4700 },
+        { x = 13.605, y = -8.000, z = -109.863, wait = 4700 },
+    },
 }
 
 entity.onSpawn = function(npc)
     npc:initNpcAi()
-    npc:setPos(xi.path.first(pathNodes))
-    npc:pathThrough(pathNodes, bit.bor(xi.path.flag.PATROL, xi.path.flag.RUN))
+    npcUtil.walkToRandomStop(npc, stops)
+end
+
+entity.onPathComplete = function(npc)
+    npcUtil.walkToRandomStop(npc, stops)
 end
 
 entity.onTrade = function(player, npc, trade)
