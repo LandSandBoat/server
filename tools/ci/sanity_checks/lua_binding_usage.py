@@ -160,6 +160,7 @@ def main():
     function_names.append("takeExit")
     function_names.append("walkAfter")
     function_names.append("getAssaultId")
+    function_names.append("readTrade")
 
     # root_dir needs a trailing slash (i.e. /root/dir/)
     for filename in glob.iglob("./scripts/" + "**/*.lua", recursive=True):

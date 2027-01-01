@@ -4,6 +4,7 @@ local registrations = require('scripts/globals/instance/entrance/registrations')
 
 local light = instances.light
 local door  = light.entrance.npc
+local types = xi.instance.entranceType
 
 describe('A party', function()
     ---@type CClientEntityPair
@@ -187,7 +188,9 @@ describe('An entrance', function()
     local before = {}
 
     local entrance
-    local event = light.entrance.event
+    local event       = light.entrance.event
+    local memberEvent = light.entrance.member
+    local messages    = { 'AREA_FULL' }
 
     -- Changes a table until the test is over.
     local function set(target, fields)
@@ -211,6 +214,11 @@ describe('An entrance', function()
         leader.actions:inviteToParty(member)
         member.actions:acceptPartyInvite()
         entrance = assert(xi.instance.entrance.find(leader.entities:get(door)))
+
+        local text = zones[light.entrance.zone].text
+        for _, name in ipairs(messages) do
+            set(text, { [name] = text[name] or text.NOTHING_OUT_OF_ORDINARY })
+        end
 
         change({ menuOption = 2 })
     end)
@@ -384,6 +392,87 @@ describe('An entrance', function()
             leader.events:update(event, bit.bor(800, bit.lshift(5, 16)))
             xi.test.world:tick(xi.tick.TIME)
             assert(leader:getInstance(), 'Not created')
+        end)
+    end)
+
+    describe('to an instance that a trade opens', function()
+        local ticket = xi.item.IMPERIAL_BRONZE_PIECE
+
+        before_each(function()
+            leader:addItem(ticket)
+            change(
+            {
+                readTrade = function(content, player, trade)
+                    if npcUtil.tradeHasExactly(trade, ticket) then
+                        return { difficulty = 3 }, { 7 }
+                    end
+                end,
+            })
+        end)
+
+        for name, entranceType in pairs({ menu = types.MENU, instant = types.INSTANT }) do
+            it(string.format('lets them in and takes the item: %s', name), function()
+                becomes({ type = entranceType })
+                leader.actions:tradeNpc(door, { ticket })
+                if entranceType == types.MENU then
+                    leader.events:update(event, 0)
+                end
+
+                xi.test.world:tick(xi.tick.TIME)
+                leader.events:finish(event, 4)
+                if entranceType == types.INSTANT then
+                    member.events:finish(memberEvent, 0)
+                end
+
+                assert(expectInside():getData().settings.difficulty == 3, 'Wrong settings')
+                leader.assert.no:hasItem(ticket)
+            end)
+        end
+
+        it('takes in a leader whose event ends before the run is created', function()
+            becomes({ type = types.INSTANT })
+            leader.actions:tradeNpc(door, { ticket })
+            leader.events:finish(event, 4)
+            xi.test.world:tick(xi.tick.TIME)
+            leader.events:finish(memberEvent, 0)
+            member.events:finish(memberEvent, 0)
+            expectInside()
+        end)
+
+        it('does not start over while the run is being created', function()
+            leader:addItem(ticket)
+            becomes({ type = types.INSTANT })
+            leader.actions:tradeNpc(door, { ticket })
+            leader.events:finish(event, 4)
+            leader.actions:tradeNpc(door, { ticket })
+            leader.events:expectNotInEvent()
+            leader.assert:hasItem(ticket)
+
+            -- Without this, the leader of the next test has this run, as they have the same id.
+            xi.test.world:tick(xi.tick.TIME)
+            leader.events:finish(memberEvent, 0)
+            member.events:finish(memberEvent, 0)
+            expectInside()
+        end)
+
+        it('forgets a leader who changes zones before the run is created', function()
+            becomes({ type = types.INSTANT })
+            leader.actions:tradeNpc(door, { ticket })
+            leader.events:finish(event, 4)
+            leader:gotoZone(xi.zone.NASHMAU)
+            xi.test.world:tick(xi.tick.TIME)
+            assert(not leader:getInstance() and not member:getInstance(), 'Someone has a run')
+        end)
+
+        it('gives the item back when the leader cancels', function()
+            leader.actions:tradeNpc(door, { ticket })
+            leader.events:finish(event, utils.EVENT_CANCELLED_OPTION)
+            leader.assert:hasItem(ticket)
+        end)
+
+        it('is not in the menu', function()
+            leader.entities:gotoAndTrigger(door)
+            leader.events:expectNotInEvent()
         end)
     end)
 

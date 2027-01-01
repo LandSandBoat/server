@@ -114,7 +114,7 @@ function InteractionGlobal.onTrigger(player, npc, fallbackFn)
 end
 
 function InteractionGlobal.onTrade(player, npc, trade, fallbackFn)
-    return InteractionGlobal.lookup:onTrade(player, npc, trade, fallbackFn)
+    return InteractionGlobal.lookup:onTrade(player, npc, trade, xi.instance.entrance.getHandler('onTrade', npc) or fallbackFn)
 end
 
 function InteractionGlobal.onMobDeath(mob, player, optParams, fallbackFn)

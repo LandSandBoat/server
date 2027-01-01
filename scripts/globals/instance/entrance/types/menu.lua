@@ -1,9 +1,9 @@
 -----------------------------------
 -- Instance entrance: menu
--- Used by assaults, Nyzul Isle, the battles of ToAU, WotG and SoA missions and quests, and Delve.
+-- Used by assaults, Nyzul Isle, the battles of ToAU, WotG and SoA missions and quests, Delve and Moblin Maze Mongers.
 --
 -- The leader picks an instance in the entrance event, which waits until the run is created. When the event ends, everyone goes in.
--- Until then the leader can back out, and nobody goes in.
+-- Until then the leader can back out, and nobody goes in. The items of a trade are gone by then.
 -- Most clients wait for the registration packet (0x0BF). Where the entrance has a readyParam, the client asks through event updates instead.
 -----------------------------------
 local registrations = require('scripts/globals/instance/entrance/registrations')
@@ -45,7 +45,7 @@ end
 ---@param entrance TInstanceEntrance
 ---@param answer integer
 local function sendAnswer(player, entrance, answer)
-    local params = getEventParams(player, entrance, selection.findOpen(player, entrance))
+    local params = getEventParams(player, entrance, selection.findOpen(player, entrance, false))
     params[8] = answer
 
     player:updateEvent(unpack(params))
@@ -132,13 +132,18 @@ return
         player:startEvent(entrance.events.leader, unpack(getEventParams(player, entrance, open)))
     end,
 
+    onTraded = function(player, registration, params)
+        player:getData().instanceRegistration = registration
+        player:startEvent(registration.entrance.events.leader, unpack(params))
+    end,
+
     onEventUpdate = function(player, csid, option, npc, entrance)
         if csid ~= entrance.events.leader then
             return
         end
 
         local current = player:getData().instanceRegistration
-        if current then
+        if current and current.state ~= state.PICKED then
             if entrance.readyParam then
                 sendAnswer(player, entrance, getAnswer(player, current))
             end
@@ -146,9 +151,10 @@ return
             return
         end
 
-        -- The picked option starts at bit 18.
-        local registration, problem
-        local content = selection.pick(player, entrance, bit.band(bit.rshift(option, 18), 0xF), option)
+        -- After a trade, the instance is already known. Otherwise the picked option starts at bit 18.
+        local registration = current
+        local problem
+        local content = not current and selection.pick(player, entrance, bit.band(bit.rshift(option, 18), 0xF), option)
         if content then
             registration, problem = registrations.new(player, entrance, content, option, {})
         end

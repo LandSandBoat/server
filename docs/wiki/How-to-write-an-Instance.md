@@ -92,6 +92,7 @@ An instance names the NPC that leads to it. A script of that NPC does not run, s
 | `events` | The event of the `leader`, and the one of the `others` |
 | `destination` | The position of the zone in the client's messages, from 0. Without it, 0 |
 | `closed` | The message for a leader who can not enter any of its instances. Without it, `NOTHING_HAPPENS` of that zone |
+| `type` | How the party gets in: `MENU` or `INSTANT` of `xi.instance.entranceType`. Without it, `MENU` |
 
 Several instances can name the same NPC. One of them describes it, and the others need only `zone` and `npc`. The client then has a menu, and each instance says which option it is:
 
@@ -117,16 +118,28 @@ Everyone in the party has to be allowed in. `needs` covers the plain cases:
 
 For anything else, the script or the class has `canJoin(player)` for each player, and `canRegister(player)` for the leader. Without `needs` or `canJoin`, nobody gets in.
 
-### How the party gets in
+With `readTrade`, only a trade opens the instance. It returns the settings of the run when the items are right, and nil otherwise. The NPC keeps the items that `npcUtil.tradeHasExactly` confirms. For items the player keeps, look at them with `trade:getItem()` instead.
 
-The leader picks an instance, and the event waits until the run is created. The zone of the NPC needs some messages in `IDs.lua` for this. The log says which one is missing.
+```lua
+function content:readTrade(player, trade)
+    if npcUtil.tradeHasExactly(trade, xi.item.LEGION_PASS) then
+        return {}
+    end
+end
+```
 
-Two fields are only for some clients:
+### Types of entrances
+
+The type depends on the client's event, so look at what the entrance does on retail. Each type needs some messages in `IDs.lua` of the zone with the NPC. The log says which one is missing.
+
+**MENU.** The leader picks an instance, and the event waits until the run is created. Assaults use this. Two fields are only for some clients:
 
 | Field of `entrance` | What it is |
 |---|---|
 | `enterOption` | The option that the leader's event ends with when the party goes in. Without it, 4 |
 | `readyParam` | For a client that asks for the result through event updates: the last parameter of the update that lets the party in. A client that waits for the registration packet (0x0BF) does not need it |
+
+**INSTANT.** A trade opens it, and the party goes in at once. Every instance of this entrance needs `readTrade`. Legion uses this.
 
 ### Leaving
 

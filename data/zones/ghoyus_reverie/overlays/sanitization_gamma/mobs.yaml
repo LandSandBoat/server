@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../../schemas/mobs.schema.json
+
+templates:
+
+  Lair_Lizard:
+    id:         7760
+    species:    hill_lizard
+    type:       [battlefield]
+    skill_list: lizard
+    attributes:
+      combat:
+        skill: hand_to_hand
+      render:
+        look:
+          type:  standard
+          model: 328
+        entity_flags: 133
+      behaviors:
+        aggressive:     true
+        links:          true
+        true_detection: true
+
+  Maze_Lurker:
+    id:      7766
+    species: unclassified
+    type:    [battlefield]
+    attributes:
+      combat:
+        skill: hand_to_hand
+      render:
+        look:
+          type:  standard
+          model: 0
+        entity_flags: 3
+      behaviors:
+        aggressive:     true
+        links:          true
+        true_detection: true
+
+# Capture needed
+spawns:
+
+  20881409:
+    template: Maze_Lurker
+    at:       [-355.000, 0.000, -400.000]
+    level:    [99, 99]
+
+  20881410:
+    template: Maze_Lurker
+    at:       [-352.000, 0.000, -400.000]
+    level:    [99, 99]
+
+  20881411:
+    template: Lair_Lizard
+    at:       [-315.000, 0.000, -400.000]
+    level:    [99, 99]
+
+  20881412:
+    template: Lair_Lizard
+    at:       [-312.000, 0.000, -400.000]
+    level:    [99, 99]

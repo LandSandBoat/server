@@ -100,7 +100,9 @@ describe('Instance classes', function()
     end)
 
     it('report what is wrong with an entrance', function()
+        local types  = xi.instance.entranceType
         local plain  = { name = 'plain', menuOption = 0, clientId = 0, parent = Instance }
+        local traded = { name = 'traded', menuOption = 0, clientId = 0, parent = Instance, readTrade = print }
         local second = { name = 'second', menuOption = 2, clientId = 0, parent = Instance }
         local battle = { name = 'battle', menuOption = 0, clientId = 0, parent = InstanceCrystalWar }
 
@@ -113,10 +115,14 @@ describe('Instance classes', function()
             return (pcall(xi.instance.entrance.check, entrance))
         end
 
+        assert(checks({ plain, traded, traded }), 'Trades need no option')
+        assert(checks({ traded, second }), 'Trades mix with a menu')
+        assert(checks({ traded }, { type = types.INSTANT }), 'A trade opens it')
         assert(not checks({ plain, plain }), 'Which one is it')
         assert(not checks({ battle, battle }), 'Which one is it, in one class')
         assert(not checks({ plain, second }), 'It would be picked for every option')
         assert(not checks({ second, second }), 'The same option twice')
+        assert(not checks({ plain }, { type = types.INSTANT }), 'Nothing opens it')
         assert(not checks({ plain }, { events = { leader = 1 } }), 'No event for the others')
     end)
 

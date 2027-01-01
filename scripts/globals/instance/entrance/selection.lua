@@ -6,12 +6,13 @@ require('scripts/globals/instance/base')
 -----------------------------------
 local selection = {}
 
--- The instances this leader can enter, or the key item they lack.
+-- The instances this leader can enter, or the key item they lack. A trade only opens those with readTrade, and the menu only the others.
 ---@param player CBaseEntity
 ---@param entrance TInstanceEntrance
+---@param isTrade boolean
 ---@return TInstance[] open
 ---@return xi.keyItem? missingKeyItem
-selection.findOpen = function(player, entrance)
+selection.findOpen = function(player, entrance, isTrade)
     local open = {}
     local missingKeyItem
 
@@ -19,6 +20,7 @@ selection.findOpen = function(player, entrance)
     for _, content in ipairs(entrance.instances) do
         if
             not content.isBroken and
+            (content.readTrade ~= nil) == isTrade and
             content:admits(player, true)
         then
             local isAllowed, keyItem = content:allows('canRegister', player)
@@ -41,7 +43,7 @@ end
 ---@return TInstance?
 selection.pick = function(player, entrance, menuOption, option)
     -- Clients answer with an id or with a menu option. Without either, there is only one instance.
-    for _, content in ipairs(selection.findOpen(player, entrance)) do
+    for _, content in ipairs(selection.findOpen(player, entrance, false)) do
         if content.clientId > 0 then
             if content.clientId == bit.band(option, 0xFFF) then
                 return content

@@ -14,7 +14,7 @@ local registrations = {}
 
 registrations.state =
 {
-    PICKED   = 1, -- The run was not asked for yet
+    PICKED   = 1, -- A trade opened it, and the entrance event is playing
     CREATING = 2, -- The server creates the run
     ENTERING = 3, -- The run exists, or that failed. The events that take everyone in are playing
 }
@@ -110,7 +110,10 @@ registrations.create = function(player, registration)
     end
 
     registration.members = members
-    if not registration.content:allows('prepare', player, registration) then
+    if
+        not registration.content:allows('prepare', player, registration) or
+        (registration.isTraded and not player:confirmTrade())
+    then
         return false
     end
 
@@ -163,6 +166,51 @@ registrations.assign = function(player, registration, instance, onTimeout)
             end)
         end
     end
+end
+
+-- Sends a player in when their event ends. When there is no run yet, they get the event of the others later.
+---@param player CBaseEntity
+registrations.enter = function(player)
+    local registration = player:getData().instanceRegistration
+    if not registration then
+        return
+    end
+
+    if registration.state == registrations.state.ENTERING then
+        player:getData().instanceRegistration = nil
+        player:enterInstance()
+    else
+        registration.isAtDoor = false
+    end
+end
+
+-- Plays the event that takes each player in. A leader who is still in the entrance event goes in with that one.
+---@param player CBaseEntity
+---@param registration TInstanceRegistration
+---@param instance CInstance?
+---@param params integer[] Parameters of the event
+registrations.takeIn = function(player, registration, instance, params)
+    if not instance then
+        player:getData().instanceRegistration = nil
+        player:messageSpecial(zones[player:getZoneID()].text.AREA_FULL)
+        return
+    end
+
+    local isAtDoor = registration.isAtDoor and player:isInEvent()
+
+    registrations.assign(player, registration, instance, registrations.enter)
+
+    -- After an error, everyone still goes in.
+    local isFine, problem = pcall(registration.content.run, registration.content, 'onConfirmed', instance, player)
+
+    registrations.forEachMember(player, registration, function(member)
+        if member:getID() ~= player:getID() or not isAtDoor then
+            member:release()
+            member:startEvent(registration.entrance.events.others, unpack(params))
+        end
+    end)
+
+    assert(isFine, problem)
 end
 
 return registrations
