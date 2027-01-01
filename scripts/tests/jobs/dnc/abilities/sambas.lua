@@ -39,4 +39,17 @@ describe('Sambas', function()
             )
         end
     end)
+
+    it('can be used without TP under Trance', function()
+        for _, case in ipairs(cases) do
+            player:delStatusEffect(case.effect)
+            player:resetRecasts()
+            player:setTP(0)
+            player:addStatusEffect(xi.effect.TRANCE, { power = 1, duration = 60, origin = player })
+            player.actions:useAbility(player, case.ability)
+            xi.test.world:tickEntity(player)
+
+            assert(player:hasStatusEffect(case.effect), string.format('%s was refused under Trance', case.name))
+        end
+    end)
 end)
