@@ -25,6 +25,7 @@
 #include "ai/states/ability_state.h"
 #include "ai/states/weaponskill_state.h"
 #include "common/utils.h"
+#include "common/xirand.h"
 #include "data/enums/automaton_frame.h"
 #include "data/enums/automaton_head.h"
 #include "data/enums/weapon_sub_skill.h"
@@ -33,15 +34,20 @@
 #include "lua/luautils.h"
 #include "mob_spell_container.h"
 #include "mobskill.h"
+#include "navmesh/navmesh.h"
 #include "recast_container.h"
 #include "status_effect_container.h"
 #include "utils/battleutils.h"
 #include "utils/dataset_loader.h"
 #include "utils/itemutils.h"
 #include "utils/puppetutils.h"
+#include "zone.h"
 
 #include <algorithm>
+#include <cmath>
 #include <filesystem>
+#include <limits>
+#include <numbers>
 #include <utility>
 #include <vector>
 
@@ -50,10 +56,6 @@ CAutomatonController::CAutomatonController(CAutomatonEntity* PPet)
 , PAutomaton(PPet)
 {
     setCooldowns();
-    if (shouldStandBack())
-    {
-        PAutomaton->m_Behavior |= xi::Behavior::Standback;
-    }
 }
 
 void CAutomatonController::setCooldowns()
@@ -125,32 +127,17 @@ void CAutomatonController::setMagicCooldowns()
     m_statusCooldown    = categoryCooldown("statusRemoval");
 }
 
-// Determines standback behavior for the Automaton.
-// Type 2 animators override all behavior, Valor Edge frame will always enter melee, followed
-// by ranged head types defaulting to ranged behavior.
-auto CAutomatonController::shouldStandBack() const -> bool
+auto CAutomatonController::hasTypeTwoAnimator() const -> bool
 {
     const CBattleEntity* PMaster = PAutomaton->PMaster;
-
-    if (PMaster)
-    {
-        const auto* animator = dynamic_cast<CItemWeapon*>(PMaster->m_Weapons[SLOT_AMMO]);
-
-        if (animator && animator->getSubSkillType() == std::to_underlying(xi::WeaponSubSkill::AnimatorIi))
-        {
-            return true;
-        }
-    }
-    else if (PAutomaton->frame() == xi::AutomatonFrame::Valoredge)
+    if (!PMaster)
     {
         return false;
     }
-    else if (PAutomaton->head() >= xi::AutomatonHead::Sharpshot)
-    {
-        return true;
-    }
 
-    return false;
+    const auto* PAnimator = dynamic_cast<CItemWeapon*>(PMaster->m_Weapons[SLOT_RANGED]);
+
+    return PAnimator && PAnimator->getSubSkillType() == std::to_underlying(xi::WeaponSubSkill::AnimatorIi);
 }
 
 auto CAutomatonController::GetCurrentManeuvers() const -> CurrentManeuvers
@@ -223,15 +210,144 @@ auto CAutomatonController::DoCombatTick(timer::time_point tick) -> Task<void>
 
 void CAutomatonController::Move()
 {
+    if (m_Tick <= m_LastCastEndTime + CastRecoveryTime)
+    {
+        return;
+    }
+
     auto* PTarget = target().resolve<CBattleEntity>();
 
-    if ((shouldStandBack() && !isWithinDistance(PAutomaton->loc.p, PTarget->loc.p, 15.0f)) ||
-        (PAutomaton->health.mp < 8 && PAutomaton->health.maxmp > 8))
+    if (PTarget && hasTypeTwoAnimator())
+    {
+        MoveToRing(PTarget);
+        return;
+    }
+
+    const bool isMeleeBuild = PAutomaton->frame() == xi::AutomatonFrame::Valoredge || PAutomaton->head() < xi::AutomatonHead::Sharpshot;
+    const bool isOutOfMP    = PAutomaton->health.mp < 8 && PAutomaton->health.maxmp > 8;
+    const bool isSilenced   = PAutomaton->health.maxmp > 8 && PAutomaton->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::Silence, xi::StatusEffect::Mute });
+    const bool isOutOfRange = PTarget && !isWithinDistance(PAutomaton->loc.p, PTarget->loc.p, 21.0f);
+
+    if (isMeleeBuild || isOutOfMP || isSilenced || isOutOfRange)
     {
         PAutomaton->m_Behavior &= ~xi::Behavior::Standback;
     }
+    else if (!PAutomaton->PAI->PathFind->IsFollowingPath())
+    {
+        PAutomaton->m_Behavior |= xi::Behavior::Standback;
+    }
 
     CPetController::Move();
+}
+
+// Runs in short straight legs of random direction and length until it stands on the ring.
+// After too many legs it stays put until it casts or the target moves.
+void CAutomatonController::MoveToRing(CBattleEntity* PTarget)
+{
+    if (!PAutomaton->PAI->CanFollowPath())
+    {
+        return;
+    }
+
+    if (!isWithinDistance(m_ringTargetPosition, PTarget->loc.p, 1.0f))
+    {
+        m_ringTargetPosition = PTarget->loc.p;
+        m_ringLegs           = 0;
+    }
+
+    const auto& PPathFind       = PAutomaton->PAI->PathFind;
+    const float currentDistance = distance(PAutomaton->loc.p, PTarget->loc.p);
+    const bool  canSeeTarget    = CanSeeTargetCached();
+    const bool  isOnRing        = canSeeTarget && currentDistance >= RingMinDistance && currentDistance <= RingMaxDistance;
+    const bool  isTargeted      = PTarget->battleTarget() == PAutomaton;
+
+    if (isOnRing || isTargeted || PAutomaton->GetSpeed() == 0)
+    {
+        m_ringLegs = 0;
+        PPathFind->Clear();
+        FaceTarget();
+        return;
+    }
+
+    if (currentDistance > RingMaxDistance || !canSeeTarget)
+    {
+        if (!m_isApproachingRing || !PPathFind->IsFollowingPath() || !isWithinDistance(PPathFind->GetDestination(), PTarget->loc.p, 2.0f))
+        {
+            PPathFind->PathInRange(PTarget->loc.p, 2.0f, PATHFLAG_RUN);
+            m_isApproachingRing = true;
+        }
+
+        // Never step past the ring while the target is in sight.
+        const float stepCap = [&]() -> float
+        {
+            if (canSeeTarget)
+            {
+                return currentDistance - RingInwardStop;
+            }
+
+            return std::numeric_limits<float>::max();
+        }();
+
+        PPathFind->FollowPath(m_Tick, stepCap);
+        return;
+    }
+
+    if (m_isApproachingRing || !PPathFind->IsFollowingPath())
+    {
+        PPathFind->Clear();
+        m_isApproachingRing = false;
+
+        if (m_ringLegs >= RingMaxLegs)
+        {
+            FaceTarget();
+            return;
+        }
+
+        ++m_ringLegs;
+
+        if (!StartRingLeg(PTarget))
+        {
+            FaceTarget();
+            return;
+        }
+    }
+
+    PPathFind->FollowPath(m_Tick);
+}
+
+auto CAutomatonController::StartRingLeg(CBattleEntity* PTarget) -> bool
+{
+    const position_t start      = PAutomaton->loc.p;
+    const float      heading    = xirand::GetRandomNumber(0.0f, 2.0f * std::numbers::pi_v<float>);
+    const float      directionX = std::cos(heading);
+    const float      directionZ = std::sin(heading);
+    const float      offsetX    = start.x - PTarget->loc.p.x;
+    const float      offsetZ    = start.z - PTarget->loc.p.z;
+
+    // Distance along the heading at which the leg crosses the ring.
+    const float along      = offsetX * directionX + offsetZ * directionZ;
+    const float toRing     = std::sqrt(along * along + RingOutwardStop * RingOutwardStop - offsetX * offsetX - offsetZ * offsetZ) - along;
+    const float legLength  = std::min(toRing, xirand::GetRandomNumber(0.0f, RingMaxLegLength));
+    const auto& PPathFind  = PAutomaton->PAI->PathFind;
+    position_t  legEnd     = start;
+    position_t  surfaceEnd = start;
+
+    legEnd.x += directionX * legLength;
+    legEnd.z += directionZ * legLength;
+
+    // The leg ends early where the walkable ground does.
+    if (PAutomaton->loc.zone->navMesh()->moveAlongSurface(start, legEnd, surfaceEnd))
+    {
+        legEnd = surfaceEnd;
+    }
+    else if (!PPathFind->ValidPosition(legEnd) || !PAutomaton->CanSeeTarget(legEnd))
+    {
+        return false;
+    }
+
+    return !isWithinDistance(start, legEnd, RingMinLegLength) &&
+           PTarget->CanSeeTarget(legEnd) &&
+           PPathFind->PathTo(legEnd, PATHFLAG_RUN);
 }
 
 auto CAutomatonController::TryAction() -> bool
@@ -580,11 +696,15 @@ inline auto resistanceComparator(const std::pair<xi::Spell, int16>& firstElem, c
 auto CAutomatonController::Disengage() -> bool
 {
     setTarget(nullptr);
-    if (shouldStandBack())
-    {
-        PAutomaton->m_Behavior |= xi::Behavior::Standback;
-    }
     return CMobController::Disengage();
+}
+
+void CAutomatonController::OnCastStopped(CMagicState& state, action_t& action)
+{
+    CPetController::OnCastStopped(state, action);
+
+    m_LastCastEndTime = m_Tick;
+    m_ringLegs        = 0;
 }
 
 auto CAutomatonController::CanCastSpells(const IgnoreRecastsAndCosts ignoreRecastsAndCosts) -> bool
