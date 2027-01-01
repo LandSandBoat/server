@@ -1563,6 +1563,8 @@ templates:
       combat:
         skill: polearm
       jobs: [drg, rdm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:   equipped
@@ -2494,7 +2496,7 @@ templates:
         skill: polearm
       jobs: [blm, blu]
       resists:
-        immune_status: [gravity, bind, silence, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, paralyze, blind]
       render:
         look:
           type:  equipped

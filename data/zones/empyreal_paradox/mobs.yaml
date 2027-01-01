@@ -83,7 +83,7 @@ templates:
         skill: sword
       jobs: [rdm, rdm]
       resists:
-        immune_status: [gravity, bind, silence, paralyze, slow, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep]
         rank_element:
           fire:    3
           ice:     3
@@ -129,6 +129,8 @@ templates:
       combat:
         skill: sword
       jobs: [pld, pld]
+      resists:
+        immune_status: [terror, petrify]
       render:
         look:
           type:  standard
@@ -192,7 +194,7 @@ templates:
         delay: 290
       jobs: [pld, pld]
       resists:
-        immune_status: [bind, stun, silence, light_sleep, dark_sleep]
+        immune_status: [bind, stun, silence, light_sleep, dark_sleep, petrify]
         dmg_physical:
           slashing: -1000
           piercing: -1000

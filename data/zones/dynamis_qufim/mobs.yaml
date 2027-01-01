@@ -75,6 +75,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, war]
+      resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -193,7 +195,7 @@ templates:
         skill: club
       jobs: [whm, whm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, elegy, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -231,7 +233,7 @@ templates:
         skill: club
       jobs: [whm, whm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, slow, light_sleep, dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000

@@ -94,6 +94,8 @@ templates:
       combat:
         skill: great_axe
       jobs: [war, rdm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -166,7 +168,7 @@ templates:
         delay: 200
       jobs: [thf, thf]
       resists:
-        immune_status: [gravity, bind, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, poison, light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  standard
@@ -202,7 +204,7 @@ templates:
         skill: dagger
       jobs: [thf, thf]
       resists:
-        immune_status: [gravity, bind, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, poison, light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  standard
@@ -258,6 +260,8 @@ templates:
         skill: axe
         delay: 220
       jobs: [blm, blm]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard
@@ -568,7 +572,7 @@ templates:
         skill: great_sword
       jobs: [drk, blm]
       resists:
-        immune_status: [gravity, bind, silence, paralyze, blind, slow, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, blind, slow, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

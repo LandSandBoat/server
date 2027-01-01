@@ -657,6 +657,8 @@ templates:
         skill: scythe
         delay: 290
       jobs: [smn, smn]
+      resists:
+        immune_status: [silence, blind, dark_sleep, petrify]
       render:
         look:
           type:  standard

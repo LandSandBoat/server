@@ -1239,6 +1239,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [bind, paralyze, blind, poison, elegy, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1649,6 +1651,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  standard
@@ -1812,6 +1816,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:   equipped
@@ -1975,6 +1981,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:   equipped
@@ -3480,6 +3488,8 @@ templates:
       combat:
         skill: axe
       jobs: [brd, brd]
+      resists:
+        immune_status: [stun, paralyze, dark_sleep]
       render:
         look:
           type:  standard
@@ -4147,6 +4157,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:   equipped
@@ -4173,6 +4185,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:   equipped

@@ -10,7 +10,7 @@ templates:
       combat:
         skill: staff
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -84,6 +84,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -127,6 +128,7 @@ templates:
         skill: dagger
       jobs: [blm, blm]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -166,6 +168,7 @@ templates:
       combat:
         skill: great_axe
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -206,6 +209,7 @@ templates:
         skill: axe
       jobs: [rng, rng]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -247,6 +251,7 @@ templates:
         skill: club
       jobs: [whm, whm]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -332,6 +337,7 @@ templates:
         delay: 240
       jobs: [mnk, mnk]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -373,6 +379,7 @@ templates:
         skill: katana
       jobs: [nin, nin]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -413,6 +420,7 @@ templates:
         skill: axe
       jobs: [rng, rng]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -473,6 +481,7 @@ templates:
         skill: sword
       jobs: [pld, pld]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -515,6 +524,7 @@ templates:
         skill: scythe
       jobs: [drk, drk]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -558,6 +568,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
+        immune_status: [gravity, bind, silence, paralyze, blind, slow, poison]
         rank_element:
           fire:  -2
           earth: -1
@@ -600,6 +611,7 @@ templates:
         skill: polearm
       jobs: [drg, drg]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -646,6 +658,7 @@ templates:
         skill: staff
       jobs: [blm, blm]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -689,6 +702,7 @@ templates:
         skill: axe
       jobs: [bst, bst]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -731,6 +745,7 @@ templates:
         skill: great_katana
       jobs: [sam, sam]
       resists:
+        immune_status: [bind, silence, dark_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -784,7 +799,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, elegy, light_sleep, dark_sleep]
         rank_element:
           fire:    1
           ice:     1
@@ -3540,6 +3555,7 @@ templates:
         skill: great_sword
       jobs: [pld, pld]
       resists:
+        immune_status: [elegy]
         rank_element:
           fire:  -2
           earth: -1
@@ -3735,7 +3751,7 @@ templates:
         skill: staff
       jobs: [blm, blm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -3886,7 +3902,7 @@ templates:
         skill: staff
       jobs: [blm, rdm]
       resists:
-        immune_status: [elegy, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

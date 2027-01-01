@@ -393,6 +393,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -512,6 +514,8 @@ templates:
       combat:
         skill: great_sword
       jobs: [drk, drk]
+      resists:
+        immune_status: [terror, plague]
       render:
         look:
           type:  standard
@@ -612,6 +616,8 @@ templates:
         skill: great_sword
         delay: 180
       jobs: [drk, drk]
+      resists:
+        immune_status: [terror, plague]
       render:
         look:
           type:  standard

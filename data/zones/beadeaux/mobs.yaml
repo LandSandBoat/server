@@ -957,6 +957,7 @@ templates:
         delay: 265
       jobs: [blm, blm]
       resists:
+        immune_status: [terror, plague]
         rank_element:
           fire:     2
           thunder: -1
@@ -1063,6 +1064,7 @@ templates:
         delay: 265
       jobs: [pld, pld]
       resists:
+        immune_status: [terror, plague]
         rank_element:
           fire:     2
           thunder: -1

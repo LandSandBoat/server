@@ -11,6 +11,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [gravity, bind, stun, silence, dark_sleep, petrify]
       render:
         look:
           type:  standard

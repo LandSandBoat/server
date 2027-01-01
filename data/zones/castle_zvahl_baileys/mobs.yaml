@@ -443,6 +443,8 @@ templates:
       combat:
         skill: sword
       jobs: [blm, war]
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -552,6 +554,8 @@ templates:
       combat:
         skill: club
       jobs: [drk, war]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

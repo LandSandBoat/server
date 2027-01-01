@@ -1290,6 +1290,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [gravity, bind, silence, blind, slow, poison]
       render:
         look:
           type:  standard
@@ -1332,6 +1334,8 @@ templates:
       combat:
         skill: sword
         delay: 265
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard

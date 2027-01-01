@@ -169,6 +169,8 @@ templates:
       combat:
         skill: sword
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -1172,6 +1174,8 @@ templates:
         delay:    200
         dmg_mult: 125
       jobs: [whm, brd]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

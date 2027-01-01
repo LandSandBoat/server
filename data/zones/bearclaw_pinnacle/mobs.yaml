@@ -101,6 +101,7 @@ templates:
         delay: 210
       jobs: [whm, pld]
       resists:
+        immune_status: [poison]
         dmg_physical:
           blunt: 5000
           h2h:   2500
@@ -170,8 +171,6 @@ templates:
     attributes:
       combat:
         skill: scythe
-      resists:
-        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard

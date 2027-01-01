@@ -1101,6 +1101,8 @@ templates:
       combat:
         skill: sword
       jobs: [thf, war]
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, plague]
       render:
         look:
           type:  standard

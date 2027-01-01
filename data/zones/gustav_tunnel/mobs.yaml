@@ -109,6 +109,8 @@ templates:
     attributes:
       combat:
         skill: great_axe
+      resists:
+        immune_status: [terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1150,7 +1152,7 @@ templates:
         skill: great_axe
       jobs: [pld, pld]
       resists:
-        immune_status: [stun, light_sleep, dark_sleep]
+        immune_status: [stun, light_sleep]
       render:
         look:
           type:  standard

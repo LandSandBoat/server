@@ -66,7 +66,7 @@ templates:
         skill: great_sword
       jobs: [blm, whm]
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, light_sleep]
         rank_element:
           fire:  -2
           earth: -1
@@ -915,6 +915,8 @@ templates:
       combat:
         skill: great_katana
       jobs: [blm, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1350,6 +1352,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

@@ -1104,6 +1104,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard
@@ -1138,6 +1140,8 @@ templates:
     id:      1470
     species: tarutaru
     attributes:
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:   equipped
@@ -1622,6 +1626,8 @@ templates:
       combat:
         skill: club
       jobs: [whm, whm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard
@@ -2504,6 +2510,8 @@ templates:
         skill: great_axe
         delay: 360
       jobs: [mnk, smn]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -2528,6 +2536,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

@@ -145,7 +145,7 @@ templates:
         delay: 190
       jobs: [war, rdm]
       resists:
-        immune_status: [bind, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, silence, petrify]
       render:
         look:
           type:  standard

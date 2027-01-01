@@ -121,6 +121,8 @@ templates:
     species:    humes
     skill_list: humanoid_hume
     attributes:
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type: equipped
@@ -140,6 +142,8 @@ templates:
       combat:
         skill: katana
       jobs: [nin, nin]
+      resists:
+        immune_status: [poison, dark_sleep, petrify]
       render:
         look:
           type:  misc
@@ -406,6 +410,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, blm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -607,6 +613,8 @@ templates:
       combat:
         skill: dagger
       jobs: [nin, nin]
+      resists:
+        immune_status: [poison, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  misc
@@ -731,6 +739,8 @@ templates:
       combat:
         skill: dagger
       jobs: [nin, nin]
+      resists:
+        immune_status: [poison, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  misc

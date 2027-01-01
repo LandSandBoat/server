@@ -1068,6 +1068,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1290,6 +1292,8 @@ templates:
         skill: scythe
         delay: 360
       jobs: [war, blm]
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard

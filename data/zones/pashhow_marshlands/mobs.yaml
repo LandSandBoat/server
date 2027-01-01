@@ -2209,6 +2209,8 @@ templates:
         skill: scythe
         delay: 200
       jobs: [thf, drk]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -2272,8 +2274,6 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
-      resists:
-        immune_status: [poison]
       render:
         look:
           type:  standard

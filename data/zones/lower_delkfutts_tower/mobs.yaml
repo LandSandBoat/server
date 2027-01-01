@@ -122,6 +122,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  standard

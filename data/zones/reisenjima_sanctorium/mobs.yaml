@@ -10,6 +10,8 @@ templates:
       combat:
         skill: sword
       jobs: [drk, blm]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

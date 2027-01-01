@@ -36,6 +36,8 @@ templates:
       combat:
         skill: scythe
       jobs: [drk, war]
+      resists:
+        immune_status: [gravity, bind, silence, blind, dark_sleep]
       render:
         look:
           type:  standard
@@ -1049,6 +1051,8 @@ templates:
       combat:
         skill: axe
       jobs: [cor, cor]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  automaton
@@ -1205,6 +1209,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [silence, light_sleep, petrify, plague]
       render:
         look:
           type:  automaton
@@ -1345,7 +1351,7 @@ templates:
         skill: axe
       jobs: [blm, rdm]
       resists:
-        immune_status: [silence, slow, elegy]
+        immune_status: [silence, slow, elegy, gravity, blind, light_sleep, dark_sleep, terror, petrify, plague]
         rank_element:
           fire:     2
           ice:      4
@@ -1491,6 +1497,8 @@ templates:
       combat:
         skill: axe
       jobs: [sam, sam]
+      resists:
+        immune_status: [gravity, slow, dark_sleep, petrify]
       render:
         look:
           type:  automaton
@@ -1532,6 +1540,8 @@ templates:
       combat:
         skill: axe
       jobs: [drk, drk]
+      resists:
+        immune_status: [light_sleep, dark_sleep, petrify, plague]
       render:
         look:
           type:  automaton
@@ -1661,6 +1671,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -2091,7 +2103,7 @@ templates:
         skill: scythe
         delay: 320
       resists:
-        immune_status: [slow, elegy]
+        immune_status: [slow, elegy, gravity, light_sleep, dark_sleep, terror, petrify, plague]
         rank_status:
           paralyze:   5
           bind:       5
@@ -2306,6 +2318,7 @@ templates:
         skill: scythe
       jobs: [blm, blm]
       resists:
+        immune_status: [petrify]
         dmg_physical:
           piercing: 2500
       render:

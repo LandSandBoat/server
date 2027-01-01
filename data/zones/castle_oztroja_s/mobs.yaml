@@ -1311,6 +1311,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [poison, dark_sleep]
       render:
         look:
           type:  standard

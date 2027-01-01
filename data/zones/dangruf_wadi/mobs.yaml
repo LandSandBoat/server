@@ -41,6 +41,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard

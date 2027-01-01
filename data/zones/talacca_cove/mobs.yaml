@@ -15,6 +15,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard
@@ -61,6 +63,8 @@ templates:
       combat:
         skill: dagger
       jobs: [nin, nin]
+      resists:
+        immune_status: [light_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -86,6 +90,8 @@ templates:
       combat:
         skill: dagger
       jobs: [nin, nin]
+      resists:
+        immune_status: [light_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -373,6 +379,8 @@ templates:
         skill: axe
         delay: 240
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [light_sleep]
       render:
         look:
           type:  automaton

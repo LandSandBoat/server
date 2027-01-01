@@ -36,7 +36,6 @@ local armouryCratePositions =
 }
 
 entity.onMobInitialize = function(mob)
-    mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.DARK_SLEEP)
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 150)
     mob:setMod(xi.mod.REGAIN, 100)

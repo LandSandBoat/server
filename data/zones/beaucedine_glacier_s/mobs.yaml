@@ -722,6 +722,8 @@ templates:
     attributes:
       combat:
         delay: 0
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -2404,6 +2406,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      resists:
+        immune_status: [gravity, bind, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard
@@ -2739,7 +2743,7 @@ templates:
         skill: great_axe
       jobs: [rdm, war]
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, light_sleep, dark_sleep, paralyze, petrify]
       render:
         look:
           type:  standard

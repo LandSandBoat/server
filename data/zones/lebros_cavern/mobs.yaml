@@ -45,7 +45,7 @@ templates:
       combat:
         delay: 0
       resists:
-        immune_status: [gravity, bind, paralyze, blind, slow, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, paralyze, blind, slow, poison, light_sleep, dark_sleep, silence, petrify]
       render:
         look:
           type:  standard
@@ -304,6 +304,8 @@ templates:
         skill: axe
         delay: 230
       jobs: [rng, rng]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  automaton
@@ -526,6 +528,8 @@ templates:
       combat:
         skill: scythe
         delay: 265
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

@@ -978,7 +978,7 @@ templates:
         delay: 190
       jobs: [drk, war]
       resists:
-        immune_status: [bind, light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1649,6 +1649,7 @@ templates:
         skill: club
       jobs: [whm, brd]
       resists:
+        immune_status: [terror]
         rank_element:
           ice: -3
         rank_status:

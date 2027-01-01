@@ -240,6 +240,8 @@ templates:
       combat:
         skill: dagger
       jobs: [blm, thf]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -979,6 +981,7 @@ templates:
         skill: axe
       jobs: [bst, bst]
       resists:
+        immune_status: [bind, dark_sleep]
         rank_element:
           fire:    -3
           ice:     -2
@@ -2419,6 +2422,8 @@ templates:
     attributes:
       combat:
         skill: sword
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -2517,6 +2522,8 @@ templates:
       combat:
         skill: club
       jobs: [blm, blm]
+      resists:
+        immune_status: [gravity, bind, silence, dark_sleep]
       render:
         look:
           type:  standard

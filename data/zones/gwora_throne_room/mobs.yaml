@@ -286,6 +286,8 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
+      resists:
+        immune_status: [elegy]
       render:
         look:
           type:  standard

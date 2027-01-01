@@ -77,7 +77,7 @@ templates:
         delay: 360
       jobs: [mnk, mnk]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -1715,7 +1715,7 @@ templates:
         skill: axe
       jobs: [blm, rdm]
       resists:
-        immune_status: [silence, slow, elegy]
+        immune_status: [slow]
         rank_element:
           fire:     2
           ice:      4

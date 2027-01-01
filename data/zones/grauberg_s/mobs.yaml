@@ -1693,6 +1693,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [stun, poison]
       render:
         look:
           type:  standard
@@ -1758,6 +1760,8 @@ templates:
       combat:
         skill: sword
         delay: 265
+      resists:
+        immune_status: [stun, silence, dark_sleep]
       render:
         look:
           type:  standard
@@ -2804,6 +2808,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [slow]
       render:
         look:
           type:  standard
@@ -3592,6 +3598,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [slow, poison]
       render:
         look:
           type:  standard

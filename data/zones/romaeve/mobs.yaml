@@ -478,6 +478,8 @@ templates:
       combat:
         skill: club
         delay: 320
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard

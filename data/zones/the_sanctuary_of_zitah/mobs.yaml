@@ -1216,6 +1216,8 @@ templates:
       combat:
         skill: staff
         delay: 320
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror]
       render:
         look:
           type:  standard

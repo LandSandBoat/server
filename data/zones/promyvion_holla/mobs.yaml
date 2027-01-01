@@ -101,6 +101,8 @@ templates:
       combat:
         skill: scythe
       jobs: [war, rdm]
+      resists:
+        immune_status: [terror, plague]
       render:
         look:
           type:  standard

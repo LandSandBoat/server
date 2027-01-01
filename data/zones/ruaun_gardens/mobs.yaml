@@ -170,7 +170,7 @@ templates:
         skill: club
       jobs: [drk, drk]
       resists:
-        immune_status: [blind, light_sleep, dark_sleep]
+        immune_status: [blind]
       render:
         look:
           type:  standard

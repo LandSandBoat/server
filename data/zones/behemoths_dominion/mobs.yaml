@@ -206,6 +206,8 @@ templates:
         skill: great_axe
         delay: 180
       jobs: [thf, war]
+      resists:
+        immune_status: [terror]
       render:
         look:
           type:  standard
@@ -530,6 +532,8 @@ templates:
         delay:    380
         dmg_mult: 125
       jobs: [blm, war]
+      resists:
+        immune_status: [silence, dark_sleep, petrify]
       render:
         look:
           type:  standard

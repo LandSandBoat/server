@@ -1162,6 +1162,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [slow]
       render:
         look:
           type:  standard
@@ -3227,6 +3229,8 @@ templates:
       combat:
         skill: sword
       jobs: [whm, smn]
+      resists:
+        immune_status: [stun]
       render:
         look:
           type:  standard

@@ -147,6 +147,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

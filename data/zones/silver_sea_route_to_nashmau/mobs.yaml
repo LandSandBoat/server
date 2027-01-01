@@ -290,6 +290,8 @@ templates:
       combat:
         skill: scythe
         delay: 200
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard

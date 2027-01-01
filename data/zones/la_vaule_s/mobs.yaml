@@ -1414,7 +1414,7 @@ templates:
       combat:
         skill: great_axe
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, light_sleep, dark_sleep, terror, petrify]
       render:
         look:
           type:  standard

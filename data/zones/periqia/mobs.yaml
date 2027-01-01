@@ -425,6 +425,8 @@ templates:
       combat:
         skill: axe
       jobs: [rng, rng]
+      resists:
+        immune_status: [poison, light_sleep]
       render:
         look:
           type:  automaton

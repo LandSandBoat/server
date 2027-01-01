@@ -14,7 +14,7 @@ templates:
       jobs:  [rdm, blm]
       speed: 30
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, elegy, light_sleep, dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000
@@ -246,7 +246,7 @@ templates:
       jobs:  [rdm, blm]
       speed: 30
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep]
         dmg_physical:
           slashing: -5000
           piercing: -5000
@@ -344,7 +344,7 @@ templates:
         skill: staff
       jobs: [blm, blm]
       resists:
-        immune_status: [silence, slow, elegy, light_sleep, dark_sleep]
+        immune_status: [silence, slow, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1786,6 +1786,8 @@ templates:
         skill: staff
         delay: 280
       jobs: [rdm, rdm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

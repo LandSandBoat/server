@@ -70,6 +70,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, rdm]
+      resists:
+        immune_status: [petrify, plague]
       render:
         look:
           type:  standard

@@ -19,7 +19,6 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.LIGHT_SLEEP)
     mob:addImmunity(xi.immunity.PETRIFY)
     mob:addImmunity(xi.immunity.TERROR)
-    mob:addImmunity(xi.immunity.STUN)
 
     mob:setMobMod(xi.mobMod.CHARMABLE, 0)
     mob:setMobMod(xi.mobMod.CLAIM_TYPE, xi.claimType.NON_EXCLUSIVE)

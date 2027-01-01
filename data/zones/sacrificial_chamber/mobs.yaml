@@ -126,7 +126,7 @@ templates:
         skill: dagger
       jobs: [thf, thf]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -540,6 +540,8 @@ templates:
       combat:
         skill: staff
       jobs: [blm, rdm]
+      resists:
+        immune_status: [bind]
       render:
         look:
           type:  standard

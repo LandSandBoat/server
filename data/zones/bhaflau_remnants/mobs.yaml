@@ -34,6 +34,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [dark_sleep, plague]
         rank_element:
           ice:      1
           wind:     1
@@ -108,6 +109,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -145,6 +148,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [light_sleep, dark_sleep, plague]
       render:
         look:
           type:  standard
@@ -205,6 +210,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -243,6 +250,8 @@ templates:
     attributes:
       combat:
         skill: staff
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -506,6 +515,8 @@ templates:
       combat:
         skill: axe
       jobs: [blm, blm]
+      resists:
+        immune_status: [blind, dark_sleep]
       render:
         look:
           type:  standard
@@ -688,6 +699,7 @@ templates:
         skill: great_axe
         delay: 320
       resists:
+        immune_status: [plague]
         rank_element:
           ice:      1
           wind:     1
@@ -784,6 +796,8 @@ templates:
       combat:
         skill: scythe
         delay: 320
+      resists:
+        immune_status: [silence, elegy, petrify]
       render:
         look:
           type:  standard
@@ -843,6 +857,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  standard
@@ -878,6 +894,8 @@ templates:
       combat:
         skill: scythe
         delay: 280
+      resists:
+        immune_status: [poison]
       render:
         look:
           type:  standard
@@ -1556,6 +1574,8 @@ templates:
         skill: club
         delay: 320
       jobs: [whm, whm]
+      resists:
+        immune_status: [silence, plague]
       render:
         look:
           type:  automaton
@@ -1671,6 +1691,8 @@ templates:
     attributes:
       combat:
         skill: scythe
+      resists:
+        immune_status: [plague]
       render:
         look:
           type:  standard
@@ -1731,6 +1753,8 @@ templates:
     attributes:
       combat:
         skill: club
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

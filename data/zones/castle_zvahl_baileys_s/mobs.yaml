@@ -1731,6 +1731,8 @@ templates:
     attributes:
       combat:
         delay: 32767
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard
@@ -3313,6 +3315,8 @@ templates:
       combat:
         skill: scythe
       jobs: [drk, drk]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard
@@ -3337,6 +3341,8 @@ templates:
       combat:
         skill: staff
       jobs: [war, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  equipped
@@ -3368,6 +3374,8 @@ templates:
       combat:
         skill: sword
       jobs: [war, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  equipped
@@ -3415,6 +3423,8 @@ templates:
         skill: scythe
         delay: 360
       jobs: [mnk, blm]
+      resists:
+        immune_status: [dark_sleep]
       render:
         look:
           type:  standard

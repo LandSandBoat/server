@@ -629,6 +629,8 @@ templates:
       combat:
         skill: scythe
         delay: 270
+      resists:
+        immune_status: [silence, dark_sleep]
       render:
         look:
           type:  standard

@@ -159,6 +159,8 @@ templates:
       combat:
         skill: scythe
       jobs: [blm, whm]
+      resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -1132,8 +1134,6 @@ templates:
         skill: staff
         delay: 170
       jobs: [pld, war]
-      resists:
-        immune_status: [bind, silence]
       render:
         look:
           type:  standard

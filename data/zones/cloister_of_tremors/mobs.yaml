@@ -70,7 +70,7 @@ templates:
         skill: great_axe
       jobs: [drk, blm]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [light_sleep, dark_sleep, elegy, terror]
       render:
         look:
           type:  standard

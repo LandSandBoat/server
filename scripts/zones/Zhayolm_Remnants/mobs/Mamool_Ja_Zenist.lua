@@ -9,7 +9,6 @@ local ID = zones[xi.zone.ZHAYOLM_REMNANTS]
 local entity = {}
 
 entity.onMobSpawn = function(mob)
-    mob:addImmunity(xi.immunity.SILENCE)
     -- only first floor mobs should have higher delay
     local instance = mob:getInstance()
 

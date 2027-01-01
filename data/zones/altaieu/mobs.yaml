@@ -1211,6 +1211,8 @@ templates:
         skill: axe
         delay: 360
       jobs: [rng, rng]
+      resists:
+        immune_status: [petrify]
       render:
         look:
           type:  standard

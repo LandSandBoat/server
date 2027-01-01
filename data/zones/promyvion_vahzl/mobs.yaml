@@ -257,6 +257,8 @@ templates:
       combat:
         skill: scythe
       jobs: [war, rdm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -282,6 +284,8 @@ templates:
       combat:
         skill: sword
       jobs: [war, rdm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -370,6 +374,8 @@ templates:
       combat:
         skill: polearm
       jobs: [war, rdm]
+      resists:
+        immune_status: [silence, light_sleep, dark_sleep, terror, petrify, plague]
       render:
         look:
           type:  standard
@@ -547,6 +553,8 @@ templates:
       combat:
         skill: scythe
       jobs: [war, rdm]
+      resists:
+        immune_status: [silence]
       render:
         look:
           type:  standard

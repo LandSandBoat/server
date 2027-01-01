@@ -30,12 +30,9 @@ entity.onMobInitialize = function(mob)
 
     -- TODO: There might be a status effect that does all of this...
     mob:addImmunity(xi.immunity.ADDLE)
-    mob:addImmunity(xi.immunity.GRAVITY)
-    mob:addImmunity(xi.immunity.BIND)
     mob:addImmunity(xi.immunity.STUN)
     mob:addImmunity(xi.immunity.SILENCE)
     mob:addImmunity(xi.immunity.PARALYZE)
-    mob:addImmunity(xi.immunity.BLIND)
     mob:addImmunity(xi.immunity.SLOW)
     mob:addImmunity(xi.immunity.POISON)
     mob:addImmunity(xi.immunity.ELEGY)
