@@ -37,7 +37,6 @@ return {
     ['Matifa']             = { event = 541 },
     ['Maudaal']            = { event = 240 },
     ['Mhasbaf']            = { event = 542 },
-    ['Milazahn']           = { event = 594 },
     ['Mishhar']            = { event = 590 },
     ['Musdahl']            = { event = 242 },
     ['Mushayra']           = { event = 519 },

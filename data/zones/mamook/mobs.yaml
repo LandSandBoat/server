@@ -603,7 +603,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 280
+        delay: 240
       jobs: [bst, bst]
       render:
         look:
@@ -3835,8 +3835,8 @@ spawns:
     level:    [81, 83]
   17043871:
     template: Mamool_Ja
-    at:       [-260.382, 5.070, -142.875, 62]
-    level:    [75, 83]
+    at:       [-262.127, 4.624, -141.136, 62]
+    level:    [74, 74]
   17043872:
     template: Sagelord_Molaal_Ja_M
     script:   Sagelord_Molaal_Ja

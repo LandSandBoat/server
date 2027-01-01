@@ -53,6 +53,8 @@ quest.sections =
                 onTrigger = function(player, npc)
                     if quest:getVar(player, 'Prog') >= 1 then
                         return quest:event(608):oncePerZone()
+                    elseif quest:getVar(player, 'Option') == 0 then
+                        return quest:event(609)
                     end
                 end,
 
@@ -72,6 +74,8 @@ quest.sections =
                     if quest:getVar(player, 'Prog') == 4 then
                         return quest:progressEvent(596)
                     end
+
+                    return quest:event(611)
                 end,
             },
 
@@ -83,6 +87,10 @@ quest.sections =
 
                 [595] = function(player, csid, option, npc)
                     quest:setVar(player, 'Prog', 1)
+                end,
+
+                [609] = function(player, csid, option, npc)
+                    quest:setVar(player, 'Option', 1)
                 end,
             },
         },
@@ -129,7 +137,17 @@ quest.sections =
                 end,
             },
         },
+    },
 
+    {
+        check = function(player, status, vars)
+            return status == xi.questStatus.QUEST_COMPLETED
+        end,
+
+        [xi.zone.AHT_URHGAN_WHITEGATE] =
+        {
+            ['Milazahn'] = quest:event(610),
+        },
     },
 }
 
