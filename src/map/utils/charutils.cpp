@@ -548,16 +548,16 @@ auto LoadFromCharLookSQL(CCharEntity* PChar) -> void
         PChar->look.race = rset->get<uint8>("race");
         PChar->look.size = rset->get<uint8>("size");
 
-        PChar->look.head   = rset->get<uint16>("head");
-        PChar->look.body   = rset->get<uint16>("body");
-        PChar->look.hands  = rset->get<uint16>("hands");
-        PChar->look.legs   = rset->get<uint16>("legs");
-        PChar->look.feet   = rset->get<uint16>("feet");
-        PChar->look.main   = rset->get<uint16>("main");
-        PChar->look.sub    = rset->get<uint16>("sub");
-        PChar->look.ranged = rset->get<uint16>("ranged");
-
-        std::memcpy(&PChar->mainlook, &PChar->look, sizeof(PChar->look));
+        // While the lock is on, this is the locked style. LoadEquip fills in the gear being worn.
+        PChar->mainlook        = PChar->look;
+        PChar->mainlook.head   = rset->get<uint16>("head");
+        PChar->mainlook.body   = rset->get<uint16>("body");
+        PChar->mainlook.hands  = rset->get<uint16>("hands");
+        PChar->mainlook.legs   = rset->get<uint16>("legs");
+        PChar->mainlook.feet   = rset->get<uint16>("feet");
+        PChar->mainlook.main   = rset->get<uint16>("main");
+        PChar->mainlook.sub    = rset->get<uint16>("sub");
+        PChar->mainlook.ranged = rset->get<uint16>("ranged");
     }
 
     charutils::SetRaceHitbox(PChar);
