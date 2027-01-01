@@ -10,7 +10,6 @@ local entity = {}
 entity.onTrigger = function(player, npc)
     local aSquiresTestII = player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.A_SQUIRES_TEST_II)
     local medicineWoman = player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.THE_MEDICINE_WOMAN)
-    local toCureaCough = player:getQuestStatus(xi.questLog.SANDORIA, xi.quest.id.sandoria.TO_CURE_A_COUGH)
     local diaryPage = player:getCharVar('DiaryPage')
 
     if diaryPage == 0 then
@@ -22,11 +21,7 @@ entity.onTrigger = function(player, npc)
             medicineWoman == xi.questStatus.QUEST_COMPLETED and
             aSquiresTestII == xi.questStatus.QUEST_COMPLETED
         then
-            if toCureaCough == xi.questStatus.QUEST_ACCEPTED then
-                player:startEvent(641)  -- reads page 3
-            else
-                player:startEvent(640)  -- reads page 2
-            end
+            player:startEvent(641)      -- reads page 3, Amaura needs it read before she offers the quest
         elseif
             medicineWoman == xi.questStatus.QUEST_AVAILABLE and
             aSquiresTestII == xi.questStatus.QUEST_AVAILABLE
