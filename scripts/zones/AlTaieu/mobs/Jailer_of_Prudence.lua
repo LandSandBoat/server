@@ -39,21 +39,36 @@ entity.onMobInitialize = function(mob)
             otherPrudence:useMobAbility(skillid)
         end
     end)
+
+    -- Perfect Dodge raises its chase speed from 100 to 148.
+    mob:addListener('EFFECT_GAIN', 'JOP_PERFECT_DODGE_GAIN', function(mobArg, effect)
+        if effect:getEffectType() == xi.effect.PERFECT_DODGE then
+            mobArg:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370)
+        end
+    end)
+
+    mob:addListener('EFFECT_LOSE', 'JOP_PERFECT_DODGE_LOSE', function(mobArg, effect)
+        if effect:getEffectType() == xi.effect.PERFECT_DODGE then
+            mobArg:setMobMod(xi.mobMod.RUN_SPEED_MULT, 0)
+        end
+    end)
 end
 
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 100)
     mob:setAnimationSub(0) -- Mouth closed
-    mob:setMod(xi.mod.TRIPLE_ATTACK, 20)
+    mob:setMod(xi.mod.TRIPLE_ATTACK, 30)
     mob:addMod(xi.mod.DEFP, 33)
-    mob:addMod(xi.mod.MOVE_SPEED_STACKABLE, 20)
     mob:addMobMod(xi.mobMod.BASE_DAMAGE_MODIFIER, 72) -- 180 total weapon damage
+    mob:setLocalVar('perfectDodgeReady', GetSystemTime())
 end
 
-local teleportToTarget = function(mob, target, currentTargetId)
+local teleportToTarget = function(mob)
     mob:setMobMod(xi.mobMod.NO_MOVE, 1)
     mob:timer(500, function(mobArg)
-        if not mobArg then
+        local target = mobArg:getTarget()
+        if not target then
+            mobArg:setMobMod(xi.mobMod.NO_MOVE, 0)
             return
         end
 
@@ -75,30 +90,31 @@ local teleportToTarget = function(mob, target, currentTargetId)
 end
 
 entity.onMobFight = function(mob, target)
-    -- Manual Perfect Dodge control to sync up usage between both Prudences
     local currentTime = GetSystemTime()
-    local prudenceId = ID.mob.JAILER_OF_PRUDENCE
-    local otherPrudence = mob:getID() == prudenceId and GetMobByID(prudenceId + 1) or GetMobByID(prudenceId)
+    local readyTime   = mob:getLocalVar('perfectDodgeReady')
+    local usedSteps   = mob:getLocalVar('perfectDodgeSteps')
+    local hasStep     = math.floor((105 - mob:getHPP()) / 20) > usedSteps
 
-    local hasUsedPerfectDodge = mob:getLocalVar('perfectDodgeUsed') == 1
-    local cooldownTime = mob:getLocalVar('perfectDodgeCooldown')
-
+    -- Each one earns a Perfect Dodge at 85 percent HP and at every 20 percent below it.
+    -- With no step left, it comes 169 seconds after the pop, then 200 seconds after the last one.
+    -- Capture needed. Fitted to three retail fights.
     if
-        (not hasUsedPerfectDodge and mob:getHPP() <= 95) or
-        (hasUsedPerfectDodge and currentTime >= cooldownTime)
+        currentTime >= readyTime and
+        (hasStep or currentTime >= readyTime + 169)
     then
+        if hasStep then
+            mob:setLocalVar('perfectDodgeSteps', usedSteps + 1)
+        end
+
         mob:useMobAbility(xi.mobSkill.PERFECT_DODGE_1)
-        mob:setLocalVar('perfectDodgeCooldown', currentTime + 120)
+        mob:setLocalVar('perfectDodgeReady', currentTime + 31)
 
-        -- First time only: trigger both Prudences together
-        if not hasUsedPerfectDodge then
-            mob:setLocalVar('perfectDodgeUsed', 1)
-
-            if otherPrudence and otherPrudence:isAlive() then
-                otherPrudence:useMobAbility(xi.mobSkill.PERFECT_DODGE_1)
-                otherPrudence:setLocalVar('perfectDodgeUsed', 1)
-                otherPrudence:setLocalVar('perfectDodgeCooldown', currentTime + 120)
-            end
+        -- The other one uses it at the same time.
+        local prudenceId    = ID.mob.JAILER_OF_PRUDENCE
+        local otherPrudence = mob:getID() == prudenceId and GetMobByID(prudenceId + 1) or GetMobByID(prudenceId)
+        if otherPrudence and otherPrudence:isAlive() then
+            otherPrudence:useMobAbility(xi.mobSkill.PERFECT_DODGE_1)
+            otherPrudence:setLocalVar('perfectDodgeReady', currentTime + 31)
         end
     end
 
@@ -112,7 +128,7 @@ entity.onMobFight = function(mob, target)
             if
                 mob:checkDistance(target) > mob:getMeleeRange(target)
             then
-                teleportToTarget(mob, target, currentTargetId)
+                teleportToTarget(mob)
             end
 
             mob:setLocalVar('previousTarget', currentTargetId)
@@ -121,20 +137,23 @@ entity.onMobFight = function(mob, target)
 end
 
 entity.onMobDeath = function(mob, player, optParams)
-    local count = player:getLocalVar('prudenceCount')
     local mobId = mob:getID()
     local prudenceId = ID.mob.JAILER_OF_PRUDENCE
 
-    if
-        mobId == prudenceId or
-        mobId == prudenceId + 1
-    then
-        player:setLocalVar('prudenceCount', count + 1)
-    end
+    if player then
+        local count = player:getLocalVar('prudenceCount')
 
-    if count >= 2 and player:hasEminenceRecord(770) then
-        xi.roe.onRecordTrigger(player, 770)
-        player:setLocalVar('prudenceCount', 0)
+        if
+            mobId == prudenceId or
+            mobId == prudenceId + 1
+        then
+            player:setLocalVar('prudenceCount', count + 1)
+        end
+
+        if count >= 2 and player:hasEminenceRecord(770) then
+            xi.roe.onRecordTrigger(player, 770)
+            player:setLocalVar('prudenceCount', 0)
+        end
     end
 
     if optParams.isKiller or optParams.noKiller then
@@ -146,7 +165,7 @@ entity.onMobDeath = function(mob, player, optParams)
             targetPrudence:setAnimationSub(3) -- Mouth Open
             targetPrudence:setMod(xi.mod.TRIPLE_ATTACK, 100)
             targetPrudence:addMod(xi.mod.ATTP, 100)
-            targetPrudence:delMod(xi.mod.DEFP, -50)
+            targetPrudence:delMod(xi.mod.DEFP, 33)
         end
     end
 end
