@@ -124,7 +124,6 @@ status_effects:
   stun:
     id: 10
     flags:
-      - erasable
       - death
       - no_cancel
     overwrite:           never
@@ -1700,6 +1699,7 @@ status_effects:
   inhibit_tp:
     id: 168
     flags:
+      - erasable
       - death
       - no_cancel
     element: dark
@@ -1852,6 +1852,7 @@ status_effects:
   helix:
     id: 186
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -2227,6 +2228,7 @@ status_effects:
   threnody:
     id: 217
     flags:
+      - erasable
       - empathy
       - death
       - on_zone
@@ -3782,6 +3784,7 @@ status_effects:
   drain_daze:
     id: 378
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -3794,6 +3797,7 @@ status_effects:
   haste_daze:
     id: 380
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -3880,30 +3884,35 @@ status_effects:
   sluggish_daze_1:
     id: 391
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_2:
     id: 392
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_3:
     id: 393
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_4:
     id: 394
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_5:
     id: 395
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -5326,6 +5335,7 @@ status_effects:
   avoidance_down:
     id: 572
     flags:
+      - erasable
       - death
       - no_cancel
 
