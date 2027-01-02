@@ -19,13 +19,21 @@ entity.onMobInitialize = function(mob)
         mob:addImmunity(xi.immunity.LIGHT_SLEEP)
         mob:addImmunity(xi.immunity.PETRIFY)
         mob:addImmunity(xi.immunity.STUN)
+
+        -- The ones that die with Jailer of Justice give no experience.
+        -- onMobDeath is too late for this, since it runs a second after the death.
+        mob:addListener('DEATH', 'QNXZOMIT_DEATH', function(mobArg)
+            local jailerOfJustice = GetMobByID(ID.mob.JAILER_OF_JUSTICE)
+            if jailerOfJustice and not jailerOfJustice:isAlive() then
+                mobArg:setMobMod(xi.mobMod.EXP_BONUS, -100)
+            end
+        end)
     else
         mob:setMobMod(xi.mobMod.SUPERLINK, GetMobByID(ID.mob.JAILER_OF_LOVE):getTargID())
     end
 end
 
 entity.onMobSpawn = function(mob)
-    mob:setMobMod(xi.mobMod.EXP_BONUS, -100)
     mob:setMobMod(xi.mobMod.GIL_BONUS, -100)
     mob:setMobMod(xi.mobMod.NO_DROPS, 1)
     mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 255, the highest speed there is.
@@ -34,6 +42,8 @@ entity.onMobSpawn = function(mob)
     if mob:getID() < ID.mob.JAILER_OF_LOVE then
         mob:setMod(xi.mod.STORETP, 45)
         xi.mix.jobSpecial.config(mob, { specials = { { id = xi.mobSkill.MIJIN_GAKURE_1, hpp = 20 }, }, })
+    else
+        mob:setMobMod(xi.mobMod.EXP_BONUS, -100)
     end
 end
 
