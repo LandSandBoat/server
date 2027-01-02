@@ -180,7 +180,7 @@ local function shouldApplySignetBonus(attacker, target)
         not attacker:isNM() and
         target:isPC() and
         target:checkDifficulty(attacker) <= xi.mobDifficulty.EVEN_MATCH and
-        target:getCurrentRegion() <= xi.region.LIMBUS
+        target:isInSignetArea()
     then
         local playerTarget = target:getTarget() -- Fetch their auto attack target
 

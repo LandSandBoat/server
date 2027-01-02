@@ -227,6 +227,7 @@ public:
     auto getPreviousZoneLineID() -> uint32;
     auto getCurrentRegion() -> uint8;
     auto getContinentID() -> uint8;
+    auto isInSignetArea() -> bool;
     auto inMogHouse(sol::optional<xi::MogHouse> kind) -> bool;
     auto visitMogHouse(uint32 hostId, CLuaBaseEntity* PLuaNpc) -> bool;
     auto getMogHouseOwner() -> CBaseEntity*;

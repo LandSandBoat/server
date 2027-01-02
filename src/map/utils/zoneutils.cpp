@@ -1299,6 +1299,21 @@ auto GetCurrentContinent(const xi::ZoneId zoneId) -> xi::Continent
     return GetCurrentRegion(zoneId) != xi::Region::Unknown ? xi::Continent::TheMiddleLands : xi::Continent::OtherAreas;
 }
 
+// Retail sends no conquest region on the Selbina-Mhaura ferries, but Signet still works there.
+auto IsSignetArea(const xi::ZoneId zoneId) -> bool
+{
+    switch (zoneId)
+    {
+        case xi::ZoneId::ShipBoundForSelbina:
+        case xi::ZoneId::ShipBoundForMhaura:
+        case xi::ZoneId::ShipBoundForSelbinaPirates:
+        case xi::ZoneId::ShipBoundForMhauraPirates:
+            return true;
+        default:
+            return GetCurrentRegion(zoneId) <= xi::Region::Limbus;
+    }
+}
+
 auto GetWeatherElement(const xi::Weather weather) -> int
 {
     if (!magic_enum::enum_contains<xi::Weather>(weather))

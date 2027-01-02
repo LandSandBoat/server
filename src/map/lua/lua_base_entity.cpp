@@ -3229,6 +3229,18 @@ auto CLuaBaseEntity::getContinentID() -> uint8
 }
 
 /************************************************************************
+ *  Function: isInSignetArea()
+ *  Purpose : Returns true if Signet effects apply in the entity's zone
+ *  Example : if target:isInSignetArea() then
+ *  Notes   :
+ ************************************************************************/
+
+auto CLuaBaseEntity::isInSignetArea() -> bool
+{
+    return zoneutils::IsSignetArea(m_PBaseEntity->getZone());
+}
+
+/************************************************************************
  *  Function: inMogHouse()
  *  Purpose : Returns true if a PC is in a Mog House, any by default
  *  Example : if player:inMogHouse(xi.mogHouse.OWN) then
@@ -20770,6 +20782,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getPreviousZoneLineID", CLuaBaseEntity::getPreviousZoneLineID);
     SOL_REGISTER("getCurrentRegion", CLuaBaseEntity::getCurrentRegion);
     SOL_REGISTER("getContinentID", CLuaBaseEntity::getContinentID);
+    SOL_REGISTER("isInSignetArea", CLuaBaseEntity::isInSignetArea);
     SOL_REGISTER("inMogHouse", CLuaBaseEntity::inMogHouse);
     SOL_REGISTER("visitMogHouse", CLuaBaseEntity::visitMogHouse);
     SOL_REGISTER("getMogHouseOwner", CLuaBaseEntity::getMogHouseOwner);

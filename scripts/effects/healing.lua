@@ -72,7 +72,7 @@ effectObject.onEffectTick = function(target, effect)
                 healHP = hpBase + (healtime - 2) * hpRate
                 healMP = mpBase + (healtime - 2) * mpRate
             elseif
-                (region <= xi.region.LIMBUS and target:hasStatusEffect(xi.effect.SIGNET)) or
+                (target:isInSignetArea() and target:hasStatusEffect(xi.effect.SIGNET)) or
                 (region >= xi.region.RONFAURE_FRONT and region <= xi.region.VALDEAUNIA_FRONT and target:hasStatusEffect(xi.effect.SIGIL))
             then
                 healHP = 10 + (3 * math.floor(target:getMainLvl() / 10)) +

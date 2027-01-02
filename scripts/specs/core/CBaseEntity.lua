@@ -756,6 +756,11 @@ function CBaseEntity:getContinentID()
 end
 
 ---@nodiscard
+---@return boolean
+function CBaseEntity:isInSignetArea()
+end
+
+---@nodiscard
 ---@param kind xi.mogHouse?
 ---@return boolean
 function CBaseEntity:inMogHouse(kind)
