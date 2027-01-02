@@ -463,12 +463,7 @@ xi.spells.damage.calculateBaseDamage = function(caster, target, spellId, spellGr
 end
 
 -- Calculate: Multiple Target Damage Reduction (MTDR)
-xi.spells.damage.calculateMTDR = function(caster, spell)
-    -- Only players are subject to this penalty.
-    if not caster:isPC() then
-        return 1
-    end
-
+xi.spells.damage.calculateMTDR = function(spell)
     -- Calculate MTDR penaly.
     local targetAmount = spell:getTotalTargets()
     if targetAmount == 1 then
@@ -1106,7 +1101,7 @@ xi.spells.damage.useDamageSpell = function(caster, target, spell)
 
     -- Calculate base damage and the rest of damage multipliers.
     local spellDamage                 = xi.spells.damage.calculateBaseDamage(caster, target, spellId, spellGroup, skillType, statUsed)
-    local multipleTargetReduction     = xi.spells.damage.calculateMTDR(caster, spell)
+    local multipleTargetReduction     = xi.spells.damage.calculateMTDR(spell)
     local elementalStaffBonus         = xi.spells.damage.calculateElementalStaffBonus(caster, spellElement)
     local elementalAffinityBonus      = xi.spells.damage.calculateElementalAffinityBonus(caster, spellElement)
     local resistTier                  = not absorb and xi.combat.magicHitRate.calculateResistRate(caster, target, maccParams) or 1
