@@ -26,7 +26,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.dStat     = xi.mod.INT
 
     local tick            = 3
-    local duration        = 60
+    local duration        = 30
     local resistThreshold = 0.5
 
     local maccParams =

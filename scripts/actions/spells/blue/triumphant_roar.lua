@@ -21,7 +21,7 @@ end
 
 spellObject.onSpellCast = function(caster, target, spell, action)
     local power    = 15
-    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 60)
+    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 90)
 
     if not target:addStatusEffect(xi.effect.ATTACK_BOOST, { power = power, duration = duration, origin = caster }) then
         spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)

@@ -9,7 +9,7 @@
 -- Level: 74
 -- Casting Time: 3 seconds
 -- Recast Time: 60 seconds
--- Duration: 120 seconds (2 minutes)
+-- Duration: 180 seconds (3 minutes)
 -----------------------------------
 -- Combos: Magic Attack Bonus
 -----------------------------------
@@ -21,7 +21,7 @@ spellObject.onMagicCastingCheck = function(caster, target, spell)
 end
 
 spellObject.onSpellCast = function(caster, target, spell, action)
-    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 120)
+    local duration = xi.spells.blue.calculateDurationWithDiffusion(caster, 180)
 
     -- Reactor Cool Will Overwrite Ice Spikes and Def Boost regardless of Power
     if
