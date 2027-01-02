@@ -1083,7 +1083,7 @@ auto CStatusEffectContainer::ApplyBardEffect(CStatusEffect* PStatusEffect, uint8
                 PStatusEffect->SetEffectSlot(ExistingStatusEffect->GetEffectSlot()); // use same slot as the one it replaces
                 DelStatusEffectByTier(PStatusEffect->GetStatusID(), PStatusEffect->GetTier());
             }
-            if (ExistingStatusEffect->GetSubID() == PStatusEffect->GetSubID())
+            else if (ExistingStatusEffect->GetSubID() == PStatusEffect->GetSubID())
             { // YOUR BRD effect
                 numOfEffects++;
                 if (!oldestSong ||
