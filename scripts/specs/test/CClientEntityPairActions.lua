@@ -215,6 +215,11 @@ end
 function CClientEntityPairActions:bazaarBuy(sellerInvSlot, quantity)
 end
 
+---Leave the open bazaar
+---@return nil
+function CClientEntityPairActions:bazaarExit()
+end
+
 ---Accept raise prompt
 ---@return nil
 function CClientEntityPairActions:acceptRaise()
