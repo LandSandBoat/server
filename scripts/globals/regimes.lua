@@ -1224,7 +1224,7 @@ xi.regime.bookOnEventFinish = function(player, option, regimeType)
 
             ['REFRESH'] = function()
                 player:delStatusEffectSilent(xi.effect.REFRESH)
-                player:addStatusEffect(xi.effect.REFRESH, { power = 1, duration = 3600, origin = player, tick = 3 }) -- Does indeed get overwriten by regular refresh.
+                player:addStatusEffect(xi.effect.REFRESH, { power = 1, duration = 3600, origin = player, tick = 3, tier = 4 })
             end,
 
             ['PROTECT'] = function()
