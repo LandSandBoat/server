@@ -843,7 +843,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
+        delay: 240
       jobs: [drk, war]
       render:
         look:

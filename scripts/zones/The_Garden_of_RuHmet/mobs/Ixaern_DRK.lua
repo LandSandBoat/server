@@ -6,8 +6,6 @@
 -- !pos -560 5.00 239 35
 -- !pos -600 5.00 440 35
 -----------------------------------
-mixins = { require('scripts/mixins/job_special') }
------------------------------------
 ---@type TMobEntity
 local entity = {}
 
@@ -25,49 +23,78 @@ entity.onMobInitialize = function(IxAernDrkMob)
     IxAernDrkMob:addImmunity(xi.immunity.STUN)
     IxAernDrkMob:addImmunity(xi.immunity.TERROR)
 
+    -- It uses no moves or spells during Blood Weapon, and attacks faster and harder.
+    IxAernDrkMob:addListener('EFFECT_GAIN', 'IX_DRK_BLOOD_WEAPON_GAIN', function(mob, effect)
+        if effect:getEffectType() == xi.effect.BLOOD_WEAPON then
+            mob:setDelay(180)
+            mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 150)
+            mob:setMagicCastingEnabled(false)
+            mob:setMobAbilityEnabled(false)
+        end
+    end)
+
+    IxAernDrkMob:addListener('EFFECT_LOSE', 'IX_DRK_BLOOD_WEAPON_LOSE', function(mob, effect)
+        if effect:getEffectType() == xi.effect.BLOOD_WEAPON then
+            mob:setDelay(240)
+            mob:setMobMod(xi.mobMod.BASE_DAMAGE_MULTIPLIER, 0)
+            mob:setMagicCastingEnabled(true)
+            mob:setMobAbilityEnabled(true)
+        end
+    end)
+
     IxAernDrkMob:addListener('DEATH', 'AERN_DEATH', function(mob, killer)
         local timesReraised = mob:getLocalVar('AERN_RERAISES')
         if math.randomInt(1, 10) < 10 then
             -- reraise
             local target = mob:getTarget()
             if
+                target and
                 target:isPet() and
                 not target:isAlive()
             then
                 target = target:getMaster()
             end
 
+            -- It gets up on its last target, or else on someone from the alliance that killed it.
+            -- These are ids, since anyone can be gone by then.
+            local candidateIds = {}
+            if target then
+                table.insert(candidateIds, target:getID())
+            end
+
+            if killer then
+                for _, allianceMember in pairs(killer:getAlliance()) do --TODO add enmity list check when binding avail
+                    table.insert(candidateIds, allianceMember:getID())
+                end
+            end
+
             mob:setMobMod(xi.mobMod.NO_DROPS, 1)
             mob:timer(9000, function(mobArg)
-                mobArg:setHP(mob:getMaxHP())
-                mobArg:setMP(mob:getMaxMP())
+                mobArg:setHP(mobArg:getMaxHP())
+                mobArg:setMP(mobArg:getMaxMP())
                 mobArg:setAnimationSub(3)
                 mobArg:resetAI()
                 mobArg:stun(3000)
-                if
-                    mobArg:checkDistance(target) < 25 and
-                    target:isAlive()
-                then
-                    mobArg:updateClaim(target)
-                    mobArg:updateEnmity(target)
-                else
-                    local partySize = killer:getPartySize() -- Check for other available valid aggro targets
-                    local i = 1
-                    if killer ~= nil then
-                        for _, partyMember in pairs(killer:getAlliance()) do --TODO add enmity list check when binding avail
-                            if partyMember:isAlive() and mobArg:checkDistance(partyMember) < 25 then
-                                mobArg:updateClaim(partyMember)
-                                mobArg:updateEnmity(partyMember)
-                                break
-                            elseif i == partySize then --if all checks fail just disengage
-                                mobArg:disengage()
-                            end
 
-                            i = i + 1
-                        end
-                    else
-                        mobArg:disengage()
+                local newTarget
+                for _, candidateId in ipairs(candidateIds) do
+                    local candidate = GetPlayerByID(candidateId) or GetEntityByID(candidateId, mobArg:getInstance(), true)
+                    if
+                        candidate and
+                        candidate:getZoneID() == mobArg:getZoneID() and
+                        candidate:isAlive() and
+                        mobArg:checkDistance(candidate) < 25
+                    then
+                        newTarget = candidate
+                        break
                     end
+                end
+
+                if newTarget then
+                    mobArg:updateClaim(newTarget)
+                    mobArg:updateEnmity(newTarget)
+                else
+                    mobArg:disengage()
                 end
 
                 mobArg:triggerListener('AERN_RERAISE', mobArg, timesReraised)
@@ -91,23 +118,24 @@ end
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 100)
     mob:setAnimationSub(1)
+end
 
-    xi.mix.jobSpecial.config(mob, {
-        specials =
-        {
-            {
-                id = xi.mobSkill.BLOOD_WEAPON_IXDRK,
-                hpp = math.randomInt(90, 95),
-                cooldown = 120,
-                endCode = function(mobArg)
-                    mobArg:setMagicCastingEnabled(false)
-                    mobArg:timer(30000, function(mobTimerArg)
-                        mobTimerArg:setMagicCastingEnabled(true)
-                    end)
-                end,
-            }
-        }
-    })
+entity.onMobEngage = function(mob, target)
+    mob:setLocalVar('bloodWeaponTime', GetSystemTime() + math.randomInt(115, 155))
+end
+
+entity.onMobFight = function(mob, target)
+    if xi.combat.behavior.isEntityBusy(mob) then
+        return
+    end
+
+    local currentTime = GetSystemTime()
+    if currentTime < mob:getLocalVar('bloodWeaponTime') then
+        return
+    end
+
+    mob:setLocalVar('bloodWeaponTime', currentTime + math.randomInt(150, 210))
+    mob:useMobAbility(xi.mobSkill.BLOOD_WEAPON_1)
 end
 
 entity.onMobSpellChoose = function(mob, target, spellId)
@@ -136,6 +164,7 @@ entity.onMobSpellChoose = function(mob, target, spellId)
 end
 
 entity.onMobDespawn = function(mob)
+    mob:delStatusEffect(xi.effect.BLOOD_WEAPON)
     mob:setLocalVar('AERN_RERAISES', 0)
 end
 
