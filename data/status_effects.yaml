@@ -1553,7 +1553,6 @@ status_effects:
   physical_shield:
     id: 150
     flags:
-      - dispelable
       - empathy
       - death
       - on_level_sync
@@ -1569,7 +1568,6 @@ status_effects:
   magic_shield:
     id: 152
     flags:
-      - dispelable
       - empathy
       - death
       - on_level_sync
