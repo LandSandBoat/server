@@ -11,7 +11,10 @@ end
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
-    if prevZone == xi.zone.PALBOROUGH_MINES then
+    -- Each raft from Palborough Mines has its own arrival.
+    if player:getCharVar('[dock1]mustZone') ~= 0 then
+        cs = 151
+    elseif player:getCharVar('[dock2]mustZone') ~= 0 then
         cs = 150
     elseif
         player:getXPos() == 0 and

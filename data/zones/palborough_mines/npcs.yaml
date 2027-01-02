@@ -180,7 +180,7 @@ npcs:
       entity_flags: 6147
       animation:    animation_29
       moving:       1
-    status: status_4
+    status: normal
 
   17363340:
     script: _3z4

@@ -1,18 +1,29 @@
 -----------------------------------
 -- Area: Palborough Mines
---  NPC: Old Toolbox
--- Continues Quest: The Eleventh's Hour (100%)
+--  NPC: Dock Lever
+-- Notes: Sends the raft to Zeruhn Mines
+-- !pos 129.681 -30.370 16.208 143
+-----------------------------------
+local palboroughMinesGlobal = require('scripts/zones/Palborough_Mines/globals')
 -----------------------------------
 ---@type TNpcEntity
 local entity = {}
 
 entity.onTrigger = function(player, npc)
-    player:startEvent(14)
+    if npc:getAnimation() == xi.animation.CLOSE_DOOR then
+        player:startEvent(3)
+    else
+        player:startEvent(6) -- The lever is stuck.
+    end
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    if csid == 14 then
-        player:setPos(-73, 0, 60, 1, 172)
+    if
+        csid == 3 and
+        option == 1 and
+        npc:getAnimation() == xi.animation.CLOSE_DOOR
+    then
+        palboroughMinesGlobal.launchRaft(npc, 1)
     end
 end
 
