@@ -1859,7 +1859,6 @@ status_effects:
     id: 187
     flags:
       - death
-      - on_zone
       - on_jobchange
       - no_cancel
       - hide_timer
