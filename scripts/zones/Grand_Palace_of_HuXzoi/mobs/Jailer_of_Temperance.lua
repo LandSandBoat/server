@@ -52,6 +52,7 @@ entity.onMobSpawn = function(mob)
     mob:addMod(xi.mod.ATT, mob:getMod(xi.mod.ATT) * 0.65) -- Increase attack by 65%
     mob:delMod(xi.mod.DEF, 50)
     mob:setMod(xi.mod.STORETP, 110)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 148.
 
     -- Change animation to pot
     mob:setAnimationSub(0)

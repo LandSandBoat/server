@@ -26,6 +26,7 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 150)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 255, the highest speed there is.
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MODIFIER, 78) -- 175 total weapon damage
     mob:addMod(xi.mod.EVA, 30)
     mob:addMod(xi.mod.DEFP, 50)

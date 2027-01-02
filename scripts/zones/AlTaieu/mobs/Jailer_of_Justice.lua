@@ -43,6 +43,7 @@ end
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 100)
     mob:setMobMod(xi.mobMod.SPECIAL_SKILL, 0)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 255, the highest speed there is.
     xi.mix.jobSpecial.config(mob, { specials = { { id = xi.mobSkill.FAMILIAR_1, hpp = 50, cooldown = 210 }, }, })
 end
 

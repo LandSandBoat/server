@@ -18,6 +18,7 @@ entity.onMobSpawn = function(mob)
     mob:setMobMod(xi.mobMod.EXP_BONUS, -100)
     mob:setMobMod(xi.mobMod.GIL_BONUS, -100)
     mob:setMobMod(xi.mobMod.NO_DROPS, 1)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 148.
 end
 
 entity.onMobFight = function(mob, target)
