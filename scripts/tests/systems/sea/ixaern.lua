@@ -3,6 +3,7 @@ local mobMoves = require('scripts.tests.helpers.mob_moves')
 describe('Ix\'Aern', function()
     local mnkId = zones[xi.zone.GRAND_PALACE_OF_HUXZOI].mob.IXAERN_MNK
     local drkId = zones[xi.zone.THE_GARDEN_OF_RUHMET].mob.IXAERN_DRK
+    local drgId = zones[xi.zone.THE_GARDEN_OF_RUHMET].mob.IXAERN_DRG
 
     ---@type CClientEntityPair
     local player
@@ -250,5 +251,38 @@ describe('Ix\'Aern', function()
         ixaern.assert:isAlive()
         local target = ixaern:getTarget()
         assert(target and target:getID() == healer:getID(), 'it is not fighting the healer')
+    end)
+
+    it('(DRG) takes its bracelets out 64 to 80 seconds into the fight', function()
+        pop(drgId)
+        xi.test.world:skipTime(58)
+        waitTicks(3)
+        assert(ixaern:getAnimationSub() ~= 2, 'took its bracelets out early')
+        xi.test.world:skipTime(22)
+        waitTicks(3)
+        assert(ixaern:getAnimationSub() == 2, 'did not take its bracelets out')
+    end)
+
+    it('(DRG) attacks faster with its bracelets out, until they go away or it stops fighting', function()
+        pop(drgId)
+        ixaern:setMobAbilityEnabled(false)
+        expectAttackGap(ixaern, 40, 3.67)
+
+        ixaern:setLocalVar('braceletTimer', 0)
+        waitTicks(2)
+        expectAttackGap(ixaern, 28, 2.68)
+        assert(ixaern:getAnimationSub() == 2, 'put its bracelets away early')
+        xi.test.world:skipTime(4)
+        waitTicks(2)
+        assert(ixaern:getAnimationSub() == 1, 'kept its bracelets out')
+        expectAttackGap(ixaern, 40, 3.67)
+
+        ixaern:setLocalVar('braceletTimer', 0)
+        waitTicks(2)
+        assert(ixaern:getAnimationSub() == 2, 'did not take its bracelets out')
+        ixaern:disengage()
+        waitTicks(3)
+        ixaern.assert:hasModifier(xi.mod.DELAYP, 0)
+        ixaern.assert:hasModifier(xi.mod.ATTP, 0)
     end)
 end)

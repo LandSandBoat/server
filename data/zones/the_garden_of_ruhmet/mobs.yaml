@@ -776,7 +776,7 @@ templates:
     attributes:
       combat:
         skill: polearm
-        delay: 200
+        delay: 220
       jobs: [drg, war]
       render:
         look:
@@ -817,7 +817,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
+        delay: 240
       jobs: [brd, war]
       resists:
         immune_status: [light_sleep, dark_sleep]
