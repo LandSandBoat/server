@@ -138,14 +138,21 @@ void CLuaClientEntityPair::doGotoZone(xi::ZoneId zoneId, sol::optional<sol::tabl
     ShowInfoFmt("Player {} zoning to zone ID: {}", testChar_->entity()->getName(), zoneId);
 
     // SendToZone _only_ prepares the character for zoning.
+    // It saves the Mog House id, so the reloaded entity runs the Mog House zone-in.
     testChar_->entity()->loc.destination = zoneId;
     testChar_->entity()->status          = xi::Status::Disappear;
+    testChar_->entity()->m_moghouseID    = [&]() -> uint32
+    {
+        if (mogHouse)
+        {
+            return testChar_->entity()->id;
+        }
+
+        return 0;
+    }();
     charutils::SendToZone(testChar_->entity(), zoneId);
     charutils::removeCharFromZone(testChar_->entity());
     packets().sendZonePackets(); // Send zone in packets, reload PChar
-
-    // Set on the reloaded entity so it sticks through the zone-in.
-    testChar_->entity()->m_moghouseID = mogHouse ? testChar_->entity()->id : 0;
 
     // If position provided, set it
     if (pos.has_value())
