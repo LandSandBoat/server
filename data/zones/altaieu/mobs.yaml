@@ -152,7 +152,7 @@ templates:
     attributes:
       combat:
         skill:    scythe
-        delay:    280
+        delay:    240
         dmg_mult: 125
       jobs: [war, blm]
       resists:
