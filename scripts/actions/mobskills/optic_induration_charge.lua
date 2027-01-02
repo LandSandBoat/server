@@ -5,7 +5,7 @@
 --  Type: Magical
 --  Utsusemi/Blink absorb: Ignores shadows
 --  Range: Unknown cone
---  Notes: Charges up (three times) before actually being used (except Jailer of Temperance, who doesn't need to charge it up). The petrification lasts a very long time.
+--  Notes: Charges up (three times) before actually being used (Jailer of Temperance charges once and fires twice). The petrification lasts a very long time.
 -----------------------------------
 ---@type TMobSkill
 local mobskillObject = {}
