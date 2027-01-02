@@ -1490,6 +1490,7 @@ status_effects:
     flags:
       - erasable
       - death
+      - on_zone
       - waltzable
       - no_cancel
     remove:  max_hp_boost
@@ -1500,6 +1501,7 @@ status_effects:
     flags:
       - erasable
       - death
+      - on_zone
       - waltzable
       - no_cancel
     remove:  max_mp_boost
@@ -2816,6 +2818,7 @@ status_effects:
     id: 289
     flags:
       - death
+      - on_zone
       - on_level_sync
     element: fire
 
@@ -5343,6 +5346,7 @@ status_effects:
     id: 574
     flags:
       - death
+      - on_zone
       - on_level_sync
 
   gestation:
