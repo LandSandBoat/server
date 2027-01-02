@@ -21,6 +21,18 @@ entity.onMobSpawn = function(mob)
     mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 148.
 end
 
+entity.onMobRoam = function(mob)
+    -- Stays with Jailer of Love when nobody is fighting.
+    local jailerOfLove = GetMobByID(ID.mob.JAILER_OF_LOVE)
+    if
+        jailerOfLove and
+        jailerOfLove:isAlive() and
+        not mob:hasFollowTarget()
+    then
+        mob:follow(jailerOfLove, xi.followType.ROAM)
+    end
+end
+
 entity.onMobFight = function(mob, target)
     local changeTime = mob:getLocalVar('changeTime')
 
@@ -47,6 +59,11 @@ entity.onMobFight = function(mob, target)
 end
 
 entity.onMobDespawn = function(mob)
+    -- Only a killed one counts.
+    if mob:getHP() > 0 then
+        return
+    end
+
     local jailerOfLove = GetMobByID(ID.mob.JAILER_OF_LOVE)
 
     if jailerOfLove then

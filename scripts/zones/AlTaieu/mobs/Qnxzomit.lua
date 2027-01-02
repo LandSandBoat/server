@@ -37,6 +37,22 @@ entity.onMobSpawn = function(mob)
     end
 end
 
+entity.onMobRoam = function(mob)
+    -- only JoL pops, they stay with her when nobody is fighting
+    if mob:getID() < ID.mob.JAILER_OF_LOVE then
+        return
+    end
+
+    local jailerOfLove = GetMobByID(ID.mob.JAILER_OF_LOVE)
+    if
+        jailerOfLove and
+        jailerOfLove:isAlive() and
+        not mob:hasFollowTarget()
+    then
+        mob:follow(jailerOfLove, xi.followType.ROAM)
+    end
+end
+
 entity.onMobEngage = function(mob, target)
     -- These are needed to make their NIN main job not behave like a beastmen NIN (no throwing or standing at range to cast)
     mob:setMobMod(xi.mobMod.NO_STANDBACK, 1)
@@ -45,8 +61,11 @@ entity.onMobEngage = function(mob, target)
 end
 
 entity.onMobDespawn = function(mob)
-    -- only JoL pops
-    if mob:getID() > ID.mob.JAILER_OF_LOVE then
+    -- only JoL pops, and only a killed one counts
+    if
+        mob:getID() > ID.mob.JAILER_OF_LOVE and
+        mob:getHP() == 0
+    then
         local jailerOfLove = GetMobByID(ID.mob.JAILER_OF_LOVE)
 
         if jailerOfLove then
