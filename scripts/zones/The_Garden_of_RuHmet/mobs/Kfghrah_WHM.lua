@@ -45,12 +45,12 @@ entity.onMobFight = function(mob, target)
     elseif desiredForm == 2 then -- Spider
         mob:setAutoAttackEnabled(true)
         mob:setMagicCastingEnabled(false)
-        mob:setDelay(240)
+        mob:setDelay(220)
         mob:setAnimationSub(2)
     elseif desiredForm == 3 then -- Bird
         mob:setAutoAttackEnabled(true)
         mob:setMagicCastingEnabled(false)
-        mob:setDelay(180)
+        mob:setDelay(160)
         mob:setAnimationSub(3)
     end
 end

@@ -776,8 +776,8 @@ templates:
     attributes:
       combat:
         skill: polearm
-        delay: 200
-      jobs: [drg, drg]
+        delay: 220
+      jobs: [drg, war]
       render:
         look:
           type:  standard
@@ -791,7 +791,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 15000
+        hp: 17910 # 16227 after its HP trait and the family HPP.
     loot:
       drops:
         - chance: always
@@ -817,7 +817,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
+        delay: 240
       jobs: [brd, war]
       resists:
         immune_status: [light_sleep, dark_sleep]
@@ -831,6 +831,8 @@ templates:
         links: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 1998 # 2118 after its HP trait.
 
   Ixaern_drk:
     id:         4660
@@ -841,8 +843,8 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
-      jobs: [drk, drk]
+        delay: 240
+      jobs: [drk, war]
       render:
         look:
           type:  standard
@@ -856,7 +858,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 21000
+        hp: 14658 # 13300 after its HP trait and the family HPP.
     loot:
       drops:
         - chance: always
@@ -957,7 +959,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 25000
+        hp: 32274 # 25915 after its HP trait and the family HPP.
         mp: 25000
     loot:
       drops:
@@ -998,7 +1000,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 25000
+        hp: 33105 # 26532 after its HP trait and the family HPP.
         mp: 25000
     loot:
       drops:
@@ -1042,7 +1044,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp:  9000
+        hp: 12505 # 10100 after its HP trait and the family HPP.
         mp: 10000
 
   Kfghrah_whm:
@@ -1079,7 +1081,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp:  9000
+        hp: 12505 # 10100 after its HP trait and the family HPP.
         mp: 10000
 
   Qnaern_rng:
@@ -1089,7 +1091,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
-      jobs: [rng, rng]
+      jobs: [rng, war]
       render:
         look:
           type:  standard
@@ -1100,6 +1102,8 @@ templates:
         links: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 7977 # 7287 after its HP trait and the family HPP.
 
   Qnzdei:
     id:         3272

@@ -152,7 +152,7 @@ templates:
     attributes:
       combat:
         skill:    scythe
-        delay:    280
+        delay:    240
         dmg_mult: 125
       jobs: [war, blm]
       resists:
@@ -172,7 +172,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 29200
+        hp: 29480 # 29600 after its HP trait.
     loot:
       drops:
         - chance: always
@@ -192,7 +192,7 @@ templates:
         skill:    scythe
         delay:    200
         dmg_mult: 125
-      jobs: [bst, bst]
+      jobs: [bst, war]
       resists:
         immune_status: [stun, light_sleep, dark_sleep]
       render:
@@ -209,7 +209,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 37000
+        hp: 32785 # 32905 after its HP trait.
     loot:
       drops:
         - chance: always
@@ -266,7 +266,7 @@ templates:
         skill:    dagger
         delay:    220
         dmg_mult: 125
-      jobs: [thf, thf]
+      jobs: [thf, war]
       render:
         look:
           type:  standard
@@ -281,7 +281,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 20000
+        hp: 21245 # 21365 after its HP trait.
     loot:
       drops:
         - chance: always
@@ -1037,7 +1037,7 @@ templates:
       combat:
         skill: polearm
         delay: 220
-      jobs: [drg, drg]
+      jobs: [drg, war]
       render:
         look:
           type:  standard
@@ -1049,7 +1049,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 2500
+        hp: 2972 # 3092 after its HP trait.
 
   Qnxzomit:
     id:         3271
@@ -1060,7 +1060,7 @@ templates:
       combat:
         skill: scythe
         delay: 200
-      jobs: [nin, nin]
+      jobs: [nin, war]
       render:
         look:
           type:  standard
@@ -1071,7 +1071,30 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 2500
+        hp: 2912 # 3092 after its HP traits.
+
+  Qnxzomit_2:
+    id:           3271
+    display_name: Qnxzomit
+    species:      xzomit
+    type:         [notorious]
+    skill_list:   xzomit
+    attributes:
+      combat:
+        skill: scythe
+        delay: 200
+      jobs: [nin, war]
+      render:
+        look:
+          type:  standard
+          model: 528
+        hitbox: 10
+      behaviors:
+        links: true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2000 # 2180 after its HP traits.
 
   Ruaern_blm:
     id:         5886
@@ -1312,7 +1335,7 @@ templates:
       combat:
         skill: scythe
         delay: 280
-      jobs: [pld, pld]
+      jobs: [pld, war]
       render:
         look:
           type:  standard
@@ -1328,7 +1351,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 2500
+        hp: 2972 # 3092 after its HP trait.
 
   Ulaern_blm:
     id:         6191
@@ -4099,27 +4122,33 @@ spawns:
     at:       [-279.194, -0.500, -465.362, 246]
     level:    [85, 85]
   16912840:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-286.000, -0.500, -465.000]
     level:    [80, 80]
   16912841:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-295.663, -0.060, -448.272, 149]
     level:    [80, 80]
   16912842:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-287.525, -0.500, -464.500, 69]
     level:    [80, 80]
   16912843:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-284.194, -0.500, -470.361, 246]
     level:    [80, 80]
   16912844:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-295.663, -0.060, -448.272, 149]
     level:    [80, 80]
   16912845:
-    template: Qnxzomit
+    template: Qnxzomit_2
+    script:   Qnxzomit
     at:       [-287.525, -0.500, -464.500, 69]
     level:    [80, 80]
   16912846:

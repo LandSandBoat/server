@@ -2,7 +2,7 @@
 -- Optic Induration
 -- Family: Zdei
 -- Description: Charges up a powerful, calcifying beam directed at targets in a fan-shaped area of effect. Additional Effect: Petrification & enmity reset
--- Notes: Charges up (three times) before actually being used (except Jailer of Temperance, who doesn't need to charge it up). The petrification lasts a very long time.
+-- Notes: Charges up (three times) before actually being used (Jailer of Temperance charges once and fires twice). The petrification lasts a very long time.
 -----------------------------------
 ---@type TMobSkill
 local mobskillObject = {}

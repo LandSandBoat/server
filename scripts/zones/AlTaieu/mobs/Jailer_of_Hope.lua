@@ -7,6 +7,14 @@ mixins = { require('scripts/mixins/job_special') }
 ---@type TMobEntity
 local entity = {}
 
+-- Always used twice in a row, the second time with no ready time.
+-- These are the milliseconds the first one holds it still.
+local repeatLocks =
+{
+    [xi.mobSkill.AERIAL_COLLISION] = 4200,
+    [xi.mobSkill.SPINE_LASH]       = 5400,
+}
+
 entity.onMobInitialize = function(mob)
     mob:setMobMod(xi.mobMod.ADD_EFFECT, 1)
     mob:setMobMod(xi.mobMod.IDLE_DESPAWN, 180)
@@ -22,10 +30,27 @@ entity.onMobInitialize = function(mob)
     mob:addImmunity(xi.immunity.POISON)
     mob:addImmunity(xi.immunity.SILENCE)
     mob:addImmunity(xi.immunity.STUN)
+
+    -- It uses no moves during Mighty Strikes, and forgets one it was about to repeat.
+    mob:addListener('EFFECT_GAIN', 'JOH_MIGHTY_STRIKES_GAIN', function(mobArg, effect)
+        if effect:getEffectType() == xi.effect.MIGHTY_STRIKES then
+            mobArg:setMobAbilityEnabled(false)
+            mobArg:setLocalVar('repeatMove', 0)
+            mobArg:clearActionQueue()
+        end
+    end)
+
+    mob:addListener('EFFECT_LOSE', 'JOH_MIGHTY_STRIKES_LOSE', function(mobArg, effect)
+        if effect:getEffectType() == xi.effect.MIGHTY_STRIKES then
+            mobArg:setMobAbilityEnabled(true)
+        end
+    end)
 end
 
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 150)
+    mob:setMod(xi.mod.DOUBLE_ATTACK, 56)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 255, the highest speed there is.
     mob:setMobMod(xi.mobMod.BASE_DAMAGE_MODIFIER, 78) -- 175 total weapon damage
     mob:addMod(xi.mod.EVA, 30)
     mob:addMod(xi.mod.DEFP, 50)
@@ -37,7 +62,8 @@ entity.onMobSpawn = function(mob)
     xi.mix.jobSpecial.config(mob, {
         specials =
         {
-            { id = xi.mobSkill.MIGHTY_STRIKES_1, cooldown = 90, hpp = math.randomInt(85, 95) }, -- 'May use Mighty Strikes multiple times.'
+            -- Capture needed. Seen once a fight, at 43 and 27 percent HP.
+            { id = xi.mobSkill.MIGHTY_STRIKES_1, hpp = math.randomInt(25, 45) },
         },
     })
 
@@ -57,6 +83,10 @@ entity.onMobSpawn = function(mob)
     end)
 end
 
+entity.onMobEngage = function(mob, target)
+    mob:setLocalVar('repeatMove', 0)
+end
+
 entity.onMobFight = function(mob, target)
     if xi.combat.behavior.isEntityBusy(mob) then
         return
@@ -71,34 +101,45 @@ entity.onMobFight = function(mob, target)
         mob:setLocalVar('SpellTime', 0)
     end
 
-    -- Occasionally Uses Aerial Collision or Spine Lash twice in a row with no ready time
+    -- Tries again when its target was out of reach for the second one.
     local repeatMove = mob:getLocalVar('repeatMove')
-    if
-        repeatMove ~= 0 and
-        math.randomInt(1, 100) <= 75 -- High chance to use it again
-    then
+    if repeatMove ~= 0 then
         mob:useMobAbility(repeatMove, nil, 0)
     end
 end
 
+entity.onMobMobskillChoose = function(mob, target, skillId)
+    -- Most of its moves are Aerial Collision.
+    if math.randomInt(1, 100) <= 62 then
+        return xi.mobSkill.AERIAL_COLLISION
+    end
+
+    return utils.randomEntry({ xi.mobSkill.SPINE_LASH, xi.mobSkill.VOICELESS_STORM, xi.mobSkill.PLASMA_CHARGE })
+end
+
+entity.onMobSkillReadyTime = function(target, mob, skill)
+    if skill:getID() == xi.mobSkill.AERIAL_COLLISION then
+        return 2000
+    end
+end
+
 entity.onMobWeaponSkill = function(mob, target, skill, action)
+    -- Runs for every target hit, but each move counts once.
+    if target:getID() ~= skill:getTargets()[1]:getID() then
+        return
+    end
+
     local skillId = skill:getID()
     if skillId == xi.mobSkill.PLASMA_CHARGE then -- Set spell list for Burst2/Thundaga3 upon using Plasma Charge. Allow for 60 seconds.
         mob:setSpellList(xi.mobSpellList.JAILER_OF_HOPE)
         mob:setLocalVar('SpellTime', GetSystemTime() + 60)
-    elseif
-        skillId == xi.mobSkill.AERIAL_COLLISION or
-        skillId == xi.mobSkill.SPINE_LASH or
-        skillId == xi.mobSkill.TIDAL_DIVE
-    then
-        local repeatMove = mob:getLocalVar('repeatMove')
-        if
-            repeatMove ~= 0 and
-            skillId == repeatMove
-        then
+    elseif repeatLocks[skillId] then
+        if mob:getLocalVar('repeatMove') == skillId then
             mob:setLocalVar('repeatMove', 0)
         else
             mob:setLocalVar('repeatMove', skillId)
+            skill:setAnimationTime(repeatLocks[skillId])
+            mob:useMobAbility(skillId, nil, 0)
         end
     end
 end
@@ -113,6 +154,10 @@ entity.onAdditionalEffect = function(mob, target, damage)
     }
 
     return xi.combat.action.executeAddEffectEnfeeblement(mob, target, pTable)
+end
+
+entity.onMobDespawn = function(mob)
+    mob:delStatusEffect(xi.effect.MIGHTY_STRIKES)
 end
 
 return entity

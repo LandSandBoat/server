@@ -25,6 +25,7 @@ zones[xi.zone.ALTAIEU] =
         LIGHT_STOLEN                  = 7523, -- The <item> was stolen by Nag'molada...
         OBTAIN_BUT_STOLEN             = 7524, -- You obtain the <item>, only to have it stolen by Nag'molada...
         RETURN_AMULET_TO_PRISHE       = 7548, -- You return the <item> to Prishe.
+        VOIDWALKER_DESPAWN            = 7585, -- The monster fades before your eyes, a look of disappointment on its face.
         HOMEPOINT_SET                 = 7589, -- Home point set!
     },
     mob =

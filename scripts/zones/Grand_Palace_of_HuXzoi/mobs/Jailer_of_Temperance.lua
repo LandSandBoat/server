@@ -17,6 +17,14 @@ local resistConfigs = {
     [3] = { HTH = -10000, SLASH = 0, PIERCE = -10000, IMPACT = -10000 }  -- Rings
 }
 
+-- Milliseconds each move holds it still. Optic Induration always does, the others only during Meikyo Shisui.
+local moveLocks =
+{
+    [xi.mobSkill.OPTIC_INDURATION] = 2200,
+    [xi.mobSkill.DECAYED_FILAMENT] = 6600,
+    [xi.mobSkill.REACTOR_OVERLOAD] = 5400,
+}
+
 entity.spawnPoints =
 {
     { x = -426.739, y = -0.500, z =  687.728 }
@@ -52,6 +60,8 @@ entity.onMobSpawn = function(mob)
     mob:addMod(xi.mod.ATT, mob:getMod(xi.mod.ATT) * 0.65) -- Increase attack by 65%
     mob:delMod(xi.mod.DEF, 50)
     mob:setMod(xi.mod.STORETP, 110)
+    mob:setMod(xi.mod.DOUBLE_ATTACK, 48)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 148.
 
     -- Change animation to pot
     mob:setAnimationSub(0)
@@ -62,7 +72,7 @@ entity.onMobSpawn = function(mob)
         between  = 45,
         specials =
         {
-            { id = xi.mobSkill.MEIKYO_SHISUI_1, hpp = math.randomInt(65, 70) },
+            { id = xi.mobSkill.MEIKYO_SHISUI_1, hpp = math.randomInt(55, 65) },
             { id = xi.mobSkill.MEIKYO_SHISUI_1, hpp = math.randomInt(35, 40) },
         },
     })
@@ -86,6 +96,11 @@ entity.onMobFight = function(mob)
 
     -- No form changes while under the effect of Meikyo Shisui
     if mob:hasStatusEffect(xi.effect.MEIKYO_SHISUI) then
+        -- It ends with the sixth move.
+        if mob:getLocalVar('[MeikyoShisui]MobSkillCount') == 0 then
+            mob:delStatusEffect(xi.effect.MEIKYO_SHISUI)
+        end
+
         return
     end
 
@@ -105,8 +120,8 @@ entity.onMobFight = function(mob)
         mob:setAnimationSub(1)
 
         -- Schedule the actual form change after a brief delay
-        mob:timer(2000, function(mobArg)
-            if mobArg then
+        mob:timer(3200, function(mobArg)
+            if mobArg:isAlive() then
                 mobArg:setAnimationSub(newForm)
                 applyResistances(mobArg, newForm)
             end
@@ -141,8 +156,13 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
                 return
             end
 
+            -- Charges most of the time. A charge during a form change would fire from the next form.
+            if mob:actionQueueEmpty() and math.randomInt(1, 100) <= 80 then
+                table.insert(skillList, xi.mobSkill.OPTIC_INDURATION_CHARGE)
+                return
+            end
+
             table.insert(skillList, xi.mobSkill.REACTOR_COOL)
-            table.insert(skillList, xi.mobSkill.OPTIC_INDURATION)
         end,
 
         [2] = function()
@@ -169,6 +189,37 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
     }
 
     return skillList[math.randomInt(1, #skillList)]
+end
+
+entity.onMobWeaponSkill = function(mob, target, skill, action)
+    local skillId = skill:getID()
+
+    -- Charges once, then fires twice.
+    if skillId == xi.mobSkill.OPTIC_INDURATION_CHARGE then
+        mob:useMobAbility(xi.mobSkill.OPTIC_INDURATION, nil, 1)
+        mob:useMobAbility(xi.mobSkill.OPTIC_INDURATION, nil, 1)
+        return
+    end
+
+    -- The first move follows Meikyo Shisui right away.
+    if skillId == xi.mobSkill.MEIKYO_SHISUI_1 then
+        skill:setAnimationTime(0)
+        return
+    end
+
+    local lockTime = moveLocks[skillId]
+    if not lockTime then
+        return
+    end
+
+    local meikyoEffect = mob:getStatusEffect(xi.effect.MEIKYO_SHISUI)
+    if meikyoEffect then
+        meikyoEffect:setDuration(60000) -- All six moves can take 40 seconds.
+    end
+
+    if meikyoEffect or skillId == xi.mobSkill.OPTIC_INDURATION then
+        skill:setAnimationTime(lockTime)
+    end
 end
 
 entity.onMobDespawn = function(mob)

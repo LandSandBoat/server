@@ -34,19 +34,19 @@ local function toggleBracelets(mob)
     local braceletActive = mob:getLocalVar('braceletActive')
 
     if braceletActive == 0 then
-        mob:setLocalVar('braceletTimer', GetSystemTime() + 30)
+        mob:setLocalVar('braceletTimer', GetSystemTime() + 32)
         mob:setLocalVar('braceletActive', 1)
         mob:setAnimationSub(2)
         mob:addMod(xi.mod.ATTP, 30)
         mob:addMod(xi.mod.ACC, 40)
-        mob:addMod(xi.mod.DELAYP, -33)
+        mob:addMod(xi.mod.DELAYP, -27)
     elseif braceletActive == 1 then
-        mob:setLocalVar('braceletTimer', GetSystemTime() + 80)
+        mob:setLocalVar('braceletTimer', GetSystemTime() + math.randomInt(75, 115))
         mob:setLocalVar('braceletActive', 0)
         mob:setAnimationSub(1)
         mob:delMod(xi.mod.ACC, 40)
         mob:delMod(xi.mod.ATTP, 30)
-        mob:delMod(xi.mod.DELAYP, -33)
+        mob:delMod(xi.mod.DELAYP, -27)
     end
 end
 
@@ -63,10 +63,11 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.STORETP, 100)
-    mob:setLocalVar('braceletTimer', GetSystemTime() + 80)
 end
 
 entity.onMobEngage = function(mob, target)
+    mob:setLocalVar('braceletTimer', GetSystemTime() + math.randomInt(64, 80))
+
     -- Set repop on Wynavs to 20 seconds after engaged
     for _, i in ipairs(pets) do
         local wynav = GetMobByID(i)
@@ -130,7 +131,10 @@ entity.onMobMobskillChoose = function(mob, target, skillId)
 end
 
 entity.onMobDisengage = function(mob)
-    mob:setLocalVar('braceletActive', 0)
+    if mob:getLocalVar('braceletActive') == 1 then
+        toggleBracelets(mob)
+    end
+
     mob:setAnimationSub(1)
 end
 

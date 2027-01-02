@@ -49,6 +49,7 @@ entity.onMobSpawn = function(mob)
     mob:setMod(xi.mod.ATTP, 50)
     mob:setMod(xi.mod.MATT, 190)
     mob:setMod(xi.mod.STORETP, 100)
+    mob:setMobMod(xi.mobMod.RUN_SPEED_MULT, 370) -- Chases at 148.
     mob:setMobMod(xi.mobMod.HP_STANDBACK, -1) -- Never standback.
 
     -- Jailer of Faith uses Manafont 3 times, starting at 75% HP.

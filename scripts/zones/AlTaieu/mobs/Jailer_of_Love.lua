@@ -2,6 +2,9 @@
 -- Area: Al'Taieu
 --   NM: Jailer of Love
 -- !pos 431.522 -0.912 -603.503 33
+-- Since the September 9, 2008 version update, it is gone two hours after it appears.
+-- Source: https://www.playonline.com/pcd/verup/ff11/detail/3656/detail.html
+-- Source: https://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
 -----------------------------------
 local ID = zones[xi.zone.ALTAIEU]
 -----------------------------------
@@ -17,19 +20,10 @@ xi.jol.lastEnmityList = {}
 -- Bio 3 DoT power
 -- better MP estimation and/or does it have refresh
 -- MAB if any
--- is it only sharks that can be used with Astral Flow? If not, what TP moves do they use?
 
-local minionGroup =
-{
-    [0] = 10, -- Qnxzomit
-    [1] = 19, -- Qnhpemde
-    [2] =  1, -- Ruphuabo
-    [3] = 13, -- Qnxzomit
-    [4] = 22, -- Qnhpemde
-    [5] =  4, -- Ruphuabo
-    [6] = 16, -- Qnxzomit
-    [7] = 25, -- Qnhpemde
-}
+-- Its minions come in groups of three. These are the offsets of the first one in each.
+-- The first nine calls take turns: Ru'phuabo, Qn'xzomit, Qn'hpemde.
+local firstCalls = { 1, 10, 19, 4, 13, 22, 7, 16, 25 }
 
 local spellLists =
 {
@@ -52,89 +46,50 @@ local astralFlowPets = function()
     for i = ID.mob.JAILER_OF_LOVE + 1, ID.mob.JAILER_OF_LOVE + 27 do
         local pet = GetMobByID(i)
         if pet and pet:isAlive() then
-
-            -- Not sure there's any proof of what xzomit/hpmede do here.
-            -- There is confirmation of aerial collision
-            -- Picking annoying abilities for now...
-            pet:timer(1500, function(petArg)
+            pet:timer(1100, function(petArg)
                 if
                     petArg:getSpecies() == xi.mobSpecies.XZOMIT or -- xzomit
                     petArg:getSpecies() == xi.mobSpecies.XZOMIT_CHILD    -- xzomit child
                 then
-                    petArg:useMobAbility(xi.mobSkill.MANTLE_PIERCE)
+                    petArg:useMobAbility(xi.mobSkill.MANTLE_PIERCE, nil, 350)
                 elseif petArg:getSpecies() == xi.mobSpecies.HPEMDE then -- hpemde
-                    petArg:useMobAbility(xi.mobSkill.SINUATE_RUSH)
+                    petArg:useMobAbility(xi.mobSkill.SINUATE_RUSH, nil, 350)
                 elseif petArg:getSpecies() == xi.mobSpecies.PHUABO then -- Phuabo
-                    petArg:useMobAbility(xi.mobSkill.AERIAL_COLLISION)
+                    petArg:useMobAbility(xi.mobSkill.AERIAL_COLLISION, nil, 350)
                 end
             end)
         end
     end
 end
 
-local spawnPets = function(mob, minionOffset)
+local spawnPets = function(mob, groupOffset)
     mob:entityAnimationPacket('casm')
     mob:setAutoAttackEnabled(false)
     mob:setMagicCastingEnabled(false)
     mob:setMobAbilityEnabled(false)
-    mob:timer(3000, function(mobArg)
-        if mobArg:isAlive() then
-            mobArg:entityAnimationPacket('shsm')
-            mobArg:setAutoAttackEnabled(true)
-            mobArg:setMagicCastingEnabled(true)
-            mobArg:setMobAbilityEnabled(true)
-            GetMobByID(minionOffset + 0):setSpawn(mobArg:getXPos() + 4, mobArg:getYPos(), mobArg:getZPos())
-            GetMobByID(minionOffset + 1):setSpawn(mobArg:getXPos(), mobArg:getYPos(), mobArg:getZPos() + 4)
-            GetMobByID(minionOffset + 2):setSpawn(mobArg:getXPos(), mobArg:getYPos(), mobArg:getZPos() - 4)
-            SpawnMob(minionOffset + 0)
-            SpawnMob(minionOffset + 1)
-            SpawnMob(minionOffset + 2)
-            GetMobByID(minionOffset + 0):updateEnmity(mobArg:getTarget())
-            GetMobByID(minionOffset + 1):updateEnmity(mobArg:getTarget())
-            GetMobByID(minionOffset + 2):updateEnmity(mobArg:getTarget())
+    mob:timer(5000, function(mobArg)
+        if not mobArg:isAlive() then
+            return
         end
-    end)
-end
 
-local spawnSharks = function(mob)
-    -- determine which sharks are currently spawned
-    local phuaboUp = {}
-    local phuaboDn = {}
-    for i = ID.mob.JAILER_OF_LOVE + 1, ID.mob.JAILER_OF_LOVE + 9 do
-        local phuabo = GetMobByID(i)
+        mobArg:entityAnimationPacket('shsm')
+        mobArg:setAutoAttackEnabled(true)
+        mobArg:setMagicCastingEnabled(true)
+        mobArg:setMobAbilityEnabled(true)
 
-        if phuabo then
-            if phuabo:isAlive() then
-                table.insert(phuaboUp, i)
-            elseif not phuabo:isSpawned() then
-                table.insert(phuaboDn, i)
+        local pos    = mobArg:getPos()
+        local target = mobArg:getTarget()
+        for i, offset in ipairs({ { x = 2, z = 2 }, { x = -2, z = 2 }, { x = 2, z = -2 } }) do
+            local minion = GetMobByID(mobArg:getID() + groupOffset + i - 1)
+            if minion and not minion:isSpawned() then
+                minion:setSpawn(pos.x + offset.x, pos.y, pos.z + offset.z)
+                SpawnMob(minion:getID())
+                if target then
+                    minion:updateEnmity(target)
+                end
             end
         end
-    end
-
-    -- how many sharks spawn depends on number currently alive
-    -- https://www.bg-wiki.com/bg/Jailer_of_Love
-    local numToSpawn = 0
-    if #phuaboUp == 2 then
-        numToSpawn = 1
-    elseif #phuaboUp == 0 or #phuaboUp == 3 then
-        numToSpawn = 3
-    elseif #phuaboUp == 1 then
-        numToSpawn = math.randomInt(1, 3)
-    end
-
-    -- spawn sharks
-    for i = 1, math.min(numToSpawn, #phuaboDn) do
-        -- spawnSharks(mob, phuaboDn)
-        local target = mob:getTarget()
-        local phuabo = GetMobByID(phuaboDn[i])
-
-        if phuabo then
-            phuabo:setSpawn(target:getXPos() + math.randomInt(-2, 2), target:getYPos(), target:getZPos())
-            SpawnMob(phuaboDn[i])
-            phuabo:updateEnmity(target)
-        end
-    end
+    end)
 end
 
 local cleanupPets = function(mob)
@@ -163,6 +118,11 @@ end
 
 entity.onMobSpawn = function(mob)
     mob:setAnimationSub(0)
+    mob:setLocalVar('vanishTime', GetSystemTime() + utils.hours(2))
+
+    -- Both are off while it calls minions, and it can die or vanish then.
+    mob:setAutoAttackEnabled(true)
+    mob:setMobAbilityEnabled(true)
 
     mob:setBehavior(xi.behavior.STANDBACK)
     mob:setMobMod(xi.mobMod.STANDBACK_RANGE, 13) -- Guessed, seems approximate based on era videos
@@ -194,13 +154,6 @@ entity.onMobSpawn = function(mob)
     mob:setLocalVar('currentAbsorb', currentAbsorb)
     mob:setSpellList(spellLists[currentAbsorb])
     mob:setMod(getAbsorbMod(currentAbsorb), 100)
-
-    xi.mix.jobSpecial.config(mob, {
-        specials =
-        {
-            { id = xi.mobSkill.ASTRAL_FLOW_1, hpp = math.randomInt(45, 55) },
-        },
-    })
 end
 
 entity.onMobEngage = function(mob, target)
@@ -208,11 +161,19 @@ entity.onMobEngage = function(mob, target)
     mob:setUntargetable(false)
     mob:setMagicCastingEnabled(true)
     mob:setAnimationSub(2)
-    mob:setLocalVar('elementAbsorb', GetSystemTime() + 120)
-    mob:setLocalVar('pop_pets', GetSystemTime() + 150) -- wait 2.5 minutes until spawning initial mobs
+    mob:setLocalVar('elementAbsorb', GetSystemTime() + math.randomInt(125, 185))
+    mob:setLocalVar('pop_pets', GetSystemTime() + math.randomInt(125, 185))
+    mob:setLocalVar('astralFlowHPP', 80)
 end
 
 entity.onMobFight = function(mob, target)
+    local currentTime = GetSystemTime()
+    if currentTime >= mob:getLocalVar('vanishTime') then
+        mob:messageText(mob, ID.text.VOIDWALKER_DESPAWN, false, 6)
+        DespawnMob(mob:getID())
+        return
+    end
+
     local distance = mob:checkDistance(target)
     local drawInTable =
     {
@@ -236,11 +197,11 @@ entity.onMobFight = function(mob, target)
         mob:setMod(xi.mod.DMGMAGIC, -2500) -- magic damage taken reduced from 50% to 25% after killing nine xzomits and hpemdes
     end
 
-    -- every 2 minutes JoL will change the element it absorbs/casts spells this change happens after a two hour animation
-    if GetSystemTime() > mob:getLocalVar('elementAbsorb') then
+    -- every 2 to 3 minutes JoL will change the element it absorbs/casts spells this change happens after a two hour animation
+    if currentTime > mob:getLocalVar('elementAbsorb') then
 
         local previousAbsorb = mob:getLocalVar('currentAbsorb')
-        mob:setLocalVar('elementAbsorb', GetSystemTime() + 60)
+        mob:setLocalVar('elementAbsorb', currentTime + math.randomInt(125, 185))
         mob:setLocalVar('twohour_tp', mob:getTP())
 
         -- remove previous absorb mod, if set
@@ -261,34 +222,54 @@ entity.onMobFight = function(mob, target)
         mob:setLocalVar('twohour_tp', 0)
     end
 
-    -- spawn minions in 2.5 minute intervals
+    -- Calls minions every 2 to 3 minutes.
     if
-        GetSystemTime() > mob:getLocalVar('pop_pets') and
-        mob:canUseAbilities()
+        currentTime > mob:getLocalVar('pop_pets') and
+        mob:canUseAbilities() and
+        mob:actionQueueEmpty()
     then
-        mob:setLocalVar('pop_pets', GetSystemTime() + 150)
+        mob:setLocalVar('pop_pets', currentTime + math.randomInt(125, 185))
 
-        local spawns = mob:getLocalVar('SPAWNS')
-        if spawns < 8 then
-            local minionOffset = ID.mob.JAILER_OF_LOVE + minionGroup[spawns]
-            spawnPets(mob, minionOffset)
-        elseif spawns > 8 then
-            mob:entityAnimationPacket('casm')
-            mob:setAutoAttackEnabled(false)
-            mob:setMagicCastingEnabled(false)
-            mob:setMobAbilityEnabled(false)
-            mob:timer(3000, function(mobArg)
-                if mobArg:isAlive() then
-                    mobArg:entityAnimationPacket('shsm')
-                    mobArg:setAutoAttackEnabled(true)
-                    mobArg:setMagicCastingEnabled(true)
-                    mobArg:setMobAbilityEnabled(true)
-                    spawnSharks(mobArg)
-                end
-            end)
+        local calls       = mob:getLocalVar('SPAWNS') + 1
+        local groupOffset = firstCalls[calls]
+        mob:setLocalVar('SPAWNS', calls)
+
+        -- Later calls fill the first group with someone missing.
+        for i = 1, 27 do
+            if groupOffset then
+                break
+            end
+
+            local minion = GetMobByID(mob:getID() + i)
+            if minion and not minion:isSpawned() then
+                groupOffset = i - (i - 1) % 3
+            end
         end
 
-        mob:setLocalVar('SPAWNS', spawns + 1)
+        if groupOffset then
+            spawnPets(mob, groupOffset)
+        end
+    end
+
+    -- Uses Astral Flow at 80 percent HP and each time it has lost another 20, but only with a minion alive.
+    -- Capture needed. Only the 80 percent is certain. The next one came 10 seconds later, near 50.
+    local hpp = mob:getHPP()
+    if
+        hpp <= mob:getLocalVar('astralFlowHPP') and
+        currentTime >= mob:getLocalVar('astralFlowTime') and
+        mob:canUseAbilities() and
+        mob:actionQueueEmpty()
+    then
+        for offset = 1, 27 do
+            local minion = GetMobByID(mob:getID() + offset)
+            if minion and minion:isAlive() then
+                -- It has no avatar. Astral Flow calls the mob at this offset unless it is already up, so this is one that is.
+                mob:setMobMod(xi.mobMod.ASTRAL_PET_OFFSET, offset)
+                mob:setLocalVar('astralFlowHPP', math.max(hpp - 20, 0))
+                mob:useMobAbility(xi.mobSkill.ASTRAL_FLOW_1)
+                break
+            end
+        end
     end
 
     -- empty table
@@ -314,6 +295,7 @@ entity.onMobWeaponSkill = function(mob, target, skill, action)
     local skillId = skill:getID()
 
     if skillId == xi.mobSkill.ASTRAL_FLOW_1 then
+        mob:setLocalVar('astralFlowTime', GetSystemTime() + 10)
         astralFlowPets()
     end
 end

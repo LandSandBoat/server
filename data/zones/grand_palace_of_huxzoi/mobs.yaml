@@ -748,8 +748,8 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
-      jobs: [mnk, mnk]
+        delay: 240
+      jobs: [mnk, war]
       render:
         look:
           type:  standard
@@ -764,7 +764,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 13000
+        hp: 15276 # 14135 after its HP traits and the family HPP.
 
   Ixghrah:
     id:         2113
@@ -817,7 +817,7 @@ templates:
       spawn:
         type: [lottery]
       stats:
-        hp: 25000
+        hp: 34875 # 27900 after the family HPP.
     loot:
       drops:
         - chance: always
@@ -836,7 +836,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
-      jobs: [rdm, rdm]
+      jobs: [rdm, war]
       render:
         look:
           type:  standard
@@ -850,7 +850,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 7500
+        hp: 7991 # 7300 after its HP trait and the family HPP.
 
   Qnaern_whm:
     id:         4651
@@ -861,7 +861,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
-      jobs: [whm, whm]
+      jobs: [whm, war]
       render:
         look:
           type:  standard
@@ -875,7 +875,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 7500
+        hp: 7991 # 7300 after its HP trait and the family HPP.
 
   Quasilumin:
     id:      7057
