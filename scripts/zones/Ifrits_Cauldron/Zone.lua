@@ -29,6 +29,11 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+zoneObject.afterZoneIn = function(player)
+    player:entityVisualPacket('st01', player)
+    player:entityVisualPacket('st02', player)
+end
+
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 

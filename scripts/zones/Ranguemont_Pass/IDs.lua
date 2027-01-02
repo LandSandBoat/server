@@ -39,6 +39,7 @@ zones[xi.zone.RANGUEMONT_PASS] =
     },
     npc =
     {
+        STONE_PLAT = GetFirstID('Stone_Plat'),
     },
 }
 

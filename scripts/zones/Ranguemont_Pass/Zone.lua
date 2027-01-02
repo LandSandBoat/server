@@ -36,6 +36,12 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+zoneObject.afterZoneIn = function(player)
+    -- Also sent while Myffore's door is open.
+    -- Capture needed
+    player:entityVisualPacket('fust', player)
+end
+
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 
