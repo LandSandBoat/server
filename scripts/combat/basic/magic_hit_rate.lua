@@ -155,8 +155,6 @@ local function magicAccuracyFromStatusEffects(actor, params)
     -- Elemental seal
     if
         actor:hasStatusEffect(xi.effect.ELEMENTAL_SEAL) and
-        params.skillType ~= xi.skill.DARK_MAGIC and
-        params.skillType ~= xi.skill.DIVINE_MAGIC and
         params.magicalElement > 0
     then
         magicAcc = magicAcc + 256
