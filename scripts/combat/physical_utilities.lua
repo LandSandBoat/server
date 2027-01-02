@@ -1521,11 +1521,10 @@ xi.combat.physical.isBlocked = function(defender, attacker)
             blocked = true
         end
 
-        -- Handle skill ups.
+        -- Unlike parry and guard, shield skill only rises on a block.
         if
-            defender:isPC() and
-            (blocked or                                  -- We blocked
-            not xi.settings.map.DEFENSIVE_OLD_SKILLUP_STYLE) -- Old style skillup is not enabled
+            blocked and
+            defender:isPC()
         then
             defender:trySkillUp(xi.skill.SHIELD, attacker:getMainLvl())
         end

@@ -227,8 +227,9 @@ xi.settings.map =
     -- Adds extra time to mob despawn in seconds. Base time is 25s, so a setting of 5 here would be a total of 30 seconds.
     MOB_ADDITIONAL_TIME_TO_DEAGGRO = 0,
 
-    -- Allows parry, block, and guard to skill up regardless of the action occuring.
-    -- This did not happen in previous eras
+    -- When false, parry and guard can skill up on any hit, as on retail since the July 2012 update.
+    -- When true, they only skill up when they activate, as in previous eras.
+    -- Shield only skills up on a block either way.
     DEFENSIVE_OLD_SKILLUP_STYLE = false,
 
     -- Globally adjusts ALL battlefield level caps by this many levels.
