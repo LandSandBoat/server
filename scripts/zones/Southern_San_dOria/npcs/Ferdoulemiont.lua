@@ -7,18 +7,17 @@ local ID = zones[xi.zone.SOUTHERN_SAN_DORIA]
 ---@type TNpcEntity
 local entity = {}
 
-local pathNodes =
-{
-    { x = 10.886, y = 2.200, z = -95.739, rotation = 224, wait = 8000 },
-    { rotation =   0, wait = 8000 },
-    { rotation = 224, wait = 8000 },
-    { rotation = 192, wait = 8000 },
-}
-
 entity.onSpawn = function(npc)
     npc:initNpcAi()
-    npc:setPos(xi.path.first(pathNodes))
-    npc:pathThrough(pathNodes, xi.path.flag.PATROL)
+    npc:pathThrough({ { wait = 4700 } }, xi.path.flag.PATROL)
+end
+
+-- Turns to watch one of the three chocobos.
+entity.onPathPoint = function(npc)
+    local chocobo = GetNPCByID(ID.npc.CHOCOBO_1 + math.randomInt(0, 2))
+    if chocobo then
+        npc:lookAt(chocobo:getPos())
+    end
 end
 
 entity.onTrigger = function(player, npc)

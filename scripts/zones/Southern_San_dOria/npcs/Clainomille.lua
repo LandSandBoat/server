@@ -8,12 +8,16 @@ local entity = {}
 
 local pathNodes =
 {
-    { x = -66.767, y = 2.000, z = -11.673, rotation = 220, wait = 8000 },
-    { x = -74.918, z = -4.125, rotation = 220, wait = 8000 },
-    { x = -76.530, z = 0.443 },
-    { x = -75.314, z = 1.616, rotation = 35, wait = 8000 },
-    { x = -76.530, z = 0.443 },
-    { x = -74.918, z = -4.125 },
+    { x = -66.767, y = 2.000, z = -11.673, wait = 300 },
+    { rotation = 221, wait = 10700 },
+    { x = -74.918, z = -4.125, wait = 300 },
+    { rotation = 224, wait = 4700 },
+    { x = -76.800, z = 0.300 },
+    { x = -75.314, z = 1.616, wait = 300 },
+    { rotation = 35, wait = 4900 },
+    { x = -76.800, z = 0.300 },
+    { x = -74.918, z = -4.125, wait = 300 },
+    { rotation = 224, wait = 4700 },
 }
 
 entity.onSpawn = function(npc)
