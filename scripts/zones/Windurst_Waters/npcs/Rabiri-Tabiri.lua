@@ -2,20 +2,29 @@
 -- Area: Windurst Waters
 --  NPC: Rabiri-Tabiri
 -----------------------------------
+local ID = zones[xi.zone.WINDURST_WATERS]
+-----------------------------------
 ---@type TNpcEntity
 local entity = {}
 
-local pathNodes =
-{
-    { x = -109.833, y = -2.000, z = 49.970, rotation = 32, wait = 6000 },
-    { x = -97.530, z = 50.283, rotation = 118, wait = 6000 },
-    { x = -104.014, z = 42.639, rotation = 214, wait = 6000 },
-}
-
 entity.onSpawn = function(npc)
     npc:initNpcAi()
-    npc:setPos(xi.path.first(pathNodes))
-    npc:pathThrough(pathNodes, bit.bor(xi.path.flag.PATROL, xi.path.flag.RUN))
+    npc:pathThrough({ { wait = 3100 } }, xi.path.flag.PATROL)
+end
+
+entity.onPathPoint = function(npc)
+    local jantaJonta = GetNPCByID(ID.npc.JANTA_JONTA)
+    if jantaJonta then
+        npc:lookAt(jantaJonta:getPos())
+    end
+end
+
+-- Runs to where Janta-Jonta is now, always one step behind.
+entity.onPathComplete = function(npc)
+    local jantaJonta = GetNPCByID(ID.npc.JANTA_JONTA)
+    if jantaJonta then
+        npc:pathThrough({ jantaJonta:getPos(), { wait = 3100 } }, xi.path.flag.PATROL)
+    end
 end
 
 return entity

@@ -57,6 +57,7 @@ zones[xi.zone.WINDURST_WALLS] =
     },
     npc =
     {
+        JUNA_MOSHAL = GetFirstID('Juna_Moshal'),
     },
 }
 

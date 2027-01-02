@@ -1411,9 +1411,8 @@ npcs:
         type:  standard
         model: 809
       entity_flags: 27
-      animation:    animation_34
       name_prefix:  32
-      moving:       1
+      moving:        1
     status:   normal
     widescan: true
 
