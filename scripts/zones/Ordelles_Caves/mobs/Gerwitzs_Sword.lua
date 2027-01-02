@@ -4,6 +4,7 @@
 -- !pos -51 0.1 3 193
 -----------------------------------
 local ordellesID = zones[xi.zone.ORDELLES_CAVES]
+mixins = { require('scripts/mixins/job_special') }
 -----------------------------------
 ---@type TMobEntity
 local entity = {}

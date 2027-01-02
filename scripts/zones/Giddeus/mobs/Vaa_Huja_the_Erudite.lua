@@ -2,6 +2,8 @@
 -- Area: Giddeus
 --   NM: Vaa Huja the Erudite
 -----------------------------------
+mixins = { require('scripts/mixins/job_special') }
+-----------------------------------
 ---@type TMobEntity
 local entity = {}
 
