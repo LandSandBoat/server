@@ -29,14 +29,14 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     if xi.mobskills.processDamage(mob, target, skill, action, info) then
         target:takeDamage(info.damage, mob, info.attackType, info.damageType, { breakBind = false })
 
-        -- TODO: Capture power/durations of various effects.
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.SLOW, 1250, 0, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.POISON, 1, 3, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.SILENCE, 1, 0, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.PARALYSIS, 15, 0, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.BIND, 1, 0, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.BLINDNESS, 15, 0, 60)
-        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.WEIGHT, 50, 0, 60)
+        -- TODO: Capture power of Blindness.
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.SLOW, 2500, 0, math.randomInt(90, 180))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.POISON, 1, 3, math.randomInt(90, 300))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.SILENCE, 1, 0, math.randomInt(30, 60))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.PARALYSIS, 30, 0, math.randomInt(90, 180))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.BIND, 1, 0, math.randomInt(30, 60))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.BLINDNESS, 15, 0, math.randomInt(90, 180))
+        xi.mobskills.mobStatusEffectMove(mob, target, xi.effect.WEIGHT, 50, 0, math.randomInt(90, 180))
     end
 
     return info.damage
