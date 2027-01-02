@@ -292,11 +292,25 @@ end
 xi.moghouse.onMoghouseZoneIn = function(player, prevZone)
     local cs = -1
 
-    player:eraseAllStatusEffect()
-    player:delStatusEffectSilent(xi.effect.POISON)
-    player:delStatusEffectSilent(xi.effect.BLINDNESS)
-    player:delStatusEffectSilent(xi.effect.PARALYSIS)
-    player:delStatusEffectSilent(xi.effect.SILENCE)
+    -- Retail wears off effects that drain HP over time, other ailments stay
+    local damageOverTime =
+    {
+        xi.effect.POISON,
+        xi.effect.BIO,
+        xi.effect.DIA,
+        xi.effect.BURN,
+        xi.effect.FROST,
+        xi.effect.CHOKE,
+        xi.effect.RASP,
+        xi.effect.SHOCK,
+        xi.effect.DROWN,
+        xi.effect.HELIX,
+        xi.effect.SUBLIMATION_ACTIVATED,
+    }
+
+    for _, effect in ipairs(damageOverTime) do
+        player:delStatusEffect(effect)
+    end
 
     player:setPos(0, 0, 0, 192)
 
