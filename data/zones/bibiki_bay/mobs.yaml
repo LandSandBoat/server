@@ -1664,6 +1664,7 @@ spawns:
     level:    [37, 40]
   16793613:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_13
     level:    [38, 40]
   16793614:
@@ -1676,6 +1677,7 @@ spawns:
     level:    [32, 34]
   16793616:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_13
     level:    [38, 40]
   16793617:
@@ -1770,6 +1772,7 @@ spawns:
     level:    [33, 35]
   16793639:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_37
     level:    [38, 40]
   16793640:
@@ -1802,6 +1805,7 @@ spawns:
     level:    [44, 46]
   16793647:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_37
     level:    [38, 40]
   16793648:
@@ -1894,10 +1898,12 @@ spawns:
     level:    [38, 40]
   16793670:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_68
     level:    [38, 40]
   16793671:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   sw_68
     level:    [38, 40]
   16793672:
@@ -1966,6 +1972,7 @@ spawns:
     level:    [33, 35]
   16793688:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   s_93
     level:    [38, 40]
   16793689:
@@ -1995,6 +2002,7 @@ spawns:
     level:    [35, 37]
   16793695:
     template: Viscous_Clot
+    script:   Viscous_Clot
     region:   s_93
     level:    [38, 40]
   16793696:
