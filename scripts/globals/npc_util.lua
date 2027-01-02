@@ -14,6 +14,7 @@
     npcUtil.UpdateNPCSpawnPoint(id, minTime, maxTime, posTable, serverVar)
     npcUtil.castingAnimation(npc, magicType, phaseDuration, func)
     npcUtil.fishingAnimation(npc, phaseDuration, func)
+    npcUtil.walkToRandomStop(npc, stops)
 --]]
 
 ---@class npcUtil
@@ -1078,6 +1079,24 @@ function npcUtil.fishingAnimation(npc, phaseDuration, func)
         npcArg:setAnimation(nextAnimationId)
         npcUtil.fishingAnimation(npcArg, nextAnimationDuration, func)
     end)
+end
+
+-- Walks an NPC to a random stop, needs to be called in both onSpawn and onPathComplete
+---@param npc CBaseEntity
+---@param stops table[]
+---@return nil
+function npcUtil.walkToRandomStop(npc, stops)
+    local index = math.randomInt(1, #stops)
+    local stop  = stops[index]
+
+    -- If we picked the current stop, turn to heading 0 and wait there again
+    if index == npc:getLocalVar('stop') and #stop == 1 then
+        npc:pathThrough({ { rotation = 0, wait = stop[1].wait } }, xi.path.flag.PATROL)
+        return
+    end
+
+    npc:setLocalVar('stop', index)
+    npc:pathThrough(stop, xi.path.flag.PATROL)
 end
 
 function npcUtil.castingAnimation(npc, magicType, phaseDuration, func)

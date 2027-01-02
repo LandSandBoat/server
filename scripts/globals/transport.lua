@@ -38,6 +38,11 @@ xi.transport.trigger =
         FERRY_ARRIVING_FROM_MHAURA = 0,
         FERRY_DEPARTING_TO_MHAURA  = 1,
     },
+    nashmau =
+    {
+        FERRY_ARRIVING_FROM_ALZAHBI = 0,
+        FERRY_DEPARTING_TO_ALZAHBI  = 1,
+    },
     whitegate =
     {
         FERRY_ARRIVING_FROM_NASHMAU = 0,
@@ -57,6 +62,10 @@ xi.transport.interval =
     selbina =
     {
         FROM_TO_MHAURA = 480,
+    },
+    nashmau =
+    {
+        FROM_TO_ALZAHBI = 480,
     },
     whitegate =
     {
@@ -78,6 +87,11 @@ xi.transport.offset =
     {
         FERRY_ARRIVING_FROM_MHAURA = 399,
         FERRY_DEPARTING_TO_MHAURA  = 479,
+    },
+    nashmau =
+    {
+        FERRY_ARRIVING_FROM_ALZAHBI = 299,
+        FERRY_DEPARTING_TO_ALZAHBI  = 479,
     },
     whitegate =
     {
@@ -222,11 +236,17 @@ xi.transport.dockMessage = function(npc, triggerID, messages)
             ARRIVING  = { { x = -13.964, y = 1.999, z = -143.494, rotation = 192 }, },
             DEPARTING = { { x = -12.082, y = 1.999, z = -143.367, rotation = 192 }, },
         },
+        -- Nashmau
+        ['Yohj_Dukonlhy'] =
+        {
+            ARRIVING  = { { x = 10.049, y = 1.999, z = -103.451, rotation = 191 }, },
+            DEPARTING = { { x = 12.082, y = 1.999, z = -103.393, rotation = 191 }, },
+        },
     }
 
     local npcPos = dockNpcPos[npc:getName()]
 
-    npc:showText(npc, messages[triggerID])
+    npc:messageText(npc, messages[triggerID])
     if (triggerID % 2) == 0 then
         npc:pathThrough(npcPos.ARRIVING, bit.bor(xi.path.flag.PATROL, xi.path.flag.WALLHACK))
     else

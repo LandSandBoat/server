@@ -6,19 +6,20 @@
 ---@type TNpcEntity
 local entity = {}
 
-local pathNodes =
+local stops =
 {
-    { x = 98.459, y = -14.000, z = -102.772, wait = 5000 },
-    { x = 103.203, y = -14.000, z = -103.309, wait = 5000 },
-    { x = 100.614, y = -14.000, z = -100.131, wait = 5000 },
-    { x = 96.192, y = -14.000, z = -104.170, wait = 5000 },
-    { x = 97.2054, y = -14.000, z = -99.911, wait = 5000 },
+    { { x = 102.717, y = -14.000, z = -102.371, wait = 700 } },
+    { { x = 98.460, y = -14.000, z = -102.772, wait = 1500 } },
+    { { x = 100.370, y = -14.000, z = -101.878, wait = 1500 } },
 }
 
 entity.onSpawn = function(npc)
     npc:initNpcAi()
-    npc:setPos(xi.path.first(pathNodes))
-    npc:pathThrough(pathNodes, bit.bor(xi.path.flag.PATROL, xi.path.flag.RUN))
+    npcUtil.walkToRandomStop(npc, stops)
+end
+
+entity.onPathComplete = function(npc)
+    npcUtil.walkToRandomStop(npc, stops)
 end
 
 return entity

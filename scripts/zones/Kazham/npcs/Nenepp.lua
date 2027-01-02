@@ -7,17 +7,26 @@ local ID = zones[xi.zone.KAZHAM]
 ---@type TNpcEntity
 local entity = {}
 
-local pathNodes =
+local stops =
 {
-    { x = 29.014000, y = -11.00000, z = -183.884000 },
-    { x = 31.023000, z = -183.538000 },
-    { x = 33.091000, z = -183.738000 },
+    { { x = 25.149, y = -11.000, z = -182.746, wait = 4700 } },
+    { { x = 26.716, y = -11.000, z = -183.499, wait = 4700 } },
+    { { x = 27.824, y = -11.000, z = -183.392, wait = 4700 } },
+    { { x = 24.707, y = -11.000, z = -181.891, wait = 4700 } },
+    {
+        { x = 28.652, y = -11.000, z = -183.719 },
+        { x = 34.467, y = -11.000, z = -183.475, wait =  700 },
+        { x = 28.652, y = -11.000, z = -183.719, wait = 3100 },
+    },
 }
 
 entity.onSpawn = function(npc)
     npc:initNpcAi()
-    npc:setPos(xi.path.first(pathNodes))
-    npc:pathThrough(pathNodes, xi.path.flag.PATROL)
+    npcUtil.walkToRandomStop(npc, stops)
+end
+
+entity.onPathComplete = function(npc)
+    npcUtil.walkToRandomStop(npc, stops)
 end
 
 entity.onTrade = function(player, npc, trade)
