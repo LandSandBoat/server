@@ -5,7 +5,7 @@
 local effectObject = {}
 
 effectObject.onEffectGain = function(target, effect)
-    if effect:getTier() >= 3 then
+    if effect:getTier() >= 5 then -- Refresh III overwrites Sublimation
         target:delStatusEffect(xi.effect.SUBLIMATION_ACTIVATED)
         target:delStatusEffect(xi.effect.SUBLIMATION_COMPLETE)
     end

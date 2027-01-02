@@ -40,7 +40,7 @@ abilityObject.onUseAbility = function(player, target, ability)
         ability:setMsg(xi.msg.basic.JA_RECOVERS_MP)
     else
         local refreshTier = player:hasStatusEffect(xi.effect.REFRESH) and player:getStatusEffect(xi.effect.REFRESH):getTier() or 0
-        if refreshTier < 3 then
+        if refreshTier < 5 then -- Only Refresh III blocks Sublimation
             player:delStatusEffect(xi.effect.REFRESH)
             player:addStatusEffect(xi.effect.SUBLIMATION_ACTIVATED, { duration = 7200, origin = player, tick = 3 })
         else

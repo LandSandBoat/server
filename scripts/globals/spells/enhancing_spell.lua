@@ -141,10 +141,11 @@ local pTable =
     [xi.magic.spell.PROTECTRA_IV ] = { 4, xi.effect.PROTECT,       63,  140, 1800, false, false, 0 },
     [xi.magic.spell.PROTECTRA_V  ] = { 5, xi.effect.PROTECT,       75,  220, 1800, false, false, 0 },
 
-    -- Refresh
-    [xi.magic.spell.REFRESH      ] = { 1, xi.effect.REFRESH,       41,    3,  150, true,  true,  0 },
-    [xi.magic.spell.REFRESH_II   ] = { 2, xi.effect.REFRESH,       82,    6,  150, true,  true,  0 },
-    [xi.magic.spell.REFRESH_III  ] = { 3, xi.effect.REFRESH,       99,    9,  150, true,  true,  0 },
+    -- Refresh. Every Refresh source shares one tier ladder, in overwrite order (https://wiki.ffo.jp/html/636.html):
+    -- 1 juice items, 2 Refresh and Battery Charge, 3 Refresh II, 4 FoV/GoV Refresh, 5 Refresh III.
+    [xi.magic.spell.REFRESH      ] = { 2, xi.effect.REFRESH,       41,    3,  150, true,  false, 0 },
+    [xi.magic.spell.REFRESH_II   ] = { 3, xi.effect.REFRESH,       82,    6,  150, true,  false, 0 },
+    [xi.magic.spell.REFRESH_III  ] = { 5, xi.effect.REFRESH,       99,    9,  150, true,  false, 0 },
 
     -- Regen
     [xi.magic.spell.REGEN        ] = { 1, xi.effect.REGEN,         21,    5,   75, true,  false, 0 },
@@ -521,7 +522,7 @@ xi.spells.enhancing.useEnhancingSpell = function(caster, target, spell)
     -- Refresh
     elseif spellEffect == xi.effect.REFRESH then
         if
-            tier < 3 and
+            tier < 5 and -- Below Refresh III
             (target:hasStatusEffect(xi.effect.SUBLIMATION_ACTIVATED) or target:hasStatusEffect(xi.effect.SUBLIMATION_COMPLETE))
         then
             spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)

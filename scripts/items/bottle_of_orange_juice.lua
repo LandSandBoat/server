@@ -17,13 +17,13 @@ itemObject.onItemUse = function(target, user, item, action)
 
     if
         not refreshEffect or
-        refreshEffect:getTier() == 0
+        refreshEffect:getTier() <= 1
     then
         target:delStatusEffectSilent(xi.effect.REFRESH) -- All Refresh items overwrite freely, and their effect expires silently if overwritten.
 
-        target:addStatusEffect(xi.effect.REFRESH, { power = refreshPower, duration = 90, origin = user, tick = 3 })
+        target:addStatusEffect(xi.effect.REFRESH, { power = refreshPower, duration = 90, origin = user, tick = 3, tier = 1 })
     else
-        action:messageID(target:getID(), xi.msg.basic.ITEM_NO_EFFECT) -- Displays no effect when attempting to overwrite tier 1, 2 or 3 Refresh.
+        action:messageID(target:getID(), xi.msg.basic.ITEM_NO_EFFECT) -- Displays no effect when attempting to overwrite a higher tier Refresh.
 
         return 0
     end
