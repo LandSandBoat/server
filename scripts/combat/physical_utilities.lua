@@ -1337,7 +1337,7 @@ xi.combat.physical.canGuard = function(defender, attacker)
         defender:isFacing(attacker) and
         defender:isEngaged()
     then
-        if defender:isPC() and defender:getSkillRank(xi.skill.GUARD) > 0 then
+        if defender:isPC() and defender:getSkillRank(xi.skill.HAND_TO_HAND) > 0 then
             local mainWeapon = defender:getEquippedItem(xi.slot.MAIN)
             canGuard = (not mainWeapon) or mainWeapon:getSkillType() == xi.skill.HAND_TO_HAND
         elseif

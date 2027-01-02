@@ -210,7 +210,6 @@ auto CheckAndApplyDamageCap(int32 damage, CBattleEntity* PDefender) -> int32;
 void HandleIssekiganEnmityBonus(CBattleEntity* PDefender, CBattleEntity* PAttacker);
 auto HandleSevereDamage(CBattleEntity* PDefender, int32 damage, bool isPhysical) -> int32;
 auto HandleSevereDamageEffect(CBattleEntity* PDefender, xi::StatusEffect effect, int32 damage, bool removeEffect) -> int32;
-void HandleTacticalGuard(CBattleEntity* PEntity);
 
 // Handles everything related to breaking Bind
 void BindBreakCheck(CBattleEntity* PAttacker, CBattleEntity* PDefender);

@@ -173,13 +173,6 @@ local function getSingleHitDamage(attacker, target, dmg, ftp, wsParams, calcPara
         calcParams.pdif = xi.combat.physical.calculateRangedPDIF(attacker, target, calcParams.skillType, atkMultiplier, criticalHit, applyLevelCorrection, ignoresDefense, ignoreDefMultiplier, true, 0)
     end
 
-    hitDamage = (dmg + xi.combat.damage.consumeManaAddition(attacker)) * ftp * calcParams.pdif
-
-    -- handle blocking and reduce the hit damage if needed
-    if xi.combat.physical.isBlocked(target, attacker) then
-        hitDamage = hitDamage - xi.combat.physical.getDamageReductionForBlock(target, attacker, hitDamage)
-    end
-
     -- handle guard and reduce the hit damage if needed
     if
         calcParams.attackType == xi.attackType.PHYSICAL and
@@ -187,6 +180,13 @@ local function getSingleHitDamage(attacker, target, dmg, ftp, wsParams, calcPara
     then
         calcParams.pdif        = math.max(calcParams.pdif - 1.0, 0)
         calcParams.guardedHits = calcParams.guardedHits + 1
+    end
+
+    hitDamage = (dmg + xi.combat.damage.consumeManaAddition(attacker)) * ftp * calcParams.pdif
+
+    -- handle blocking and reduce the hit damage if needed
+    if xi.combat.physical.isBlocked(target, attacker) then
+        hitDamage = hitDamage - xi.combat.physical.getDamageReductionForBlock(target, attacker, hitDamage)
     end
 
     calcParams.hitsLanded = calcParams.hitsLanded + 1
@@ -954,12 +954,10 @@ xi.weaponskills.takeWeaponskillDamage = function(defender, attacker, wsParams, p
                 action:messageID(defender:getID(), xi.msg.basic.TARGET_TAKES_DAMAGE)
             end
 
-            if finaldmg > 0 then
-                if wsResults.guardedHits and wsResults.guardedHits > 0 then
-                    action:resolution(defender:getID(), xi.action.resolution.GUARD)
-                else
-                    action:resolution(defender:getID(), xi.action.resolution.HIT)
-                end
+            if wsResults.guardedHits and wsResults.guardedHits > 0 then
+                action:resolution(defender:getID(), xi.action.resolution.GUARD)
+            elseif finaldmg > 0 then
+                action:resolution(defender:getID(), xi.action.resolution.HIT)
             end
         else
             if primaryMsg then

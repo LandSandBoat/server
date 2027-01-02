@@ -3854,7 +3854,6 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
                 if (attack.CheckGuarded())
                 {
                     actionResult.resolution = ActionResolution::Guard;
-                    battleutils::HandleTacticalGuard(PTarget);
                 }
 
                 // Apply Feint
