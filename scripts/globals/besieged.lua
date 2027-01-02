@@ -194,24 +194,16 @@ xi.besieged.addImperialDefense = function(points)
     AddImperialDefense(newValue - oldValue)
 end
 
------------------------------------
--- function getSanctionDuration(player) returns the duration of the sanction effect
--- in seconds. Duration is known to go up with mercenary rank but data published on
--- ffxi wiki (http://wiki.ffxiclopedia.org/wiki/Sanction) is unclear and even
--- contradictory (the page on the AC http://wiki.ffxiclopedia.org/wiki/Astral_Candescence
--- says that duration is 3-8 hours with the AC, 1-3 hours without the AC while the Sanction
--- page says it's 3-6 hours with th AC.)
---
--- I decided to use the formula duration (with AC) = 3 hours + (mercenary rank - 1) * 20 minutes.
------------------------------------
+-- Sanction lasts 3, 4, 5 and 6 hours at mercenary rank 1, 2, 3 and 4 or higher with the Astral Candescence,
+-- and 1, 1.5, 2 and 2.5 hours without it.
 local function getSanctionDuration(player)
-    local duration = 10800 + 1200 * (xi.besieged.getMercenaryRank(player) - 1)
+    local rank = math.min(xi.besieged.getMercenaryRank(player), 4)
 
     if xi.besieged.getAstralCandescence() == 0 then
-        duration = math.floor(duration / 2)
+        return utils.minutes(30 * (rank + 1))
     end
 
-    return duration
+    return utils.minutes(60 * (rank + 2))
 end
 
 xi.besieged.onTrigger = function(player, npc, eventBase)
