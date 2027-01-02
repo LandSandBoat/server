@@ -10,9 +10,12 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 end
 
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
+    local dMND  = mob:getStat(xi.mod.MND) - target:getStat(xi.mod.MND)
+    local power = utils.clamp(2950 + dMND * 100, 977, 5000)
+
     local effectTable =
     {
-        [1] = { effectId = xi.effect.SLOW, power = 3000, duration = 90, tier = 8 },
+        [1] = { effectId = xi.effect.SLOW, power = power, duration = 90, tier = 8 },
     }
 
     return xi.combat.action.executeMobskillStatusEffect(mob, target, skill, effectTable, {})
